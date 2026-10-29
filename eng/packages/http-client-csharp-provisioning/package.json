@@ -38,7 +38,7 @@
   "dependencies": {
     "@azure-typespec/http-client-csharp": "1.0.0-alpha.20261023.4",
     "@azure-typespec/http-client-csharp-mgmt": "1.0.0-alpha.20261026.6",
-    "@typespec/http-client-csharp": "1.0.0-alpha.20261023.3",
+    "@typespec/http-client-csharp": "1.0.0-alpha.20261026.4",
     "pluralize": "^8.0.0"
   },
   "devDependencies": {
