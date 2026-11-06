@@ -973,7 +973,7 @@
 # GitHub integration, CODEOWNERS, and bot rules
 /.github/                                                          @JonathanGiles @m-nash @ArthurMa1978
 /.github/workflows/                                                @JonathanGiles @m-nash @ArthurMa1978
-/.github/CODEOWNERS                                                @JonathanGiles @m-nash @ArthurMa1978
+/.github/CODEOWNERS                                                @JonathanGiles @m-nash @ArthurMa1978 @j7nw4r
 /.github/copilot-instructions.md                                   @JonathanGiles @m-nash @ArthurMa1978
 
 ###########################
