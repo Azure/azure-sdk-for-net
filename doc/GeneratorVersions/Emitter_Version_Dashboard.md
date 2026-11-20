@@ -1,24 +1,24 @@
 # Emitter Version Dashboard
 
-> **Auto-generated** by `Emitter_Version_Dashboard` on 2026-09-02 08:11:14 UTC.
+> **Auto-generated** by `Emitter_Version_Dashboard` on 2026-11-18 19:32:42 UTC.
 > Run that script to refresh this file after dependency version changes.
 
 ## Latest Published Version Chain
 
 ```
-@typespec/http-client-csharp (alpha.20260901.6)
-  └─ @azure-typespec/http-client-csharp (alpha.20260901.2)
-       └─ @azure-typespec/http-client-csharp-mgmt (alpha.20260827.4)
-            └─ @azure-typespec/http-client-csharp-provisioning (alpha.20260831.2)
+@typespec/http-client-csharp (alpha.20261116.3)
+  └─ @azure-typespec/http-client-csharp (alpha.20261117.2)
+       └─ @azure-typespec/http-client-csharp-mgmt (alpha.20261112.3)
+            └─ @azure-typespec/http-client-csharp-provisioning (alpha.20261112.1)
 ```
 
 ## Emitter Versions
 
 | Emitter | Depends On | Dependency Version | Latest on npm | Dependency Commit |
 |---|---|---|---|---|
-| `@azure-typespec/http-client-csharp` | `@typespec/http-client-csharp` | 1.0.0-alpha.20260901.7 | 1.0.0-alpha.20260901.6 | [d325433](https://github.com/microsoft/typespec/commit/d325433d87ab8b63ce936efa6ef1acd40cc6d677) |
-| `@azure-typespec/http-client-csharp-mgmt` | `@azure-typespec/http-client-csharp` | 1.0.0-alpha.20260825.4 | 1.0.0-alpha.20260901.2 | [6327049](https://github.com/Azure/azure-sdk-for-net/commit/6327049a2b5121156bc3ebcc3f110d0a0c5231e6) |
-| `@azure-typespec/http-client-csharp-provisioning` | `@azure-typespec/http-client-csharp-mgmt` | 1.0.0-alpha.20260820.2 | 1.0.0-alpha.20260827.4 | [d84ccb7](https://github.com/Azure/azure-sdk-for-net/commit/d84ccb7c940cba3ac9d146e53732f3d89c39f144) |
+| `@azure-typespec/http-client-csharp` | `@typespec/http-client-csharp` | 1.0.0-alpha.20261118.2 | 1.0.0-alpha.20261116.3 | [3b98b20](https://github.com/microsoft/typespec/commit/3b98b20aef4f9765d74eb637a1b0cc3688800e37) |
+| `@azure-typespec/http-client-csharp-mgmt` | `@azure-typespec/http-client-csharp` | 1.0.0-alpha.20261023.4 | 1.0.0-alpha.20261117.2 | [069157e](https://github.com/Azure/azure-sdk-for-net/commit/069157e5b18b91081781e39a0a106e264c0c945c) |
+| `@azure-typespec/http-client-csharp-provisioning` | `@azure-typespec/http-client-csharp-mgmt` | 1.0.0-alpha.20261026.6 | 1.0.0-alpha.20261112.3 | [6a07a90](https://github.com/Azure/azure-sdk-for-net/commit/6a07a90a3a2b9871d5ebe94577e92687397e86a3) |
 
 ## Source Files
 

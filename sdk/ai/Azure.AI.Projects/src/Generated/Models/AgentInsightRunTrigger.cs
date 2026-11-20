@@ -4,10 +4,12 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> The trigger that started an agent insight run. </summary>
+    [Experimental("AAIP001")]
     public readonly partial struct AgentInsightRunTrigger : IEquatable<AgentInsightRunTrigger>
     {
         private readonly string _value;
@@ -48,7 +50,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="AgentInsightRunTrigger"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentInsightRunTrigger?(string value) => value == null ? null : new AgentInsightRunTrigger(value);
+        public static implicit operator AgentInsightRunTrigger?(string value) => value == null ? (AgentInsightRunTrigger?)null : new AgentInsightRunTrigger(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

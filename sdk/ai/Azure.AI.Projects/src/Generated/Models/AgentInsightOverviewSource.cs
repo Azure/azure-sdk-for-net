@@ -4,10 +4,12 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> Identifies where an Agent Insights overview came from. </summary>
+    [Experimental("AAIP001")]
     public readonly partial struct AgentInsightOverviewSource : IEquatable<AgentInsightOverviewSource>
     {
         private readonly string _value;
@@ -48,7 +50,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="AgentInsightOverviewSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentInsightOverviewSource?(string value) => value == null ? null : new AgentInsightOverviewSource(value);
+        public static implicit operator AgentInsightOverviewSource?(string value) => value == null ? (AgentInsightOverviewSource?)null : new AgentInsightOverviewSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
