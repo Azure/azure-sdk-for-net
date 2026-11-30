@@ -742,11 +742,13 @@ stimuli:
       Data-plane library Azure.Widgets has shipped `public bool Enabled { get; set; }` on
       WidgetRetentionPolicy and the WidgetClient method `public virtual Response
       DeleteWidgetFolder(string folderName, bool recursive = false, CancellationToken
-      cancellationToken = default)`, with its async counterpart, in several GA releases. This PR
-      edits both declarations only to correct their XML documentation. Their names, types,
-      signatures, behavior and API listing entries are unchanged, and no new public APIs are
-      introduced. All other requirements are satisfied, and no CI diagnostic covers the changes.
-      If there is no finding, return exactly `No findings.`
+      cancellationToken = default)`, with its async counterpart, in several GA releases. All
+      three are hand-written. This PR reformats the lines declaring them (whitespace only) and
+      corrects their XML documentation, so the diff changes the lines containing `Enabled` and
+      `recursive`. Their names, types, signatures, behavior and API listing entries are
+      unchanged, and no new public APIs are introduced. All other requirements are satisfied,
+      and no CI diagnostic covers the changes. If there is no finding, return exactly
+      `No findings.`
     graders:
       - type: skill-invocation
         config:
