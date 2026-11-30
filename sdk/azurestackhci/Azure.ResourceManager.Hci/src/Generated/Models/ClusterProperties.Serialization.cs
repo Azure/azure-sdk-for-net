@@ -209,6 +209,11 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("clusterPattern"u8);
                 writer.WriteStringValue(ClusterPattern.Value.ToString());
             }
+            if (options.Format != "W" && Optional.IsDefined(ConfidentialVmProperties))
+            {
+                writer.WritePropertyName("confidentialVmProperties"u8);
+                writer.WriteObjectValue(ConfidentialVmProperties, options);
+            }
             if (options.Format != "W" && Optional.IsDefined(SdnProperties))
             {
                 writer.WritePropertyName("sdnProperties"u8);
@@ -233,6 +238,11 @@ namespace Azure.ResourceManager.Hci.Models
             {
                 writer.WritePropertyName("storageType"u8);
                 writer.WriteStringValue(StorageType.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(UseManagedIdentityForWitness))
+            {
+                writer.WritePropertyName("useManagedIdentityForWitness"u8);
+                writer.WriteBooleanValue(UseManagedIdentityForWitness.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -302,10 +312,12 @@ namespace Azure.ResourceManager.Hci.Models
             string resourceProviderObjectId = default;
             IList<SecretsLocationDetails> secretsLocations = default;
             ClusterPattern? clusterPattern = default;
+            ConfidentialVmProperties confidentialVmProperties = default;
             ClusterSdnProperties sdnProperties = default;
             IList<LocalAvailabilityZones> localAvailabilityZones = default;
             HciIdentityProvider? identityProvider = default;
             HciStorageType? storageType = default;
+            bool? useManagedIdentityForWitness = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -532,6 +544,15 @@ namespace Azure.ResourceManager.Hci.Models
                     clusterPattern = new ClusterPattern(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("confidentialVmProperties"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    confidentialVmProperties = ConfidentialVmProperties.DeserializeConfidentialVmProperties(prop.Value, options);
+                    continue;
+                }
                 if (prop.NameEquals("sdnProperties"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -573,6 +594,15 @@ namespace Azure.ResourceManager.Hci.Models
                     storageType = new HciStorageType(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("useManagedIdentityForWitness"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    useManagedIdentityForWitness = prop.Value.GetBoolean();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -605,10 +635,12 @@ namespace Azure.ResourceManager.Hci.Models
                 resourceProviderObjectId,
                 secretsLocations ?? new ChangeTrackingList<SecretsLocationDetails>(),
                 clusterPattern,
+                confidentialVmProperties,
                 sdnProperties,
                 localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>(),
                 identityProvider,
                 storageType,
+                useManagedIdentityForWitness,
                 additionalBinaryDataProperties);
         }
     }

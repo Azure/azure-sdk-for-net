@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Hci.Mocking
 
         private ClientDiagnostics OwnershipVouchersClientDiagnostics => _ownershipVouchersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private OwnershipVouchers OwnershipVouchersRestClient => _ownershipVouchersRestClient ??= new OwnershipVouchers(OwnershipVouchersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-10-01");
+        private OwnershipVouchers OwnershipVouchersRestClient => _ownershipVouchersRestClient ??= new OwnershipVouchers(OwnershipVouchersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2027-01-01");
 
         /// <summary> Gets a collection of HciClusters in the <see cref="ResourceGroupResource"/>. </summary>
         /// <returns> An object representing collection of HciClusters and their operations over a HciClusterResource. </returns>
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.Hci.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-01. </description>
+        /// <description> 2027-01-01. </description>
         /// </item>
         /// </list>
         /// </summary>
