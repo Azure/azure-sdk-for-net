@@ -1,5 +1,5 @@
 directory: specification/professionalservice/resource-manager/Microsoft.ProfessionalService/ProfessionalService
-commit: 8ebbe47450d4431a1264a9dc2e166159bfadbaf7
+commit: e3150c8e9b60c0d2fcd8c58281bb5d05f97f172e
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
