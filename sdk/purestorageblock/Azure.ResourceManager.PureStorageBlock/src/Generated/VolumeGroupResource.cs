@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<PureStorageBlockConnectionParametersResponseResult>> GetConnectionParametersAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PureStorageBlockConnectionParametersResult>> GetConnectionParametersAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _volumeGroupsClientDiagnostics.CreateScope("VolumeGroupResource.GetConnectionParameters");
             scope.Start();
@@ -541,7 +541,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                 };
                 HttpMessage message = _volumeGroupsRestClient.CreateGetConnectionParametersRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PureStorageBlockConnectionParametersResponseResult> response = Response.FromValue(PureStorageBlockConnectionParametersResponseResult.FromResponse(result), result);
+                Response<PureStorageBlockConnectionParametersResult> response = Response.FromValue(PureStorageBlockConnectionParametersResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -577,7 +577,7 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<PureStorageBlockConnectionParametersResponseResult> GetConnectionParameters(CancellationToken cancellationToken = default)
+        public virtual Response<PureStorageBlockConnectionParametersResult> GetConnectionParameters(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _volumeGroupsClientDiagnostics.CreateScope("VolumeGroupResource.GetConnectionParameters");
             scope.Start();
@@ -589,7 +589,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                 };
                 HttpMessage message = _volumeGroupsRestClient.CreateGetConnectionParametersRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PureStorageBlockConnectionParametersResponseResult> response = Response.FromValue(PureStorageBlockConnectionParametersResponseResult.FromResponse(result), result);
+                Response<PureStorageBlockConnectionParametersResult> response = Response.FromValue(PureStorageBlockConnectionParametersResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -628,7 +628,7 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation> OverwriteAsync(WaitUntil waitUntil, PureStorageBlockVolumeGroupOverwriteRequestContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation> OverwriteAsync(WaitUntil waitUntil, PureStorageBlockVolumeGroupOverwriteContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -640,7 +640,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _volumeGroupsRestClient.CreateOverwriteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, PureStorageBlockVolumeGroupOverwriteRequestContent.ToRequestContent(content), context);
+                HttpMessage message = _volumeGroupsRestClient.CreateOverwriteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, PureStorageBlockVolumeGroupOverwriteContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 PureStorageBlockArmOperation operation = new PureStorageBlockArmOperation(_volumeGroupsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.AzureAsyncOperation);
                 if (waitUntil == WaitUntil.Completed)
@@ -681,7 +681,7 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation Overwrite(WaitUntil waitUntil, PureStorageBlockVolumeGroupOverwriteRequestContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation Overwrite(WaitUntil waitUntil, PureStorageBlockVolumeGroupOverwriteContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -693,7 +693,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _volumeGroupsRestClient.CreateOverwriteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, PureStorageBlockVolumeGroupOverwriteRequestContent.ToRequestContent(content), context);
+                HttpMessage message = _volumeGroupsRestClient.CreateOverwriteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, PureStorageBlockVolumeGroupOverwriteContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 PureStorageBlockArmOperation operation = new PureStorageBlockArmOperation(_volumeGroupsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.AzureAsyncOperation);
                 if (waitUntil == WaitUntil.Completed)
@@ -701,110 +701,6 @@ namespace Azure.ResourceManager.PureStorageBlock
                     operation.WaitForCompletionResponse(cancellationToken);
                 }
                 return operation;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// List all snapshots for a given volume group using POST with the same request and response contract
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PureStorage.Block/storagePools/{storagePoolName}/volumeGroups/{volumeGroupName}/listSnapshots. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> VolumeGroupSnapshots_ListSnapshots. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-05-01-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="VolumeGroupResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> Snapshot list request payload. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<VolumeGroupSnapshotPostListResult>> GetSnapshotsAsync(PureStorageBlockVolumeGroupSnapshotListRequestContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = _volumeGroupSnapshotsClientDiagnostics.CreateScope("VolumeGroupResource.GetSnapshots");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = _volumeGroupSnapshotsRestClient.CreateGetSnapshotsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, PureStorageBlockVolumeGroupSnapshotListRequestContent.ToRequestContent(content), context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<VolumeGroupSnapshotPostListResult> response = Response.FromValue(VolumeGroupSnapshotPostListResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// List all snapshots for a given volume group using POST with the same request and response contract
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PureStorage.Block/storagePools/{storagePoolName}/volumeGroups/{volumeGroupName}/listSnapshots. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> VolumeGroupSnapshots_ListSnapshots. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-05-01-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="VolumeGroupResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> Snapshot list request payload. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<VolumeGroupSnapshotPostListResult> GetSnapshots(PureStorageBlockVolumeGroupSnapshotListRequestContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = _volumeGroupSnapshotsClientDiagnostics.CreateScope("VolumeGroupResource.GetSnapshots");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = _volumeGroupSnapshotsRestClient.CreateGetSnapshotsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, PureStorageBlockVolumeGroupSnapshotListRequestContent.ToRequestContent(content), context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<VolumeGroupSnapshotPostListResult> response = Response.FromValue(VolumeGroupSnapshotPostListResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
             }
             catch (Exception e)
             {
@@ -1085,11 +981,11 @@ namespace Azure.ResourceManager.PureStorageBlock
             }
         }
 
-        /// <summary> Gets a collection of Volumes in the <see cref="VolumeGroupResource"/>. </summary>
-        /// <returns> An object representing collection of Volumes and their operations over a VolumeResource. </returns>
-        public virtual VolumeCollection GetVolumes()
+        /// <summary> Gets a collection of PureStorageVolumes in the <see cref="VolumeGroupResource"/>. </summary>
+        /// <returns> An object representing collection of PureStorageVolumes and their operations over a PureStorageVolumeResource. </returns>
+        public virtual PureStorageVolumeCollection GetPureStorageVolumes()
         {
-            return GetCachedClient(client => new VolumeCollection(client, Id));
+            return GetCachedClient(client => new PureStorageVolumeCollection(client, Id));
         }
 
         /// <summary> Get a volume. </summary>
@@ -1098,11 +994,11 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <exception cref="ArgumentNullException"> <paramref name="volumeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="volumeName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<VolumeResource>> GetVolumeAsync(string volumeName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PureStorageVolumeResource>> GetPureStorageVolumeAsync(string volumeName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(volumeName, nameof(volumeName));
 
-            return await GetVolumes().GetAsync(volumeName, cancellationToken).ConfigureAwait(false);
+            return await GetPureStorageVolumes().GetAsync(volumeName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a volume. </summary>
@@ -1111,11 +1007,11 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <exception cref="ArgumentNullException"> <paramref name="volumeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="volumeName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<VolumeResource> GetVolume(string volumeName, CancellationToken cancellationToken = default)
+        public virtual Response<PureStorageVolumeResource> GetPureStorageVolume(string volumeName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(volumeName, nameof(volumeName));
 
-            return GetVolumes().Get(volumeName, cancellationToken);
+            return GetPureStorageVolumes().Get(volumeName, cancellationToken);
         }
 
         /// <summary> Gets a collection of VolumeGroupSnapshots in the <see cref="VolumeGroupResource"/>. </summary>

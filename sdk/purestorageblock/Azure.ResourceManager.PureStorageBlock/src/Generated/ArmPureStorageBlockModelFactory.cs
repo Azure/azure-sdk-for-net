@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="offerDetails"> Offer details of the marketplace subscription. </param>
         /// <param name="saaSResourceId"> ARM ID of the Marketplace SaaS resource. Only used in Create operations. </param>
         /// <returns> A new <see cref="Models.PureStorageMarketplaceDetails"/> instance for mocking. </returns>
-        public static PureStorageMarketplaceDetails PureStorageMarketplaceDetails(string subscriptionId = default, PureStorageMarketplaceSubscriptionStatus? subscriptionStatus = default, PureStorageOfferDetails offerDetails = default, string saaSResourceId = default)
+        public static PureStorageMarketplaceDetails PureStorageMarketplaceDetails(string subscriptionId = default, PureStorageMarketplaceSubscriptionStatus? subscriptionStatus = default, PureStorageOfferDetails offerDetails = default, ResourceIdentifier saaSResourceId = default)
         {
             return new PureStorageMarketplaceDetails(subscriptionId, subscriptionStatus, offerDetails, saaSResourceId, default);
         }
@@ -267,19 +267,19 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> SaaS details for linking to a reservation. </summary>
         /// <param name="saaSResourceId"> SaaS resource id. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockLinkSaaSRequestContent"/> instance for mocking. </returns>
-        public static PureStorageBlockLinkSaaSRequestContent PureStorageBlockLinkSaaSRequestContent(string saaSResourceId = default)
+        /// <returns> A new <see cref="Models.PureStorageBlockLinkSaaSContent"/> instance for mocking. </returns>
+        public static PureStorageBlockLinkSaaSContent PureStorageBlockLinkSaaSContent(string saaSResourceId = default)
         {
-            return new PureStorageBlockLinkSaaSRequestContent(saaSResourceId, default);
+            return new PureStorageBlockLinkSaaSContent(saaSResourceId, default);
         }
 
         /// <summary> Response of get latest linked SaaS resource operation. </summary>
         /// <param name="saaSResourceId"> SaaS resource id. </param>
         /// <param name="isHiddenSaaS"> Flag indicating if the SaaS resource is hidden. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockLatestLinkedSaaSResponseResult"/> instance for mocking. </returns>
-        public static PureStorageBlockLatestLinkedSaaSResponseResult PureStorageBlockLatestLinkedSaaSResponseResult(string saaSResourceId = default, bool? isHiddenSaaS = default)
+        /// <returns> A new <see cref="Models.PureStorageBlockLatestLinkedSaaSResult"/> instance for mocking. </returns>
+        public static PureStorageBlockLatestLinkedSaaSResult PureStorageBlockLatestLinkedSaaSResult(string saaSResourceId = default, bool? isHiddenSaaS = default)
         {
-            return new PureStorageBlockLatestLinkedSaaSResponseResult(saaSResourceId, isHiddenSaaS, default);
+            return new PureStorageBlockLatestLinkedSaaSResult(saaSResourceId, isHiddenSaaS, default);
         }
 
         /// <summary> Storage pool resource. </summary>
@@ -885,20 +885,20 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <param name="iscsiEndpoints"> List of ISCSI endpoints for connection. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockConnectionParametersResponseResult"/> instance for mocking. </returns>
-        public static PureStorageBlockConnectionParametersResponseResult PureStorageBlockConnectionParametersResponseResult(IEnumerable<IscsiEndpoint> iscsiEndpoints = default)
+        /// <returns> A new <see cref="Models.PureStorageBlockConnectionParametersResult"/> instance for mocking. </returns>
+        public static PureStorageBlockConnectionParametersResult PureStorageBlockConnectionParametersResult(IEnumerable<PureStorageIscsiEndpoint> iscsiEndpoints = default)
         {
-            return new PureStorageBlockConnectionParametersResponseResult(iscsiEndpoints is null ? default : new IscsiConnectionParameters((iscsiEndpoints ?? new ChangeTrackingList<IscsiEndpoint>()).ToList(), default), default);
+            return new PureStorageBlockConnectionParametersResult(iscsiEndpoints is null ? default : new IscsiConnectionParameters((iscsiEndpoints ?? new ChangeTrackingList<PureStorageIscsiEndpoint>()).ToList(), default), default);
         }
 
         /// <summary> ISCSI connection endpoint details. </summary>
         /// <param name="ip"> IP address of the endpoint. </param>
         /// <param name="port"> Port number of the endpoint. </param>
         /// <param name="iqn"> IQN (iSCSI Qualified Name) of the endpoint. </param>
-        /// <returns> A new <see cref="Models.IscsiEndpoint"/> instance for mocking. </returns>
-        public static IscsiEndpoint IscsiEndpoint(string ip = default, int port = default, string iqn = default)
+        /// <returns> A new <see cref="Models.PureStorageIscsiEndpoint"/> instance for mocking. </returns>
+        public static PureStorageIscsiEndpoint PureStorageIscsiEndpoint(string ip = default, int port = default, string iqn = default)
         {
-            return new IscsiEndpoint(ip, port, iqn, default);
+            return new PureStorageIscsiEndpoint(ip, port, iqn, default);
         }
 
         /// <summary> Volume group status information. </summary>
@@ -913,10 +913,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Request to overwrite all volumes in a volume group from a snapshot. </summary>
         /// <param name="sourceSnapshotResourceId"> Azure resource ID of the volume group snapshot to restore from. </param>
         /// <param name="sourceVolumeGroupResourceId"> Azure resource ID of the source volume group. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockVolumeGroupOverwriteRequestContent"/> instance for mocking. </returns>
-        public static PureStorageBlockVolumeGroupOverwriteRequestContent PureStorageBlockVolumeGroupOverwriteRequestContent(ResourceIdentifier sourceSnapshotResourceId = default, ResourceIdentifier sourceVolumeGroupResourceId = default)
+        /// <returns> A new <see cref="Models.PureStorageBlockVolumeGroupOverwriteContent"/> instance for mocking. </returns>
+        public static PureStorageBlockVolumeGroupOverwriteContent PureStorageBlockVolumeGroupOverwriteContent(ResourceIdentifier sourceSnapshotResourceId = default, ResourceIdentifier sourceVolumeGroupResourceId = default)
         {
-            return new PureStorageBlockVolumeGroupOverwriteRequestContent(sourceSnapshotResourceId, sourceVolumeGroupResourceId, default);
+            return new PureStorageBlockVolumeGroupOverwriteContent(sourceSnapshotResourceId, sourceVolumeGroupResourceId, default);
         }
 
         /// <summary> Azure Volume resource. </summary>
@@ -925,10 +925,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="PureStorageBlock.VolumeData"/> instance for mocking. </returns>
-        public static VolumeData VolumeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureVolumeProperties properties = default)
+        /// <returns> A new <see cref="PureStorageBlock.PureStorageVolumeData"/> instance for mocking. </returns>
+        public static PureStorageVolumeData PureStorageVolumeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureVolumeProperties properties = default)
         {
-            return new VolumeData(
+            return new PureStorageVolumeData(
                 id,
                 name,
                 resourceType,
@@ -979,21 +979,21 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> Soft-deletion (destroyed) state of a resource. </summary>
-        /// <param name="destroyed"> If false, the resource is active; if true, the resource has been destroyed. </param>
+        /// <param name="isDestroyed"> If false, the resource is active; if true, the resource has been destroyed. </param>
         /// <param name="destroyedOn"> Date and time at which the resource was destroyed, as an RFC 3339 timestamp. </param>
         /// <param name="previousName"> Name of the resource before it was destroyed. </param>
         /// <param name="eradicationOn"> Date at which the resource will be eradicated and impossible to recover, as an RFC 3339 timestamp. </param>
         /// <returns> A new <see cref="Models.DestroyedStateProperties"/> instance for mocking. </returns>
-        public static DestroyedStateProperties DestroyedStateProperties(bool destroyed = default, DateTimeOffset? destroyedOn = default, string previousName = default, DateTimeOffset? eradicationOn = default)
+        public static DestroyedStateProperties DestroyedStateProperties(bool isDestroyed = default, DateTimeOffset? destroyedOn = default, string previousName = default, DateTimeOffset? eradicationOn = default)
         {
-            return new DestroyedStateProperties(destroyed, destroyedOn, previousName, eradicationOn, default);
+            return new DestroyedStateProperties(isDestroyed, destroyedOn, previousName, eradicationOn, default);
         }
 
         /// <param name="volumeUpdateProvisionedSize"> Currently provisioned size of the volume, in bytes. </param>
-        /// <returns> A new <see cref="Models.VolumePatch"/> instance for mocking. </returns>
-        public static VolumePatch VolumePatch(long? volumeUpdateProvisionedSize = default)
+        /// <returns> A new <see cref="Models.PureStorageVolumePatch"/> instance for mocking. </returns>
+        public static PureStorageVolumePatch PureStorageVolumePatch(long? volumeUpdateProvisionedSize = default)
         {
-            return new VolumePatch(volumeUpdateProvisionedSize is null ? default : new VolumeUpdateProperties(volumeUpdateProvisionedSize, default), default);
+            return new PureStorageVolumePatch(volumeUpdateProvisionedSize is null ? default : new VolumeUpdateProperties(volumeUpdateProvisionedSize, default), default);
         }
 
         /// <summary> Request to overwrite a volume's content from another volume or a snapshot. </summary>
@@ -1002,10 +1002,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="sourceVolumeSnapshot"> Source volume group snapshot and volume snapshot name to restore from. Used when sourceType is 'snapshot'. </param>
         /// <param name="sourceSerialNumber"> Serial number of the source volume to overwrite from. Used when sourceType is 'serialNumber'. </param>
         /// <param name="sourceVolumeResourceId"> Azure resource ID of the source volume to clone from. Used when sourceType is 'volume'. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockVolumeOverwriteRequestContent"/> instance for mocking. </returns>
-        public static PureStorageBlockVolumeOverwriteRequestContent PureStorageBlockVolumeOverwriteRequestContent(VolumeSourceType sourceType = default, ResourceIdentifier sourceVolumeGroupResourceId = default, VolumeSnapshotSource sourceVolumeSnapshot = default, string sourceSerialNumber = default, ResourceIdentifier sourceVolumeResourceId = default)
+        /// <returns> A new <see cref="Models.PureStorageBlockVolumeOverwriteContent"/> instance for mocking. </returns>
+        public static PureStorageBlockVolumeOverwriteContent PureStorageBlockVolumeOverwriteContent(VolumeSourceType sourceType = default, ResourceIdentifier sourceVolumeGroupResourceId = default, VolumeSnapshotSource sourceVolumeSnapshot = default, string sourceSerialNumber = default, ResourceIdentifier sourceVolumeResourceId = default)
         {
-            return new PureStorageBlockVolumeOverwriteRequestContent(
+            return new PureStorageBlockVolumeOverwriteContent(
                 sourceType,
                 sourceVolumeGroupResourceId,
                 sourceVolumeSnapshot,
@@ -1055,10 +1055,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> SaaS guid for Activate SaaS Resource. </summary>
         /// <param name="saasGuid"> SaaS guid for Activate SaaS Resource. </param>
         /// <param name="publisherId"> Publisher Id for PureStorage resource. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockActivateSaaSRequestContent"/> instance for mocking. </returns>
-        public static PureStorageBlockActivateSaaSRequestContent PureStorageBlockActivateSaaSRequestContent(string saasGuid = default, string publisherId = default)
+        /// <returns> A new <see cref="Models.PureStorageBlockActivateSaaSContent"/> instance for mocking. </returns>
+        public static PureStorageBlockActivateSaaSContent PureStorageBlockActivateSaaSContent(Guid saasGuid = default, string publisherId = default)
         {
-            return new PureStorageBlockActivateSaaSRequestContent(saasGuid, publisherId, default);
+            return new PureStorageBlockActivateSaaSContent(saasGuid, publisherId, default);
         }
 
         /// <summary> Marketplace SaaS resource details. </summary>
@@ -1067,10 +1067,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="saasId"> Id of the Marketplace SaaS Resource. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockSaaSResourceDetailsResponseResult"/> instance for mocking. </returns>
-        public static PureStorageBlockSaaSResourceDetailsResponseResult PureStorageBlockSaaSResourceDetailsResponseResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string saasId = default)
+        /// <returns> A new <see cref="Models.PureStorageBlockSaaSResourceDetailsResult"/> instance for mocking. </returns>
+        public static PureStorageBlockSaaSResourceDetailsResult PureStorageBlockSaaSResourceDetailsResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string saasId = default)
         {
-            return new PureStorageBlockSaaSResourceDetailsResponseResult(
+            return new PureStorageBlockSaaSResourceDetailsResult(
                 id,
                 name,
                 resourceType,
@@ -1100,20 +1100,20 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Properties of a volume group snapshot. </summary>
         /// <param name="sourceSnapshotResourceId"> Azure resource ID of the source snapshot to recover from; omit for a new manual snapshot. </param>
         /// <param name="createdOn"> Date and time at which the snapshot was created, as an RFC 3339 timestamp. </param>
-        /// <param name="createdByPolicy"> Whether the snapshot was created by a protection policy. </param>
+        /// <param name="isCreatedByPolicy"> Whether the snapshot was created by a protection policy. </param>
         /// <param name="softDeletion"> Soft-deletion state of the snapshot. </param>
         /// <param name="space"> Storage space usage of the snapshot. </param>
         /// <param name="volumeSnapshots"> List of individual volume snapshots included in this volume group snapshot; populated on single-get, empty or omitted on list for performance. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <returns> A new <see cref="Models.VolumeGroupSnapshotProperties"/> instance for mocking. </returns>
-        public static VolumeGroupSnapshotProperties VolumeGroupSnapshotProperties(ResourceIdentifier sourceSnapshotResourceId = default, DateTimeOffset? createdOn = default, bool? createdByPolicy = default, DestroyedStateProperties softDeletion = default, PureStorageSpaceUsage space = default, IEnumerable<VolumeSnapshotInfo> volumeSnapshots = default, PureStorageProvisioningState? provisioningState = default)
+        public static VolumeGroupSnapshotProperties VolumeGroupSnapshotProperties(ResourceIdentifier sourceSnapshotResourceId = default, DateTimeOffset? createdOn = default, bool? isCreatedByPolicy = default, DestroyedStateProperties softDeletion = default, PureStorageSpaceUsage space = default, IEnumerable<VolumeSnapshotInfo> volumeSnapshots = default, PureStorageProvisioningState? provisioningState = default)
         {
             volumeSnapshots ??= new ChangeTrackingList<VolumeSnapshotInfo>();
 
             return new VolumeGroupSnapshotProperties(
                 sourceSnapshotResourceId,
                 createdOn,
-                createdByPolicy,
+                isCreatedByPolicy,
                 softDeletion,
                 space,
                 (volumeSnapshots ?? new ChangeTrackingList<VolumeSnapshotInfo>()).ToList(),
@@ -1134,25 +1134,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Request payload for listing volume group snapshots. </summary>
         /// <param name="filter"> OData filter expression (e.g. filter=substringof('sna', name) and space/unique gt 1000). </param>
-        /// <param name="orderby"> OData order-by expression (e.g. orderby=name asc). </param>
+        /// <param name="orderBy"> OData order-by expression (e.g. orderby=name asc). </param>
         /// <param name="top"> Maximum number of results to return per page. </param>
         /// <param name="skip"> Number of results to skip (page offset). </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockVolumeGroupSnapshotListRequestContent"/> instance for mocking. </returns>
-        public static PureStorageBlockVolumeGroupSnapshotListRequestContent PureStorageBlockVolumeGroupSnapshotListRequestContent(string filter = default, string @orderby = default, int? top = default, int? skip = default)
+        /// <returns> A new <see cref="Models.PureStorageBlockVolumeGroupSnapshotListContent"/> instance for mocking. </returns>
+        public static PureStorageBlockVolumeGroupSnapshotListContent PureStorageBlockVolumeGroupSnapshotListContent(string filter = default, string orderBy = default, int? top = default, int? skip = default)
         {
-            return new PureStorageBlockVolumeGroupSnapshotListRequestContent(filter, @orderby, top, skip, default);
-        }
-
-        /// <summary> List result for volume group snapshots returned by the listSnapshots POST action. </summary>
-        /// <param name="value"> Array of volume group snapshots. </param>
-        /// <param name="count"> Number of snapshots in this response page. </param>
-        /// <param name="totalCount"> Total number of snapshots. </param>
-        /// <returns> A new <see cref="Models.VolumeGroupSnapshotPostListResult"/> instance for mocking. </returns>
-        public static VolumeGroupSnapshotPostListResult VolumeGroupSnapshotPostListResult(IEnumerable<VolumeGroupSnapshotData> value = default, int? count = default, int? totalCount = default)
-        {
-            value ??= new ChangeTrackingList<VolumeGroupSnapshotData>();
-
-            return new VolumeGroupSnapshotPostListResult((value ?? new ChangeTrackingList<VolumeGroupSnapshotData>()).ToList(), count, totalCount, default);
+            return new PureStorageBlockVolumeGroupSnapshotListContent(filter, orderBy, top, skip, default);
         }
 
         /// <summary> Marketplace details. </summary>

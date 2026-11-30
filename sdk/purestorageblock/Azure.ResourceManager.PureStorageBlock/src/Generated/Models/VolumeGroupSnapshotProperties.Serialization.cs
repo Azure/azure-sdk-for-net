@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 writer.WritePropertyName("createdAt"u8);
                 writer.WriteStringValue(CreatedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedByPolicy))
+            if (options.Format != "W" && Optional.IsDefined(IsCreatedByPolicy))
             {
                 writer.WritePropertyName("createdByPolicy"u8);
-                writer.WriteBooleanValue(CreatedByPolicy.Value);
+                writer.WriteBooleanValue(IsCreatedByPolicy.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(SoftDeletion))
             {
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             ResourceIdentifier sourceSnapshotResourceId = default;
             DateTimeOffset? createdOn = default;
-            bool? createdByPolicy = default;
+            bool? isCreatedByPolicy = default;
             DestroyedStateProperties softDeletion = default;
             PureStorageSpaceUsage space = default;
             IReadOnlyList<VolumeSnapshotInfo> volumeSnapshots = default;
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    createdByPolicy = prop.Value.GetBoolean();
+                    isCreatedByPolicy = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("softDeletion"u8))
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new VolumeGroupSnapshotProperties(
                 sourceSnapshotResourceId,
                 createdOn,
-                createdByPolicy,
+                isCreatedByPolicy,
                 softDeletion,
                 space,
                 volumeSnapshots ?? new ChangeTrackingList<VolumeSnapshotInfo>(),

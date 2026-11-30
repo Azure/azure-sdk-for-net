@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             writer.WritePropertyName("endpoints"u8);
             writer.WriteStartArray();
-            foreach (IscsiEndpoint item in Endpoints)
+            foreach (PureStorageIscsiEndpoint item in Endpoints)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -128,16 +128,16 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            IList<IscsiEndpoint> endpoints = default;
+            IList<PureStorageIscsiEndpoint> endpoints = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("endpoints"u8))
                 {
-                    List<IscsiEndpoint> array = new List<IscsiEndpoint>();
+                    List<PureStorageIscsiEndpoint> array = new List<PureStorageIscsiEndpoint>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IscsiEndpoint.DeserializeIscsiEndpoint(item, options));
+                        array.Add(PureStorageIscsiEndpoint.DeserializePureStorageIscsiEndpoint(item, options));
                     }
                     endpoints = array;
                     continue;
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new IscsiConnectionParameters(endpoints ?? new ChangeTrackingList<IscsiEndpoint>(), additionalBinaryDataProperties);
+            return new IscsiConnectionParameters(endpoints ?? new ChangeTrackingList<PureStorageIscsiEndpoint>(), additionalBinaryDataProperties);
         }
     }
 }

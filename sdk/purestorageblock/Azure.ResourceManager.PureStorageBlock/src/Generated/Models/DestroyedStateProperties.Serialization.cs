@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             if (options.Format != "W")
             {
                 writer.WritePropertyName("destroyed"u8);
-                writer.WriteBooleanValue(Destroyed);
+                writer.WriteBooleanValue(IsDestroyed);
             }
             if (options.Format != "W" && Optional.IsDefined(DestroyedOn))
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            bool destroyed = default;
+            bool isDestroyed = default;
             DateTimeOffset? destroyedOn = default;
             string previousName = default;
             DateTimeOffset? eradicationOn = default;
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 if (prop.NameEquals("destroyed"u8))
                 {
-                    destroyed = prop.Value.GetBoolean();
+                    isDestroyed = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("destroyedAt"u8))
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DestroyedStateProperties(destroyed, destroyedOn, previousName, eradicationOn, additionalBinaryDataProperties);
+            return new DestroyedStateProperties(isDestroyed, destroyedOn, previousName, eradicationOn, additionalBinaryDataProperties);
         }
     }
 }

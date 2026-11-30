@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (VolumeData item in Value)
+            foreach (PureStorageVolumeData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            IList<VolumeData> value = default;
+            IList<PureStorageVolumeData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<VolumeData> array = new List<VolumeData>();
+                    List<PureStorageVolumeData> array = new List<PureStorageVolumeData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VolumeData.DeserializeVolumeData(item, options));
+                        array.Add(PureStorageVolumeData.DeserializePureStorageVolumeData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VolumeListResult(value ?? new ChangeTrackingList<VolumeData>(), nextLink, additionalBinaryDataProperties);
+            return new VolumeListResult(value ?? new ChangeTrackingList<PureStorageVolumeData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

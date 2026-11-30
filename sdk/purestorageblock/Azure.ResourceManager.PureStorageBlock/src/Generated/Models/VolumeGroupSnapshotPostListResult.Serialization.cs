@@ -14,8 +14,7 @@ using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> List result for volume group snapshots returned by the listSnapshots POST action. </summary>
-    public partial class VolumeGroupSnapshotPostListResult : IJsonModel<VolumeGroupSnapshotPostListResult>
+    internal partial class VolumeGroupSnapshotPostListResult : IJsonModel<VolumeGroupSnapshotPostListResult>
     {
         /// <summary> Initializes a new instance of <see cref="VolumeGroupSnapshotPostListResult"/> for deserialization. </summary>
         internal VolumeGroupSnapshotPostListResult()

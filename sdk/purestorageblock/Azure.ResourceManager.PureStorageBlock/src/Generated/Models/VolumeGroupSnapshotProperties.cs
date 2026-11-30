@@ -27,17 +27,17 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Initializes a new instance of <see cref="VolumeGroupSnapshotProperties"/>. </summary>
         /// <param name="sourceSnapshotResourceId"> Azure resource ID of the source snapshot to recover from; omit for a new manual snapshot. </param>
         /// <param name="createdOn"> Date and time at which the snapshot was created, as an RFC 3339 timestamp. </param>
-        /// <param name="createdByPolicy"> Whether the snapshot was created by a protection policy. </param>
+        /// <param name="isCreatedByPolicy"> Whether the snapshot was created by a protection policy. </param>
         /// <param name="softDeletion"> Soft-deletion state of the snapshot. </param>
         /// <param name="space"> Storage space usage of the snapshot. </param>
         /// <param name="volumeSnapshots"> List of individual volume snapshots included in this volume group snapshot; populated on single-get, empty or omitted on list for performance. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VolumeGroupSnapshotProperties(ResourceIdentifier sourceSnapshotResourceId, DateTimeOffset? createdOn, bool? createdByPolicy, DestroyedStateProperties softDeletion, PureStorageSpaceUsage space, IReadOnlyList<VolumeSnapshotInfo> volumeSnapshots, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VolumeGroupSnapshotProperties(ResourceIdentifier sourceSnapshotResourceId, DateTimeOffset? createdOn, bool? isCreatedByPolicy, DestroyedStateProperties softDeletion, PureStorageSpaceUsage space, IReadOnlyList<VolumeSnapshotInfo> volumeSnapshots, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceSnapshotResourceId = sourceSnapshotResourceId;
             CreatedOn = createdOn;
-            CreatedByPolicy = createdByPolicy;
+            IsCreatedByPolicy = isCreatedByPolicy;
             SoftDeletion = softDeletion;
             Space = space;
             VolumeSnapshots = volumeSnapshots;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public DateTimeOffset? CreatedOn { get; }
 
         /// <summary> Whether the snapshot was created by a protection policy. </summary>
-        public bool? CreatedByPolicy { get; }
+        public bool? IsCreatedByPolicy { get; }
 
         /// <summary> Soft-deletion state of the snapshot. </summary>
         public DestroyedStateProperties SoftDeletion { get; }

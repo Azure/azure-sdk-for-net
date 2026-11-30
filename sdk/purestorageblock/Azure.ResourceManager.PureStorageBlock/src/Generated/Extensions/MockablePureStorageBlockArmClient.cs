@@ -82,12 +82,12 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
             return new VolumeGroupResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="VolumeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PureStorageVolumeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="VolumeResource"/> object. </returns>
-        public virtual VolumeResource GetVolumeResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PureStorageVolumeResource"/> object. </returns>
+        public virtual PureStorageVolumeResource GetPureStorageVolumeResource(ResourceIdentifier id)
         {
-            return new VolumeResource(Client, id);
+            return new PureStorageVolumeResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="RecoverableVolumeGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>

@@ -165,21 +165,21 @@ namespace Azure.ResourceManager.PureStorageBlock
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="VolumeResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="PureStorageVolumeResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockArmClient.GetVolumeResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockArmClient.GetPureStorageVolumeResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="VolumeResource"/> object. </returns>
-        public static VolumeResource GetVolumeResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PureStorageVolumeResource"/> object. </returns>
+        public static PureStorageVolumeResource GetPureStorageVolumeResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockablePureStorageBlockArmClient(client).GetVolumeResource(id);
+            return GetMockablePureStorageBlockArmClient(client).GetPureStorageVolumeResource(id);
         }
 
         /// <summary>
@@ -404,7 +404,7 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// Activate the SaaS resource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockSubscriptionResource.ActivateResourceAsync(WaitUntil, PureStorageBlockActivateSaaSRequestContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockSubscriptionResource.ActivatePureStorageSaaSResourceAsync(WaitUntil, PureStorageBlockActivateSaaSContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -412,18 +412,18 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<ArmOperation<PureStorageBlockSaaSResourceDetailsResponseResult>> ActivateResourceAsync(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, PureStorageBlockActivateSaaSRequestContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<PureStorageBlockSaaSResourceDetailsResult>> ActivatePureStorageSaaSResourceAsync(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, PureStorageBlockActivateSaaSContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockablePureStorageBlockSubscriptionResource(subscriptionResource).ActivateResourceAsync(waitUntil, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockablePureStorageBlockSubscriptionResource(subscriptionResource).ActivatePureStorageSaaSResourceAsync(waitUntil, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Activate the SaaS resource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockSubscriptionResource.ActivateResource(WaitUntil, PureStorageBlockActivateSaaSRequestContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePureStorageBlockSubscriptionResource.ActivatePureStorageSaaSResource(WaitUntil, PureStorageBlockActivateSaaSContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -431,11 +431,11 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static ArmOperation<PureStorageBlockSaaSResourceDetailsResponseResult> ActivateResource(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, PureStorageBlockActivateSaaSRequestContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<PureStorageBlockSaaSResourceDetailsResult> ActivatePureStorageSaaSResource(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, PureStorageBlockActivateSaaSContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockablePureStorageBlockSubscriptionResource(subscriptionResource).ActivateResource(waitUntil, content, cancellationToken);
+            return GetMockablePureStorageBlockSubscriptionResource(subscriptionResource).ActivatePureStorageSaaSResource(waitUntil, content, cancellationToken);
         }
     }
 }
