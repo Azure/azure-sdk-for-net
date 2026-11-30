@@ -11,42 +11,44 @@ namespace Azure.ResourceManager.Quota.Tests.Tests
     public class GroupQuotaSubscriptionCompatibilityTests
     {
         [Test]
-        public async Task LegacyAccessorsForwardToGeneratedAccessors()
+        public async Task GeneratedAccessorsForwardToSubscriptionCollection()
         {
             var parent = new MockGroupQuotaEntityResource();
             using var cancellation = new CancellationTokenSource();
 
-            Assert.AreSame(parent.Collection, parent.GetGroupQuotaSubscriptions());
-            Assert.AreSame(parent.Resource, parent.GetGroupQuotaSubscription("sync", cancellation.Token).Value);
-            Assert.AreEqual("sync", parent.SubscriptionId);
-            Assert.AreEqual(cancellation.Token, parent.CancellationToken);
+            Assert.AreSame(parent.Collection.Resource, parent.GetGroupQuotaSubscription("sync", cancellation.Token).Value);
+            Assert.AreEqual("sync", parent.Collection.SubscriptionId);
+            Assert.AreEqual(cancellation.Token, parent.Collection.CancellationToken);
 
-            Assert.AreSame(parent.Resource, (await parent.GetGroupQuotaSubscriptionAsync("async", cancellation.Token)).Value);
-            Assert.AreEqual("async", parent.SubscriptionId);
-            Assert.AreEqual(cancellation.Token, parent.CancellationToken);
+            Assert.AreSame(parent.Collection.Resource, (await parent.GetGroupQuotaSubscriptionAsync("async", cancellation.Token)).Value);
+            Assert.AreEqual("async", parent.Collection.SubscriptionId);
+            Assert.AreEqual(cancellation.Token, parent.Collection.CancellationToken);
         }
 
         private class MockGroupQuotaEntityResource : GroupQuotaEntityResource
         {
-            public GroupQuotaSubscriptionCollection Collection { get; } = new MockGroupQuotaSubscriptionCollection();
+            public MockGroupQuotaSubscriptionCollection Collection { get; } = new MockGroupQuotaSubscriptionCollection();
+
+            public override GroupQuotaSubscriptionCollection GetGroupQuotaSubscriptions() => Collection;
+        }
+
+        private class MockGroupQuotaSubscriptionCollection : GroupQuotaSubscriptionCollection
+        {
             public GroupQuotaSubscriptionResource Resource { get; } = new MockGroupQuotaSubscriptionResource();
             public string SubscriptionId { get; private set; }
             public CancellationToken CancellationToken { get; private set; }
 
-            public override GroupQuotaSubscriptionCollection GetManagementGroupGroupQuotaSubscriptionIds() => Collection;
-
-            public override Response<GroupQuotaSubscriptionResource> GetManagementGroupGroupQuotaSubscriptionId(string subscriptionId, CancellationToken cancellationToken = default)
+            public override Response<GroupQuotaSubscriptionResource> Get(string subscriptionId, CancellationToken cancellationToken = default)
             {
                 SubscriptionId = subscriptionId;
                 CancellationToken = cancellationToken;
                 return Response.FromValue(Resource, new MockResponse(200));
             }
 
-            public override Task<Response<GroupQuotaSubscriptionResource>> GetManagementGroupGroupQuotaSubscriptionIdAsync(string subscriptionId, CancellationToken cancellationToken = default)
-                => Task.FromResult(GetManagementGroupGroupQuotaSubscriptionId(subscriptionId, cancellationToken));
+            public override Task<Response<GroupQuotaSubscriptionResource>> GetAsync(string subscriptionId, CancellationToken cancellationToken = default)
+                => Task.FromResult(Get(subscriptionId, cancellationToken));
         }
 
-        private class MockGroupQuotaSubscriptionCollection : GroupQuotaSubscriptionCollection { }
         private class MockGroupQuotaSubscriptionResource : GroupQuotaSubscriptionResource { }
     }
 }

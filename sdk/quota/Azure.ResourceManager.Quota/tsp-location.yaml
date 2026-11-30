@@ -1,5 +1,5 @@
 directory: specification/quota/resource-manager/Microsoft.Quota/Quota
-commit: b3dfec7cab34e5ee00ae2b8dad75935bd1b191bf
+commit: a9fe2e60a306ffbca3288d7b1f95db6d833e5407
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
