@@ -1,6 +1,6 @@
-directory: specification/postgresql/DBforPostgreSQL.Management
-commit: 3abb3c21c7111b188b168de72dd2bb8d6a9a66fe
+directory: specification/postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql
+commit: 8f97d913a85533c619238d7c026423080d8df428
 repo: Azure/azure-rest-api-specs
-additionalDirectories:
+additionalDirectories: 
 
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
