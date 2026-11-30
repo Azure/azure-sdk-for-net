@@ -318,7 +318,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<ArmOperation<DownloadUri>> DownloadUriAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ContainerAppsAssessmentReportDownloadResult>> DownloadUriAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _containerAppsAssessmentOperationsClientDiagnostics.CreateScope("ContainerAppsAssessmentResource.DownloadUri");
             scope.Start();
@@ -330,8 +330,8 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
                 };
                 HttpMessage message = _containerAppsAssessmentOperationsRestClient.CreateDownloadUrlRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ContainerAppsAssessmentsArmOperation<DownloadUri> operation = new ContainerAppsAssessmentsArmOperation<DownloadUri>(
-                    new DownloadUriOperationSource(),
+                ContainerAppsAssessmentsArmOperation<ContainerAppsAssessmentReportDownloadResult> operation = new ContainerAppsAssessmentsArmOperation<ContainerAppsAssessmentReportDownloadResult>(
+                    new ContainerAppsAssessmentReportDownloadResultOperationSource(),
                     _containerAppsAssessmentOperationsClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -373,7 +373,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual ArmOperation<DownloadUri> DownloadUri(WaitUntil waitUntil, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ContainerAppsAssessmentReportDownloadResult> DownloadUri(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _containerAppsAssessmentOperationsClientDiagnostics.CreateScope("ContainerAppsAssessmentResource.DownloadUri");
             scope.Start();
@@ -385,8 +385,8 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
                 };
                 HttpMessage message = _containerAppsAssessmentOperationsRestClient.CreateDownloadUrlRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ContainerAppsAssessmentsArmOperation<DownloadUri> operation = new ContainerAppsAssessmentsArmOperation<DownloadUri>(
-                    new DownloadUriOperationSource(),
+                ContainerAppsAssessmentsArmOperation<ContainerAppsAssessmentReportDownloadResult> operation = new ContainerAppsAssessmentsArmOperation<ContainerAppsAssessmentReportDownloadResult>(
+                    new ContainerAppsAssessmentReportDownloadResultOperationSource(),
                     _containerAppsAssessmentOperationsClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -428,7 +428,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ContainerAppsCostDetail"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ContainerAppsCostDetail> GetByParentAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ContainerAppsCostDetail> GetContainerAppsCostDetailsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ContainerAppsAssessmentResource.GetByParent");
+                "ContainerAppsAssessmentResource.GetContainerAppsCostDetails");
         }
 
         /// <summary>
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ContainerAppsCostDetail"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ContainerAppsCostDetail> GetByParent(CancellationToken cancellationToken = default)
+        public virtual Pageable<ContainerAppsCostDetail> GetContainerAppsCostDetails(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -480,7 +480,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ContainerAppsAssessmentResource.GetByParent");
+                "ContainerAppsAssessmentResource.GetContainerAppsCostDetails");
         }
 
         /// <summary>

@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Unknown. Indicates Missing Data. </summary>
         private const string UnknownValue = "Unknown";
         /// <summary> ASP.NET Web App. </summary>
-        private const string IISValue = "IIS";
+        private const string IisValue = "IIS";
         /// <summary> Java Web App. </summary>
         private const string TomcatValue = "Tomcat";
 
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public static WebServerType Unknown { get; } = new WebServerType(UnknownValue);
 
         /// <summary> ASP.NET Web App. </summary>
-        public static WebServerType IIS { get; } = new WebServerType(IISValue);
+        public static WebServerType Iis { get; } = new WebServerType(IisValue);
 
         /// <summary> Java Web App. </summary>
         public static WebServerType Tomcat { get; } = new WebServerType(TomcatValue);

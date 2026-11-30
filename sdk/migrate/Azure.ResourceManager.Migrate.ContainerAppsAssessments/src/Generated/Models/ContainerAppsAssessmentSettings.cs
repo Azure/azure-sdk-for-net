@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 {
@@ -34,21 +35,21 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// </param>
         /// <param name="discountPercentage"> Custom discount percentage. </param>
         /// <param name="sizingCriterion"> Assessment sizing criterion. </param>
-        /// <param name="performanceData"> Gets or sets the performance data. </param>
+        /// <param name="performanceConfiguration"> Gets or sets the performance data. </param>
         /// <param name="savingsSettings"> Gets or sets the savings settings. </param>
         /// <param name="billingSettings"> Gets or sets the billing settings. </param>
         /// <param name="environmentType"> Gets or sets user configurable setting to display the environment type. </param>
         /// <param name="sku"> Gets or sets the workload profile SKU. </param>
         /// <param name="workloadProfileType"> Gets or sets the workload profile type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentSettings(string azureLocation, AzureCurrency? currency, float? scalingFactor, float? discountPercentage, AssessmentSizingCriterion? sizingCriterion, PerformanceData performanceData, SavingsSettings savingsSettings, BillingSettings billingSettings, EnvironmentType? environmentType, ContainerAppsWorkloadProfileSku sku, ContainerAppsWorkloadProfileType workloadProfileType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentSettings(AzureLocation? azureLocation, AzureCurrency? currency, float? scalingFactor, float? discountPercentage, AssessmentSizingCriterion? sizingCriterion, ContainerAppsAssessmentPerformanceConfiguration performanceConfiguration, ContainerAppsAssessmentSavingsSettings savingsSettings, ContainerAppsAssessmentBillingSettings billingSettings, ContainerAppsAssessmentEnvironmentType? environmentType, ContainerAppsWorkloadProfileSku sku, ContainerAppsWorkloadProfileType workloadProfileType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AzureLocation = azureLocation;
             Currency = currency;
             ScalingFactor = scalingFactor;
             DiscountPercentage = discountPercentage;
             SizingCriterion = sizingCriterion;
-            PerformanceData = performanceData;
+            PerformanceConfiguration = performanceConfiguration;
             SavingsSettings = savingsSettings;
             BillingSettings = billingSettings;
             EnvironmentType = environmentType;
@@ -58,7 +59,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> Azure Location or Azure region where to which the machines will be migrated. </summary>
-        public string AzureLocation { get; set; }
+        public AzureLocation? AzureLocation { get; set; }
 
         /// <summary> Currency in which prices should be reported. </summary>
         public AzureCurrency? Currency { get; set; }
@@ -76,16 +77,16 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public AssessmentSizingCriterion? SizingCriterion { get; set; }
 
         /// <summary> Gets or sets the performance data. </summary>
-        public PerformanceData PerformanceData { get; set; }
+        public ContainerAppsAssessmentPerformanceConfiguration PerformanceConfiguration { get; set; }
 
         /// <summary> Gets or sets the savings settings. </summary>
-        public SavingsSettings SavingsSettings { get; set; }
+        public ContainerAppsAssessmentSavingsSettings SavingsSettings { get; set; }
 
         /// <summary> Gets or sets the billing settings. </summary>
-        public BillingSettings BillingSettings { get; set; }
+        public ContainerAppsAssessmentBillingSettings BillingSettings { get; set; }
 
         /// <summary> Gets or sets user configurable setting to display the environment type. </summary>
-        public EnvironmentType? EnvironmentType { get; set; }
+        public ContainerAppsAssessmentEnvironmentType? EnvironmentType { get; set; }
 
         /// <summary> Gets or sets the workload profile SKU. </summary>
         public ContainerAppsWorkloadProfileSku Sku { get; set; }

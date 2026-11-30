@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("linkages"u8);
                 writer.WriteStartArray();
-                foreach (Linkages item in Linkages)
+                foreach (ContainerAppsAssessmentLinkage item in Linkages)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("recommendations"u8);
                 writer.WriteStartArray();
-                foreach (RecommendationsMigrationIssuesMigrationSuitabilitySkus item in Recommendations)
+                foreach (ContainerAppsAssessmentRecommendation item in Recommendations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -151,9 +151,9 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 return null;
             }
             MigrateWorkloadType? workloadType = default;
-            IReadOnlyList<Linkages> linkages = default;
-            IReadOnlyList<RecommendationsMigrationIssuesMigrationSuitabilitySkus> recommendations = default;
-            RecommendationResult recommendationResult = default;
+            IReadOnlyList<ContainerAppsAssessmentLinkage> linkages = default;
+            IReadOnlyList<ContainerAppsAssessmentRecommendation> recommendations = default;
+            ContainerAppsAssessmentRecommendationResult recommendationResult = default;
             WebServerType webAppType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -173,10 +173,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<Linkages> array = new List<Linkages>();
+                    List<ContainerAppsAssessmentLinkage> array = new List<ContainerAppsAssessmentLinkage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Models.Linkages.DeserializeLinkages(item, options));
+                        array.Add(ContainerAppsAssessmentLinkage.DeserializeContainerAppsAssessmentLinkage(item, options));
                     }
                     linkages = array;
                     continue;
@@ -187,17 +187,17 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<RecommendationsMigrationIssuesMigrationSuitabilitySkus> array = new List<RecommendationsMigrationIssuesMigrationSuitabilitySkus>();
+                    List<ContainerAppsAssessmentRecommendation> array = new List<ContainerAppsAssessmentRecommendation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RecommendationsMigrationIssuesMigrationSuitabilitySkus.DeserializeRecommendationsMigrationIssuesMigrationSuitabilitySkus(item, options));
+                        array.Add(ContainerAppsAssessmentRecommendation.DeserializeContainerAppsAssessmentRecommendation(item, options));
                     }
                     recommendations = array;
                     continue;
                 }
                 if (prop.NameEquals("recommendationResult"u8))
                 {
-                    recommendationResult = RecommendationResult.DeserializeRecommendationResult(prop.Value, options);
+                    recommendationResult = ContainerAppsAssessmentRecommendationResult.DeserializeContainerAppsAssessmentRecommendationResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("webAppType"u8))
@@ -212,8 +212,8 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             }
             return new AssessedWebApplicationProperties(
                 workloadType,
-                linkages ?? new ChangeTrackingList<Linkages>(),
-                recommendations ?? new ChangeTrackingList<RecommendationsMigrationIssuesMigrationSuitabilitySkus>(),
+                linkages ?? new ChangeTrackingList<ContainerAppsAssessmentLinkage>(),
+                recommendations ?? new ChangeTrackingList<ContainerAppsAssessmentRecommendation>(),
                 recommendationResult,
                 webAppType,
                 additionalBinaryDataProperties);

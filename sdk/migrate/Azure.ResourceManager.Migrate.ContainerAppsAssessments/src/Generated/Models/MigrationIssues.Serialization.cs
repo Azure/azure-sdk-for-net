@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("moreInformation"u8);
                 writer.WriteStartArray();
-                foreach (MoreInformation item in MoreInformation)
+                foreach (ContainerAppsAssessmentInformationLink item in MoreInformation)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             string issueDescription = default;
             string possibleCause = default;
             IReadOnlyList<string> recommendedActions = default;
-            IReadOnlyList<MoreInformation> moreInformation = default;
+            IReadOnlyList<ContainerAppsAssessmentInformationLink> moreInformation = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -221,10 +221,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<MoreInformation> array = new List<MoreInformation>();
+                    List<ContainerAppsAssessmentInformationLink> array = new List<ContainerAppsAssessmentInformationLink>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Models.MoreInformation.DeserializeMoreInformation(item, options));
+                        array.Add(ContainerAppsAssessmentInformationLink.DeserializeContainerAppsAssessmentInformationLink(item, options));
                     }
                     moreInformation = array;
                     continue;
@@ -240,7 +240,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 issueDescription,
                 possibleCause,
                 recommendedActions ?? new ChangeTrackingList<string>(),
-                moreInformation ?? new ChangeTrackingList<MoreInformation>(),
+                moreInformation ?? new ChangeTrackingList<ContainerAppsAssessmentInformationLink>(),
                 additionalBinaryDataProperties);
         }
     }

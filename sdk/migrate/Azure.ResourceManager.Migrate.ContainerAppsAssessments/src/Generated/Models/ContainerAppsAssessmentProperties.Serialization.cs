@@ -136,8 +136,8 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            ProvisioningState? provisioningState = default;
-            Scope scope = default;
+            ContainerAppsAssessmentProvisioningState? provisioningState = default;
+            ContainerAppsAssessmentScope scope = default;
             ContainerAppsAssessmentSettings settings = default;
             AssessmentDetails details = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    provisioningState = new ProvisioningState(prop.Value.GetString());
+                    provisioningState = new ContainerAppsAssessmentProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("scope"u8))
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    scope = Scope.DeserializeScope(prop.Value, options);
+                    scope = ContainerAppsAssessmentScope.DeserializeContainerAppsAssessmentScope(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("settings"u8))

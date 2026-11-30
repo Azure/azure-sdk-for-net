@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>The Azure.ResourceManager.Migrate.ContainerAppsAssessments client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.</Description>
-    <AssemblyTitle>SDK Code Generation Azure.ResourceManager.Migrate.ContainerAppsAssessments</AssemblyTitle>
+    <Description>Azure Migrate management client library for assessing web applications for migration to Azure Container Apps, including assessment configuration, recommendations, and cost estimates.</Description>
+    <AssemblyTitle>Azure Migrate Container Apps Assessments management client library</AssemblyTitle>
     <Version>1.0.0-beta.1</Version>
     <PackageTags>Azure.ResourceManager.Migrate.ContainerAppsAssessments</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.ContainerAppsAssessments;
 
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
@@ -77,7 +78,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             if (options.Format != "W" && Optional.IsDefined(Region))
             {
                 writer.WritePropertyName("region"u8);
-                writer.WriteStringValue(Region);
+                writer.WriteStringValue(Region.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(WorkloadProfileType))
             {
@@ -171,7 +172,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            string region = default;
+            AzureLocation? region = default;
             ContainerAppsWorkloadProfileType? workloadProfileType = default;
             double? cores = default;
             double? memoryInGib = default;
@@ -186,7 +187,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 if (prop.NameEquals("region"u8))
                 {
-                    region = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    region = new AzureLocation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("workloadProfileType"u8))

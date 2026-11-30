@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="AssessedWebApplicationProperties"/>. </summary>
         /// <param name="recommendationResult"> Recommendation Result of assessed webapp. </param>
         /// <param name="webAppType"> Type of assessed webapp. </param>
-        internal AssessedWebApplicationProperties(RecommendationResult recommendationResult, WebServerType webAppType)
+        internal AssessedWebApplicationProperties(ContainerAppsAssessmentRecommendationResult recommendationResult, WebServerType webAppType)
         {
-            Linkages = new ChangeTrackingList<Linkages>();
-            Recommendations = new ChangeTrackingList<RecommendationsMigrationIssuesMigrationSuitabilitySkus>();
+            Linkages = new ChangeTrackingList<ContainerAppsAssessmentLinkage>();
+            Recommendations = new ChangeTrackingList<ContainerAppsAssessmentRecommendation>();
             RecommendationResult = recommendationResult;
             WebAppType = webAppType;
         }
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="recommendationResult"> Recommendation Result of assessed webapp. </param>
         /// <param name="webAppType"> Type of assessed webapp. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AssessedWebApplicationProperties(MigrateWorkloadType? workloadType, IReadOnlyList<Linkages> linkages, IReadOnlyList<RecommendationsMigrationIssuesMigrationSuitabilitySkus> recommendations, RecommendationResult recommendationResult, WebServerType webAppType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AssessedWebApplicationProperties(MigrateWorkloadType? workloadType, IReadOnlyList<ContainerAppsAssessmentLinkage> linkages, IReadOnlyList<ContainerAppsAssessmentRecommendation> recommendations, ContainerAppsAssessmentRecommendationResult recommendationResult, WebServerType webAppType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadType = workloadType;
             Linkages = linkages;
@@ -49,13 +49,13 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public MigrateWorkloadType? WorkloadType { get; }
 
         /// <summary> The linkages list. </summary>
-        public IReadOnlyList<Linkages> Linkages { get; }
+        public IReadOnlyList<ContainerAppsAssessmentLinkage> Linkages { get; }
 
         /// <summary> The recommendation list. </summary>
-        public IReadOnlyList<RecommendationsMigrationIssuesMigrationSuitabilitySkus> Recommendations { get; }
+        public IReadOnlyList<ContainerAppsAssessmentRecommendation> Recommendations { get; }
 
         /// <summary> Recommendation Result of assessed webapp. </summary>
-        public RecommendationResult RecommendationResult { get; }
+        public ContainerAppsAssessmentRecommendationResult RecommendationResult { get; }
 
         /// <summary> Type of assessed webapp. </summary>
         public WebServerType WebAppType { get; }

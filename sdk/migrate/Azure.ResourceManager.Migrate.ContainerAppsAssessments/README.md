@@ -1,6 +1,6 @@
-# Azure.ResourceManager.Migrate.ContainerAppsAssessments management client library for .NET
+# Azure Migrate Container Apps Assessments management client library for .NET
 
-This library supports managing Microsoft Azure resources.
+This library manages Azure Migrate assessments for migrating web applications to Azure Container Apps. Use it to configure and run assessments, review workload and managed-environment recommendations, and retrieve cost estimates and assessment reports.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 

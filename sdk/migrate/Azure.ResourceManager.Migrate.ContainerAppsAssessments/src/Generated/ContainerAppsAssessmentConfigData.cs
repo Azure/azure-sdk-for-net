@@ -39,14 +39,5 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
 
         /// <summary> The resource-specific properties for this resource. </summary>
         internal ContainerAppsAssessmentOptionsProperties Properties { get; }
-
-        /// <summary> Gets the mapping of Assessment Options in graph representation. </summary>
-        public IReadOnlyDictionary<string, ContainerAppsAssessmentOptionsOutboundEdgeGroup> ContainerAppsAssessmentOptionsEdges
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Edges;
-            }
-        }
     }
 }

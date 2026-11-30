@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.ContainerAppsAssessments;
 
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
@@ -156,7 +157,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            string containerAppId = default;
+            ResourceIdentifier containerAppId = default;
             string containerAppName = default;
             string environmentName = default;
             ContainerAppsWorkloadProfileType? workloadProfileType = default;
@@ -169,7 +170,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 if (prop.NameEquals("containerAppId"u8))
                 {
-                    containerAppId = prop.Value.GetString();
+                    containerAppId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("containerAppName"u8))

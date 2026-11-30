@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
 {
@@ -31,7 +32,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="memoryInGib"> Gets memory in GiB allocated to the container app. </param>
         /// <param name="monthlyCost"> Gets monthly cost. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerApp(string containerAppId, string containerAppName, string environmentName, ContainerAppsWorkloadProfileType? workloadProfileType, ContainerAppsWorkloadProfileSku? sku, double? cores, double? memoryInGib, double? monthlyCost, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerApp(ResourceIdentifier containerAppId, string containerAppName, string environmentName, ContainerAppsWorkloadProfileType? workloadProfileType, ContainerAppsWorkloadProfileSku? sku, double? cores, double? memoryInGib, double? monthlyCost, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ContainerAppId = containerAppId;
             ContainerAppName = containerAppName;
@@ -45,7 +46,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> Gets the Azure resource ID of the referenced container app. </summary>
-        public string ContainerAppId { get; }
+        public ResourceIdentifier ContainerAppId { get; }
 
         /// <summary> Gets the name of the referenced container app. </summary>
         public string ContainerAppName { get; }

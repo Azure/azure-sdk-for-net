@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="settings"> Gets or sets the settings for the assessment. </param>
         /// <param name="details"> Gets or sets the details of the assessment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsAssessmentProperties(ProvisioningState? provisioningState, Scope scope, ContainerAppsAssessmentSettings settings, AssessmentDetails details, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsAssessmentProperties(ContainerAppsAssessmentProvisioningState? provisioningState, ContainerAppsAssessmentScope scope, ContainerAppsAssessmentSettings settings, AssessmentDetails details, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Scope = scope;
@@ -37,10 +37,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> The status of the last operation. </summary>
-        public ProvisioningState? ProvisioningState { get; }
+        public ContainerAppsAssessmentProvisioningState? ProvisioningState { get; }
 
         /// <summary> Gets or sets the scope of assessment. </summary>
-        public Scope Scope { get; set; }
+        public ContainerAppsAssessmentScope Scope { get; set; }
 
         /// <summary> Gets or sets the settings for the assessment. </summary>
         public ContainerAppsAssessmentSettings Settings { get; set; }

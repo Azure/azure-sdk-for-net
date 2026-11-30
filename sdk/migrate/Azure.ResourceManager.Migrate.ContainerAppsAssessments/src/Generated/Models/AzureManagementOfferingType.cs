@@ -18,11 +18,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> No - Azure management Offering type. </summary>
         private const string NoValue = "No";
         /// <summary> SCOMMI - Azure management Offering type. </summary>
-        private const string SCOMMIValue = "SCOMMI";
+        private const string ScomManagedInstanceValue = "SCOMMI";
         /// <summary> AzMon - Azure management Offering type. </summary>
-        private const string AzMonValue = "AzMon";
+        private const string AzureMonitorValue = "AzMon";
         /// <summary> AUM - Azure management Offering type. </summary>
-        private const string AUMValue = "AUM";
+        private const string AzureUpdateManagerValue = "AUM";
         /// <summary> AzureBackup - Azure management Offering type. </summary>
         private const string AzureBackupValue = "AzureBackup";
 
@@ -40,13 +40,13 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public static AzureManagementOfferingType No { get; } = new AzureManagementOfferingType(NoValue);
 
         /// <summary> SCOMMI - Azure management Offering type. </summary>
-        public static AzureManagementOfferingType SCOMMI { get; } = new AzureManagementOfferingType(SCOMMIValue);
+        public static AzureManagementOfferingType ScomManagedInstance { get; } = new AzureManagementOfferingType(ScomManagedInstanceValue);
 
         /// <summary> AzMon - Azure management Offering type. </summary>
-        public static AzureManagementOfferingType AzMon { get; } = new AzureManagementOfferingType(AzMonValue);
+        public static AzureManagementOfferingType AzureMonitor { get; } = new AzureManagementOfferingType(AzureMonitorValue);
 
         /// <summary> AUM - Azure management Offering type. </summary>
-        public static AzureManagementOfferingType AUM { get; } = new AzureManagementOfferingType(AUMValue);
+        public static AzureManagementOfferingType AzureUpdateManager { get; } = new AzureManagementOfferingType(AzureUpdateManagerValue);
 
         /// <summary> AzureBackup - Azure management Offering type. </summary>
         public static AzureManagementOfferingType AzureBackup { get; } = new AzureManagementOfferingType(AzureBackupValue);

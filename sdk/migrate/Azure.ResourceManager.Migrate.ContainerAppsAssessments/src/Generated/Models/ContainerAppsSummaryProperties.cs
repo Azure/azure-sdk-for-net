@@ -20,11 +20,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="ContainerAppsSummaryProperties"/>. </summary>
         internal ContainerAppsSummaryProperties()
         {
-            Sources = new ChangeTrackingList<SourceDetails>();
-            Targets = new ChangeTrackingList<TargetDetails>();
-            TargetSourceMapping = new ChangeTrackingList<TargetSourcePair>();
-            CostComponents = new ChangeTrackingList<CostDetailsCommon>();
-            SavingsComponents = new ChangeTrackingList<SavingsDetailsCommon>();
+            Sources = new ChangeTrackingList<ContainerAppsAssessmentSourceDetails>();
+            Targets = new ChangeTrackingList<ContainerAppsAssessmentTargetDetails>();
+            TargetSourceMapping = new ChangeTrackingList<ContainerAppsAssessmentTargetSourceMapping>();
+            CostComponents = new ChangeTrackingList<ContainerAppsAssessmentCostDetails>();
+            SavingsComponents = new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppsSummaryProperties"/>. </summary>
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="webServerCount"> Gets the number of web servers. </param>
         /// <param name="machineCount"> Gets the number of machines. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsSummaryProperties(SummaryType? summaryType, string summaryName, IReadOnlyList<SourceDetails> sources, IReadOnlyList<TargetDetails> targets, IReadOnlyList<TargetSourcePair> targetSourceMapping, IReadOnlyList<CostDetailsCommon> costComponents, IReadOnlyList<SavingsDetailsCommon> savingsComponents, int webAppCount, int webServerCount, int machineCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsSummaryProperties(ContainerAppsAssessmentSummaryType? summaryType, string summaryName, IReadOnlyList<ContainerAppsAssessmentSourceDetails> sources, IReadOnlyList<ContainerAppsAssessmentTargetDetails> targets, IReadOnlyList<ContainerAppsAssessmentTargetSourceMapping> targetSourceMapping, IReadOnlyList<ContainerAppsAssessmentCostDetails> costComponents, IReadOnlyList<ContainerAppsAssessmentSavingsDetails> savingsComponents, int webAppCount, int webServerCount, int machineCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SummaryType = summaryType;
             SummaryName = summaryName;
@@ -55,25 +55,25 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> The summary type. </summary>
-        public SummaryType? SummaryType { get; }
+        public ContainerAppsAssessmentSummaryType? SummaryType { get; }
 
         /// <summary> The summary name. </summary>
         public string SummaryName { get; }
 
         /// <summary> The source details list. </summary>
-        public IReadOnlyList<SourceDetails> Sources { get; }
+        public IReadOnlyList<ContainerAppsAssessmentSourceDetails> Sources { get; }
 
         /// <summary> The target details list. </summary>
-        public IReadOnlyList<TargetDetails> Targets { get; }
+        public IReadOnlyList<ContainerAppsAssessmentTargetDetails> Targets { get; }
 
         /// <summary> The target source mapping. </summary>
-        public IReadOnlyList<TargetSourcePair> TargetSourceMapping { get; }
+        public IReadOnlyList<ContainerAppsAssessmentTargetSourceMapping> TargetSourceMapping { get; }
 
         /// <summary> The cost components. </summary>
-        public IReadOnlyList<CostDetailsCommon> CostComponents { get; }
+        public IReadOnlyList<ContainerAppsAssessmentCostDetails> CostComponents { get; }
 
         /// <summary> The cost components. </summary>
-        public IReadOnlyList<SavingsDetailsCommon> SavingsComponents { get; }
+        public IReadOnlyList<ContainerAppsAssessmentSavingsDetails> SavingsComponents { get; }
 
         /// <summary> Gets the number of web apps. </summary>
         public int WebAppCount { get; }

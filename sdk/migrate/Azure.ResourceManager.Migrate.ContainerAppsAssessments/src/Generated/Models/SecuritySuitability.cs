@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="SecuritySuitability"/>. </summary>
         /// <param name="readiness"> The security suitability. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SecuritySuitability(CloudSuitabilityCommon? readiness, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SecuritySuitability(ContainerAppsAssessmentReadiness? readiness, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Readiness = readiness;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The security suitability. </summary>
-        public CloudSuitabilityCommon? Readiness { get; }
+        public ContainerAppsAssessmentReadiness? Readiness { get; }
     }
 }

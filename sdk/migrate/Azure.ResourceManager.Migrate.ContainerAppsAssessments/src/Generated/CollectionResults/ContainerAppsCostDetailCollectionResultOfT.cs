@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByParentRequest(nextLink, _subscriptionId, _resourceGroupName, _projectName, _assessmentName, _context) : _client.CreateGetByParentRequest(_subscriptionId, _resourceGroupName, _projectName, _assessmentName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextGetContainerAppsCostDetailsRequest(nextLink, _subscriptionId, _resourceGroupName, _projectName, _assessmentName, _context) : _client.CreateGetContainerAppsCostDetailsRequest(_subscriptionId, _resourceGroupName, _projectName, _assessmentName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

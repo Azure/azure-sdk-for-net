@@ -20,23 +20,23 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> SqlDatabase - Azure Target. </summary>
         private const string SqlDatabaseValue = "SqlDatabase";
         /// <summary> SqlMI - Azure Target. </summary>
-        private const string SqlMIValue = "SqlMI";
+        private const string SqlManagedInstanceValue = "SqlMI";
         /// <summary> FlexServerPG - Azure Target. </summary>
-        private const string FlexServerPGValue = "FlexServerPG";
+        private const string PostgreSqlFlexibleServerValue = "FlexServerPG";
         /// <summary> OracleIaasVM - Azure Target. </summary>
-        private const string OracleIaasVMValue = "OracleIaasVM";
+        private const string OracleIaasVmValue = "OracleIaasVM";
         /// <summary> AzureSpringApps - Azure Target. </summary>
         private const string AzureSpringAppsValue = "AzureSpringApps";
         /// <summary> SAPAzureInstance - Azure Target. </summary>
-        private const string SAPAzureInstanceValue = "SAPAzureInstance";
+        private const string SapAzureInstanceValue = "SAPAzureInstance";
         /// <summary> AKS - Azure Target. </summary>
-        private const string AKSValue = "AKS";
+        private const string AksValue = "AKS";
         /// <summary> MySQLAzureFlexServer - Azure Target. </summary>
-        private const string MySQLAzureFlexServerValue = "MySQLAzureFlexServer";
+        private const string MySqlAzureFlexServerValue = "MySQLAzureFlexServer";
         /// <summary> AzureSQLVM - Azure Target. </summary>
-        private const string AzureSQLVMValue = "AzureSQLVM";
+        private const string AzureSqlVmValue = "AzureSQLVM";
         /// <summary> AzureVM - Azure Target. </summary>
-        private const string AzureVMValue = "AzureVM";
+        private const string AzureVmValue = "AzureVM";
         /// <summary> AzureAppService - Azure Target. </summary>
         private const string AzureAppServiceValue = "AzureAppService";
         /// <summary> AzureAppServiceContainer - Azure Target. </summary>
@@ -63,31 +63,31 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public static AzureTarget SqlDatabase { get; } = new AzureTarget(SqlDatabaseValue);
 
         /// <summary> SqlMI - Azure Target. </summary>
-        public static AzureTarget SqlMI { get; } = new AzureTarget(SqlMIValue);
+        public static AzureTarget SqlManagedInstance { get; } = new AzureTarget(SqlManagedInstanceValue);
 
         /// <summary> FlexServerPG - Azure Target. </summary>
-        public static AzureTarget FlexServerPG { get; } = new AzureTarget(FlexServerPGValue);
+        public static AzureTarget PostgreSqlFlexibleServer { get; } = new AzureTarget(PostgreSqlFlexibleServerValue);
 
         /// <summary> OracleIaasVM - Azure Target. </summary>
-        public static AzureTarget OracleIaasVM { get; } = new AzureTarget(OracleIaasVMValue);
+        public static AzureTarget OracleIaasVm { get; } = new AzureTarget(OracleIaasVmValue);
 
         /// <summary> AzureSpringApps - Azure Target. </summary>
         public static AzureTarget AzureSpringApps { get; } = new AzureTarget(AzureSpringAppsValue);
 
         /// <summary> SAPAzureInstance - Azure Target. </summary>
-        public static AzureTarget SAPAzureInstance { get; } = new AzureTarget(SAPAzureInstanceValue);
+        public static AzureTarget SapAzureInstance { get; } = new AzureTarget(SapAzureInstanceValue);
 
         /// <summary> AKS - Azure Target. </summary>
-        public static AzureTarget AKS { get; } = new AzureTarget(AKSValue);
+        public static AzureTarget Aks { get; } = new AzureTarget(AksValue);
 
         /// <summary> MySQLAzureFlexServer - Azure Target. </summary>
-        public static AzureTarget MySQLAzureFlexServer { get; } = new AzureTarget(MySQLAzureFlexServerValue);
+        public static AzureTarget MySqlAzureFlexServer { get; } = new AzureTarget(MySqlAzureFlexServerValue);
 
         /// <summary> AzureSQLVM - Azure Target. </summary>
-        public static AzureTarget AzureSQLVM { get; } = new AzureTarget(AzureSQLVMValue);
+        public static AzureTarget AzureSqlVm { get; } = new AzureTarget(AzureSqlVmValue);
 
         /// <summary> AzureVM - Azure Target. </summary>
-        public static AzureTarget AzureVM { get; } = new AzureTarget(AzureVMValue);
+        public static AzureTarget AzureVm { get; } = new AzureTarget(AzureVmValue);
 
         /// <summary> AzureAppService - Azure Target. </summary>
         public static AzureTarget AzureAppService { get; } = new AzureTarget(AzureAppServiceValue);

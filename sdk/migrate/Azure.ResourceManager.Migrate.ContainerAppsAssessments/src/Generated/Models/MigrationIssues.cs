@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         internal MigrationIssues()
         {
             RecommendedActions = new ChangeTrackingList<string>();
-            MoreInformation = new ChangeTrackingList<MoreInformation>();
+            MoreInformation = new ChangeTrackingList<ContainerAppsAssessmentInformationLink>();
         }
 
         /// <summary> Initializes a new instance of <see cref="MigrationIssues"/>. </summary>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="recommendedActions"> The recommended action. </param>
         /// <param name="moreInformation"> The more information list. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationIssues(string issueCode, MigrationIssuesCategory? issueCategory, string issueDescription, string possibleCause, IReadOnlyList<string> recommendedActions, IReadOnlyList<MoreInformation> moreInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationIssues(string issueCode, MigrationIssuesCategory? issueCategory, string issueDescription, string possibleCause, IReadOnlyList<string> recommendedActions, IReadOnlyList<ContainerAppsAssessmentInformationLink> moreInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IssueCode = issueCode;
             IssueCategory = issueCategory;
@@ -59,6 +59,6 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public IReadOnlyList<string> RecommendedActions { get; }
 
         /// <summary> The more information list. </summary>
-        public IReadOnlyList<MoreInformation> MoreInformation { get; }
+        public IReadOnlyList<ContainerAppsAssessmentInformationLink> MoreInformation { get; }
     }
 }

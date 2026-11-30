@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("strategies"u8);
                 writer.WriteStartArray();
-                foreach (StrategyType item in Strategies)
+                foreach (ContainerAppsAssessmentStrategyType item in Strategies)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            IReadOnlyList<StrategyType> strategies = default;
+            IReadOnlyList<ContainerAppsAssessmentStrategyType> strategies = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<StrategyType> array = new List<StrategyType>();
+                    List<ContainerAppsAssessmentStrategyType> array = new List<ContainerAppsAssessmentStrategyType>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new StrategyType(item.GetString()));
+                        array.Add(new ContainerAppsAssessmentStrategyType(item.GetString()));
                     }
                     strategies = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecommendedFor(strategies ?? new ChangeTrackingList<StrategyType>(), additionalBinaryDataProperties);
+            return new RecommendedFor(strategies ?? new ChangeTrackingList<ContainerAppsAssessmentStrategyType>(), additionalBinaryDataProperties);
         }
     }
 }

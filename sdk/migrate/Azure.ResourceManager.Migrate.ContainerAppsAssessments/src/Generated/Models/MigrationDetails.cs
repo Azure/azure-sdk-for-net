@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="MigrationDetails"/>. </summary>
         internal MigrationDetails()
         {
-            ReadinessSummary = new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>();
+            ReadinessSummary = new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>();
         }
 
         /// <summary> Initializes a new instance of <see cref="MigrationDetails"/>. </summary>
         /// <param name="readinessSummary"> The readiness summary. </param>
         /// <param name="migrationType"> The migration type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationDetails(IReadOnlyList<NameValuePairCloudSuitabilityCommon> readinessSummary, MigrationType? migrationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationDetails(IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessSummary, MigrationType? migrationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ReadinessSummary = readinessSummary;
             MigrationType = migrationType;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> The readiness summary. </summary>
-        public IReadOnlyList<NameValuePairCloudSuitabilityCommon> ReadinessSummary { get; }
+        public IReadOnlyList<ContainerAppsAssessmentReadinessCount> ReadinessSummary { get; }
 
         /// <summary> The migration type. </summary>
         public MigrationType? MigrationType { get; }

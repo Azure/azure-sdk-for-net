@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("readinessSummary"u8);
                 writer.WriteStartArray();
-                foreach (NameValuePairCloudSuitabilityCommon item in ReadinessSummary)
+                foreach (ContainerAppsAssessmentReadinessCount item in ReadinessSummary)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            IReadOnlyList<NameValuePairCloudSuitabilityCommon> readinessSummary = default;
+            IReadOnlyList<ContainerAppsAssessmentReadinessCount> readinessSummary = default;
             MigrationType? migrationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -142,10 +142,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<NameValuePairCloudSuitabilityCommon> array = new List<NameValuePairCloudSuitabilityCommon>();
+                    List<ContainerAppsAssessmentReadinessCount> array = new List<ContainerAppsAssessmentReadinessCount>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NameValuePairCloudSuitabilityCommon.DeserializeNameValuePairCloudSuitabilityCommon(item, options));
+                        array.Add(ContainerAppsAssessmentReadinessCount.DeserializeContainerAppsAssessmentReadinessCount(item, options));
                     }
                     readinessSummary = array;
                     continue;
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MigrationDetails(readinessSummary ?? new ChangeTrackingList<NameValuePairCloudSuitabilityCommon>(), migrationType, additionalBinaryDataProperties);
+            return new MigrationDetails(readinessSummary ?? new ChangeTrackingList<ContainerAppsAssessmentReadinessCount>(), migrationType, additionalBinaryDataProperties);
         }
     }
 }

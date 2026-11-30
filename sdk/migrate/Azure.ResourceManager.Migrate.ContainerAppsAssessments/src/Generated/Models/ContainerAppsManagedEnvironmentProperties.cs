@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.ContainerAppsAssessments;
 
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
@@ -35,7 +36,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <param name="updatedOn"> Gets the updated timestamp. </param>
         /// <param name="containerApps"> Gets list of container apps in this environment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerAppsManagedEnvironmentProperties(string region, ContainerAppsWorkloadProfileType? workloadProfileType, double? cores, double? memoryInGib, int? numberOfContainerApps, double? monthlyCost, double? managementFeeMonthlyCost, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, IReadOnlyList<ContainerApp> containerApps, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerAppsManagedEnvironmentProperties(AzureLocation? region, ContainerAppsWorkloadProfileType? workloadProfileType, double? cores, double? memoryInGib, int? numberOfContainerApps, double? monthlyCost, double? managementFeeMonthlyCost, DateTimeOffset? createdOn, DateTimeOffset? updatedOn, IReadOnlyList<ContainerApp> containerApps, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Region = region;
             WorkloadProfileType = workloadProfileType;
@@ -51,7 +52,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         }
 
         /// <summary> Gets region. </summary>
-        public string Region { get; }
+        public AzureLocation? Region { get; }
 
         /// <summary> Gets the workload profile type for the environment. </summary>
         public ContainerAppsWorkloadProfileType? WorkloadProfileType { get; }

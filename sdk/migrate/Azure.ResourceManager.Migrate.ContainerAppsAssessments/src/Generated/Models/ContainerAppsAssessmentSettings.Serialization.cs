@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Migrate.ContainerAppsAssessments;
 
 namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
@@ -82,7 +83,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             if (Optional.IsDefined(AzureLocation))
             {
                 writer.WritePropertyName("azureLocation"u8);
-                writer.WriteStringValue(AzureLocation);
+                writer.WriteStringValue(AzureLocation.Value);
             }
             if (Optional.IsDefined(Currency))
             {
@@ -104,10 +105,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 writer.WritePropertyName("sizingCriterion"u8);
                 writer.WriteStringValue(SizingCriterion.Value.ToString());
             }
-            if (Optional.IsDefined(PerformanceData))
+            if (Optional.IsDefined(PerformanceConfiguration))
             {
                 writer.WritePropertyName("performanceData"u8);
-                writer.WriteObjectValue(PerformanceData, options);
+                writer.WriteObjectValue(PerformanceConfiguration, options);
             }
             if (Optional.IsDefined(SavingsSettings))
             {
@@ -170,15 +171,15 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            string azureLocation = default;
+            AzureLocation? azureLocation = default;
             AzureCurrency? currency = default;
             float? scalingFactor = default;
             float? discountPercentage = default;
             AssessmentSizingCriterion? sizingCriterion = default;
-            PerformanceData performanceData = default;
-            SavingsSettings savingsSettings = default;
-            BillingSettings billingSettings = default;
-            EnvironmentType? environmentType = default;
+            ContainerAppsAssessmentPerformanceConfiguration performanceConfiguration = default;
+            ContainerAppsAssessmentSavingsSettings savingsSettings = default;
+            ContainerAppsAssessmentBillingSettings billingSettings = default;
+            ContainerAppsAssessmentEnvironmentType? environmentType = default;
             ContainerAppsWorkloadProfileSku sku = default;
             ContainerAppsWorkloadProfileType workloadProfileType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -186,7 +187,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 if (prop.NameEquals("azureLocation"u8))
                 {
-                    azureLocation = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    azureLocation = new AzureLocation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("currency"u8))
@@ -231,7 +236,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    performanceData = PerformanceData.DeserializePerformanceData(prop.Value, options);
+                    performanceConfiguration = ContainerAppsAssessmentPerformanceConfiguration.DeserializeContainerAppsAssessmentPerformanceConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("savingsSettings"u8))
@@ -240,7 +245,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    savingsSettings = SavingsSettings.DeserializeSavingsSettings(prop.Value, options);
+                    savingsSettings = ContainerAppsAssessmentSavingsSettings.DeserializeContainerAppsAssessmentSavingsSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("billingSettings"u8))
@@ -249,7 +254,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    billingSettings = BillingSettings.DeserializeBillingSettings(prop.Value, options);
+                    billingSettings = ContainerAppsAssessmentBillingSettings.DeserializeContainerAppsAssessmentBillingSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("environmentType"u8))
@@ -258,7 +263,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    environmentType = new EnvironmentType(prop.Value.GetString());
+                    environmentType = new ContainerAppsAssessmentEnvironmentType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))
@@ -282,7 +287,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 scalingFactor,
                 discountPercentage,
                 sizingCriterion,
-                performanceData,
+                performanceConfiguration,
                 savingsSettings,
                 billingSettings,
                 environmentType,

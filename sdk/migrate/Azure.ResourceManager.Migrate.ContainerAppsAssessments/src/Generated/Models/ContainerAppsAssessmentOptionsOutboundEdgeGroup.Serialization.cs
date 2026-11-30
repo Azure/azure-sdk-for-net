@@ -110,14 +110,14 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             writer.WriteEndArray();
             writer.WritePropertyName("savingsOptions"u8);
             writer.WriteStartArray();
-            foreach (SavingsOptions item in SavingsOptions)
+            foreach (ContainerAppsAssessmentSavingsOption item in SavingsOptions)
             {
                 writer.WriteStringValue(item.ToString());
             }
             writer.WriteEndArray();
             writer.WritePropertyName("licensingProgram"u8);
             writer.WriteStartArray();
-            foreach (LicensingProgram item in LicensingProgram)
+            foreach (ContainerAppsAssessmentLicensingProgram item in LicensingProgram)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -168,8 +168,8 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             IList<ContainerAppsWorkloadProfileType> workloadProfileTypes = default;
             IList<AzureLocation> targetLocations = default;
             IList<AzureCurrency> currencies = default;
-            IList<SavingsOptions> savingsOptions = default;
-            IList<LicensingProgram> licensingProgram = default;
+            IList<ContainerAppsAssessmentSavingsOption> savingsOptions = default;
+            IList<ContainerAppsAssessmentLicensingProgram> licensingProgram = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -215,20 +215,20 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 }
                 if (prop.NameEquals("savingsOptions"u8))
                 {
-                    List<SavingsOptions> array = new List<SavingsOptions>();
+                    List<ContainerAppsAssessmentSavingsOption> array = new List<ContainerAppsAssessmentSavingsOption>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new SavingsOptions(item.GetString()));
+                        array.Add(new ContainerAppsAssessmentSavingsOption(item.GetString()));
                     }
                     savingsOptions = array;
                     continue;
                 }
                 if (prop.NameEquals("licensingProgram"u8))
                 {
-                    List<LicensingProgram> array = new List<LicensingProgram>();
+                    List<ContainerAppsAssessmentLicensingProgram> array = new List<ContainerAppsAssessmentLicensingProgram>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new LicensingProgram(item.GetString()));
+                        array.Add(new ContainerAppsAssessmentLicensingProgram(item.GetString()));
                     }
                     licensingProgram = array;
                     continue;
@@ -243,8 +243,8 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                 workloadProfileTypes ?? new ChangeTrackingList<ContainerAppsWorkloadProfileType>(),
                 targetLocations ?? new ChangeTrackingList<AzureLocation>(),
                 currencies ?? new ChangeTrackingList<AzureCurrency>(),
-                savingsOptions ?? new ChangeTrackingList<SavingsOptions>(),
-                licensingProgram ?? new ChangeTrackingList<LicensingProgram>(),
+                savingsOptions ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsOption>(),
+                licensingProgram ?? new ChangeTrackingList<ContainerAppsAssessmentLicensingProgram>(),
                 additionalBinaryDataProperties);
         }
     }

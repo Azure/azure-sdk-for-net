@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Machine - Assessment Source. </summary>
         private const string MachineValue = "Machine";
         /// <summary> IIS - Assessment Source. </summary>
-        private const string IISValue = "IIS";
+        private const string IisValue = "IIS";
         /// <summary> TomCat - Assessment Source. </summary>
         private const string TomCatValue = "TomCat";
         /// <summary> OracleServer - Assessment Source. </summary>
@@ -28,11 +28,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> OracleDatabase - Assessment Source. </summary>
         private const string OracleDatabaseValue = "OracleDatabase";
         /// <summary> SAPInstance - Assessment Source. </summary>
-        private const string SAPInstanceValue = "SAPInstance";
+        private const string SapInstanceValue = "SAPInstance";
         /// <summary> SpringbootApplication - Assessment Source. </summary>
         private const string SpringbootApplicationValue = "SpringbootApplication";
         /// <summary> MySQLServer - Assessment Source. </summary>
-        private const string MySQLServerValue = "MySQLServer";
+        private const string MySqlServerValue = "MySQLServer";
         /// <summary> SqlInstance - Assessment Source. </summary>
         private const string SqlInstanceValue = "SqlInstance";
         /// <summary> SqlDatabase - Assessment Source. </summary>
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public static AssessmentSource Machine { get; } = new AssessmentSource(MachineValue);
 
         /// <summary> IIS - Assessment Source. </summary>
-        public static AssessmentSource IIS { get; } = new AssessmentSource(IISValue);
+        public static AssessmentSource Iis { get; } = new AssessmentSource(IisValue);
 
         /// <summary> TomCat - Assessment Source. </summary>
         public static AssessmentSource TomCat { get; } = new AssessmentSource(TomCatValue);
@@ -69,13 +69,13 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public static AssessmentSource OracleDatabase { get; } = new AssessmentSource(OracleDatabaseValue);
 
         /// <summary> SAPInstance - Assessment Source. </summary>
-        public static AssessmentSource SAPInstance { get; } = new AssessmentSource(SAPInstanceValue);
+        public static AssessmentSource SapInstance { get; } = new AssessmentSource(SapInstanceValue);
 
         /// <summary> SpringbootApplication - Assessment Source. </summary>
         public static AssessmentSource SpringbootApplication { get; } = new AssessmentSource(SpringbootApplicationValue);
 
         /// <summary> MySQLServer - Assessment Source. </summary>
-        public static AssessmentSource MySQLServer { get; } = new AssessmentSource(MySQLServerValue);
+        public static AssessmentSource MySqlServer { get; } = new AssessmentSource(MySqlServerValue);
 
         /// <summary> SqlInstance - Assessment Source. </summary>
         public static AssessmentSource SqlInstance { get; } = new AssessmentSource(SqlInstanceValue);

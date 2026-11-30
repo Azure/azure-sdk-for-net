@@ -18,55 +18,55 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Unknown Currency for Azure. </summary>
         private const string UnknownValue = "Unknown";
         /// <summary> USD Currency for Azure. </summary>
-        private const string USDValue = "USD";
+        private const string UsdValue = "USD";
         /// <summary> DKK Currency for Azure. </summary>
-        private const string DKKValue = "DKK";
+        private const string DkkValue = "DKK";
         /// <summary> CAD Currency for Azure. </summary>
-        private const string CADValue = "CAD";
+        private const string CadValue = "CAD";
         /// <summary> IDR Currency for Azure. </summary>
-        private const string IDRValue = "IDR";
+        private const string IdrValue = "IDR";
         /// <summary> JPY Currency for Azure. </summary>
-        private const string JPYValue = "JPY";
+        private const string JpyValue = "JPY";
         /// <summary> KRW Currency for Azure. </summary>
-        private const string KRWValue = "KRW";
+        private const string KrwValue = "KRW";
         /// <summary> NZD Currency for Azure. </summary>
-        private const string NZDValue = "NZD";
+        private const string NzdValue = "NZD";
         /// <summary> NOK Currency for Azure. </summary>
-        private const string NOKValue = "NOK";
+        private const string NokValue = "NOK";
         /// <summary> RUB Currency for Azure. </summary>
-        private const string RUBValue = "RUB";
+        private const string RubValue = "RUB";
         /// <summary> SAR Currency for Azure. </summary>
-        private const string SARValue = "SAR";
+        private const string SarValue = "SAR";
         /// <summary> ZAR Currency for Azure. </summary>
-        private const string ZARValue = "ZAR";
+        private const string ZarValue = "ZAR";
         /// <summary> SEK Currency for Azure. </summary>
-        private const string SEKValue = "SEK";
+        private const string SekValue = "SEK";
         /// <summary> TRY Currency for Azure. </summary>
-        private const string TRYValue = "TRY";
+        private const string TryValue = "TRY";
         /// <summary> GBP Currency for Azure. </summary>
-        private const string GBPValue = "GBP";
+        private const string GbpValue = "GBP";
         /// <summary> MXN Currency for Azure. </summary>
-        private const string MXNValue = "MXN";
+        private const string MxnValue = "MXN";
         /// <summary> MYR Currency for Azure. </summary>
-        private const string MYRValue = "MYR";
+        private const string MyrValue = "MYR";
         /// <summary> INR Currency for Azure. </summary>
-        private const string INRValue = "INR";
+        private const string InrValue = "INR";
         /// <summary> HKD Currency for Azure. </summary>
-        private const string HKDValue = "HKD";
+        private const string HkdValue = "HKD";
         /// <summary> BRL Currency for Azure. </summary>
-        private const string BRLValue = "BRL";
+        private const string BrlValue = "BRL";
         /// <summary> TWD Currency for Azure. </summary>
-        private const string TWDValue = "TWD";
+        private const string TwdValue = "TWD";
         /// <summary> EUR Currency for Azure. </summary>
-        private const string EURValue = "EUR";
+        private const string EurValue = "EUR";
         /// <summary> CHF Currency for Azure. </summary>
-        private const string CHFValue = "CHF";
+        private const string ChfValue = "CHF";
         /// <summary> ARS Currency for Azure. </summary>
-        private const string ARSValue = "ARS";
+        private const string ArsValue = "ARS";
         /// <summary> AUD Currency for Azure. </summary>
-        private const string AUDValue = "AUD";
+        private const string AudValue = "AUD";
         /// <summary> CNY Currency for Azure. </summary>
-        private const string CNYValue = "CNY";
+        private const string CnyValue = "CNY";
 
         /// <summary> Initializes a new instance of <see cref="AzureCurrency"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -82,79 +82,79 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         public static AzureCurrency Unknown { get; } = new AzureCurrency(UnknownValue);
 
         /// <summary> USD Currency for Azure. </summary>
-        public static AzureCurrency USD { get; } = new AzureCurrency(USDValue);
+        public static AzureCurrency Usd { get; } = new AzureCurrency(UsdValue);
 
         /// <summary> DKK Currency for Azure. </summary>
-        public static AzureCurrency DKK { get; } = new AzureCurrency(DKKValue);
+        public static AzureCurrency Dkk { get; } = new AzureCurrency(DkkValue);
 
         /// <summary> CAD Currency for Azure. </summary>
-        public static AzureCurrency CAD { get; } = new AzureCurrency(CADValue);
+        public static AzureCurrency Cad { get; } = new AzureCurrency(CadValue);
 
         /// <summary> IDR Currency for Azure. </summary>
-        public static AzureCurrency IDR { get; } = new AzureCurrency(IDRValue);
+        public static AzureCurrency Idr { get; } = new AzureCurrency(IdrValue);
 
         /// <summary> JPY Currency for Azure. </summary>
-        public static AzureCurrency JPY { get; } = new AzureCurrency(JPYValue);
+        public static AzureCurrency Jpy { get; } = new AzureCurrency(JpyValue);
 
         /// <summary> KRW Currency for Azure. </summary>
-        public static AzureCurrency KRW { get; } = new AzureCurrency(KRWValue);
+        public static AzureCurrency Krw { get; } = new AzureCurrency(KrwValue);
 
         /// <summary> NZD Currency for Azure. </summary>
-        public static AzureCurrency NZD { get; } = new AzureCurrency(NZDValue);
+        public static AzureCurrency Nzd { get; } = new AzureCurrency(NzdValue);
 
         /// <summary> NOK Currency for Azure. </summary>
-        public static AzureCurrency NOK { get; } = new AzureCurrency(NOKValue);
+        public static AzureCurrency Nok { get; } = new AzureCurrency(NokValue);
 
         /// <summary> RUB Currency for Azure. </summary>
-        public static AzureCurrency RUB { get; } = new AzureCurrency(RUBValue);
+        public static AzureCurrency Rub { get; } = new AzureCurrency(RubValue);
 
         /// <summary> SAR Currency for Azure. </summary>
-        public static AzureCurrency SAR { get; } = new AzureCurrency(SARValue);
+        public static AzureCurrency Sar { get; } = new AzureCurrency(SarValue);
 
         /// <summary> ZAR Currency for Azure. </summary>
-        public static AzureCurrency ZAR { get; } = new AzureCurrency(ZARValue);
+        public static AzureCurrency Zar { get; } = new AzureCurrency(ZarValue);
 
         /// <summary> SEK Currency for Azure. </summary>
-        public static AzureCurrency SEK { get; } = new AzureCurrency(SEKValue);
+        public static AzureCurrency Sek { get; } = new AzureCurrency(SekValue);
 
         /// <summary> TRY Currency for Azure. </summary>
-        public static AzureCurrency TRY { get; } = new AzureCurrency(TRYValue);
+        public static AzureCurrency Try { get; } = new AzureCurrency(TryValue);
 
         /// <summary> GBP Currency for Azure. </summary>
-        public static AzureCurrency GBP { get; } = new AzureCurrency(GBPValue);
+        public static AzureCurrency Gbp { get; } = new AzureCurrency(GbpValue);
 
         /// <summary> MXN Currency for Azure. </summary>
-        public static AzureCurrency MXN { get; } = new AzureCurrency(MXNValue);
+        public static AzureCurrency Mxn { get; } = new AzureCurrency(MxnValue);
 
         /// <summary> MYR Currency for Azure. </summary>
-        public static AzureCurrency MYR { get; } = new AzureCurrency(MYRValue);
+        public static AzureCurrency Myr { get; } = new AzureCurrency(MyrValue);
 
         /// <summary> INR Currency for Azure. </summary>
-        public static AzureCurrency INR { get; } = new AzureCurrency(INRValue);
+        public static AzureCurrency Inr { get; } = new AzureCurrency(InrValue);
 
         /// <summary> HKD Currency for Azure. </summary>
-        public static AzureCurrency HKD { get; } = new AzureCurrency(HKDValue);
+        public static AzureCurrency Hkd { get; } = new AzureCurrency(HkdValue);
 
         /// <summary> BRL Currency for Azure. </summary>
-        public static AzureCurrency BRL { get; } = new AzureCurrency(BRLValue);
+        public static AzureCurrency Brl { get; } = new AzureCurrency(BrlValue);
 
         /// <summary> TWD Currency for Azure. </summary>
-        public static AzureCurrency TWD { get; } = new AzureCurrency(TWDValue);
+        public static AzureCurrency Twd { get; } = new AzureCurrency(TwdValue);
 
         /// <summary> EUR Currency for Azure. </summary>
-        public static AzureCurrency EUR { get; } = new AzureCurrency(EURValue);
+        public static AzureCurrency Eur { get; } = new AzureCurrency(EurValue);
 
         /// <summary> CHF Currency for Azure. </summary>
-        public static AzureCurrency CHF { get; } = new AzureCurrency(CHFValue);
+        public static AzureCurrency Chf { get; } = new AzureCurrency(ChfValue);
 
         /// <summary> ARS Currency for Azure. </summary>
-        public static AzureCurrency ARS { get; } = new AzureCurrency(ARSValue);
+        public static AzureCurrency Ars { get; } = new AzureCurrency(ArsValue);
 
         /// <summary> AUD Currency for Azure. </summary>
-        public static AzureCurrency AUD { get; } = new AzureCurrency(AUDValue);
+        public static AzureCurrency Aud { get; } = new AzureCurrency(AudValue);
 
         /// <summary> CNY Currency for Azure. </summary>
-        public static AzureCurrency CNY { get; } = new AzureCurrency(CNYValue);
+        public static AzureCurrency Cny { get; } = new AzureCurrency(CnyValue);
 
         /// <summary> Determines if two <see cref="AzureCurrency"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

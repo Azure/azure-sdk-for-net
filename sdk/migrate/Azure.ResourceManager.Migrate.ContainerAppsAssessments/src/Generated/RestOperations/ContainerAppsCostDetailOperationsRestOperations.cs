@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetByParentRequest(Guid subscriptionId, string resourceGroupName, string projectName, string assessmentName, RequestContext context)
+        internal HttpMessage CreateGetContainerAppsCostDetailsRequest(Guid subscriptionId, string resourceGroupName, string projectName, string assessmentName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments
             return message;
         }
 
-        internal HttpMessage CreateNextGetByParentRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string projectName, string assessmentName, RequestContext context)
+        internal HttpMessage CreateNextGetContainerAppsCostDetailsRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string projectName, string assessmentName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

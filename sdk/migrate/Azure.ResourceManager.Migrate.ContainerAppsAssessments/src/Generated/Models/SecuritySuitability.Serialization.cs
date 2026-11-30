@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            CloudSuitabilityCommon? readiness = default;
+            ContainerAppsAssessmentReadiness? readiness = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    readiness = new CloudSuitabilityCommon(prop.Value.GetString());
+                    readiness = new ContainerAppsAssessmentReadiness(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("sources"u8);
                 writer.WriteStartArray();
-                foreach (SourceDetails item in Sources)
+                foreach (ContainerAppsAssessmentSourceDetails item in Sources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("targets"u8);
                 writer.WriteStartArray();
-                foreach (TargetDetails item in Targets)
+                foreach (ContainerAppsAssessmentTargetDetails item in Targets)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("targetSourceMapping"u8);
                 writer.WriteStartArray();
-                foreach (TargetSourcePair item in TargetSourceMapping)
+                foreach (ContainerAppsAssessmentTargetSourceMapping item in TargetSourceMapping)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("costComponents"u8);
                 writer.WriteStartArray();
-                foreach (CostDetailsCommon item in CostComponents)
+                foreach (ContainerAppsAssessmentCostDetails item in CostComponents)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 writer.WritePropertyName("savingsComponents"u8);
                 writer.WriteStartArray();
-                foreach (SavingsDetailsCommon item in SavingsComponents)
+                foreach (ContainerAppsAssessmentSavingsDetails item in SavingsComponents)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -191,13 +191,13 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             {
                 return null;
             }
-            SummaryType? summaryType = default;
+            ContainerAppsAssessmentSummaryType? summaryType = default;
             string summaryName = default;
-            IReadOnlyList<SourceDetails> sources = default;
-            IReadOnlyList<TargetDetails> targets = default;
-            IReadOnlyList<TargetSourcePair> targetSourceMapping = default;
-            IReadOnlyList<CostDetailsCommon> costComponents = default;
-            IReadOnlyList<SavingsDetailsCommon> savingsComponents = default;
+            IReadOnlyList<ContainerAppsAssessmentSourceDetails> sources = default;
+            IReadOnlyList<ContainerAppsAssessmentTargetDetails> targets = default;
+            IReadOnlyList<ContainerAppsAssessmentTargetSourceMapping> targetSourceMapping = default;
+            IReadOnlyList<ContainerAppsAssessmentCostDetails> costComponents = default;
+            IReadOnlyList<ContainerAppsAssessmentSavingsDetails> savingsComponents = default;
             int webAppCount = default;
             int webServerCount = default;
             int machineCount = default;
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    summaryType = new SummaryType(prop.Value.GetString());
+                    summaryType = new ContainerAppsAssessmentSummaryType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("summaryName"u8))
@@ -224,10 +224,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<SourceDetails> array = new List<SourceDetails>();
+                    List<ContainerAppsAssessmentSourceDetails> array = new List<ContainerAppsAssessmentSourceDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        array.Add(ContainerAppsAssessmentSourceDetails.DeserializeContainerAppsAssessmentSourceDetails(item, options));
                     }
                     sources = array;
                     continue;
@@ -238,10 +238,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<TargetDetails> array = new List<TargetDetails>();
+                    List<ContainerAppsAssessmentTargetDetails> array = new List<ContainerAppsAssessmentTargetDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TargetDetails.DeserializeTargetDetails(item, options));
+                        array.Add(ContainerAppsAssessmentTargetDetails.DeserializeContainerAppsAssessmentTargetDetails(item, options));
                     }
                     targets = array;
                     continue;
@@ -252,10 +252,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<TargetSourcePair> array = new List<TargetSourcePair>();
+                    List<ContainerAppsAssessmentTargetSourceMapping> array = new List<ContainerAppsAssessmentTargetSourceMapping>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TargetSourcePair.DeserializeTargetSourcePair(item, options));
+                        array.Add(ContainerAppsAssessmentTargetSourceMapping.DeserializeContainerAppsAssessmentTargetSourceMapping(item, options));
                     }
                     targetSourceMapping = array;
                     continue;
@@ -266,10 +266,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<CostDetailsCommon> array = new List<CostDetailsCommon>();
+                    List<ContainerAppsAssessmentCostDetails> array = new List<ContainerAppsAssessmentCostDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CostDetailsCommon.DeserializeCostDetailsCommon(item, options));
+                        array.Add(ContainerAppsAssessmentCostDetails.DeserializeContainerAppsAssessmentCostDetails(item, options));
                     }
                     costComponents = array;
                     continue;
@@ -280,10 +280,10 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
                     {
                         continue;
                     }
-                    List<SavingsDetailsCommon> array = new List<SavingsDetailsCommon>();
+                    List<ContainerAppsAssessmentSavingsDetails> array = new List<ContainerAppsAssessmentSavingsDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SavingsDetailsCommon.DeserializeSavingsDetailsCommon(item, options));
+                        array.Add(ContainerAppsAssessmentSavingsDetails.DeserializeContainerAppsAssessmentSavingsDetails(item, options));
                     }
                     savingsComponents = array;
                     continue;
@@ -311,11 +311,11 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
             return new ContainerAppsSummaryProperties(
                 summaryType,
                 summaryName,
-                sources ?? new ChangeTrackingList<SourceDetails>(),
-                targets ?? new ChangeTrackingList<TargetDetails>(),
-                targetSourceMapping ?? new ChangeTrackingList<TargetSourcePair>(),
-                costComponents ?? new ChangeTrackingList<CostDetailsCommon>(),
-                savingsComponents ?? new ChangeTrackingList<SavingsDetailsCommon>(),
+                sources ?? new ChangeTrackingList<ContainerAppsAssessmentSourceDetails>(),
+                targets ?? new ChangeTrackingList<ContainerAppsAssessmentTargetDetails>(),
+                targetSourceMapping ?? new ChangeTrackingList<ContainerAppsAssessmentTargetSourceMapping>(),
+                costComponents ?? new ChangeTrackingList<ContainerAppsAssessmentCostDetails>(),
+                savingsComponents ?? new ChangeTrackingList<ContainerAppsAssessmentSavingsDetails>(),
                 webAppCount,
                 webServerCount,
                 machineCount,

@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.Migrate.ContainerAppsAssessments.Models
         /// <summary> Initializes a new instance of <see cref="RecommendedFor"/>. </summary>
         internal RecommendedFor()
         {
-            Strategies = new ChangeTrackingList<StrategyType>();
+            Strategies = new ChangeTrackingList<ContainerAppsAssessmentStrategyType>();
         }
 
         /// <summary> Initializes a new instance of <see cref="RecommendedFor"/>. </summary>
         /// <param name="strategies"> The list of strategy type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecommendedFor(IReadOnlyList<StrategyType> strategies, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecommendedFor(IReadOnlyList<ContainerAppsAssessmentStrategyType> strategies, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Strategies = strategies;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The list of strategy type. </summary>
-        public IReadOnlyList<StrategyType> Strategies { get; } = new ChangeTrackingList<StrategyType>();
+        public IReadOnlyList<ContainerAppsAssessmentStrategyType> Strategies { get; } = new ChangeTrackingList<ContainerAppsAssessmentStrategyType>();
     }
 }
