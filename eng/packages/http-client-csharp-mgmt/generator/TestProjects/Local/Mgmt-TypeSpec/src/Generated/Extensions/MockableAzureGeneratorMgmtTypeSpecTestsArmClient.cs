@@ -56,7 +56,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
         public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            PrivateEndpointConnectionResource.ValidateResourceId(id);
             return new PrivateEndpointConnectionResource(Client, id);
         }
 
@@ -65,7 +64,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="StorageSyncServiceResource"/> object. </returns>
         public virtual StorageSyncServiceResource GetStorageSyncServiceResource(ResourceIdentifier id)
         {
-            StorageSyncServiceResource.ValidateResourceId(id);
             return new StorageSyncServiceResource(Client, id);
         }
 
@@ -74,7 +72,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="FooResource"/> object. </returns>
         public virtual FooResource GetFooResource(ResourceIdentifier id)
         {
-            FooResource.ValidateResourceId(id);
             return new FooResource(Client, id);
         }
 
@@ -87,7 +84,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             {
                 throw new ArgumentNullException(nameof(id));
             }
-            FooConfigurationResource.ValidateResourceId(id);
             if (id.ResourceType == FooConfigurationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
@@ -104,7 +100,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             {
                 throw new ArgumentNullException(nameof(id));
             }
-            BarSettingsResource.ValidateResourceId(id);
             if (id.ResourceType == BarSettingsResource.ResourceType && !string.Equals(id.Name, "current", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "current"), nameof(id));
@@ -117,7 +112,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="BarQuotaResource"/> object. </returns>
         public virtual BarQuotaResource GetBarQuotaResource(ResourceIdentifier id)
         {
-            BarQuotaResource.ValidateResourceId(id);
             return new BarQuotaResource(Client, id);
         }
 
@@ -126,7 +120,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="BazResource"/> object. </returns>
         public virtual BazResource GetBazResource(ResourceIdentifier id)
         {
-            BazResource.ValidateResourceId(id);
             return new BazResource(Client, id);
         }
 
@@ -135,7 +128,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="ZooResource"/> object. </returns>
         public virtual ZooResource GetZooResource(ResourceIdentifier id)
         {
-            ZooResource.ValidateResourceId(id);
             return new ZooResource(Client, id);
         }
 
@@ -144,7 +136,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="IssueTestResource"/> object. </returns>
         public virtual IssueTestResource GetIssueTestResource(ResourceIdentifier id)
         {
-            IssueTestResource.ValidateResourceId(id);
             return new IssueTestResource(Client, id);
         }
 
@@ -153,7 +144,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="EndpointResource"/> object. </returns>
         public virtual EndpointResource GetEndpointResource(ResourceIdentifier id)
         {
-            EndpointResource.ValidateResourceId(id);
             return new EndpointResource(Client, id);
         }
 
@@ -198,7 +188,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="SelfHelpResource"/> object. </returns>
         public virtual SelfHelpResource GetSelfHelpResource(ResourceIdentifier id)
         {
-            SelfHelpResource.ValidateResourceId(id);
             return new SelfHelpResource(Client, id);
         }
 
@@ -243,7 +232,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="PlaywrightQuotaResource"/> object. </returns>
         public virtual PlaywrightQuotaResource GetPlaywrightQuotaResource(ResourceIdentifier id)
         {
-            PlaywrightQuotaResource.ValidateResourceId(id);
             return new PlaywrightQuotaResource(Client, id);
         }
 
@@ -252,7 +240,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="JobResource"/> object. </returns>
         public virtual JobResource GetJobResource(ResourceIdentifier id)
         {
-            JobResource.ValidateResourceId(id);
             return new JobResource(Client, id);
         }
 
@@ -265,7 +252,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             {
                 throw new ArgumentNullException(nameof(id));
             }
-            HciVmInstanceResource.ValidateResourceId(id);
             if (id.ResourceType == HciVmInstanceResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
@@ -286,7 +272,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="GroupQuotaSubscriptionRequestStatusResource"/> object. </returns>
         public virtual GroupQuotaSubscriptionRequestStatusResource GetGroupQuotaSubscriptionRequestStatusResource(ResourceIdentifier id)
         {
-            GroupQuotaSubscriptionRequestStatusResource.ValidateResourceId(id);
             return new GroupQuotaSubscriptionRequestStatusResource(Client, id);
         }
 
@@ -295,7 +280,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="SubscriptionQuotaAllocationsListResource"/> object. </returns>
         public virtual SubscriptionQuotaAllocationsListResource GetSubscriptionQuotaAllocationsListResource(ResourceIdentifier id)
         {
-            SubscriptionQuotaAllocationsListResource.ValidateResourceId(id);
             return new SubscriptionQuotaAllocationsListResource(Client, id);
         }
 
@@ -346,7 +330,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="JooResource"/> object. </returns>
         public virtual JooResource GetJooResource(ResourceIdentifier id)
         {
-            JooResource.ValidateResourceId(id);
             return new JooResource(Client, id);
         }
 
@@ -355,7 +338,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="SAPVirtualInstanceResource"/> object. </returns>
         public virtual SAPVirtualInstanceResource GetSAPVirtualInstanceResource(ResourceIdentifier id)
         {
-            SAPVirtualInstanceResource.ValidateResourceId(id);
             return new SAPVirtualInstanceResource(Client, id);
         }
 
@@ -364,7 +346,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="BestPracticeResource"/> object. </returns>
         public virtual BestPracticeResource GetBestPracticeResource(ResourceIdentifier id)
         {
-            BestPracticeResource.ValidateResourceId(id);
             return new BestPracticeResource(Client, id);
         }
 
@@ -373,7 +354,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="BestPracticeVersionResource"/> object. </returns>
         public virtual BestPracticeVersionResource GetBestPracticeVersionResource(ResourceIdentifier id)
         {
-            BestPracticeVersionResource.ValidateResourceId(id);
             return new BestPracticeVersionResource(Client, id);
         }
 
@@ -382,7 +362,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="ResourceTypeTestResource"/> object. </returns>
         public virtual ResourceTypeTestResource GetResourceTypeTestResource(ResourceIdentifier id)
         {
-            ResourceTypeTestResource.ValidateResourceId(id);
             return new ResourceTypeTestResource(Client, id);
         }
 
@@ -391,7 +370,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="SampleDataResource"/> object. </returns>
         public virtual SampleDataResource GetSampleDataResource(ResourceIdentifier id)
         {
-            SampleDataResource.ValidateResourceId(id);
             return new SampleDataResource(Client, id);
         }
 
@@ -400,7 +378,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="WorkloadNetworksResource"/> object. </returns>
         public virtual WorkloadNetworksResource GetWorkloadNetworksResource(ResourceIdentifier id)
         {
-            WorkloadNetworksResource.ValidateResourceId(id);
             return new WorkloadNetworksResource(Client, id);
         }
 
@@ -409,7 +386,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="TargetResource"/> object. </returns>
         public virtual TargetResource GetTargetResource(ResourceIdentifier id)
         {
-            TargetResource.ValidateResourceId(id);
             return new TargetResource(Client, id);
         }
 
@@ -454,7 +430,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="ClusterResource"/> object. </returns>
         public virtual ClusterResource GetClusterResource(ResourceIdentifier id)
         {
-            ClusterResource.ValidateResourceId(id);
             return new ClusterResource(Client, id);
         }
 
@@ -463,7 +438,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="DuplicatePropertyTestResource"/> object. </returns>
         public virtual DuplicatePropertyTestResource GetDuplicatePropertyTestResource(ResourceIdentifier id)
         {
-            DuplicatePropertyTestResource.ValidateResourceId(id);
             return new DuplicatePropertyTestResource(Client, id);
         }
 
@@ -472,7 +446,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="ServiceGroupSiteResource"/> object. </returns>
         public virtual ServiceGroupSiteResource GetServiceGroupSiteResource(ResourceIdentifier id)
         {
-            ServiceGroupSiteResource.ValidateResourceId(id);
             return new ServiceGroupSiteResource(Client, id);
         }
 
@@ -517,7 +490,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="TrafficProfileResource"/> object. </returns>
         public virtual TrafficProfileResource GetTrafficProfileResource(ResourceIdentifier id)
         {
-            TrafficProfileResource.ValidateResourceId(id);
             return new TrafficProfileResource(Client, id);
         }
 
@@ -526,7 +498,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="TrafficEndpointResource"/> object. </returns>
         public virtual TrafficEndpointResource GetTrafficEndpointResource(ResourceIdentifier id)
         {
-            TrafficEndpointResource.ValidateResourceId(id);
             return new TrafficEndpointResource(Client, id);
         }
 
@@ -535,7 +506,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="VmConfigurationAssignmentResource"/> object. </returns>
         public virtual VmConfigurationAssignmentResource GetVmConfigurationAssignmentResource(ResourceIdentifier id)
         {
-            VmConfigurationAssignmentResource.ValidateResourceId(id);
             return new VmConfigurationAssignmentResource(Client, id);
         }
 
@@ -580,7 +550,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="HcrpConfigurationAssignmentResource"/> object. </returns>
         public virtual HcrpConfigurationAssignmentResource GetHcrpConfigurationAssignmentResource(ResourceIdentifier id)
         {
-            HcrpConfigurationAssignmentResource.ValidateResourceId(id);
             return new HcrpConfigurationAssignmentResource(Client, id);
         }
 
@@ -625,7 +594,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="MultiFlattenTestResource"/> object. </returns>
         public virtual MultiFlattenTestResource GetMultiFlattenTestResource(ResourceIdentifier id)
         {
-            MultiFlattenTestResource.ValidateResourceId(id);
             return new MultiFlattenTestResource(Client, id);
         }
 
@@ -634,7 +602,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="PolicyVmAssignmentResource"/> object. </returns>
         public virtual PolicyVmAssignmentResource GetPolicyVmAssignmentResource(ResourceIdentifier id)
         {
-            PolicyVmAssignmentResource.ValidateResourceId(id);
             return new PolicyVmAssignmentResource(Client, id);
         }
 
@@ -679,7 +646,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="PolicyArcAssignmentResource"/> object. </returns>
         public virtual PolicyArcAssignmentResource GetPolicyArcAssignmentResource(ResourceIdentifier id)
         {
-            PolicyArcAssignmentResource.ValidateResourceId(id);
             return new PolicyArcAssignmentResource(Client, id);
         }
 
@@ -724,7 +690,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="DeleteFinalResultTestResource"/> object. </returns>
         public virtual DeleteFinalResultTestResource GetDeleteFinalResultTestResource(ResourceIdentifier id)
         {
-            DeleteFinalResultTestResource.ValidateResourceId(id);
             return new DeleteFinalResultTestResource(Client, id);
         }
 
@@ -733,7 +698,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="CustomBaseTypeResource"/> object. </returns>
         public virtual CustomBaseTypeResource GetCustomBaseTypeResource(ResourceIdentifier id)
         {
-            CustomBaseTypeResource.ValidateResourceId(id);
             return new CustomBaseTypeResource(Client, id);
         }
 
@@ -742,7 +706,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="TestCertificateResource"/> object. </returns>
         public virtual TestCertificateResource GetTestCertificateResource(ResourceIdentifier id)
         {
-            TestCertificateResource.ValidateResourceId(id);
             return new TestCertificateResource(Client, id);
         }
 
@@ -751,7 +714,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="PublicSharedConfigResource"/> object. </returns>
         public virtual PublicSharedConfigResource GetPublicSharedConfigResource(ResourceIdentifier id)
         {
-            PublicSharedConfigResource.ValidateResourceId(id);
             return new PublicSharedConfigResource(Client, id);
         }
 
@@ -760,7 +722,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="SharedConfigResource"/> object. </returns>
         public virtual SharedConfigResource GetSharedConfigResource(ResourceIdentifier id)
         {
-            SharedConfigResource.ValidateResourceId(id);
             return new SharedConfigResource(Client, id);
         }
 
@@ -769,7 +730,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="PolyDeviceResource"/> object. </returns>
         public virtual PolyDeviceResource GetPolyDeviceResource(ResourceIdentifier id)
         {
-            PolyDeviceResource.ValidateResourceId(id);
             return new PolyDeviceResource(Client, id);
         }
 
@@ -814,7 +774,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="CycleTestStoreResource"/> object. </returns>
         public virtual CycleTestStoreResource GetCycleTestStoreResource(ResourceIdentifier id)
         {
-            CycleTestStoreResource.ValidateResourceId(id);
             return new CycleTestStoreResource(Client, id);
         }
 
@@ -823,7 +782,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="EventGridTopicResource"/> object. </returns>
         public virtual EventGridTopicResource GetEventGridTopicResource(ResourceIdentifier id)
         {
-            EventGridTopicResource.ValidateResourceId(id);
             return new EventGridTopicResource(Client, id);
         }
 
@@ -832,7 +790,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="EventGridDomainResource"/> object. </returns>
         public virtual EventGridDomainResource GetEventGridDomainResource(ResourceIdentifier id)
         {
-            EventGridDomainResource.ValidateResourceId(id);
             return new EventGridDomainResource(Client, id);
         }
 
@@ -841,7 +798,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="SolutionsApplicationDefinitionResource"/> object. </returns>
         public virtual SolutionsApplicationDefinitionResource GetSolutionsApplicationDefinitionResource(ResourceIdentifier id)
         {
-            SolutionsApplicationDefinitionResource.ValidateResourceId(id);
             return new SolutionsApplicationDefinitionResource(Client, id);
         }
 
@@ -850,7 +806,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="IPAddressResource"/> object. </returns>
         public virtual IPAddressResource GetIPAddressResource(ResourceIdentifier id)
         {
-            IPAddressResource.ValidateResourceId(id);
             return new IPAddressResource(Client, id);
         }
 
@@ -859,7 +814,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="AcronymWidgetResource"/> object. </returns>
         public virtual AcronymWidgetResource GetAcronymWidgetResource(ResourceIdentifier id)
         {
-            AcronymWidgetResource.ValidateResourceId(id);
             return new AcronymWidgetResource(Client, id);
         }
 
@@ -872,7 +826,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             {
                 throw new ArgumentNullException(nameof(id));
             }
-            LocationSingletonResource.ValidateResourceId(id);
             if (id.ResourceType == LocationSingletonResource.ResourceType && !string.Equals(id.Name, "current", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "current"), nameof(id));
@@ -885,7 +838,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="BarResource"/> object. </returns>
         public virtual BarResource GetBarResource(ResourceIdentifier id)
         {
-            BarResource.ValidateResourceId(id);
             return new BarResource(Client, id);
         }
 
@@ -894,7 +846,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="WorkloadNetworkVmGroupResource"/> object. </returns>
         public virtual WorkloadNetworkVmGroupResource GetWorkloadNetworkVmGroupResource(ResourceIdentifier id)
         {
-            WorkloadNetworkVmGroupResource.ValidateResourceId(id);
             return new WorkloadNetworkVmGroupResource(Client, id);
         }
 
@@ -903,7 +854,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="WorkloadNetworkSegmentResource"/> object. </returns>
         public virtual WorkloadNetworkSegmentResource GetWorkloadNetworkSegmentResource(ResourceIdentifier id)
         {
-            WorkloadNetworkSegmentResource.ValidateResourceId(id);
             return new WorkloadNetworkSegmentResource(Client, id);
         }
 
@@ -912,7 +862,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="EventGridTopicPrivateEndpointConnectionResource"/> object. </returns>
         public virtual EventGridTopicPrivateEndpointConnectionResource GetEventGridTopicPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            EventGridTopicPrivateEndpointConnectionResource.ValidateResourceId(id);
             return new EventGridTopicPrivateEndpointConnectionResource(Client, id);
         }
 
@@ -921,7 +870,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <returns> Returns a <see cref="EventGridDomainPrivateEndpointConnectionResource"/> object. </returns>
         public virtual EventGridDomainPrivateEndpointConnectionResource GetEventGridDomainPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            EventGridDomainPrivateEndpointConnectionResource.ValidateResourceId(id);
             return new EventGridDomainPrivateEndpointConnectionResource(Client, id);
         }
 
@@ -946,7 +894,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(ResourceIdentifier scope, CheckNameAvailabilityRequest content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(ResourceIdentifier scope, CheckNameAvailabilityContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -958,7 +906,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CheckNameAvailabilityOperationGroupRestClient.CreateCheckNameAvailabilityRequest(scope.ToString(), CheckNameAvailabilityRequest.ToRequestContent(content), context);
+                HttpMessage message = CheckNameAvailabilityOperationGroupRestClient.CreateCheckNameAvailabilityRequest(scope.ToString(), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -995,7 +943,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(ResourceIdentifier scope, CheckNameAvailabilityRequest content = default, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(ResourceIdentifier scope, CheckNameAvailabilityContent content = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1007,7 +955,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CheckNameAvailabilityOperationGroupRestClient.CreateCheckNameAvailabilityRequest(scope.ToString(), CheckNameAvailabilityRequest.ToRequestContent(content), context);
+                HttpMessage message = CheckNameAvailabilityOperationGroupRestClient.CreateCheckNameAvailabilityRequest(scope.ToString(), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)

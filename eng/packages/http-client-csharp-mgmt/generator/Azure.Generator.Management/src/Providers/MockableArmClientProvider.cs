@@ -128,12 +128,6 @@ namespace Azure.Generator.Management.Providers
                 {
                     Throw(New.Instance(typeof(ArgumentNullException), Nameof(idParameter)))
                 });
-            }
-
-            body.Add(Static(resource.Type).Invoke("ValidateResourceId", idParameter).Terminate());
-
-            if (hasSingletonName)
-            {
                 var nameMatches = StringSnippets.Equals(
                     idParameter.Property(nameof(ResourceIdentifier.Name)).As<string>(),
                     Literal(singletonName!).As<string>(),
