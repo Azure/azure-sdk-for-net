@@ -5,7 +5,7 @@
 ### Features Added
 
 - Updated the default Batch management API version to `2026-10-01`, which adds Instance Mix, hardware settings, and zone placement and resiliency policies for pools.
-- Added `BatchAccountPoolPatch` overloads for updating pools. The existing `BatchAccountPoolData` overloads remain supported.
+- Added `UpdateSettings` and `UpdateSettingsAsync` methods accepting `BatchAccountPoolPatch` for updating pools. The existing `Update` and `UpdateAsync` methods accepting `BatchAccountPoolData` remain supported without ambiguous `null` calls.
 
 ### Breaking Changes
 
