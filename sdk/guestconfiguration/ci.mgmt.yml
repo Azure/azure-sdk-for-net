@@ -16,5 +16,7 @@ extends:
     BuildSnippets: false
     LimitForPullRequest: true
     Artifacts:
+    - name: Azure.ResourceManager.GuestConfiguration.Inventory
+      safeName: AzureResourceManagerGuestConfigurationInventory
     - name: Azure.ResourceManager.GuestConfiguration
       safeName: AzureResourceManagerGuestConfiguration

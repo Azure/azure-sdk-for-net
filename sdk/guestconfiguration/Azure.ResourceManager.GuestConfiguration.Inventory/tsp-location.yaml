@@ -1,0 +1,6 @@
+directory: specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Inventory
+commit: 2bd44d014abd8d214b6f71d17a51d21a1b6992b5
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
