@@ -5,6 +5,8 @@ import type {
   SdkHttpOperation,
   SdkMethod
 } from "@azure-tools/typespec-client-generator-core";
+import { getArmResourceOperationData } from "@azure-tools/typespec-azure-resource-manager";
+import type { Program } from "@typespec/compiler";
 
 /**
  * Recognize the standard provider-scoped ARM polling routes. These endpoints can
@@ -14,10 +16,20 @@ import type {
  * Limit this heuristic to GETs with a parameter at the end of a tenant or
  * subscription provider path (optionally scoped to a location). In particular,
  * do not hide resource operations or actions merely because their names match.
+ * Explicit ARM resource reads must remain available, even when their resource
+ * type has a polling-shaped name.
  */
 export function isProviderPollingOperation(
-  method: SdkMethod<SdkHttpOperation> | undefined
+  method: SdkMethod<SdkHttpOperation> | undefined,
+  program?: Program
 ): boolean {
+  if (
+    program &&
+    method?.__raw &&
+    getArmResourceOperationData(program, method.__raw)?.kind === "read"
+  ) {
+    return false;
+  }
   const operation = method?.operation;
   if (!operation || operation.kind !== "http" || operation.verb !== "get") {
     return false;

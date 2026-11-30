@@ -70,7 +70,10 @@ import {
   getLibraryName
 } from "@azure-tools/typespec-client-generator-core";
 import { getAllSdkClients } from "./sdk-client-utils.js";
-import { isProviderPollingOperation } from "./polling-operations.js";
+import {
+  collectResourceModelIds,
+  createPollingOperationClassifier
+} from "./resource-polling-classifier.js";
 import {
   isResourceCollectionAction,
   getExplicitResourceName
@@ -129,6 +132,14 @@ export function resolveArmResources(
     }
   }
 
+  const isPollingOperation = createPollingOperationClassifier(
+    sdkContext,
+    methodMap,
+    collectResourceModelIds(sdkContext.sdkPackage.models)
+  );
+  const isPollingMethodId = (id: string) =>
+    isPollingOperation(methodMap.get(id));
+
   // Build the set of resource model IDs for validating pageable action responses
   const resourceModelIds = new Set<string>();
   if (provider.resources) {
@@ -177,7 +188,7 @@ export function resolveArmResources(
       // The ARM resolver may itself classify a polling endpoint as a resource
       // method. Remove it before further resource post-processing.
       metadata.methods = metadata.methods.filter(
-        (method) => !isProviderPollingOperation(methodMap.get(method.methodId))
+        (method) => !isPollingMethodId(method.methodId)
       );
       const resource = {
         resourceModelId: modelId,
@@ -196,7 +207,8 @@ export function resolveArmResources(
   assignListOperationsToResources(
     sdkContext,
     resources,
-    schemaToResolvedResource
+    schemaToResolvedResource,
+    isPollingMethodId
   );
 
   // Convert non-resource methods
@@ -307,7 +319,7 @@ export function resolveArmResources(
   // Filter before resource-prefix assignment, which would otherwise move a
   // location-scoped polling endpoint into the location resource as an action.
   const publicNonResourceMethods = nonResourceMethods.filter(
-    (method) => !isProviderPollingOperation(methodMap.get(method.methodId))
+    (method) => !isPollingMethodId(method.methodId)
   );
   // If a non-resource method's path has a prefix matching a resource's resourceIdPattern,
   // move it into that resource as an Action (longest prefix wins).
@@ -328,7 +340,7 @@ export function resolveArmResources(
   return {
     resources: filteredResources,
     nonResourceMethods: publicNonResourceMethods.filter(
-      (method) => !isProviderPollingOperation(methodMap.get(method.methodId))
+      (method) => !isPollingMethodId(method.methodId)
     )
   };
 }
@@ -693,7 +705,8 @@ function getExplicitResourceNameFromOperations(
 function assignListOperationsToResources(
   sdkContext: CSharpEmitterContext,
   resources: ArmResourceSchema[],
-  schemaToResolvedResource: Map<ArmResourceSchema, ResolvedResource>
+  schemaToResolvedResource: Map<ArmResourceSchema, ResolvedResource>,
+  isPollingMethodId: (methodId: string) => boolean
 ): void {
   // Precompute resources grouped by model ID to avoid repeated full scans
   const resourcesByModelId = new Map<string, ArmResourceSchema[]>();
@@ -714,7 +727,7 @@ function assignListOperationsToResources(
 
     for (const listOp of resolvedResource.operations.lists) {
       const methodId = getMethodIdFromOperation(sdkContext, listOp.operation);
-      if (!methodId) continue;
+      if (!methodId || isPollingMethodId(methodId)) continue;
 
       let targetResource: ArmResourceSchema | undefined;
 

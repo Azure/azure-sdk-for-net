@@ -58,7 +58,10 @@ import {
 import { resolveArmResources } from "./resolve-arm-resources-converter.js";
 import { AzureMgmtEmitterOptions } from "./options.js";
 import { getAllSdkClients, traverseClient } from "./sdk-client-utils.js";
-import { isProviderPollingOperation } from "./polling-operations.js";
+import {
+  createPollingOperationClassifier,
+  getDirectResponseModelId
+} from "./resource-polling-classifier.js";
 import { $lib } from "./lib/lib.js";
 
 export function updateClients(
@@ -109,6 +112,12 @@ export function buildArmProviderSchema(
     resourceModels.map((m) => m.crossLanguageDefinitionId)
   );
 
+  const isPollingOperation = createPollingOperationClassifier(
+    sdkContext,
+    serviceMethods,
+    resourceModelIds
+  );
+
   // Flatten every (client, method) pair we will visit, in client order.
   const clients = getAllClients(codeModel);
   const allEntries: Array<{ client: InputClient; method: any }> = [];
@@ -116,13 +125,9 @@ export function buildArmProviderSchema(
     for (const method of client.methods) {
       // A polling result may return a resource model. Exclude it before GET
       // response matching can classify the polling URL as a resource read.
-      if (
-        !isProviderPollingOperation(
-          serviceMethods.get(method.crossLanguageDefinitionId)
-        )
-      ) {
-        allEntries.push({ client, method });
-      }
+      const sdkMethod = serviceMethods.get(method.crossLanguageDefinitionId);
+      if (isPollingOperation(sdkMethod)) continue;
+      allEntries.push({ client, method });
     }
   }
 
@@ -467,26 +472,9 @@ export function buildArmProviderSchema(
   return {
     resources: detectedResources,
     nonResourceMethods: nonResourceMethodsArray.filter(
-      (method) =>
-        !isProviderPollingOperation(serviceMethods.get(method.methodId))
+      (method) => !isPollingOperation(serviceMethods.get(method.methodId))
     )
   };
-}
-
-/**
- * Returns the response model id for a non-paging method, or undefined when the
- * method is pageable or returns a non-model type. Lro single-response methods
- * count: their `response.type` is the final model, not an array.
- */
-function getDirectResponseModelId(
-  method: SdkMethod<SdkHttpOperation>
-): string | undefined {
-  if (method.kind === "paging" || method.kind === "lropaging") return undefined;
-  const t = method.response?.type;
-  if (t?.kind === "model") {
-    return (t as SdkModelType).crossLanguageDefinitionId;
-  }
-  return undefined;
 }
 
 /**

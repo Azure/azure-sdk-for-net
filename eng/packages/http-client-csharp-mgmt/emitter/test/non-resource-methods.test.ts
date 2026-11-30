@@ -7,10 +7,18 @@ import {
   normalizeSchemaForComparison
 } from "./test-util.js";
 import { TestHost } from "@typespec/compiler/testing";
+import { getPattern } from "@typespec/compiler";
 import { createModel } from "@typespec/http-client-csharp";
 import { buildArmProviderSchema } from "../src/resource-detection.js";
 import { resolveArmResources } from "../src/resolve-arm-resources-converter.js";
+import { resolveArmResources as resolveArmResourcesFromLibrary } from "@azure-tools/typespec-azure-resource-manager";
 import { getAllSdkClients } from "../src/sdk-client-utils.js";
+import { collectResourceModelIds } from "../src/resource-polling-classifier.js";
+import {
+  armResourceInternal,
+  armResourceWithParameter
+} from "../src/sdk-context-options.js";
+import { getResourceTypeKey, getSegment } from "@typespec/rest";
 import { ok, strictEqual, deepStrictEqual } from "assert";
 import {
   ResourceScopeKind,
@@ -389,6 +397,1540 @@ interface PollingResults {
       ok(!ids.some((id) => id.endsWith(".getResult")));
     });
   }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    it(`excludes explicitly associated polling lists (${detection})`, async () => {
+      const program = await typeSpecCompile(
+        `
+model Widget is TrackedResource<WidgetProperties> {
+  ...ResourceNameParameter<Widget>;
+}
+model WidgetProperties { value?: string; }
+@armResourceOperations
+interface Widgets { get is ArmResourceRead<Widget>; }
+interface PollingResults {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{operationId}")
+  @armResourceList(Widget, "Widget")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, ...Azure.ResourceManager.CommonTypes.OperationIdParameter): ArmResponse<Azure.ResourceManager.CommonTypes.OperationStatusResult> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const provider = resolveArmResourcesFromLibrary(program);
+      ok(
+        provider.resources?.some((resource) =>
+          resource.operations.lists?.some(
+            (operation) => operation.operation.name === "getStatus"
+          )
+        ),
+        "polling operation must be associated as a list"
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      ok(
+        getAllSdkClients(sdkContext)
+          .flatMap((client) => client.methods)
+          .some((method) =>
+            method.crossLanguageDefinitionId.endsWith(".getStatus")
+          )
+      );
+      const [root] = createModel(sdkContext);
+      const schema =
+        detection === "path-driven"
+          ? buildArmProviderSchema(sdkContext, root)
+          : resolveArmResources(program, sdkContext);
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((resource) =>
+          resource.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(ids.some((id) => id.endsWith(".Widgets.get")));
+      ok(!ids.some((id) => id.endsWith(".getStatus")));
+    });
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    it(`does not leave an orphaned child when a polling-shaped parent is filtered (${detection})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model OperationStatus is ProxyResource<StatusProperties> {
+  ...ResourceNameParameter<OperationStatus, SegmentName = "operationStatuses">;
+}
+model StatusProperties { value?: string; }
+@parentResource(OperationStatus)
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@armResourceOperations interface OperationStatuses { get is ArmResourceRead<OperationStatus>; }
+@armResourceOperations interface Widgets { get is ArmResourceRead<Widget>; }
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      const schema =
+        detection === "path-driven"
+          ? buildArmProviderSchema(sdkContext, root)
+          : resolveArmResources(program, sdkContext);
+      const paths = new Set(
+        schema.resources.map(
+          (resource) => resource.metadata.resourceIdPattern.path
+        )
+      );
+      const child = schema.resources.find((resource) =>
+        resource.metadata.resourceType.endsWith("/widgets")
+      );
+      ok(child, "child resource must remain available");
+      const parent = child.metadata.parentResourceId?.path;
+      ok(!parent || paths.has(parent), `parent ${parent} must exist`);
+      const status = schema.resources.find((resource) =>
+        resource.metadata.resourceType.endsWith("/operationStatuses")
+      );
+      ok(status, "explicitly declared resource must remain available");
+      ok(
+        status.metadata.methods.some((method) =>
+          method.methodId.endsWith(".OperationStatuses.get")
+        )
+      );
+      strictEqual(parent, status.metadata.resourceIdPattern.path);
+    });
+  }
+
+  it("preserves a polling-shaped parent with a plain routed resource read", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model OperationStatus is ProxyResource<StatusProperties> {
+  ...ResourceNameParameter<OperationStatus, SegmentName = "operationStatuses">;
+}
+model StatusProperties { value?: string; }
+@parentResource(OperationStatus)
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface OperationStatuses {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{operationStatusName}")
+  get(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationStatusName: string): ArmResponse<OperationStatus> | ErrorResponse;
+}
+@armResourceOperations interface Widgets { get is ArmResourceRead<Widget>; }
+interface PollingResults {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, ...Azure.ResourceManager.CommonTypes.OperationIdParameter): ArmResponse<OperationStatus> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    ok(
+      getAllSdkClients(sdkContext)
+        .flatMap((client) => client.methods)
+        .some((method) => method.crossLanguageDefinitionId.endsWith(".getPoll"))
+    );
+    const [root] = createModel(sdkContext);
+    const schema = buildArmProviderSchema(sdkContext, root);
+    const parent = schema.resources.find((resource) =>
+      resource.metadata.resourceType.endsWith("/operationStatuses")
+    );
+    const child = schema.resources.find((resource) =>
+      resource.metadata.resourceType.endsWith("/operationStatuses/widgets")
+    );
+    ok(parent, "parent resource must remain available");
+    ok(child, "child resource must remain available");
+    strictEqual(
+      child.metadata.parentResourceId?.path,
+      parent.metadata.resourceIdPattern.path
+    );
+    const ids = [
+      ...schema.nonResourceMethods.map((method) => method.methodId),
+      ...schema.resources.flatMap((resource) =>
+        resource.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(
+      !ids.some((id) => id.endsWith(".getPoll")),
+      "unrelated polling path must remain excluded"
+    );
+    const resolved = resolveArmResources(program, sdkContext);
+    const resolvedIds = [
+      ...resolved.nonResourceMethods.map((method) => method.methodId),
+      ...resolved.resources.flatMap((resource) =>
+        resource.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(resolvedIds.some((id) => id.endsWith(".OperationStatuses.get")));
+    ok(!resolvedIds.some((id) => id.endsWith(".getPoll")));
+  });
+
+  for (const withChild of [false, true]) {
+    it(`preserves a plain routed resource without parent annotations (child: ${withChild})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model OperationStatus is ProxyResource<StatusProperties> {
+  ...ResourceNameParameter<OperationStatus, SegmentName = "operationStatuses">;
+}
+model StatusProperties { value?: string; }
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string): ArmResponse<OperationStatus> | ErrorResponse;
+  ${
+    withChild
+      ? `@get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}/widgets/{widgetName}")
+  getWidget(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @path widgetName: string): ArmResponse<Widget> | ErrorResponse;`
+      : ""
+  }
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const model = sdkContext.sdkPackage.models.find(
+        (m) => m.name === "OperationStatus"
+      )?.__raw;
+      ok(model && model.kind === "Model");
+      const key = getResourceTypeKey(program, model);
+      ok(key);
+      strictEqual(getSegment(program, key.keyProperty), "operationStatuses");
+      const [root] = createModel(sdkContext);
+      const schema = buildArmProviderSchema(sdkContext, root);
+      const parent = schema.resources.find((resource) =>
+        resource.metadata.resourceType.endsWith("/operationStatuses")
+      );
+      ok(parent, "parent resource must remain available");
+      if (withChild) {
+        const child = schema.resources.find((resource) =>
+          resource.metadata.resourceType.endsWith("/operationStatuses/widgets")
+        );
+        ok(child, "child resource must remain available");
+        strictEqual(
+          child.metadata.parentResourceId?.path,
+          parent.metadata.resourceIdPattern.path
+        );
+      }
+    });
+  }
+
+  it("preserves a plain resource read in resolve-arm-resources mode", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model OperationStatus is ProxyResource<StatusProperties> {
+  ...ResourceNameParameter<OperationStatus, SegmentName = "operationStatuses">;
+}
+model StatusProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string): ArmResponse<OperationStatus> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const model = sdkContext.sdkPackage.models.find(
+      (m) => m.name === "OperationStatus"
+    );
+    ok(
+      model?.decorators.some(
+        (d) =>
+          d.name === armResourceInternal || d.name === armResourceWithParameter
+      ),
+      "SDK model must retain the ARM resource annotation"
+    );
+    const [root] = createModel(sdkContext);
+    deepStrictEqual(
+      [...collectResourceModelIds(sdkContext.sdkPackage.models)].sort(),
+      [...collectResourceModelIds(root.models)].sort()
+    );
+    const schema = resolveArmResources(program, sdkContext);
+    const ids = [
+      ...schema.nonResourceMethods.map((method) => method.methodId),
+      ...schema.resources.flatMap((resource) =>
+        resource.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(
+      ids.some((id) => id.endsWith(".getStatus")),
+      "plain resource read must remain public"
+    );
+  });
+
+  it("preserves a differently named parent inferred from a nested child path", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@subscriptionResource
+model WidgetDetail is ProxyResource<WidgetDetailProperties> { ...ResourceNameParameter<WidgetDetail>; }
+model WidgetDetailProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string): ArmResponse<Widget> | ErrorResponse;
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}/widgetDetails/{detailName}")
+  getDetail(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @path detailName: string): ArmResponse<WidgetDetail> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    const schema = buildArmProviderSchema(sdkContext, root);
+    const parent = schema.resources.find((r) =>
+      r.metadata.resourceType.endsWith("/operationStatuses")
+    );
+    const child = schema.resources.find((r) =>
+      r.metadata.resourceType.endsWith("/operationStatuses/widgetDetails")
+    );
+    ok(parent, "parent resource must remain available");
+    ok(child, "child resource must remain available");
+    strictEqual(
+      child.metadata.parentResourceId?.path,
+      parent.metadata.resourceIdPattern.path
+    );
+    const resolved = resolveArmResources(program, sdkContext);
+    const ids = [
+      ...resolved.nonResourceMethods.map((method) => method.methodId),
+      ...resolved.resources.flatMap((resource) =>
+        resource.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(ids.some((id) => id.endsWith(".getStatus")));
+  });
+
+  for (const evidence of ["write", "child"] as const) {
+    it(`preserves fixed-enum resource paths matched to literal ${evidence} paths`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@subscriptionResource
+model WidgetDetail is ProxyResource<WidgetDetailProperties> { ...ResourceNameParameter<WidgetDetail>; }
+model WidgetDetailProperties { value?: string; }
+enum StatusName { default: "default" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  ${
+    evidence === "write"
+      ? `@put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/default")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;`
+      : `@get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/default/widgetDetails/{detailName}")
+  getDetail(...ApiVersionParameter, ...SubscriptionIdParameter, @path detailName: string): ArmResponse<WidgetDetail> | ErrorResponse;`
+  }
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      const schema = buildArmProviderSchema(sdkContext, root);
+      const resource = schema.resources.find((r) =>
+        r.metadata.resourceType.endsWith("/operationStatuses")
+      );
+      ok(resource, "resource must remain available");
+      ok(
+        resource.metadata.methods.some((method) =>
+          method.methodId.endsWith(".getStatus")
+        )
+      );
+      const resolved = resolveArmResources(program, sdkContext);
+      const ids = [
+        ...resolved.nonResourceMethods.map((method) => method.methodId),
+        ...resolved.resources.flatMap((r) =>
+          r.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(ids.some((id) => id.endsWith(".getStatus")));
+    });
+  }
+
+  it("preserves a fixed-enum resource read with a string-parameter write", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { default: "default" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    const schema = buildArmProviderSchema(sdkContext, root);
+    const resource = schema.resources.find((r) =>
+      r.metadata.resourceType.endsWith("/operationStatuses")
+    );
+    ok(resource, "resource must remain available");
+    ok(
+      resource.metadata.methods.some((method) =>
+        method.methodId.endsWith(".getStatus")
+      )
+    );
+    const resolved = resolveArmResources(program, sdkContext);
+    ok(
+      resolved.nonResourceMethods.some((method) =>
+        method.methodId.endsWith(".getStatus")
+      )
+    );
+  });
+
+  it("preserves a fixed-enum resource read with a string-parameter child", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@subscriptionResource
+model WidgetDetail is ProxyResource<WidgetDetailProperties> { ...ResourceNameParameter<WidgetDetail>; }
+model WidgetDetailProperties { value?: string; }
+enum StatusName { default: "default" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}/widgetDetails/{detailName}")
+  getDetail(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @path detailName: string): ArmResponse<WidgetDetail> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    const schema = buildArmProviderSchema(sdkContext, root);
+    const resource = schema.resources.find((r) =>
+      r.metadata.resourceType.endsWith("/operationStatuses")
+    );
+    ok(resource, "resource must remain available");
+    ok(
+      resource.metadata.methods.some((method) =>
+        method.methodId.endsWith(".getStatus")
+      )
+    );
+    const resolved = resolveArmResources(program, sdkContext);
+    ok(
+      resolved.nonResourceMethods.some((method) =>
+        method.methodId.endsWith(".getStatus")
+      )
+    );
+  });
+
+  it("does not infer resource evidence from disjoint fixed-enum write paths", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { default: "default" }
+enum OtherName { other: "other" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putOther(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    const schema = buildArmProviderSchema(sdkContext, root);
+    const ids = [
+      ...schema.nonResourceMethods.map((method) => method.methodId),
+      ...schema.resources.flatMap((r) =>
+        r.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(
+      !ids.some((id) => id.endsWith(".getPoll")),
+      "disjoint write must not preserve polling GET"
+    );
+    const resolved = resolveArmResources(program, sdkContext);
+    ok(
+      !resolved.nonResourceMethods.some((method) =>
+        method.methodId.endsWith(".getPoll")
+      )
+    );
+    ok(
+      !resolved.resources.some((resource) =>
+        resource.metadata.methods.some((method) =>
+          method.methodId.endsWith(".getPoll")
+        )
+      )
+    );
+  });
+
+  it("does not infer resource evidence from disjoint multi-value enums", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { a: "a", b: "b" }
+enum OtherName { c: "c", d: "d" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putOther(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    for (const schema of [
+      buildArmProviderSchema(sdkContext, root),
+      resolveArmResources(program, sdkContext)
+    ]) {
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((r) =>
+          r.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(
+        !ids.some((id) => id.endsWith(".getPoll")),
+        "disjoint multi-value enum must not preserve polling GET"
+      );
+    }
+  });
+
+  for (const coversCandidate of [false, true]) {
+    it(`uses multi-value enum write evidence only when it covers the GET domain (${coversCandidate})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { a: "a", b: "b" }
+enum OtherName { ${coversCandidate ? 'a: "a", b: "b", c: "c"' : 'b: "b", c: "c"'} }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          coversCandidate
+        );
+      }
+    });
+  }
+
+  it("does not infer resource evidence from constrained string write paths", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { default: "default" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putOther(...ApiVersionParameter, ...SubscriptionIdParameter, @pattern("^other$") @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const write = getAllSdkClients(sdkContext)
+      .flatMap((client) => client.methods)
+      .find((method) => method.crossLanguageDefinitionId.endsWith(".putOther"));
+    const pathParameter = write?.operation.parameters.find(
+      (parameter) =>
+        parameter.kind === "path" && parameter.serializedName === "statusName"
+    );
+    ok(pathParameter?.__raw);
+    strictEqual(getPattern(program, pathParameter.__raw), "^other$");
+    const [root] = createModel(sdkContext);
+    const schema = buildArmProviderSchema(sdkContext, root);
+    const ids = [
+      ...schema.nonResourceMethods.map((method) => method.methodId),
+      ...schema.resources.flatMap((r) =>
+        r.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(
+      !ids.some((id) => id.endsWith(".getPoll")),
+      "constrained write must not preserve polling GET"
+    );
+    const resolved = resolveArmResources(program, sdkContext);
+    ok(
+      !resolved.nonResourceMethods.some((method) =>
+        method.methodId.endsWith(".getPoll")
+      )
+    );
+    ok(
+      !resolved.resources.some((resource) =>
+        resource.metadata.methods.some((method) =>
+          method.methodId.endsWith(".getPoll")
+        )
+      )
+    );
+  });
+
+  it("preserves a resource read with a matching HEAD while excluding non-resource polling", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string): ArmResponse<Widget> | ErrorResponse;
+  @head
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  headStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string): ArmResponse<void> | ErrorResponse;
+  @get
+  @route("/providers/Microsoft.ContosoProviderHub/operationStatuses/{operationId}")
+  getPoll(...ApiVersionParameter, ...Azure.ResourceManager.CommonTypes.OperationIdParameter): ArmResponse<Azure.ResourceManager.CommonTypes.OperationStatusResult> | ErrorResponse;
+  @head
+  @route("/providers/Microsoft.ContosoProviderHub/operationStatuses/{operationId}")
+  headPoll(...ApiVersionParameter, ...Azure.ResourceManager.CommonTypes.OperationIdParameter): ArmResponse<void> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    for (const schema of [
+      buildArmProviderSchema(sdkContext, root),
+      resolveArmResources(program, sdkContext)
+    ]) {
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((r) =>
+          r.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(
+        ids.some((id) => id.endsWith(".getStatus")),
+        "resource read must remain available"
+      );
+      ok(
+        ids.some((id) => id.endsWith(".headStatus")),
+        "resource HEAD must remain available"
+      );
+      ok(
+        !ids.some((id) => id.endsWith(".getPoll")),
+        "non-resource polling GET must remain excluded"
+      );
+      ok(
+        ids.some((id) => id.endsWith(".headPoll")),
+        "non-GET must remain available"
+      );
+    }
+  });
+
+  for (const evidenceKind of ["write", "child"] as const) {
+    for (const coversCandidate of [false, true]) {
+      it(`checks a single-value GET against ${evidenceKind} multi-value enum evidence (${coversCandidate})`, async () => {
+        const program = await typeSpecCompile(
+          `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@subscriptionResource
+model WidgetDetail is ProxyResource<WidgetDetailProperties> { ...ResourceNameParameter<WidgetDetail>; }
+model WidgetDetailProperties { value?: string; }
+enum StatusName { default: "default" }
+enum OtherName { ${coversCandidate ? 'default: "default", other: "other"' : 'other: "other", another: "another"'} }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  ${
+    evidenceKind === "write"
+      ? `@put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;`
+      : `@get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}/widgetDetails/{detailName}")
+  getDetail(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: OtherName, @path detailName: string): ArmResponse<WidgetDetail> | ErrorResponse;`
+  }
+}
+`,
+          runner
+        );
+        ok(
+          !program.diagnostics.some(
+            (diagnostic) => diagnostic.severity === "error"
+          )
+        );
+        const sdkContext = await createCSharpSdkContext(
+          createEmitterContext(program)
+        );
+        const [root] = createModel(sdkContext);
+        for (const schema of [
+          buildArmProviderSchema(sdkContext, root),
+          resolveArmResources(program, sdkContext)
+        ]) {
+          const ids = [
+            ...schema.nonResourceMethods.map((method) => method.methodId),
+            ...schema.resources.flatMap((r) =>
+              r.metadata.methods.map((method) => method.methodId)
+            )
+          ];
+          strictEqual(
+            ids.some((id) => id.endsWith(".getStatus")),
+            coversCandidate
+          );
+        }
+      });
+    }
+  }
+
+  for (const constrained of [false, true]) {
+    it(`checks derived-string write evidence with constraints (${constrained})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { default: "default" }
+${constrained ? '@pattern("^other$")' : ""}
+scalar ParentName extends string;
+scalar OtherName extends ParentName;
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          !constrained
+        );
+      }
+    });
+  }
+
+  for (const constrained of [false, true]) {
+    it(`checks extensible-enum write evidence with constraints (${constrained})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { default: "default" }
+union OtherName { string, other: "other" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, ${constrained ? '@pattern("^other$")' : ""} @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          !constrained
+        );
+      }
+    });
+  }
+
+  for (const constrained of [false, true]) {
+    it(`checks extensible-enum scalar branch constraints (${constrained})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { default: "default" }
+${constrained ? '@pattern("^other$")' : ""}
+scalar OpenName extends string;
+union OtherName { OpenName, other: "other" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          !constrained
+        );
+      }
+    });
+  }
+
+  for (const constrained of [false, true]) {
+    it(`checks extensible-enum evidence against a string GET (${constrained})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+union OtherName { string, other: "other" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, ${constrained ? '@pattern("^other$")' : ""} @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          !constrained
+        );
+      }
+    });
+  }
+
+  it("does not infer resource evidence from disjoint numeric ranges", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @minValue(1) @maxValue(5) @path statusName: int32): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putOther(...ApiVersionParameter, ...SubscriptionIdParameter, @minValue(20) @maxValue(30) @path statusName: int32, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    for (const schema of [
+      buildArmProviderSchema(sdkContext, root),
+      resolveArmResources(program, sdkContext)
+    ]) {
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((r) =>
+          r.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(
+        !ids.some((id) => id.endsWith(".getPoll")),
+        "disjoint numeric evidence must not preserve polling GET"
+      );
+    }
+  });
+
+  for (const sameBounds of [false, true]) {
+    it(`uses numeric evidence only with identical bounds (${sameBounds})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @minValue(1) @maxValue(5) @path statusName: int32): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, ${sameBounds ? "@minValue(1) @maxValue(5)" : "@minValue(0) @maxValue(10)"} @path statusName: int32, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          sameBounds
+        );
+      }
+    });
+  }
+
+  for (const evidenceConstraint of ["@minValue(-1)", "@minValueExclusive(1)"]) {
+    it(`does not treat different numeric lower bounds as identical (${evidenceConstraint})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @minValue(1) @path statusName: int32): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putOther(...ApiVersionParameter, ...SubscriptionIdParameter, ${evidenceConstraint} @path statusName: int32, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        ok(
+          !ids.some((id) => id.endsWith(".getPoll")),
+          "different numeric bounds must not preserve polling GET"
+        );
+      }
+    });
+  }
+
+  for (const sameQuery of [false, true]) {
+    it(`uses lifecycle evidence only for matching fixed queries (${sameQuery})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}?kind=poll")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}?kind=${sameQuery ? "poll" : "resource"}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const methods = getAllSdkClients(sdkContext).flatMap(
+        (client) => client.methods
+      );
+      ok(
+        methods
+          .find((method) =>
+            method.crossLanguageDefinitionId.endsWith(".getStatus")
+          )
+          ?.operation.path.includes("?kind=poll")
+      );
+      ok(
+        methods
+          .find((method) =>
+            method.crossLanguageDefinitionId.endsWith(".putStatus")
+          )
+          ?.operation.path.includes(`?kind=${sameQuery ? "poll" : "resource"}`)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          sameQuery
+        );
+      }
+    });
+  }
+
+  it("does not use string evidence for a numeric polling path", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: int32): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putOther(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    for (const schema of [
+      buildArmProviderSchema(sdkContext, root),
+      resolveArmResources(program, sdkContext)
+    ]) {
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((r) =>
+          r.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(
+        !ids.some((id) => id.endsWith(".getPoll")),
+        "string evidence must not preserve a numeric polling GET"
+      );
+    }
+  });
+
+  it("does not use string evidence for a numeric enum polling path", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { a: 1, b: 2 }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putOther(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    for (const schema of [
+      buildArmProviderSchema(sdkContext, root),
+      resolveArmResources(program, sdkContext)
+    ]) {
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((r) =>
+          r.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(
+        !ids.some((id) => id.endsWith(".getPoll")),
+        "string evidence must not preserve a numeric enum polling GET"
+      );
+    }
+  });
+
+  it("does not use string evidence for a numeric union polling path", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+union StatusName { int32, float64 }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putOther(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const get = getAllSdkClients(sdkContext)
+      .flatMap((client) => client.methods)
+      .find((method) => method.crossLanguageDefinitionId.endsWith(".getPoll"));
+    const param = get?.operation.parameters.find(
+      (p) => p.kind === "path" && p.serializedName === "statusName"
+    );
+    strictEqual(param?.type.kind, "union");
+    const [root] = createModel(sdkContext);
+    for (const schema of [
+      buildArmProviderSchema(sdkContext, root),
+      resolveArmResources(program, sdkContext)
+    ]) {
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((r) =>
+          r.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(
+        !ids.some((id) => id.endsWith(".getPoll")),
+        "string evidence must not preserve a numeric union polling GET"
+      );
+    }
+  });
+
+  for (const numeric of [false, true]) {
+    it(`uses string evidence for union candidates only when the domain is string-only (${numeric})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+scalar OpenName extends string;
+union StatusName { OpenName, ${numeric ? "int32" : 'other: "other"'} }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const get = getAllSdkClients(sdkContext)
+        .flatMap((client) => client.methods)
+        .find((method) =>
+          method.crossLanguageDefinitionId.endsWith(".getStatus")
+        );
+      const param = get?.operation.parameters.find(
+        (p) => p.kind === "path" && p.serializedName === "statusName"
+      );
+      strictEqual(param?.type.kind, "union");
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          !numeric
+        );
+      }
+    });
+  }
+
+  for (const constrained of [false, true]) {
+    it(`checks open union evidence against a string-only union GET (${constrained})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+scalar OpenName extends string;
+union StatusName { OpenName, other: "other" }
+union OtherName { string, other: "other" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, ${constrained ? '@pattern("^other$")' : ""} @path statusName: OtherName, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      for (const schema of [
+        buildArmProviderSchema(sdkContext, root),
+        resolveArmResources(program, sdkContext)
+      ]) {
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          !constrained
+        );
+      }
+    });
+  }
+
+  it("preserves a plain resource read with a differently named model segment and matching write", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    const schema = buildArmProviderSchema(sdkContext, root);
+    const resource = schema.resources.find((r) =>
+      r.metadata.resourceType.endsWith("/operationStatuses")
+    );
+    ok(resource, "resource must remain available");
+    ok(
+      resource.metadata.methods.some((method) =>
+        method.methodId.endsWith(".getStatus")
+      )
+    );
+    ok(
+      resource.metadata.methods.some((method) =>
+        method.methodId.endsWith(".putStatus")
+      )
+    );
+    const resolved = resolveArmResources(program, sdkContext);
+    const resolvedIds = [
+      ...resolved.nonResourceMethods.map((method) => method.methodId),
+      ...resolved.resources.flatMap((resource) =>
+        resource.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(resolvedIds.some((id) => id.endsWith(".getStatus")));
+    ok(resolvedIds.some((id) => id.endsWith(".putStatus")));
+  });
+
+  it("does not treat a nested details GET as a child resource read", async () => {
+    const program = await typeSpecCompile(
+      `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@parentResource(Widget)
+model WidgetDetail is ProxyResource<WidgetDetailProperties> { ...ResourceNameParameter<WidgetDetail>; }
+model WidgetDetailProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string): ArmResponse<Widget> | ErrorResponse;
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}/details")
+  getDetails(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string): ArmResponse<WidgetDetail> | ErrorResponse;
+}
+`,
+      runner
+    );
+    ok(
+      !program.diagnostics.some((diagnostic) => diagnostic.severity === "error")
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [root] = createModel(sdkContext);
+    const schema = buildArmProviderSchema(sdkContext, root);
+    const ids = [
+      ...schema.nonResourceMethods.map((method) => method.methodId),
+      ...schema.resources.flatMap((resource) =>
+        resource.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(
+      !ids.some((id) => id.endsWith(".getPoll")),
+      "polling endpoint must remain excluded"
+    );
+    ok(
+      ids.some((id) => id.endsWith(".getDetails")),
+      "details operation must remain available"
+    );
+    const resolved = resolveArmResources(program, sdkContext);
+    const resolvedIds = [
+      ...resolved.nonResourceMethods.map((method) => method.methodId),
+      ...resolved.resources.flatMap((resource) =>
+        resource.metadata.methods.map((method) => method.methodId)
+      )
+    ];
+    ok(!resolvedIds.some((id) => id.endsWith(".getPoll")));
+    ok(resolvedIds.some((id) => id.endsWith(".getDetails")));
+  });
 
   it("should detect non-resource methods on subscription scope", async () => {
     const program = await typeSpecCompile(

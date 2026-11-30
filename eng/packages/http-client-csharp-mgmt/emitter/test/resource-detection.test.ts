@@ -11,6 +11,7 @@ import { TestHost } from "@typespec/compiler/testing";
 import { createModel } from "@typespec/http-client-csharp";
 import { buildArmProviderSchema } from "../src/resource-detection.js";
 import { resolveArmResources } from "../src/resolve-arm-resources-converter.js";
+import { collectResourceModelIds } from "../src/resource-polling-classifier.js";
 import { ok, strictEqual, deepStrictEqual } from "assert";
 import {
   ArmResourceSchema,
@@ -2867,6 +2868,20 @@ interface TrafficEndpoints {
     const armProviderSchema = buildArmProviderSchema(sdkContext, root);
     ok(armProviderSchema);
     ok(armProviderSchema.resources);
+
+    // Both detector inputs must recognize inherited custom ARM resources alike.
+    const sdkResourceIds = collectResourceModelIds(
+      sdkContext.sdkPackage.models
+    );
+    const inputResourceIds = collectResourceModelIds(root.models);
+    deepStrictEqual([...sdkResourceIds].sort(), [...inputResourceIds].sort());
+    for (const id of [
+      "Microsoft.ContosoProviderHub.TrafficProfile",
+      "Microsoft.ContosoProviderHub.TrafficEndpoint"
+    ]) {
+      ok(sdkResourceIds.has(id));
+      ok(inputResourceIds.has(id));
+    }
 
     // Should have TrafficProfile and TrafficEndpoint as resources
     strictEqual(
