@@ -47,8 +47,9 @@ namespace Azure.ResourceManager.MongoCluster.Models
         /// <param name="authConfig"> The authentication configuration for the cluster. </param>
         /// <param name="encryption"> The encryption configuration for the cluster. Depends on identity being configured. </param>
         /// <param name="networkBypassMode"> The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions. </param>
+        /// <param name="serviceManagedFailover"> The service-managed failover configuration for the cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MongoClusterProperties(MongoClusterCreateMode? createMode, MongoClusterRestoreContent restoreParameters, MongoClusterReplicaContent replicaParameters, MongoClusterAdministratorProperties administrator, string serverVersion, string connectionString, MongoClusterProvisioningState? provisioningState, MongoClusterStatus? clusterStatus, MongoClusterPublicNetworkAccess? publicNetworkAccess, HighAvailabilityProperties highAvailability, MongoClusterStorageProperties storage, ShardingProperties sharding, ComputeProperties compute, BackupProperties backup, DataApiProperties dataApi, IReadOnlyList<MongoClusterPrivateEndpointConnection> privateEndpointConnections, IList<MongoClusterPreviewFeature> previewFeatures, MongoClusterReplicationProperties replica, string infrastructureVersion, AuthConfigProperties authConfig, EncryptionProperties encryption, MongoClusterNetworkBypassMode? networkBypassMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MongoClusterProperties(MongoClusterCreateMode? createMode, MongoClusterRestoreContent restoreParameters, MongoClusterReplicaContent replicaParameters, MongoClusterAdministratorProperties administrator, string serverVersion, string connectionString, MongoClusterProvisioningState? provisioningState, MongoClusterStatus? clusterStatus, MongoClusterPublicNetworkAccess? publicNetworkAccess, HighAvailabilityProperties highAvailability, MongoClusterStorageProperties storage, ShardingProperties sharding, ComputeProperties compute, BackupProperties backup, DataApiProperties dataApi, IReadOnlyList<MongoClusterPrivateEndpointConnection> privateEndpointConnections, IList<MongoClusterPreviewFeature> previewFeatures, MongoClusterReplicationProperties replica, string infrastructureVersion, AuthConfigProperties authConfig, EncryptionProperties encryption, MongoClusterNetworkBypassMode? networkBypassMode, ServiceManagedFailoverProperties serviceManagedFailover, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CreateMode = createMode;
             RestoreParameters = restoreParameters;
@@ -72,6 +73,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
             AuthConfig = authConfig;
             Encryption = encryption;
             NetworkBypassMode = networkBypassMode;
+            ServiceManagedFailover = serviceManagedFailover;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -140,6 +142,9 @@ namespace Azure.ResourceManager.MongoCluster.Models
 
         /// <summary> The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions. </summary>
         public MongoClusterNetworkBypassMode? NetworkBypassMode { get; set; }
+
+        /// <summary> The service-managed failover configuration for the cluster. </summary>
+        internal ServiceManagedFailoverProperties ServiceManagedFailover { get; set; }
 
         /// <summary> The target high availability mode requested for the cluster. </summary>
         public HighAvailabilityMode? HighAvailabilityTargetMode
@@ -245,6 +250,23 @@ namespace Azure.ResourceManager.MongoCluster.Models
                     Encryption = new EncryptionProperties();
                 }
                 Encryption.CustomerManagedKeyEncryption = value;
+            }
+        }
+
+        /// <summary> Whether service-managed failover is enabled for the cluster. </summary>
+        public ServiceManagedFailoverMode? ServiceManagedFailoverMode
+        {
+            get
+            {
+                return ServiceManagedFailover is null ? default : ServiceManagedFailover.Mode;
+            }
+            set
+            {
+                if (ServiceManagedFailover is null)
+                {
+                    ServiceManagedFailover = new ServiceManagedFailoverProperties();
+                }
+                ServiceManagedFailover.Mode = value;
             }
         }
     }
