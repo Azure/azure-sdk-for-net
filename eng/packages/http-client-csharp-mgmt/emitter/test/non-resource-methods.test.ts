@@ -1829,6 +1829,795 @@ interface Reads {
     });
   }
 
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const sameQuery of [false, true]) {
+      it(`checks fixed query parameter evidence (${detection}, matching: ${sameQuery})`, async () => {
+        const program = await typeSpecCompile(
+          `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: "poll"): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: "${sameQuery ? "poll" : "resource"}", @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+          runner
+        );
+        ok(
+          !program.diagnostics.some(
+            (diagnostic) => diagnostic.severity === "error"
+          )
+        );
+        const sdkContext = await createCSharpSdkContext(
+          createEmitterContext(program)
+        );
+        const methods = getAllSdkClients(sdkContext).flatMap(
+          (client) => client.methods
+        );
+        for (const [name, expected] of [
+          ["getStatus", "poll"],
+          ["putStatus", sameQuery ? "poll" : "resource"]
+        ] as const) {
+          const method = methods.find((item) =>
+            item.crossLanguageDefinitionId.endsWith(`.${name}`)
+          );
+          ok(method);
+          const query = method.operation.parameters.find(
+            (parameter) =>
+              parameter.kind === "query" && parameter.serializedName === "kind"
+          );
+          ok(query && query.type.kind === "constant");
+          strictEqual(query.type.value, expected);
+        }
+        const [root] = createModel(sdkContext);
+        const schema =
+          detection === "path-driven"
+            ? buildArmProviderSchema(sdkContext, root)
+            : resolveArmResources(program, sdkContext);
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          sameQuery
+        );
+      });
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const sameQuery of [false, true]) {
+      it(`checks fixed enum query parameter evidence (${detection}, matching: ${sameQuery})`, async () => {
+        const program = await typeSpecCompile(
+          `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum QueryKind { poll: "poll", resource: "resource" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: QueryKind.poll): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: QueryKind.${sameQuery ? "poll" : "resource"}, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+          runner
+        );
+        ok(
+          !program.diagnostics.some(
+            (diagnostic) => diagnostic.severity === "error"
+          )
+        );
+        const sdkContext = await createCSharpSdkContext(
+          createEmitterContext(program)
+        );
+        const methods = getAllSdkClients(sdkContext).flatMap(
+          (client) => client.methods
+        );
+        for (const [name, expected] of [
+          ["getStatus", "poll"],
+          ["putStatus", sameQuery ? "poll" : "resource"]
+        ] as const) {
+          const method = methods.find((item) =>
+            item.crossLanguageDefinitionId.endsWith(`.${name}`)
+          );
+          ok(method);
+          const query = method.operation.parameters.find(
+            (parameter) =>
+              parameter.kind === "query" && parameter.serializedName === "kind"
+          );
+          ok(
+            query &&
+              (query.type.kind === "constant" ||
+                query.type.kind === "enumvalue")
+          );
+          strictEqual(query.type.value, expected);
+        }
+        const [root] = createModel(sdkContext);
+        const schema =
+          detection === "path-driven"
+            ? buildArmProviderSchema(sdkContext, root)
+            : resolveArmResources(program, sdkContext);
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          sameQuery
+        );
+      });
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const sameQuery of [false, true]) {
+      it(`checks single-value enum query evidence (${detection}, matching: ${sameQuery})`, async () => {
+        const program = await typeSpecCompile(
+          `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum PollKind { poll: "poll" }
+enum ResourceKind { resource: "resource" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: PollKind): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: ${sameQuery ? "PollKind" : "ResourceKind"}, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+          runner
+        );
+        ok(
+          !program.diagnostics.some(
+            (diagnostic) => diagnostic.severity === "error"
+          )
+        );
+        const sdkContext = await createCSharpSdkContext(
+          createEmitterContext(program)
+        );
+        const methods = getAllSdkClients(sdkContext).flatMap(
+          (client) => client.methods
+        );
+        for (const [name, expected] of [
+          ["getStatus", "poll"],
+          ["putStatus", sameQuery ? "poll" : "resource"]
+        ] as const) {
+          const method = methods.find((item) =>
+            item.crossLanguageDefinitionId.endsWith(`.${name}`)
+          );
+          ok(method);
+          const query = method.operation.parameters.find(
+            (parameter) =>
+              parameter.kind === "query" && parameter.serializedName === "kind"
+          );
+          ok(
+            query &&
+              query.type.kind === "enum" &&
+              query.type.isFixed &&
+              query.type.values.length === 1
+          );
+          strictEqual(query.type.values[0].value, expected);
+        }
+        const [root] = createModel(sdkContext);
+        const schema =
+          detection === "path-driven"
+            ? buildArmProviderSchema(sdkContext, root)
+            : resolveArmResources(program, sdkContext);
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          sameQuery
+        );
+      });
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const kind of [
+      "numeric literal",
+      "numeric enum member",
+      "string literal"
+    ] as const) {
+      it(`checks ${kind} against string evidence (${detection})`, async () => {
+        const candidateType =
+          kind === "numeric literal"
+            ? "1"
+            : kind === "numeric enum member"
+              ? "StatusName.one"
+              : '"one"';
+        const program = await typeSpecCompile(
+          `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { one: 1, two: 2 }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: ${candidateType}): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+          runner
+        );
+        ok(
+          !program.diagnostics.some(
+            (diagnostic) => diagnostic.severity === "error"
+          )
+        );
+        const sdkContext = await createCSharpSdkContext(
+          createEmitterContext(program)
+        );
+        const method = getAllSdkClients(sdkContext)
+          .flatMap((client) => client.methods)
+          .find((item) =>
+            item.crossLanguageDefinitionId.endsWith(".getStatus")
+          );
+        ok(method);
+        const parameter = method.operation.parameters.find(
+          (item) => item.kind === "path" && item.serializedName === "statusName"
+        );
+        ok(parameter);
+        strictEqual(
+          parameter.type.kind,
+          kind === "numeric enum member" ? "enumvalue" : "constant"
+        );
+        const [root] = createModel(sdkContext);
+        const schema =
+          detection === "path-driven"
+            ? buildArmProviderSchema(sdkContext, root)
+            : resolveArmResources(program, sdkContext);
+        const ids = [
+          ...schema.nonResourceMethods.map((item) => item.methodId),
+          ...schema.resources.flatMap((resource) =>
+            resource.metadata.methods.map((item) => item.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          kind === "string literal"
+        );
+      });
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const evidenceKind of ["write", "child"] as const) {
+      for (const matching of [false, true]) {
+        it(`checks numeric literal ${evidenceKind} evidence (${detection}, matching: ${matching})`, async () => {
+          const program = await typeSpecCompile(
+            `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@subscriptionResource
+model WidgetDetail is ProxyResource<WidgetDetailProperties> { ...ResourceNameParameter<WidgetDetail>; }
+model WidgetDetailProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: 1): ArmResponse<Widget> | ErrorResponse;
+  ${
+    evidenceKind === "write"
+      ? `@put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  evidence(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: ${matching ? 1 : 2}, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;`
+      : `@get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}/widgetDetails/{detailName}")
+  evidence(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: ${matching ? 1 : 2}, @path detailName: string): ArmResponse<WidgetDetail> | ErrorResponse;`
+  }
+}
+`,
+            runner
+          );
+          ok(
+            !program.diagnostics.some(
+              (diagnostic) => diagnostic.severity === "error"
+            )
+          );
+          const sdkContext = await createCSharpSdkContext(
+            createEmitterContext(program)
+          );
+          const methods = getAllSdkClients(sdkContext).flatMap(
+            (client) => client.methods
+          );
+          for (const [name, expected] of [
+            ["getStatus", 1],
+            ["evidence", matching ? 1 : 2]
+          ] as const) {
+            const method = methods.find((item) =>
+              item.crossLanguageDefinitionId.endsWith(`.${name}`)
+            );
+            ok(method);
+            const parameter = method.operation.parameters.find(
+              (item) =>
+                item.kind === "path" && item.serializedName === "statusName"
+            );
+            ok(parameter && parameter.type.kind === "constant");
+            strictEqual(parameter.type.value, expected);
+          }
+          const [root] = createModel(sdkContext);
+          const schema =
+            detection === "path-driven"
+              ? buildArmProviderSchema(sdkContext, root)
+              : resolveArmResources(program, sdkContext);
+          const ids = [
+            ...schema.nonResourceMethods.map((method) => method.methodId),
+            ...schema.resources.flatMap((resource) =>
+              resource.metadata.methods.map((method) => method.methodId)
+            )
+          ];
+          strictEqual(
+            ids.some((id) => id.endsWith(".getStatus")),
+            matching
+          );
+        });
+      }
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const sameQuery of [false, true]) {
+      it(`checks multi-value enum query evidence (${detection}, matching: ${sameQuery})`, async () => {
+        const program = await typeSpecCompile(
+          `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum PollKind { a: "pollA", b: "pollB" }
+enum ResourceKind { a: "resourceA", b: "resourceB" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: PollKind): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: ${sameQuery ? "PollKind" : "ResourceKind"}, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+          runner
+        );
+        ok(
+          !program.diagnostics.some(
+            (diagnostic) => diagnostic.severity === "error"
+          )
+        );
+        const sdkContext = await createCSharpSdkContext(
+          createEmitterContext(program)
+        );
+        const methods = getAllSdkClients(sdkContext).flatMap(
+          (client) => client.methods
+        );
+        for (const name of ["getStatus", "putStatus"]) {
+          const method = methods.find((item) =>
+            item.crossLanguageDefinitionId.endsWith(`.${name}`)
+          );
+          ok(method);
+          const query = method.operation.parameters.find(
+            (parameter) =>
+              parameter.kind === "query" && parameter.serializedName === "kind"
+          );
+          ok(
+            query &&
+              query.type.kind === "enum" &&
+              query.type.isFixed &&
+              query.type.values.length === 2
+          );
+        }
+        const [root] = createModel(sdkContext);
+        const schema =
+          detection === "path-driven"
+            ? buildArmProviderSchema(sdkContext, root)
+            : resolveArmResources(program, sdkContext);
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          sameQuery
+        );
+      });
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const evidenceKind of [
+      "matching",
+      "conflicting",
+      "missing"
+    ] as const) {
+      it(`checks constrained query evidence (${detection}, ${evidenceKind})`, async () => {
+        const program = await typeSpecCompile(
+          `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @pattern("^poll$") @query kind: string): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, ${evidenceKind === "missing" ? "" : `@pattern("^${evidenceKind === "matching" ? "poll" : "resource"}$") @query kind: string,`} @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+          runner
+        );
+        ok(
+          !program.diagnostics.some(
+            (diagnostic) => diagnostic.severity === "error"
+          )
+        );
+        const sdkContext = await createCSharpSdkContext(
+          createEmitterContext(program)
+        );
+        const methods = getAllSdkClients(sdkContext).flatMap(
+          (client) => client.methods
+        );
+        const get = methods.find((item) =>
+          item.crossLanguageDefinitionId.endsWith(".getStatus")
+        );
+        ok(get);
+        const query = get.operation.parameters.find(
+          (parameter) =>
+            parameter.kind === "query" && parameter.serializedName === "kind"
+        );
+        ok(query?.__raw);
+        strictEqual(getPattern(program, query.__raw), "^poll$");
+        const [root] = createModel(sdkContext);
+        const schema =
+          detection === "path-driven"
+            ? buildArmProviderSchema(sdkContext, root)
+            : resolveArmResources(program, sdkContext);
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          evidenceKind === "matching"
+        );
+      });
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const kind of ["inherited string", "numeric"] as const) {
+      for (const matching of [false, true]) {
+        it(`checks ${kind} query constraints (${detection}, matching: ${matching})`, async () => {
+          const program = await typeSpecCompile(
+            `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@pattern("^poll$") scalar PollKind extends string;
+@pattern("^resource$") scalar ResourceKind extends string;
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, ${kind === "numeric" ? "@minValue(1) @maxValue(5) @query kind: int32" : "@query kind: PollKind"}): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, ${kind === "numeric" ? `${matching ? "@minValue(1) @maxValue(5)" : "@minValue(20) @maxValue(30)"} @query kind: int32` : `@query kind: ${matching ? "PollKind" : "ResourceKind"}`}, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+            runner
+          );
+          ok(
+            !program.diagnostics.some(
+              (diagnostic) => diagnostic.severity === "error"
+            )
+          );
+          const sdkContext = await createCSharpSdkContext(
+            createEmitterContext(program)
+          );
+          const [root] = createModel(sdkContext);
+          const schema =
+            detection === "path-driven"
+              ? buildArmProviderSchema(sdkContext, root)
+              : resolveArmResources(program, sdkContext);
+          const ids = [
+            ...schema.nonResourceMethods.map((method) => method.methodId),
+            ...schema.resources.flatMap((r) =>
+              r.metadata.methods.map((method) => method.methodId)
+            )
+          ];
+          strictEqual(
+            ids.some((id) => id.endsWith(".getStatus")),
+            matching
+          );
+        });
+      }
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const matching of [false, true]) {
+      it(`checks large fixed numeric query values (${detection}, matching: ${matching})`, async () => {
+        const program = await typeSpecCompile(
+          `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: 9007199254740992): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: ${matching ? "9007199254740992" : "9007199254740993"}, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+          runner
+        );
+        ok(
+          !program.diagnostics.some(
+            (diagnostic) => diagnostic.severity === "error"
+          )
+        );
+        const sdkContext = await createCSharpSdkContext(
+          createEmitterContext(program)
+        );
+        const methods = getAllSdkClients(sdkContext).flatMap(
+          (client) => client.methods
+        );
+        for (const name of ["getStatus", "putStatus"]) {
+          const method = methods.find((item) =>
+            item.crossLanguageDefinitionId.endsWith(`.${name}`)
+          );
+          ok(method);
+          const query = method.operation.parameters.find(
+            (parameter) =>
+              parameter.kind === "query" && parameter.serializedName === "kind"
+          );
+          ok(
+            query &&
+              query.type.kind === "constant" &&
+              query.__raw?.type.kind === "Number"
+          );
+          const node = query.__raw.node;
+          ok(
+            node &&
+              "value" in node &&
+              node.value &&
+              "valueAsString" in node.value
+          );
+          strictEqual(
+            node.value.valueAsString,
+            name === "getStatus" || matching
+              ? "9007199254740992"
+              : "9007199254740993"
+          );
+        }
+        const [root] = createModel(sdkContext);
+        const schema =
+          detection === "path-driven"
+            ? buildArmProviderSchema(sdkContext, root)
+            : resolveArmResources(program, sdkContext);
+        const ids = [
+          ...schema.nonResourceMethods.map((method) => method.methodId),
+          ...schema.resources.flatMap((r) =>
+            r.metadata.methods.map((method) => method.methodId)
+          )
+        ];
+        strictEqual(
+          ids.some((id) => id.endsWith(".getStatus")),
+          matching
+        );
+      });
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    it(`rejects unsafe fixed numeric query evidence without a direct source token (${detection})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+alias Large = 9007199254740992;
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: Large): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationResults/{operationId}")
+  putStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path operationId: string, @query kind: Large, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const method = getAllSdkClients(sdkContext)
+        .flatMap((client) => client.methods)
+        .find((item) => item.crossLanguageDefinitionId.endsWith(".getPoll"));
+      ok(method);
+      const query = method.operation.parameters.find(
+        (parameter) =>
+          parameter.kind === "query" && parameter.serializedName === "kind"
+      );
+      ok(
+        query &&
+          query.type.kind === "constant" &&
+          typeof query.type.value === "number" &&
+          !Number.isSafeInteger(query.type.value)
+      );
+      const [root] = createModel(sdkContext);
+      const schema =
+        detection === "path-driven"
+          ? buildArmProviderSchema(sdkContext, root)
+          : resolveArmResources(program, sdkContext);
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((r) =>
+          r.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(!ids.some((id) => id.endsWith(".getPoll")));
+    });
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    for (const evidenceKind of ["write", "child"] as const) {
+      for (const matching of [false, true]) {
+        it(`checks large numeric literal ${evidenceKind} paths (${detection}, matching: ${matching})`, async () => {
+          const program = await typeSpecCompile(
+            `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+@subscriptionResource
+model WidgetDetail is ProxyResource<WidgetDetailProperties> { ...ResourceNameParameter<WidgetDetail>; }
+model WidgetDetailProperties { value?: string; }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getStatus(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: 9007199254740992): ArmResponse<Widget> | ErrorResponse;
+  ${
+    evidenceKind === "write"
+      ? `@put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  evidence(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: ${matching ? "9007199254740992" : "9007199254740993"}, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;`
+      : `@get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}/widgetDetails/{detailName}")
+  evidence(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: ${matching ? "9007199254740992" : "9007199254740993"}, @path detailName: string): ArmResponse<WidgetDetail> | ErrorResponse;`
+  }
+}
+`,
+            runner
+          );
+          ok(
+            !program.diagnostics.some(
+              (diagnostic) => diagnostic.severity === "error"
+            )
+          );
+          const sdkContext = await createCSharpSdkContext(
+            createEmitterContext(program)
+          );
+          const methods = getAllSdkClients(sdkContext).flatMap(
+            (client) => client.methods
+          );
+          for (const [name, expected] of [
+            ["getStatus", "9007199254740992"],
+            ["evidence", matching ? "9007199254740992" : "9007199254740993"]
+          ] as const) {
+            const method = methods.find((item) =>
+              item.crossLanguageDefinitionId.endsWith(`.${name}`)
+            );
+            ok(method);
+            const parameter = method.operation.parameters.find(
+              (item) =>
+                item.kind === "path" && item.serializedName === "statusName"
+            );
+            ok(
+              parameter &&
+                parameter.type.kind === "constant" &&
+                parameter.__raw?.node
+            );
+            const node = parameter.__raw.node;
+            ok("value" in node && node.value && "valueAsString" in node.value);
+            strictEqual(node.value.valueAsString, expected);
+          }
+          const [root] = createModel(sdkContext);
+          const schema =
+            detection === "path-driven"
+              ? buildArmProviderSchema(sdkContext, root)
+              : resolveArmResources(program, sdkContext);
+          const ids = [
+            ...schema.nonResourceMethods.map((method) => method.methodId),
+            ...schema.resources.flatMap((resource) =>
+              resource.metadata.methods.map((method) => method.methodId)
+            )
+          ];
+          strictEqual(
+            ids.some((id) => id.endsWith(".getStatus")),
+            matching
+          );
+        });
+      }
+    }
+  }
+
+  for (const detection of ["path-driven", "resolve-arm-resources"] as const) {
+    it(`does not use an unrepresentably large string length as unrestricted evidence (${detection})`, async () => {
+      const program = await typeSpecCompile(
+        `
+@subscriptionResource
+model Widget is ProxyResource<WidgetProperties> { ...ResourceNameParameter<Widget>; }
+model WidgetProperties { value?: string; }
+enum StatusName { default: "default" }
+interface Reads {
+  @get
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  getPoll(...ApiVersionParameter, ...SubscriptionIdParameter, @path statusName: StatusName): ArmResponse<Widget> | ErrorResponse;
+  @put
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/operationStatuses/{statusName}")
+  evidence(...ApiVersionParameter, ...SubscriptionIdParameter, @minLength(9007199254740993) @path statusName: string, @bodyRoot body: Widget): ArmResponse<Widget> | ErrorResponse;
+}
+`,
+        runner
+      );
+      ok(
+        !program.diagnostics.some(
+          (diagnostic) => diagnostic.severity === "error"
+        )
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      const [root] = createModel(sdkContext);
+      const schema =
+        detection === "path-driven"
+          ? buildArmProviderSchema(sdkContext, root)
+          : resolveArmResources(program, sdkContext);
+      const ids = [
+        ...schema.nonResourceMethods.map((method) => method.methodId),
+        ...schema.resources.flatMap((resource) =>
+          resource.metadata.methods.map((method) => method.methodId)
+        )
+      ];
+      ok(
+        !ids.some((id) => id.endsWith(".getPoll")),
+        "constrained evidence must not preserve a polling GET"
+      );
+    });
+  }
+
   it("preserves a plain resource read with a differently named model segment and matching write", async () => {
     const program = await typeSpecCompile(
       `

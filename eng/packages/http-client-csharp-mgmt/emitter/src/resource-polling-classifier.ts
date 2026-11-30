@@ -5,20 +5,29 @@ import type {
   SdkHttpOperation,
   SdkMethod,
   SdkModelType,
-  SdkPathParameter
+  SdkPathParameter,
+  SdkType
 } from "@azure-tools/typespec-client-generator-core";
 import {
-  getMaxLength,
+  getEncode,
+  getMaxItemsAsNumeric,
+  getMaxLengthAsNumeric,
   getMaxValueAsNumeric,
   getMaxValueExclusiveAsNumeric,
-  getMinLength,
+  getMaxValueExclusiveForScalar,
+  getMaxValueForScalar,
+  getMinItemsAsNumeric,
+  getMinLengthAsNumeric,
   getMinValueAsNumeric,
   getMinValueExclusiveAsNumeric,
+  getMinValueExclusiveForScalar,
+  getMinValueForScalar,
   getPattern,
   isNumericType,
   isStringType,
+  Numeric,
   type Model,
-  type Numeric,
+  type ModelProperty,
   type Program,
   type Scalar,
   type Type
@@ -62,8 +71,8 @@ function getPathParameter(
 function hasNoStringConstraints(program: Program, target: Type): boolean {
   return (
     getPattern(program, target) === undefined &&
-    getMinLength(program, target) === undefined &&
-    getMaxLength(program, target) === undefined
+    getMinLengthAsNumeric(program, target) === undefined &&
+    getMaxLengthAsNumeric(program, target) === undefined
   );
 }
 
@@ -138,6 +147,30 @@ function sameNumeric(
     : right !== undefined && !left.lt(right) && !left.gt(right);
 }
 
+/** Recover a numeric literal exactly when its source token is available. */
+function getExactNumericLiteral(
+  raw: ModelProperty | undefined,
+  value: number
+): Numeric | undefined {
+  const node = raw?.node;
+  const source =
+    node &&
+    "value" in node &&
+    node.value &&
+    typeof node.value === "object" &&
+    "valueAsString" in node.value
+      ? node.value.valueAsString
+      : undefined;
+  if (typeof source === "string") {
+    try {
+      return Numeric(source);
+    } catch {
+      return undefined;
+    }
+  }
+  return Number.isSafeInteger(value) ? Numeric(String(value)) : undefined;
+}
+
 function haveSameNumericBounds(
   program: Program,
   left: Type,
@@ -181,8 +214,32 @@ function areVariableDomainsCompatible(
   const numericCandidate =
     (candidate.__raw && isNumericType(program, candidate.__raw.type)) ||
     (candidateType.kind === "enum" &&
-      candidateType.values.some((value) => typeof value.value === "number"));
+      candidateType.values.some((value) => typeof value.value === "number")) ||
+    ((candidateType.kind === "constant" ||
+      candidateType.kind === "enumvalue") &&
+      typeof candidateType.value === "number");
   if (numericCandidate) {
+    if (candidateType.kind === "constant" && evidenceType.kind === "constant") {
+      const candidateValue =
+        typeof candidateType.value === "number"
+          ? getExactNumericLiteral(candidate.__raw, candidateType.value)
+          : undefined;
+      const evidenceValue =
+        typeof evidenceType.value === "number"
+          ? getExactNumericLiteral(evidence.__raw, evidenceType.value)
+          : undefined;
+      return (
+        !!candidate.__raw &&
+        !!evidence.__raw &&
+        !!candidateValue &&
+        !!evidenceValue &&
+        candidateType.valueType.kind === evidenceType.valueType.kind &&
+        candidateType.valueType.crossLanguageDefinitionId ===
+          evidenceType.valueType.crossLanguageDefinitionId &&
+        sameNumeric(candidateValue, evidenceValue) &&
+        haveSameNumericBounds(program, candidate.__raw, evidence.__raw)
+      );
+    }
     if (
       !candidate.__raw ||
       !evidence.__raw ||
@@ -239,10 +296,14 @@ function areVariableDomainsCompatible(
       evidenceType.crossLanguageDefinitionId &&
     getPattern(program, candidate.__raw) ===
       getPattern(program, evidence.__raw) &&
-    getMinLength(program, candidate.__raw) ===
-      getMinLength(program, evidence.__raw) &&
-    getMaxLength(program, candidate.__raw) ===
-      getMaxLength(program, evidence.__raw) &&
+    sameNumeric(
+      getMinLengthAsNumeric(program, candidate.__raw),
+      getMinLengthAsNumeric(program, evidence.__raw)
+    ) &&
+    sameNumeric(
+      getMaxLengthAsNumeric(program, candidate.__raw),
+      getMaxLengthAsNumeric(program, evidence.__raw)
+    ) &&
     haveSameNumericBounds(program, candidate.__raw, evidence.__raw)
   );
 }
@@ -251,6 +312,285 @@ function areVariableDomainsCompatible(
 function getFixedQuery(path: string): string {
   const queryIndex = path.indexOf("?");
   return queryIndex < 0 ? "" : path.slice(queryIndex + 1);
+}
+
+/** Collect fixed query parameters for conservative evidence comparison. */
+function getFixedQueryParameters(
+  method: SdkMethod<SdkHttpOperation>
+): string[] | undefined {
+  const result: string[] = [];
+  for (const parameter of method.operation.parameters) {
+    if (parameter.kind !== "query") continue;
+    const type = parameter.type;
+    if (type.kind === "constant") {
+      let value: string | number | boolean = type.value;
+      if (typeof value === "number") {
+        const exactValue = getExactNumericLiteral(parameter.__raw, value);
+        if (!exactValue) return undefined;
+        value = exactValue.toString();
+      }
+      result.push(
+        JSON.stringify([
+          parameter.serializedName,
+          parameter.optional,
+          type.kind,
+          type.valueType.kind,
+          value
+        ])
+      );
+    } else if (type.kind === "enumvalue") {
+      if (typeof type.value === "number" && !Number.isSafeInteger(type.value))
+        return undefined;
+      result.push(
+        JSON.stringify([
+          parameter.serializedName,
+          parameter.optional,
+          type.kind,
+          type.value,
+          type.serializationOptions ?? null
+        ])
+      );
+    } else if (type.kind === "enum" && type.isFixed) {
+      if (
+        type.values.some(
+          (value) =>
+            typeof value.value === "number" &&
+            !Number.isSafeInteger(value.value)
+        )
+      )
+        return undefined;
+      const values = type.values
+        .map((value) =>
+          JSON.stringify([value.value, value.serializationOptions ?? null])
+        )
+        .sort();
+      result.push(
+        JSON.stringify([
+          parameter.serializedName,
+          parameter.optional,
+          type.kind,
+          type.valueType.kind,
+          values
+        ])
+      );
+    }
+  }
+  return result.sort();
+}
+
+type QueryConstraintValues = (string | null)[];
+
+/** Read exact string and numeric constraints without losing numeric precision. */
+function getQueryConstraintValues(
+  program: Program,
+  target: Type
+): QueryConstraintValues | undefined {
+  // Date/time and other non-numeric bounds are not compared as numeric evidence.
+  if (
+    getMinValueForScalar(program, target) ||
+    getMaxValueForScalar(program, target) ||
+    getMinValueExclusiveForScalar(program, target) ||
+    getMaxValueExclusiveForScalar(program, target)
+  )
+    return undefined;
+  return [
+    getPattern(program, target) ?? null,
+    getMinItemsAsNumeric(program, target)?.toString() ?? null,
+    getMaxItemsAsNumeric(program, target)?.toString() ?? null,
+    getMinLengthAsNumeric(program, target)?.toString() ?? null,
+    getMaxLengthAsNumeric(program, target)?.toString() ?? null,
+    getMinValueAsNumeric(program, target)?.toString() ?? null,
+    getMaxValueAsNumeric(program, target)?.toString() ?? null,
+    getMinValueExclusiveAsNumeric(program, target)?.toString() ?? null,
+    getMaxValueExclusiveAsNumeric(program, target)?.toString() ?? null
+  ];
+}
+
+/** Collect constraints from a query scalar and its base scalars. */
+function getQueryScalarConstraints(
+  program: Program,
+  scalar: Scalar
+): QueryConstraintValues[] | undefined {
+  const result: QueryConstraintValues[] = [];
+  let current: Scalar | undefined = scalar;
+  while (current) {
+    const values = getQueryConstraintValues(program, current);
+    if (!values) return undefined;
+    result.push(values);
+    current = current.baseScalar;
+  }
+  return result;
+}
+
+function hasScalarEncoding(program: Program, scalar: Scalar): boolean {
+  let current: Scalar | undefined = scalar;
+  while (current) {
+    if (getEncode(program, current)) return true;
+    current = current.baseScalar;
+  }
+  return false;
+}
+
+/** Whether a query union contains constraints or variants this check cannot compare. */
+function hasUnsupportedQueryUnion(
+  program: Program,
+  type: Type,
+  visited = new Set<Type>()
+): boolean {
+  if (type.kind === "Scalar") {
+    const constraints = getQueryScalarConstraints(program, type);
+    return (
+      !constraints ||
+      constraints.some((values) => values.some((value) => value !== null))
+    );
+  }
+  if (
+    type.kind === "String" ||
+    type.kind === "Number" ||
+    type.kind === "Boolean" ||
+    type.kind === "EnumMember"
+  )
+    return false;
+  if (type.kind === "Enum") {
+    const constraints = getQueryConstraintValues(program, type);
+    return (
+      !constraints ||
+      constraints.some((value) => value !== null) ||
+      [...type.members.values()].some((member) => {
+        const memberConstraints = getQueryConstraintValues(program, member);
+        return (
+          !memberConstraints ||
+          memberConstraints.some((value) => value !== null)
+        );
+      })
+    );
+  }
+  if (type.kind !== "Union" || visited.has(type)) return true;
+  visited.add(type);
+  const own = getQueryConstraintValues(program, type);
+  const unsupported =
+    !own ||
+    own.some((value) => value !== null) ||
+    [...type.variants.values()].some((variant) => {
+      const variantConstraints = getQueryConstraintValues(program, variant);
+      return (
+        !variantConstraints ||
+        variantConstraints.some((value) => value !== null) ||
+        hasUnsupportedQueryUnion(program, variant.type, visited)
+      );
+    });
+  visited.delete(type);
+  return unsupported;
+}
+
+/**
+ * Compare supported constrained query parameters exactly. Unknown metadata and
+ * constrained union variants cannot safely provide resource evidence.
+ */
+function getConstrainedQueryParameters(
+  method: SdkMethod<SdkHttpOperation>,
+  program: Program
+): string[] | undefined {
+  const result: string[] = [];
+  const seen = new Set<string>();
+  for (const parameter of method.operation.parameters) {
+    if (parameter.kind !== "query") continue;
+    if (seen.has(parameter.serializedName)) return undefined;
+    seen.add(parameter.serializedName);
+    const type = parameter.type;
+    // Fixed values have their own comparison above.
+    if (
+      type.kind === "constant" ||
+      type.kind === "enumvalue" ||
+      (type.kind === "enum" && type.isFixed)
+    )
+      continue;
+    const raw = parameter.__raw;
+    if (!raw) return undefined;
+    const propertyConstraints = getQueryConstraintValues(program, raw);
+    if (!propertyConstraints) return undefined;
+    const propertyConstrained = propertyConstraints.some(
+      (value) => value !== null
+    );
+    let typeConstraints: QueryConstraintValues[] = [];
+    let scalarHasEncoding = false;
+    let arrayValueType: SdkType | undefined;
+    if (raw.type.kind === "Scalar") {
+      const constraints = getQueryScalarConstraints(program, raw.type);
+      if (!constraints) return undefined;
+      typeConstraints = constraints;
+      scalarHasEncoding = hasScalarEncoding(program, raw.type);
+    } else if (
+      type.kind === "array" &&
+      raw.type.kind === "Model" &&
+      raw.type.indexer
+    ) {
+      const arrayConstraints = getQueryConstraintValues(program, raw.type);
+      if (!arrayConstraints) return undefined;
+      const element = raw.type.indexer.value;
+      if (element.kind === "Scalar") {
+        const elementConstraints = getQueryScalarConstraints(program, element);
+        if (!elementConstraints) return undefined;
+        typeConstraints = [arrayConstraints, ...elementConstraints];
+        scalarHasEncoding = hasScalarEncoding(program, element);
+      } else if (element.kind === "Union") {
+        if (hasUnsupportedQueryUnion(program, element)) return undefined;
+        typeConstraints = [arrayConstraints];
+      } else if (
+        element.kind === "Enum" ||
+        element.kind === "String" ||
+        element.kind === "Number" ||
+        element.kind === "Boolean" ||
+        element.kind === "EnumMember"
+      ) {
+        const elementConstraints = getQueryConstraintValues(program, element);
+        if (!elementConstraints) return undefined;
+        typeConstraints = [arrayConstraints, elementConstraints];
+      } else {
+        return undefined;
+      }
+      arrayValueType = type.valueType;
+    } else if (raw.type.kind === "Union") {
+      // Constrained or unknown union branches require domain analysis beyond this check.
+      if (hasUnsupportedQueryUnion(program, raw.type)) return undefined;
+    } else if (propertyConstrained) {
+      return undefined;
+    }
+    if (
+      !propertyConstrained &&
+      !typeConstraints.some((values) => values.some((value) => value !== null))
+    )
+      continue;
+    if (
+      getEncode(program, raw) ||
+      scalarHasEncoding ||
+      !("crossLanguageDefinitionId" in type)
+    )
+      return undefined;
+    let arrayElementIdentity: unknown = null;
+    if (arrayValueType) {
+      if (!("crossLanguageDefinitionId" in arrayValueType)) return undefined;
+      arrayElementIdentity = [
+        arrayValueType.kind,
+        arrayValueType.crossLanguageDefinitionId
+      ];
+    }
+    result.push(
+      JSON.stringify([
+        parameter.serializedName,
+        parameter.optional,
+        type.kind,
+        type.crossLanguageDefinitionId,
+        parameter.collectionFormat ?? null,
+        parameter.explode,
+        parameter.encode ?? null,
+        propertyConstraints,
+        typeConstraints,
+        arrayElementIdentity
+      ])
+    );
+  }
+  return result.sort();
 }
 
 /** Match a candidate path only when each variable domain is covered by the evidence. */
@@ -265,6 +605,32 @@ function isCompatiblePrefix(
     candidate.length > evidence.path.length ||
     getFixedQuery(candidateMethod.operation.path) !==
       getFixedQuery(evidence.method.operation.path)
+  )
+    return false;
+  const candidateQuery = getFixedQueryParameters(candidateMethod);
+  const evidenceQuery = getFixedQueryParameters(evidence.method);
+  if (
+    !candidateQuery ||
+    !evidenceQuery ||
+    candidateQuery.length !== evidenceQuery.length ||
+    candidateQuery.some((value, index) => value !== evidenceQuery[index])
+  )
+    return false;
+  const candidateConstraints = getConstrainedQueryParameters(
+    candidateMethod,
+    program
+  );
+  const evidenceConstraints = getConstrainedQueryParameters(
+    evidence.method,
+    program
+  );
+  if (
+    !candidateConstraints ||
+    !evidenceConstraints ||
+    candidateConstraints.length !== evidenceConstraints.length ||
+    candidateConstraints.some(
+      (value, index) => value !== evidenceConstraints[index]
+    )
   )
     return false;
   for (let i = 0; i < candidate.length; i++) {
