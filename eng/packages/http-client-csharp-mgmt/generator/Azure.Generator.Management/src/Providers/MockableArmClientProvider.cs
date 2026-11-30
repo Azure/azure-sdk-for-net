@@ -108,7 +108,10 @@ namespace Azure.Generator.Management.Providers
 
         private MethodProvider BuildGetResourceIdMethodForResource(ResourceClientProvider resource)
         {
-            var idParameter = new ParameterProvider("id", $"The resource ID of the resource to get.", typeof(ResourceIdentifier));
+            var singletonName = resource.SingletonResourceName;
+            var hasSingletonName = singletonName is not null && singletonName.IndexOfAny(['{', '}', '?', '#']) < 0;
+            var idParameter = new ParameterProvider("id", $"The resource ID of the resource to get.", typeof(ResourceIdentifier),
+                validation: hasSingletonName ? ParameterValidationType.AssertNotNull : ParameterValidationType.None);
             var signature = new MethodSignature(
                 $"Get{resource.Name}",
                 $"Gets an object representing a {resource.Type:C} along with the instance operations that can be performed on it but with no data.",
@@ -120,14 +123,8 @@ namespace Azure.Generator.Management.Providers
                 [idParameter]);
 
             var body = new List<MethodBodyStatement>();
-            var singletonName = resource.SingletonResourceName;
-            var hasSingletonName = singletonName is not null && singletonName.IndexOfAny(['{', '}', '?', '#']) < 0;
             if (hasSingletonName)
             {
-                body.Add(new IfStatement(idParameter.Equal(Null))
-                {
-                    Throw(New.Instance(typeof(ArgumentNullException), Nameof(idParameter)))
-                });
                 var nameMatches = StringSnippets.Equals(
                     idParameter.Property(nameof(ResourceIdentifier.Name)).As<string>(),
                     Literal(singletonName!).As<string>(),
