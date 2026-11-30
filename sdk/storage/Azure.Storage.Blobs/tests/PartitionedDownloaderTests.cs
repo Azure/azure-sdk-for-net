@@ -115,6 +115,8 @@ namespace Azure.Storage.Blobs.Test
                     options != null && options.ChecksumAlgorithm != StorageChecksumAlgorithm.None && !options.AutoValidateChecksum),
                 It.IsAny<IProgress<long>>(),
                 $"{nameof(BlobBaseClient)}.{nameof(BlobBaseClient.DownloadStreaming)}",
+                null,
+                null,
                 _async,
                 s_cancellationToken))
             .ThrowsAsync(new RequestFailedException(
@@ -130,10 +132,12 @@ namespace Azure.Storage.Blobs.Test
                     options != null && options.ChecksumAlgorithm == StorageChecksumAlgorithm.None),
                 It.IsAny<IProgress<long>>(),
                 $"{nameof(BlobBaseClient)}.{nameof(BlobBaseClient.DownloadStreaming)}",
+                null,
+                null,
                 _async,
                 s_cancellationToken))
-            .Returns<HttpRange, BlobRequestConditions, DownloadTransferValidationOptions, IProgress<long>, string, bool, CancellationToken>(
-                (range, conditions, validation, progress, operationName, async, cancellation) =>
+            .Returns<HttpRange, BlobRequestConditions, DownloadTransferValidationOptions, IProgress<long>, string, AutoRefreshingCache<BlobLayoutSegmentCacheValue>, Uri, bool, CancellationToken>(
+                (range, conditions, validation, progress, operationName, layoutCache, layoutEndpoint, async, cancellation) =>
                 {
                     Response<BlobDownloadStreamingResult> response = CreateMockResponse(new HttpRange(0, 1), new MemoryStream(new byte[] { 1 }), 1);
                     return async
@@ -210,10 +214,12 @@ namespace Azure.Storage.Blobs.Test
                 It.IsAny<DownloadTransferValidationOptions>(),
                 It.IsAny<IProgress<long>>(),
                 $"{nameof(BlobBaseClient)}.{nameof(BlobBaseClient.DownloadStreaming)}",
+                null,
+                null,
                 _async,
                 s_cancellationToken))
-            .Returns<HttpRange, BlobRequestConditions, DownloadTransferValidationOptions, IProgress<long>, string, bool, CancellationToken>(
-                (range, conditions, validation, progress, operationName, async, cancellation) =>
+            .Returns<HttpRange, BlobRequestConditions, DownloadTransferValidationOptions, IProgress<long>, string, AutoRefreshingCache<BlobLayoutSegmentCacheValue>, Uri, bool, CancellationToken>(
+                (range, conditions, validation, progress, operationName, layoutCache, layoutEndpoint, async, cancellation) =>
                 {
                     BlobDownloadDetails details = CreateMockDetails(range, ciphertext.Length, totalBlobLength: ciphertext.Length);
                     details.Metadata = encryptionMetadata;
@@ -283,10 +289,12 @@ namespace Azure.Storage.Blobs.Test
                 It.IsAny<DownloadTransferValidationOptions>(),
                 It.IsAny<IProgress<long>>(),
                 $"{nameof(BlobBaseClient)}.{nameof(BlobBaseClient.DownloadStreaming)}",
+                null,
+                null,
                 _async,
                 s_cancellationToken))
-            .Returns<HttpRange, BlobRequestConditions, DownloadTransferValidationOptions, IProgress<long>, string, bool, CancellationToken>(
-                (range, conditions, validation, progress, operationName, async, cancellation) =>
+            .Returns<HttpRange, BlobRequestConditions, DownloadTransferValidationOptions, IProgress<long>, string, AutoRefreshingCache<BlobLayoutSegmentCacheValue>, Uri, bool, CancellationToken>(
+                (range, conditions, validation, progress, operationName, layoutCache, layoutEndpoint, async, cancellation) =>
                 {
                     Interlocked.Increment(ref requestCount);
                     byte[] data = new byte[] { 1, 2, 3, 4, 5 };
@@ -1574,10 +1582,12 @@ namespace Azure.Storage.Blobs.Test
                 It.IsAny<DownloadTransferValidationOptions>(),
                 It.IsAny<IProgress<long>>(),
                 $"{nameof(BlobBaseClient)}.{nameof(BlobBaseClient.DownloadStreaming)}",
+                null,
+                null,
                 _async,
                 s_cancellationToken))
-            .Returns<HttpRange, BlobRequestConditions, DownloadTransferValidationOptions, IProgress<long>, string, bool, CancellationToken>(
-                (range, conditions, validation, progress, operationName, async, cancellation) =>
+            .Returns<HttpRange, BlobRequestConditions, DownloadTransferValidationOptions, IProgress<long>, string, AutoRefreshingCache<BlobLayoutSegmentCacheValue>, Uri, bool, CancellationToken>(
+                (range, conditions, validation, progress, operationName, layoutCache, layoutEndpoint, async, cancellation) =>
                 {
                     Response<BlobDownloadStreamingResult> response = CreateMockResponse(
                         range,
