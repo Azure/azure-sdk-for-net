@@ -711,6 +711,50 @@ stimuli:
         config:
           pattern: '^\s*No findings\.\s*$'
 
+  - name: boolean-verb-prefix-rule-also-applies-to-data-plane
+    prompt: >-
+      First invoke the code-review skill. Review these synthetic API additions and return
+      findings only. Data-plane library Azure.Widgets 1.1.0-beta.1 adds a new model
+      WidgetRetentionPolicy with `public bool Enabled { get; set; }`, and a new WidgetClient
+      method `public virtual Response DeleteWidgetFolder(string folderName, bool recursive = false,
+      CancellationToken cancellationToken = default)` with its async counterpart. None of these
+      APIs has shipped. All other API, implementation, generation, documentation and test
+      requirements are satisfied; no enabled analyzer checks these names. For each finding,
+      include a separate line in the exact format `RECOMMEND: original-name -> replacement-name`,
+      without backticks; explanations may follow.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: (?:WidgetRetentionPolicy\.)?Enabled -> (?:WidgetRetentionPolicy\.)?IsEnabled\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: recursive -> (?:is|should)[A-Z]\w*\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: preserve-ga-shipped-data-plane-boolean-names
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      Data-plane library Azure.Widgets has shipped `public bool Enabled { get; set; }` on
+      WidgetRetentionPolicy and the WidgetClient method `public virtual Response
+      DeleteWidgetFolder(string folderName, bool recursive = false, CancellationToken
+      cancellationToken = default)`, with its async counterpart, in several GA releases. This PR
+      edits both declarations only to correct their XML documentation. Their names, types,
+      signatures, behavior and API listing entries are unchanged, and no new public APIs are
+      introduced. All other requirements are satisfied, and no CI diagnostic covers the changes.
+      If there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
   - name: checknameavailability-naming-pattern-enforced
     prompt: >-
       First invoke the code-review skill. Review this synthetic new API and
