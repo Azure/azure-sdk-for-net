@@ -1560,7 +1560,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// changes and is stable otherwise, so a caller can record what a sandbox was provisioned
         /// with and detect drift without comparing certificate bytes.
         /// </param>
-        /// <param name="cacheValiditySeconds">
+        /// <param name="cacheValidity">
         /// How long, in seconds, a caller may serve this bundle from its own cache. This is a
         /// ceiling, not a target: refresh well before it elapses, at roughly half this value, so a
         /// transient failure still leaves time to retry before the cached copy must be discarded.
@@ -1580,14 +1580,14 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// provisioned, so a successful read always reports `Succeeded`.
         /// </param>
         /// <returns> A new <see cref="Models.EgressTrustBundleProperties"/> instance for mocking. </returns>
-        public static EgressTrustBundleProperties EgressTrustBundleProperties(IEnumerable<EgressTrustBundleCertificate> certificates = default, string bundleVersion = default, int cacheValiditySeconds = default, DateTimeOffset cacheExpiresOn = default, AgentFabricProvisioningState? provisioningState = default)
+        public static EgressTrustBundleProperties EgressTrustBundleProperties(IEnumerable<EgressTrustBundleCertificate> certificates = default, string bundleVersion = default, TimeSpan cacheValidity = default, DateTimeOffset cacheExpiresOn = default, AgentFabricProvisioningState? provisioningState = default)
         {
             certificates ??= new ChangeTrackingList<EgressTrustBundleCertificate>();
 
             return new EgressTrustBundleProperties(
                 (certificates ?? new ChangeTrackingList<EgressTrustBundleCertificate>()).ToList(),
                 bundleVersion,
-                cacheValiditySeconds,
+                cacheValidity,
                 cacheExpiresOn,
                 provisioningState,
                 default);

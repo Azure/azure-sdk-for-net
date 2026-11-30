@@ -1,5 +1,5 @@
 directory: specification/networksecurity/resource-manager/Microsoft.NetworkSecurity
-commit: 726b91045e5a27671140f6e9ff44c1ff7da8b5be
+commit: 6bd39c841f107b2658390d4658d3ac4eb9d10d30
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

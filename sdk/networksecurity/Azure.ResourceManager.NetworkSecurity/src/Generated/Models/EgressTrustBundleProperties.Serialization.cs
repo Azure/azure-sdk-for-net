@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
             if (options.Format != "W")
             {
                 writer.WritePropertyName("cacheValiditySeconds"u8);
-                writer.WriteNumberValue(CacheValiditySeconds);
+                writer.WriteNumberValue(Convert.ToInt32(Math.Round(CacheValidity.TotalSeconds)));
             }
             if (options.Format != "W")
             {
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
             }
             IReadOnlyList<EgressTrustBundleCertificate> certificates = default;
             string bundleVersion = default;
-            int cacheValiditySeconds = default;
+            TimeSpan cacheValidity = default;
             DateTimeOffset cacheExpiresOn = default;
             AgentFabricProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
                 }
                 if (prop.NameEquals("cacheValiditySeconds"u8))
                 {
-                    cacheValiditySeconds = prop.Value.GetInt32();
+                    cacheValidity = TimeSpan.FromSeconds(prop.Value.GetInt32());
                     continue;
                 }
                 if (prop.NameEquals("cacheExpiresAt"u8))
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
             return new EgressTrustBundleProperties(
                 certificates ?? new ChangeTrackingList<EgressTrustBundleCertificate>(),
                 bundleVersion,
-                cacheValiditySeconds,
+                cacheValidity,
                 cacheExpiresOn,
                 provisioningState,
                 additionalBinaryDataProperties);

@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// changes and is stable otherwise, so a caller can record what a sandbox was provisioned
         /// with and detect drift without comparing certificate bytes.
         /// </param>
-        /// <param name="cacheValiditySeconds">
+        /// <param name="cacheValidity">
         /// How long, in seconds, a caller may serve this bundle from its own cache. This is a
         /// ceiling, not a target: refresh well before it elapses, at roughly half this value, so a
         /// transient failure still leaves time to retry before the cached copy must be discarded.
@@ -53,11 +53,11 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// provisioned, so a successful read always reports `Succeeded`.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EgressTrustBundleProperties(IReadOnlyList<EgressTrustBundleCertificate> certificates, string bundleVersion, int cacheValiditySeconds, DateTimeOffset cacheExpiresOn, AgentFabricProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EgressTrustBundleProperties(IReadOnlyList<EgressTrustBundleCertificate> certificates, string bundleVersion, TimeSpan cacheValidity, DateTimeOffset cacheExpiresOn, AgentFabricProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Certificates = certificates;
             BundleVersion = bundleVersion;
-            CacheValiditySeconds = cacheValiditySeconds;
+            CacheValidity = cacheValidity;
             CacheExpiresOn = cacheExpiresOn;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Models
         /// cache; a synchronous dependency on this operation during every sandbox launch is not
         /// intended.
         /// </summary>
-        public int CacheValiditySeconds { get; }
+        public TimeSpan CacheValidity { get; }
 
         /// <summary>
         /// The absolute deadline matching `cacheValiditySeconds`. A cached copy must not be used
