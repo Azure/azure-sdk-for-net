@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             {
                 return null;
             }
-            ScaleInPolicyMode? mode = default;
+            ServiceFabricManagedNodeTypeScaleInPolicyMode? mode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    mode = new ScaleInPolicyMode(prop.Value.GetString());
+                    mode = new ServiceFabricManagedNodeTypeScaleInPolicyMode(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

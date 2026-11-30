@@ -12,21 +12,21 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Parameters for Zone Fault Simulation action. </summary>
-    public partial class ZoneFaultSimulationContent : FaultSimulationContent
+    public partial class ServiceFabricManagedZoneFaultSimulationContent : ServiceFabricManagedFaultSimulationContent
     {
-        /// <summary> Initializes a new instance of <see cref="ZoneFaultSimulationContent"/>. </summary>
-        public ZoneFaultSimulationContent() : base(FaultKind.Zone)
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedZoneFaultSimulationContent"/>. </summary>
+        public ServiceFabricManagedZoneFaultSimulationContent() : base(FaultKind.Zone)
         {
             Zones = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ZoneFaultSimulationContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedZoneFaultSimulationContent"/>. </summary>
         /// <param name="faultKind"> The kind of fault to be simulated. </param>
         /// <param name="isForced"> Force the action to go through without any check on the cluster. </param>
         /// <param name="constraints"> Constraints for Fault Simulation action. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="zones"> Indicates the zones of the fault simulation. </param>
-        internal ZoneFaultSimulationContent(FaultKind faultKind, bool? isForced, FaultSimulationConstraints constraints, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> zones) : base(faultKind, isForced, constraints, additionalBinaryDataProperties)
+        internal ServiceFabricManagedZoneFaultSimulationContent(FaultKind faultKind, bool? isForced, FaultSimulationConstraints constraints, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> zones) : base(faultKind, isForced, constraints, additionalBinaryDataProperties)
         {
             Zones = zones;
         }

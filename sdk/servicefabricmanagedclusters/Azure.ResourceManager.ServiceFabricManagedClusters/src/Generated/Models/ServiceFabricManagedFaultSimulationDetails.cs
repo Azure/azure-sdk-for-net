@@ -12,24 +12,24 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Details for Fault Simulation. </summary>
-    public partial class FaultSimulationDetails
+    public partial class ServiceFabricManagedFaultSimulationDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulationDetails"/>. </summary>
-        internal FaultSimulationDetails()
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulationDetails"/>. </summary>
+        internal ServiceFabricManagedFaultSimulationDetails()
         {
-            NodeTypeFaultSimulation = new ChangeTrackingList<NodeTypeFaultSimulation>();
+            NodeTypeFaultSimulation = new ChangeTrackingList<ServiceFabricManagedNodeTypeFaultSimulation>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulationDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulationDetails"/>. </summary>
         /// <param name="clusterId"> unique identifier for the cluster resource. </param>
         /// <param name="operationId"> unique identifier for the operation associated with the fault simulation. </param>
         /// <param name="nodeTypeFaultSimulation"> List of node type simulations associated with the cluster fault simulation. </param>
         /// <param name="parameters"> Fault simulation parameters. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FaultSimulationDetails(string clusterId, string operationId, IList<NodeTypeFaultSimulation> nodeTypeFaultSimulation, FaultSimulationContent parameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedFaultSimulationDetails(string clusterId, string operationId, IList<ServiceFabricManagedNodeTypeFaultSimulation> nodeTypeFaultSimulation, ServiceFabricManagedFaultSimulationContent parameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ClusterId = clusterId;
             OperationId = operationId;
@@ -45,9 +45,9 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         public string OperationId { get; }
 
         /// <summary> List of node type simulations associated with the cluster fault simulation. </summary>
-        public IList<NodeTypeFaultSimulation> NodeTypeFaultSimulation { get; }
+        public IList<ServiceFabricManagedNodeTypeFaultSimulation> NodeTypeFaultSimulation { get; }
 
         /// <summary> Fault simulation parameters. </summary>
-        public FaultSimulationContent Parameters { get; }
+        public ServiceFabricManagedFaultSimulationContent Parameters { get; }
     }
 }

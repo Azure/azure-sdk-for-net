@@ -9,56 +9,57 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.ServiceFabricManagedClusters;
 
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Specifies particular host endpoint settings. </summary>
-    public partial class ProxyAgentHostEndpointSettings : IJsonModel<ProxyAgentHostEndpointSettings>
+    public partial class ServiceFabricManagedProxyAgentHostEndpointSettings : IJsonModel<ServiceFabricManagedProxyAgentHostEndpointSettings>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ProxyAgentHostEndpointSettings PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ServiceFabricManagedProxyAgentHostEndpointSettings PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProxyAgentHostEndpointSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedProxyAgentHostEndpointSettings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeProxyAgentHostEndpointSettings(document.RootElement, options);
+                        return DeserializeServiceFabricManagedProxyAgentHostEndpointSettings(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ProxyAgentHostEndpointSettings)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceFabricManagedProxyAgentHostEndpointSettings)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProxyAgentHostEndpointSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedProxyAgentHostEndpointSettings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceFabricManagedClustersContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ProxyAgentHostEndpointSettings)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceFabricManagedProxyAgentHostEndpointSettings)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ProxyAgentHostEndpointSettings>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServiceFabricManagedProxyAgentHostEndpointSettings>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ProxyAgentHostEndpointSettings IPersistableModel<ProxyAgentHostEndpointSettings>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ServiceFabricManagedProxyAgentHostEndpointSettings IPersistableModel<ServiceFabricManagedProxyAgentHostEndpointSettings>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ProxyAgentHostEndpointSettings>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ServiceFabricManagedProxyAgentHostEndpointSettings>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ProxyAgentHostEndpointSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ServiceFabricManagedProxyAgentHostEndpointSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,20 +70,20 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProxyAgentHostEndpointSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedProxyAgentHostEndpointSettings>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ProxyAgentHostEndpointSettings)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceFabricManagedProxyAgentHostEndpointSettings)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Mode))
             {
                 writer.WritePropertyName("mode"u8);
                 writer.WriteStringValue(Mode);
             }
-            if (Optional.IsDefined(InVMAccessControlProfileReferenceId))
+            if (Optional.IsDefined(InVmAccessControlProfileReferenceId))
             {
                 writer.WritePropertyName("inVMAccessControlProfileReferenceId"u8);
-                writer.WriteStringValue(InVMAccessControlProfileReferenceId);
+                writer.WriteStringValue(InVmAccessControlProfileReferenceId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -103,31 +104,31 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ProxyAgentHostEndpointSettings IJsonModel<ProxyAgentHostEndpointSettings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ServiceFabricManagedProxyAgentHostEndpointSettings IJsonModel<ServiceFabricManagedProxyAgentHostEndpointSettings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ProxyAgentHostEndpointSettings JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ServiceFabricManagedProxyAgentHostEndpointSettings JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ProxyAgentHostEndpointSettings>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedProxyAgentHostEndpointSettings>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ProxyAgentHostEndpointSettings)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceFabricManagedProxyAgentHostEndpointSettings)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeProxyAgentHostEndpointSettings(document.RootElement, options);
+            return DeserializeServiceFabricManagedProxyAgentHostEndpointSettings(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ProxyAgentHostEndpointSettings DeserializeProxyAgentHostEndpointSettings(JsonElement element, ModelReaderWriterOptions options)
+        internal static ServiceFabricManagedProxyAgentHostEndpointSettings DeserializeServiceFabricManagedProxyAgentHostEndpointSettings(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
             string mode = default;
-            string inVMAccessControlProfileReferenceId = default;
+            ResourceIdentifier inVmAccessControlProfileReferenceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -138,7 +139,11 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                 }
                 if (prop.NameEquals("inVMAccessControlProfileReferenceId"u8))
                 {
-                    inVMAccessControlProfileReferenceId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    inVmAccessControlProfileReferenceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -146,7 +151,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProxyAgentHostEndpointSettings(mode, inVMAccessControlProfileReferenceId, additionalBinaryDataProperties);
+            return new ServiceFabricManagedProxyAgentHostEndpointSettings(mode, inVmAccessControlProfileReferenceId, additionalBinaryDataProperties);
         }
     }
 }

@@ -553,7 +553,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             bool? isOutboundOnly = default;
             bool? enableResilientEphemeralOSDisk = default;
             ScaleInPolicy scaleInPolicy = default;
-            ProxyAgentSettings proxyAgentSettings = default;
+            ServiceFabricManagedProxyAgentSettings proxyAgentSettings = default;
             ServiceFabricManagedNodeTypeSkuProfile skuProfile = default;
             ServiceFabricManagedDiskCachingType? dataDiskCaching = default;
             bool? isDataDiskWriteAcceleratorEnabled = default;
@@ -1100,7 +1100,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    proxyAgentSettings = ProxyAgentSettings.DeserializeProxyAgentSettings(prop.Value, options);
+                    proxyAgentSettings = ServiceFabricManagedProxyAgentSettings.DeserializeServiceFabricManagedProxyAgentSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("skuProfile"u8))

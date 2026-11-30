@@ -14,51 +14,51 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Parameters for Zone Fault Simulation action. </summary>
-    public partial class ZoneFaultSimulationContent : FaultSimulationContent, IJsonModel<ZoneFaultSimulationContent>
+    public partial class ServiceFabricManagedZoneFaultSimulationContent : ServiceFabricManagedFaultSimulationContent, IJsonModel<ServiceFabricManagedZoneFaultSimulationContent>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override FaultSimulationContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ServiceFabricManagedFaultSimulationContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ZoneFaultSimulationContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedZoneFaultSimulationContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeZoneFaultSimulationContent(document.RootElement, options);
+                        return DeserializeServiceFabricManagedZoneFaultSimulationContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ZoneFaultSimulationContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceFabricManagedZoneFaultSimulationContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ZoneFaultSimulationContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedZoneFaultSimulationContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceFabricManagedClustersContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ZoneFaultSimulationContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceFabricManagedZoneFaultSimulationContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ZoneFaultSimulationContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServiceFabricManagedZoneFaultSimulationContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ZoneFaultSimulationContent IPersistableModel<ZoneFaultSimulationContent>.Create(BinaryData data, ModelReaderWriterOptions options) => (ZoneFaultSimulationContent)PersistableModelCreateCore(data, options);
+        ServiceFabricManagedZoneFaultSimulationContent IPersistableModel<ServiceFabricManagedZoneFaultSimulationContent>.Create(BinaryData data, ModelReaderWriterOptions options) => (ServiceFabricManagedZoneFaultSimulationContent)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ZoneFaultSimulationContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ServiceFabricManagedZoneFaultSimulationContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ZoneFaultSimulationContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ServiceFabricManagedZoneFaultSimulationContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ZoneFaultSimulationContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedZoneFaultSimulationContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ZoneFaultSimulationContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceFabricManagedZoneFaultSimulationContent)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsCollectionDefined(Zones))
@@ -94,24 +94,24 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ZoneFaultSimulationContent IJsonModel<ZoneFaultSimulationContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ZoneFaultSimulationContent)JsonModelCreateCore(ref reader, options);
+        ServiceFabricManagedZoneFaultSimulationContent IJsonModel<ServiceFabricManagedZoneFaultSimulationContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ServiceFabricManagedZoneFaultSimulationContent)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override FaultSimulationContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ServiceFabricManagedFaultSimulationContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ZoneFaultSimulationContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedZoneFaultSimulationContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ZoneFaultSimulationContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceFabricManagedZoneFaultSimulationContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeZoneFaultSimulationContent(document.RootElement, options);
+            return DeserializeServiceFabricManagedZoneFaultSimulationContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ZoneFaultSimulationContent DeserializeZoneFaultSimulationContent(JsonElement element, ModelReaderWriterOptions options)
+        internal static ServiceFabricManagedZoneFaultSimulationContent DeserializeServiceFabricManagedZoneFaultSimulationContent(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ZoneFaultSimulationContent(faultKind, isForced, constraints, additionalBinaryDataProperties, zones ?? new ChangeTrackingList<string>());
+            return new ServiceFabricManagedZoneFaultSimulationContent(faultKind, isForced, constraints, additionalBinaryDataProperties, zones ?? new ChangeTrackingList<string>());
         }
     }
 }

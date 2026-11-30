@@ -13,26 +13,26 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Parameters for the operation that reimages all disks on a single node. </summary>
-    public partial class ReimageAllDisksContent
+    public partial class ServiceFabricManagedNodeTypeReimageAllDisksContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ReimageAllDisksContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedNodeTypeReimageAllDisksContent"/>. </summary>
         /// <param name="nodes"> The name of the node to reimage. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="nodes"/> is null. </exception>
-        public ReimageAllDisksContent(IEnumerable<string> nodes)
+        public ServiceFabricManagedNodeTypeReimageAllDisksContent(IEnumerable<string> nodes)
         {
             Argument.AssertNotNull(nodes, nameof(nodes));
 
             Nodes = nodes.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ReimageAllDisksContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedNodeTypeReimageAllDisksContent"/>. </summary>
         /// <param name="nodes"> The name of the node to reimage. </param>
         /// <param name="isForced"> Force the action to go through. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReimageAllDisksContent(IList<string> nodes, bool? isForced, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedNodeTypeReimageAllDisksContent(IList<string> nodes, bool? isForced, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Nodes = nodes;
             IsForced = isForced;

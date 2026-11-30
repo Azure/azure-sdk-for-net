@@ -11,22 +11,22 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Describes the request to apply a maintenance window on a Service Fabric Managed Cluster. </summary>
-    public partial class ApplyMaintenanceWindowContent
+    public partial class ServiceFabricManagedClusterApplyMaintenanceWindowContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ApplyMaintenanceWindowContent"/>. </summary>
-        public ApplyMaintenanceWindowContent()
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedClusterApplyMaintenanceWindowContent"/>. </summary>
+        public ServiceFabricManagedClusterApplyMaintenanceWindowContent()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ApplyMaintenanceWindowContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedClusterApplyMaintenanceWindowContent"/>. </summary>
         /// <param name="startDateTime"> Effective start date of the maintenance window in yyyy-MM-dd HH:mm format. If not provided, defaults to the current time. </param>
         /// <param name="duration"> Duration of the maintenance window in hh:mm format. If not provided, defaults to 5 hours. Example: 08:30 for 8 and a half hours. </param>
         /// <param name="timeZone"> Name of the timezone. List of timezones can be obtained by executing [System.TimeZoneInfo]::GetSystemTimeZones() in PowerShell. If not provided, defaults to UTC. Example: Pacific Standard Time, UTC, W. Europe Standard Time, Korea Standard Time, Central Australia Standard Time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplyMaintenanceWindowContent(string startDateTime, string duration, string timeZone, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedClusterApplyMaintenanceWindowContent(string startDateTime, string duration, string timeZone, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             StartDateTime = startDateTime;
             Duration = duration;

@@ -12,7 +12,7 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Fault simulation status. </summary>
-    public readonly partial struct FaultSimulationStatus : IEquatable<FaultSimulationStatus>
+    public readonly partial struct ServiceFabricManagedFaultSimulationStatus : IEquatable<ServiceFabricManagedFaultSimulationStatus>
     {
         private readonly string _value;
         /// <summary> Indicates the fault simulation is starting. The simulation will have this status while the start operation is in progress. </summary>
@@ -28,10 +28,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <summary> Indicates the fault simulation has failed on stop. The simulation will have this status after the stop operation fails. </summary>
         private const string StopFailedValue = "StopFailed";
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulationStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public FaultSimulationStatus(string value)
+        public ServiceFabricManagedFaultSimulationStatus(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -39,47 +39,47 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         }
 
         /// <summary> Indicates the fault simulation is starting. The simulation will have this status while the start operation is in progress. </summary>
-        public static FaultSimulationStatus Starting { get; } = new FaultSimulationStatus(StartingValue);
+        public static ServiceFabricManagedFaultSimulationStatus Starting { get; } = new ServiceFabricManagedFaultSimulationStatus(StartingValue);
 
         /// <summary> Indicates the fault simulation is active. The simulation will have this status after the start operation has completed successfully. </summary>
-        public static FaultSimulationStatus Active { get; } = new FaultSimulationStatus(ActiveValue);
+        public static ServiceFabricManagedFaultSimulationStatus Active { get; } = new ServiceFabricManagedFaultSimulationStatus(ActiveValue);
 
         /// <summary> Indicates the fault simulation is stopping. The simulation will have this status while the stop operation is in progress. </summary>
-        public static FaultSimulationStatus Stopping { get; } = new FaultSimulationStatus(StoppingValue);
+        public static ServiceFabricManagedFaultSimulationStatus Stopping { get; } = new ServiceFabricManagedFaultSimulationStatus(StoppingValue);
 
         /// <summary> Indicates the fault simulation is done. The simulation will have this status after the stop operation has completed successfully. </summary>
-        public static FaultSimulationStatus Done { get; } = new FaultSimulationStatus(DoneValue);
+        public static ServiceFabricManagedFaultSimulationStatus Done { get; } = new ServiceFabricManagedFaultSimulationStatus(DoneValue);
 
         /// <summary> Indicates the fault simulation has failed on start. The simulation will have this status after the start operation fails. </summary>
-        public static FaultSimulationStatus StartFailed { get; } = new FaultSimulationStatus(StartFailedValue);
+        public static ServiceFabricManagedFaultSimulationStatus StartFailed { get; } = new ServiceFabricManagedFaultSimulationStatus(StartFailedValue);
 
         /// <summary> Indicates the fault simulation has failed on stop. The simulation will have this status after the stop operation fails. </summary>
-        public static FaultSimulationStatus StopFailed { get; } = new FaultSimulationStatus(StopFailedValue);
+        public static ServiceFabricManagedFaultSimulationStatus StopFailed { get; } = new ServiceFabricManagedFaultSimulationStatus(StopFailedValue);
 
-        /// <summary> Determines if two <see cref="FaultSimulationStatus"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ServiceFabricManagedFaultSimulationStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(FaultSimulationStatus left, FaultSimulationStatus right) => left.Equals(right);
+        public static bool operator ==(ServiceFabricManagedFaultSimulationStatus left, ServiceFabricManagedFaultSimulationStatus right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="FaultSimulationStatus"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ServiceFabricManagedFaultSimulationStatus"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(FaultSimulationStatus left, FaultSimulationStatus right) => !left.Equals(right);
+        public static bool operator !=(ServiceFabricManagedFaultSimulationStatus left, ServiceFabricManagedFaultSimulationStatus right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="FaultSimulationStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ServiceFabricManagedFaultSimulationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FaultSimulationStatus(string value) => new FaultSimulationStatus(value);
+        public static implicit operator ServiceFabricManagedFaultSimulationStatus(string value) => new ServiceFabricManagedFaultSimulationStatus(value);
 
-        /// <summary> Converts a string to a <see cref="FaultSimulationStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ServiceFabricManagedFaultSimulationStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FaultSimulationStatus?(string value) => value == null ? null : new FaultSimulationStatus(value);
+        public static implicit operator ServiceFabricManagedFaultSimulationStatus?(string value) => value == null ? null : new ServiceFabricManagedFaultSimulationStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is FaultSimulationStatus other && Equals(other);
+        public override bool Equals(object obj) => obj is ServiceFabricManagedFaultSimulationStatus other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(FaultSimulationStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ServiceFabricManagedFaultSimulationStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

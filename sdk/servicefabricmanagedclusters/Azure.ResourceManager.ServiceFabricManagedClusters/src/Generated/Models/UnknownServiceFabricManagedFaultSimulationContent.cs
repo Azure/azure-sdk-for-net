@@ -10,14 +10,14 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
-    internal partial class UnknownFaultSimulationContent : FaultSimulationContent
+    internal partial class UnknownServiceFabricManagedFaultSimulationContent : ServiceFabricManagedFaultSimulationContent
     {
-        /// <summary> Initializes a new instance of <see cref="UnknownFaultSimulationContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="UnknownServiceFabricManagedFaultSimulationContent"/>. </summary>
         /// <param name="faultKind"> The kind of fault to be simulated. </param>
         /// <param name="isForced"> Force the action to go through without any check on the cluster. </param>
         /// <param name="constraints"> Constraints for Fault Simulation action. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownFaultSimulationContent(FaultKind faultKind, bool? isForced, FaultSimulationConstraints constraints, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(faultKind != default ? faultKind : "unknown", isForced, constraints, additionalBinaryDataProperties)
+        internal UnknownServiceFabricManagedFaultSimulationContent(FaultKind faultKind, bool? isForced, FaultSimulationConstraints constraints, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(faultKind != default ? faultKind : "unknown", isForced, constraints, additionalBinaryDataProperties)
         {
         }
     }

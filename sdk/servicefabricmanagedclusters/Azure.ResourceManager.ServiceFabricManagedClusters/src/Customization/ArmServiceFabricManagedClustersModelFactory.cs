@@ -15,22 +15,22 @@ using Microsoft.TypeSpec.Generator.Customizations;
 // NOTE: The following customization is intentionally retained for backward compatibility.
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
-    [CodeGenSuppress("FaultSimulationContent", typeof(string), typeof(bool?), typeof(DateTimeOffset?))]
-    [CodeGenSuppress("ZoneFaultSimulationContent", typeof(bool?), typeof(DateTimeOffset?), typeof(IEnumerable<string>))]
+    [CodeGenSuppress("ServiceFabricManagedFaultSimulationContent", typeof(string), typeof(bool?), typeof(DateTimeOffset?))]
+    [CodeGenSuppress("ServiceFabricManagedZoneFaultSimulationContent", typeof(bool?), typeof(DateTimeOffset?), typeof(IEnumerable<string>))]
     public static partial class ArmServiceFabricManagedClustersModelFactory
     {
         /// <summary> Initializes fault simulation content with an arbitrary discriminator for mocking. </summary>
-        public static FaultSimulationContent FaultSimulationContent(string faultKind = default, bool? isForced = default, DateTimeOffset? constraintsExpireOn = default)
+        public static ServiceFabricManagedFaultSimulationContent ServiceFabricManagedFaultSimulationContent(string faultKind = default, bool? isForced = default, DateTimeOffset? constraintsExpiresOn = default)
         {
             FaultKind kind = faultKind is null ? default : new FaultKind(faultKind);
-            return new UnknownFaultSimulationContent(kind, isForced, constraintsExpireOn is null ? default : new FaultSimulationConstraints(constraintsExpireOn, default), default);
+            return new UnknownServiceFabricManagedFaultSimulationContent(kind, isForced, constraintsExpiresOn is null ? default : new FaultSimulationConstraints(constraintsExpiresOn, default), default);
         }
 
         /// <summary> Initializes zone fault simulation content for mocking. </summary>
-        public static ZoneFaultSimulationContent ZoneFaultSimulationContent(bool? isForced = default, DateTimeOffset? constraintsExpireOn = default, IEnumerable<string> zones = default)
+        public static ServiceFabricManagedZoneFaultSimulationContent ServiceFabricManagedZoneFaultSimulationContent(bool? isForced = default, DateTimeOffset? constraintsExpiresOn = default, IEnumerable<string> zones = default)
         {
             zones ??= new ChangeTrackingList<string>();
-            return new ZoneFaultSimulationContent(FaultKind.Zone, isForced, constraintsExpireOn is null ? default : new FaultSimulationConstraints(constraintsExpireOn, default), default, zones.ToList());
+            return new ServiceFabricManagedZoneFaultSimulationContent(FaultKind.Zone, isForced, constraintsExpiresOn is null ? default : new FaultSimulationConstraints(constraintsExpiresOn, default), default, zones.ToList());
         }
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedClusters.ServiceFabricManagedApplicationData"/>. </summary>

@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <summary> Initializes a new instance of <see cref="ScaleInPolicy"/>. </summary>
         /// <param name="mode"> The scale in policy mode for a node type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScaleInPolicy(ScaleInPolicyMode? mode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ScaleInPolicy(ServiceFabricManagedNodeTypeScaleInPolicyMode? mode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Mode = mode;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The scale in policy mode for a node type. </summary>
-        public ScaleInPolicyMode? Mode { get; set; }
+        public ServiceFabricManagedNodeTypeScaleInPolicyMode? Mode { get; set; }
     }
 }

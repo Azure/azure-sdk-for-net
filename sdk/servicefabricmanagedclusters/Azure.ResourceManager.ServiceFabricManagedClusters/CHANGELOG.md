@@ -3,10 +3,16 @@
 ## 1.4.0-beta.2 (Unreleased)
 
 ### Features Added
+- Upgraded to API version `2026-09-01-preview`.
+- Added node-type VM SKU profiles and allocation strategies, primary and additional data-disk caching, write acceleration, IOPS, and throughput settings.
+- Added the node-type `ReimageAllDisks` operation.
 
 ### Breaking Changes
+- Renamed preview-only fault simulation, proxy-agent, reimage-all-disks, maintenance-window, and scale-in policy types to include Service Fabric managed-cluster context.
+- Renamed the preview proxy-agent profile reference to `InVmAccessControlProfileReferenceId` and changed its type from `string` to `ResourceIdentifier`.
 
 ### Bugs Fixed
+- Restored the GA wire values of `ServiceFabricManagedDataDiskType.PremiumZrs`, `PremiumZRS`, and `PremiumV2LRS`. Preserved `StandardSsdZrs` as an alias for standard SSD zone-redundant storage.
 
 ### Other Changes
 

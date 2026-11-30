@@ -12,26 +12,26 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary>
     /// Parameters for Fault Simulation action.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ZoneFaultSimulationContent"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ServiceFabricManagedZoneFaultSimulationContent"/>.
     /// </summary>
-    public abstract partial class FaultSimulationContent
+    public abstract partial class ServiceFabricManagedFaultSimulationContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulationContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulationContent"/>. </summary>
         /// <param name="faultKind"> The kind of fault to be simulated. </param>
-        private protected FaultSimulationContent(FaultKind faultKind)
+        private protected ServiceFabricManagedFaultSimulationContent(FaultKind faultKind)
         {
             FaultKind = faultKind;
         }
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulationContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulationContent"/>. </summary>
         /// <param name="faultKind"> The kind of fault to be simulated. </param>
         /// <param name="isForced"> Force the action to go through without any check on the cluster. </param>
         /// <param name="constraints"> Constraints for Fault Simulation action. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FaultSimulationContent(FaultKind faultKind, bool? isForced, FaultSimulationConstraints constraints, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedFaultSimulationContent(FaultKind faultKind, bool? isForced, FaultSimulationConstraints constraints, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FaultKind = faultKind;
             IsForced = isForced;

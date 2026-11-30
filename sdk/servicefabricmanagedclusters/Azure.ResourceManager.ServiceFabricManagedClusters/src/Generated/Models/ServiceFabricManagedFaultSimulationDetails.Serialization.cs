@@ -14,51 +14,51 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Details for Fault Simulation. </summary>
-    public partial class FaultSimulationDetails : IJsonModel<FaultSimulationDetails>
+    public partial class ServiceFabricManagedFaultSimulationDetails : IJsonModel<ServiceFabricManagedFaultSimulationDetails>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual FaultSimulationDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ServiceFabricManagedFaultSimulationDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FaultSimulationDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedFaultSimulationDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeFaultSimulationDetails(document.RootElement, options);
+                        return DeserializeServiceFabricManagedFaultSimulationDetails(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(FaultSimulationDetails)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceFabricManagedFaultSimulationDetails)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FaultSimulationDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedFaultSimulationDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceFabricManagedClustersContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(FaultSimulationDetails)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceFabricManagedFaultSimulationDetails)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<FaultSimulationDetails>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServiceFabricManagedFaultSimulationDetails>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FaultSimulationDetails IPersistableModel<FaultSimulationDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ServiceFabricManagedFaultSimulationDetails IPersistableModel<ServiceFabricManagedFaultSimulationDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<FaultSimulationDetails>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ServiceFabricManagedFaultSimulationDetails>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<FaultSimulationDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ServiceFabricManagedFaultSimulationDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FaultSimulationDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedFaultSimulationDetails>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(FaultSimulationDetails)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceFabricManagedFaultSimulationDetails)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(ClusterId))
             {
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             {
                 writer.WritePropertyName("nodeTypeFaultSimulation"u8);
                 writer.WriteStartArray();
-                foreach (NodeTypeFaultSimulation item in NodeTypeFaultSimulation)
+                foreach (ServiceFabricManagedNodeTypeFaultSimulation item in NodeTypeFaultSimulation)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FaultSimulationDetails IJsonModel<FaultSimulationDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ServiceFabricManagedFaultSimulationDetails IJsonModel<ServiceFabricManagedFaultSimulationDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual FaultSimulationDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ServiceFabricManagedFaultSimulationDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FaultSimulationDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedFaultSimulationDetails>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(FaultSimulationDetails)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceFabricManagedFaultSimulationDetails)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeFaultSimulationDetails(document.RootElement, options);
+            return DeserializeServiceFabricManagedFaultSimulationDetails(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static FaultSimulationDetails DeserializeFaultSimulationDetails(JsonElement element, ModelReaderWriterOptions options)
+        internal static ServiceFabricManagedFaultSimulationDetails DeserializeServiceFabricManagedFaultSimulationDetails(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -143,8 +143,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             }
             string clusterId = default;
             string operationId = default;
-            IList<NodeTypeFaultSimulation> nodeTypeFaultSimulation = default;
-            FaultSimulationContent parameters = default;
+            IList<ServiceFabricManagedNodeTypeFaultSimulation> nodeTypeFaultSimulation = default;
+            ServiceFabricManagedFaultSimulationContent parameters = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -164,10 +164,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    List<NodeTypeFaultSimulation> array = new List<NodeTypeFaultSimulation>();
+                    List<ServiceFabricManagedNodeTypeFaultSimulation> array = new List<ServiceFabricManagedNodeTypeFaultSimulation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Models.NodeTypeFaultSimulation.DeserializeNodeTypeFaultSimulation(item, options));
+                        array.Add(ServiceFabricManagedNodeTypeFaultSimulation.DeserializeServiceFabricManagedNodeTypeFaultSimulation(item, options));
                     }
                     nodeTypeFaultSimulation = array;
                     continue;
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     {
                         continue;
                     }
-                    parameters = FaultSimulationContent.DeserializeFaultSimulationContent(prop.Value, options);
+                    parameters = ServiceFabricManagedFaultSimulationContent.DeserializeServiceFabricManagedFaultSimulationContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FaultSimulationDetails(clusterId, operationId, nodeTypeFaultSimulation ?? new ChangeTrackingList<NodeTypeFaultSimulation>(), parameters, additionalBinaryDataProperties);
+            return new ServiceFabricManagedFaultSimulationDetails(clusterId, operationId, nodeTypeFaultSimulation ?? new ChangeTrackingList<ServiceFabricManagedNodeTypeFaultSimulation>(), parameters, additionalBinaryDataProperties);
         }
     }
 }

@@ -15,29 +15,29 @@ using Azure.ResourceManager.ServiceFabricManagedClusters.Models;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters
 {
     /// <summary></summary>
-    internal partial class FaultSimulationOperationSource : IOperationSource<FaultSimulation>
+    internal partial class ServiceFabricManagedFaultSimulationOperationSource : IOperationSource<ServiceFabricManagedFaultSimulation>
     {
         /// <summary></summary>
-        internal FaultSimulationOperationSource()
+        internal ServiceFabricManagedFaultSimulationOperationSource()
         {
         }
 
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        FaultSimulation IOperationSource<FaultSimulation>.CreateResult(Response response, CancellationToken cancellationToken)
+        ServiceFabricManagedFaultSimulation IOperationSource<ServiceFabricManagedFaultSimulation>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            return FaultSimulation.DeserializeFaultSimulation(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return ServiceFabricManagedFaultSimulation.DeserializeServiceFabricManagedFaultSimulation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        async ValueTask<FaultSimulation> IOperationSource<FaultSimulation>.CreateResultAsync(Response response, CancellationToken cancellationToken)
+        async ValueTask<ServiceFabricManagedFaultSimulation> IOperationSource<ServiceFabricManagedFaultSimulation>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            return FaultSimulation.DeserializeFaultSimulation(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return ServiceFabricManagedFaultSimulation.DeserializeServiceFabricManagedFaultSimulation(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
     }
 }

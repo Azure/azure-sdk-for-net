@@ -846,7 +846,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         }
 
         /// <summary> Specifies the settings for the proxy agent on the node type. </summary>
-        public ProxyAgentSettings ProxyAgentSettings
+        public ServiceFabricManagedProxyAgentSettings ProxyAgentSettings
         {
             get
             {
@@ -948,7 +948,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         }
 
         /// <summary> The scale in policy mode for a node type. </summary>
-        public ScaleInPolicyMode? ScaleInMode
+        public ServiceFabricManagedNodeTypeScaleInPolicyMode? ScaleInMode
         {
             get
             {

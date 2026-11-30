@@ -12,31 +12,31 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Fault Simulation Request for Start action. </summary>
-    public partial class StartFaultSimulationContent
+    public partial class ServiceFabricManagedStartFaultSimulationContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StartFaultSimulationContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedStartFaultSimulationContent"/>. </summary>
         /// <param name="parameters"> Parameters for Fault Simulation start action. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="parameters"/> is null. </exception>
-        public StartFaultSimulationContent(FaultSimulationContent parameters)
+        public ServiceFabricManagedStartFaultSimulationContent(ServiceFabricManagedFaultSimulationContent parameters)
         {
             Argument.AssertNotNull(parameters, nameof(parameters));
 
             Parameters = parameters;
         }
 
-        /// <summary> Initializes a new instance of <see cref="StartFaultSimulationContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedStartFaultSimulationContent"/>. </summary>
         /// <param name="parameters"> Parameters for Fault Simulation start action. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StartFaultSimulationContent(FaultSimulationContent parameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedStartFaultSimulationContent(ServiceFabricManagedFaultSimulationContent parameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Parameters = parameters;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Parameters for Fault Simulation start action. </summary>
-        public FaultSimulationContent Parameters { get; }
+        public ServiceFabricManagedFaultSimulationContent Parameters { get; }
     }
 }

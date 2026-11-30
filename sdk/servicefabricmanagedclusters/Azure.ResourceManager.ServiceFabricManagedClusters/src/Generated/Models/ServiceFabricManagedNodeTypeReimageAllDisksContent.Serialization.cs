@@ -15,66 +15,66 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Parameters for the operation that reimages all disks on a single node. </summary>
-    public partial class ReimageAllDisksContent : IJsonModel<ReimageAllDisksContent>
+    public partial class ServiceFabricManagedNodeTypeReimageAllDisksContent : IJsonModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>
     {
-        /// <summary> Initializes a new instance of <see cref="ReimageAllDisksContent"/> for deserialization. </summary>
-        internal ReimageAllDisksContent()
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedNodeTypeReimageAllDisksContent"/> for deserialization. </summary>
+        internal ServiceFabricManagedNodeTypeReimageAllDisksContent()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ReimageAllDisksContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ServiceFabricManagedNodeTypeReimageAllDisksContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ReimageAllDisksContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeReimageAllDisksContent(document.RootElement, options);
+                        return DeserializeServiceFabricManagedNodeTypeReimageAllDisksContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ReimageAllDisksContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceFabricManagedNodeTypeReimageAllDisksContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ReimageAllDisksContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerServiceFabricManagedClustersContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ReimageAllDisksContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ServiceFabricManagedNodeTypeReimageAllDisksContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ReimageAllDisksContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ReimageAllDisksContent IPersistableModel<ReimageAllDisksContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ServiceFabricManagedNodeTypeReimageAllDisksContent IPersistableModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ReimageAllDisksContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="reimageAllDisksContent"> The <see cref="ReimageAllDisksContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(ReimageAllDisksContent reimageAllDisksContent)
+        /// <param name="serviceFabricManagedNodeTypeReimageAllDisksContent"> The <see cref="ServiceFabricManagedNodeTypeReimageAllDisksContent"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(ServiceFabricManagedNodeTypeReimageAllDisksContent serviceFabricManagedNodeTypeReimageAllDisksContent)
         {
-            if (reimageAllDisksContent == null)
+            if (serviceFabricManagedNodeTypeReimageAllDisksContent == null)
             {
                 return null;
             }
-            return RequestContent.Create(reimageAllDisksContent, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(serviceFabricManagedNodeTypeReimageAllDisksContent, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ReimageAllDisksContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ReimageAllDisksContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ReimageAllDisksContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceFabricManagedNodeTypeReimageAllDisksContent)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("nodes"u8);
             writer.WriteStartArray();
@@ -126,24 +126,24 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ReimageAllDisksContent IJsonModel<ReimageAllDisksContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ServiceFabricManagedNodeTypeReimageAllDisksContent IJsonModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ReimageAllDisksContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ServiceFabricManagedNodeTypeReimageAllDisksContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ReimageAllDisksContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ServiceFabricManagedNodeTypeReimageAllDisksContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ReimageAllDisksContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ServiceFabricManagedNodeTypeReimageAllDisksContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeReimageAllDisksContent(document.RootElement, options);
+            return DeserializeServiceFabricManagedNodeTypeReimageAllDisksContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ReimageAllDisksContent DeserializeReimageAllDisksContent(JsonElement element, ModelReaderWriterOptions options)
+        internal static ServiceFabricManagedNodeTypeReimageAllDisksContent DeserializeServiceFabricManagedNodeTypeReimageAllDisksContent(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ReimageAllDisksContent(nodes ?? new ChangeTrackingList<string>(), isForced, additionalBinaryDataProperties);
+            return new ServiceFabricManagedNodeTypeReimageAllDisksContent(nodes ?? new ChangeTrackingList<string>(), isForced, additionalBinaryDataProperties);
         }
     }
 }

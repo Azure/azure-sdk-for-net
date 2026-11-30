@@ -11,23 +11,23 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Node type fault simulation object with status. </summary>
-    public partial class NodeTypeFaultSimulation
+    public partial class ServiceFabricManagedNodeTypeFaultSimulation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="NodeTypeFaultSimulation"/>. </summary>
-        internal NodeTypeFaultSimulation()
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedNodeTypeFaultSimulation"/>. </summary>
+        internal ServiceFabricManagedNodeTypeFaultSimulation()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="NodeTypeFaultSimulation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedNodeTypeFaultSimulation"/>. </summary>
         /// <param name="nodeTypeName"> Node type name. </param>
         /// <param name="status"> Fault simulation status. </param>
         /// <param name="operationId"> Current or latest asynchronous operation identifier on the node type. </param>
         /// <param name="operationStatus"> Current or latest asynchronous operation status on the node type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NodeTypeFaultSimulation(string nodeTypeName, FaultSimulationStatus? status, string operationId, ServiceFabricManagedClusterOperationStatus? operationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedNodeTypeFaultSimulation(string nodeTypeName, ServiceFabricManagedFaultSimulationStatus? status, string operationId, ServiceFabricManagedClusterOperationStatus? operationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NodeTypeName = nodeTypeName;
             Status = status;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         public string NodeTypeName { get; }
 
         /// <summary> Fault simulation status. </summary>
-        public FaultSimulationStatus? Status { get; }
+        public ServiceFabricManagedFaultSimulationStatus? Status { get; }
 
         /// <summary> Current or latest asynchronous operation identifier on the node type. </summary>
         public string OperationId { get; }

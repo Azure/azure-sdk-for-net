@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (FaultSimulation item in Value)
+            foreach (ServiceFabricManagedFaultSimulation item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
             {
                 return null;
             }
-            IList<FaultSimulation> value = default;
+            IList<ServiceFabricManagedFaultSimulation> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<FaultSimulation> array = new List<FaultSimulation>();
+                    List<ServiceFabricManagedFaultSimulation> array = new List<ServiceFabricManagedFaultSimulation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FaultSimulation.DeserializeFaultSimulation(item, options));
+                        array.Add(ServiceFabricManagedFaultSimulation.DeserializeServiceFabricManagedFaultSimulation(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FaultSimulationListResult(value ?? new ChangeTrackingList<FaultSimulation>(), nextLink, additionalBinaryDataProperties);
+            return new FaultSimulationListResult(value ?? new ChangeTrackingList<ServiceFabricManagedFaultSimulation>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

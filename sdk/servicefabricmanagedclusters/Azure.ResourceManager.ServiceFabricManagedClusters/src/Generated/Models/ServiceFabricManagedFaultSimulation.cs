@@ -11,24 +11,24 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Fault simulation object with status. </summary>
-    public partial class FaultSimulation
+    public partial class ServiceFabricManagedFaultSimulation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulation"/>. </summary>
-        internal FaultSimulation()
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulation"/>. </summary>
+        internal ServiceFabricManagedFaultSimulation()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulation"/>. </summary>
         /// <param name="simulationId"> unique identifier for the fault simulation. </param>
         /// <param name="status"> Fault simulation status. </param>
         /// <param name="startsOn"> The start time of the fault simulation. </param>
         /// <param name="endsOn"> The end time of the fault simulation. </param>
         /// <param name="details"> Fault simulation details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FaultSimulation(string simulationId, FaultSimulationStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, FaultSimulationDetails details, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedFaultSimulation(string simulationId, ServiceFabricManagedFaultSimulationStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, ServiceFabricManagedFaultSimulationDetails details, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SimulationId = simulationId;
             Status = status;
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         public string SimulationId { get; }
 
         /// <summary> Fault simulation status. </summary>
-        public FaultSimulationStatus? Status { get; }
+        public ServiceFabricManagedFaultSimulationStatus? Status { get; }
 
         /// <summary> The start time of the fault simulation. </summary>
         public DateTimeOffset? StartsOn { get; }
@@ -51,6 +51,6 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         public DateTimeOffset? EndsOn { get; }
 
         /// <summary> Fault simulation details. </summary>
-        public FaultSimulationDetails Details { get; }
+        public ServiceFabricManagedFaultSimulationDetails Details { get; }
     }
 }

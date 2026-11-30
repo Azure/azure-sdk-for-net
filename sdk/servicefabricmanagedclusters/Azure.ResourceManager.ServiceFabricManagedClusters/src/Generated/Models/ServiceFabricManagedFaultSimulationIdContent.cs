@@ -12,25 +12,25 @@ using Azure.ResourceManager.ServiceFabricManagedClusters;
 namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 {
     /// <summary> Parameters for Fault Simulation id. </summary>
-    public partial class FaultSimulationIdContent
+    public partial class ServiceFabricManagedFaultSimulationIdContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulationIdContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulationIdContent"/>. </summary>
         /// <param name="simulationId"> unique identifier for the fault simulation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="simulationId"/> is null. </exception>
-        public FaultSimulationIdContent(string simulationId)
+        public ServiceFabricManagedFaultSimulationIdContent(string simulationId)
         {
             Argument.AssertNotNull(simulationId, nameof(simulationId));
 
             SimulationId = simulationId;
         }
 
-        /// <summary> Initializes a new instance of <see cref="FaultSimulationIdContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedFaultSimulationIdContent"/>. </summary>
         /// <param name="simulationId"> unique identifier for the fault simulation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FaultSimulationIdContent(string simulationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceFabricManagedFaultSimulationIdContent(string simulationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SimulationId = simulationId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

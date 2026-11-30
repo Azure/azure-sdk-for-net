@@ -1095,10 +1095,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <summary> Parameters for Fault Simulation id. </summary>
         /// <param name="simulationId"> unique identifier for the fault simulation. </param>
-        /// <returns> A new <see cref="Models.FaultSimulationIdContent"/> instance for mocking. </returns>
-        public static FaultSimulationIdContent FaultSimulationIdContent(string simulationId = default)
+        /// <returns> A new <see cref="Models.ServiceFabricManagedFaultSimulationIdContent"/> instance for mocking. </returns>
+        public static ServiceFabricManagedFaultSimulationIdContent ServiceFabricManagedFaultSimulationIdContent(string simulationId = default)
         {
-            return new FaultSimulationIdContent(simulationId, default);
+            return new ServiceFabricManagedFaultSimulationIdContent(simulationId, default);
         }
 
         /// <summary> Fault simulation object with status. </summary>
@@ -1107,10 +1107,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="startsOn"> The start time of the fault simulation. </param>
         /// <param name="endsOn"> The end time of the fault simulation. </param>
         /// <param name="details"> Fault simulation details. </param>
-        /// <returns> A new <see cref="Models.FaultSimulation"/> instance for mocking. </returns>
-        public static FaultSimulation FaultSimulation(string simulationId = default, FaultSimulationStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, FaultSimulationDetails details = default)
+        /// <returns> A new <see cref="Models.ServiceFabricManagedFaultSimulation"/> instance for mocking. </returns>
+        public static ServiceFabricManagedFaultSimulation ServiceFabricManagedFaultSimulation(string simulationId = default, ServiceFabricManagedFaultSimulationStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ServiceFabricManagedFaultSimulationDetails details = default)
         {
-            return new FaultSimulation(
+            return new ServiceFabricManagedFaultSimulation(
                 simulationId,
                 status,
                 startsOn,
@@ -1124,12 +1124,12 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="operationId"> unique identifier for the operation associated with the fault simulation. </param>
         /// <param name="nodeTypeFaultSimulation"> List of node type simulations associated with the cluster fault simulation. </param>
         /// <param name="parameters"> Fault simulation parameters. </param>
-        /// <returns> A new <see cref="Models.FaultSimulationDetails"/> instance for mocking. </returns>
-        public static FaultSimulationDetails FaultSimulationDetails(string clusterId = default, string operationId = default, IEnumerable<NodeTypeFaultSimulation> nodeTypeFaultSimulation = default, FaultSimulationContent parameters = default)
+        /// <returns> A new <see cref="Models.ServiceFabricManagedFaultSimulationDetails"/> instance for mocking. </returns>
+        public static ServiceFabricManagedFaultSimulationDetails ServiceFabricManagedFaultSimulationDetails(string clusterId = default, string operationId = default, IEnumerable<ServiceFabricManagedNodeTypeFaultSimulation> nodeTypeFaultSimulation = default, ServiceFabricManagedFaultSimulationContent parameters = default)
         {
-            nodeTypeFaultSimulation ??= new ChangeTrackingList<NodeTypeFaultSimulation>();
+            nodeTypeFaultSimulation ??= new ChangeTrackingList<ServiceFabricManagedNodeTypeFaultSimulation>();
 
-            return new FaultSimulationDetails(clusterId, operationId, (nodeTypeFaultSimulation ?? new ChangeTrackingList<NodeTypeFaultSimulation>()).ToList(), parameters, default);
+            return new ServiceFabricManagedFaultSimulationDetails(clusterId, operationId, (nodeTypeFaultSimulation ?? new ChangeTrackingList<ServiceFabricManagedNodeTypeFaultSimulation>()).ToList(), parameters, default);
         }
 
         /// <summary> Node type fault simulation object with status. </summary>
@@ -1137,18 +1137,18 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="status"> Fault simulation status. </param>
         /// <param name="operationId"> Current or latest asynchronous operation identifier on the node type. </param>
         /// <param name="operationStatus"> Current or latest asynchronous operation status on the node type. </param>
-        /// <returns> A new <see cref="Models.NodeTypeFaultSimulation"/> instance for mocking. </returns>
-        public static NodeTypeFaultSimulation NodeTypeFaultSimulation(string nodeTypeName = default, FaultSimulationStatus? status = default, string operationId = default, ServiceFabricManagedClusterOperationStatus? operationStatus = default)
+        /// <returns> A new <see cref="Models.ServiceFabricManagedNodeTypeFaultSimulation"/> instance for mocking. </returns>
+        public static ServiceFabricManagedNodeTypeFaultSimulation ServiceFabricManagedNodeTypeFaultSimulation(string nodeTypeName = default, ServiceFabricManagedFaultSimulationStatus? status = default, string operationId = default, ServiceFabricManagedClusterOperationStatus? operationStatus = default)
         {
-            return new NodeTypeFaultSimulation(nodeTypeName, status, operationId, operationStatus, default);
+            return new ServiceFabricManagedNodeTypeFaultSimulation(nodeTypeName, status, operationId, operationStatus, default);
         }
 
         /// <summary> Fault Simulation Request for Start action. </summary>
         /// <param name="parameters"> Parameters for Fault Simulation start action. </param>
-        /// <returns> A new <see cref="Models.StartFaultSimulationContent"/> instance for mocking. </returns>
-        public static StartFaultSimulationContent StartFaultSimulationContent(FaultSimulationContent parameters = default)
+        /// <returns> A new <see cref="Models.ServiceFabricManagedStartFaultSimulationContent"/> instance for mocking. </returns>
+        public static ServiceFabricManagedStartFaultSimulationContent ServiceFabricManagedStartFaultSimulationContent(ServiceFabricManagedFaultSimulationContent parameters = default)
         {
-            return new StartFaultSimulationContent(parameters, default);
+            return new ServiceFabricManagedStartFaultSimulationContent(parameters, default);
         }
 
         /// <summary> Describes the result of the request to list Managed VM Sizes for Service Fabric Managed Clusters. </summary>
@@ -1177,10 +1177,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="startDateTime"> Effective start date of the maintenance window in yyyy-MM-dd HH:mm format. If not provided, defaults to the current time. </param>
         /// <param name="duration"> Duration of the maintenance window in hh:mm format. If not provided, defaults to 5 hours. Example: 08:30 for 8 and a half hours. </param>
         /// <param name="timeZone"> Name of the timezone. List of timezones can be obtained by executing [System.TimeZoneInfo]::GetSystemTimeZones() in PowerShell. If not provided, defaults to UTC. Example: Pacific Standard Time, UTC, W. Europe Standard Time, Korea Standard Time, Central Australia Standard Time. </param>
-        /// <returns> A new <see cref="Models.ApplyMaintenanceWindowContent"/> instance for mocking. </returns>
-        public static ApplyMaintenanceWindowContent ApplyMaintenanceWindowContent(string startDateTime = default, string duration = default, string timeZone = default)
+        /// <returns> A new <see cref="Models.ServiceFabricManagedClusterApplyMaintenanceWindowContent"/> instance for mocking. </returns>
+        public static ServiceFabricManagedClusterApplyMaintenanceWindowContent ServiceFabricManagedClusterApplyMaintenanceWindowContent(string startDateTime = default, string duration = default, string timeZone = default)
         {
-            return new ApplyMaintenanceWindowContent(startDateTime, duration, timeZone, default);
+            return new ServiceFabricManagedClusterApplyMaintenanceWindowContent(startDateTime, duration, timeZone, default);
         }
 
         /// <summary> Describes the maintenance window status of the Service Fabric Managed Cluster. </summary>
@@ -1273,7 +1273,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="sku"> The node type sku. </param>
         /// <returns> A new <see cref="ServiceFabricManagedClusters.ServiceFabricManagedNodeTypeData"/> instance for mocking. </returns>
-        public static ServiceFabricManagedNodeTypeData ServiceFabricManagedNodeTypeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isPrimary = default, int? vmInstanceCount = default, int? dataDiskSizeInGB = default, ServiceFabricManagedDataDiskType? dataDiskType = default, string dataDiskLetter = default, IDictionary<string, string> placementProperties = default, IDictionary<string, string> capacities = default, EndpointRangeDescription applicationPorts = default, EndpointRangeDescription ephemeralPorts = default, string vmSize = default, string vmImagePublisher = default, string vmImageOffer = default, string vmImageSku = default, string vmImageVersion = default, IEnumerable<NodeTypeVaultSecretGroup> vmSecrets = default, IEnumerable<NodeTypeVmssExtension> vmExtensions = default, bool? isStateless = default, bool? hasMultiplePlacementGroups = default, IEnumerable<NodeTypeFrontendConfiguration> frontendConfigurations = default, IEnumerable<ServiceFabricManagedNetworkSecurityRule> networkSecurityRules = default, IEnumerable<NodeTypeVmssDataDisk> additionalDataDisks = default, bool? isEncryptionAtHostEnabled = default, ServiceFabricManagedResourceProvisioningState? provisioningState = default, bool? isAcceleratedNetworkingEnabled = default, bool? useDefaultPublicLoadBalancer = default, bool? useTempDataDisk = default, bool? isOverProvisioningEnabled = default, IEnumerable<string> zones = default, bool? isSpotVm = default, string hostGroupId = default, bool? useEphemeralOSDisk = default, string spotRestoreTimeout = default, SpotNodeVmEvictionPolicyType? evictionPolicy = default, ResourceIdentifier vmImageResourceId = default, ResourceIdentifier subnetId = default, IEnumerable<VmSetupAction> vmSetupActions = default, ServiceFabricManagedClusterSecurityType? securityType = default, NodeTypeSecurityEncryptionType? securityEncryptionType = default, bool? isSecureBootEnabled = default, bool? isNodePublicIPEnabled = default, bool? isNodePublicIPv6Enabled = default, ResourceIdentifier vmSharedGalleryImageId = default, ResourceIdentifier natGatewayId = default, IEnumerable<NodeTypeNatConfig> natConfigurations = default, VmImagePlan vmImagePlan = default, ResourceIdentifier serviceArtifactReferenceId = default, ResourceIdentifier dscpConfigurationId = default, IEnumerable<AdditionalNetworkInterfaceConfiguration> additionalNetworkInterfaceConfigurations = default, string computerNamePrefix = default, IEnumerable<ServiceFabricManagedVmApplication> vmApplications = default, bool? isZoneBalanceEnabled = default, bool? isOutboundOnly = default, bool? enableResilientEphemeralOSDisk = default, ProxyAgentSettings proxyAgentSettings = default, ServiceFabricManagedNodeTypeSkuProfile skuProfile = default, ServiceFabricManagedDiskCachingType? dataDiskCaching = default, bool? isDataDiskWriteAcceleratorEnabled = default, int? dataDiskIopsReadWrite = default, int? dataDiskMbpsReadWrite = default, IEnumerable<ResourceIdentifier> vmManagedIdentityUserAssignedIdentities = default, ScaleInPolicyMode? scaleInMode = default, IDictionary<string, string> tags = default, NodeTypeSku sku = default)
+        public static ServiceFabricManagedNodeTypeData ServiceFabricManagedNodeTypeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isPrimary = default, int? vmInstanceCount = default, int? dataDiskSizeInGB = default, ServiceFabricManagedDataDiskType? dataDiskType = default, string dataDiskLetter = default, IDictionary<string, string> placementProperties = default, IDictionary<string, string> capacities = default, EndpointRangeDescription applicationPorts = default, EndpointRangeDescription ephemeralPorts = default, string vmSize = default, string vmImagePublisher = default, string vmImageOffer = default, string vmImageSku = default, string vmImageVersion = default, IEnumerable<NodeTypeVaultSecretGroup> vmSecrets = default, IEnumerable<NodeTypeVmssExtension> vmExtensions = default, bool? isStateless = default, bool? hasMultiplePlacementGroups = default, IEnumerable<NodeTypeFrontendConfiguration> frontendConfigurations = default, IEnumerable<ServiceFabricManagedNetworkSecurityRule> networkSecurityRules = default, IEnumerable<NodeTypeVmssDataDisk> additionalDataDisks = default, bool? isEncryptionAtHostEnabled = default, ServiceFabricManagedResourceProvisioningState? provisioningState = default, bool? isAcceleratedNetworkingEnabled = default, bool? useDefaultPublicLoadBalancer = default, bool? useTempDataDisk = default, bool? isOverProvisioningEnabled = default, IEnumerable<string> zones = default, bool? isSpotVm = default, string hostGroupId = default, bool? useEphemeralOSDisk = default, string spotRestoreTimeout = default, SpotNodeVmEvictionPolicyType? evictionPolicy = default, ResourceIdentifier vmImageResourceId = default, ResourceIdentifier subnetId = default, IEnumerable<VmSetupAction> vmSetupActions = default, ServiceFabricManagedClusterSecurityType? securityType = default, NodeTypeSecurityEncryptionType? securityEncryptionType = default, bool? isSecureBootEnabled = default, bool? isNodePublicIPEnabled = default, bool? isNodePublicIPv6Enabled = default, ResourceIdentifier vmSharedGalleryImageId = default, ResourceIdentifier natGatewayId = default, IEnumerable<NodeTypeNatConfig> natConfigurations = default, VmImagePlan vmImagePlan = default, ResourceIdentifier serviceArtifactReferenceId = default, ResourceIdentifier dscpConfigurationId = default, IEnumerable<AdditionalNetworkInterfaceConfiguration> additionalNetworkInterfaceConfigurations = default, string computerNamePrefix = default, IEnumerable<ServiceFabricManagedVmApplication> vmApplications = default, bool? isZoneBalanceEnabled = default, bool? isOutboundOnly = default, bool? enableResilientEphemeralOSDisk = default, ServiceFabricManagedProxyAgentSettings proxyAgentSettings = default, ServiceFabricManagedNodeTypeSkuProfile skuProfile = default, ServiceFabricManagedDiskCachingType? dataDiskCaching = default, bool? isDataDiskWriteAcceleratorEnabled = default, int? dataDiskIopsReadWrite = default, int? dataDiskMbpsReadWrite = default, IEnumerable<ResourceIdentifier> vmManagedIdentityUserAssignedIdentities = default, ServiceFabricManagedNodeTypeScaleInPolicyMode? scaleInMode = default, IDictionary<string, string> tags = default, NodeTypeSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1510,10 +1510,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <param name="wireServer"> Specifies the Wire Server endpoint settings while creating the virtual machine or virtual machine scale set. </param>
         /// <param name="imds"> Specifies the IMDS endpoint settings while creating the virtual machine or virtual machine scale set. </param>
         /// <param name="shouldAddProxyAgentExtension"> Specify whether to implicitly install the ProxyAgent Extension. This option is currently applicable only for Linux Os. </param>
-        /// <returns> A new <see cref="Models.ProxyAgentSettings"/> instance for mocking. </returns>
-        public static ProxyAgentSettings ProxyAgentSettings(bool? enabled = default, int? keyIncarnationId = default, ProxyAgentHostEndpointSettings wireServer = default, ProxyAgentHostEndpointSettings imds = default, bool? shouldAddProxyAgentExtension = default)
+        /// <returns> A new <see cref="Models.ServiceFabricManagedProxyAgentSettings"/> instance for mocking. </returns>
+        public static ServiceFabricManagedProxyAgentSettings ServiceFabricManagedProxyAgentSettings(bool? enabled = default, int? keyIncarnationId = default, ServiceFabricManagedProxyAgentHostEndpointSettings wireServer = default, ServiceFabricManagedProxyAgentHostEndpointSettings imds = default, bool? shouldAddProxyAgentExtension = default)
         {
-            return new ProxyAgentSettings(
+            return new ServiceFabricManagedProxyAgentSettings(
                 enabled,
                 keyIncarnationId,
                 wireServer,
@@ -1524,11 +1524,11 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
 
         /// <summary> Specifies particular host endpoint settings. </summary>
         /// <param name="mode"> Specifies the execution mode. In Audit mode, the system acts as if it is enforcing the access control policy, including emitting access denial entries in the logs but it does not actually deny any requests to host endpoints. In Enforce mode, the system will enforce the access control and it is the recommended mode of operation. </param>
-        /// <param name="inVMAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
-        /// <returns> A new <see cref="Models.ProxyAgentHostEndpointSettings"/> instance for mocking. </returns>
-        public static ProxyAgentHostEndpointSettings ProxyAgentHostEndpointSettings(string mode = default, string inVMAccessControlProfileReferenceId = default)
+        /// <param name="inVmAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
+        /// <returns> A new <see cref="Models.ServiceFabricManagedProxyAgentHostEndpointSettings"/> instance for mocking. </returns>
+        public static ServiceFabricManagedProxyAgentHostEndpointSettings ServiceFabricManagedProxyAgentHostEndpointSettings(string mode = default, ResourceIdentifier inVmAccessControlProfileReferenceId = default)
         {
-            return new ProxyAgentHostEndpointSettings(mode, inVMAccessControlProfileReferenceId, default);
+            return new ServiceFabricManagedProxyAgentHostEndpointSettings(mode, inVmAccessControlProfileReferenceId, default);
         }
 
         /// <summary> Specifies the sku profile for Instance Mix scenarios on a node type. </summary>
@@ -1587,12 +1587,12 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         /// <summary> Parameters for the operation that reimages all disks on a single node. </summary>
         /// <param name="nodes"> The name of the node to reimage. </param>
         /// <param name="isForced"> Force the action to go through. </param>
-        /// <returns> A new <see cref="Models.ReimageAllDisksContent"/> instance for mocking. </returns>
-        public static ReimageAllDisksContent ReimageAllDisksContent(IEnumerable<string> nodes = default, bool? isForced = default)
+        /// <returns> A new <see cref="Models.ServiceFabricManagedNodeTypeReimageAllDisksContent"/> instance for mocking. </returns>
+        public static ServiceFabricManagedNodeTypeReimageAllDisksContent ServiceFabricManagedNodeTypeReimageAllDisksContent(IEnumerable<string> nodes = default, bool? isForced = default)
         {
             nodes ??= new ChangeTrackingList<string>();
 
-            return new ReimageAllDisksContent((nodes ?? new ChangeTrackingList<string>()).ToList(), isForced, default);
+            return new ServiceFabricManagedNodeTypeReimageAllDisksContent((nodes ?? new ChangeTrackingList<string>()).ToList(), isForced, default);
         }
 
         /// <summary> Defines the type of sku available for a node type. </summary>

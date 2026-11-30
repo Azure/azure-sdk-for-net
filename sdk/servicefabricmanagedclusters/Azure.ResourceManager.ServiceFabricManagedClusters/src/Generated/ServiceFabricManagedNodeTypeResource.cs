@@ -647,7 +647,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// <param name="content"> parameter with fault simulation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<FaultSimulation>> GetFaultSimulationAsync(FaultSimulationIdContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ServiceFabricManagedFaultSimulation>> GetFaultSimulationAsync(ServiceFabricManagedFaultSimulationIdContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -659,9 +659,9 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nodeTypesRestClient.CreateGetFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, FaultSimulationIdContent.ToRequestContent(content), context);
+                HttpMessage message = _nodeTypesRestClient.CreateGetFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ServiceFabricManagedFaultSimulationIdContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<FaultSimulation> response = Response.FromValue(FaultSimulation.FromResponse(result), result);
+                Response<ServiceFabricManagedFaultSimulation> response = Response.FromValue(ServiceFabricManagedFaultSimulation.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -699,7 +699,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// <param name="content"> parameter with fault simulation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<FaultSimulation> GetFaultSimulation(FaultSimulationIdContent content, CancellationToken cancellationToken = default)
+        public virtual Response<ServiceFabricManagedFaultSimulation> GetFaultSimulation(ServiceFabricManagedFaultSimulationIdContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -711,9 +711,9 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nodeTypesRestClient.CreateGetFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, FaultSimulationIdContent.ToRequestContent(content), context);
+                HttpMessage message = _nodeTypesRestClient.CreateGetFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ServiceFabricManagedFaultSimulationIdContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<FaultSimulation> response = Response.FromValue(FaultSimulation.FromResponse(result), result);
+                Response<ServiceFabricManagedFaultSimulation> response = Response.FromValue(ServiceFabricManagedFaultSimulation.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -749,14 +749,14 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="FaultSimulation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<FaultSimulation> GetFaultSimulationAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ServiceFabricManagedFaultSimulation"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ServiceFabricManagedFaultSimulation> GetFaultSimulationAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new FaultSimulationAsync0CollectionResultOfT(
+            return new ServiceFabricManagedFaultSimulationAsync0CollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -788,14 +788,14 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="FaultSimulation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<FaultSimulation> GetFaultSimulation(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ServiceFabricManagedFaultSimulation"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ServiceFabricManagedFaultSimulation> GetFaultSimulation(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new FaultSimulation0CollectionResultOfT(
+            return new ServiceFabricManagedFaultSimulation0CollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1042,7 +1042,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation> ReimageAllDisksAsync(WaitUntil waitUntil, ReimageAllDisksContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation> ReimageAllDisksAsync(WaitUntil waitUntil, ServiceFabricManagedNodeTypeReimageAllDisksContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1054,7 +1054,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nodeTypesRestClient.CreateReimageAllDisksRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ReimageAllDisksContent.ToRequestContent(content), context);
+                HttpMessage message = _nodeTypesRestClient.CreateReimageAllDisksRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ServiceFabricManagedNodeTypeReimageAllDisksContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ServiceFabricManagedClustersArmOperation operation = new ServiceFabricManagedClustersArmOperation(_nodeTypesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -1095,7 +1095,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation ReimageAllDisks(WaitUntil waitUntil, ReimageAllDisksContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation ReimageAllDisks(WaitUntil waitUntil, ServiceFabricManagedNodeTypeReimageAllDisksContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1107,7 +1107,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nodeTypesRestClient.CreateReimageAllDisksRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ReimageAllDisksContent.ToRequestContent(content), context);
+                HttpMessage message = _nodeTypesRestClient.CreateReimageAllDisksRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ServiceFabricManagedNodeTypeReimageAllDisksContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ServiceFabricManagedClustersArmOperation operation = new ServiceFabricManagedClustersArmOperation(_nodeTypesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -1360,7 +1360,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// <param name="content"> parameters describing the fault simulation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<FaultSimulation>> StartFaultSimulationAsync(WaitUntil waitUntil, StartFaultSimulationContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ServiceFabricManagedFaultSimulation>> StartFaultSimulationAsync(WaitUntil waitUntil, ServiceFabricManagedStartFaultSimulationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1372,10 +1372,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nodeTypesRestClient.CreateStartFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, StartFaultSimulationContent.ToRequestContent(content), context);
+                HttpMessage message = _nodeTypesRestClient.CreateStartFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ServiceFabricManagedStartFaultSimulationContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ServiceFabricManagedClustersArmOperation<FaultSimulation> operation = new ServiceFabricManagedClustersArmOperation<FaultSimulation>(
-                    new FaultSimulationOperationSource(),
+                ServiceFabricManagedClustersArmOperation<ServiceFabricManagedFaultSimulation> operation = new ServiceFabricManagedClustersArmOperation<ServiceFabricManagedFaultSimulation>(
+                    new ServiceFabricManagedFaultSimulationOperationSource(),
                     _nodeTypesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -1419,7 +1419,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// <param name="content"> parameters describing the fault simulation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<FaultSimulation> StartFaultSimulation(WaitUntil waitUntil, StartFaultSimulationContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ServiceFabricManagedFaultSimulation> StartFaultSimulation(WaitUntil waitUntil, ServiceFabricManagedStartFaultSimulationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1431,10 +1431,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nodeTypesRestClient.CreateStartFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, StartFaultSimulationContent.ToRequestContent(content), context);
+                HttpMessage message = _nodeTypesRestClient.CreateStartFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ServiceFabricManagedStartFaultSimulationContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ServiceFabricManagedClustersArmOperation<FaultSimulation> operation = new ServiceFabricManagedClustersArmOperation<FaultSimulation>(
-                    new FaultSimulationOperationSource(),
+                ServiceFabricManagedClustersArmOperation<ServiceFabricManagedFaultSimulation> operation = new ServiceFabricManagedClustersArmOperation<ServiceFabricManagedFaultSimulation>(
+                    new ServiceFabricManagedFaultSimulationOperationSource(),
                     _nodeTypesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -1478,7 +1478,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// <param name="content"> parameter with fault simulation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<FaultSimulation>> StopFaultSimulationAsync(WaitUntil waitUntil, FaultSimulationIdContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ServiceFabricManagedFaultSimulation>> StopFaultSimulationAsync(WaitUntil waitUntil, ServiceFabricManagedFaultSimulationIdContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1490,10 +1490,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nodeTypesRestClient.CreateStopFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, FaultSimulationIdContent.ToRequestContent(content), context);
+                HttpMessage message = _nodeTypesRestClient.CreateStopFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ServiceFabricManagedFaultSimulationIdContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ServiceFabricManagedClustersArmOperation<FaultSimulation> operation = new ServiceFabricManagedClustersArmOperation<FaultSimulation>(
-                    new FaultSimulationOperationSource(),
+                ServiceFabricManagedClustersArmOperation<ServiceFabricManagedFaultSimulation> operation = new ServiceFabricManagedClustersArmOperation<ServiceFabricManagedFaultSimulation>(
+                    new ServiceFabricManagedFaultSimulationOperationSource(),
                     _nodeTypesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -1537,7 +1537,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// <param name="content"> parameter with fault simulation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<FaultSimulation> StopFaultSimulation(WaitUntil waitUntil, FaultSimulationIdContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ServiceFabricManagedFaultSimulation> StopFaultSimulation(WaitUntil waitUntil, ServiceFabricManagedFaultSimulationIdContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1549,10 +1549,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _nodeTypesRestClient.CreateStopFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, FaultSimulationIdContent.ToRequestContent(content), context);
+                HttpMessage message = _nodeTypesRestClient.CreateStopFaultSimulationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ServiceFabricManagedFaultSimulationIdContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ServiceFabricManagedClustersArmOperation<FaultSimulation> operation = new ServiceFabricManagedClustersArmOperation<FaultSimulation>(
-                    new FaultSimulationOperationSource(),
+                ServiceFabricManagedClustersArmOperation<ServiceFabricManagedFaultSimulation> operation = new ServiceFabricManagedClustersArmOperation<ServiceFabricManagedFaultSimulation>(
+                    new ServiceFabricManagedFaultSimulationOperationSource(),
                     _nodeTypesClientDiagnostics,
                     Pipeline,
                     message.Request,
