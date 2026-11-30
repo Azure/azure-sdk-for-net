@@ -1,13 +1,11 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 
 namespace System.ClientModel.Primitives;
 
-[Experimental("SCME0002")]
 internal class ClientBuilder : IClientBuilder
 {
     private readonly ReferenceConfigurationSection _section;

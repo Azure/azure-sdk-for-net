@@ -1,8 +1,6 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-using System.Diagnostics.CodeAnalysis;
-
 namespace System.ClientModel.Primitives;
 
 /// <summary>
@@ -14,7 +12,6 @@ public abstract class AuthenticationPolicy : PipelinePolicy
     /// Creates an <see cref="AuthenticationPolicy"/> based on the provided <see cref="ClientSettings"/> and scope.
     /// </summary>
     /// <param name="settings">The <see cref="ClientSettings"/> to use.</param>
-    [Experimental("SCME0002")]
     public static AuthenticationPolicy Create(ClientSettings settings)
     {
         if (settings is null)
@@ -46,7 +43,6 @@ public abstract class AuthenticationPolicy : PipelinePolicy
         };
     }
 
-    [Experimental("SCME0002")]
     private static AuthenticationPolicy CreateWithTokenCredential(ClientSettings settings, string? scope)
     {
         if (scope is null)
@@ -64,7 +60,6 @@ public abstract class AuthenticationPolicy : PipelinePolicy
         return new BearerTokenPolicy(provider, scope);
     }
 
-    [Experimental("SCME0002")]
     private static AuthenticationPolicy CreateWithApiKey(ClientSettings settings, string? scope)
     {
         string apiKey;

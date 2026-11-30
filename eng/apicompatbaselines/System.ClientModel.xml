@@ -29,4 +29,28 @@
     <DiagnosticId>CP0012</DiagnosticId>
     <Target>M:System.ClientModel.Primitives.CredentialResolver.TryResolve(Microsoft.Extensions.Configuration.IConfigurationSection,System.Func{Microsoft.Extensions.Configuration.IConfigurationSection,System.ClientModel.AuthenticationTokenProvider},System.ClientModel.AuthenticationTokenProvider@)</Target>
   </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0014</DiagnosticId>
+    <Target>M:System.ClientModel.Primitives.AuthenticationPolicy.Create(System.ClientModel.Primitives.ClientSettings):[T:System.Diagnostics.CodeAnalysis.ExperimentalAttribute]</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0014</DiagnosticId>
+    <Target>M:System.ClientModel.Primitives.ClientPipelineOptions.#ctor(Microsoft.Extensions.Configuration.IConfigurationSection):[T:System.Diagnostics.CodeAnalysis.ExperimentalAttribute]</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0014</DiagnosticId>
+    <Target>T:System.ClientModel.ConfigurationExtensions:[T:System.Diagnostics.CodeAnalysis.ExperimentalAttribute]</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0014</DiagnosticId>
+    <Target>T:System.ClientModel.Primitives.ClientSettings:[T:System.Diagnostics.CodeAnalysis.ExperimentalAttribute]</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0014</DiagnosticId>
+    <Target>T:System.ClientModel.Primitives.CredentialSettings:[T:System.Diagnostics.CodeAnalysis.ExperimentalAttribute]</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0014</DiagnosticId>
+    <Target>T:System.ClientModel.Primitives.IClientBuilder:[T:System.Diagnostics.CodeAnalysis.ExperimentalAttribute]</Target>
+  </Suppression>
 </Suppressions>
