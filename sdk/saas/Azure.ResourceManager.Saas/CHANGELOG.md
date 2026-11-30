@@ -11,3 +11,7 @@ Initial beta release of the `Azure.ResourceManager.Saas` management client libra
 - Pre-purchase and update validation (`ValidatePurchase`, `ValidatePurchaseBySubscription`, `ValidateUpdate`).
 - Global SaaS resource name-availability checks (`CheckSaasNameAvailability`).
 - Publisher access-token retrieval (`GetAccessToken`) and subscription unsubscribe (`Unsubscribe`).
+
+### Bugs Fixed
+
+- Corrected the resource-provider namespace in diagnostic scopes to `Microsoft.SaaS`.
