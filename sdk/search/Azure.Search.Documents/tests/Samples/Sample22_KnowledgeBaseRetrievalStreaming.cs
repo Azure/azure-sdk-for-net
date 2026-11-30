@@ -9,9 +9,10 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Azure.Core;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Tests_Samples_Sample22_Streaming_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using System.Net.ServerSentEvents;
 using Azure.Search.Documents.KnowledgeBases;
 using Azure.Search.Documents.KnowledgeBases.Models;
@@ -20,7 +21,7 @@ using NUnit.Framework;
 
 namespace Azure.Search.Documents.Tests.Samples
 {
-    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_11_01_Preview)]
+    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_10_01)]
     public partial class Sample22_KnowledgeBaseRetrievalStreaming : SearchTestBase
     {
         public Sample22_KnowledgeBaseRetrievalStreaming(bool async, SearchClientOptions.ServiceVersion serviceVersion)
@@ -43,11 +44,9 @@ namespace Azure.Search.Documents.Tests.Samples
 
             #region Snippet:Azure_Search_Tests_Samples_Sample22_Streaming_Retrieve
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-#if SNIPPET
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
-#else
-            TokenCredential credential = TestEnvironment.Credential;
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
 #endif
             string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 

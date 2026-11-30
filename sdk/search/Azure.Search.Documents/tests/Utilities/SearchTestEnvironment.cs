@@ -81,6 +81,13 @@ namespace Azure.Search.Documents.Tests
             }
         }
 
+        public override TokenCredential Credential => Mode != RecordedTestMode.Playback && !GlobalIsRunningInCI
+            ? CreateDeveloperCredential()
+            : base.Credential;
+
+        protected override TokenCredential CreateDeveloperCredential() =>
+            new AzureCliCredential(new AzureCliCredentialOptions { TenantId = GetOptionalVariable("TENANT_ID") });
+
         /// <summary>
         /// The name of the variable for <see cref="RecordedClientSecret"/>.
         /// </summary>
@@ -212,24 +219,5 @@ namespace Azure.Search.Documents.Tests
         /// Returns "AzureCloud" as default if the ENVIRONMENT variable is not set.
         /// </summary>
         public new string AzureEnvironment => GetRecordedOptionalVariable("ENVIRONMENT") ?? "AzureCloud";
-
-        protected override TokenCredential CreateDeveloperCredential()
-        {
-            string tenantId = GetOptionalVariable("TENANT_ID");
-            if (string.IsNullOrEmpty(tenantId))
-            {
-                return base.CreateDeveloperCredential();
-            }
-
-            // Existing resources can belong to a different tenant than the framework's default test tenant.
-            return new DefaultAzureCredential(new DefaultAzureCredentialOptions
-            {
-                TenantId = tenantId,
-                ExcludeEnvironmentCredential = true,
-                ExcludeManagedIdentityCredential = true,
-                ExcludeWorkloadIdentityCredential = true,
-                ExcludeBrokerCredential = true
-            });
-        }
     }
 }

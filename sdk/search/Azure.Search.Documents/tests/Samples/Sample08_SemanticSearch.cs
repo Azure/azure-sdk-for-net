@@ -5,7 +5,9 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.Core;
 using Azure.Core.TestFramework;
+using Azure.Identity;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.Models;
@@ -83,10 +85,7 @@ namespace Azure.Search.Documents.Tests.Samples
             }
             finally
             {
-                if (indexClient != null)
-                {
-                    await indexClient.DeleteIndexAsync(indexName, cancellationToken: CancellationToken.None);
-                }
+                await indexClient.DeleteIndexAsync(indexName, cancellationToken: CancellationToken.None);
             }
         }
 
@@ -152,10 +151,7 @@ namespace Azure.Search.Documents.Tests.Samples
             }
             finally
             {
-                if (indexClient != null)
-                {
-                    await indexClient.DeleteIndexAsync(indexName, cancellationToken: CancellationToken.None);
-                }
+                await indexClient.DeleteIndexAsync(indexName, cancellationToken: CancellationToken.None);
             }
         }
 
@@ -197,12 +193,13 @@ namespace Azure.Search.Documents.Tests.Samples
             #endregion
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
 
             #region Snippet:Azure_Search_Documents_Tests_Samples_Sample08_Semantic_Search_Create_Index
             Uri endpoint = new(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            string key = Environment.GetEnvironmentVariable("SEARCH_API_KEY");
-            AzureKeyCredential credential = new(key);
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
 
             SearchIndexClient indexClient = new(endpoint, credential);
 #if !SNIPPET
@@ -217,8 +214,10 @@ namespace Azure.Search.Documents.Tests.Samples
         private async Task<SearchClient> UploadDocuments(SearchResources resources, string indexName)
         {
             Uri endpoint = resources.Endpoint;
-            string key = resources.PrimaryApiKey;
-            AzureKeyCredential credential = new AzureKeyCredential(key);
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
 
             #region Snippet:Azure_Search_Documents_Tests_Samples_Sample08_Semantic_Search_Upload_Documents
             SearchClient searchClient = new(endpoint, indexName, credential);

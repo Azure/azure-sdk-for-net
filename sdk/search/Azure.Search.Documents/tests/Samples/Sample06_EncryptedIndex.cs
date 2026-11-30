@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
 using System;
@@ -72,8 +72,10 @@ namespace Azure.Search.Documents.Tests.Samples
                 Environment.SetEnvironmentVariable("KEYVAULT_KEY_NAME", key.Name);
                 Environment.SetEnvironmentVariable("KEYVAULT_KEY_VERSION", key.Properties.Version);
 
+                // Create the blob container and persist connection information.
                 SearchResources resources = await SearchResources.CreateWithBlobStorageAndIndexAsync(this, populate: true, true);
                 cleanUpTasks.Push(() => resources.DisposeAsync().AsTask());
+                // Preserve offline playback of recordings made before managed-identity storage connections.
                 bool legacyPlayback = Mode == RecordedTestMode.Playback &&
                     !Recording.Variables.ContainsKey("SEARCH_STORAGE_RESOURCE_ID");
                 string storageConnectionString = legacyPlayback

@@ -11,6 +11,8 @@ For more information, see the [agentic retrieval documentation](https://learn.mi
 ## Required Namespaces
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample16_Freshness_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -23,8 +25,7 @@ Create an Azure Blob knowledge source with a `KnowledgeSourceFreshnessPolicy` th
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample16_Freshness_CreateSourceWithPolicy
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 
 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 
@@ -34,7 +35,6 @@ SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 // BoostingDuration uses ISO 8601 duration format (e.g., "P90D" = 90 days).
 // Documents modified within this window receive the highest freshness boost.
 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
 
 string blobSourceName = "my-blob-source";
 
@@ -60,7 +60,6 @@ AzureBlobKnowledgeSource blobSource = new AzureBlobKnowledgeSource(
                 AzureOpenAIParameters = new AzureOpenAIVectorizerParameters
                 {
                     ResourceUri = new Uri(openAIEndpoint),
-                    ApiKey = openAIKey,
                     DeploymentName = "text-embedding-3-large",
                     ModelName = "text-embedding-3-large"
                 }
