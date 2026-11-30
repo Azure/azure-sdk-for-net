@@ -436,6 +436,19 @@ namespace BasicTypeSpec
             return index >= jsonPath.Length ? ReadOnlySpan<byte>.Empty : jsonPath[index] == '.' ? jsonPath.Slice(index) : jsonPath.Slice(index + 2);
         }
 
+        public static bool TryGetJsonPatchPath(this JsonProperty @property, out byte[] jsonPath)
+        {
+            string name = @property.Name;
+            if (name.Length == 0 || name.IndexOf('[') >= 0 || name.IndexOf(']') >= 0 || name[0] == '$' && name.IndexOf('.') < 0)
+            {
+                jsonPath = null;
+                return false;
+            }
+
+            jsonPath = [.. "$['"u8, .. Encoding.UTF8.GetBytes(name), .. "']"u8];
+            return true;
+        }
+
         public static DateTimeOffset GetDateTimeOffset(this XElement element, string format) => format switch
         {
             "U" => DateTimeOffset.FromUnixTimeSeconds((long)element),
