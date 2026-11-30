@@ -694,7 +694,6 @@ namespace Azure.Search.Documents.Tests
                         new AzureOpenAIVectorizerParameters
                         {
                             ResourceUri = new Uri(TestFixture.TestEnvironment.OpenAIEndpoint),
-                            ApiKey = TestFixture.TestEnvironment.OpenAIKey,
                             DeploymentName = deploymentName,
                             ModelName = AzureOpenAIModelName.Gpt54Mini
                         }));
