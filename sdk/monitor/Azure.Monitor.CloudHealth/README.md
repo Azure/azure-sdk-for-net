@@ -1,6 +1,6 @@
-# Azure.Monitor.CloudHealth client library for .NET
+# Azure Monitor Health Models client library for .NET
 
-The Azure.Monitor.CloudHealth client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.
+The Azure Monitor Health Models client library provides access to health model data from .NET applications, with support for authentication, retries, and diagnostics.
 
 ## Getting started
 
@@ -15,6 +15,10 @@ dotnet add package Azure.Monitor.CloudHealth --prerelease
 ### Prerequisites
 
 - You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).
+
+### Authenticate the client
+
+Authenticate with Microsoft Entra ID by passing a `TokenCredential`, such as `DefaultAzureCredential` from the [Azure Identity client library](https://www.nuget.org/packages/Azure.Identity/), to the client constructor. Use the health model's HTTPS data-plane endpoint and ensure that the identity has permission to access the model.
 
 ## Key concepts
 
