@@ -46,10 +46,15 @@ namespace Azure.Storage.Queues.Test
             return keyMock;
         }
 
-        [Test]
-        public void DecryptsBatchEncryptedWithDifferentKeys()        {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DecryptsBatchEncryptedIndependently(bool shareKeyEncryptionKey)
+        {
             // Arrange
-            IKeyEncryptionKey[] keys = new[] { GetKey("key1").Object, GetKey("key2").Object, GetKey("key3").Object };
+            const int messageCount = 3;
+            IKeyEncryptionKey[] keys = shareKeyEncryptionKey
+                ? new[] { GetKey("key1").Object }
+                : new[] { GetKey("key1").Object, GetKey("key2").Object, GetKey("key3").Object };
             var resolverMock = new Mock<IKeyEncryptionKeyResolver>(MockBehavior.Strict);
             resolverMock.Setup(r => r.Resolve(IsAny<string>(), IsAny<CancellationToken>()))
                 .Returns<string, CancellationToken>((id, _) => keys.First(k => k.KeyId == id));
@@ -60,11 +65,11 @@ namespace Azure.Storage.Queues.Test
 
             var messages = new List<QueueMessage>();
             var expected = new List<string>();
-            for (int i = 0; i < keys.Length; i++)
+            for (int i = 0; i < messageCount; i++)
             {
                 var encryptionOptions = new ClientSideEncryptionOptions(version)
                 {
-                    KeyEncryptionKey = keys[i],
+                    KeyEncryptionKey = keys[i % keys.Length],
                     KeyWrapAlgorithm = KeyWrapAlgorithm
                 };
                 string text = $"message {i}";
