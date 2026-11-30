@@ -692,8 +692,7 @@ namespace Azure.Storage.Blobs
                 options?.BlobAccessPointConfigurationName,
                 options?.BlobAccessPointConfigurationUniqueId,
                 async: false,
-                cancellationToken,
-                operationName: $"{nameof(BlobContainerClient)}.{nameof(Create)}")
+                cancellationToken)
                 .EnsureCompleted();
 
         /// <summary>
@@ -733,8 +732,7 @@ namespace Azure.Storage.Blobs
                 options?.BlobAccessPointConfigurationName,
                 options?.BlobAccessPointConfigurationUniqueId,
                 async: true,
-                cancellationToken,
-                operationName: $"{nameof(BlobContainerClient)}.{nameof(Create)}")
+                cancellationToken)
                 .ConfigureAwait(false);
 
         /// <summary>
@@ -793,8 +791,7 @@ namespace Azure.Storage.Blobs
                 blobAccessPointConfigurationName: default,
                 blobAccessPointConfigurationUniqueId: default,
                 async: false,
-                cancellationToken,
-                operationName: $"{nameof(BlobContainerClient)}.{nameof(Create)}")
+                cancellationToken)
                 .EnsureCompleted();
 
         /// <summary>
@@ -850,8 +847,7 @@ namespace Azure.Storage.Blobs
                 blobAccessPointConfigurationName: default,
                 blobAccessPointConfigurationUniqueId: default,
                 async: false,
-                cancellationToken,
-                operationName: $"{nameof(BlobContainerClient)}.{nameof(Create)}")
+                cancellationToken)
                 .EnsureCompleted();
 
         /// <summary>
@@ -909,8 +905,7 @@ namespace Azure.Storage.Blobs
                 blobAccessPointConfigurationName: default,
                 blobAccessPointConfigurationUniqueId: default,
                 async: true,
-                cancellationToken,
-                operationName: $"{nameof(BlobContainerClient)}.{nameof(Create)}")
+                cancellationToken)
                 .ConfigureAwait(false);
 
         /// <summary>
@@ -966,8 +961,7 @@ namespace Azure.Storage.Blobs
                 blobAccessPointConfigurationName: default,
                 blobAccessPointConfigurationUniqueId: default,
                 async: true,
-                cancellationToken,
-                operationName: $"{nameof(BlobContainerClient)}.{nameof(Create)}")
+                cancellationToken)
                 .ConfigureAwait(false);
 
         /// <summary>
@@ -1425,7 +1419,7 @@ namespace Azure.Storage.Blobs
         /// notifications that the operation should be cancelled.
         /// </param>
         /// <param name="operationName">
-        /// The name of the operation.
+        /// Optional. To indicate if the name of the operation.
         /// </param>
         /// <returns>
         /// A <see cref="Response{ContainerInfo}"/> describing the newly
@@ -1446,7 +1440,7 @@ namespace Azure.Storage.Blobs
             bool async,
             CancellationToken cancellationToken,
 #pragma warning disable CA1801 // Review unused parameters
-            string operationName)
+            string operationName = null)
 #pragma warning restore CA1801 // Review unused parameters
         {
             using (ClientConfiguration.Pipeline.BeginLoggingScope(nameof(BlobContainerClient)))
