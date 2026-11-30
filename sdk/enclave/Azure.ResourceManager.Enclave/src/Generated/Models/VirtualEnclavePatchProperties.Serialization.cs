@@ -14,7 +14,7 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary> Virtual Enclave Patchable Properties. </summary>
+    /// <summary> Virtual Enclave patchable properties supporting both networking contracts. </summary>
     public partial class VirtualEnclavePatchProperties : IJsonModel<VirtualEnclavePatchProperties>
     {
         /// <param name="data"> The data to parse. </param>
@@ -165,6 +165,11 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WritePropertyName("monitoringSettings"u8);
                 writer.WriteObjectValue(MonitoringSettings, options);
             }
+            if (Optional.IsDefined(EnclaveVirtualNetwork))
+            {
+                writer.WritePropertyName("enclaveVirtualNetwork"u8);
+                writer.WriteObjectValue(EnclaveVirtualNetwork, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -220,6 +225,7 @@ namespace Azure.ResourceManager.Enclave.Models
             ResourceIdentifier dedicatedHubResourceId = default;
             VirtualEnclaveApprovalSettingsPatchProperties approvalSettings = default;
             VirtualEnclaveMonitoringSettingsPatch monitoringSettings = default;
+            EnclaveVirtualNetwork enclaveVirtualNetwork = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -365,6 +371,15 @@ namespace Azure.ResourceManager.Enclave.Models
                     monitoringSettings = VirtualEnclaveMonitoringSettingsPatch.DeserializeVirtualEnclaveMonitoringSettingsPatch(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("enclaveVirtualNetwork"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    enclaveVirtualNetwork = EnclaveVirtualNetwork.DeserializeEnclaveVirtualNetwork(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -384,6 +399,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 dedicatedHubResourceId,
                 approvalSettings,
                 monitoringSettings,
+                enclaveVirtualNetwork,
                 additionalBinaryDataProperties);
         }
     }

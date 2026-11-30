@@ -12,7 +12,7 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary> Virtual Enclave Patchable Properties. </summary>
+    /// <summary> Virtual Enclave patchable properties supporting both networking contracts. </summary>
     public partial class VirtualEnclavePatchProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -42,8 +42,9 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="dedicatedHubResourceId"> DedicatedHub Resource ID. </param>
         /// <param name="approvalSettings"> Approval requirements for various actions on the enclave's resources. </param>
         /// <param name="monitoringSettings"> Virtual Enclave Monitoring Settings for diagnostic and virtual network flow logs. </param>
+        /// <param name="enclaveVirtualNetwork"> Virtual network configuration for the 2026-04-01 API. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclavePatchProperties(bool? isBastionEnabled, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, VirtualEnclaveRbacInheritanceMode? rbacInheritance, IList<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, IList<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, IList<VirtualEnclaveGovernedService> governedServiceList, IList<AddressSpaceEntry> addressSpaces, IList<VirtualEnclaveSubnetConfiguration> subnetConfigurations, EnclaveDefaultSettingsPatch enclaveDefaultSettings, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration, ResourceIdentifier dedicatedHubResourceId, VirtualEnclaveApprovalSettingsPatchProperties approvalSettings, VirtualEnclaveMonitoringSettingsPatch monitoringSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclavePatchProperties(bool? isBastionEnabled, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, VirtualEnclaveRbacInheritanceMode? rbacInheritance, IList<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, IList<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, IList<VirtualEnclaveGovernedService> governedServiceList, IList<AddressSpaceEntry> addressSpaces, IList<VirtualEnclaveSubnetConfiguration> subnetConfigurations, EnclaveDefaultSettingsPatch enclaveDefaultSettings, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration, ResourceIdentifier dedicatedHubResourceId, VirtualEnclaveApprovalSettingsPatchProperties approvalSettings, VirtualEnclaveMonitoringSettingsPatch monitoringSettings, EnclaveVirtualNetwork enclaveVirtualNetwork, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsBastionEnabled = isBastionEnabled;
             WorkloadResourceVisibility = workloadResourceVisibility;
@@ -58,6 +59,7 @@ namespace Azure.ResourceManager.Enclave.Models
             DedicatedHubResourceId = dedicatedHubResourceId;
             ApprovalSettings = approvalSettings;
             MonitoringSettings = monitoringSettings;
+            EnclaveVirtualNetwork = enclaveVirtualNetwork;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -99,6 +101,9 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Virtual Enclave Monitoring Settings for diagnostic and virtual network flow logs. </summary>
         public VirtualEnclaveMonitoringSettingsPatch MonitoringSettings { get; set; }
+
+        /// <summary> Virtual network configuration for the 2026-04-01 API. </summary>
+        public EnclaveVirtualNetwork EnclaveVirtualNetwork { get; set; }
 
         /// <summary> Diagnostic Destination. </summary>
         public VirtualEnclaveDiagnosticDestination? EnclaveDefaultDiagnosticDestination

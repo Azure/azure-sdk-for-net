@@ -12,7 +12,7 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary> Virtual Enclave Resource properties. </summary>
+    /// <summary> Virtual Enclave resource properties supporting both networking contracts. </summary>
     public partial class VirtualEnclaveProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -37,6 +37,7 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Initializes a new instance of <see cref="VirtualEnclaveProperties"/>. </summary>
         /// <param name="provisioningState"> Provisioning State. </param>
+        /// <param name="enclaveAddressSpaces"> Enclave Address Spaces. </param>
         /// <param name="communityResourceId"> Community Resource Id. </param>
         /// <param name="resourceCollection"> List of resource ids created by Virtual Enclave. </param>
         /// <param name="managedResourceGroupName"> Managed resource group name. </param>
@@ -57,10 +58,12 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="dedicatedHubResourceId"> DedicatedHub Resource ID. </param>
         /// <param name="approvalSettings"> Approval requirements for various actions on the enclave's resources. </param>
         /// <param name="monitoringSettings"> Virtual Enclave Monitoring Settings for diagnostic and virtual network flow logs. </param>
+        /// <param name="enclaveVirtualNetwork"> Virtual network configuration for the 2026-04-01 API. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclaveProperties(VirtualEnclaveProvisioningState? provisioningState, ResourceIdentifier communityResourceId, IReadOnlyList<ResourceIdentifier> resourceCollection, string managedResourceGroupName, ManagedOnBehalfOfConfiguration managedOnBehalfOfConfiguration, bool? isBastionEnabled, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, VirtualEnclaveRbacInheritanceMode? rbacInheritance, IList<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, IList<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, IList<VirtualEnclaveGovernedService> governedServiceList, IList<AddressSpaceEntry> addressSpaces, IReadOnlyList<ComputedAddressSpaceEntry> computedAddressSpaces, string networkName, IList<VirtualEnclaveSubnetConfiguration> subnetConfigurations, bool? allowSubnetCommunication, EnclaveDefaultSettings enclaveDefaultSettings, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration, ResourceIdentifier dedicatedHubResourceId, VirtualEnclaveApprovalSettings approvalSettings, VirtualEnclaveMonitoringSettings monitoringSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclaveProperties(VirtualEnclaveProvisioningState? provisioningState, EnclaveAddressSpaces enclaveAddressSpaces, ResourceIdentifier communityResourceId, IReadOnlyList<ResourceIdentifier> resourceCollection, string managedResourceGroupName, ManagedOnBehalfOfConfiguration managedOnBehalfOfConfiguration, bool? isBastionEnabled, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, VirtualEnclaveRbacInheritanceMode? rbacInheritance, IList<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, IList<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, IList<VirtualEnclaveGovernedService> governedServiceList, IList<AddressSpaceEntry> addressSpaces, IReadOnlyList<ComputedAddressSpaceEntry> computedAddressSpaces, string networkName, IList<VirtualEnclaveSubnetConfiguration> subnetConfigurations, bool? allowSubnetCommunication, EnclaveDefaultSettings enclaveDefaultSettings, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration, ResourceIdentifier dedicatedHubResourceId, VirtualEnclaveApprovalSettings approvalSettings, VirtualEnclaveMonitoringSettings monitoringSettings, EnclaveVirtualNetwork enclaveVirtualNetwork, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
+            EnclaveAddressSpaces = enclaveAddressSpaces;
             CommunityResourceId = communityResourceId;
             ResourceCollection = resourceCollection;
             ManagedResourceGroupName = managedResourceGroupName;
@@ -81,11 +84,15 @@ namespace Azure.ResourceManager.Enclave.Models
             DedicatedHubResourceId = dedicatedHubResourceId;
             ApprovalSettings = approvalSettings;
             MonitoringSettings = monitoringSettings;
+            EnclaveVirtualNetwork = enclaveVirtualNetwork;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Provisioning State. </summary>
         public VirtualEnclaveProvisioningState? ProvisioningState { get; }
+
+        /// <summary> Enclave Address Spaces. </summary>
+        public EnclaveAddressSpaces EnclaveAddressSpaces { get; }
 
         /// <summary> Community Resource Id. </summary>
         public ResourceIdentifier CommunityResourceId { get; set; }
@@ -146,6 +153,9 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Virtual Enclave Monitoring Settings for diagnostic and virtual network flow logs. </summary>
         public VirtualEnclaveMonitoringSettings MonitoringSettings { get; set; }
+
+        /// <summary> Virtual network configuration for the 2026-04-01 API. </summary>
+        public EnclaveVirtualNetwork EnclaveVirtualNetwork { get; set; }
 
         /// <summary> Managed-On-Behalf-Of broker resources. </summary>
         public IReadOnlyList<VirtualEnclaveManagedOnBehalfOfBroker> ManagedOnBehalfOfMoboBrokerResources

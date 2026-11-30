@@ -14,7 +14,7 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary> Request to the action call to check address space availability. </summary>
+    /// <summary> Request to check address-space availability with either networking contract. </summary>
     public partial class CheckAddressSpaceAvailabilityContent : IJsonModel<CheckAddressSpaceAvailabilityContent>
     {
         /// <summary> Initializes a new instance of <see cref="CheckAddressSpaceAvailabilityContent"/> for deserialization. </summary>
@@ -102,6 +102,11 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WritePropertyName("addressSpace"u8);
                 writer.WriteStringValue(AddressSpace);
             }
+            if (Optional.IsDefined(EnclaveVirtualNetwork))
+            {
+                writer.WritePropertyName("enclaveVirtualNetwork"u8);
+                writer.WriteObjectValue(EnclaveVirtualNetwork, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -147,6 +152,7 @@ namespace Azure.ResourceManager.Enclave.Models
             ResourceIdentifier communityResourceId = default;
             int? prefixLength = default;
             string addressSpace = default;
+            EnclaveVirtualNetwork enclaveVirtualNetwork = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -169,12 +175,21 @@ namespace Azure.ResourceManager.Enclave.Models
                     addressSpace = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("enclaveVirtualNetwork"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    enclaveVirtualNetwork = EnclaveVirtualNetwork.DeserializeEnclaveVirtualNetwork(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CheckAddressSpaceAvailabilityContent(communityResourceId, prefixLength, addressSpace, additionalBinaryDataProperties);
+            return new CheckAddressSpaceAvailabilityContent(communityResourceId, prefixLength, addressSpace, enclaveVirtualNetwork, additionalBinaryDataProperties);
         }
     }
 }

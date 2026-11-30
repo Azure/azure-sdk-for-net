@@ -4,11 +4,19 @@
 
 ### Features Added
 
+- Added support for API version `2026-10-01-preview`.
+- Added community endpoint synchronization through `Sync` and `SyncAsync`, automatic/manual update modes, synchronization destinations, status, and audit information.
+- Added enclave address-space requests with CIDR prefix lengths or custom CIDR ranges, computed address spaces with ownership information, and top-level network and subnet configuration properties.
+- Added subnet purposes for general, AKS workload, and AKS API server subnets, and community subnet-join policy enforcement modes.
+
 ### Breaking Changes
 
 ### Bugs Fixed
 
 ### Other Changes
+
+- API version `2026-10-01-preview` and later defaults the community subnet-join policy to `Deny`, restricting subnet joins from resource groups outside the approved workload set.
+- The GA networking models, members, and constructors remain available. Use `ArmClientOptions.SetApiVersion` to select `2026-04-01` when sending legacy networking payloads; the new preview API uses address-space entries instead, and legacy network inputs are not automatically translated.
 
 ## 1.0.0 (2026-08-27)
 

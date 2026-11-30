@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.Enclave.Models
             string managedResourceGroupName = default;
             ManagedOnBehalfOfConfiguration managedOnBehalfOfConfiguration = default;
             IList<VirtualEnclaveGovernedService> governedServiceList = default;
-            Models.CommunityPropertiesPolicyOverride? policyOverride = default;
+            CommunityPropertiesPolicyOverride? policyOverride = default;
             IList<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments = default;
             VirtualEnclaveFirewallSku? firewallSku = default;
             SubnetJoinPolicyMode? subnetJoinPolicyMode = default;
@@ -351,7 +351,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     {
                         continue;
                     }
-                    policyOverride = new Models.CommunityPropertiesPolicyOverride(prop.Value.GetString());
+                    policyOverride = new CommunityPropertiesPolicyOverride(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("communityRoleAssignments"u8))

@@ -14,7 +14,7 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary> Virtual Enclave Resource properties. </summary>
+    /// <summary> Virtual Enclave resource properties supporting both networking contracts. </summary>
     public partial class VirtualEnclaveProperties : IJsonModel<VirtualEnclaveProperties>
     {
         /// <summary> Initializes a new instance of <see cref="VirtualEnclaveProperties"/> for deserialization. </summary>
@@ -84,6 +84,11 @@ namespace Azure.ResourceManager.Enclave.Models
             {
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(EnclaveAddressSpaces))
+            {
+                writer.WritePropertyName("enclaveAddressSpaces"u8);
+                writer.WriteObjectValue(EnclaveAddressSpaces, options);
             }
             writer.WritePropertyName("communityResourceId"u8);
             writer.WriteStringValue(CommunityResourceId);
@@ -222,6 +227,11 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WritePropertyName("monitoringSettings"u8);
                 writer.WriteObjectValue(MonitoringSettings, options);
             }
+            if (Optional.IsDefined(EnclaveVirtualNetwork))
+            {
+                writer.WritePropertyName("enclaveVirtualNetwork"u8);
+                writer.WriteObjectValue(EnclaveVirtualNetwork, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -265,6 +275,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 return null;
             }
             VirtualEnclaveProvisioningState? provisioningState = default;
+            EnclaveAddressSpaces enclaveAddressSpaces = default;
             ResourceIdentifier communityResourceId = default;
             IReadOnlyList<ResourceIdentifier> resourceCollection = default;
             string managedResourceGroupName = default;
@@ -285,6 +296,7 @@ namespace Azure.ResourceManager.Enclave.Models
             ResourceIdentifier dedicatedHubResourceId = default;
             VirtualEnclaveApprovalSettings approvalSettings = default;
             VirtualEnclaveMonitoringSettings monitoringSettings = default;
+            EnclaveVirtualNetwork enclaveVirtualNetwork = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -295,6 +307,15 @@ namespace Azure.ResourceManager.Enclave.Models
                         continue;
                     }
                     provisioningState = new VirtualEnclaveProvisioningState(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("enclaveAddressSpaces"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    enclaveAddressSpaces = EnclaveAddressSpaces.DeserializeEnclaveAddressSpaces(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("communityResourceId"u8))
@@ -507,6 +528,15 @@ namespace Azure.ResourceManager.Enclave.Models
                     monitoringSettings = VirtualEnclaveMonitoringSettings.DeserializeVirtualEnclaveMonitoringSettings(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("enclaveVirtualNetwork"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    enclaveVirtualNetwork = EnclaveVirtualNetwork.DeserializeEnclaveVirtualNetwork(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -514,6 +544,7 @@ namespace Azure.ResourceManager.Enclave.Models
             }
             return new VirtualEnclaveProperties(
                 provisioningState,
+                enclaveAddressSpaces,
                 communityResourceId,
                 resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>(),
                 managedResourceGroupName,
@@ -534,6 +565,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 dedicatedHubResourceId,
                 approvalSettings,
                 monitoringSettings,
+                enclaveVirtualNetwork,
                 additionalBinaryDataProperties);
         }
     }

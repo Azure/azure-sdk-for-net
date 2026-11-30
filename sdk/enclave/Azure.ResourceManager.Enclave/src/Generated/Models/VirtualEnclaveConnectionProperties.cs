@@ -40,17 +40,19 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="communityResourceId"> Community Resource Id. </param>
         /// <param name="sourceResourceId"> Source Resource Id. </param>
         /// <param name="sourceCidr"> Source CIDR. </param>
+        /// <param name="ipGroup"> Source IP group Resource Id. </param>
         /// <param name="destinationEndpointId"> Destination Endpoint Resource Id. </param>
         /// <param name="provisioningState"> Provisioning State. </param>
         /// <param name="resourceCollection"> List of resource ids modified by enclave Connections. </param>
         /// <param name="updateMode"> Destination Endpoint supports automatic or manual updates. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclaveConnectionProperties(EnclaveConnectionState? state, ResourceIdentifier communityResourceId, ResourceIdentifier sourceResourceId, string sourceCidr, ResourceIdentifier destinationEndpointId, VirtualEnclaveProvisioningState? provisioningState, IReadOnlyList<ResourceIdentifier> resourceCollection, VirtualEnclaveUpdateMode? updateMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclaveConnectionProperties(EnclaveConnectionState? state, ResourceIdentifier communityResourceId, ResourceIdentifier sourceResourceId, string sourceCidr, ResourceIdentifier ipGroup, ResourceIdentifier destinationEndpointId, VirtualEnclaveProvisioningState? provisioningState, IReadOnlyList<ResourceIdentifier> resourceCollection, VirtualEnclaveUpdateMode? updateMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             State = state;
             CommunityResourceId = communityResourceId;
             SourceResourceId = sourceResourceId;
             SourceCidr = sourceCidr;
+            IPGroup = ipGroup;
             DestinationEndpointId = destinationEndpointId;
             ProvisioningState = provisioningState;
             ResourceCollection = resourceCollection;
@@ -69,6 +71,9 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Source CIDR. </summary>
         public string SourceCidr { get; set; }
+
+        /// <summary> Source IP group Resource Id. </summary>
+        public ResourceIdentifier IPGroup { get; set; }
 
         /// <summary> Destination Endpoint Resource Id. </summary>
         public ResourceIdentifier DestinationEndpointId { get; set; }

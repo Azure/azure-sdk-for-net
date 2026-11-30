@@ -81,41 +81,6 @@ namespace Azure.ResourceManager.Enclave.Models
             writer.WriteEndObject();
         }
 
-        /// <param name="writer"> The JSON writer. </param>
-        /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-            string format = options.Format == "W" ? ((IPersistableModel<ApprovalCallbackContent>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
-            {
-                throw new FormatException($"The model {nameof(ApprovalCallbackContent)} does not support writing '{format}' format.");
-            }
-            writer.WritePropertyName("resourceRequestAction"u8);
-            writer.WriteStringValue(ResourceRequestAction.ToString());
-            writer.WritePropertyName("approvalStatus"u8);
-            writer.WriteStringValue(ApprovalStatus.ToString());
-            if (Optional.IsDefined(ApprovalCallbackPayload))
-            {
-                writer.WritePropertyName("approvalCallbackPayload"u8);
-                writer.WriteStringValue(ApprovalCallbackPayload);
-            }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
-            {
-                foreach (var item in _additionalBinaryDataProperties)
-                {
-                    writer.WritePropertyName(item.Key);
-#if NET6_0_OR_GREATER
-                    writer.WriteRawValue(item.Value);
-#else
-                    using (JsonDocument document = JsonDocument.Parse(item.Value))
-                    {
-                        JsonSerializer.Serialize(writer, document.RootElement);
-                    }
-#endif
-                }
-            }
-        }
-
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         ApprovalCallbackContent IJsonModel<ApprovalCallbackContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
@@ -141,12 +106,18 @@ namespace Azure.ResourceManager.Enclave.Models
             {
                 return null;
             }
+            ResourceIdentifier resourceId = default;
             VirtualEnclaveApprovalCallbackResourceAction resourceRequestAction = default;
             ApprovalCallbackRequestApprovalStatus approvalStatus = default;
             string approvalCallbackPayload = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("resourceId"u8))
+                {
+                    resourceId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
                 if (prop.NameEquals("resourceRequestAction"u8))
                 {
                     resourceRequestAction = new VirtualEnclaveApprovalCallbackResourceAction(prop.Value.GetString());
@@ -167,7 +138,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ApprovalCallbackContent(resourceRequestAction, approvalStatus, approvalCallbackPayload, additionalBinaryDataProperties);
+            return new ApprovalCallbackContent(resourceId, resourceRequestAction, approvalStatus, approvalCallbackPayload, additionalBinaryDataProperties);
         }
     }
 }

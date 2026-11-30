@@ -18,9 +18,9 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <summary> General purpose subnet with no specialized configuration (default). </summary>
         private const string GeneralValue = "General";
         /// <summary> Subnet configured for Azure Kubernetes Service (AKS) workloads. </summary>
-        private const string AKSValue = "AKS";
+        private const string AksValue = "AKS";
         /// <summary> Subnet configured for the Azure Kubernetes Service (AKS) API server. </summary>
-        private const string AKSApiServerValue = "AKSApiServer";
+        private const string AksApiServerValue = "AKSApiServer";
 
         /// <summary> Initializes a new instance of <see cref="SubnetPurpose"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -36,10 +36,10 @@ namespace Azure.ResourceManager.Enclave.Models
         public static SubnetPurpose General { get; } = new SubnetPurpose(GeneralValue);
 
         /// <summary> Subnet configured for Azure Kubernetes Service (AKS) workloads. </summary>
-        public static SubnetPurpose AKS { get; } = new SubnetPurpose(AKSValue);
+        public static SubnetPurpose Aks { get; } = new SubnetPurpose(AksValue);
 
         /// <summary> Subnet configured for the Azure Kubernetes Service (AKS) API server. </summary>
-        public static SubnetPurpose AKSApiServer { get; } = new SubnetPurpose(AKSApiServerValue);
+        public static SubnetPurpose AksApiServer { get; } = new SubnetPurpose(AksApiServerValue);
 
         /// <summary> Determines if two <see cref="SubnetPurpose"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

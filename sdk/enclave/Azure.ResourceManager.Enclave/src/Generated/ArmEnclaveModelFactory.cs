@@ -99,6 +99,7 @@ namespace Azure.ResourceManager.Enclave.Models
         }
 
         /// <param name="provisioningState"> Provisioning State. </param>
+        /// <param name="enclaveAddressSpaces"> Enclave Address Spaces. </param>
         /// <param name="communityResourceId"> Community Resource Id. </param>
         /// <param name="resourceCollection"> List of resource ids created by Virtual Enclave. </param>
         /// <param name="managedResourceGroupName"> Managed resource group name. </param>
@@ -119,8 +120,9 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="dedicatedHubResourceId"> DedicatedHub Resource ID. </param>
         /// <param name="approvalSettings"> Approval requirements for various actions on the enclave's resources. </param>
         /// <param name="monitoringSettings"> Virtual Enclave Monitoring Settings for diagnostic and virtual network flow logs. </param>
+        /// <param name="enclaveVirtualNetwork"> Virtual network configuration for the 2026-04-01 API. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveProperties VirtualEnclaveProperties(VirtualEnclaveProvisioningState? provisioningState = default, ResourceIdentifier communityResourceId = default, IEnumerable<ResourceIdentifier> resourceCollection = default, string managedResourceGroupName = default, IEnumerable<VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources = default, bool? isBastionEnabled = default, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility = default, VirtualEnclaveRbacInheritanceMode? rbacInheritance = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments = default, IEnumerable<VirtualEnclaveGovernedService> governedServiceList = default, IEnumerable<AddressSpaceEntry> addressSpaces = default, IEnumerable<ComputedAddressSpaceEntry> computedAddressSpaces = default, string networkName = default, IEnumerable<VirtualEnclaveSubnetConfiguration> subnetConfigurations = default, bool? allowSubnetCommunication = default, EnclaveDefaultSettings enclaveDefaultSettings = default, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration = default, ResourceIdentifier dedicatedHubResourceId = default, VirtualEnclaveApprovalSettings approvalSettings = default, VirtualEnclaveMonitoringSettings monitoringSettings = default)
+        public static VirtualEnclaveProperties VirtualEnclaveProperties(VirtualEnclaveProvisioningState? provisioningState = default, EnclaveAddressSpaces enclaveAddressSpaces = default, ResourceIdentifier communityResourceId = default, IEnumerable<ResourceIdentifier> resourceCollection = default, string managedResourceGroupName = default, IEnumerable<VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources = default, bool? isBastionEnabled = default, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility = default, VirtualEnclaveRbacInheritanceMode? rbacInheritance = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments = default, IEnumerable<VirtualEnclaveGovernedService> governedServiceList = default, IEnumerable<AddressSpaceEntry> addressSpaces = default, IEnumerable<ComputedAddressSpaceEntry> computedAddressSpaces = default, string networkName = default, IEnumerable<VirtualEnclaveSubnetConfiguration> subnetConfigurations = default, bool? allowSubnetCommunication = default, EnclaveDefaultSettings enclaveDefaultSettings = default, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration = default, ResourceIdentifier dedicatedHubResourceId = default, VirtualEnclaveApprovalSettings approvalSettings = default, VirtualEnclaveMonitoringSettings monitoringSettings = default, EnclaveVirtualNetwork enclaveVirtualNetwork = default)
         {
             resourceCollection ??= new ChangeTrackingList<ResourceIdentifier>();
             enclaveRoleAssignments ??= new ChangeTrackingList<VirtualEnclaveRoleAssignmentItem>();
@@ -132,6 +134,7 @@ namespace Azure.ResourceManager.Enclave.Models
 
             return new VirtualEnclaveProperties(
                 provisioningState,
+                enclaveAddressSpaces,
                 communityResourceId,
                 (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 managedResourceGroupName,
@@ -152,7 +155,17 @@ namespace Azure.ResourceManager.Enclave.Models
                 dedicatedHubResourceId,
                 approvalSettings,
                 monitoringSettings,
+                enclaveVirtualNetwork,
                 default);
+        }
+
+        /// <summary> Enclave Address Spaces. </summary>
+        /// <param name="enclaveAddressSpace"> Enclave Address Space. </param>
+        /// <param name="managedAddressSpace"> Managed Address Space. </param>
+        /// <returns> A new <see cref="Models.EnclaveAddressSpaces"/> instance for mocking. </returns>
+        public static EnclaveAddressSpaces EnclaveAddressSpaces(string enclaveAddressSpace = default, string managedAddressSpace = default)
+        {
+            return new EnclaveAddressSpaces(enclaveAddressSpace, managedAddressSpace, default);
         }
 
         /// <summary> Role assignment item that indicates which principals should be assigned this role definition. </summary>
@@ -181,10 +194,11 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="serviceName"> Service name. </param>
         /// <param name="option"> Governance option for this service (Allow, Deny, ExceptionOnly, or NotApplicable). </param>
         /// <param name="enforcement"> Initiative enforcement (Enabled or Disabled). </param>
+        /// <param name="auditOnly"> Policies set to auditOnly (True or False). </param>
         /// <param name="policyAction"> Enforcement mode for policy. AuditOnly, Enforce, or None. </param>
         /// <param name="initiatives"> Initiatives associated with this service. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveGovernedService"/> instance for mocking. </returns>
-        public static VirtualEnclaveGovernedService VirtualEnclaveGovernedService(VirtualEnclaveGovernedServiceIdentifier serviceId = default, string serviceName = default, VirtualEnclaveGovernedServiceItemOption? option = default, VirtualEnclaveGovernedServiceItemEnforcement? enforcement = default, VirtualEnclaveGovernedServiceItemPolicyAction? policyAction = default, IEnumerable<string> initiatives = default)
+        public static VirtualEnclaveGovernedService VirtualEnclaveGovernedService(VirtualEnclaveGovernedServiceIdentifier serviceId = default, string serviceName = default, VirtualEnclaveGovernedServiceItemOption? option = default, VirtualEnclaveGovernedServiceItemEnforcement? enforcement = default, bool? auditOnly = default, VirtualEnclaveGovernedServiceItemPolicyAction? policyAction = default, IEnumerable<string> initiatives = default)
         {
             initiatives ??= new ChangeTrackingList<string>();
 
@@ -193,6 +207,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 serviceName,
                 option,
                 enforcement,
+                auditOnly,
                 policyAction,
                 (initiatives ?? new ChangeTrackingList<string>()).ToList(),
                 default);
@@ -316,6 +331,28 @@ namespace Azure.ResourceManager.Enclave.Models
             return new VirtualEnclaveMonitoringDestination(destinationType, customWorkspaceResourceId, diagnosticSettingsName, default);
         }
 
+        /// <summary> Enclave Virtual Network Properties. </summary>
+        /// <param name="networkName"> Network Name. </param>
+        /// <param name="networkSize"> Network Size. </param>
+        /// <param name="customCidrRange"> Custom CIDR Range. </param>
+        /// <param name="subnetConfigurations"> Subnet Configurations. </param>
+        /// <param name="allowSubnetCommunication"> Allow Subnet Communication. </param>
+        /// <param name="connectToAzureServices"> Connect to Azure Services (True or False). </param>
+        /// <returns> A new <see cref="Models.EnclaveVirtualNetwork"/> instance for mocking. </returns>
+        public static EnclaveVirtualNetwork EnclaveVirtualNetwork(string networkName = default, string networkSize = default, string customCidrRange = default, IEnumerable<VirtualEnclaveSubnetConfiguration> subnetConfigurations = default, bool? allowSubnetCommunication = default, bool? connectToAzureServices = default)
+        {
+            subnetConfigurations ??= new ChangeTrackingList<VirtualEnclaveSubnetConfiguration>();
+
+            return new EnclaveVirtualNetwork(
+                networkName,
+                networkSize,
+                customCidrRange,
+                (subnetConfigurations ?? new ChangeTrackingList<VirtualEnclaveSubnetConfiguration>()).ToList(),
+                allowSubnetCommunication,
+                connectToAzureServices,
+                default);
+        }
+
         /// <summary> Virtual Enclave Patch Model. </summary>
         /// <param name="properties"> Virtual Enclave Patch properties. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
@@ -341,8 +378,9 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="dedicatedHubResourceId"> DedicatedHub Resource ID. </param>
         /// <param name="approvalSettings"> Approval requirements for various actions on the enclave's resources. </param>
         /// <param name="monitoringSettings"> Virtual Enclave Monitoring Settings for diagnostic and virtual network flow logs. </param>
+        /// <param name="enclaveVirtualNetwork"> Virtual network configuration for the 2026-04-01 API. </param>
         /// <returns> A new <see cref="Models.VirtualEnclavePatchProperties"/> instance for mocking. </returns>
-        public static VirtualEnclavePatchProperties VirtualEnclavePatchProperties(bool? isBastionEnabled = default, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility = default, VirtualEnclaveRbacInheritanceMode? rbacInheritance = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments = default, IEnumerable<VirtualEnclaveGovernedService> governedServiceList = default, IEnumerable<AddressSpaceEntry> addressSpaces = default, IEnumerable<VirtualEnclaveSubnetConfiguration> subnetConfigurations = default, VirtualEnclaveDiagnosticDestination? enclaveDefaultDiagnosticDestination = default, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration = default, ResourceIdentifier dedicatedHubResourceId = default, VirtualEnclaveApprovalSettingsPatchProperties approvalSettings = default, VirtualEnclaveMonitoringSettingsPatch monitoringSettings = default)
+        public static VirtualEnclavePatchProperties VirtualEnclavePatchProperties(bool? isBastionEnabled = default, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility = default, VirtualEnclaveRbacInheritanceMode? rbacInheritance = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments = default, IEnumerable<VirtualEnclaveGovernedService> governedServiceList = default, IEnumerable<AddressSpaceEntry> addressSpaces = default, IEnumerable<VirtualEnclaveSubnetConfiguration> subnetConfigurations = default, VirtualEnclaveDiagnosticDestination? enclaveDefaultDiagnosticDestination = default, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration = default, ResourceIdentifier dedicatedHubResourceId = default, VirtualEnclaveApprovalSettingsPatchProperties approvalSettings = default, VirtualEnclaveMonitoringSettingsPatch monitoringSettings = default, EnclaveVirtualNetwork enclaveVirtualNetwork = default)
         {
             enclaveRoleAssignments ??= new ChangeTrackingList<VirtualEnclaveRoleAssignmentItem>();
             workloadRoleAssignments ??= new ChangeTrackingList<VirtualEnclaveRoleAssignmentItem>();
@@ -364,6 +402,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 dedicatedHubResourceId,
                 approvalSettings,
                 monitoringSettings,
+                enclaveVirtualNetwork,
                 default);
         }
 
@@ -412,13 +451,14 @@ namespace Azure.ResourceManager.Enclave.Models
         }
 
         /// <summary> Request body for calling post-action. </summary>
+        /// <param name="resourceId"> Resource Id of the item being approved or rejected. </param>
         /// <param name="resourceRequestAction"> Resource request action indicating action which needed to be performed upon calling approval-callback post action. </param>
         /// <param name="approvalStatus"> Approval status indicating 'Approved' or 'Rejected'. </param>
         /// <param name="approvalCallbackPayload"> Payload requested by client upon approval action. </param>
         /// <returns> A new <see cref="Models.ApprovalCallbackContent"/> instance for mocking. </returns>
-        public static ApprovalCallbackContent ApprovalCallbackContent(VirtualEnclaveApprovalCallbackResourceAction resourceRequestAction = default, ApprovalCallbackRequestApprovalStatus approvalStatus = default, string approvalCallbackPayload = default)
+        public static ApprovalCallbackContent ApprovalCallbackContent(ResourceIdentifier resourceId = default, VirtualEnclaveApprovalCallbackResourceAction resourceRequestAction = default, ApprovalCallbackRequestApprovalStatus approvalStatus = default, string approvalCallbackPayload = default)
         {
-            return new ApprovalCallbackContent(resourceRequestAction, approvalStatus, approvalCallbackPayload, default);
+            return new ApprovalCallbackContent(resourceId, resourceRequestAction, approvalStatus, approvalCallbackPayload, default);
         }
 
         /// <summary> Response body after handling of approvalCallbackRequest. </summary>
@@ -480,7 +520,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="monitoringSettings"> Community Monitoring Settings for diagnostic and virtual network flow logs. </param>
         /// <param name="addressSpaces"> Address spaces list. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveCommunityProperties VirtualEnclaveCommunityProperties(string addressSpace = default, IEnumerable<string> dnsServers = default, VirtualEnclaveProvisioningState? provisioningState = default, IEnumerable<ResourceIdentifier> resourceCollection = default, string managedResourceGroupName = default, IEnumerable<VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources = default, IEnumerable<VirtualEnclaveGovernedService> governedServiceList = default, Models.CommunityPropertiesPolicyOverride? policyOverride = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments = default, VirtualEnclaveFirewallSku? firewallSku = default, SubnetJoinPolicyMode? subnetJoinPolicyMode = default, VirtualEnclaveBaseApprovalSettings granularApprovalSettings = default, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration = default, IEnumerable<VirtualEnclaveDedicatedHubData> dedicatedHubList = default, VirtualEnclaveMonitoringSettings monitoringSettings = default, IEnumerable<string> addressSpaces = default)
+        public static VirtualEnclaveCommunityProperties VirtualEnclaveCommunityProperties(string addressSpace = default, IEnumerable<string> dnsServers = default, VirtualEnclaveProvisioningState? provisioningState = default, IEnumerable<ResourceIdentifier> resourceCollection = default, string managedResourceGroupName = default, IEnumerable<VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources = default, IEnumerable<VirtualEnclaveGovernedService> governedServiceList = default, CommunityPropertiesPolicyOverride? policyOverride = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments = default, VirtualEnclaveFirewallSku? firewallSku = default, SubnetJoinPolicyMode? subnetJoinPolicyMode = default, VirtualEnclaveBaseApprovalSettings granularApprovalSettings = default, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration = default, IEnumerable<VirtualEnclaveDedicatedHubData> dedicatedHubList = default, VirtualEnclaveMonitoringSettings monitoringSettings = default, IEnumerable<string> addressSpaces = default)
         {
             dnsServers ??= new ChangeTrackingList<string>();
             resourceCollection ??= new ChangeTrackingList<ResourceIdentifier>();
@@ -597,7 +637,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="monitoringSettings"> Community Monitoring Settings for diagnostic and virtual network flow logs. </param>
         /// <param name="addressSpaces"> Address spaces list. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityPatchProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveCommunityPatchProperties VirtualEnclaveCommunityPatchProperties(IEnumerable<string> dnsServers = default, IEnumerable<VirtualEnclaveGovernedService> governedServiceList = default, Models.CommunityPropertiesPolicyOverride? policyOverride = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments = default, VirtualEnclaveFirewallSku? firewallSku = default, SubnetJoinPolicyMode? subnetJoinPolicyMode = default, ApprovalSettingsPatchProperties granularApprovalSettings = default, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration = default, VirtualEnclaveMonitoringSettingsPatch monitoringSettings = default, IEnumerable<string> addressSpaces = default)
+        public static VirtualEnclaveCommunityPatchProperties VirtualEnclaveCommunityPatchProperties(IEnumerable<string> dnsServers = default, IEnumerable<VirtualEnclaveGovernedService> governedServiceList = default, CommunityPropertiesPolicyOverride? policyOverride = default, IEnumerable<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments = default, VirtualEnclaveFirewallSku? firewallSku = default, SubnetJoinPolicyMode? subnetJoinPolicyMode = default, ApprovalSettingsPatchProperties granularApprovalSettings = default, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration = default, VirtualEnclaveMonitoringSettingsPatch monitoringSettings = default, IEnumerable<string> addressSpaces = default)
         {
             dnsServers ??= new ChangeTrackingList<string>();
             governedServiceList ??= new ChangeTrackingList<VirtualEnclaveGovernedService>();
@@ -640,14 +680,15 @@ namespace Azure.ResourceManager.Enclave.Models
                 default);
         }
 
-        /// <summary> Request to the action call to check address space availability. </summary>
+        /// <summary> Request to check address-space availability with either networking contract. </summary>
         /// <param name="communityResourceId"> Resource Id of the Community. </param>
         /// <param name="prefixLength"> CIDR prefix length (e.g., 22, 23, 24). Determines the size of the address space to check. </param>
         /// <param name="addressSpace"> Specific CIDR address space to check availability for. If omitted, RP checks for any available space of the given prefixLength. </param>
+        /// <param name="enclaveVirtualNetwork"> Information about the enclave virtual network for the 2026-04-01 API. </param>
         /// <returns> A new <see cref="Models.CheckAddressSpaceAvailabilityContent"/> instance for mocking. </returns>
-        public static CheckAddressSpaceAvailabilityContent CheckAddressSpaceAvailabilityContent(ResourceIdentifier communityResourceId = default, int? prefixLength = default, string addressSpace = default)
+        public static CheckAddressSpaceAvailabilityContent CheckAddressSpaceAvailabilityContent(ResourceIdentifier communityResourceId = default, int? prefixLength = default, string addressSpace = default, EnclaveVirtualNetwork enclaveVirtualNetwork = default)
         {
-            return new CheckAddressSpaceAvailabilityContent(communityResourceId, prefixLength, addressSpace, default);
+            return new CheckAddressSpaceAvailabilityContent(communityResourceId, prefixLength, addressSpace, enclaveVirtualNetwork, default);
         }
 
         /// <summary> Response of availability of the requested address space. </summary>
@@ -770,12 +811,13 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="communityResourceId"> Community Resource Id. </param>
         /// <param name="sourceResourceId"> Source Resource Id. </param>
         /// <param name="sourceCidr"> Source CIDR. </param>
+        /// <param name="ipGroup"> Source IP group Resource Id. </param>
         /// <param name="destinationEndpointId"> Destination Endpoint Resource Id. </param>
         /// <param name="provisioningState"> Provisioning State. </param>
         /// <param name="resourceCollection"> List of resource ids modified by enclave Connections. </param>
         /// <param name="updateMode"> Destination Endpoint supports automatic or manual updates. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveConnectionProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveConnectionProperties VirtualEnclaveConnectionProperties(EnclaveConnectionState? state = default, ResourceIdentifier communityResourceId = default, ResourceIdentifier sourceResourceId = default, string sourceCidr = default, ResourceIdentifier destinationEndpointId = default, VirtualEnclaveProvisioningState? provisioningState = default, IEnumerable<ResourceIdentifier> resourceCollection = default, VirtualEnclaveUpdateMode? updateMode = default)
+        public static VirtualEnclaveConnectionProperties VirtualEnclaveConnectionProperties(EnclaveConnectionState? state = default, ResourceIdentifier communityResourceId = default, ResourceIdentifier sourceResourceId = default, string sourceCidr = default, ResourceIdentifier ipGroup = default, ResourceIdentifier destinationEndpointId = default, VirtualEnclaveProvisioningState? provisioningState = default, IEnumerable<ResourceIdentifier> resourceCollection = default, VirtualEnclaveUpdateMode? updateMode = default)
         {
             resourceCollection ??= new ChangeTrackingList<ResourceIdentifier>();
 
@@ -784,6 +826,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 communityResourceId,
                 sourceResourceId,
                 sourceCidr,
+                ipGroup,
                 destinationEndpointId,
                 provisioningState,
                 (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
@@ -829,14 +872,21 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="ruleCollection"> Enclave Endpoint Rule Collection. </param>
         /// <param name="resourceCollection"> List of resource ids created by community endpoint. </param>
         /// <param name="provisioningState"> Provisioning State. </param>
+        /// <param name="approvalRequired"> Whether approval is needed for the connection (True or False). </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveEndpointProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveEndpointProperties VirtualEnclaveEndpointProperties(IEnumerable<EnclaveEndpointDestinationRule> ruleCollection = default, IEnumerable<ResourceIdentifier> resourceCollection = default, VirtualEnclaveProvisioningState? provisioningState = default, VirtualEnclaveUpdateMode? updateMode = default)
+        public static VirtualEnclaveEndpointProperties VirtualEnclaveEndpointProperties(IEnumerable<EnclaveEndpointDestinationRule> ruleCollection = default, IEnumerable<ResourceIdentifier> resourceCollection = default, VirtualEnclaveProvisioningState? provisioningState = default, bool? approvalRequired = default, VirtualEnclaveUpdateMode? updateMode = default)
         {
             ruleCollection ??= new ChangeTrackingList<EnclaveEndpointDestinationRule>();
             resourceCollection ??= new ChangeTrackingList<ResourceIdentifier>();
 
-            return new VirtualEnclaveEndpointProperties((ruleCollection ?? new ChangeTrackingList<EnclaveEndpointDestinationRule>()).ToList(), (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), provisioningState, updateMode, default);
+            return new VirtualEnclaveEndpointProperties(
+                (ruleCollection ?? new ChangeTrackingList<EnclaveEndpointDestinationRule>()).ToList(),
+                (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                provisioningState,
+                approvalRequired,
+                updateMode,
+                default);
         }
 
         /// <summary> Enclave Endpoint Rule Properties. </summary>
@@ -865,13 +915,14 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Enclave Endpoint patchable Properties. </summary>
         /// <param name="ruleCollection"> Enclave Endpoint Rule Collection. </param>
+        /// <param name="approvalRequired"> Whether approval is needed for the connection (True or False). </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveEndpointPatchProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveEndpointPatchProperties VirtualEnclaveEndpointPatchProperties(IEnumerable<EnclaveEndpointDestinationRule> ruleCollection = default, VirtualEnclaveUpdateMode? updateMode = default)
+        public static VirtualEnclaveEndpointPatchProperties VirtualEnclaveEndpointPatchProperties(IEnumerable<EnclaveEndpointDestinationRule> ruleCollection = default, bool? approvalRequired = default, VirtualEnclaveUpdateMode? updateMode = default)
         {
             ruleCollection ??= new ChangeTrackingList<EnclaveEndpointDestinationRule>();
 
-            return new VirtualEnclaveEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<EnclaveEndpointDestinationRule>()).ToList(), updateMode, default);
+            return new VirtualEnclaveEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<EnclaveEndpointDestinationRule>()).ToList(), approvalRequired, updateMode, default);
         }
 
         /// <summary> CommunityEndpoint Model Resource. </summary>
@@ -902,6 +953,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="ruleCollection"> Community Endpoint Rule Collection. </param>
         /// <param name="resourceCollection"> List of resource ids created by community endpoint. </param>
         /// <param name="provisioningState"> Provisioning State. </param>
+        /// <param name="approvalRequired"> Whether approval is needed for the connection (True or False). </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
         /// <param name="syncTo"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
         /// <param name="syncFrom"> ARM resource ID of the source Community Endpoint that manages this endpoint's rules via synchronization. This property is read-only and set by the RP on destination CEPs created by the sync process. </param>
@@ -909,7 +961,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="syncDestinationStatuses"> Per-destination synchronization status. Only populated on source CEPs that have syncTo configured. </param>
         /// <param name="syncPerformedBy"> Information about the principal who last configured or modified syncTo. Set by the RP and surfaced for audit transparency. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityEndpointProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveCommunityEndpointProperties VirtualEnclaveCommunityEndpointProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default, IEnumerable<ResourceIdentifier> resourceCollection = default, VirtualEnclaveProvisioningState? provisioningState = default, VirtualEnclaveUpdateMode? updateMode = default, IEnumerable<ResourceIdentifier> syncTo = default, ResourceIdentifier syncFrom = default, SyncStatus? syncStatus = default, IEnumerable<SyncDestinationStatus> syncDestinationStatuses = default, SyncPerformedBy syncPerformedBy = default)
+        public static VirtualEnclaveCommunityEndpointProperties VirtualEnclaveCommunityEndpointProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default, IEnumerable<ResourceIdentifier> resourceCollection = default, VirtualEnclaveProvisioningState? provisioningState = default, bool? approvalRequired = default, VirtualEnclaveUpdateMode? updateMode = default, IEnumerable<ResourceIdentifier> syncTo = default, ResourceIdentifier syncFrom = default, SyncStatus? syncStatus = default, IEnumerable<SyncDestinationStatus> syncDestinationStatuses = default, SyncPerformedBy syncPerformedBy = default)
         {
             ruleCollection ??= new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>();
             resourceCollection ??= new ChangeTrackingList<ResourceIdentifier>();
@@ -920,6 +972,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 (ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(),
                 (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 provisioningState,
+                approvalRequired,
                 updateMode,
                 (syncTo ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 syncFrom,
@@ -995,15 +1048,16 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Community Endpoint patchable Properties. </summary>
         /// <param name="ruleCollection"> Community Endpoint Rule Collection. </param>
+        /// <param name="approvalRequired"> Whether approval is needed for the connection (True or False). </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
         /// <param name="syncTo"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityEndpointPatchProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveCommunityEndpointPatchProperties VirtualEnclaveCommunityEndpointPatchProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default, VirtualEnclaveUpdateMode? updateMode = default, IEnumerable<ResourceIdentifier> syncTo = default)
+        public static VirtualEnclaveCommunityEndpointPatchProperties VirtualEnclaveCommunityEndpointPatchProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default, bool? approvalRequired = default, VirtualEnclaveUpdateMode? updateMode = default, IEnumerable<ResourceIdentifier> syncTo = default)
         {
             ruleCollection ??= new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>();
             syncTo ??= new ChangeTrackingList<ResourceIdentifier>();
 
-            return new VirtualEnclaveCommunityEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(), updateMode, (syncTo ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
+            return new VirtualEnclaveCommunityEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(), approvalRequired, updateMode, (syncTo ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
         }
 
         /// <param name="virtualEnclaveDedicatedHubPatchDesignation"> Designation of hub resource allocation (Pooled or Reserved). </param>
@@ -1147,10 +1201,10 @@ namespace Azure.ResourceManager.Enclave.Models
             return new ApprovalActionContent(approvalStatus, default);
         }
 
-        /// <summary> Virtual Enclave Resource properties. </summary>
+        /// <summary> Virtual Enclave resource properties supporting both networking contracts. </summary>
         /// <param name="provisioningState"> Provisioning State. </param>
-        /// <param name="enclaveVirtualNetwork"></param>
-        /// <param name="enclaveAddressSpaces"></param>
+        /// <param name="enclaveVirtualNetwork"> Virtual network configuration for the 2026-04-01 API. </param>
+        /// <param name="enclaveAddressSpaces"> Enclave Address Spaces. </param>
         /// <param name="communityResourceId"> Community Resource Id. </param>
         /// <param name="resourceCollection"> List of resource ids created by Virtual Enclave. </param>
         /// <param name="managedResourceGroupName"> Managed resource group name. </param>
@@ -1168,10 +1222,11 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="monitoringSettings"> Virtual Enclave Monitoring Settings for diagnostic and virtual network flow logs. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static VirtualEnclaveProperties VirtualEnclaveProperties(VirtualEnclaveProvisioningState? provisioningState, Models.EnclaveVirtualNetwork enclaveVirtualNetwork, Models.EnclaveAddressSpaces enclaveAddressSpaces, ResourceIdentifier communityResourceId, IEnumerable<ResourceIdentifier> resourceCollection, string managedResourceGroupName, IEnumerable<VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources, bool? isBastionEnabled, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, VirtualEnclaveRbacInheritanceMode? rbacInheritance, IEnumerable<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, IEnumerable<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, IEnumerable<VirtualEnclaveGovernedService> governedServiceList, EnclaveDefaultSettings enclaveDefaultSettings, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration, ResourceIdentifier dedicatedHubResourceId, VirtualEnclaveApprovalSettings approvalSettings, VirtualEnclaveMonitoringSettings monitoringSettings)
+        public static VirtualEnclaveProperties VirtualEnclaveProperties(VirtualEnclaveProvisioningState? provisioningState, EnclaveVirtualNetwork enclaveVirtualNetwork, EnclaveAddressSpaces enclaveAddressSpaces, ResourceIdentifier communityResourceId, IEnumerable<ResourceIdentifier> resourceCollection, string managedResourceGroupName, IEnumerable<VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources, bool? isBastionEnabled, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, VirtualEnclaveRbacInheritanceMode? rbacInheritance, IEnumerable<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, IEnumerable<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, IEnumerable<VirtualEnclaveGovernedService> governedServiceList, EnclaveDefaultSettings enclaveDefaultSettings, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration, ResourceIdentifier dedicatedHubResourceId, VirtualEnclaveApprovalSettings approvalSettings, VirtualEnclaveMonitoringSettings monitoringSettings)
         {
             return new VirtualEnclaveProperties(
                 provisioningState,
+                enclaveAddressSpaces,
                 communityResourceId,
                 (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 managedResourceGroupName,
@@ -1192,6 +1247,27 @@ namespace Azure.ResourceManager.Enclave.Models
                 dedicatedHubResourceId,
                 approvalSettings,
                 monitoringSettings,
+                enclaveVirtualNetwork,
+                default);
+        }
+
+        /// <summary> Enclave Virtual Network Properties. </summary>
+        /// <param name="networkName"> Network Name. </param>
+        /// <param name="networkSize"> Network Size. </param>
+        /// <param name="customCidrRange"> Custom CIDR Range. </param>
+        /// <param name="subnetConfigurations"> Subnet Configurations. </param>
+        /// <param name="allowSubnetCommunication"> Allow Subnet Communication. </param>
+        /// <returns> A new <see cref="Models.EnclaveVirtualNetwork"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EnclaveVirtualNetwork EnclaveVirtualNetwork(string networkName, string networkSize, string customCidrRange, IEnumerable<VirtualEnclaveSubnetConfiguration> subnetConfigurations, bool? allowSubnetCommunication)
+        {
+            return new EnclaveVirtualNetwork(
+                networkName,
+                networkSize,
+                customCidrRange,
+                (subnetConfigurations ?? new ChangeTrackingList<VirtualEnclaveSubnetConfiguration>()).ToList(),
+                allowSubnetCommunication,
+                default,
                 default);
         }
 
@@ -1217,8 +1293,30 @@ namespace Azure.ResourceManager.Enclave.Models
                 default);
         }
 
-        /// <summary> Virtual Enclave Patchable Properties. </summary>
-        /// <param name="enclaveVirtualNetwork"></param>
+        /// <summary> GovernedServiceItem Properties. </summary>
+        /// <param name="serviceId"> Service ID. </param>
+        /// <param name="serviceName"> Service name. </param>
+        /// <param name="option"> Governance option for this service (Allow, Deny, ExceptionOnly, or NotApplicable). </param>
+        /// <param name="enforcement"> Initiative enforcement (Enabled or Disabled). </param>
+        /// <param name="policyAction"> Enforcement mode for policy. AuditOnly, Enforce, or None. </param>
+        /// <param name="initiatives"> Initiatives associated with this service. </param>
+        /// <returns> A new <see cref="Models.VirtualEnclaveGovernedService"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualEnclaveGovernedService VirtualEnclaveGovernedService(VirtualEnclaveGovernedServiceIdentifier serviceId, string serviceName, VirtualEnclaveGovernedServiceItemOption? option, VirtualEnclaveGovernedServiceItemEnforcement? enforcement, VirtualEnclaveGovernedServiceItemPolicyAction? policyAction, IEnumerable<string> initiatives)
+        {
+            return new VirtualEnclaveGovernedService(
+                serviceId,
+                serviceName,
+                option,
+                enforcement,
+                default,
+                policyAction,
+                (initiatives ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> Virtual Enclave patchable properties supporting both networking contracts. </summary>
+        /// <param name="enclaveVirtualNetwork"> Virtual network configuration for the 2026-04-01 API. </param>
         /// <param name="isBastionEnabled"> Deploy Bastion service (True or False). </param>
         /// <param name="workloadResourceVisibility"> Specifies whether resources in the workload resource group(s) are visible through standard RBAC. </param>
         /// <param name="rbacInheritance"> Controls whether standard Azure RBAC role inheritance applies to the workload resource group(s). </param>
@@ -1232,7 +1330,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="monitoringSettings"> Virtual Enclave Monitoring Settings for diagnostic and virtual network flow logs. </param>
         /// <returns> A new <see cref="Models.VirtualEnclavePatchProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static VirtualEnclavePatchProperties VirtualEnclavePatchProperties(Models.EnclaveVirtualNetwork enclaveVirtualNetwork, bool? isBastionEnabled, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, VirtualEnclaveRbacInheritanceMode? rbacInheritance, IEnumerable<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, IEnumerable<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, IEnumerable<VirtualEnclaveGovernedService> governedServiceList, VirtualEnclaveDiagnosticDestination? enclaveDefaultDiagnosticDestination, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration, ResourceIdentifier dedicatedHubResourceId, VirtualEnclaveApprovalSettingsPatchProperties approvalSettings, VirtualEnclaveMonitoringSettingsPatch monitoringSettings)
+        public static VirtualEnclavePatchProperties VirtualEnclavePatchProperties(EnclaveVirtualNetwork enclaveVirtualNetwork, bool? isBastionEnabled, VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, VirtualEnclaveRbacInheritanceMode? rbacInheritance, IEnumerable<VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, IEnumerable<VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, IEnumerable<VirtualEnclaveGovernedService> governedServiceList, VirtualEnclaveDiagnosticDestination? enclaveDefaultDiagnosticDestination, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration, ResourceIdentifier dedicatedHubResourceId, VirtualEnclaveApprovalSettingsPatchProperties approvalSettings, VirtualEnclaveMonitoringSettingsPatch monitoringSettings)
         {
             return new VirtualEnclavePatchProperties(
                 isBastionEnabled,
@@ -1248,7 +1346,19 @@ namespace Azure.ResourceManager.Enclave.Models
                 dedicatedHubResourceId,
                 approvalSettings,
                 monitoringSettings,
+                enclaveVirtualNetwork,
                 default);
+        }
+
+        /// <summary> Request body for calling post-action. </summary>
+        /// <param name="resourceRequestAction"> Resource request action indicating action which needed to be performed upon calling approval-callback post action. </param>
+        /// <param name="approvalStatus"> Approval status indicating 'Approved' or 'Rejected'. </param>
+        /// <param name="approvalCallbackPayload"> Payload requested by client upon approval action. </param>
+        /// <returns> A new <see cref="Models.ApprovalCallbackContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApprovalCallbackContent ApprovalCallbackContent(VirtualEnclaveApprovalCallbackResourceAction resourceRequestAction, ApprovalCallbackRequestApprovalStatus approvalStatus, string approvalCallbackPayload)
+        {
+            return new ApprovalCallbackContent(default, resourceRequestAction, approvalStatus, approvalCallbackPayload, default);
         }
 
         /// <summary> Community Resource Properties. </summary>
@@ -1269,7 +1379,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="addressSpaces"> Address spaces list. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static VirtualEnclaveCommunityProperties VirtualEnclaveCommunityProperties(string addressSpace, IEnumerable<string> dnsServers, VirtualEnclaveProvisioningState? provisioningState, IEnumerable<ResourceIdentifier> resourceCollection, string managedResourceGroupName, IEnumerable<VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources, IEnumerable<VirtualEnclaveGovernedService> governedServiceList, Models.CommunityPropertiesPolicyOverride? policyOverride, IEnumerable<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments, VirtualEnclaveFirewallSku? firewallSku, VirtualEnclaveBaseApprovalSettings granularApprovalSettings, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration, IEnumerable<VirtualEnclaveDedicatedHubData> dedicatedHubList, VirtualEnclaveMonitoringSettings monitoringSettings, IEnumerable<string> addressSpaces)
+        public static VirtualEnclaveCommunityProperties VirtualEnclaveCommunityProperties(string addressSpace, IEnumerable<string> dnsServers, VirtualEnclaveProvisioningState? provisioningState, IEnumerable<ResourceIdentifier> resourceCollection, string managedResourceGroupName, IEnumerable<VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources, IEnumerable<VirtualEnclaveGovernedService> governedServiceList, CommunityPropertiesPolicyOverride? policyOverride, IEnumerable<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments, VirtualEnclaveFirewallSku? firewallSku, VirtualEnclaveBaseApprovalSettings granularApprovalSettings, VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration, IEnumerable<VirtualEnclaveDedicatedHubData> dedicatedHubList, VirtualEnclaveMonitoringSettings monitoringSettings, IEnumerable<string> addressSpaces)
         {
             return new VirtualEnclaveCommunityProperties(
                 addressSpace,
@@ -1303,7 +1413,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="addressSpaces"> Address spaces list. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityPatchProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static VirtualEnclaveCommunityPatchProperties VirtualEnclaveCommunityPatchProperties(IEnumerable<string> dnsServers, IEnumerable<VirtualEnclaveGovernedService> governedServiceList, Models.CommunityPropertiesPolicyOverride? policyOverride, IEnumerable<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments, VirtualEnclaveFirewallSku? firewallSku, ApprovalSettingsPatchProperties granularApprovalSettings, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration, VirtualEnclaveMonitoringSettingsPatch monitoringSettings, IEnumerable<string> addressSpaces)
+        public static VirtualEnclaveCommunityPatchProperties VirtualEnclaveCommunityPatchProperties(IEnumerable<string> dnsServers, IEnumerable<VirtualEnclaveGovernedService> governedServiceList, CommunityPropertiesPolicyOverride? policyOverride, IEnumerable<VirtualEnclaveRoleAssignmentItem> communityRoleAssignments, VirtualEnclaveFirewallSku? firewallSku, ApprovalSettingsPatchProperties granularApprovalSettings, VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration, VirtualEnclaveMonitoringSettingsPatch monitoringSettings, IEnumerable<string> addressSpaces)
         {
             return new VirtualEnclaveCommunityPatchProperties(
                 (dnsServers ?? new ChangeTrackingList<string>()).ToList(),
@@ -1319,6 +1429,70 @@ namespace Azure.ResourceManager.Enclave.Models
                 default);
         }
 
+        /// <summary> Request to check address-space availability with either networking contract. </summary>
+        /// <param name="communityResourceId"> Resource Id of the Community. </param>
+        /// <param name="enclaveVirtualNetwork"> Information about the enclave virtual network for the 2026-04-01 API. </param>
+        /// <returns> A new <see cref="Models.CheckAddressSpaceAvailabilityContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CheckAddressSpaceAvailabilityContent CheckAddressSpaceAvailabilityContent(ResourceIdentifier communityResourceId, EnclaveVirtualNetwork enclaveVirtualNetwork)
+        {
+            return new CheckAddressSpaceAvailabilityContent(communityResourceId, default, default, enclaveVirtualNetwork, default);
+        }
+
+        /// <summary> Enclave Connection Resource properties. </summary>
+        /// <param name="state"> The state of the enclaveConnection. </param>
+        /// <param name="communityResourceId"> Community Resource Id. </param>
+        /// <param name="sourceResourceId"> Source Resource Id. </param>
+        /// <param name="sourceCidr"> Source CIDR. </param>
+        /// <param name="destinationEndpointId"> Destination Endpoint Resource Id. </param>
+        /// <param name="provisioningState"> Provisioning State. </param>
+        /// <param name="resourceCollection"> List of resource ids modified by enclave Connections. </param>
+        /// <param name="updateMode"> Destination Endpoint supports automatic or manual updates. </param>
+        /// <returns> A new <see cref="Models.VirtualEnclaveConnectionProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualEnclaveConnectionProperties VirtualEnclaveConnectionProperties(EnclaveConnectionState? state, ResourceIdentifier communityResourceId, ResourceIdentifier sourceResourceId, string sourceCidr, ResourceIdentifier destinationEndpointId, VirtualEnclaveProvisioningState? provisioningState, IEnumerable<ResourceIdentifier> resourceCollection, VirtualEnclaveUpdateMode? updateMode)
+        {
+            return new VirtualEnclaveConnectionProperties(
+                state,
+                communityResourceId,
+                sourceResourceId,
+                sourceCidr,
+                default,
+                destinationEndpointId,
+                provisioningState,
+                (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                updateMode,
+                default);
+        }
+
+        /// <summary> Enclave Endpoint Resource properties. </summary>
+        /// <param name="ruleCollection"> Enclave Endpoint Rule Collection. </param>
+        /// <param name="resourceCollection"> List of resource ids created by community endpoint. </param>
+        /// <param name="provisioningState"> Provisioning State. </param>
+        /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
+        /// <returns> A new <see cref="Models.VirtualEnclaveEndpointProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualEnclaveEndpointProperties VirtualEnclaveEndpointProperties(IEnumerable<EnclaveEndpointDestinationRule> ruleCollection, IEnumerable<ResourceIdentifier> resourceCollection, VirtualEnclaveProvisioningState? provisioningState, VirtualEnclaveUpdateMode? updateMode)
+        {
+            return new VirtualEnclaveEndpointProperties(
+                (ruleCollection ?? new ChangeTrackingList<EnclaveEndpointDestinationRule>()).ToList(),
+                (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                provisioningState,
+                default,
+                updateMode,
+                default);
+        }
+
+        /// <summary> Enclave Endpoint patchable Properties. </summary>
+        /// <param name="ruleCollection"> Enclave Endpoint Rule Collection. </param>
+        /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
+        /// <returns> A new <see cref="Models.VirtualEnclaveEndpointPatchProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static VirtualEnclaveEndpointPatchProperties VirtualEnclaveEndpointPatchProperties(IEnumerable<EnclaveEndpointDestinationRule> ruleCollection, VirtualEnclaveUpdateMode? updateMode)
+        {
+            return new VirtualEnclaveEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<EnclaveEndpointDestinationRule>()).ToList(), default, updateMode, default);
+        }
+
         /// <summary> Community Endpoint Resource properties. </summary>
         /// <param name="ruleCollection"> Community Endpoint Rule Collection. </param>
         /// <param name="resourceCollection"> List of resource ids created by community endpoint. </param>
@@ -1332,6 +1506,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 (ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(),
                 (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 provisioningState,
+                default,
                 updateMode,
                 default,
                 default,
@@ -1370,7 +1545,7 @@ namespace Azure.ResourceManager.Enclave.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static VirtualEnclaveCommunityEndpointPatchProperties VirtualEnclaveCommunityEndpointPatchProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection, VirtualEnclaveUpdateMode? updateMode)
         {
-            return new VirtualEnclaveCommunityEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(), updateMode, default, default);
+            return new VirtualEnclaveCommunityEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(), default, updateMode, default, default);
         }
     }
 }
