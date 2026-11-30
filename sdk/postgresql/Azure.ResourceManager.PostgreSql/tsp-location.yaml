@@ -1,5 +1,5 @@
 directory: specification/postgresql/DBforPostgreSQL.Management
-commit: 2496454aee2afcc65f24368c9fb668b49d59e3be
+commit: 7ded3626bb32ce9d05ed4eb07a930c23183db4ab
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

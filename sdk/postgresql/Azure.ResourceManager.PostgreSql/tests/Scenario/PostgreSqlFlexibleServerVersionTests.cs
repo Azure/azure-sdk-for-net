@@ -120,5 +120,60 @@ namespace Azure.ResourceManager.PostgreSql.Tests
                 Assert.That(server.Version, Is.EqualTo(version));
             }
         }
+
+        [Test]
+        public void ModelFactoryArgumentsCanBeOmitted()
+        {
+            var server = ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerData();
+
+            Assert.That(server.Version, Is.Null);
+            Assert.That(server.Tags, Is.Empty);
+            Assert.That(server.PrivateEndpointConnections, Is.Empty);
+        }
+
+        [Test]
+        public void ModelFactoryPreservesNamedArguments()
+        {
+            var version = new PostgreSqlFlexibleServerVersion("19-preview");
+            var cluster = new PostgreSqlFlexibleServerClusterProperties { ClusterSize = 2 };
+            var server = ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerData(
+                location: AzureLocation.WestUS, version: version, cluster: cluster);
+
+            Assert.That(server.Location, Is.EqualTo(AzureLocation.WestUS));
+            Assert.That(server.Version, Is.EqualTo(version));
+            Assert.That(server.Cluster, Is.SameAs(cluster));
+            using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(server));
+            Assert.That(json.RootElement.GetProperty("properties").GetProperty("version").GetString(), Is.EqualTo("19-preview"));
+            Assert.That(json.RootElement.GetProperty("properties").GetProperty("cluster").GetProperty("clusterSize").GetInt32(), Is.EqualTo(2));
+        }
+
+        [TestCase("Enabled")]
+        [TestCase("future-mode")]
+        public void NewSettingsRoundTripOnCreateAndPatch(string value)
+        {
+            var fipsMode = new PostgreSqlFlexibleServerFipsMode(value);
+            var immutableBackup = new PostgreSqlFlexibleServerImmutableBackupMode(value);
+            var backup = new PostgreSqlFlexibleServerBackupProperties { ImmutableBackup = immutableBackup };
+            var server = new PostgreSqlFlexibleServerData(AzureLocation.WestUS) { FipsMode = fipsMode, Backup = backup };
+            var patch = new PostgreSqlFlexibleServerPatch { FipsMode = fipsMode, Backup = backup };
+            var options = new ModelReaderWriterOptions("W");
+
+            BinaryData serverData = ModelReaderWriter.Write(server, options);
+            BinaryData patchData = ModelReaderWriter.Write(patch, options);
+            foreach (BinaryData data in new[] { serverData, patchData })
+            {
+                using JsonDocument json = JsonDocument.Parse(data);
+                JsonElement properties = json.RootElement.GetProperty("properties");
+                Assert.That(properties.GetProperty("fipsMode").GetString(), Is.EqualTo(value));
+                Assert.That(properties.GetProperty("backup").GetProperty("immutableBackup").GetString(), Is.EqualTo(value));
+            }
+
+            var restoredServer = ModelReaderWriter.Read<PostgreSqlFlexibleServerData>(serverData, options);
+            var restoredPatch = ModelReaderWriter.Read<PostgreSqlFlexibleServerPatch>(patchData, options);
+            Assert.That(restoredServer.FipsMode, Is.EqualTo(fipsMode));
+            Assert.That(restoredServer.Backup.ImmutableBackup, Is.EqualTo(immutableBackup));
+            Assert.That(restoredPatch.FipsMode, Is.EqualTo(fipsMode));
+            Assert.That(restoredPatch.Backup.ImmutableBackup, Is.EqualTo(immutableBackup));
+        }
     }
 }

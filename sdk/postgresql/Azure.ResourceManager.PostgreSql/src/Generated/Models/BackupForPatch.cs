@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <param name="immutableBackup"> Indicates if the server is configured to create immutable backups. </param>
         /// <param name="earliestRestoreOn"> Earliest restore point time (ISO8601 format) for a server. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BackupForPatch(int? backupRetentionDays, PostgreSqlFlexibleServerGeoRedundantBackupEnum? geoRedundantBackup, ImmutableBackup? immutableBackup, DateTimeOffset? earliestRestoreOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BackupForPatch(int? backupRetentionDays, PostgreSqlFlexibleServerGeoRedundantBackupEnum? geoRedundantBackup, PostgreSqlFlexibleServerImmutableBackupMode? immutableBackup, DateTimeOffset? earliestRestoreOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             BackupRetentionDays = backupRetentionDays;
             GeoRedundantBackup = geoRedundantBackup;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 
         /// <summary> Indicates if the server is configured to create immutable backups. </summary>
         [WirePath("immutableBackup")]
-        public ImmutableBackup? ImmutableBackup { get; set; }
+        public PostgreSqlFlexibleServerImmutableBackupMode? ImmutableBackup { get; set; }
 
         /// <summary> Earliest restore point time (ISO8601 format) for a server. </summary>
         [WirePath("earliestRestoreDate")]

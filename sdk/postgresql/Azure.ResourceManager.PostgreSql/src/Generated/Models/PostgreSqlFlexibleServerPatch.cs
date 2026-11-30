@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 
         /// <summary> Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified, the current value is preserved. </summary>
         [WirePath("properties.fipsMode")]
-        public FipsMode? FipsMode
+        public PostgreSqlFlexibleServerFipsMode? FipsMode
         {
             get
             {

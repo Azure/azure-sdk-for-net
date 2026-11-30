@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             PostgreSqlFlexibleServersReplica replica = default;
             PostgreSqlFlexibleServerNetwork network = default;
             PostgreSqlFlexibleServerClusterProperties cluster = default;
-            FipsMode? fipsMode = default;
+            PostgreSqlFlexibleServerFipsMode? fipsMode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -356,7 +356,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                     {
                         continue;
                     }
-                    fipsMode = new FipsMode(prop.Value.GetString());
+                    fipsMode = new PostgreSqlFlexibleServerFipsMode(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

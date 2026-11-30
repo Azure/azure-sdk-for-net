@@ -12,6 +12,7 @@
 ### Bugs Fixed
 
 - Preserved PostgreSQL version types and JSON string serialization when upgrading the service API.
+- Restored optional arguments on the server data model factory for compatibility with existing mocking code.
 
 ### Other Changes
 

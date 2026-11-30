@@ -410,7 +410,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
 
         /// <summary> Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create, it defaults to Disabled. </summary>
         [WirePath("properties.fipsMode")]
-        public FipsMode? FipsMode
+        public PostgreSqlFlexibleServerFipsMode? FipsMode
         {
             get
             {

@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             }
             int? backupRetentionDays = default;
             PostgreSqlFlexibleServerGeoRedundantBackupEnum? geoRedundantBackup = default;
-            ImmutableBackup? immutableBackup = default;
+            PostgreSqlFlexibleServerImmutableBackupMode? immutableBackup = default;
             DateTimeOffset? earliestRestoreOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                     {
                         continue;
                     }
-                    immutableBackup = new ImmutableBackup(prop.Value.GetString());
+                    immutableBackup = new PostgreSqlFlexibleServerImmutableBackupMode(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("earliestRestoreDate"u8))

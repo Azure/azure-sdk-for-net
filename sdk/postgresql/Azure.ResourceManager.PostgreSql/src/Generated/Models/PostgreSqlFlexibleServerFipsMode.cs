@@ -12,7 +12,7 @@ using Azure.ResourceManager.PostgreSql.FlexibleServers;
 namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 {
     /// <summary> Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. </summary>
-    public readonly partial struct FipsMode : IEquatable<FipsMode>
+    public readonly partial struct PostgreSqlFlexibleServerFipsMode : IEquatable<PostgreSqlFlexibleServerFipsMode>
     {
         private readonly string _value;
         /// <summary> FIPS mode is enabled on the server. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         /// <summary> FIPS mode is disabled on the server. </summary>
         private const string DisabledValue = "Disabled";
 
-        /// <summary> Initializes a new instance of <see cref="FipsMode"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PostgreSqlFlexibleServerFipsMode"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public FipsMode(string value)
+        public PostgreSqlFlexibleServerFipsMode(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         }
 
         /// <summary> FIPS mode is enabled on the server. </summary>
-        public static FipsMode Enabled { get; } = new FipsMode(EnabledValue);
+        public static PostgreSqlFlexibleServerFipsMode Enabled { get; } = new PostgreSqlFlexibleServerFipsMode(EnabledValue);
 
         /// <summary> FIPS mode is disabled on the server. </summary>
-        public static FipsMode Disabled { get; } = new FipsMode(DisabledValue);
+        public static PostgreSqlFlexibleServerFipsMode Disabled { get; } = new PostgreSqlFlexibleServerFipsMode(DisabledValue);
 
-        /// <summary> Determines if two <see cref="FipsMode"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="PostgreSqlFlexibleServerFipsMode"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(FipsMode left, FipsMode right) => left.Equals(right);
+        public static bool operator ==(PostgreSqlFlexibleServerFipsMode left, PostgreSqlFlexibleServerFipsMode right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="FipsMode"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="PostgreSqlFlexibleServerFipsMode"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(FipsMode left, FipsMode right) => !left.Equals(right);
+        public static bool operator !=(PostgreSqlFlexibleServerFipsMode left, PostgreSqlFlexibleServerFipsMode right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="FipsMode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="PostgreSqlFlexibleServerFipsMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FipsMode(string value) => new FipsMode(value);
+        public static implicit operator PostgreSqlFlexibleServerFipsMode(string value) => new PostgreSqlFlexibleServerFipsMode(value);
 
-        /// <summary> Converts a string to a <see cref="FipsMode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="PostgreSqlFlexibleServerFipsMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FipsMode?(string value) => value == null ? null : new FipsMode(value);
+        public static implicit operator PostgreSqlFlexibleServerFipsMode?(string value) => value == null ? null : new PostgreSqlFlexibleServerFipsMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is FipsMode other && Equals(other);
+        public override bool Equals(object obj) => obj is PostgreSqlFlexibleServerFipsMode other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(FipsMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(PostgreSqlFlexibleServerFipsMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
