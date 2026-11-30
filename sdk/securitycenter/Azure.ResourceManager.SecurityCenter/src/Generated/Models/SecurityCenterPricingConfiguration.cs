@@ -7,26 +7,27 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.SecurityCenter;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> Pricing properties for the relevant scope. </summary>
-    internal partial class PricingProperties
+    public partial class SecurityCenterPricingConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PricingProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SecurityCenterPricingConfiguration"/>. </summary>
         /// <param name="pricingTier"> Indicates whether the Defender plan is enabled on the selected scope. Microsoft Defender for Cloud is provided in two pricing tiers: free and standard. The standard tier offers advanced security capabilities, while the free tier offers basic security features. </param>
-        public PricingProperties(SecurityCenterPricingTier pricingTier)
+        public SecurityCenterPricingConfiguration(SecurityCenterPricingTier pricingTier)
         {
             PricingTier = pricingTier;
             Extensions = new ChangeTrackingList<SecurityConnectorExtension>();
             ReplacedBy = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PricingProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SecurityCenterPricingConfiguration"/>. </summary>
         /// <param name="pricingTier"> Indicates whether the Defender plan is enabled on the selected scope. Microsoft Defender for Cloud is provided in two pricing tiers: free and standard. The standard tier offers advanced security capabilities, while the free tier offers basic security features. </param>
         /// <param name="subPlan"> The sub-plan selected for a Standard pricing configuration, when more than one sub-plan is available. Each sub-plan enables a set of security features. When not specified, full plan is applied. For VirtualMachines plan, available sub plans are 'P1' &amp; 'P2', where for resource level only 'P1' sub plan is supported. </param>
         /// <param name="freeTrialRemainingTime"> The duration left for the subscriptions free trial period - in ISO 8601 format (e.g. P3Y6M4DT12H30M5S). </param>
@@ -42,7 +43,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="originatedFrom"> Indicates the origin of the most recent configuration change. </param>
         /// <param name="managedBy"> Indicates who exclusively manages the pricing configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PricingProperties(SecurityCenterPricingTier pricingTier, string subPlan, TimeSpan? freeTrialRemainingTime, DateTimeOffset? enablementOn, SecurityPolicyEnforce? enforce, SecurityCenterPricingInheritance? inherited, string inheritedFrom, SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus, IList<SecurityConnectorExtension> extensions, bool? isDeprecated, IReadOnlyList<string> replacedBy, string securityOperatorResourceId, OriginatedFrom? originatedFrom, string managedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SecurityCenterPricingConfiguration(SecurityCenterPricingTier pricingTier, string subPlan, TimeSpan? freeTrialRemainingTime, DateTimeOffset? enablementOn, SecurityPolicyEnforce? enforce, SecurityCenterPricingInheritance? inherited, string inheritedFrom, SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus, IList<SecurityConnectorExtension> extensions, bool? isDeprecated, IReadOnlyList<string> replacedBy, ResourceIdentifier securityOperatorResourceId, SecurityCenterPricingChangeOrigin? originatedFrom, string managedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PricingTier = pricingTier;
             SubPlan = subPlan;
@@ -95,10 +96,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public IReadOnlyList<string> ReplacedBy { get; } = new ChangeTrackingList<string>();
 
         /// <summary> Resource ID of the security operator associated with the pricing configuration. </summary>
-        public string SecurityOperatorResourceId { get; set; }
+        public ResourceIdentifier SecurityOperatorResourceId { get; set; }
 
         /// <summary> Indicates the origin of the most recent configuration change. </summary>
-        public OriginatedFrom? OriginatedFrom { get; }
+        public SecurityCenterPricingChangeOrigin? OriginatedFrom { get; }
 
         /// <summary> Indicates who exclusively manages the pricing configuration. </summary>
         public string ManagedBy { get; }

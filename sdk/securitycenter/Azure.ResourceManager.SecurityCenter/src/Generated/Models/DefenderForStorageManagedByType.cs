@@ -12,20 +12,20 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> Indicates whether this resource's Defender for Storage settings are managed by a higher MDC enforcement scope and which component is managing them. </summary>
-    public readonly partial struct ManagedByType : IEquatable<ManagedByType>
+    public readonly partial struct DefenderForStorageManagedByType : IEquatable<DefenderForStorageManagedByType>
     {
         private readonly string _value;
         /// <summary> The resource's Defender for Storage settings are not managed by a higher enforcement scope. </summary>
         private const string NoneValue = "None";
         /// <summary> The resource's Defender for Storage settings are managed by Microsoft Defender XDR. </summary>
-        private const string MicrosoftDefenderXDRValue = "MicrosoftDefenderXDR";
+        private const string MicrosoftDefenderXdrValue = "MicrosoftDefenderXDR";
         /// <summary> The resource's Defender for Storage settings are managed by the subscription-level settings enforcer. </summary>
         private const string SubscriptionSettingsEnforcerValue = "SubscriptionSettingsEnforcer";
 
-        /// <summary> Initializes a new instance of <see cref="ManagedByType"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DefenderForStorageManagedByType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ManagedByType(string value)
+        public DefenderForStorageManagedByType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -33,38 +33,38 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The resource's Defender for Storage settings are not managed by a higher enforcement scope. </summary>
-        public static ManagedByType None { get; } = new ManagedByType(NoneValue);
+        public static DefenderForStorageManagedByType None { get; } = new DefenderForStorageManagedByType(NoneValue);
 
         /// <summary> The resource's Defender for Storage settings are managed by Microsoft Defender XDR. </summary>
-        public static ManagedByType MicrosoftDefenderXDR { get; } = new ManagedByType(MicrosoftDefenderXDRValue);
+        public static DefenderForStorageManagedByType MicrosoftDefenderXdr { get; } = new DefenderForStorageManagedByType(MicrosoftDefenderXdrValue);
 
         /// <summary> The resource's Defender for Storage settings are managed by the subscription-level settings enforcer. </summary>
-        public static ManagedByType SubscriptionSettingsEnforcer { get; } = new ManagedByType(SubscriptionSettingsEnforcerValue);
+        public static DefenderForStorageManagedByType SubscriptionSettingsEnforcer { get; } = new DefenderForStorageManagedByType(SubscriptionSettingsEnforcerValue);
 
-        /// <summary> Determines if two <see cref="ManagedByType"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="DefenderForStorageManagedByType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ManagedByType left, ManagedByType right) => left.Equals(right);
+        public static bool operator ==(DefenderForStorageManagedByType left, DefenderForStorageManagedByType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ManagedByType"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="DefenderForStorageManagedByType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ManagedByType left, ManagedByType right) => !left.Equals(right);
+        public static bool operator !=(DefenderForStorageManagedByType left, DefenderForStorageManagedByType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ManagedByType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DefenderForStorageManagedByType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ManagedByType(string value) => new ManagedByType(value);
+        public static implicit operator DefenderForStorageManagedByType(string value) => new DefenderForStorageManagedByType(value);
 
-        /// <summary> Converts a string to a <see cref="ManagedByType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DefenderForStorageManagedByType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ManagedByType?(string value) => value == null ? null : new ManagedByType(value);
+        public static implicit operator DefenderForStorageManagedByType?(string value) => value == null ? null : new DefenderForStorageManagedByType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ManagedByType other && Equals(other);
+        public override bool Equals(object obj) => obj is DefenderForStorageManagedByType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ManagedByType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(DefenderForStorageManagedByType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

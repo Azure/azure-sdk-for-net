@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             {
                 return null;
             }
-            MatchFilter share = default;
-            MatchFilter @file = default;
+            MalwareScanMatchFilter share = default;
+            MalwareScanMatchFilter @file = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    share = MatchFilter.DeserializeMatchFilter(prop.Value, options);
+                    share = MalwareScanMatchFilter.DeserializeMalwareScanMatchFilter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("file"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    @file = MatchFilter.DeserializeMatchFilter(prop.Value, options);
+                    @file = MalwareScanMatchFilter.DeserializeMalwareScanMatchFilter(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

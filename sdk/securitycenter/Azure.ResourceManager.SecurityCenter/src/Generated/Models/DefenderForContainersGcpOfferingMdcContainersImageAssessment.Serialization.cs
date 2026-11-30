@@ -89,10 +89,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 writer.WritePropertyName("serviceAccountEmailAddress"u8);
                 writer.WriteStringValue(ServiceAccountEmailAddress);
             }
-            if (Optional.IsDefined(SecurityFindingsEnabled))
+            if (Optional.IsDefined(IsSecurityFindingsEnabled))
             {
                 writer.WritePropertyName("securityFindingsEnabled"u8);
-                writer.WriteBooleanValue(SecurityFindingsEnabled.Value);
+                writer.WriteBooleanValue(IsSecurityFindingsEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             bool? enabled = default;
             string workloadIdentityProviderId = default;
             string serviceAccountEmailAddress = default;
-            bool? securityFindingsEnabled = default;
+            bool? isSecurityFindingsEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    securityFindingsEnabled = prop.Value.GetBoolean();
+                    isSecurityFindingsEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DefenderForContainersGcpOfferingMdcContainersImageAssessment(enabled, workloadIdentityProviderId, serviceAccountEmailAddress, securityFindingsEnabled, additionalBinaryDataProperties);
+            return new DefenderForContainersGcpOfferingMdcContainersImageAssessment(enabled, workloadIdentityProviderId, serviceAccountEmailAddress, isSecurityFindingsEnabled, additionalBinaryDataProperties);
         }
     }
 }

@@ -25,14 +25,14 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="enabled"> Is Microsoft Defender container image assessment enabled. </param>
         /// <param name="workloadIdentityProviderId"> The workload identity provider id in GCP for this feature. </param>
         /// <param name="serviceAccountEmailAddress"> The service account email address in GCP for this feature. </param>
-        /// <param name="securityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
+        /// <param name="isSecurityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DefenderForContainersGcpOfferingMdcContainersImageAssessment(bool? enabled, string workloadIdentityProviderId, string serviceAccountEmailAddress, bool? securityFindingsEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DefenderForContainersGcpOfferingMdcContainersImageAssessment(bool? enabled, string workloadIdentityProviderId, string serviceAccountEmailAddress, bool? isSecurityFindingsEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Enabled = enabled;
             WorkloadIdentityProviderId = workloadIdentityProviderId;
             ServiceAccountEmailAddress = serviceAccountEmailAddress;
-            SecurityFindingsEnabled = securityFindingsEnabled;
+            IsSecurityFindingsEnabled = isSecurityFindingsEnabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public string ServiceAccountEmailAddress { get; set; }
 
         /// <summary> Is security findings enabled for container image assessment. </summary>
-        public bool? SecurityFindingsEnabled { get; set; }
+        public bool? IsSecurityFindingsEnabled { get; set; }
     }
 }

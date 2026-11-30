@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 writer.WritePropertyName("cloudRoleArn"u8);
                 writer.WriteStringValue(CloudRoleArn);
             }
-            if (Optional.IsDefined(SecurityFindingsEnabled))
+            if (Optional.IsDefined(IsSecurityFindingsEnabled))
             {
                 writer.WritePropertyName("securityFindingsEnabled"u8);
-                writer.WriteBooleanValue(SecurityFindingsEnabled.Value);
+                writer.WriteBooleanValue(IsSecurityFindingsEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             }
             bool? enabled = default;
             string cloudRoleArn = default;
-            bool? securityFindingsEnabled = default;
+            bool? isSecurityFindingsEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    securityFindingsEnabled = prop.Value.GetBoolean();
+                    isSecurityFindingsEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DefenderForContainersAwsOfferingMdcContainersImageAssessment(enabled, cloudRoleArn, securityFindingsEnabled, additionalBinaryDataProperties);
+            return new DefenderForContainersAwsOfferingMdcContainersImageAssessment(enabled, cloudRoleArn, isSecurityFindingsEnabled, additionalBinaryDataProperties);
         }
     }
 }

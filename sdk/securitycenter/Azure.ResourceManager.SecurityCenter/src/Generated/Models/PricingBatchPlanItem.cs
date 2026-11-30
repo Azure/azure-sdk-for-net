@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="planName"> Name of the pricing plan. </param>
         /// <param name="properties"> Pricing configuration properties for the plan. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="planName"/> or <paramref name="properties"/> is null. </exception>
-        public PricingBatchPlanItem(string planName, PricingPropertiesReference properties)
+        public PricingBatchPlanItem(string planName, SecurityCenterPricingConfiguration properties)
         {
             Argument.AssertNotNull(planName, nameof(planName));
             Argument.AssertNotNull(properties, nameof(properties));
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="properties"> Pricing configuration properties for the plan. </param>
         /// <param name="operationStatus"> Status of this plan's update operation. This property is returned only after a PUT operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PricingBatchPlanItem(string planName, PricingPropertiesReference properties, PricingPlanOperationStatus operationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PricingBatchPlanItem(string planName, SecurityCenterPricingConfiguration properties, PricingPlanOperationStatus operationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PlanName = planName;
             Properties = properties;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public string PlanName { get; set; }
 
         /// <summary> Pricing configuration properties for the plan. </summary>
-        public PricingPropertiesReference Properties { get; set; }
+        public SecurityCenterPricingConfiguration Properties { get; set; }
 
         /// <summary> Status of this plan's update operation. This property is returned only after a PUT operation. </summary>
         public PricingPlanOperationStatus OperationStatus { get; }

@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="DefenderCspmAwsOfferingServerlessContainers"/>. </summary>
-        /// <param name="enabled"> Is serverless containers scanning enabled. </param>
+        /// <param name="isServerlessContainersEnabled"> Is serverless containers scanning enabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DefenderCspmAwsOfferingServerlessContainers(bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DefenderCspmAwsOfferingServerlessContainers(bool? isServerlessContainersEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Enabled = enabled;
+            IsServerlessContainersEnabled = isServerlessContainersEnabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Is serverless containers scanning enabled. </summary>
-        public bool? Enabled { get; set; }
+        public bool? IsServerlessContainersEnabled { get; set; }
     }
 }

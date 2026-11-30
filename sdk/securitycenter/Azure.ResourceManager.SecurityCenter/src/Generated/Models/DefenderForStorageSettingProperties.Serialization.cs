@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             MalwareScanningProperties malwareScanning = default;
             SensitiveDataDiscoveryProperties sensitiveDataDiscovery = default;
             bool? isOverrideSubscriptionLevelSettings = default;
-            ManagedByType? managedBy = default;
+            DefenderForStorageManagedByType? managedBy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    managedBy = new ManagedByType(prop.Value.GetString());
+                    managedBy = new DefenderForStorageManagedByType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

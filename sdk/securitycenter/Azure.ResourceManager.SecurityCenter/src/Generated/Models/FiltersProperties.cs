@@ -11,20 +11,20 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> Properties for the malware scan request. </summary>
-    internal partial class StartMalwareScanRequestProperties
+    internal partial class FiltersProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StartMalwareScanRequestProperties"/>. </summary>
-        public StartMalwareScanRequestProperties()
+        /// <summary> Initializes a new instance of <see cref="FiltersProperties"/>. </summary>
+        public FiltersProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="StartMalwareScanRequestProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FiltersProperties"/>. </summary>
         /// <param name="filters"> Optional filters to scope the malware scan to specific blobs or files. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StartMalwareScanRequestProperties(MalwareScanFilters filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FiltersProperties(MalwareScanFilters filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Filters = filters;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.SecurityCenter;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
@@ -162,7 +163,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             SecurityCenterExtensionIsEnabled isEnabled = default;
             IDictionary<string, BinaryData> additionalExtensionProperties = default;
             SecurityCenterOperationStatus operationStatus = default;
-            string securityOperatorResourceId = default;
+            ResourceIdentifier securityOperatorResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -208,7 +209,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 }
                 if (prop.NameEquals("securityOperatorResourceId"u8))
                 {
-                    securityOperatorResourceId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    securityOperatorResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

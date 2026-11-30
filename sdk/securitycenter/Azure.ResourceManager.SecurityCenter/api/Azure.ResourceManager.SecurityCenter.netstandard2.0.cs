@@ -588,16 +588,16 @@ namespace Azure.ResourceManager.SecurityCenter
     public partial class DefenderForStorageSettingCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>, System.Collections.IEnumerable
     {
         protected DefenderForStorageSettingCollection() { }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> CreateOrUpdate(Azure.WaitUntil waitUntil, Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<bool> Exists(Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> Get(Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string settingName, Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string settingName, Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<bool> Exists(string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> Get(string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Pageable<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetAsync(Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> GetIfExists(Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetIfExistsAsync(Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetAsync(string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> GetIfExists(string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetIfExistsAsync(string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
         System.Collections.Generic.IEnumerator<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>.GetEnumerator() { throw null; }
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
@@ -622,15 +622,14 @@ namespace Azure.ResourceManager.SecurityCenter
         protected DefenderForStorageSettingResource() { }
         public virtual Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData Data { get { throw null; } }
         public virtual bool HasData { get { throw null; } }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MalwareScan> CancelMalwareScan(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>> CancelMalwareScanAsync(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string resourceId, Azure.ResourceManager.SecurityCenter.Models.SettingName settingName) { throw null; }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string resourceId, string settingName) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MalwareScan> GetMalwareScan(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>> GetMalwareScanAsync(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MalwareScan> StartMalwareScan(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>> StartMalwareScanAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource> GetMalwareScan(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource>> GetMalwareScanAsync(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.MalwareScanCollection GetMalwareScans() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource> StartMalwareScan(Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent content = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource>> StartMalwareScanAsync(Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent content = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1524,6 +1523,47 @@ namespace Azure.ResourceManager.SecurityCenter
         public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
+    public partial class MalwareScanCollection : Azure.ResourceManager.ArmCollection
+    {
+        protected MalwareScanCollection() { }
+        public virtual Azure.Response<bool> Exists(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource> Get(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource>> GetAsync(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.MalwareScanResource> GetIfExists(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.MalwareScanResource>> GetIfExistsAsync(string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
+    public partial class MalwareScanData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>
+    {
+        internal MalwareScanData() { }
+        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties Properties { get { throw null; } }
+        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.MalwareScanData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.MalwareScanData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class MalwareScanResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>
+    {
+        public static readonly Azure.Core.ResourceType ResourceType;
+        protected MalwareScanResource() { }
+        public virtual Azure.ResourceManager.SecurityCenter.MalwareScanData Data { get { throw null; } }
+        public virtual bool HasData { get { throw null; } }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource> CancelMalwareScan(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource>> CancelMalwareScanAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string resourceId, string settingName, string scanId) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.SecurityCenter.MalwareScanData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.MalwareScanData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MalwareScanData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class MdeOnboardingData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.MdeOnboardingData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MdeOnboardingData>
     {
         internal MdeOnboardingData() { }
@@ -1553,6 +1593,54 @@ namespace Azure.ResourceManager.SecurityCenter
         Azure.ResourceManager.SecurityCenter.MdeOnboardingData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MdeOnboardingData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MdeOnboardingData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.MdeOnboardingData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PricingBatchCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.PricingBatchResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.PricingBatchResource>, System.Collections.IEnumerable
+    {
+        protected PricingBatchCollection() { }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.PricingBatchResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string pricingBatchName, Azure.ResourceManager.SecurityCenter.PricingBatchData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.PricingBatchResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string pricingBatchName, Azure.ResourceManager.SecurityCenter.PricingBatchData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<bool> Exists(string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PricingBatchResource> Get(string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.SecurityCenter.PricingBatchResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.PricingBatchResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PricingBatchResource>> GetAsync(string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.PricingBatchResource> GetIfExists(string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.PricingBatchResource>> GetIfExistsAsync(string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.SecurityCenter.PricingBatchResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.PricingBatchResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.SecurityCenter.PricingBatchResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.PricingBatchResource>.GetEnumerator() { throw null; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
+    }
+    public partial class PricingBatchData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>
+    {
+        public PricingBatchData() { }
+        public System.Collections.Generic.IList<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem> PlanConfigurations { get { throw null; } }
+        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.PricingBatchData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.PricingBatchData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PricingBatchResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>
+    {
+        public static readonly Azure.Core.ResourceType ResourceType;
+        protected PricingBatchResource() { }
+        public virtual Azure.ResourceManager.SecurityCenter.PricingBatchData Data { get { throw null; } }
+        public virtual bool HasData { get { throw null; } }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string scopeId, string pricingBatchName) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PricingBatchResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PricingBatchResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.SecurityCenter.PricingBatchData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.PricingBatchData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PricingBatchData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.PricingBatchResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.SecurityCenter.PricingBatchData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.PricingBatchResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.SecurityCenter.PricingBatchData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     public partial class PrivateEndpointConnectionCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionResource>, System.Collections.IEnumerable
     {
@@ -1635,54 +1723,6 @@ namespace Azure.ResourceManager.SecurityCenter
         Azure.ResourceManager.SecurityCenter.PrivateLinkGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PrivateLinkGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PrivateLinkGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.PrivateLinkGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class PrivateLinkResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>
-    {
-        public static readonly Azure.Core.ResourceType ResourceType;
-        protected PrivateLinkResource() { }
-        public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData Data { get { throw null; } }
-        public virtual bool HasData { get { throw null; } }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> AddTag(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> AddTagAsync(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string privateLinkName) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionResource> GetPrivateEndpointConnection(string privateEndpointConnectionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionResource>> GetPrivateEndpointConnectionAsync(string privateEndpointConnectionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionCollection GetPrivateEndpointConnections() { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkGroupResource> GetPrivateLinkGroup(string groupId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkGroupResource>> GetPrivateLinkGroupAsync(string groupId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.SecurityCenter.PrivateLinkGroupCollection GetPrivateLinkGroups() { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> RemoveTag(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> SetTags(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> SetTagsAsync(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> Update(Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> UpdateAsync(Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-    }
-    public partial class PrivateLinkResourceCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>, System.Collections.IEnumerable
-    {
-        protected PrivateLinkResourceCollection() { }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string privateLinkName, Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string privateLinkName, Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<bool> Exists(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> Get(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> GetAsync(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetIfExists(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> GetIfExistsAsync(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
-        System.Collections.Generic.IEnumerator<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>.GetEnumerator() { throw null; }
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
     }
     public partial class RegulatoryComplianceAssessmentCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.RegulatoryComplianceAssessmentResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.RegulatoryComplianceAssessmentResource>, System.Collections.IEnumerable
     {
@@ -2405,8 +2445,8 @@ namespace Azure.ResourceManager.SecurityCenter
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.CustomRecommendationResource>> GetCustomRecommendationAsync(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string customRecommendationName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.CustomRecommendationResource GetCustomRecommendationResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.CustomRecommendationCollection GetCustomRecommendations(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope) { throw null; }
-        public static Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> GetDefenderForStorageSetting(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetDefenderForStorageSettingAsync(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> GetDefenderForStorageSetting(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetDefenderForStorageSettingAsync(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource GetDefenderForStorageSettingResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingCollection GetDefenderForStorageSettings(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope) { throw null; }
         public static Azure.Response<Azure.ResourceManager.SecurityCenter.DeviceSecurityGroupResource> GetDeviceSecurityGroup(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string deviceSecurityGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -2471,20 +2511,22 @@ namespace Azure.ResourceManager.SecurityCenter
         public static Azure.Response<Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource> GetJitNetworkAccessPolicy(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, Azure.Core.AzureLocation ascLocation, string jitNetworkAccessPolicyName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource>> GetJitNetworkAccessPolicyAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, Azure.Core.AzureLocation ascLocation, string jitNetworkAccessPolicyName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource GetJitNetworkAccessPolicyResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource> GetMalwareScan(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource>> GetMalwareScanAsync(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.MalwareScanResource GetMalwareScanResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.MalwareScanCollection GetMalwareScans(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope) { throw null; }
         public static Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MdeOnboarding> GetMdeOnboarding(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MdeOnboarding>> GetMdeOnboardingAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.MdeOnboardingDataResource GetMdeOnboardingData(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.MdeOnboardingDataResource GetMdeOnboardingDataResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.Pageable<Azure.ResourceManager.SecurityCenter.Models.MdeOnboarding> GetMdeOnboardings(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.Models.MdeOnboarding> GetMdeOnboardingsAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.Response<Azure.ResourceManager.SecurityCenter.PricingBatchResource> GetPricingBatch(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PricingBatchResource>> GetPricingBatchAsync(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.PricingBatchCollection GetPricingBatches(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.PricingBatchResource GetPricingBatchResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.PrivateLinkGroupResource GetPrivateLinkGroupResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.PrivateLinkResource GetPrivateLinkResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
-        public static Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetPrivateLinkResource(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> GetPrivateLinkResourceAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.PrivateLinkResourceCollection GetPrivateLinkResources(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource) { throw null; }
-        public static Azure.Pageable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetPrivateLinkResources(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetPrivateLinkResourcesAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.RegulatoryComplianceAssessmentResource GetRegulatoryComplianceAssessmentResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.RegulatoryComplianceControlResource GetRegulatoryComplianceControlResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.Response<Azure.ResourceManager.SecurityCenter.RegulatoryComplianceStandardResource> GetRegulatoryComplianceStandard(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string regulatoryComplianceStandardName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -2550,6 +2592,12 @@ namespace Azure.ResourceManager.SecurityCenter
         public static Azure.ResourceManager.SecurityCenter.SecurityCenterPricingResource GetSecurityCenterPricingResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityCenterPricingCollection GetSecurityCenterPricings(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityCenterPricingCollection GetSecurityCenterPricings(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource GetSecurityCenterPrivateLinkResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetSecurityCenterPrivateLinkResource(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> GetSecurityCenterPrivateLinkResourceAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceCollection GetSecurityCenterPrivateLinkResources(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource) { throw null; }
+        public static Azure.Pageable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetSecurityCenterPrivateLinkResources(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetSecurityCenterPrivateLinkResourcesAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterStandardResource> GetSecurityCenterStandard(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string standardId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterStandardResource>> GetSecurityCenterStandardAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string standardId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityCenterStandardResource GetSecurityCenterStandardResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
@@ -2785,9 +2833,12 @@ namespace Azure.ResourceManager.SecurityCenter
         public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance? Inherited { get { throw null; } }
         public string InheritedFrom { get { throw null; } }
         public bool? IsDeprecated { get { throw null; } }
+        public string ManagedBy { get { throw null; } }
+        public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin? OriginatedFrom { get { throw null; } }
         public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier? PricingTier { get { throw null; } set { } }
         public System.Collections.Generic.IReadOnlyList<string> ReplacedBy { get { throw null; } }
         public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourcesCoverageStatus? ResourcesCoverageStatus { get { throw null; } }
+        public Azure.Core.ResourceIdentifier SecurityOperatorResourceId { get { throw null; } set { } }
         public string SubPlan { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -2834,6 +2885,54 @@ namespace Azure.ResourceManager.SecurityCenter
         Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateEndpointConnectionData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateEndpointConnectionData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateEndpointConnectionData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateEndpointConnectionData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class SecurityCenterPrivateLinkResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>
+    {
+        public static readonly Azure.Core.ResourceType ResourceType;
+        protected SecurityCenterPrivateLinkResource() { }
+        public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData Data { get { throw null; } }
+        public virtual bool HasData { get { throw null; } }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> AddTag(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> AddTagAsync(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string privateLinkName) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionResource> GetPrivateEndpointConnection(string privateEndpointConnectionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionResource>> GetPrivateEndpointConnectionAsync(string privateEndpointConnectionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionCollection GetPrivateEndpointConnections() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkGroupResource> GetPrivateLinkGroup(string groupId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkGroupResource>> GetPrivateLinkGroupAsync(string groupId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.PrivateLinkGroupCollection GetPrivateLinkGroups() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> RemoveTag(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> SetTags(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> SetTagsAsync(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> Update(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> UpdateAsync(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
+    public partial class SecurityCenterPrivateLinkResourceCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>, System.Collections.IEnumerable
+    {
+        protected SecurityCenterPrivateLinkResourceCollection() { }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string privateLinkName, Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string privateLinkName, Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<bool> Exists(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> Get(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> GetAsync(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetIfExists(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> GetIfExistsAsync(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>.GetEnumerator() { throw null; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
     }
     public partial class SecurityCenterPrivateLinkResourceData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData>
     {
@@ -4257,8 +4356,8 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.CustomRecommendationResource>> GetCustomRecommendationAsync(Azure.Core.ResourceIdentifier scope, string customRecommendationName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.CustomRecommendationResource GetCustomRecommendationResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.CustomRecommendationCollection GetCustomRecommendations(Azure.Core.ResourceIdentifier scope) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> GetDefenderForStorageSetting(Azure.Core.ResourceIdentifier scope, Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetDefenderForStorageSettingAsync(Azure.Core.ResourceIdentifier scope, Azure.ResourceManager.SecurityCenter.Models.SettingName settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource> GetDefenderForStorageSetting(Azure.Core.ResourceIdentifier scope, string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource>> GetDefenderForStorageSettingAsync(Azure.Core.ResourceIdentifier scope, string settingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingResource GetDefenderForStorageSettingResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingCollection GetDefenderForStorageSettings(Azure.Core.ResourceIdentifier scope) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.DeviceSecurityGroupResource> GetDeviceSecurityGroup(Azure.Core.ResourceIdentifier scope, string deviceSecurityGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -4293,10 +4392,17 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
         public virtual Azure.ResourceManager.SecurityCenter.IotSecuritySolutionAnalyticsModelResource GetIotSecuritySolutionAnalyticsModelResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.IotSecuritySolutionResource GetIotSecuritySolutionResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource GetJitNetworkAccessPolicyResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource> GetMalwareScan(Azure.Core.ResourceIdentifier scope, string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.MalwareScanResource>> GetMalwareScanAsync(Azure.Core.ResourceIdentifier scope, string scanId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.MalwareScanResource GetMalwareScanResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.MalwareScanCollection GetMalwareScans(Azure.Core.ResourceIdentifier scope) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.MdeOnboardingDataResource GetMdeOnboardingDataResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PricingBatchResource> GetPricingBatch(Azure.Core.ResourceIdentifier scope, string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PricingBatchResource>> GetPricingBatchAsync(Azure.Core.ResourceIdentifier scope, string pricingBatchName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.PricingBatchCollection GetPricingBatches(Azure.Core.ResourceIdentifier scope) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.PricingBatchResource GetPricingBatchResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.PrivateLinkGroupResource GetPrivateLinkGroupResource(Azure.Core.ResourceIdentifier id) { throw null; }
-        public virtual Azure.ResourceManager.SecurityCenter.PrivateLinkResource GetPrivateLinkResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.RegulatoryComplianceAssessmentResource GetRegulatoryComplianceAssessmentResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.RegulatoryComplianceControlResource GetRegulatoryComplianceControlResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.RegulatoryComplianceStandardResource GetRegulatoryComplianceStandardResource(Azure.Core.ResourceIdentifier id) { throw null; }
@@ -4316,6 +4422,7 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPricingResource>> GetSecurityCenterPricingAsync(Azure.Core.ResourceIdentifier scope, string pricingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterPricingResource GetSecurityCenterPricingResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterPricingCollection GetSecurityCenterPricings(Azure.Core.ResourceIdentifier scope) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource GetSecurityCenterPrivateLinkResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterStandardResource GetSecurityCenterStandardResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.SecurityCloudConnectorResource GetSecurityCloudConnectorResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityComplianceResource> GetSecurityCompliance(Azure.Core.ResourceIdentifier scope, string complianceName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -4413,9 +4520,6 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
         public virtual Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource> GetJitNetworkAccessPoliciesByResourceGroupAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource> GetJitNetworkAccessPolicy(Azure.Core.AzureLocation ascLocation, string jitNetworkAccessPolicyName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.JitNetworkAccessPolicyResource>> GetJitNetworkAccessPolicyAsync(Azure.Core.AzureLocation ascLocation, string jitNetworkAccessPolicyName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetPrivateLinkResource(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.PrivateLinkResource>> GetPrivateLinkResourceAsync(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.SecurityCenter.PrivateLinkResourceCollection GetPrivateLinkResources() { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.ResourceGroupSecurityAlertResource> GetResourceGroupSecurityAlert(Azure.Core.AzureLocation ascLocation, string alertName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.ResourceGroupSecurityAlertResource>> GetResourceGroupSecurityAlertAsync(Azure.Core.AzureLocation ascLocation, string alertName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.ResourceGroupSecurityAlertCollection GetResourceGroupSecurityAlerts(Azure.Core.AzureLocation ascLocation) { throw null; }
@@ -4431,6 +4535,9 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterAssignmentResource> GetSecurityCenterAssignment(string assignmentId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterAssignmentResource>> GetSecurityCenterAssignmentAsync(string assignmentId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterAssignmentCollection GetSecurityCenterAssignments() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetSecurityCenterPrivateLinkResource(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource>> GetSecurityCenterPrivateLinkResourceAsync(string privateLinkName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceCollection GetSecurityCenterPrivateLinkResources() { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterStandardResource> GetSecurityCenterStandard(string standardId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterStandardResource>> GetSecurityCenterStandardAsync(string standardId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterStandardCollection GetSecurityCenterStandards() { throw null; }
@@ -4491,8 +4598,6 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
         public virtual Azure.ResourceManager.SecurityCenter.MdeOnboardingDataResource GetMdeOnboardingData() { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MdeOnboardingDataList> GetMdeOnboardings(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.Models.MdeOnboardingDataList>> GetMdeOnboardingsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetPrivateLinkResources(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.PrivateLinkResource> GetPrivateLinkResourcesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.RegulatoryComplianceStandardResource> GetRegulatoryComplianceStandard(string regulatoryComplianceStandardName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.RegulatoryComplianceStandardResource>> GetRegulatoryComplianceStandardAsync(string regulatoryComplianceStandardName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.RegulatoryComplianceStandardCollection GetRegulatoryComplianceStandards() { throw null; }
@@ -4522,6 +4627,8 @@ namespace Azure.ResourceManager.SecurityCenter.Mocking
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPricingResource> GetSecurityCenterPricing(string pricingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCenterPricingResource>> GetSecurityCenterPricingAsync(string pricingName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.SecurityCenter.SecurityCenterPricingCollection GetSecurityCenterPricings() { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetSecurityCenterPrivateLinkResources(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResource> GetSecurityCenterPrivateLinkResourcesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Pageable<Azure.ResourceManager.SecurityCenter.SecurityCenterStandardResource> GetSecurityCenterStandards(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.AsyncPageable<Azure.ResourceManager.SecurityCenter.SecurityCenterStandardResource> GetSecurityCenterStandardsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.SecurityCenter.SecurityCloudConnectorResource> GetSecurityCloudConnector(string connectorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -5019,6 +5126,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.AtaSolutionProperties AtaSolutionProperties(string deviceVendor = null, string deviceType = null, Azure.Core.ResourceIdentifier workspaceId = null, System.Collections.Generic.IDictionary<string, System.BinaryData> additionalProperties = null, string lastEventReceived = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.AttestationEvidence AttestationEvidence(string description = null, string sourceUri = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.AutoProvisioningSettingData AutoProvisioningSettingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.SecurityCenter.Models.AutoProvisionState? autoProvision = default(Azure.ResourceManager.SecurityCenter.Models.AutoProvisionState?)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration AwsCloudTrailConfiguration(Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType? provisioningType = default(Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet> cloudTrailResourceSets = null, string resourceNamePrefix = null, string deploymentRegion = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet AwsCloudTrailResourceSet(string resourceRegion = null, string s3BucketArn = null, string sqsQueueArn = null, string kmsKeyArn = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.AwsEnvironment AwsEnvironment(Azure.ResourceManager.SecurityCenter.Models.AwsOrganizationalInfo organizationalData = null, System.Collections.Generic.IEnumerable<string> regions = null, string accountName = null, long? scanInterval = default(long?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.AwsOrganizationalDataMaster AwsOrganizationalDataMaster(string stacksetName = null, System.Collections.Generic.IEnumerable<string> excludedAccountIds = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.AwsOrganizationalDataMember AwsOrganizationalDataMember(string parentHierarchyId = null) { throw null; }
@@ -5036,6 +5145,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.AzureServersSetting AzureServersSetting(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.SecurityCenter.Models.ServerVulnerabilityAssessmentsAzureSettingSelectedProvider? selectedProvider = default(Azure.ResourceManager.SecurityCenter.Models.ServerVulnerabilityAssessmentsAzureSettingSelectedProvider?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.BaselineAdjustedResult BaselineAdjustedResult(Azure.ResourceManager.SecurityCenter.Models.SqlVulnerabilityAssessmentBaseline baseline = null, Azure.ResourceManager.SecurityCenter.Models.SqlVulnerabilityAssessmentScanResultRuleStatus? status = default(Azure.ResourceManager.SecurityCenter.Models.SqlVulnerabilityAssessmentScanResultRuleStatus?), System.Collections.Generic.IEnumerable<System.Collections.Generic.IEnumerable<string>> resultsNotInBaseline = null, System.Collections.Generic.IEnumerable<System.Collections.Generic.IEnumerable<string>> resultsOnlyInBaseline = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.BenchmarkReference BenchmarkReference(string benchmark = null, string reference = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter BlobScanFilter(Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter container = null, Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter blob = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.BlobsScanSummary BlobsScanSummary(long? totalBlobsScanned = default(long?), long? maliciousBlobsCount = default(long?), long? skippedBlobsCount = default(long?), long? failedBlobsCount = default(long?), double? scannedBlobsInGB = default(double?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.BuiltInInfoType BuiltInInfoType(string name = null, string id = null, string dns = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.CategoryConfiguration CategoryConfiguration(string minimumSeverityLevel = null, Azure.ResourceManager.SecurityCenter.Models.RuleCategory? category = default(Azure.ResourceManager.SecurityCenter.Models.RuleCategory?)) { throw null; }
@@ -5059,33 +5169,36 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.CustomAlertRule CustomAlertRule(string displayName = null, string description = null, bool isEnabled = false, string ruleType = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.CustomRecommendationData CustomRecommendationData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string query = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.RecommendationSupportedClouds> cloudProviders = null, Azure.ResourceManager.SecurityCenter.Models.CustomRecommendationSeverity? severity = default(Azure.ResourceManager.SecurityCenter.Models.CustomRecommendationSeverity?), Azure.ResourceManager.SecurityCenter.Models.CustomRecommendationSecurityIssue? securityIssue = default(Azure.ResourceManager.SecurityCenter.Models.CustomRecommendationSecurityIssue?), string displayName = null, string description = null, string remediationDescription = null, string assessmentKey = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DataExportSettings DataExportSettings(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, bool? enabled = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOffering DefenderCspmAwsOffering(string description = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingVmScanners vmScanners = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingDataSensitivityDiscovery dataSensitivityDiscovery = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingDatabasesDspm databasesDspm = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem ciem = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersImageAssessment mdcContainersImageAssessment = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem DefenderCspmAwsOfferingCiem(string ciemDiscoveryCloudRoleArn = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiemCiemOidc ciemOidc = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOffering DefenderCspmAwsOffering(string description = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingVmScanners vmScanners = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingDataSensitivityDiscovery dataSensitivityDiscovery = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingDatabasesDspm databasesDspm = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem ciem = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersImageAssessment mdcContainersImageAssessment = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = null, bool? isServerlessContainersEnabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture agentlessServerlessPosture = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture DefenderCspmAwsOfferingAgentlessServerlessPosture(bool? isEnabled = default(bool?), string cloudRoleArn = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem DefenderCspmAwsOfferingCiem(Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiemCiemOidc ciemOidc = null, string logCollectionOidcCloudRoleArn = null, Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration cloudTrailAuditLogIngestion = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiemCiemOidc DefenderCspmAwsOfferingCiemCiemOidc(string cloudRoleArn = null, string azureActiveDirectoryAppName = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingDatabasesDspm DefenderCspmAwsOfferingDatabasesDspm(bool? enabled = default(bool?), string cloudRoleArn = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingDataSensitivityDiscovery DefenderCspmAwsOfferingDataSensitivityDiscovery(bool? enabled = default(bool?), string cloudRoleArn = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersAgentlessDiscoveryK8S DefenderCspmAwsOfferingMdcContainersAgentlessDiscoveryK8S(bool? enabled = default(bool?), string cloudRoleArn = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersImageAssessment DefenderCspmAwsOfferingMdcContainersImageAssessment(bool? enabled = default(bool?), string cloudRoleArn = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersImageAssessment DefenderCspmAwsOfferingMdcContainersImageAssessment(bool? enabled = default(bool?), string cloudRoleArn = null, bool? isSecurityFindingsEnabled = default(bool?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingVmScanners DefenderCspmAwsOfferingVmScanners(bool? enabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.VmScannersBaseConfiguration configuration = null, string cloudRoleArn = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmDockerHubOffering DefenderCspmDockerHubOffering(string description = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOffering DefenderCspmGcpOffering(string description = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOffering DefenderCspmGcpOffering(string description = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery ciemDiscovery = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingVmScanners vmScanners = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingDataSensitivityDiscovery dataSensitivityDiscovery = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersImageAssessment mdcContainersImageAssessment = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery DefenderCspmGcpOfferingCiemDiscovery(string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null, string azureActiveDirectoryAppName = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOffering DefenderCspmGcpOffering(string description = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery ciemDiscovery = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem ciem = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingVmScanners vmScanners = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingDataSensitivityDiscovery dataSensitivityDiscovery = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersImageAssessment mdcContainersImageAssessment = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem DefenderCspmGcpOfferingCiem(Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc ciemOidc = null, Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc logCollectionOidc = null, Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration gcpAuditLogIngestion = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery DefenderCspmGcpOfferingCiemDiscovery(string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null, string azureActiveDirectoryAppName = null, bool? enableAuditLogIngestion = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc DefenderCspmGcpOfferingCiemOidc(string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingDataSensitivityDiscovery DefenderCspmGcpOfferingDataSensitivityDiscovery(bool? enabled = default(bool?), string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersAgentlessDiscoveryK8S DefenderCspmGcpOfferingMdcContainersAgentlessDiscoveryK8S(bool? enabled = default(bool?), string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersImageAssessment DefenderCspmGcpOfferingMdcContainersImageAssessment(bool? enabled = default(bool?), string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersImageAssessment DefenderCspmGcpOfferingMdcContainersImageAssessment(bool? enabled = default(bool?), string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null, bool? isSecurityFindingsEnabled = default(bool?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingVmScanners DefenderCspmGcpOfferingVmScanners(bool? enabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.VmScannersBaseConfiguration configuration = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderCspmJFrogOffering DefenderCspmJFrogOffering(string description = null, bool? isMdcContainersImageAssessmentEnabled = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOffering DefenderForContainersAwsOffering(string description = null, string kubernetesServiceCloudRoleArn = null, string kubernetesDataCollectionCloudRoleArn = null, string cloudRoleArn = null, string kinesisToS3CloudRoleArn = null, bool? enableAuditLogsAutoProvisioning = default(bool?), bool? enableDefenderAgentAutoProvisioning = default(bool?), bool? enablePolicyAgentAutoProvisioning = default(bool?), long? kubeAuditRetentionTime = default(long?), string dataCollectionExternalId = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersImageAssessment mdcContainersImageAssessment = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingVmScanners vmScanners = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOffering DefenderForContainersAwsOffering(string description = null, string kubernetesServiceCloudRoleArn = null, string kubernetesDataCollectionCloudRoleArn = null, string cloudRoleArn = null, string kinesisToS3CloudRoleArn = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod? installationMethod = default(Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod?), bool? isSecurityGatingEnabled = default(bool?), bool? isContainerAntiMalwareEnabled = default(bool?), bool? enableAuditLogsAutoProvisioning = default(bool?), bool? enableDefenderAgentAutoProvisioning = default(bool?), bool? enablePolicyAgentAutoProvisioning = default(bool?), long? kubeAuditRetentionTime = default(long?), string dataCollectionExternalId = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersImageAssessment mdcContainersImageAssessment = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingVmScanners vmScanners = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOffering DefenderForContainersAwsOffering(string description = null, string kubernetesServiceCloudRoleArn = null, string kubernetesDataCollectionCloudRoleArn = null, string cloudRoleArn = null, string kinesisToS3CloudRoleArn = null, string containerVulnerabilityAssessmentCloudRoleArn = null, string containerVulnerabilityAssessmentTaskCloudRoleArn = null, bool? enableAuditLogsAutoProvisioning = default(bool?), bool? enableDefenderAgentAutoProvisioning = default(bool?), long? kubeAuditRetentionTime = default(long?), string dataCollectionExternalId = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersAgentlessDiscoveryK8S DefenderForContainersAwsOfferingMdcContainersAgentlessDiscoveryK8S(bool? enabled = default(bool?), string cloudRoleArn = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersImageAssessment DefenderForContainersAwsOfferingMdcContainersImageAssessment(bool? enabled = default(bool?), string cloudRoleArn = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersImageAssessment DefenderForContainersAwsOfferingMdcContainersImageAssessment(bool? enabled = default(bool?), string cloudRoleArn = null, bool? isSecurityFindingsEnabled = default(bool?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingVmScanners DefenderForContainersAwsOfferingVmScanners(bool? enabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.VmScannersBaseConfiguration configuration = null, string cloudRoleArn = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersDockerHubOffering DefenderForContainersDockerHubOffering(string description = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOffering DefenderForContainersGcpOffering(string description = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingNativeCloudConnection nativeCloudConnection = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingDataPipelineNativeCloudConnection dataPipelineNativeCloudConnection = null, bool? enableAuditLogsAutoProvisioning = default(bool?), bool? enableDefenderAgentAutoProvisioning = default(bool?), bool? enablePolicyAgentAutoProvisioning = default(bool?), Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersImageAssessment mdcContainersImageAssessment = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingVmScanners vmScanners = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOffering DefenderForContainersGcpOffering(string description = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingNativeCloudConnection nativeCloudConnection = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingDataPipelineNativeCloudConnection dataPipelineNativeCloudConnection = null, bool? enableAuditLogsAutoProvisioning = default(bool?), Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod? installationMethod = default(Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod?), bool? isSecurityGatingEnabled = default(bool?), bool? isContainerAntiMalwareEnabled = default(bool?), bool? enableDefenderAgentAutoProvisioning = default(bool?), bool? enablePolicyAgentAutoProvisioning = default(bool?), Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersImageAssessment mdcContainersImageAssessment = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingVmScanners vmScanners = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingDataPipelineNativeCloudConnection DefenderForContainersGcpOfferingDataPipelineNativeCloudConnection(string serviceAccountEmailAddress = null, string workloadIdentityProviderId = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersAgentlessDiscoveryK8S DefenderForContainersGcpOfferingMdcContainersAgentlessDiscoveryK8S(bool? enabled = default(bool?), string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersImageAssessment DefenderForContainersGcpOfferingMdcContainersImageAssessment(bool? enabled = default(bool?), string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersImageAssessment DefenderForContainersGcpOfferingMdcContainersImageAssessment(bool? enabled = default(bool?), string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null, bool? isSecurityFindingsEnabled = default(bool?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingNativeCloudConnection DefenderForContainersGcpOfferingNativeCloudConnection(string serviceAccountEmailAddress = null, string workloadIdentityProviderId = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingVmScanners DefenderForContainersGcpOfferingVmScanners(bool? enabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.VmScannersBaseConfiguration configuration = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersJFrogOffering DefenderForContainersJFrogOffering(string description = null) { throw null; }
@@ -5107,7 +5220,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForServersGcpOfferingVaAutoProvisioning DefenderForServersGcpOfferingVaAutoProvisioning(bool? enabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.VulnerabilityAssessmentAutoProvisioningType? type = default(Azure.ResourceManager.SecurityCenter.Models.VulnerabilityAssessmentAutoProvisioningType?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DefenderForServersGcpOfferingVmScanners DefenderForServersGcpOfferingVmScanners(bool? enabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.VmScannersBaseConfiguration configuration = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.DefenderForStorageSettingData DefenderForStorageSettingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageSettingProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageSettingProperties DefenderForStorageSettingProperties(bool? isEnabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.MalwareScanningProperties malwareScanning = null, Azure.ResourceManager.SecurityCenter.Models.SensitiveDataDiscoveryProperties sensitiveDataDiscovery = null, bool? isOverrideSubscriptionLevelSettings = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageSettingProperties DefenderForStorageSettingProperties(bool? isEnabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.MalwareScanningProperties malwareScanning = null, Azure.ResourceManager.SecurityCenter.Models.SensitiveDataDiscoveryProperties sensitiveDataDiscovery = null, bool? isOverrideSubscriptionLevelSettings = default(bool?), Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType? managedBy = default(Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DenylistCustomAlertRule DenylistCustomAlertRule(string displayName = null, string description = null, bool isEnabled = false, Azure.ResourceManager.SecurityCenter.Models.SecurityValueType? valueType = default(Azure.ResourceManager.SecurityCenter.Models.SecurityValueType?), System.Collections.Generic.IEnumerable<string> denylistValues = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.DeviceSecurityGroupData DeviceSecurityGroupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.ThresholdCustomAlertRule> thresholdRules = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.TimeWindowCustomAlertRule> timeWindowRules = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.AllowlistCustomAlertRule> allowlistRules = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.DenylistCustomAlertRule> denylistRules = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.DevOpsCapability DevOpsCapability(string name = null, string value = null) { throw null; }
@@ -5120,10 +5233,13 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.ExternalSecuritySolution ExternalSecuritySolution(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.SecurityCenter.Models.ExternalSecuritySolutionKind? kind = default(Azure.ResourceManager.SecurityCenter.Models.ExternalSecuritySolutionKind?), Azure.Core.AzureLocation? location = default(Azure.Core.AzureLocation?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.ExternalSecuritySolutionProperties ExternalSecuritySolutionProperties(string deviceVendor = null, string deviceType = null, Azure.Core.ResourceIdentifier workspaceId = null, System.Collections.Generic.IDictionary<string, System.BinaryData> additionalProperties = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.FailedLocalLoginsNotInAllowedRange FailedLocalLoginsNotInAllowedRange(string displayName = null, string description = null, bool isEnabled = false, int minThreshold = 0, int maxThreshold = 0, System.TimeSpan timeWindowSize = default(System.TimeSpan)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.FileScanFilter FileScanFilter(Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter share = null, Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter file = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.FilesScanSummary FilesScanSummary(long? totalFilesScanned = default(long?), long? maliciousFilesCount = default(long?), long? skippedFilesCount = default(long?), long? failedFilesCount = default(long?), double? scannedFilesInGB = default(double?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.FileUploadsNotInAllowedRange FileUploadsNotInAllowedRange(string displayName = null, string description = null, bool isEnabled = false, int minThreshold = 0, int maxThreshold = 0, System.TimeSpan timeWindowSize = default(System.TimeSpan)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration GcpAuditLogConfiguration(Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType? provisioningType = default(Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet> resourceSets = null, string resourceNamePrefix = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.GcpDefenderForDatabasesArcAutoProvisioning GcpDefenderForDatabasesArcAutoProvisioning(string serviceAccountEmailAddress = null, string workloadIdentityProviderId = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.GcpDefenderForServersInfo GcpDefenderForServersInfo(string workloadIdentityProviderId = null, string serviceAccountEmailAddress = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet GcpLoggingResourceSet(string pubSubSubscriptionName = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.GcpMemberOrganizationalInfo GcpMemberOrganizationalInfo(string parentHierarchyId = null, string managementProjectNumber = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.GcpOrganizationalInfo GcpOrganizationalInfo(string organizationMembershipType = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.GcpParentOrganizationalInfo GcpParentOrganizationalInfo(System.Collections.Generic.IEnumerable<string> excludedProjectNumbers = null, string serviceAccountEmailAddress = null, string workloadIdentityProviderId = null, string organizationName = null) { throw null; }
@@ -5189,9 +5305,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.ListCustomAlertRule ListCustomAlertRule(string displayName = null, string description = null, bool isEnabled = false, Azure.ResourceManager.SecurityCenter.Models.SecurityValueType? valueType = default(Azure.ResourceManager.SecurityCenter.Models.SecurityValueType?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.LocalUserNotAllowed LocalUserNotAllowed(string displayName = null, string description = null, bool isEnabled = false, Azure.ResourceManager.SecurityCenter.Models.SecurityValueType? valueType = default(Azure.ResourceManager.SecurityCenter.Models.SecurityValueType?), System.Collections.Generic.IEnumerable<string> allowlistValues = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.LogAnalyticsIdentifier LogAnalyticsIdentifier(System.Guid? workspaceId = default(System.Guid?), string workspaceSubscriptionId = null, string workspaceResourceGroup = null, System.Guid? agentId = default(System.Guid?)) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScan MalwareScan(Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanningProperties MalwareScanningProperties(Azure.ResourceManager.SecurityCenter.Models.OnUploadProperties onUpload = null, Azure.Core.ResourceIdentifier scanResultsEventGridTopicResourceId = null, Azure.ResourceManager.SecurityCenter.Models.BlobScanResultsConfig? blobScanResultsOptions = default(Azure.ResourceManager.SecurityCenter.Models.BlobScanResultsConfig?), Azure.ResourceManager.SecurityCenter.Models.MalwareScanningAutomatedResponseType? automatedResponse = default(Azure.ResourceManager.SecurityCenter.Models.MalwareScanningAutomatedResponseType?), Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus operationStatus = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties MalwareScanProperties(string scanId = null, string scanStatus = null, string scanStatusMessage = null, string scanStartTime = null, string scanEndTime = null, Azure.ResourceManager.SecurityCenter.Models.ScanSummary scanSummary = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.MalwareScanData MalwareScanData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters MalwareScanFilters(Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter blobs = null, Azure.ResourceManager.SecurityCenter.Models.FileScanFilter files = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter MalwareScanMatchFilter(string value = null, Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType match = default(Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanningProperties MalwareScanningProperties(Azure.ResourceManager.SecurityCenter.Models.OnUploadProperties onUpload = null, Azure.Core.ResourceIdentifier scanResultsEventGridTopicResourceId = null, Azure.ResourceManager.SecurityCenter.Models.BlobScanResultsConfig? blobScanResultsOptions = default(Azure.ResourceManager.SecurityCenter.Models.BlobScanResultsConfig?), Azure.ResourceManager.SecurityCenter.Models.MalwareScanningAutomatedResponseType? automatedResponse = default(Azure.ResourceManager.SecurityCenter.Models.MalwareScanningAutomatedResponseType?), Azure.Core.ResourceIdentifier scannerResourceId = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus operationStatus = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties MalwareScanProperties(string scanId = null, Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus? scanStatus = default(Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus?), string scanStatusMessage = null, System.DateTimeOffset? scanStartsOn = default(System.DateTimeOffset?), System.DateTimeOffset? scanEndsOn = default(System.DateTimeOffset?), Azure.ResourceManager.SecurityCenter.Models.ScanSummary scanSummary = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.MdeOnboardingData MdeOnboardingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.BinaryData onboardingPackageWindows = null, System.BinaryData onboardingPackageLinux = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.MdeOnboardingDataList MdeOnboardingDataList(System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.MdeOnboardingData> value = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.MqttC2DMessagesNotInAllowedRange MqttC2DMessagesNotInAllowedRange(string displayName = null, string description = null, bool isEnabled = false, int minThreshold = 0, int maxThreshold = 0, System.TimeSpan timeWindowSize = default(System.TimeSpan)) { throw null; }
@@ -5202,11 +5320,13 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.NotificationsSourceAttackPath NotificationsSourceAttackPath(Azure.ResourceManager.SecurityCenter.Models.MinimalRiskLevel? minimalRiskLevel = default(Azure.ResourceManager.SecurityCenter.Models.MinimalRiskLevel?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.OnPremiseResourceDetails OnPremiseResourceDetails(Azure.Core.ResourceIdentifier workspaceId = null, System.Guid vmUuid = default(System.Guid), string sourceComputerId = null, string machineName = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.OnPremiseSqlResourceDetails OnPremiseSqlResourceDetails(Azure.Core.ResourceIdentifier workspaceId = null, System.Guid vmUuid = default(System.Guid), string sourceComputerId = null, string machineName = null, string serverName = null, string databaseName = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.OnUploadFilters OnUploadFilters(System.Collections.Generic.IEnumerable<string> excludeBlobsWithPrefix = null, System.Collections.Generic.IEnumerable<string> excludeBlobsWithSuffix = null, System.BinaryData excludeBlobsLargerThan = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.OnUploadFilters OnUploadFilters(System.Collections.Generic.IEnumerable<string> excludeBlobsWithPrefix = null, System.Collections.Generic.IEnumerable<string> excludeBlobsWithSuffix = null, long? excludeBlobsLargerThan = default(long?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.OnUploadProperties OnUploadProperties(bool? isEnabled = default(bool?), int? capGBPerMonth = default(int?), Azure.ResourceManager.SecurityCenter.Models.OnUploadFilters filters = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.PartialAssessmentProperties PartialAssessmentProperties(string assessmentKey = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.PricingBatchData PricingBatchData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem> planConfigurations = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem PricingBatchPlanItem(string planName = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration properties = null, Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus operationStatus = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus PricingPlanOperationStatus(Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode? code = default(Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode?), string message = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.PrivateLinkGroupData PrivateLinkGroupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string groupId = null, System.Collections.Generic.IEnumerable<string> requiredMembers = null, System.Collections.Generic.IEnumerable<string> requiredZoneNames = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch PrivateLinkResourcePatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.ProcessNotAllowed ProcessNotAllowed(string displayName = null, string description = null, bool isEnabled = false, Azure.ResourceManager.SecurityCenter.Models.SecurityValueType? valueType = default(Azure.ResourceManager.SecurityCenter.Models.SecurityValueType?), System.Collections.Generic.IEnumerable<string> allowlistValues = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.QueuePurgesNotInAllowedRange QueuePurgesNotInAllowedRange(string displayName = null, string description = null, bool isEnabled = false, int minThreshold = 0, int maxThreshold = 0, System.TimeSpan timeWindowSize = default(System.TimeSpan)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.RecommendationConfigurationProperties RecommendationConfigurationProperties(Azure.ResourceManager.SecurityCenter.Models.IotSecurityRecommendationType recommendationType = default(Azure.ResourceManager.SecurityCenter.Models.IotSecurityRecommendationType), string name = null, Azure.ResourceManager.SecurityCenter.Models.RecommendationConfigStatus status = default(Azure.ResourceManager.SecurityCenter.Models.RecommendationConfigStatus)) { throw null; }
@@ -5263,9 +5383,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationResult SecurityCenterOperationResult(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationResultStatus? status = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationResultStatus?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus SecurityCenterOperationStatus(string code = null, string message = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPatchTags SecurityCenterPatchTags(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.SecurityCenterPricingData SecurityCenterPricingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier? pricingTier = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier?), string subPlan = null, System.TimeSpan? freeTrialRemainingTime = default(System.TimeSpan?), System.DateTimeOffset? enablementOn = default(System.DateTimeOffset?), Azure.ResourceManager.SecurityCenter.Models.SecurityPolicyEnforce? enforce = default(Azure.ResourceManager.SecurityCenter.Models.SecurityPolicyEnforce?), Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance? inherited = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance?), string inheritedFrom = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourcesCoverageStatus?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorExtension> extensions = null, bool? isDeprecated = default(bool?), System.Collections.Generic.IEnumerable<string> replacedBy = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration SecurityCenterPricingConfiguration(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier pricingTier = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier), string subPlan = null, System.TimeSpan? freeTrialRemainingTime = default(System.TimeSpan?), System.DateTimeOffset? enablementOn = default(System.DateTimeOffset?), Azure.ResourceManager.SecurityCenter.Models.SecurityPolicyEnforce? enforce = default(Azure.ResourceManager.SecurityCenter.Models.SecurityPolicyEnforce?), Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance? inherited = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance?), string inheritedFrom = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourcesCoverageStatus?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorExtension> extensions = null, bool? isDeprecated = default(bool?), System.Collections.Generic.IEnumerable<string> replacedBy = null, Azure.Core.ResourceIdentifier securityOperatorResourceId = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin? originatedFrom = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin?), string managedBy = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.SecurityCenterPricingData SecurityCenterPricingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier? pricingTier = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier?), string subPlan = null, System.TimeSpan? freeTrialRemainingTime = default(System.TimeSpan?), System.DateTimeOffset? enablementOn = default(System.DateTimeOffset?), Azure.ResourceManager.SecurityCenter.Models.SecurityPolicyEnforce? enforce = default(Azure.ResourceManager.SecurityCenter.Models.SecurityPolicyEnforce?), Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance? inherited = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance?), string inheritedFrom = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourcesCoverageStatus?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorExtension> extensions = null, bool? isDeprecated = default(bool?), System.Collections.Generic.IEnumerable<string> replacedBy = null, Azure.Core.ResourceIdentifier securityOperatorResourceId = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin? originatedFrom = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin?), string managedBy = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateEndpointConnectionData SecurityCenterPrivateEndpointConnectionData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IEnumerable<string> groupIds = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkServiceConnectionState privateLinkServiceConnectionState = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateEndpointConnectionProvisioningState? provisioningState = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateEndpointConnectionProvisioningState?), Azure.Core.ResourceIdentifier privateEndpointId = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateLinkResourceData SecurityCenterPrivateLinkResourceData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.SecurityCenter.Models.SecurityCenterProvisioningState? provisioningState = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterProvisioningState?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.SecurityCenterPrivateEndpointConnectionData> privateEndpointConnections = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.PrivateLinkGroupData> privateLinkResources = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPublicNetworkAccess? publicNetworkAccess = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPublicNetworkAccess?)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch SecurityCenterPrivateLinkResourcePatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkServiceConnectionState SecurityCenterPrivateLinkServiceConnectionState(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateEndpointServiceConnectionStatus? status = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateEndpointServiceConnectionStatus?), string description = null, string actionsRequired = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourceDetails SecurityCenterResourceDetails(string source = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityCenterStandardData SecurityCenterStandardData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string displayName = null, string standardType = null, string description = null, string category = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.StandardComponentProperties> components = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.StandardSupportedClouds> supportedClouds = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation? location = default(Azure.Core.AzureLocation?), string kind = null, Azure.ETag? eTag = default(Azure.ETag?)) { throw null; }
@@ -5276,7 +5398,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.SecurityConnectorData SecurityConnectorData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), string hierarchyIdentifier = null, System.DateTimeOffset? hierarchyIdentifierTrialEndOn = default(System.DateTimeOffset?), Azure.ResourceManager.SecurityCenter.Models.SecurityCenterCloudName? environmentName = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterCloudName?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterCloudOffering> offerings = null, Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorEnvironment environmentData = null, string kind = null, Azure.ETag? eTag = default(Azure.ETag?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorEnvironment SecurityConnectorEnvironment(string environmentType = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorEnvironmentDetails SecurityConnectorEnvironmentDetails(Azure.Core.ResourceIdentifier nativeResourceId = null, string environmentHierarchyId = null, string organizationalHierarchyId = null, string subscriptionId = null, string tenantId = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorExtension SecurityConnectorExtension(string name = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterExtensionIsEnabled isEnabled = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterExtensionIsEnabled), System.Collections.Generic.IDictionary<string, System.BinaryData> additionalExtensionProperties = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus operationStatus = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorExtension SecurityConnectorExtension(string name = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterExtensionIsEnabled isEnabled = default(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterExtensionIsEnabled), System.Collections.Generic.IDictionary<string, System.BinaryData> additionalExtensionProperties = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus operationStatus = null, Azure.Core.ResourceIdentifier securityOperatorResourceId = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorIdentity SecurityConnectorIdentity(System.Guid? principalId = default(System.Guid?), System.Guid? tenantId = default(System.Guid?), Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorIdentityType? type = default(Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorIdentityType?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityContactData SecurityContactData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string emails = null, string phone = null, bool? isEnabled = default(bool?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.NotificationsSource> notificationsSources = null, Azure.ResourceManager.SecurityCenter.Models.SecurityContactPropertiesNotificationsByRole notificationsByRole = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityContactPropertiesNotificationsByRole SecurityContactPropertiesNotificationsByRole(Azure.ResourceManager.SecurityCenter.Models.SecurityAlertNotificationByRoleState? state = default(Azure.ResourceManager.SecurityCenter.Models.SecurityAlertNotificationByRoleState?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.SecurityAlertReceivingRole> roles = null) { throw null; }
@@ -5297,7 +5419,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.SecurityTaskProperties SecurityTaskProperties(string taskName = null, System.Collections.Generic.IDictionary<string, System.BinaryData> additionalProperties = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityTopologyData SecurityTopologyData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.DateTimeOffset? calculatedOn = default(System.DateTimeOffset?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.SecurityCenter.Models.TopologySingleResource> topologyResources = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SecurityWorkspaceSettingData SecurityWorkspaceSettingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.Core.ResourceIdentifier workspaceId = null, string scope = null) { throw null; }
-        public static Azure.ResourceManager.SecurityCenter.Models.SensitiveDataDiscoveryProperties SensitiveDataDiscoveryProperties(bool? isEnabled = default(bool?), Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus operationStatus = null) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.SensitiveDataDiscoveryProperties SensitiveDataDiscoveryProperties(bool? isEnabled = default(bool?), Azure.Core.ResourceIdentifier scannerResourceId = null, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus operationStatus = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SensitivityLabel SensitivityLabel(string displayName = null, string description = null, Azure.ResourceManager.SecurityCenter.Models.SensitivityLabelRank? rank = default(Azure.ResourceManager.SecurityCenter.Models.SensitivityLabelRank?), int? order = default(int?), bool? enabled = default(bool?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SensitivitySettingCreateOrUpdateContent SensitivitySettingCreateOrUpdateContent(System.Collections.Generic.IEnumerable<System.Guid> sensitiveInfoTypesIds = null, float? sensitivityThresholdLabelOrder = default(float?), string sensitivityThresholdLabelId = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.SensitivitySettingData SensitivitySettingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.SecurityCenter.Models.SensitivitySettingsProperties properties = null) { throw null; }
@@ -5327,6 +5449,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static Azure.ResourceManager.SecurityCenter.Models.StandardAssignmentMetadata StandardAssignmentMetadata(string createdBy = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), string lastUpdatedBy = null, System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.StandardComponentProperties StandardComponentProperties(string key = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.StandardMetadata StandardMetadata(string createdBy = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), string lastUpdatedBy = null, System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent StartMalwareScanContent(Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters filters = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SubAssessmentStatus SubAssessmentStatus(Azure.ResourceManager.SecurityCenter.Models.SubAssessmentStatusCode? code = default(Azure.ResourceManager.SecurityCenter.Models.SubAssessmentStatusCode?), string cause = null, string description = null, Azure.ResourceManager.SecurityCenter.Models.SecurityAssessmentSeverity? severity = default(Azure.ResourceManager.SecurityCenter.Models.SecurityAssessmentSeverity?)) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.SuppressionAlertsScopeElement SuppressionAlertsScopeElement(string field = null, System.Collections.Generic.IDictionary<string, System.BinaryData> additionalProperties = null) { throw null; }
         public static Azure.ResourceManager.SecurityCenter.Models.TargetBranchConfiguration TargetBranchConfiguration(System.Collections.Generic.IEnumerable<string> branchNames = null, Azure.ResourceManager.SecurityCenter.Models.AnnotateDefaultBranchState? annotateDefaultBranch = default(Azure.ResourceManager.SecurityCenter.Models.AnnotateDefaultBranchState?)) { throw null; }
@@ -5522,6 +5645,58 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public string AwsAssumeRoleArn { get { throw null; } set { } }
         public System.Guid AwsExternalId { get { throw null; } set { } }
         public string RoleArn { get { throw null; } set { } }
+    }
+    public partial class AwsCloudTrailConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration>
+    {
+        public AwsCloudTrailConfiguration() { }
+        public System.Collections.Generic.IList<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet> CloudTrailResourceSets { get { throw null; } }
+        public string DeploymentRegion { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType? ProvisioningType { get { throw null; } set { } }
+        public string ResourceNamePrefix { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct AwsCloudTrailProvisioningType : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public AwsCloudTrailProvisioningType(string value) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType AutoProvisioning { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType BringYourOwn { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType ManualProvisioning { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType left, Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType left, Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailProvisioningType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class AwsCloudTrailResourceSet : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet>
+    {
+        public AwsCloudTrailResourceSet() { }
+        public string KmsKeyArn { get { throw null; } set { } }
+        public string ResourceRegion { get { throw null; } set { } }
+        public string S3BucketArn { get { throw null; } set { } }
+        public string SqsQueueArn { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailResourceSet>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class AwsCredsAuthenticationDetailsProperties : Azure.ResourceManager.SecurityCenter.Models.AuthenticationDetailsProperties, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.AwsCredsAuthenticationDetailsProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.AwsCredsAuthenticationDetailsProperties>
     {
@@ -5757,6 +5932,21 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         Azure.ResourceManager.SecurityCenter.Models.BenchmarkReference System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.BenchmarkReference>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.BenchmarkReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.BenchmarkReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BlobScanFilter : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter>
+    {
+        public BlobScanFilter() { }
+        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter Blob { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter Container { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct BlobScanResultsConfig : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.BlobScanResultsConfig>
@@ -6191,9 +6381,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     public partial class DefenderCspmAwsOffering : Azure.ResourceManager.SecurityCenter.Models.SecurityCenterCloudOffering, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOffering>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOffering>
     {
         public DefenderCspmAwsOffering() { }
+        public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture AgentlessServerlessPosture { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem Ciem { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingDatabasesDspm DatabasesDspm { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingDataSensitivityDiscovery DataSensitivityDiscovery { get { throw null; } set { } }
+        public bool? IsServerlessContainersEnabled { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersAgentlessDiscoveryK8S MdcContainersAgentlessDiscoveryK8S { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersImageAssessment MdcContainersImageAssessment { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingVmScanners VmScanners { get { throw null; } set { } }
@@ -6207,11 +6399,27 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOffering>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOffering>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class DefenderCspmAwsOfferingAgentlessServerlessPosture : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture>
+    {
+        public DefenderCspmAwsOfferingAgentlessServerlessPosture() { }
+        public string CloudRoleArn { get { throw null; } set { } }
+        public bool? IsEnabled { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingAgentlessServerlessPosture>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class DefenderCspmAwsOfferingCiem : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem>
     {
         public DefenderCspmAwsOfferingCiem() { }
-        public string CiemDiscoveryCloudRoleArn { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiemCiemOidc CiemOidc { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.AwsCloudTrailConfiguration CloudTrailAuditLogIngestion { get { throw null; } set { } }
+        public string LogCollectionOidcCloudRoleArn { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingCiem PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -6287,6 +6495,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public DefenderCspmAwsOfferingMdcContainersImageAssessment() { }
         public string CloudRoleArn { get { throw null; } set { } }
         public bool? Enabled { get { throw null; } set { } }
+        public bool? IsSecurityFindingsEnabled { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersImageAssessment JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmAwsOfferingMdcContainersImageAssessment PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -6334,6 +6543,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     public partial class DefenderCspmGcpOffering : Azure.ResourceManager.SecurityCenter.Models.SecurityCenterCloudOffering, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOffering>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOffering>
     {
         public DefenderCspmGcpOffering() { }
+        public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem Ciem { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery CiemDiscovery { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingDataSensitivityDiscovery DataSensitivityDiscovery { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersAgentlessDiscoveryK8S MdcContainersAgentlessDiscoveryK8S { get { throw null; } set { } }
@@ -6349,10 +6559,27 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOffering>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOffering>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class DefenderCspmGcpOfferingCiem : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem>
+    {
+        public DefenderCspmGcpOfferingCiem() { }
+        public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc CiemOidc { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration GcpAuditLogIngestion { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc LogCollectionOidc { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiem>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class DefenderCspmGcpOfferingCiemDiscovery : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery>
     {
         public DefenderCspmGcpOfferingCiemDiscovery() { }
         public string AzureActiveDirectoryAppName { get { throw null; } set { } }
+        public bool? EnableAuditLogIngestion { get { throw null; } set { } }
         public string ServiceAccountEmailAddress { get { throw null; } set { } }
         public string WorkloadIdentityProviderId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -6364,6 +6591,21 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemDiscovery>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class DefenderCspmGcpOfferingCiemOidc : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc>
+    {
+        public DefenderCspmGcpOfferingCiemOidc() { }
+        public string ServiceAccountEmailAddress { get { throw null; } set { } }
+        public string WorkloadIdentityProviderId { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingCiemOidc>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class DefenderCspmGcpOfferingDataSensitivityDiscovery : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingDataSensitivityDiscovery>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingDataSensitivityDiscovery>
     {
@@ -6401,6 +6643,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     {
         public DefenderCspmGcpOfferingMdcContainersImageAssessment() { }
         public bool? Enabled { get { throw null; } set { } }
+        public bool? IsSecurityFindingsEnabled { get { throw null; } set { } }
         public string ServiceAccountEmailAddress { get { throw null; } set { } }
         public string WorkloadIdentityProviderId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderCspmGcpOfferingMdcContainersImageAssessment JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -6450,8 +6693,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public bool? EnableAuditLogsAutoProvisioning { get { throw null; } set { } }
         public bool? EnableDefenderAgentAutoProvisioning { get { throw null; } set { } }
         public bool? EnablePolicyAgentAutoProvisioning { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod? InstallationMethod { get { throw null; } set { } }
         public bool? IsAutoProvisioningEnabled { get { throw null; } set { } }
+        public bool? IsContainerAntiMalwareEnabled { get { throw null; } set { } }
         public bool? IsContainerVulnerabilityAssessmentEnabled { get { throw null; } set { } }
+        public bool? IsSecurityGatingEnabled { get { throw null; } set { } }
         public string KinesisToS3CloudRoleArn { get { throw null; } set { } }
         public long? KubeAuditRetentionTime { get { throw null; } set { } }
         public string KubernetesDataCollectionCloudRoleArn { get { throw null; } set { } }
@@ -6491,6 +6737,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public DefenderForContainersAwsOfferingMdcContainersImageAssessment() { }
         public string CloudRoleArn { get { throw null; } set { } }
         public bool? Enabled { get { throw null; } set { } }
+        public bool? IsSecurityFindingsEnabled { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersImageAssessment JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersAwsOfferingMdcContainersImageAssessment PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -6534,9 +6781,12 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public bool? EnableAuditLogsAutoProvisioning { get { throw null; } set { } }
         public bool? EnableDefenderAgentAutoProvisioning { get { throw null; } set { } }
         public bool? EnablePolicyAgentAutoProvisioning { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod? InstallationMethod { get { throw null; } set { } }
         public bool? IsAuditLogsAutoProvisioningEnabled { get { throw null; } set { } }
+        public bool? IsContainerAntiMalwareEnabled { get { throw null; } set { } }
         public bool? IsDefenderAgentAutoProvisioningEnabled { get { throw null; } set { } }
         public bool? IsPolicyAgentAutoProvisioningEnabled { get { throw null; } set { } }
+        public bool? IsSecurityGatingEnabled { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersAgentlessDiscoveryK8S MdcContainersAgentlessDiscoveryK8S { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersImageAssessment MdcContainersImageAssessment { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingNativeCloudConnection NativeCloudConnection { get { throw null; } set { } }
@@ -6586,6 +6836,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     {
         public DefenderForContainersGcpOfferingMdcContainersImageAssessment() { }
         public bool? Enabled { get { throw null; } set { } }
+        public bool? IsSecurityFindingsEnabled { get { throw null; } set { } }
         public string ServiceAccountEmailAddress { get { throw null; } set { } }
         public string WorkloadIdentityProviderId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingMdcContainersImageAssessment JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -6625,6 +6876,23 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingVmScanners System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingVmScanners>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingVmScanners>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersGcpOfferingVmScanners>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct DefenderForContainersInstallationMethod : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public DefenderForContainersInstallationMethod(string value) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod Arc { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod Helm { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod left, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod right) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod left, Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersInstallationMethod right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class DefenderForContainersJFrogOffering : Azure.ResourceManager.SecurityCenter.Models.SecurityCenterCloudOffering, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersJFrogOffering>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.DefenderForContainersJFrogOffering>
     {
@@ -6955,6 +7223,24 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct DefenderForStorageManagedByType : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public DefenderForStorageManagedByType(string value) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType MicrosoftDefenderXdr { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType None { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType SubscriptionSettingsEnforcer { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType left, Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType left, Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct DefenderForStorageSettingName : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageSettingName>
     {
         private readonly object _dummy;
@@ -6975,6 +7261,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public bool? IsEnabled { get { throw null; } set { } }
         public bool? IsOverrideSubscriptionLevelSettings { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.MalwareScanningProperties MalwareScanning { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageManagedByType? ManagedBy { get { throw null; } }
         public Azure.ResourceManager.SecurityCenter.Models.SensitiveDataDiscoveryProperties SensitiveDataDiscovery { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.DefenderForStorageSettingProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -7213,6 +7500,21 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FailedLocalLoginsNotInAllowedRange>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FailedLocalLoginsNotInAllowedRange>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class FileScanFilter : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.FileScanFilter>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FileScanFilter>
+    {
+        public FileScanFilter() { }
+        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter File { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter Share { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.FileScanFilter JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.FileScanFilter PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.FileScanFilter System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.FileScanFilter>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.FileScanFilter>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.FileScanFilter System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FileScanFilter>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FileScanFilter>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FileScanFilter>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class FilesScanSummary : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.FilesScanSummary>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FilesScanSummary>
     {
         internal FilesScanSummary() { }
@@ -7243,6 +7545,22 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         Azure.ResourceManager.SecurityCenter.Models.FileUploadsNotInAllowedRange System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FileUploadsNotInAllowedRange>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FileUploadsNotInAllowedRange>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.FileUploadsNotInAllowedRange>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class GcpAuditLogConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration>
+    {
+        public GcpAuditLogConfiguration() { }
+        public Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType? ProvisioningType { get { throw null; } set { } }
+        public string ResourceNamePrefix { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet> ResourceSets { get { throw null; } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpAuditLogConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class GcpCredentialsDetailsProperties : Azure.ResourceManager.SecurityCenter.Models.AuthenticationDetailsProperties, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.GcpCredentialsDetailsProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpCredentialsDetailsProperties>
     {
@@ -7294,6 +7612,38 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         Azure.ResourceManager.SecurityCenter.Models.GcpDefenderForServersInfo System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpDefenderForServersInfo>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpDefenderForServersInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpDefenderForServersInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct GcpLoggingProvisioningType : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public GcpLoggingProvisioningType(string value) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType AutoProvisioning { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType BringYourOwn { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType ManualProvisioning { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType left, Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType left, Azure.ResourceManager.SecurityCenter.Models.GcpLoggingProvisioningType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class GcpLoggingResourceSet : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet>
+    {
+        public GcpLoggingResourceSet() { }
+        public string PubSubSubscriptionName { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpLoggingResourceSet>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class GcpMemberOrganizationalInfo : Azure.ResourceManager.SecurityCenter.Models.GcpOrganizationalInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.GcpMemberOrganizationalInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.GcpMemberOrganizationalInfo>
     {
@@ -8414,19 +8764,52 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.LogAnalyticsIdentifier>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.LogAnalyticsIdentifier>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class MalwareScan : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>
+    public partial class MalwareScanFilters : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters>
     {
-        internal MalwareScan() { }
-        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties Properties { get { throw null; } }
-        protected virtual Azure.ResourceManager.SecurityCenter.Models.MalwareScan JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public MalwareScanFilters() { }
+        public Azure.ResourceManager.SecurityCenter.Models.BlobScanFilter Blobs { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.FileScanFilter Files { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.SecurityCenter.Models.MalwareScan PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.SecurityCenter.Models.MalwareScan System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.SecurityCenter.Models.MalwareScan System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScan>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class MalwareScanMatchFilter : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter>
+    {
+        public MalwareScanMatchFilter(string value, Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType match) { }
+        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType Match { get { throw null; } }
+        public string Value { get { throw null; } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchFilter>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct MalwareScanMatchType : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public MalwareScanMatchType(string value) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType Exact { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType Prefix { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType left, Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType left, Azure.ResourceManager.SecurityCenter.Models.MalwareScanMatchType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct MalwareScanningAutomatedResponseType : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.MalwareScanningAutomatedResponseType>
@@ -8452,6 +8835,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public Azure.ResourceManager.SecurityCenter.Models.BlobScanResultsConfig? BlobScanResultsOptions { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.OnUploadProperties OnUpload { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus OperationStatus { get { throw null; } }
+        public Azure.Core.ResourceIdentifier ScannerResourceId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier ScanResultsEventGridTopicResourceId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.MalwareScanningProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -8466,10 +8850,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     public partial class MalwareScanProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties>
     {
         internal MalwareScanProperties() { }
-        public string ScanEndTime { get { throw null; } }
+        public System.DateTimeOffset? ScanEndsOn { get { throw null; } }
         public string ScanId { get { throw null; } }
-        public string ScanStartTime { get { throw null; } }
-        public string ScanStatus { get { throw null; } }
+        public System.DateTimeOffset? ScanStartsOn { get { throw null; } }
+        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus? ScanStatus { get { throw null; } }
         public string ScanStatusMessage { get { throw null; } }
         public Azure.ResourceManager.SecurityCenter.Models.ScanSummary ScanSummary { get { throw null; } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -8481,6 +8865,28 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MalwareScanProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct MalwareScanStatus : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public MalwareScanStatus(string value) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus Canceled { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus Canceling { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus Completed { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus Failed { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus InProgress { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus Queued { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus WaitingForCompletion { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus left, Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus right) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus left, Azure.ResourceManager.SecurityCenter.Models.MalwareScanStatus right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class MdeOnboarding : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.MdeOnboarding>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.MdeOnboarding>
     {
@@ -8680,7 +9086,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     public partial class OnUploadFilters : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.OnUploadFilters>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.OnUploadFilters>
     {
         public OnUploadFilters() { }
-        public System.BinaryData ExcludeBlobsLargerThan { get { throw null; } set { } }
+        public long? ExcludeBlobsLargerThan { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> ExcludeBlobsWithPrefix { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> ExcludeBlobsWithSuffix { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.OnUploadFilters JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -8762,19 +9168,53 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.PathRecommendationFileType left, Azure.ResourceManager.SecurityCenter.Models.PathRecommendationFileType right) { throw null; }
         public override string ToString() { throw null; }
     }
-    public partial class PrivateLinkResourcePatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch>
+    public partial class PricingBatchPlanItem : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem>
     {
-        public PrivateLinkResourcePatch() { }
-        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
-        protected virtual Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public PricingBatchPlanItem(string planName, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration properties) { }
+        public Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus OperationStatus { get { throw null; } }
+        public string PlanName { get { throw null; } set { } }
+        public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration Properties { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PrivateLinkResourcePatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PricingBatchPlanItem>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PricingPlanOperationStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus>
+    {
+        internal PricingPlanOperationStatus() { }
+        public Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode? Code { get { throw null; } }
+        public string Message { get { throw null; } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatus>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct PricingPlanOperationStatusCode : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public PricingPlanOperationStatusCode(string value) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode Failed { get { throw null; } }
+        public static Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode Succeeded { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode left, Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode right) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode left, Azure.ResourceManager.SecurityCenter.Models.PricingPlanOperationStatusCode right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class ProcessNotAllowed : Azure.ResourceManager.SecurityCenter.Models.AllowlistCustomAlertRule, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.ProcessNotAllowed>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.ProcessNotAllowed>
     {
@@ -10271,6 +10711,49 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPatchTags>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct SecurityCenterPricingChangeOrigin : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public SecurityCenterPricingChangeOrigin(string value) { throw null; }
+        public static Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin M365 { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin left, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin right) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin left, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class SecurityCenterPricingConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration>
+    {
+        public SecurityCenterPricingConfiguration(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier pricingTier) { }
+        public System.DateTimeOffset? EnablementOn { get { throw null; } }
+        public Azure.ResourceManager.SecurityCenter.Models.SecurityPolicyEnforce? Enforce { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorExtension> Extensions { get { throw null; } }
+        public System.TimeSpan? FreeTrialRemainingTime { get { throw null; } }
+        public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance? Inherited { get { throw null; } }
+        public string InheritedFrom { get { throw null; } }
+        public bool? IsDeprecated { get { throw null; } }
+        public string ManagedBy { get { throw null; } }
+        public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingChangeOrigin? OriginatedFrom { get { throw null; } }
+        public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingTier PricingTier { get { throw null; } set { } }
+        public System.Collections.Generic.IReadOnlyList<string> ReplacedBy { get { throw null; } }
+        public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterResourcesCoverageStatus? ResourcesCoverageStatus { get { throw null; } }
+        public Azure.Core.ResourceIdentifier SecurityOperatorResourceId { get { throw null; } set { } }
+        public string SubPlan { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct SecurityCenterPricingInheritance : System.IEquatable<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPricingInheritance>
     {
         private readonly object _dummy;
@@ -10340,6 +10823,20 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public static implicit operator Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateEndpointServiceConnectionStatus? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateEndpointServiceConnectionStatus left, Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateEndpointServiceConnectionStatus right) { throw null; }
         public override string ToString() { throw null; }
+    }
+    public partial class SecurityCenterPrivateLinkResourcePatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch>
+    {
+        public SecurityCenterPrivateLinkResourcePatch() { }
+        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkResourcePatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class SecurityCenterPrivateLinkServiceConnectionState : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkServiceConnectionState>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SecurityCenterPrivateLinkServiceConnectionState>
     {
@@ -10560,6 +11057,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterExtensionIsEnabled IsEnabled { get { throw null; } set { } }
         public string Name { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus OperationStatus { get { throw null; } }
+        public Azure.Core.ResourceIdentifier SecurityOperatorResourceId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorExtension JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.SecurityConnectorExtension PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -11070,6 +11568,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public SensitiveDataDiscoveryProperties() { }
         public bool? IsEnabled { get { throw null; } set { } }
         public Azure.ResourceManager.SecurityCenter.Models.SecurityCenterOperationStatus OperationStatus { get { throw null; } }
+        public Azure.Core.ResourceIdentifier ScannerResourceId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.SensitiveDataDiscoveryProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.SecurityCenter.Models.SensitiveDataDiscoveryProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -11679,6 +12178,20 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     {
         Aws = 0,
         Gcp = 1,
+    }
+    public partial class StartMalwareScanContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent>
+    {
+        public StartMalwareScanContent() { }
+        public Azure.ResourceManager.SecurityCenter.Models.MalwareScanFilters Filters { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.StartMalwareScanContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class SubAssessmentStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.SecurityCenter.Models.SubAssessmentStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.SecurityCenter.Models.SubAssessmentStatus>
     {

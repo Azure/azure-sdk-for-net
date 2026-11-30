@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 return null;
             }
             string planName = default;
-            PricingPropertiesReference properties = default;
+            SecurityCenterPricingConfiguration properties = default;
             PricingPlanOperationStatus operationStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = PricingPropertiesReference.DeserializePricingPropertiesReference(prop.Value, options);
+                    properties = SecurityCenterPricingConfiguration.DeserializeSecurityCenterPricingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("operationStatus"u8))

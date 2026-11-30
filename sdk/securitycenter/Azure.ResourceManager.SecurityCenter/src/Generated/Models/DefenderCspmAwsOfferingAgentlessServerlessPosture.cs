@@ -22,18 +22,18 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="DefenderCspmAwsOfferingAgentlessServerlessPosture"/>. </summary>
-        /// <param name="enabled"> Is agentless serverless posture enabled. </param>
+        /// <param name="isEnabled"> Is agentless serverless posture enabled. </param>
         /// <param name="cloudRoleArn"> The cloud role ARN in AWS for this feature. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DefenderCspmAwsOfferingAgentlessServerlessPosture(bool? enabled, string cloudRoleArn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DefenderCspmAwsOfferingAgentlessServerlessPosture(bool? isEnabled, string cloudRoleArn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Enabled = enabled;
+            IsEnabled = isEnabled;
             CloudRoleArn = cloudRoleArn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Is agentless serverless posture enabled. </summary>
-        public bool? Enabled { get; set; }
+        public bool? IsEnabled { get; set; }
 
         /// <summary> The cloud role ARN in AWS for this feature. </summary>
         public string CloudRoleArn { get; set; }

@@ -592,16 +592,16 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="pricingBatchPlansConfigurations"> Pricing plan configurations represented by this resource. </param>
+        /// <param name="planConfigurations"> Pricing plan configurations represented by this resource. </param>
         /// <returns> A new <see cref="SecurityCenter.PricingBatchData"/> instance for mocking. </returns>
-        public static PricingBatchData PricingBatchData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<PricingBatchPlanItem> pricingBatchPlansConfigurations = default)
+        public static PricingBatchData PricingBatchData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<PricingBatchPlanItem> planConfigurations = default)
         {
             return new PricingBatchData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                pricingBatchPlansConfigurations is null ? default : new PricingBatchProperties((pricingBatchPlansConfigurations ?? new ChangeTrackingList<PricingBatchPlanItem>()).ToList(), default),
+                planConfigurations is null ? default : new PlanConfigurationsProperties((planConfigurations ?? new ChangeTrackingList<PricingBatchPlanItem>()).ToList(), default),
                 default);
         }
 
@@ -610,16 +610,77 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="properties"> Pricing configuration properties for the plan. </param>
         /// <param name="operationStatus"> Status of this plan's update operation. This property is returned only after a PUT operation. </param>
         /// <returns> A new <see cref="Models.PricingBatchPlanItem"/> instance for mocking. </returns>
-        public static PricingBatchPlanItem PricingBatchPlanItem(string planName = default, PricingPropertiesReference properties = default, PricingPlanOperationStatus operationStatus = default)
+        public static PricingBatchPlanItem PricingBatchPlanItem(string planName = default, SecurityCenterPricingConfiguration properties = default, PricingPlanOperationStatus operationStatus = default)
         {
             return new PricingBatchPlanItem(planName, properties, operationStatus, default);
         }
 
-        /// <summary> Reference to the pricing properties defined in pricings.json. </summary>
-        /// <returns> A new <see cref="Models.PricingPropertiesReference"/> instance for mocking. </returns>
-        public static PricingPropertiesReference PricingPropertiesReference()
+        /// <summary> Pricing properties for the relevant scope. </summary>
+        /// <param name="pricingTier"> Indicates whether the Defender plan is enabled on the selected scope. Microsoft Defender for Cloud is provided in two pricing tiers: free and standard. The standard tier offers advanced security capabilities, while the free tier offers basic security features. </param>
+        /// <param name="subPlan"> The sub-plan selected for a Standard pricing configuration, when more than one sub-plan is available. Each sub-plan enables a set of security features. When not specified, full plan is applied. For VirtualMachines plan, available sub plans are 'P1' &amp; 'P2', where for resource level only 'P1' sub plan is supported. </param>
+        /// <param name="freeTrialRemainingTime"> The duration left for the subscriptions free trial period - in ISO 8601 format (e.g. P3Y6M4DT12H30M5S). </param>
+        /// <param name="enablementOn"> Optional. If `pricingTier` is `Standard` then this property holds the date of the last time the `pricingTier` was set to `Standard`, when available (e.g 2023-03-01T12:42:42.1921106Z). </param>
+        /// <param name="enforce"> If set to "False", it allows the descendants of this scope to override the pricing configuration set on this scope (allows setting inherited="False"). If set to "True", it prevents overrides and forces this pricing configuration on all the descendants of this scope. This field is only available for subscription-level pricing. </param>
+        /// <param name="inherited"> "inherited" = "True" indicates that the current scope inherits its pricing configuration from its parent. The ID of the parent scope that provides the inherited configuration is displayed in the "inheritedFrom" field. On the other hand, "inherited" = "False" indicates that the current scope has its own pricing configuration explicitly set, and does not inherit from its parent. This field is read only and available only for resource-level pricing. </param>
+        /// <param name="inheritedFrom"> The id of the scope inherited from. "Null" if not inherited. This field is only available for resource-level pricing. </param>
+        /// <param name="resourcesCoverageStatus"> This field is available for subscription-level only, and reflects the coverage status of the resources under the subscription. Please note: The "pricingTier" field reflects the plan status of the subscription. However, since the plan status can also be defined at the resource level, there might be misalignment between the subscription's plan status and the resource status. This field helps indicate the coverage status of the resources. </param>
+        /// <param name="extensions"> Optional. List of extensions offered under a plan. </param>
+        /// <param name="isDeprecated"> Optional. True if the plan is deprecated. If there are replacing plans they will appear in `replacedBy` property. </param>
+        /// <param name="replacedBy"> Optional. List of plans that replace this plan. This property exists only if this plan is deprecated. </param>
+        /// <param name="securityOperatorResourceId"> Resource ID of the security operator associated with the pricing configuration. </param>
+        /// <param name="originatedFrom"> Indicates the origin of the most recent configuration change. </param>
+        /// <param name="managedBy"> Indicates who exclusively manages the pricing configuration. </param>
+        /// <returns> A new <see cref="Models.SecurityCenterPricingConfiguration"/> instance for mocking. </returns>
+        public static SecurityCenterPricingConfiguration SecurityCenterPricingConfiguration(SecurityCenterPricingTier pricingTier = default, string subPlan = default, TimeSpan? freeTrialRemainingTime = default, DateTimeOffset? enablementOn = default, SecurityPolicyEnforce? enforce = default, SecurityCenterPricingInheritance? inherited = default, string inheritedFrom = default, SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus = default, IEnumerable<SecurityConnectorExtension> extensions = default, bool? isDeprecated = default, IEnumerable<string> replacedBy = default, ResourceIdentifier securityOperatorResourceId = default, SecurityCenterPricingChangeOrigin? originatedFrom = default, string managedBy = default)
         {
-            return new PricingPropertiesReference(default);
+            extensions ??= new ChangeTrackingList<SecurityConnectorExtension>();
+            replacedBy ??= new ChangeTrackingList<string>();
+
+            return new SecurityCenterPricingConfiguration(
+                pricingTier,
+                subPlan,
+                freeTrialRemainingTime,
+                enablementOn,
+                enforce,
+                inherited,
+                inheritedFrom,
+                resourcesCoverageStatus,
+                (extensions ?? new ChangeTrackingList<SecurityConnectorExtension>()).ToList(),
+                isDeprecated,
+                (replacedBy ?? new ChangeTrackingList<string>()).ToList(),
+                securityOperatorResourceId,
+                originatedFrom,
+                managedBy,
+                default);
+        }
+
+        /// <summary> A plan's extension properties. </summary>
+        /// <param name="name"> The extension name. Supported values are: &lt;br&gt;&lt;br&gt;<b>AgentlessDiscoveryForKubernetes</b> - Provides zero footprint, API-based discovery of Kubernetes clusters, their configurations and deployments. The collected data is used to create a contextualized security graph for Kubernetes clusters, provide risk hunting capabilities, and visualize risks and threats to  Kubernetes environments and workloads.&lt;br&gt;Available for CloudPosture plan and Containers plan.&lt;br&gt;&lt;br&gt;<b>OnUploadMalwareScanning</b> - Limits the GB to be scanned per month for each storage account within the subscription. Once this limit reached on a given storage account, Blobs won't be scanned during current calendar month.&lt;br&gt;Available for StorageAccounts plan (DefenderForStorageV2 sub plans).&lt;br&gt;&lt;br&gt;<b>SensitiveDataDiscovery</b> - Sensitive data discovery identifies Blob storage container with sensitive data such as credentials, credit cards, and more, to help prioritize and investigate security events.&lt;br&gt;Available for StorageAccounts plan (DefenderForStorageV2 sub plan) and CloudPosture plan.&lt;br&gt;&lt;br&gt;<b>ContainerRegistriesVulnerabilityAssessments</b> - Provides vulnerability management for images stored in your container registries.&lt;br&gt;Available for CloudPosture plan and Containers plan.&lt;br&gt;&lt;br&gt;<b>MdeDesignatedSubscription</b> - Direct onboarding is a seamless integration between Defender for Endpoint and Defender for Cloud that doesn't require extra software deployment on your servers. The onboarded resources will be presented under a designated Azure Subscription you configure&lt;br&gt;Available for VirtualMachines plan (P1 and P2 sub plans).&lt;br&gt;&lt;br&gt;<b>AgentlessVmScanning</b> - Scans your machines for installed software, vulnerabilities, malware and secret scanning without relying on agents or impacting machine performance. Learn more here https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-agentless-data-collection.&lt;br&gt;Available for CloudPosture plan, VirtualMachines plan (P2 sub plan) and Containers plan.&lt;br&gt;&lt;br&gt;<b>EntraPermissionsManagement</b> - Permissions Management provides Cloud Infrastructure Entitlement Management (CIEM) capabilities that helps organizations to manage and control user access and entitlements in their cloud infrastructure - important attack vector for cloud environments.&lt;br&gt;Permissions Management analyzes all permissions and active usage, and suggests recommendations to reduce permissions to enforce the principle of least privilege. Learn more here https://learn.microsoft.com/en-us/azure/defender-for-cloud/permissions-management.&lt;br&gt;Available for CloudPosture plan. &lt;br&gt;&lt;br&gt;<b>FileIntegrityMonitoring</b> - File integrity monitoring (FIM), examines operating system files.&lt;br&gt;Windows registries, Linux system files, in real time, for changes that might indicate an attack.&lt;br&gt;Available for VirtualMachines plan (P2 sub plan). &lt;br&gt;&lt;br&gt;<b>ContainerSensor</b> - The sensor is based on IG and provides a rich threat detection suite for Kubernetes clusters, nodes, and workloads, powered by Microsoft leading threat intelligence, provides mapping to MITRE ATT&amp;CK framework.&lt;br&gt;Available for Containers plan. &lt;br&gt;&lt;br&gt;<b>AIPromptEvidence</b> - Exposes the prompts passed between the user and the AI model as alert evidence. This helps classify and triage the alerts with relevant user context. The prompt snippets will include only segments of the user prompt or model response that were deemed suspicious and relevant for security classifications. The prompt evidence will be available through Defender portal as part of each alert.&lt;br&gt;Available for AI plan. &lt;br&gt;&lt;br&gt;. </param>
+        /// <param name="isEnabled"> Indicates whether the extension is enabled. </param>
+        /// <param name="additionalExtensionProperties"> Property values associated with the extension. </param>
+        /// <param name="operationStatus"> Optional. A status describing the success/failure of the extension's enablement/disablement operation. </param>
+        /// <param name="securityOperatorResourceId"> Resource ID of the security operator associated with the extension. </param>
+        /// <returns> A new <see cref="Models.SecurityConnectorExtension"/> instance for mocking. </returns>
+        public static SecurityConnectorExtension SecurityConnectorExtension(string name = default, SecurityCenterExtensionIsEnabled isEnabled = default, IDictionary<string, BinaryData> additionalExtensionProperties = default, SecurityCenterOperationStatus operationStatus = default, ResourceIdentifier securityOperatorResourceId = default)
+        {
+            additionalExtensionProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new SecurityConnectorExtension(
+                name,
+                isEnabled,
+                additionalExtensionProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                operationStatus,
+                securityOperatorResourceId,
+                default);
+        }
+
+        /// <summary> A status describing the success/failure of the enablement/disablement operation. </summary>
+        /// <param name="code"> The operation status code. </param>
+        /// <param name="message"> Additional information regarding the success/failure of the operation. </param>
+        /// <returns> A new <see cref="Models.SecurityCenterOperationStatus"/> instance for mocking. </returns>
+        public static SecurityCenterOperationStatus SecurityCenterOperationStatus(string code = default, string message = default)
+        {
+            return new SecurityCenterOperationStatus(code, message, default);
         }
 
         /// <summary> Status of a pricing plan update operation. </summary>
@@ -1647,14 +1708,14 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="originatedFrom"> Indicates the origin of the most recent configuration change. </param>
         /// <param name="managedBy"> Indicates who exclusively manages the pricing configuration. </param>
         /// <returns> A new <see cref="SecurityCenter.SecurityCenterPricingData"/> instance for mocking. </returns>
-        public static SecurityCenterPricingData SecurityCenterPricingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityCenterPricingTier? pricingTier = default, string subPlan = default, TimeSpan? freeTrialRemainingTime = default, DateTimeOffset? enablementOn = default, SecurityPolicyEnforce? enforce = default, SecurityCenterPricingInheritance? inherited = default, string inheritedFrom = default, SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus = default, IEnumerable<SecurityConnectorExtension> extensions = default, bool? isDeprecated = default, IEnumerable<string> replacedBy = default, string securityOperatorResourceId = default, OriginatedFrom? originatedFrom = default, string managedBy = default)
+        public static SecurityCenterPricingData SecurityCenterPricingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SecurityCenterPricingTier? pricingTier = default, string subPlan = default, TimeSpan? freeTrialRemainingTime = default, DateTimeOffset? enablementOn = default, SecurityPolicyEnforce? enforce = default, SecurityCenterPricingInheritance? inherited = default, string inheritedFrom = default, SecurityCenterResourcesCoverageStatus? resourcesCoverageStatus = default, IEnumerable<SecurityConnectorExtension> extensions = default, bool? isDeprecated = default, IEnumerable<string> replacedBy = default, ResourceIdentifier securityOperatorResourceId = default, SecurityCenterPricingChangeOrigin? originatedFrom = default, string managedBy = default)
         {
             return new SecurityCenterPricingData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                pricingTier is null && subPlan is null && freeTrialRemainingTime is null && enablementOn is null && enforce is null && inherited is null && inheritedFrom is null && resourcesCoverageStatus is null && extensions is null && isDeprecated is null && replacedBy is null && securityOperatorResourceId is null && originatedFrom is null && managedBy is null ? default : new PricingProperties(
+                pricingTier is null && subPlan is null && freeTrialRemainingTime is null && enablementOn is null && enforce is null && inherited is null && inheritedFrom is null && resourcesCoverageStatus is null && extensions is null && isDeprecated is null && replacedBy is null && securityOperatorResourceId is null && originatedFrom is null && managedBy is null ? default : new SecurityCenterPricingConfiguration(
                     pricingTier.GetValueOrDefault(),
                     subPlan,
                     freeTrialRemainingTime,
@@ -1671,35 +1732,6 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     managedBy,
                     default),
                 default);
-        }
-
-        /// <summary> A plan's extension properties. </summary>
-        /// <param name="name"> The extension name. Supported values are: &lt;br&gt;&lt;br&gt;<b>AgentlessDiscoveryForKubernetes</b> - Provides zero footprint, API-based discovery of Kubernetes clusters, their configurations and deployments. The collected data is used to create a contextualized security graph for Kubernetes clusters, provide risk hunting capabilities, and visualize risks and threats to  Kubernetes environments and workloads.&lt;br&gt;Available for CloudPosture plan and Containers plan.&lt;br&gt;&lt;br&gt;<b>OnUploadMalwareScanning</b> - Limits the GB to be scanned per month for each storage account within the subscription. Once this limit reached on a given storage account, Blobs won't be scanned during current calendar month.&lt;br&gt;Available for StorageAccounts plan (DefenderForStorageV2 sub plans).&lt;br&gt;&lt;br&gt;<b>SensitiveDataDiscovery</b> - Sensitive data discovery identifies Blob storage container with sensitive data such as credentials, credit cards, and more, to help prioritize and investigate security events.&lt;br&gt;Available for StorageAccounts plan (DefenderForStorageV2 sub plan) and CloudPosture plan.&lt;br&gt;&lt;br&gt;<b>ContainerRegistriesVulnerabilityAssessments</b> - Provides vulnerability management for images stored in your container registries.&lt;br&gt;Available for CloudPosture plan and Containers plan.&lt;br&gt;&lt;br&gt;<b>MdeDesignatedSubscription</b> - Direct onboarding is a seamless integration between Defender for Endpoint and Defender for Cloud that doesn't require extra software deployment on your servers. The onboarded resources will be presented under a designated Azure Subscription you configure&lt;br&gt;Available for VirtualMachines plan (P1 and P2 sub plans).&lt;br&gt;&lt;br&gt;<b>AgentlessVmScanning</b> - Scans your machines for installed software, vulnerabilities, malware and secret scanning without relying on agents or impacting machine performance. Learn more here https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-agentless-data-collection.&lt;br&gt;Available for CloudPosture plan, VirtualMachines plan (P2 sub plan) and Containers plan.&lt;br&gt;&lt;br&gt;<b>EntraPermissionsManagement</b> - Permissions Management provides Cloud Infrastructure Entitlement Management (CIEM) capabilities that helps organizations to manage and control user access and entitlements in their cloud infrastructure - important attack vector for cloud environments.&lt;br&gt;Permissions Management analyzes all permissions and active usage, and suggests recommendations to reduce permissions to enforce the principle of least privilege. Learn more here https://learn.microsoft.com/en-us/azure/defender-for-cloud/permissions-management.&lt;br&gt;Available for CloudPosture plan. &lt;br&gt;&lt;br&gt;<b>FileIntegrityMonitoring</b> - File integrity monitoring (FIM), examines operating system files.&lt;br&gt;Windows registries, Linux system files, in real time, for changes that might indicate an attack.&lt;br&gt;Available for VirtualMachines plan (P2 sub plan). &lt;br&gt;&lt;br&gt;<b>ContainerSensor</b> - The sensor is based on IG and provides a rich threat detection suite for Kubernetes clusters, nodes, and workloads, powered by Microsoft leading threat intelligence, provides mapping to MITRE ATT&amp;CK framework.&lt;br&gt;Available for Containers plan. &lt;br&gt;&lt;br&gt;<b>AIPromptEvidence</b> - Exposes the prompts passed between the user and the AI model as alert evidence. This helps classify and triage the alerts with relevant user context. The prompt snippets will include only segments of the user prompt or model response that were deemed suspicious and relevant for security classifications. The prompt evidence will be available through Defender portal as part of each alert.&lt;br&gt;Available for AI plan. &lt;br&gt;&lt;br&gt;. </param>
-        /// <param name="isEnabled"> Indicates whether the extension is enabled. </param>
-        /// <param name="additionalExtensionProperties"> Property values associated with the extension. </param>
-        /// <param name="operationStatus"> Optional. A status describing the success/failure of the extension's enablement/disablement operation. </param>
-        /// <param name="securityOperatorResourceId"> Resource ID of the security operator associated with the extension. </param>
-        /// <returns> A new <see cref="Models.SecurityConnectorExtension"/> instance for mocking. </returns>
-        public static SecurityConnectorExtension SecurityConnectorExtension(string name = default, SecurityCenterExtensionIsEnabled isEnabled = default, IDictionary<string, BinaryData> additionalExtensionProperties = default, SecurityCenterOperationStatus operationStatus = default, string securityOperatorResourceId = default)
-        {
-            additionalExtensionProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
-
-            return new SecurityConnectorExtension(
-                name,
-                isEnabled,
-                additionalExtensionProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                operationStatus,
-                securityOperatorResourceId,
-                default);
-        }
-
-        /// <summary> A status describing the success/failure of the enablement/disablement operation. </summary>
-        /// <param name="code"> The operation status code. </param>
-        /// <param name="message"> Additional information regarding the success/failure of the operation. </param>
-        /// <returns> A new <see cref="Models.SecurityCenterOperationStatus"/> instance for mocking. </returns>
-        public static SecurityCenterOperationStatus SecurityCenterOperationStatus(string code = default, string message = default)
-        {
-            return new SecurityCenterOperationStatus(code, message, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1901,8 +1933,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="cloudRoleArn"> The cloud role ARN in AWS used by CloudWatch to transfer data into Kinesis. </param>
         /// <param name="kinesisToS3CloudRoleArn"> The cloud role ARN in AWS used by Kinesis to transfer data into S3. </param>
         /// <param name="installationMethod"> The installation method for the Defender for Containers agent. </param>
-        /// <param name="securityGatingEnabled"> Is security gating enabled. </param>
-        /// <param name="containerAntiMalwareEnabled"> Is defender anti-malware enabled. </param>
+        /// <param name="isSecurityGatingEnabled"> Is security gating enabled. </param>
+        /// <param name="isContainerAntiMalwareEnabled"> Is defender anti-malware enabled. </param>
         /// <param name="enableAuditLogsAutoProvisioning"> Is audit logs data collection enabled. </param>
         /// <param name="enableDefenderAgentAutoProvisioning"> Is Microsoft Defender for Cloud Kubernetes agent auto provisioning enabled. </param>
         /// <param name="enablePolicyAgentAutoProvisioning"> Is Policy Kubernetes agent auto provisioning enabled. </param>
@@ -1912,7 +1944,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="mdcContainersAgentlessDiscoveryK8S"> The Microsoft Defender container agentless discovery K8s configuration. </param>
         /// <param name="vmScanners"> The Microsoft Defender for Container K8s VM host scanning configuration. </param>
         /// <returns> A new <see cref="Models.DefenderForContainersAwsOffering"/> instance for mocking. </returns>
-        public static DefenderForContainersAwsOffering DefenderForContainersAwsOffering(string description = default, string kubernetesServiceCloudRoleArn = default, string kubernetesDataCollectionCloudRoleArn = default, string cloudRoleArn = default, string kinesisToS3CloudRoleArn = default, InstallationMethod? installationMethod = default, bool? securityGatingEnabled = default, bool? containerAntiMalwareEnabled = default, bool? enableAuditLogsAutoProvisioning = default, bool? enableDefenderAgentAutoProvisioning = default, bool? enablePolicyAgentAutoProvisioning = default, long? kubeAuditRetentionTime = default, string dataCollectionExternalId = default, DefenderForContainersAwsOfferingMdcContainersImageAssessment mdcContainersImageAssessment = default, DefenderForContainersAwsOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = default, DefenderForContainersAwsOfferingVmScanners vmScanners = default)
+        public static DefenderForContainersAwsOffering DefenderForContainersAwsOffering(string description = default, string kubernetesServiceCloudRoleArn = default, string kubernetesDataCollectionCloudRoleArn = default, string cloudRoleArn = default, string kinesisToS3CloudRoleArn = default, DefenderForContainersInstallationMethod? installationMethod = default, bool? isSecurityGatingEnabled = default, bool? isContainerAntiMalwareEnabled = default, bool? enableAuditLogsAutoProvisioning = default, bool? enableDefenderAgentAutoProvisioning = default, bool? enablePolicyAgentAutoProvisioning = default, long? kubeAuditRetentionTime = default, string dataCollectionExternalId = default, DefenderForContainersAwsOfferingMdcContainersImageAssessment mdcContainersImageAssessment = default, DefenderForContainersAwsOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = default, DefenderForContainersAwsOfferingVmScanners vmScanners = default)
         {
             return new DefenderForContainersAwsOffering(
                 OfferingType.DefenderForContainersAws,
@@ -1923,8 +1955,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 cloudRoleArn is null ? default : new DefenderForContainersAwsOfferingCloudWatchToKinesis(cloudRoleArn, default),
                 kinesisToS3CloudRoleArn is null ? default : new DefenderForContainersAwsOfferingKinesisToS3(kinesisToS3CloudRoleArn, default),
                 installationMethod,
-                securityGatingEnabled,
-                containerAntiMalwareEnabled,
+                isSecurityGatingEnabled,
+                isContainerAntiMalwareEnabled,
                 enableAuditLogsAutoProvisioning,
                 enableDefenderAgentAutoProvisioning,
                 enablePolicyAgentAutoProvisioning,
@@ -1938,11 +1970,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <summary> The Microsoft Defender container image assessment configuration. </summary>
         /// <param name="enabled"> Is Microsoft Defender container image assessment enabled. </param>
         /// <param name="cloudRoleArn"> The cloud role ARN in AWS for this feature. </param>
-        /// <param name="securityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
+        /// <param name="isSecurityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
         /// <returns> A new <see cref="Models.DefenderForContainersAwsOfferingMdcContainersImageAssessment"/> instance for mocking. </returns>
-        public static DefenderForContainersAwsOfferingMdcContainersImageAssessment DefenderForContainersAwsOfferingMdcContainersImageAssessment(bool? enabled = default, string cloudRoleArn = default, bool? securityFindingsEnabled = default)
+        public static DefenderForContainersAwsOfferingMdcContainersImageAssessment DefenderForContainersAwsOfferingMdcContainersImageAssessment(bool? enabled = default, string cloudRoleArn = default, bool? isSecurityFindingsEnabled = default)
         {
-            return new DefenderForContainersAwsOfferingMdcContainersImageAssessment(enabled, cloudRoleArn, securityFindingsEnabled, default);
+            return new DefenderForContainersAwsOfferingMdcContainersImageAssessment(enabled, cloudRoleArn, isSecurityFindingsEnabled, default);
         }
 
         /// <summary> The Microsoft Defender container agentless discovery K8s configuration. </summary>
@@ -2262,15 +2294,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="dataPipelineNativeCloudConnection"> The native cloud connection configuration. </param>
         /// <param name="enableAuditLogsAutoProvisioning"> Is audit logs data collection enabled. </param>
         /// <param name="installationMethod"> The installation method for the Defender for Containers agent. </param>
-        /// <param name="securityGatingEnabled"> Is security gating enabled. </param>
-        /// <param name="containerAntiMalwareEnabled"> Is defender anti-malware enabled. </param>
+        /// <param name="isSecurityGatingEnabled"> Is security gating enabled. </param>
+        /// <param name="isContainerAntiMalwareEnabled"> Is defender anti-malware enabled. </param>
         /// <param name="enableDefenderAgentAutoProvisioning"> Is Microsoft Defender for Cloud Kubernetes agent auto provisioning enabled. </param>
         /// <param name="enablePolicyAgentAutoProvisioning"> Is Policy Kubernetes agent auto provisioning enabled. </param>
         /// <param name="mdcContainersImageAssessment"> The Microsoft Defender Container image assessment configuration. </param>
         /// <param name="mdcContainersAgentlessDiscoveryK8S"> The Microsoft Defender Container agentless discovery configuration. </param>
         /// <param name="vmScanners"> The Microsoft Defender for Container K8s VM host scanning configuration. </param>
         /// <returns> A new <see cref="Models.DefenderForContainersGcpOffering"/> instance for mocking. </returns>
-        public static DefenderForContainersGcpOffering DefenderForContainersGcpOffering(string description = default, DefenderForContainersGcpOfferingNativeCloudConnection nativeCloudConnection = default, DefenderForContainersGcpOfferingDataPipelineNativeCloudConnection dataPipelineNativeCloudConnection = default, bool? enableAuditLogsAutoProvisioning = default, InstallationMethod? installationMethod = default, bool? securityGatingEnabled = default, bool? containerAntiMalwareEnabled = default, bool? enableDefenderAgentAutoProvisioning = default, bool? enablePolicyAgentAutoProvisioning = default, DefenderForContainersGcpOfferingMdcContainersImageAssessment mdcContainersImageAssessment = default, DefenderForContainersGcpOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = default, DefenderForContainersGcpOfferingVmScanners vmScanners = default)
+        public static DefenderForContainersGcpOffering DefenderForContainersGcpOffering(string description = default, DefenderForContainersGcpOfferingNativeCloudConnection nativeCloudConnection = default, DefenderForContainersGcpOfferingDataPipelineNativeCloudConnection dataPipelineNativeCloudConnection = default, bool? enableAuditLogsAutoProvisioning = default, DefenderForContainersInstallationMethod? installationMethod = default, bool? isSecurityGatingEnabled = default, bool? isContainerAntiMalwareEnabled = default, bool? enableDefenderAgentAutoProvisioning = default, bool? enablePolicyAgentAutoProvisioning = default, DefenderForContainersGcpOfferingMdcContainersImageAssessment mdcContainersImageAssessment = default, DefenderForContainersGcpOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = default, DefenderForContainersGcpOfferingVmScanners vmScanners = default)
         {
             return new DefenderForContainersGcpOffering(
                 OfferingType.DefenderForContainersGcp,
@@ -2280,8 +2312,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 dataPipelineNativeCloudConnection,
                 enableAuditLogsAutoProvisioning,
                 installationMethod,
-                securityGatingEnabled,
-                containerAntiMalwareEnabled,
+                isSecurityGatingEnabled,
+                isContainerAntiMalwareEnabled,
                 enableDefenderAgentAutoProvisioning,
                 enablePolicyAgentAutoProvisioning,
                 mdcContainersImageAssessment,
@@ -2311,11 +2343,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="enabled"> Is Microsoft Defender container image assessment enabled. </param>
         /// <param name="workloadIdentityProviderId"> The workload identity provider id in GCP for this feature. </param>
         /// <param name="serviceAccountEmailAddress"> The service account email address in GCP for this feature. </param>
-        /// <param name="securityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
+        /// <param name="isSecurityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
         /// <returns> A new <see cref="Models.DefenderForContainersGcpOfferingMdcContainersImageAssessment"/> instance for mocking. </returns>
-        public static DefenderForContainersGcpOfferingMdcContainersImageAssessment DefenderForContainersGcpOfferingMdcContainersImageAssessment(bool? enabled = default, string workloadIdentityProviderId = default, string serviceAccountEmailAddress = default, bool? securityFindingsEnabled = default)
+        public static DefenderForContainersGcpOfferingMdcContainersImageAssessment DefenderForContainersGcpOfferingMdcContainersImageAssessment(bool? enabled = default, string workloadIdentityProviderId = default, string serviceAccountEmailAddress = default, bool? isSecurityFindingsEnabled = default)
         {
-            return new DefenderForContainersGcpOfferingMdcContainersImageAssessment(enabled, workloadIdentityProviderId, serviceAccountEmailAddress, securityFindingsEnabled, default);
+            return new DefenderForContainersGcpOfferingMdcContainersImageAssessment(enabled, workloadIdentityProviderId, serviceAccountEmailAddress, isSecurityFindingsEnabled, default);
         }
 
         /// <summary> The Microsoft Defender Container agentless discovery configuration. </summary>
@@ -2360,10 +2392,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="ciem"> Defenders CSPM Permissions Management offering configurations. </param>
         /// <param name="mdcContainersImageAssessment"> The Microsoft Defender container image assessment configuration. </param>
         /// <param name="mdcContainersAgentlessDiscoveryK8S"> The Microsoft Defender container agentless discovery K8s configuration. </param>
-        /// <param name="serverlessContainersEnabled"> Is serverless containers scanning enabled. </param>
+        /// <param name="isServerlessContainersEnabled"> Is serverless containers scanning enabled. </param>
         /// <param name="agentlessServerlessPosture"> The Microsoft Defender agentless serverless posture configuration. </param>
         /// <returns> A new <see cref="Models.DefenderCspmAwsOffering"/> instance for mocking. </returns>
-        public static DefenderCspmAwsOffering DefenderCspmAwsOffering(string description = default, DefenderCspmAwsOfferingVmScanners vmScanners = default, DefenderCspmAwsOfferingDataSensitivityDiscovery dataSensitivityDiscovery = default, DefenderCspmAwsOfferingDatabasesDspm databasesDspm = default, DefenderCspmAwsOfferingCiem ciem = default, DefenderCspmAwsOfferingMdcContainersImageAssessment mdcContainersImageAssessment = default, DefenderCspmAwsOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = default, bool? serverlessContainersEnabled = default, DefenderCspmAwsOfferingAgentlessServerlessPosture agentlessServerlessPosture = default)
+        public static DefenderCspmAwsOffering DefenderCspmAwsOffering(string description = default, DefenderCspmAwsOfferingVmScanners vmScanners = default, DefenderCspmAwsOfferingDataSensitivityDiscovery dataSensitivityDiscovery = default, DefenderCspmAwsOfferingDatabasesDspm databasesDspm = default, DefenderCspmAwsOfferingCiem ciem = default, DefenderCspmAwsOfferingMdcContainersImageAssessment mdcContainersImageAssessment = default, DefenderCspmAwsOfferingMdcContainersAgentlessDiscoveryK8S mdcContainersAgentlessDiscoveryK8S = default, bool? isServerlessContainersEnabled = default, DefenderCspmAwsOfferingAgentlessServerlessPosture agentlessServerlessPosture = default)
         {
             return new DefenderCspmAwsOffering(
                 OfferingType.DefenderCspmAws,
@@ -2375,7 +2407,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 ciem,
                 mdcContainersImageAssessment,
                 mdcContainersAgentlessDiscoveryK8S,
-                serverlessContainersEnabled is null ? default : new DefenderCspmAwsOfferingServerlessContainers(serverlessContainersEnabled, default),
+                isServerlessContainersEnabled is null ? default : new DefenderCspmAwsOfferingServerlessContainers(isServerlessContainersEnabled, default),
                 agentlessServerlessPosture);
         }
 
@@ -2455,11 +2487,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <summary> The Microsoft Defender container image assessment configuration. </summary>
         /// <param name="enabled"> Is Microsoft Defender container image assessment enabled. </param>
         /// <param name="cloudRoleArn"> The cloud role ARN in AWS for this feature. </param>
-        /// <param name="securityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
+        /// <param name="isSecurityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
         /// <returns> A new <see cref="Models.DefenderCspmAwsOfferingMdcContainersImageAssessment"/> instance for mocking. </returns>
-        public static DefenderCspmAwsOfferingMdcContainersImageAssessment DefenderCspmAwsOfferingMdcContainersImageAssessment(bool? enabled = default, string cloudRoleArn = default, bool? securityFindingsEnabled = default)
+        public static DefenderCspmAwsOfferingMdcContainersImageAssessment DefenderCspmAwsOfferingMdcContainersImageAssessment(bool? enabled = default, string cloudRoleArn = default, bool? isSecurityFindingsEnabled = default)
         {
-            return new DefenderCspmAwsOfferingMdcContainersImageAssessment(enabled, cloudRoleArn, securityFindingsEnabled, default);
+            return new DefenderCspmAwsOfferingMdcContainersImageAssessment(enabled, cloudRoleArn, isSecurityFindingsEnabled, default);
         }
 
         /// <summary> The Microsoft Defender container agentless discovery K8s configuration. </summary>
@@ -2472,12 +2504,12 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> The Microsoft Defender agentless serverless posture configuration. </summary>
-        /// <param name="enabled"> Is agentless serverless posture enabled. </param>
+        /// <param name="isEnabled"> Is agentless serverless posture enabled. </param>
         /// <param name="cloudRoleArn"> The cloud role ARN in AWS for this feature. </param>
         /// <returns> A new <see cref="Models.DefenderCspmAwsOfferingAgentlessServerlessPosture"/> instance for mocking. </returns>
-        public static DefenderCspmAwsOfferingAgentlessServerlessPosture DefenderCspmAwsOfferingAgentlessServerlessPosture(bool? enabled = default, string cloudRoleArn = default)
+        public static DefenderCspmAwsOfferingAgentlessServerlessPosture DefenderCspmAwsOfferingAgentlessServerlessPosture(bool? isEnabled = default, string cloudRoleArn = default)
         {
-            return new DefenderCspmAwsOfferingAgentlessServerlessPosture(enabled, cloudRoleArn, default);
+            return new DefenderCspmAwsOfferingAgentlessServerlessPosture(isEnabled, cloudRoleArn, default);
         }
 
         /// <summary> The CSPM P1 for GCP offering. </summary>
@@ -2579,11 +2611,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="enabled"> Is Microsoft Defender container image assessment enabled. </param>
         /// <param name="workloadIdentityProviderId"> The workload identity provider id in GCP for this feature. </param>
         /// <param name="serviceAccountEmailAddress"> The service account email address in GCP for this feature. </param>
-        /// <param name="securityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
+        /// <param name="isSecurityFindingsEnabled"> Is security findings enabled for container image assessment. </param>
         /// <returns> A new <see cref="Models.DefenderCspmGcpOfferingMdcContainersImageAssessment"/> instance for mocking. </returns>
-        public static DefenderCspmGcpOfferingMdcContainersImageAssessment DefenderCspmGcpOfferingMdcContainersImageAssessment(bool? enabled = default, string workloadIdentityProviderId = default, string serviceAccountEmailAddress = default, bool? securityFindingsEnabled = default)
+        public static DefenderCspmGcpOfferingMdcContainersImageAssessment DefenderCspmGcpOfferingMdcContainersImageAssessment(bool? enabled = default, string workloadIdentityProviderId = default, string serviceAccountEmailAddress = default, bool? isSecurityFindingsEnabled = default)
         {
-            return new DefenderCspmGcpOfferingMdcContainersImageAssessment(enabled, workloadIdentityProviderId, serviceAccountEmailAddress, securityFindingsEnabled, default);
+            return new DefenderCspmGcpOfferingMdcContainersImageAssessment(enabled, workloadIdentityProviderId, serviceAccountEmailAddress, isSecurityFindingsEnabled, default);
         }
 
         /// <summary> The Microsoft Defender Container agentless discovery configuration. </summary>
@@ -4460,7 +4492,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="isOverrideSubscriptionLevelSettings"> Indicates whether the settings defined for this storage account should override the settings defined for the subscription. </param>
         /// <param name="managedBy"> Indicates whether this resource's Defender for Storage settings are managed by a higher MDC enforcement scope and which component is managing them. When set to a value other than 'None', the resource-level settings become read-only and can only be modified by the managing component. Possible values: 'None' (not managed), 'MicrosoftDefenderXDR' (managed by Microsoft Defender XDR), 'SubscriptionSettingsEnforcer' (managed by subscription-level settings enforcer). </param>
         /// <returns> A new <see cref="Models.DefenderForStorageSettingProperties"/> instance for mocking. </returns>
-        public static DefenderForStorageSettingProperties DefenderForStorageSettingProperties(bool? isEnabled = default, MalwareScanningProperties malwareScanning = default, SensitiveDataDiscoveryProperties sensitiveDataDiscovery = default, bool? isOverrideSubscriptionLevelSettings = default, ManagedByType? managedBy = default)
+        public static DefenderForStorageSettingProperties DefenderForStorageSettingProperties(bool? isEnabled = default, MalwareScanningProperties malwareScanning = default, SensitiveDataDiscoveryProperties sensitiveDataDiscovery = default, bool? isOverrideSubscriptionLevelSettings = default, DefenderForStorageManagedByType? managedBy = default)
         {
             return new DefenderForStorageSettingProperties(
                 isEnabled,
@@ -4613,11 +4645,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 default);
         }
 
-        /// <param name="startMalwareScanRequestFilters"> Optional filters to scope the malware scan to specific blobs or files. </param>
-        /// <returns> A new <see cref="Models.StartMalwareScanRequest"/> instance for mocking. </returns>
-        public static StartMalwareScanRequest StartMalwareScanRequest(MalwareScanFilters startMalwareScanRequestFilters = default)
+        /// <param name="filters"> Optional filters to scope the malware scan to specific blobs or files. </param>
+        /// <returns> A new <see cref="Models.StartMalwareScanContent"/> instance for mocking. </returns>
+        public static StartMalwareScanContent StartMalwareScanContent(MalwareScanFilters filters = default)
         {
-            return new StartMalwareScanRequest(startMalwareScanRequestFilters is null ? default : new StartMalwareScanRequestProperties(startMalwareScanRequestFilters, default), default);
+            return new StartMalwareScanContent(filters is null ? default : new FiltersProperties(filters, default), default);
         }
 
         /// <summary> Filters to scope the malware scan. </summary>
@@ -4633,7 +4665,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="container"> Optional filter for the blob container to scan. If not provided, the blob filter will apply across all containers. </param>
         /// <param name="blob"> Optional filter for specific blob(s). If container is specified, this filters blobs within that container. If container is not specified, this filters blobs across all containers. </param>
         /// <returns> A new <see cref="Models.BlobScanFilter"/> instance for mocking. </returns>
-        public static BlobScanFilter BlobScanFilter(MatchFilter container = default, MatchFilter blob = default)
+        public static BlobScanFilter BlobScanFilter(MalwareScanMatchFilter container = default, MalwareScanMatchFilter blob = default)
         {
             return new BlobScanFilter(container, blob, default);
         }
@@ -4641,17 +4673,17 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <summary> Filter with value and matching strategy. </summary>
         /// <param name="value"> The value to match against. </param>
         /// <param name="match"> The matching strategy for the filter. </param>
-        /// <returns> A new <see cref="Models.MatchFilter"/> instance for mocking. </returns>
-        public static MatchFilter MatchFilter(string value = default, MatchType match = default)
+        /// <returns> A new <see cref="Models.MalwareScanMatchFilter"/> instance for mocking. </returns>
+        public static MalwareScanMatchFilter MalwareScanMatchFilter(string value = default, MalwareScanMatchType match = default)
         {
-            return new MatchFilter(value, match, default);
+            return new MalwareScanMatchFilter(value, match, default);
         }
 
         /// <summary> Filter for file scanning. At least one of 'share' or 'file' must be specified; a request with neither is rejected by the service. If only share is provided, all files in that share are scanned. If only file is provided, files matching the filter across all shares are scanned. </summary>
         /// <param name="share"> Optional filter for the file share to scan. If not provided, the file filter will apply across all shares. </param>
         /// <param name="file"> Optional filter for specific file(s). If share is specified, this filters files within that share. If share is not specified, this filters files across all shares. </param>
         /// <returns> A new <see cref="Models.FileScanFilter"/> instance for mocking. </returns>
-        public static FileScanFilter FileScanFilter(MatchFilter share = default, MatchFilter @file = default)
+        public static FileScanFilter FileScanFilter(MalwareScanMatchFilter share = default, MalwareScanMatchFilter @file = default)
         {
             return new FileScanFilter(share, @file, default);
         }

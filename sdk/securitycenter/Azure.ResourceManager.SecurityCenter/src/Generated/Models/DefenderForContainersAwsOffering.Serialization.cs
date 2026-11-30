@@ -100,15 +100,15 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 writer.WritePropertyName("installationMethod"u8);
                 writer.WriteStringValue(InstallationMethod.Value.ToString());
             }
-            if (Optional.IsDefined(SecurityGatingEnabled))
+            if (Optional.IsDefined(IsSecurityGatingEnabled))
             {
                 writer.WritePropertyName("securityGatingEnabled"u8);
-                writer.WriteBooleanValue(SecurityGatingEnabled.Value);
+                writer.WriteBooleanValue(IsSecurityGatingEnabled.Value);
             }
-            if (Optional.IsDefined(ContainerAntiMalwareEnabled))
+            if (Optional.IsDefined(IsContainerAntiMalwareEnabled))
             {
                 writer.WritePropertyName("containerAntiMalwareEnabled"u8);
-                writer.WriteBooleanValue(ContainerAntiMalwareEnabled.Value);
+                writer.WriteBooleanValue(IsContainerAntiMalwareEnabled.Value);
             }
             if (Optional.IsDefined(EnableAuditLogsAutoProvisioning))
             {
@@ -184,9 +184,9 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             DefenderForContainersAwsOfferingKubernetesDataCollection kubernetesDataCollection = default;
             DefenderForContainersAwsOfferingCloudWatchToKinesis cloudWatchToKinesis = default;
             DefenderForContainersAwsOfferingKinesisToS3 kinesisToS3 = default;
-            InstallationMethod? installationMethod = default;
-            bool? securityGatingEnabled = default;
-            bool? containerAntiMalwareEnabled = default;
+            DefenderForContainersInstallationMethod? installationMethod = default;
+            bool? isSecurityGatingEnabled = default;
+            bool? isContainerAntiMalwareEnabled = default;
             bool? enableAuditLogsAutoProvisioning = default;
             bool? enableDefenderAgentAutoProvisioning = default;
             bool? enablePolicyAgentAutoProvisioning = default;
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    installationMethod = new InstallationMethod(prop.Value.GetString());
+                    installationMethod = new DefenderForContainersInstallationMethod(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("securityGatingEnabled"u8))
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    securityGatingEnabled = prop.Value.GetBoolean();
+                    isSecurityGatingEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("containerAntiMalwareEnabled"u8))
@@ -267,7 +267,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    containerAntiMalwareEnabled = prop.Value.GetBoolean();
+                    isContainerAntiMalwareEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("enableAuditLogsAutoProvisioning"u8))
@@ -352,8 +352,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 cloudWatchToKinesis,
                 kinesisToS3,
                 installationMethod,
-                securityGatingEnabled,
-                containerAntiMalwareEnabled,
+                isSecurityGatingEnabled,
+                isContainerAntiMalwareEnabled,
                 enableAuditLogsAutoProvisioning,
                 enableDefenderAgentAutoProvisioning,
                 enablePolicyAgentAutoProvisioning,

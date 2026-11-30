@@ -31,25 +31,25 @@ namespace Azure.ResourceManager.SecurityCenter
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Pricing batch properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PricingBatchData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PricingBatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal PricingBatchData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, PlanConfigurationsProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Pricing batch properties. </summary>
-        internal PricingBatchProperties Properties { get; set; }
+        internal PlanConfigurationsProperties Properties { get; set; }
 
         /// <summary> Pricing plan configurations represented by this resource. </summary>
-        public IList<PricingBatchPlanItem> PricingBatchPlansConfigurations
+        public IList<PricingBatchPlanItem> PlanConfigurations
         {
             get
             {
                 if (Properties is null)
                 {
-                    Properties = new PricingBatchProperties();
+                    Properties = new PlanConfigurationsProperties();
                 }
-                return Properties.PlansConfigurations;
+                return Properties.PlanConfigurations;
             }
         }
     }

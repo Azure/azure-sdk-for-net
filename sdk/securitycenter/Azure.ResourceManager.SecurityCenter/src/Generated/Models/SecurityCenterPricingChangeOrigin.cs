@@ -12,16 +12,16 @@ using Azure.ResourceManager.SecurityCenter;
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> Indicates the origin of the most recent pricing configuration change. </summary>
-    public readonly partial struct OriginatedFrom : IEquatable<OriginatedFrom>
+    public readonly partial struct SecurityCenterPricingChangeOrigin : IEquatable<SecurityCenterPricingChangeOrigin>
     {
         private readonly string _value;
         /// <summary> Indicates that the configuration change originated from Microsoft 365. </summary>
         private const string M365Value = "M365";
 
-        /// <summary> Initializes a new instance of <see cref="OriginatedFrom"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SecurityCenterPricingChangeOrigin"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public OriginatedFrom(string value)
+        public SecurityCenterPricingChangeOrigin(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -29,32 +29,32 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> Indicates that the configuration change originated from Microsoft 365. </summary>
-        public static OriginatedFrom M365 { get; } = new OriginatedFrom(M365Value);
+        public static SecurityCenterPricingChangeOrigin M365 { get; } = new SecurityCenterPricingChangeOrigin(M365Value);
 
-        /// <summary> Determines if two <see cref="OriginatedFrom"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="SecurityCenterPricingChangeOrigin"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(OriginatedFrom left, OriginatedFrom right) => left.Equals(right);
+        public static bool operator ==(SecurityCenterPricingChangeOrigin left, SecurityCenterPricingChangeOrigin right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="OriginatedFrom"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="SecurityCenterPricingChangeOrigin"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(OriginatedFrom left, OriginatedFrom right) => !left.Equals(right);
+        public static bool operator !=(SecurityCenterPricingChangeOrigin left, SecurityCenterPricingChangeOrigin right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="OriginatedFrom"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SecurityCenterPricingChangeOrigin"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OriginatedFrom(string value) => new OriginatedFrom(value);
+        public static implicit operator SecurityCenterPricingChangeOrigin(string value) => new SecurityCenterPricingChangeOrigin(value);
 
-        /// <summary> Converts a string to a <see cref="OriginatedFrom"/>. </summary>
+        /// <summary> Converts a string to a <see cref="SecurityCenterPricingChangeOrigin"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OriginatedFrom?(string value) => value == null ? null : new OriginatedFrom(value);
+        public static implicit operator SecurityCenterPricingChangeOrigin?(string value) => value == null ? null : new SecurityCenterPricingChangeOrigin(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is OriginatedFrom other && Equals(other);
+        public override bool Equals(object obj) => obj is SecurityCenterPricingChangeOrigin other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(OriginatedFrom other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(SecurityCenterPricingChangeOrigin other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

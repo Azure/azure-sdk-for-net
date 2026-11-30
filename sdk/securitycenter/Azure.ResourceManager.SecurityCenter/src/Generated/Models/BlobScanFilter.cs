@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="container"> Optional filter for the blob container to scan. If not provided, the blob filter will apply across all containers. </param>
         /// <param name="blob"> Optional filter for specific blob(s). If container is specified, this filters blobs within that container. If container is not specified, this filters blobs across all containers. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BlobScanFilter(MatchFilter container, MatchFilter blob, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BlobScanFilter(MalwareScanMatchFilter container, MalwareScanMatchFilter blob, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Container = container;
             Blob = blob;
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> Optional filter for the blob container to scan. If not provided, the blob filter will apply across all containers. </summary>
-        public MatchFilter Container { get; set; }
+        public MalwareScanMatchFilter Container { get; set; }
 
         /// <summary> Optional filter for specific blob(s). If container is specified, this filters blobs within that container. If container is not specified, this filters blobs across all containers. </summary>
-        public MatchFilter Blob { get; set; }
+        public MalwareScanMatchFilter Blob { get; set; }
     }
 }

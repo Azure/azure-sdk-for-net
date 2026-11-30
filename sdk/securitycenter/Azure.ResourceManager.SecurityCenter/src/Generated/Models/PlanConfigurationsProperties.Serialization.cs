@@ -13,52 +13,57 @@ using Azure.ResourceManager.SecurityCenter;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
-    /// <summary> Properties for the malware scan request. </summary>
-    internal partial class StartMalwareScanRequestProperties : IJsonModel<StartMalwareScanRequestProperties>
+    /// <summary> Properties for a pricing batch resource. </summary>
+    internal partial class PlanConfigurationsProperties : IJsonModel<PlanConfigurationsProperties>
     {
+        /// <summary> Initializes a new instance of <see cref="PlanConfigurationsProperties"/> for deserialization. </summary>
+        internal PlanConfigurationsProperties()
+        {
+        }
+
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual StartMalwareScanRequestProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PlanConfigurationsProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StartMalwareScanRequestProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlanConfigurationsProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeStartMalwareScanRequestProperties(document.RootElement, options);
+                        return DeserializePlanConfigurationsProperties(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(StartMalwareScanRequestProperties)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanConfigurationsProperties)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StartMalwareScanRequestProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlanConfigurationsProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerSecurityCenterContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(StartMalwareScanRequestProperties)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlanConfigurationsProperties)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<StartMalwareScanRequestProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PlanConfigurationsProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StartMalwareScanRequestProperties IPersistableModel<StartMalwareScanRequestProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PlanConfigurationsProperties IPersistableModel<PlanConfigurationsProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<StartMalwareScanRequestProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PlanConfigurationsProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<StartMalwareScanRequestProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PlanConfigurationsProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,16 +74,18 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StartMalwareScanRequestProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlanConfigurationsProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(StartMalwareScanRequestProperties)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanConfigurationsProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Filters))
+            writer.WritePropertyName("plansConfigurations"u8);
+            writer.WriteStartArray();
+            foreach (PricingBatchPlanItem item in PlanConfigurations)
             {
-                writer.WritePropertyName("filters"u8);
-                writer.WriteObjectValue(Filters, options);
+                writer.WriteObjectValue(item, options);
             }
+            writer.WriteEndArray();
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -98,40 +105,41 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StartMalwareScanRequestProperties IJsonModel<StartMalwareScanRequestProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PlanConfigurationsProperties IJsonModel<PlanConfigurationsProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual StartMalwareScanRequestProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PlanConfigurationsProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<StartMalwareScanRequestProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlanConfigurationsProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(StartMalwareScanRequestProperties)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PlanConfigurationsProperties)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeStartMalwareScanRequestProperties(document.RootElement, options);
+            return DeserializePlanConfigurationsProperties(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static StartMalwareScanRequestProperties DeserializeStartMalwareScanRequestProperties(JsonElement element, ModelReaderWriterOptions options)
+        internal static PlanConfigurationsProperties DeserializePlanConfigurationsProperties(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            MalwareScanFilters filters = default;
+            IList<PricingBatchPlanItem> planConfigurations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("filters"u8))
+                if (prop.NameEquals("plansConfigurations"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    List<PricingBatchPlanItem> array = new List<PricingBatchPlanItem>();
+                    foreach (var item in prop.Value.EnumerateArray())
                     {
-                        continue;
+                        array.Add(PricingBatchPlanItem.DeserializePricingBatchPlanItem(item, options));
                     }
-                    filters = MalwareScanFilters.DeserializeMalwareScanFilters(prop.Value, options);
+                    planConfigurations = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +147,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new StartMalwareScanRequestProperties(filters, additionalBinaryDataProperties);
+            return new PlanConfigurationsProperties(planConfigurations ?? new ChangeTrackingList<PricingBatchPlanItem>(), additionalBinaryDataProperties);
         }
     }
 }

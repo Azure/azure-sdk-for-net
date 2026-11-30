@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             {
                 return null;
             }
-            MatchFilter container = default;
-            MatchFilter blob = default;
+            MalwareScanMatchFilter container = default;
+            MalwareScanMatchFilter blob = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    container = MatchFilter.DeserializeMatchFilter(prop.Value, options);
+                    container = MalwareScanMatchFilter.DeserializeMalwareScanMatchFilter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("blob"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                     {
                         continue;
                     }
-                    blob = MatchFilter.DeserializeMatchFilter(prop.Value, options);
+                    blob = MalwareScanMatchFilter.DeserializeMalwareScanMatchFilter(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

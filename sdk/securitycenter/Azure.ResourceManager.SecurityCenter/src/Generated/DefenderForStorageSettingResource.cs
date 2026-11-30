@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.SecurityCenter
         /// </summary>
         /// <param name="content"> Optional request body to filter which blobs and files to scan. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<MalwareScanResource>> StartMalwareScanAsync(StartMalwareScanRequest content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MalwareScanResource>> StartMalwareScanAsync(StartMalwareScanContent content = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _defenderForStorageClientDiagnostics.CreateScope("DefenderForStorageSettingResource.StartMalwareScan");
             scope.Start();
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.SecurityCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _defenderForStorageRestClient.CreateStartMalwareScanRequest(Id.Parent.ToString(), Id.Name, StartMalwareScanRequest.ToRequestContent(content), context);
+                HttpMessage message = _defenderForStorageRestClient.CreateStartMalwareScanRequest(Id.Parent.ToString(), Id.Name, StartMalwareScanContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<MalwareScanData> response = Response.FromValue(MalwareScanData.FromResponse(result), result);
                 if (response.Value == null)
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.SecurityCenter
         /// </summary>
         /// <param name="content"> Optional request body to filter which blobs and files to scan. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<MalwareScanResource> StartMalwareScan(StartMalwareScanRequest content = default, CancellationToken cancellationToken = default)
+        public virtual Response<MalwareScanResource> StartMalwareScan(StartMalwareScanContent content = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _defenderForStorageClientDiagnostics.CreateScope("DefenderForStorageSettingResource.StartMalwareScan");
             scope.Start();
@@ -268,7 +268,7 @@ namespace Azure.ResourceManager.SecurityCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _defenderForStorageRestClient.CreateStartMalwareScanRequest(Id.Parent.ToString(), Id.Name, StartMalwareScanRequest.ToRequestContent(content), context);
+                HttpMessage message = _defenderForStorageRestClient.CreateStartMalwareScanRequest(Id.Parent.ToString(), Id.Name, StartMalwareScanContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<MalwareScanData> response = Response.FromValue(MalwareScanData.FromResponse(result), result);
                 if (response.Value == null)

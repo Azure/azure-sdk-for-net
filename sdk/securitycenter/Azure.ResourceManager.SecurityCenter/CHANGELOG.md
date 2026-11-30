@@ -4,11 +4,27 @@
 
 ### Features Added
 
+- Added batch-pricing operations with per-plan pricing configurations and operation results.
+- Added filtered on-demand malware scans for blobs and files, malware-scan resources, and scanner resource identifiers.
+- Added AWS and GCP container installation methods, security gating, anti-malware protection, image security findings, and expanded permissions-management and audit-log configurations.
+- Added AWS serverless-container and agentless-serverless posture configuration.
+- Added pricing security-operator identifiers and change-origin metadata, and Defender for Storage management metadata.
+
 ### Breaking Changes
+
+- Renamed the preview `PrivateLinkResource`, its collection, and its patch model to `SecurityCenterPrivateLinkResource`, `SecurityCenterPrivateLinkResourceCollection`, and `SecurityCenterPrivateLinkResourcePatch`.
+- Changed the setting-name parameters on `DefenderForStorageSettingCollection` and `DefenderForStorageSettingResource.CreateResourceIdentifier` from `SettingName` to `string`.
+- Replaced the preview `MalwareScan` response model with `MalwareScanData` and `MalwareScanResource`. Use the `GetMalwareScans()` collection and `MalwareScanResource` operations to retrieve or cancel scans. `StartMalwareScan` and `StartMalwareScanAsync` now accept optional `StartMalwareScanContent` before the cancellation token; pass the token by name when omitting the content.
+- Changed `MalwareScanProperties.ScanStatus` to `MalwareScanStatus?`, and replaced the string `ScanStartTime` and `ScanEndTime` properties with `DateTimeOffset?` properties `ScanStartsOn` and `ScanEndsOn`.
+- Changed `OnUploadFilters.ExcludeBlobsLargerThan` from `BinaryData` to `long?`.
+- Replaced `DefenderCspmAwsOfferingCiem.CiemDiscoveryCloudRoleArn` with `LogCollectionOidcCloudRoleArn` and `CloudTrailAuditLogIngestion`.
+- Updated preview model-factory signatures for the new pricing, storage-scanning, and AWS/GCP configuration fields. Existing custom compatibility overloads are retained.
 
 ### Bugs Fixed
 
 ### Other Changes
+
+- Updated pricing and batch-pricing APIs to `2026-07-01`, Defender for Storage APIs to `2026-09-01`, and security-connector APIs to `2026-08-01-preview`.
 
 ## 1.2.0-beta.8 (2026-06-30)
 

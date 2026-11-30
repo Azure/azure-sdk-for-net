@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.SecurityCenter
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            PricingBatchProperties properties = default;
+            PlanConfigurationsProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.SecurityCenter
                     {
                         continue;
                     }
-                    properties = PricingBatchProperties.DeserializePricingBatchProperties(prop.Value, options);
+                    properties = PlanConfigurationsProperties.DeserializePlanConfigurationsProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

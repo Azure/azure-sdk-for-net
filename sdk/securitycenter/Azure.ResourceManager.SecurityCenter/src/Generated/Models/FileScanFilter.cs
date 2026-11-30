@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         /// <param name="share"> Optional filter for the file share to scan. If not provided, the file filter will apply across all shares. </param>
         /// <param name="file"> Optional filter for specific file(s). If share is specified, this filters files within that share. If share is not specified, this filters files across all shares. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FileScanFilter(MatchFilter share, MatchFilter @file, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FileScanFilter(MalwareScanMatchFilter share, MalwareScanMatchFilter @file, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Share = share;
             File = @file;
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> Optional filter for the file share to scan. If not provided, the file filter will apply across all shares. </summary>
-        public MatchFilter Share { get; set; }
+        public MalwareScanMatchFilter Share { get; set; }
 
         /// <summary> Optional filter for specific file(s). If share is specified, this filters files within that share. If share is not specified, this filters files across all shares. </summary>
-        public MatchFilter File { get; set; }
+        public MalwareScanMatchFilter File { get; set; }
     }
 }

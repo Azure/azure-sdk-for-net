@@ -67,11 +67,11 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public DefenderCspmAwsOfferingAgentlessServerlessPosture AgentlessServerlessPosture { get; set; }
 
         /// <summary> Is serverless containers scanning enabled. </summary>
-        public bool? ServerlessContainersEnabled
+        public bool? IsServerlessContainersEnabled
         {
             get
             {
-                return ServerlessContainers is null ? default : ServerlessContainers.Enabled;
+                return ServerlessContainers is null ? default : ServerlessContainers.IsServerlessContainersEnabled;
             }
             set
             {
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
                 {
                     ServerlessContainers = new DefenderCspmAwsOfferingServerlessContainers();
                 }
-                ServerlessContainers.Enabled = value;
+                ServerlessContainers.IsServerlessContainersEnabled = value;
             }
         }
     }
