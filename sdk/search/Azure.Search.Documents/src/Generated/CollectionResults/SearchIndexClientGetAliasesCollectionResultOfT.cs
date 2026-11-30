@@ -46,7 +46,7 @@ namespace Azure.Search.Documents.Indexes
         /// <returns> The pages of SearchIndexClientGetAliasesCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<SearchAlias>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -70,7 +70,8 @@ namespace Azure.Search.Documents.Indexes
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetAliasesRequest(nextLink, _search, _pageSize, _searchType, _context) : _client.CreateGetAliasesRequest(_search, _pageSize, _searchType, _context);
+            int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _pageSize;
+            HttpMessage message = nextLink != null ? _client.CreateNextGetAliasesRequest(nextLink, pageSize, _context) : _client.CreateGetAliasesRequest(_search, pageSize, _searchType, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

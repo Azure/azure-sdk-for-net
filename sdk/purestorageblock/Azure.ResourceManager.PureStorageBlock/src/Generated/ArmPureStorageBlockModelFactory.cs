@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="offerDetails"> Offer details of the marketplace subscription. </param>
         /// <param name="saaSResourceId"> ARM ID of the Marketplace SaaS resource. Only used in Create operations. </param>
         /// <returns> A new <see cref="Models.PureStorageMarketplaceDetails"/> instance for mocking. </returns>
-        public static PureStorageMarketplaceDetails PureStorageMarketplaceDetails(string subscriptionId, PureStorageMarketplaceSubscriptionStatus? subscriptionStatus, PureStorageOfferDetails offerDetails, string saaSResourceId)
+        public static PureStorageMarketplaceDetails PureStorageMarketplaceDetails(string subscriptionId = default, PureStorageMarketplaceSubscriptionStatus? subscriptionStatus = default, PureStorageOfferDetails offerDetails = default, string saaSResourceId = default)
         {
             return new PureStorageMarketplaceDetails(subscriptionId, subscriptionStatus, offerDetails, saaSResourceId, default);
         }
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="reservationResourceId"> Azure resource ID of the Pure Storage Cloud service (reservation resource) this storage pool belongs to. </param>
         /// <param name="platformConsoleSettings"> Platform console access settings for the storage pool. </param>
         /// <returns> A new <see cref="Models.PureStoragePoolProperties"/> instance for mocking. </returns>
-        public static PureStoragePoolProperties PureStoragePoolProperties(string storagePoolInternalId, string availabilityZone, PureStoragePoolVnetInjection vnetInjection, long? dataRetentionPeriod, long provisionedBandwidthMbPerSec, long? provisionedIops, PureStorageAvs avs, PureStorageProvisioningState? provisioningState, ResourceIdentifier reservationResourceId, PlatformConsoleSettings platformConsoleSettings)
+        public static PureStoragePoolProperties PureStoragePoolProperties(string storagePoolInternalId = default, string availabilityZone = default, PureStoragePoolVnetInjection vnetInjection = default, long? dataRetentionPeriod = default, long provisionedBandwidthMbPerSec = default, long? provisionedIops = default, PureStorageAvs avs = default, PureStorageProvisioningState? provisioningState = default, ResourceIdentifier reservationResourceId = default, PlatformConsoleSettings platformConsoleSettings = default)
         {
             return new PureStoragePoolProperties(
                 storagePoolInternalId,
@@ -392,7 +392,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.PureStoragePoolPatch"/> instance for mocking. </returns>
-        public static PureStoragePoolPatch PureStoragePoolPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, StoragePoolUpdateProperties properties)
+        public static PureStoragePoolPatch PureStoragePoolPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, StoragePoolUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -554,7 +554,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <returns> A new <see cref="Models.PlatformConsoleAuthConfig"/> instance for mocking. </returns>
         public static PlatformConsoleAuthConfig PlatformConsoleAuthConfig(string authType = default)
         {
-            return new UnknownPlatformConsoleAuthConfig(default, default);
+            return new UnknownPlatformConsoleAuthConfig(authType is null ? default : new PlatformConsoleAuthType(authType), default);
         }
 
         /// <summary> SSH-based platform console authentication configuration. </summary>
@@ -564,7 +564,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <returns> A new <see cref="Models.SshPlatformConsoleAuthConfig"/> instance for mocking. </returns>
         public static SshPlatformConsoleAuthConfig SshPlatformConsoleAuthConfig(string username = default, string publicKey = default, PlatformConsoleRole role = default)
         {
-            return new SshPlatformConsoleAuthConfig(default, default, username, publicKey, role);
+            return new SshPlatformConsoleAuthConfig(PlatformConsoleAuthType.Ssh, default, username, publicKey, role);
         }
 
         /// <summary>
@@ -575,7 +575,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <returns> A new <see cref="Models.PlatformConsoleAuthResult"/> instance for mocking. </returns>
         public static PlatformConsoleAuthResult PlatformConsoleAuthResult(string authType = default)
         {
-            return new UnknownPlatformConsoleAuthResult(default, default);
+            return new UnknownPlatformConsoleAuthResult(authType is null ? default : new PlatformConsoleAuthType(authType), default);
         }
 
         /// <summary> SSH-based platform console authentication result. </summary>
@@ -584,7 +584,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <returns> A new <see cref="Models.SshPlatformConsoleAuthResult"/> instance for mocking. </returns>
         public static SshPlatformConsoleAuthResult SshPlatformConsoleAuthResult(string username = default, PlatformConsoleRole role = default)
         {
-            return new SshPlatformConsoleAuthResult(default, default, username, role);
+            return new SshPlatformConsoleAuthResult(PlatformConsoleAuthType.Ssh, default, username, role);
         }
 
         /// <summary> AVS storage container resource type, representing a VMware storage container in a storage pool, which can be associated to and mounted as a datastore. </summary>
@@ -1161,7 +1161,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="offerDetails"> Offer details of the marketplace subscription. </param>
         /// <returns> A new <see cref="Models.PureStorageMarketplaceDetails"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static PureStorageMarketplaceDetails PureStorageMarketplaceDetails(string subscriptionId = default, PureStorageMarketplaceSubscriptionStatus? subscriptionStatus = default, PureStorageOfferDetails offerDetails = default)
+        public static PureStorageMarketplaceDetails PureStorageMarketplaceDetails(string subscriptionId, PureStorageMarketplaceSubscriptionStatus? subscriptionStatus, PureStorageOfferDetails offerDetails)
         {
             return new PureStorageMarketplaceDetails(subscriptionId, subscriptionStatus, offerDetails, default, default);
         }
@@ -1178,7 +1178,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="reservationResourceId"> Azure resource ID of the Pure Storage Cloud service (reservation resource) this storage pool belongs to. </param>
         /// <returns> A new <see cref="Models.PureStoragePoolProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static PureStoragePoolProperties PureStoragePoolProperties(string storagePoolInternalId = default, string availabilityZone = default, PureStoragePoolVnetInjection vnetInjection = default, long? dataRetentionPeriod = default, long provisionedBandwidthMbPerSec = 0L, long? provisionedIops = default, PureStorageAvs avs = default, PureStorageProvisioningState? provisioningState = default, ResourceIdentifier reservationResourceId = default)
+        public static PureStoragePoolProperties PureStoragePoolProperties(string storagePoolInternalId, string availabilityZone, PureStoragePoolVnetInjection vnetInjection, long? dataRetentionPeriod, long provisionedBandwidthMbPerSec, long? provisionedIops, PureStorageAvs avs, PureStorageProvisioningState? provisioningState, ResourceIdentifier reservationResourceId)
         {
             return new PureStoragePoolProperties(
                 storagePoolInternalId,
@@ -1200,7 +1200,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="storagePoolUpdateProvisionedBandwidthMbPerSec"> Total bandwidth provisioned for the pool, in MB/s. </param>
         /// <returns> A new <see cref="Models.PureStoragePoolPatch"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static PureStoragePoolPatch PureStoragePoolPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, long? storagePoolUpdateProvisionedBandwidthMbPerSec = default)
+        public static PureStoragePoolPatch PureStoragePoolPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, long? storagePoolUpdateProvisionedBandwidthMbPerSec)
         {
             return new PureStoragePoolPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), storagePoolUpdateProvisionedBandwidthMbPerSec is null ? default : new StoragePoolUpdateProperties(storagePoolUpdateProvisionedBandwidthMbPerSec, default, default), default);
         }

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VolumeData, VolumeResource>(new VolumesGetByVolumeGroupAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VolumeData, VolumeResource>(new VolumeDataAsyncCollectionResultOfT(
                 _volumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VolumeData, VolumeResource>(new VolumesGetByVolumeGroupCollectionResultOfT(
+            return new PageableWrapper<VolumeData, VolumeResource>(new VolumeDataCollectionResultOfT(
                 _volumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

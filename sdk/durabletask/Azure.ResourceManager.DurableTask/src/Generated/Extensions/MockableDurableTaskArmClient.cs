@@ -26,12 +26,19 @@ namespace Azure.ResourceManager.DurableTask.Mocking
         {
         }
 
+        /// <summary> Gets an object representing a <see cref="DurableTaskDetectorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DurableTaskDetectorResource"/> object. </returns>
+        public virtual DurableTaskDetectorResource GetDurableTaskDetectorResource(ResourceIdentifier id)
+        {
+            return new DurableTaskDetectorResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="DurableTaskSchedulerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="DurableTaskSchedulerResource"/> object. </returns>
         public virtual DurableTaskSchedulerResource GetDurableTaskSchedulerResource(ResourceIdentifier id)
         {
-            DurableTaskSchedulerResource.ValidateResourceId(id);
             return new DurableTaskSchedulerResource(Client, id);
         }
 
@@ -40,7 +47,6 @@ namespace Azure.ResourceManager.DurableTask.Mocking
         /// <returns> Returns a <see cref="DurableTaskSchedulerPrivateLinkResource"/> object. </returns>
         public virtual DurableTaskSchedulerPrivateLinkResource GetDurableTaskSchedulerPrivateLinkResource(ResourceIdentifier id)
         {
-            DurableTaskSchedulerPrivateLinkResource.ValidateResourceId(id);
             return new DurableTaskSchedulerPrivateLinkResource(Client, id);
         }
 
@@ -49,7 +55,6 @@ namespace Azure.ResourceManager.DurableTask.Mocking
         /// <returns> Returns a <see cref="DurableTaskPrivateEndpointConnectionResource"/> object. </returns>
         public virtual DurableTaskPrivateEndpointConnectionResource GetDurableTaskPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            DurableTaskPrivateEndpointConnectionResource.ValidateResourceId(id);
             return new DurableTaskPrivateEndpointConnectionResource(Client, id);
         }
 
@@ -58,8 +63,15 @@ namespace Azure.ResourceManager.DurableTask.Mocking
         /// <returns> Returns a <see cref="DurableTaskHubResource"/> object. </returns>
         public virtual DurableTaskHubResource GetDurableTaskHubResource(ResourceIdentifier id)
         {
-            DurableTaskHubResource.ValidateResourceId(id);
             return new DurableTaskHubResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="TaskQueueResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="TaskQueueResource"/> object. </returns>
+        public virtual TaskQueueResource GetTaskQueueResource(ResourceIdentifier id)
+        {
+            return new TaskQueueResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DurableTaskRetentionPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -67,8 +79,23 @@ namespace Azure.ResourceManager.DurableTask.Mocking
         /// <returns> Returns a <see cref="DurableTaskRetentionPolicyResource"/> object. </returns>
         public virtual DurableTaskRetentionPolicyResource GetDurableTaskRetentionPolicyResource(ResourceIdentifier id)
         {
-            DurableTaskRetentionPolicyResource.ValidateResourceId(id);
             return new DurableTaskRetentionPolicyResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="TransparentDataEncryptionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="TransparentDataEncryptionResource"/> object. </returns>
+        public virtual TransparentDataEncryptionResource GetTransparentDataEncryptionResource(ResourceIdentifier id)
+        {
+            return new TransparentDataEncryptionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="FailoverInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="FailoverInstanceResource"/> object. </returns>
+        public virtual FailoverInstanceResource GetFailoverInstanceResource(ResourceIdentifier id)
+        {
+            return new FailoverInstanceResource(Client, id);
         }
     }
 }

@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System.Threading.Tasks;
+using Azure.Core;
 using Azure.Provisioning.ApplicationInsights;
 using Azure.Provisioning.Expressions;
 using Azure.Provisioning.Resources;
@@ -143,7 +144,7 @@ public class BasicAppServiceTests
             }
 
             resource hostingPlan 'Microsoft.Web/serverfarms@2021-03-01' = {
-              name: take('hostingPlan-${uniqueString(resourceGroup().id)}', 60)
+              name: take('hostingplan${uniqueString(resourceGroup().id)}', 24)
               location: location
               sku: {
                 name: 'Y1'
@@ -207,6 +208,83 @@ public class BasicAppServiceTests
                   ftpsState: 'FtpsOnly'
                   minTlsVersion: '1.2'
                 }
+              }
+            }
+            """);
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task CustomDeploymentPropertiesSharePropertiesObject(bool useLegacyConcurrency)
+    {
+        await using Trycep test = new Trycep().Define(
+            ctx =>
+            {
+                Infrastructure infra = new();
+                FunctionAppScaleAndConcurrency scaleAndConcurrency = new()
+                {
+                    FunctionAppMaximumInstanceCount = 10
+                };
+                if (useLegacyConcurrency)
+                {
+                    scaleAndConcurrency.HttpPerInstanceConcurrency = 2.5F;
+                }
+                else
+                {
+                    scaleAndConcurrency.ConcurrentHttpPerInstanceConcurrency = 3;
+                }
+
+                WebSite site = new(nameof(site))
+                {
+                    Name = "site",
+                    Location = new AzureLocation("westus"),
+                    FunctionAppConfig = new FunctionAppConfig
+                    {
+                        ScaleAndConcurrency = scaleAndConcurrency
+                    }
+                };
+                infra.Add(site);
+
+                SiteExtension extension = new(nameof(extension))
+                {
+                    Parent = site,
+                    ConnectionString = "Server=example;",
+                    DBType = "SQL",
+                    IsAppOffline = true,
+                    SkipAppData = true
+                };
+                infra.Add(extension);
+
+                return infra;
+            });
+
+        test.Compare(
+            $$"""
+            resource site 'Microsoft.Web/sites@2025-03-01' = {
+              name: 'site'
+              location: 'westus'
+              properties: {
+                functionAppConfig: {
+                  scaleAndConcurrency: {
+                    maximumInstanceCount: 10
+                    triggers: {
+                      http: {
+                        perInstanceConcurrency: {{(useLegacyConcurrency ? "json('2.5')" : "3")}}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            resource extension 'Microsoft.Web/sites/extensions@2025-03-01' = {
+              name: 'MSDeploy'
+              parent: site
+              properties: {
+                appOffline: true
+                connectionString: 'Server=example;'
+                dbType: 'SQL'
+                skipAppData: true
               }
             }
             """);

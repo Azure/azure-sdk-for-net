@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
@@ -38,8 +39,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Initializes a new instance of <see cref="PureStorageMarketplaceDetails"/>. </summary>
         /// <param name="offerDetails"> Offer details of the marketplace subscription. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="offerDetails"/> is null. </exception>
         public PureStorageMarketplaceDetails(PureStorageOfferDetails offerDetails) : this()
         {
+            Argument.AssertNotNull(offerDetails, nameof(offerDetails));
+
             OfferDetails = offerDetails;
         }
 

@@ -84,25 +84,34 @@ namespace Azure.Search.Documents.Indexes.Models
             writer.WriteStringValue(ConnectionString);
             writer.WritePropertyName("containerName"u8);
             writer.WriteStringValue(ContainerName);
-            if (Optional.IsDefined(FolderPath))
+            if (Optional.IsDefined(FolderPath, _folderPathIsDefined))
             {
-                writer.WritePropertyName("folderPath"u8);
-                writer.WriteStringValue(FolderPath);
+                if (FolderPath != null)
+                {
+                    writer.WritePropertyName("folderPath"u8);
+                    writer.WriteStringValue(FolderPath);
+                }
+                else
+                {
+                    writer.WriteNull("folderPath"u8);
+                }
             }
             if (Optional.IsDefined(IsADLSGen2))
             {
                 writer.WritePropertyName("isADLSGen2"u8);
                 writer.WriteBooleanValue(IsADLSGen2.Value);
             }
-            if (Optional.IsDefined(IngestionParameters))
+            if (Optional.IsDefined(IngestionParameters, _ingestionParametersIsDefined))
             {
-                writer.WritePropertyName("ingestionParameters"u8);
-                writer.WriteObjectValue(IngestionParameters, options);
-            }
-            if (Optional.IsDefined(QueryHints))
-            {
-                writer.WritePropertyName("queryHints"u8);
-                writer.WriteObjectValue(QueryHints, options);
+                if (IngestionParameters != null)
+                {
+                    writer.WritePropertyName("ingestionParameters"u8);
+                    writer.WriteObjectValue(IngestionParameters, options);
+                }
+                else
+                {
+                    writer.WriteNull("ingestionParameters"u8);
+                }
             }
             if (options.Format != "W" && Optional.IsDefined(CreatedResources))
             {
@@ -153,10 +162,11 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             string connectionString = default;
             string containerName = default;
+            bool folderPathIsDefined = false;
             string folderPath = default;
             bool? isADLSGen2 = default;
+            bool ingestionParametersIsDefined = false;
             KnowledgeSourceIngestionParameters ingestionParameters = default;
-            SearchIndexKnowledgeSourceQueryHints queryHints = default;
             CreatedResources createdResources = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -173,6 +183,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("folderPath"u8))
                 {
+                    folderPathIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         folderPath = null;
@@ -192,21 +203,13 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("ingestionParameters"u8))
                 {
+                    ingestionParametersIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         ingestionParameters = null;
                         continue;
                     }
                     ingestionParameters = KnowledgeSourceIngestionParameters.DeserializeKnowledgeSourceIngestionParameters(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("queryHints"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    queryHints = SearchIndexKnowledgeSourceQueryHints.DeserializeSearchIndexKnowledgeSourceQueryHints(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdResources"u8))
@@ -229,9 +232,12 @@ namespace Azure.Search.Documents.Indexes.Models
                 folderPath,
                 isADLSGen2,
                 ingestionParameters,
-                queryHints,
                 createdResources,
-                additionalBinaryDataProperties);
+                additionalBinaryDataProperties)
+            {
+                _folderPathIsDefined = folderPathIsDefined,
+                _ingestionParametersIsDefined = ingestionParametersIsDefined
+            };
         }
     }
 }

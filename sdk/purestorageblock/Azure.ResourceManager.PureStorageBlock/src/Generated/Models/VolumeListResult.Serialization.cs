@@ -167,10 +167,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VolumeListResult(value, nextLink, additionalBinaryDataProperties);
+            return new VolumeListResult(value ?? new ChangeTrackingList<VolumeData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
