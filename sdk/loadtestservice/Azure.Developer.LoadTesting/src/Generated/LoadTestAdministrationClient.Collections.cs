@@ -320,6 +320,734 @@ namespace Azure.Developer.LoadTesting
             }
         }
 
+        internal partial class GetTestsCollectionResult : Pageable<BinaryData>
+        {
+            private readonly LoadTestAdministrationClient _client;
+            private readonly string _orderby;
+            private readonly string _search;
+            private readonly DateTimeOffset? _lastModifiedStartsOn;
+            private readonly DateTimeOffset? _lastModifiedEndsOn;
+            private readonly int? _maxPageSize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetTestsCollectionResult, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The LoadTestAdministrationClient client used to send requests. </param>
+            /// <param name="orderby">
+            /// Sort on the supported fields in (field asc/desc) format. eg:
+            /// lastModifiedDateTime asc. Supported fields - lastModifiedDateTime
+            /// </param>
+            /// <param name="search">
+            /// Prefix based, case sensitive search on searchable fields - displayName,
+            /// createdBy. For example, to search for a test, with display name is Login Test,
+            /// the search parameter can be Login.
+            /// </param>
+            /// <param name="lastModifiedStartsOn"> Start DateTime(RFC 3339 literal format) of the last updated time range to filter tests. </param>
+            /// <param name="lastModifiedEndsOn"> End DateTime(RFC 3339 literal format) of the last updated time range to filter tests. </param>
+            /// <param name="maxPageSize"> Number of results in response. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetTestsCollectionResult(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _orderby = @orderby;
+                _search = search;
+                _lastModifiedStartsOn = lastModifiedStartsOn;
+                _lastModifiedEndsOn = lastModifiedEndsOn;
+                _maxPageSize = maxPageSize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetTestsCollectionResult as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetTestsCollectionResult as an enumerable collection. </returns>
+            public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedTest result = (PagedTest)response;
+                    nextPage = result.NextLink;
+                    List<BinaryData> items = new List<BinaryData>();
+                    foreach (var item in result.Value)
+                    {
+                        items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
+                    }
+                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
+                HttpMessage message = nextLink != null ? _client.CreateNextGetTestsRequest(nextLink, pageSize, _context) : _client.CreateGetTestsRequest(_orderby, _search, _lastModifiedStartsOn, _lastModifiedEndsOn, pageSize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetTestsAsyncCollectionResult : AsyncPageable<BinaryData>
+        {
+            private readonly LoadTestAdministrationClient _client;
+            private readonly string _orderby;
+            private readonly string _search;
+            private readonly DateTimeOffset? _lastModifiedStartsOn;
+            private readonly DateTimeOffset? _lastModifiedEndsOn;
+            private readonly int? _maxPageSize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetTestsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The LoadTestAdministrationClient client used to send requests. </param>
+            /// <param name="orderby">
+            /// Sort on the supported fields in (field asc/desc) format. eg:
+            /// lastModifiedDateTime asc. Supported fields - lastModifiedDateTime
+            /// </param>
+            /// <param name="search">
+            /// Prefix based, case sensitive search on searchable fields - displayName,
+            /// createdBy. For example, to search for a test, with display name is Login Test,
+            /// the search parameter can be Login.
+            /// </param>
+            /// <param name="lastModifiedStartsOn"> Start DateTime(RFC 3339 literal format) of the last updated time range to filter tests. </param>
+            /// <param name="lastModifiedEndsOn"> End DateTime(RFC 3339 literal format) of the last updated time range to filter tests. </param>
+            /// <param name="maxPageSize"> Number of results in response. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetTestsAsyncCollectionResult(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _orderby = @orderby;
+                _search = search;
+                _lastModifiedStartsOn = lastModifiedStartsOn;
+                _lastModifiedEndsOn = lastModifiedEndsOn;
+                _maxPageSize = maxPageSize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetTestsAsyncCollectionResult as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetTestsAsyncCollectionResult as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedTest result = (PagedTest)response;
+                    nextPage = result.NextLink;
+                    List<BinaryData> items = new List<BinaryData>();
+                    foreach (var item in result.Value)
+                    {
+                        items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
+                    }
+                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
+                HttpMessage message = nextLink != null ? _client.CreateNextGetTestsRequest(nextLink, pageSize, _context) : _client.CreateGetTestsRequest(_orderby, _search, _lastModifiedStartsOn, _lastModifiedEndsOn, pageSize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetTestsCollectionResultOfT : Pageable<LoadTest>
+        {
+            private readonly LoadTestAdministrationClient _client;
+            private readonly string _orderby;
+            private readonly string _search;
+            private readonly DateTimeOffset? _lastModifiedStartsOn;
+            private readonly DateTimeOffset? _lastModifiedEndsOn;
+            private readonly int? _maxPageSize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetTestsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The LoadTestAdministrationClient client used to send requests. </param>
+            /// <param name="orderby">
+            /// Sort on the supported fields in (field asc/desc) format. eg:
+            /// lastModifiedDateTime asc. Supported fields - lastModifiedDateTime
+            /// </param>
+            /// <param name="search">
+            /// Prefix based, case sensitive search on searchable fields - displayName,
+            /// createdBy. For example, to search for a test, with display name is Login Test,
+            /// the search parameter can be Login.
+            /// </param>
+            /// <param name="lastModifiedStartsOn"> Start DateTime(RFC 3339 literal format) of the last updated time range to filter tests. </param>
+            /// <param name="lastModifiedEndsOn"> End DateTime(RFC 3339 literal format) of the last updated time range to filter tests. </param>
+            /// <param name="maxPageSize"> Number of results in response. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetTestsCollectionResultOfT(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _orderby = @orderby;
+                _search = search;
+                _lastModifiedStartsOn = lastModifiedStartsOn;
+                _lastModifiedEndsOn = lastModifiedEndsOn;
+                _maxPageSize = maxPageSize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetTestsCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetTestsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<LoadTest>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedTest result = (PagedTest)response;
+                    nextPage = result.NextLink;
+                    yield return Page<LoadTest>.FromValues((IReadOnlyList<LoadTest>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
+                HttpMessage message = nextLink != null ? _client.CreateNextGetTestsRequest(nextLink, pageSize, _context) : _client.CreateGetTestsRequest(_orderby, _search, _lastModifiedStartsOn, _lastModifiedEndsOn, pageSize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetTestsAsyncCollectionResultOfT : AsyncPageable<LoadTest>
+        {
+            private readonly LoadTestAdministrationClient _client;
+            private readonly string _orderby;
+            private readonly string _search;
+            private readonly DateTimeOffset? _lastModifiedStartsOn;
+            private readonly DateTimeOffset? _lastModifiedEndsOn;
+            private readonly int? _maxPageSize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetTestsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The LoadTestAdministrationClient client used to send requests. </param>
+            /// <param name="orderby">
+            /// Sort on the supported fields in (field asc/desc) format. eg:
+            /// lastModifiedDateTime asc. Supported fields - lastModifiedDateTime
+            /// </param>
+            /// <param name="search">
+            /// Prefix based, case sensitive search on searchable fields - displayName,
+            /// createdBy. For example, to search for a test, with display name is Login Test,
+            /// the search parameter can be Login.
+            /// </param>
+            /// <param name="lastModifiedStartsOn"> Start DateTime(RFC 3339 literal format) of the last updated time range to filter tests. </param>
+            /// <param name="lastModifiedEndsOn"> End DateTime(RFC 3339 literal format) of the last updated time range to filter tests. </param>
+            /// <param name="maxPageSize"> Number of results in response. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetTestsAsyncCollectionResultOfT(LoadTestAdministrationClient client, string @orderby, string search, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _orderby = @orderby;
+                _search = search;
+                _lastModifiedStartsOn = lastModifiedStartsOn;
+                _lastModifiedEndsOn = lastModifiedEndsOn;
+                _maxPageSize = maxPageSize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetTestsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetTestsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<LoadTest>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<LoadTest>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedTest result = (PagedTest)response;
+                    nextPage = result.NextLink;
+                    yield return Page<LoadTest>.FromValues((IReadOnlyList<LoadTest>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
+                HttpMessage message = nextLink != null ? _client.CreateNextGetTestsRequest(nextLink, pageSize, _context) : _client.CreateGetTestsRequest(_orderby, _search, _lastModifiedStartsOn, _lastModifiedEndsOn, pageSize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetTestProfilesCollectionResult : Pageable<BinaryData>
+        {
+            private readonly LoadTestAdministrationClient _client;
+            private readonly int? _maxpagesize;
+            private readonly DateTimeOffset? _lastModifiedStartsOn;
+            private readonly DateTimeOffset? _lastModifiedEndsOn;
+            private readonly IEnumerable<string> _testProfileIds;
+            private readonly IEnumerable<string> _testIds;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetTestProfilesCollectionResult, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The LoadTestAdministrationClient client used to send requests. </param>
+            /// <param name="maxpagesize"> Maximum number of results to include in a single response. </param>
+            /// <param name="lastModifiedStartsOn"> Start DateTime(RFC 3339 literal format) of the last updated time range to filter test profiles. </param>
+            /// <param name="lastModifiedEndsOn"> End DateTime(RFC 3339 literal format) of the last updated time range to filter test profiles. </param>
+            /// <param name="testProfileIds"> Comma separated list of IDs of the test profiles to filter. </param>
+            /// <param name="testIds"> Comma separated list IDs of the tests which should be associated with the test profiles to fetch. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetTestProfilesCollectionResult(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _maxpagesize = maxpagesize;
+                _lastModifiedStartsOn = lastModifiedStartsOn;
+                _lastModifiedEndsOn = lastModifiedEndsOn;
+                _testProfileIds = testProfileIds;
+                _testIds = testIds;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetTestProfilesCollectionResult as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetTestProfilesCollectionResult as an enumerable collection. </returns>
+            public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedTestProfile result = (PagedTestProfile)response;
+                    nextPage = result.NextLink;
+                    List<BinaryData> items = new List<BinaryData>();
+                    foreach (var item in result.Value)
+                    {
+                        items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
+                    }
+                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetTestProfilesRequest(nextLink, _maxpagesize, _lastModifiedStartsOn, _lastModifiedEndsOn, _testProfileIds, _testIds, _context) : _client.CreateGetTestProfilesRequest(_maxpagesize, _lastModifiedStartsOn, _lastModifiedEndsOn, _testProfileIds, _testIds, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetTestProfilesAsyncCollectionResult : AsyncPageable<BinaryData>
+        {
+            private readonly LoadTestAdministrationClient _client;
+            private readonly int? _maxpagesize;
+            private readonly DateTimeOffset? _lastModifiedStartsOn;
+            private readonly DateTimeOffset? _lastModifiedEndsOn;
+            private readonly IEnumerable<string> _testProfileIds;
+            private readonly IEnumerable<string> _testIds;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetTestProfilesAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The LoadTestAdministrationClient client used to send requests. </param>
+            /// <param name="maxpagesize"> Maximum number of results to include in a single response. </param>
+            /// <param name="lastModifiedStartsOn"> Start DateTime(RFC 3339 literal format) of the last updated time range to filter test profiles. </param>
+            /// <param name="lastModifiedEndsOn"> End DateTime(RFC 3339 literal format) of the last updated time range to filter test profiles. </param>
+            /// <param name="testProfileIds"> Comma separated list of IDs of the test profiles to filter. </param>
+            /// <param name="testIds"> Comma separated list IDs of the tests which should be associated with the test profiles to fetch. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetTestProfilesAsyncCollectionResult(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _maxpagesize = maxpagesize;
+                _lastModifiedStartsOn = lastModifiedStartsOn;
+                _lastModifiedEndsOn = lastModifiedEndsOn;
+                _testProfileIds = testProfileIds;
+                _testIds = testIds;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetTestProfilesAsyncCollectionResult as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetTestProfilesAsyncCollectionResult as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedTestProfile result = (PagedTestProfile)response;
+                    nextPage = result.NextLink;
+                    List<BinaryData> items = new List<BinaryData>();
+                    foreach (var item in result.Value)
+                    {
+                        items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
+                    }
+                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetTestProfilesRequest(nextLink, _maxpagesize, _lastModifiedStartsOn, _lastModifiedEndsOn, _testProfileIds, _testIds, _context) : _client.CreateGetTestProfilesRequest(_maxpagesize, _lastModifiedStartsOn, _lastModifiedEndsOn, _testProfileIds, _testIds, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetTestProfilesCollectionResultOfT : Pageable<TestProfile>
+        {
+            private readonly LoadTestAdministrationClient _client;
+            private readonly int? _maxpagesize;
+            private readonly DateTimeOffset? _lastModifiedStartsOn;
+            private readonly DateTimeOffset? _lastModifiedEndsOn;
+            private readonly IEnumerable<string> _testProfileIds;
+            private readonly IEnumerable<string> _testIds;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetTestProfilesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The LoadTestAdministrationClient client used to send requests. </param>
+            /// <param name="maxpagesize"> Maximum number of results to include in a single response. </param>
+            /// <param name="lastModifiedStartsOn"> Start DateTime(RFC 3339 literal format) of the last updated time range to filter test profiles. </param>
+            /// <param name="lastModifiedEndsOn"> End DateTime(RFC 3339 literal format) of the last updated time range to filter test profiles. </param>
+            /// <param name="testProfileIds"> Comma separated list of IDs of the test profiles to filter. </param>
+            /// <param name="testIds"> Comma separated list IDs of the tests which should be associated with the test profiles to fetch. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetTestProfilesCollectionResultOfT(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _maxpagesize = maxpagesize;
+                _lastModifiedStartsOn = lastModifiedStartsOn;
+                _lastModifiedEndsOn = lastModifiedEndsOn;
+                _testProfileIds = testProfileIds;
+                _testIds = testIds;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetTestProfilesCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetTestProfilesCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<TestProfile>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedTestProfile result = (PagedTestProfile)response;
+                    nextPage = result.NextLink;
+                    yield return Page<TestProfile>.FromValues((IReadOnlyList<TestProfile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetTestProfilesRequest(nextLink, _maxpagesize, _lastModifiedStartsOn, _lastModifiedEndsOn, _testProfileIds, _testIds, _context) : _client.CreateGetTestProfilesRequest(_maxpagesize, _lastModifiedStartsOn, _lastModifiedEndsOn, _testProfileIds, _testIds, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetTestProfilesAsyncCollectionResultOfT : AsyncPageable<TestProfile>
+        {
+            private readonly LoadTestAdministrationClient _client;
+            private readonly int? _maxpagesize;
+            private readonly DateTimeOffset? _lastModifiedStartsOn;
+            private readonly DateTimeOffset? _lastModifiedEndsOn;
+            private readonly IEnumerable<string> _testProfileIds;
+            private readonly IEnumerable<string> _testIds;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetTestProfilesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The LoadTestAdministrationClient client used to send requests. </param>
+            /// <param name="maxpagesize"> Maximum number of results to include in a single response. </param>
+            /// <param name="lastModifiedStartsOn"> Start DateTime(RFC 3339 literal format) of the last updated time range to filter test profiles. </param>
+            /// <param name="lastModifiedEndsOn"> End DateTime(RFC 3339 literal format) of the last updated time range to filter test profiles. </param>
+            /// <param name="testProfileIds"> Comma separated list of IDs of the test profiles to filter. </param>
+            /// <param name="testIds"> Comma separated list IDs of the tests which should be associated with the test profiles to fetch. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetTestProfilesAsyncCollectionResultOfT(LoadTestAdministrationClient client, int? maxpagesize, DateTimeOffset? lastModifiedStartsOn, DateTimeOffset? lastModifiedEndsOn, IEnumerable<string> testProfileIds, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _maxpagesize = maxpagesize;
+                _lastModifiedStartsOn = lastModifiedStartsOn;
+                _lastModifiedEndsOn = lastModifiedEndsOn;
+                _testProfileIds = testProfileIds;
+                _testIds = testIds;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetTestProfilesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetTestProfilesAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<TestProfile>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<TestProfile>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedTestProfile result = (PagedTestProfile)response;
+                    nextPage = result.NextLink;
+                    yield return Page<TestProfile>.FromValues((IReadOnlyList<TestProfile>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetTestProfilesRequest(nextLink, _maxpagesize, _lastModifiedStartsOn, _lastModifiedEndsOn, _testProfileIds, _testIds, _context) : _client.CreateGetTestProfilesRequest(_maxpagesize, _lastModifiedStartsOn, _lastModifiedEndsOn, _testProfileIds, _testIds, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
         internal partial class GetTriggersCollectionResult : Pageable<BinaryData>
         {
             private readonly LoadTestAdministrationClient _client;
