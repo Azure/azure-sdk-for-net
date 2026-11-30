@@ -21,10 +21,10 @@ namespace Azure.ResourceManager.Confluent
     /// A monitor that defines the Confluent environment, cluster, and topic to which
     /// selected Azure logs are sent.
     /// </summary>
-    public partial class MonitorResourceData : TrackedResourceData, IJsonModel<MonitorResourceData>
+    public partial class MonitorData : TrackedResourceData, IJsonModel<MonitorData>
     {
-        /// <summary> Initializes a new instance of <see cref="MonitorResourceData"/> for deserialization. </summary>
-        internal MonitorResourceData()
+        /// <summary> Initializes a new instance of <see cref="MonitorData"/> for deserialization. </summary>
+        internal MonitorData()
         {
         }
 
@@ -32,62 +32,62 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MonitorResourceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<MonitorData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMonitorResourceData(document.RootElement, options);
+                        return DeserializeMonitorData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(MonitorResourceData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(MonitorData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MonitorResourceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<MonitorData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerConfluentContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(MonitorResourceData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(MonitorData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MonitorResourceData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<MonitorData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MonitorResourceData IPersistableModel<MonitorResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => (MonitorResourceData)PersistableModelCreateCore(data, options);
+        MonitorData IPersistableModel<MonitorData>.Create(BinaryData data, ModelReaderWriterOptions options) => (MonitorData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<MonitorResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<MonitorData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="monitorResourceData"> The <see cref="MonitorResourceData"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(MonitorResourceData monitorResourceData)
+        /// <param name="monitorData"> The <see cref="MonitorData"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(MonitorData monitorData)
         {
-            if (monitorResourceData == null)
+            if (monitorData == null)
             {
                 return null;
             }
-            return RequestContent.Create(monitorResourceData, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(monitorData, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="MonitorResourceData"/> from. </param>
-        internal static MonitorResourceData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="MonitorData"/> from. </param>
+        internal static MonitorData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeMonitorResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeMonitorData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<MonitorResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<MonitorData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -98,10 +98,10 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MonitorResourceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<MonitorData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MonitorResourceData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(MonitorData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("properties"u8);
@@ -125,24 +125,24 @@ namespace Azure.ResourceManager.Confluent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MonitorResourceData IJsonModel<MonitorResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (MonitorResourceData)JsonModelCreateCore(ref reader, options);
+        MonitorData IJsonModel<MonitorData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (MonitorData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MonitorResourceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<MonitorData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MonitorResourceData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(MonitorData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMonitorResourceData(document.RootElement, options);
+            return DeserializeMonitorData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static MonitorResourceData DeserializeMonitorResourceData(JsonElement element, ModelReaderWriterOptions options)
+        internal static MonitorData DeserializeMonitorData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.Confluent
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            MonitorProperties properties = default;
+            ConfluentMonitorProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.Confluent
                 }
                 if (prop.NameEquals("properties"u8))
                 {
-                    properties = MonitorProperties.DeserializeMonitorProperties(prop.Value, options);
+                    properties = ConfluentMonitorProperties.DeserializeConfluentMonitorProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.Confluent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MonitorResourceData(
+            return new MonitorData(
                 id,
                 name,
                 resourceType,

@@ -76,9 +76,9 @@ namespace Azure.ResourceManager.Confluent
     public partial class ConfluentConnectorData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.ConfluentConnectorData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.ConfluentConnectorData>
     {
         public ConfluentConnectorData() { }
-        public Azure.ResourceManager.Confluent.Models.ConnectorInfoBase ConnectorBasicInfo { get { throw null; } set { } }
-        public Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase ConnectorServiceTypeInfo { get { throw null; } set { } }
-        public Azure.ResourceManager.Confluent.Models.PartnerInfoBase PartnerConnectorInfo { get { throw null; } set { } }
+        public Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo ConnectorBasicInfo { get { throw null; } set { } }
+        public Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo ConnectorServiceTypeInfo { get { throw null; } set { } }
+        public Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo PartnerConnectorInfo { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -282,9 +282,9 @@ namespace Azure.ResourceManager.Confluent
         public virtual Azure.Pageable<Azure.ResourceManager.Confluent.Models.SCEnvironmentRecord> GetEnvironments(int? pageSize = default(int?), string pageToken = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         [System.ObsoleteAttribute("This method is obsolete. Use GetSCEnvironmentRecords().GetAll() instead.")]
         public virtual Azure.AsyncPageable<Azure.ResourceManager.Confluent.Models.SCEnvironmentRecord> GetEnvironmentsAsync(int? pageSize = default(int?), string pageToken = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.Confluent.MonitorResource> GetMonitorResource(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.MonitorResource>> GetMonitorResourceAsync(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.Confluent.MonitorResourceCollection GetMonitorResources() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.Confluent.MonitorResource> GetMonitor(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.MonitorResource>> GetMonitorAsync(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.Confluent.MonitorCollection GetMonitors() { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.Confluent.Models.ConfluentRegionListResult> GetRegions(Azure.ResourceManager.Confluent.Models.AccessListContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.Models.ConfluentRegionListResult>> GetRegionsAsync(Azure.ResourceManager.Confluent.Models.AccessListContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.Confluent.SCEnvironmentRecordResource> GetSCEnvironmentRecord(string environmentId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -316,11 +316,42 @@ namespace Azure.ResourceManager.Confluent
         public virtual Azure.Response<Azure.ResourceManager.Confluent.ConfluentOrganizationResource> Update(Azure.ResourceManager.Confluent.Models.ConfluentOrganizationPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.ConfluentOrganizationResource>> UpdateAsync(Azure.ResourceManager.Confluent.Models.ConfluentOrganizationPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
-    public partial class MonitorResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorResourceData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorResourceData>
+    public partial class MonitorCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Confluent.MonitorResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.MonitorResource>, System.Collections.IEnumerable
+    {
+        protected MonitorCollection() { }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Confluent.MonitorResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string monitorName, Azure.ResourceManager.Confluent.MonitorData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Confluent.MonitorResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string monitorName, Azure.ResourceManager.Confluent.MonitorData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<bool> Exists(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.Confluent.MonitorResource> Get(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.Confluent.MonitorResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.Confluent.MonitorResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.MonitorResource>> GetAsync(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.Confluent.MonitorResource> GetIfExists(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.Confluent.MonitorResource>> GetIfExistsAsync(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.Confluent.MonitorResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Confluent.MonitorResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.Confluent.MonitorResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.MonitorResource>.GetEnumerator() { throw null; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
+    }
+    public partial class MonitorData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorData>
+    {
+        public MonitorData(Azure.Core.AzureLocation location, Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties properties) { }
+        public Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties Properties { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.MonitorData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.MonitorData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class MonitorResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorData>
     {
         public static readonly Azure.Core.ResourceType ResourceType;
         protected MonitorResource() { }
-        public virtual Azure.ResourceManager.Confluent.MonitorResourceData Data { get { throw null; } }
+        public virtual Azure.ResourceManager.Confluent.MonitorData Data { get { throw null; } }
         public virtual bool HasData { get { throw null; } }
         public virtual Azure.Response<Azure.ResourceManager.Confluent.MonitorResource> AddTag(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.MonitorResource>> AddTagAsync(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -336,44 +367,13 @@ namespace Azure.ResourceManager.Confluent
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.MonitorResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.Confluent.MonitorResource> SetTags(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.MonitorResource>> SetTagsAsync(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        Azure.ResourceManager.Confluent.MonitorResourceData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorResourceData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorResourceData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.MonitorResourceData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorResourceData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorResourceData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorResourceData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Confluent.MonitorResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.Confluent.Models.MonitorResourcePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Confluent.MonitorResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.Confluent.Models.MonitorResourcePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-    }
-    public partial class MonitorResourceCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Confluent.MonitorResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.MonitorResource>, System.Collections.IEnumerable
-    {
-        protected MonitorResourceCollection() { }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Confluent.MonitorResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string monitorName, Azure.ResourceManager.Confluent.MonitorResourceData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Confluent.MonitorResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string monitorName, Azure.ResourceManager.Confluent.MonitorResourceData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<bool> Exists(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.Confluent.MonitorResource> Get(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.Confluent.MonitorResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.Confluent.MonitorResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Confluent.MonitorResource>> GetAsync(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.Confluent.MonitorResource> GetIfExists(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.Confluent.MonitorResource>> GetIfExistsAsync(string monitorName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.Confluent.MonitorResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Confluent.MonitorResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
-        System.Collections.Generic.IEnumerator<Azure.ResourceManager.Confluent.MonitorResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.MonitorResource>.GetEnumerator() { throw null; }
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
-    }
-    public partial class MonitorResourceData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorResourceData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorResourceData>
-    {
-        public MonitorResourceData(Azure.Core.AzureLocation location, Azure.ResourceManager.Confluent.Models.MonitorProperties properties) { }
-        public Azure.ResourceManager.Confluent.Models.MonitorProperties Properties { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Confluent.MonitorResourceData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorResourceData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorResourceData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.MonitorResourceData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorResourceData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorResourceData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorResourceData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.MonitorData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.MonitorData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.MonitorData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.MonitorData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Confluent.MonitorResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.Confluent.Models.MonitorPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Confluent.MonitorResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.Confluent.Models.MonitorPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     public partial class MonitorTagRuleCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Confluent.MonitorTagRuleResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.MonitorTagRuleResource>, System.Collections.IEnumerable
     {
@@ -1043,9 +1043,14 @@ namespace Azure.ResourceManager.Confluent.Models
         public static Azure.ResourceManager.Confluent.Models.ConfluentAgreement ConfluentAgreement(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string publisher = null, string product = null, string plan = null, string licenseTextLink = null, string privacyPolicyLink = null, System.DateTimeOffset? retrieveOn = default(System.DateTimeOffset?), string signature = null, bool? isAccepted = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentApiKeyCreateContent ConfluentApiKeyCreateContent(string name = null, string description = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentApiKeyRecord ConfluentApiKeyRecord(string kind = null, string id = null, Azure.ResourceManager.Confluent.Models.SCMetadataEntity metadata = null, Azure.ResourceManager.Confluent.Models.ApiKeySpecEntity spec = null) { throw null; }
-        public static Azure.ResourceManager.Confluent.ConfluentConnectorData ConfluentConnectorData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Confluent.Models.ConnectorInfoBase connectorBasicInfo = null, Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase connectorServiceTypeInfo = null, Azure.ResourceManager.Confluent.Models.PartnerInfoBase partnerConnectorInfo = null) { throw null; }
+        public static Azure.ResourceManager.Confluent.ConfluentConnectorData ConfluentConnectorData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo connectorBasicInfo = null, Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo connectorServiceTypeInfo = null, Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo partnerConnectorInfo = null) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo ConfluentConnectorInfo(Azure.ResourceManager.Confluent.Models.ConfluentConnectorType? connectorType = default(Azure.ResourceManager.Confluent.Models.ConfluentConnectorType?), Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass? connectorClass = default(Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass?), string connectorName = null, string connectorId = null, Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus? connectorState = default(Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus?)) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo ConfluentConnectorServiceTypeInfo(string connectorServiceType = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentKeyValuePair ConfluentKeyValuePair(string key = null, string value = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentListMetadata ConfluentListMetadata(string first = null, string last = null, string prev = null, string next = null, int? totalSize = default(int?)) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag ConfluentLogFilteringTag(string name = null, string value = null, Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction action = default(Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction)) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentLogRules ConfluentLogRules(bool? isAadLogSendingEnabled = default(bool?), bool? isSubscriptionLogSendingEnabled = default(bool?), bool? isActivityLogSendingEnabled = default(bool?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag> filteringTags = null) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties ConfluentMonitorProperties(string organizationId = null, string environmentId = null, string environmentName = null, string clusterId = null, string clusterName = null, string topicId = null, string topicName = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.Models.ConfluentKeyValuePair> dictionary = null, Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? provisioningState = default(Azure.ResourceManager.Confluent.Models.ConfluentProvisionState?), Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus? monitoringStatus = default(Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus?)) { throw null; }
         public static Azure.ResourceManager.Confluent.ConfluentNetworkGatewayData ConfluentNetworkGatewayData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Confluent.Models.ConfluentNetworkGatewayProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentNetworkGatewayProperties ConfluentNetworkGatewayProperties(string networkGatewayName = null, string region = null, Azure.ResourceManager.Confluent.Models.SCMetadataEntity metadata = null, Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? provisioningState = default(Azure.ResourceManager.Confluent.Models.ConfluentProvisionState?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.Models.ConfluentKeyValuePair> dictionary = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail ConfluentOfferDetail(string publisherId, string id, string planId, string planName, string termUnit, Azure.ResourceManager.Confluent.Models.ConfluentSaaSOfferStatus? status) { throw null; }
@@ -1054,27 +1059,22 @@ namespace Azure.ResourceManager.Confluent.Models
         public static Azure.ResourceManager.Confluent.ConfluentOrganizationData ConfluentOrganizationData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? provisioningState = default(Azure.ResourceManager.Confluent.Models.ConfluentProvisionState?), System.Guid? organizationId = default(System.Guid?), System.Uri ssoUri = null, Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail offerDetail = null, Azure.ResourceManager.Confluent.Models.ConfluentUserDetail userDetail = null, string linkOrganizationToken = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentOrganizationPatch ConfluentOrganizationPatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentOrganizationValidationResult ConfluentOrganizationValidationResult(System.Collections.Generic.IReadOnlyDictionary<string, string> info = null) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo ConfluentPartnerConnectorInfo(string partnerConnectorType = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentRegionListResult ConfluentRegionListResult(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.Models.ConfluentRegionRecord> data = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentRegionRecord ConfluentRegionRecord(string kind = null, string id = null, Azure.ResourceManager.Confluent.Models.SCMetadataEntity metadata = null, Azure.ResourceManager.Confluent.Models.RegionSpecEntity spec = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentSaaSInfo ConfluentSaaSInfo(Azure.Core.ResourceIdentifier saaSResourceId = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.ConfluentUserDetail ConfluentUserDetail(string firstName = null, string lastName = null, string emailAddress = null, string userPrincipalName = null, string aadEmail = null) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorInfoBase ConnectorInfoBase(Azure.ResourceManager.Confluent.Models.ConnectorType? connectorType = default(Azure.ResourceManager.Confluent.Models.ConnectorType?), Azure.ResourceManager.Confluent.Models.ConnectorClass? connectorClass = default(Azure.ResourceManager.Confluent.Models.ConnectorClass?), string connectorName = null, string connectorId = null, Azure.ResourceManager.Confluent.Models.ConnectorStatus? connectorState = default(Azure.ResourceManager.Confluent.Models.ConnectorStatus?)) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase ConnectorServiceTypeInfoBase(string connectorServiceType = null) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.FilteringTag FilteringTag(string name = null, string value = null, Azure.ResourceManager.Confluent.Models.TagAction action = default(Azure.ResourceManager.Confluent.Models.TagAction)) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo KafkaAzureBlobStorageSinkConnectorInfo(Azure.ResourceManager.Confluent.Models.ConfluentAuthType? authType = default(Azure.ResourceManager.Confluent.Models.ConfluentAuthType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? inputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? outputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), string apiKey = null, string apiSecret = null, string serviceAccountId = null, string serviceAccountName = null, System.Collections.Generic.IEnumerable<string> topics = null, string topicsDir = null, string flushSize = null, string maxTasks = null, string timeInterval = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo KafkaAzureBlobStorageSourceConnectorInfo(Azure.ResourceManager.Confluent.Models.ConfluentAuthType? authType = default(Azure.ResourceManager.Confluent.Models.ConfluentAuthType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? inputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? outputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), string apiKey = null, string apiSecret = null, string serviceAccountId = null, string serviceAccountName = null, string topicRegex = null, string topicsDir = null, string maxTasks = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo KafkaAzureCosmosDBSinkConnectorInfo(Azure.ResourceManager.Confluent.Models.ConfluentAuthType? authType = default(Azure.ResourceManager.Confluent.Models.ConfluentAuthType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? inputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? outputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), string apiKey = null, string apiSecret = null, string serviceAccountId = null, string serviceAccountName = null, System.Collections.Generic.IEnumerable<string> topics = null, string topicsDir = null, string flushSize = null, string maxTasks = null, string timeInterval = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo KafkaAzureCosmosDBSourceConnectorInfo(Azure.ResourceManager.Confluent.Models.ConfluentAuthType? authType = default(Azure.ResourceManager.Confluent.Models.ConfluentAuthType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? inputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? outputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), string apiKey = null, string apiSecret = null, string serviceAccountId = null, string serviceAccountName = null, string topicRegex = null, string topicsDir = null, string maxTasks = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo KafkaAzureSynapseAnalyticsSinkConnectorInfo(Azure.ResourceManager.Confluent.Models.ConfluentAuthType? authType = default(Azure.ResourceManager.Confluent.Models.ConfluentAuthType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? inputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType? outputFormat = default(Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType?), string apiKey = null, string apiSecret = null, string serviceAccountId = null, string serviceAccountName = null, System.Collections.Generic.IEnumerable<string> topics = null, string topicsDir = null, string flushSize = null, string maxTasks = null, string timeInterval = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.LatestLinkedSaaSResult LatestLinkedSaaSResult(Azure.Core.ResourceIdentifier saaSResourceId = null, bool? isHiddenSaaS = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.LogRules LogRules(bool? sendAadLogs = default(bool?), bool? sendSubscriptionLogs = default(bool?), bool? sendActivityLogs = default(bool?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.Models.FilteringTag> filteringTags = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.MetadataEntity MetadataEntity(string self = null, string resourceName = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? updatedOn = default(System.DateTimeOffset?), System.DateTimeOffset? deletedOn = default(System.DateTimeOffset?)) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.MonitorProperties MonitorProperties(string organizationId = null, string environmentId = null, string environmentName = null, string clusterId = null, string clusterName = null, string topicId = null, string topicName = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Confluent.Models.ConfluentKeyValuePair> dictionary = null, Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? provisioningState = default(Azure.ResourceManager.Confluent.Models.ConfluentProvisionState?), Azure.ResourceManager.Confluent.Models.MonitoringStatus? monitoringStatus = default(Azure.ResourceManager.Confluent.Models.MonitoringStatus?)) { throw null; }
-        public static Azure.ResourceManager.Confluent.MonitorResourceData MonitorResourceData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Confluent.Models.MonitorProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.MonitorResourcePatch MonitorResourcePatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
+        public static Azure.ResourceManager.Confluent.MonitorData MonitorData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.MonitorPatch MonitorPatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.ResourceManager.Confluent.MonitorTagRuleData MonitorTagRuleData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties MonitorTagRuleProperties(Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? provisioningState = default(Azure.ResourceManager.Confluent.Models.ConfluentProvisionState?), Azure.ResourceManager.Confluent.Models.LogRules logRules = null) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.PartnerInfoBase PartnerInfoBase(string partnerConnectorType = null) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties MonitorTagRuleProperties(Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? provisioningState = default(Azure.ResourceManager.Confluent.Models.ConfluentProvisionState?), Azure.ResourceManager.Confluent.Models.ConfluentLogRules logRules = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.RegionSpecEntity RegionSpecEntity(string name = null, string cloud = null, string regionName = null, System.Collections.Generic.IEnumerable<string> packages = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.SaaSResourceDetailsResult SaaSResourceDetailsResult(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string saasId = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.SCClusterByokEntity SCClusterByokEntity(string id = null, string related = null, string resourceName = null) { throw null; }
@@ -1094,15 +1094,15 @@ namespace Azure.ResourceManager.Confluent.Models
         public static Azure.ResourceManager.Confluent.Models.TopicsInputConfig TopicsInputConfig(string name = null, string value = null) { throw null; }
         public static Azure.ResourceManager.Confluent.Models.VNetInjectionDetails VNetInjectionDetails(Azure.Core.ResourceIdentifier virtualNetworkResourceId = null, Azure.Core.ResourceIdentifier subnetResourceId = null) { throw null; }
     }
-    public partial class AzureBlobStorageSinkConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo>
+    public partial class AzureBlobStorageSinkConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo>
     {
         public AzureBlobStorageSinkConnectorServiceInfo() { }
         public string StorageAccountKey { get { throw null; } set { } }
         public string StorageAccountName { get { throw null; } set { } }
         public string StorageContainerName { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1110,15 +1110,15 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSinkConnectorServiceInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class AzureBlobStorageSourceConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo>
+    public partial class AzureBlobStorageSourceConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo>
     {
         public AzureBlobStorageSourceConnectorServiceInfo() { }
         public string StorageAccountKey { get { throw null; } set { } }
         public string StorageAccountName { get { throw null; } set { } }
         public string StorageContainerName { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1126,7 +1126,7 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureBlobStorageSourceConnectorServiceInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class AzureCosmosDBSinkConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo>
+    public partial class AzureCosmosDBSinkConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo>
     {
         public AzureCosmosDBSinkConnectorServiceInfo() { }
         public string CosmosConnectionEndpoint { get { throw null; } set { } }
@@ -1135,9 +1135,9 @@ namespace Azure.ResourceManager.Confluent.Models
         public string CosmosIdStrategy { get { throw null; } set { } }
         public string CosmosMasterKey { get { throw null; } set { } }
         public string CosmosWriteDetails { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1145,7 +1145,7 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSinkConnectorServiceInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class AzureCosmosDBSourceConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo>
+    public partial class AzureCosmosDBSourceConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo>
     {
         public AzureCosmosDBSourceConnectorServiceInfo() { }
         public string CosmosConnectionEndpoint { get { throw null; } set { } }
@@ -1155,9 +1155,9 @@ namespace Azure.ResourceManager.Confluent.Models
         public string CosmosMasterKey { get { throw null; } set { } }
         public string CosmosMessageKeyField { get { throw null; } set { } }
         public bool? IsCosmosMessageKeyEnabled { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1165,16 +1165,16 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureCosmosDBSourceConnectorServiceInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class AzureSynapseAnalyticsSinkConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureSynapseAnalyticsSinkConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureSynapseAnalyticsSinkConnectorServiceInfo>
+    public partial class AzureSynapseAnalyticsSinkConnectorServiceInfo : Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureSynapseAnalyticsSinkConnectorServiceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.AzureSynapseAnalyticsSinkConnectorServiceInfo>
     {
         public AzureSynapseAnalyticsSinkConnectorServiceInfo() { }
         public string SynapseSqlDatabaseName { get { throw null; } set { } }
         public string SynapseSqlPassword { get { throw null; } set { } }
         public string SynapseSqlServerName { get { throw null; } set { } }
         public string SynapseSqlUser { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.AzureSynapseAnalyticsSinkConnectorServiceInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureSynapseAnalyticsSinkConnectorServiceInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.AzureSynapseAnalyticsSinkConnectorServiceInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1363,6 +1363,92 @@ namespace Azure.ResourceManager.Confluent.Models
         public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ConfluentConnectorClass : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ConfluentConnectorClass(string value) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass AzureBlobSink { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass AzureBlobSource { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass AzureCosmosV2Sink { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass AzureCosmosV2Source { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass left, Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass left, Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class ConfluentConnectorInfo : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo>
+    {
+        public ConfluentConnectorInfo() { }
+        public Azure.ResourceManager.Confluent.Models.ConfluentConnectorClass? ConnectorClass { get { throw null; } set { } }
+        public string ConnectorId { get { throw null; } set { } }
+        public string ConnectorName { get { throw null; } set { } }
+        public Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus? ConnectorState { get { throw null; } set { } }
+        public Azure.ResourceManager.Confluent.Models.ConfluentConnectorType? ConnectorType { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public abstract partial class ConfluentConnectorServiceTypeInfo : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo>
+    {
+        internal ConfluentConnectorServiceTypeInfo() { }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentConnectorServiceTypeInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ConfluentConnectorStatus : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ConfluentConnectorStatus(string value) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus Failed { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus Paused { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus Provisioning { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus Running { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus left, Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus left, Azure.ResourceManager.Confluent.Models.ConfluentConnectorStatus right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ConfluentConnectorType : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConfluentConnectorType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ConfluentConnectorType(string value) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorType Sink { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentConnectorType Source { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Confluent.Models.ConfluentConnectorType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Confluent.Models.ConfluentConnectorType left, Azure.ResourceManager.Confluent.Models.ConfluentConnectorType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentConnectorType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentConnectorType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConfluentConnectorType left, Azure.ResourceManager.Confluent.Models.ConfluentConnectorType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct ConfluentDataFormatType : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConfluentDataFormatType>
     {
         private readonly object _dummy;
@@ -1414,6 +1500,96 @@ namespace Azure.ResourceManager.Confluent.Models
         Azure.ResourceManager.Confluent.Models.ConfluentListMetadata System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentListMetadata>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentListMetadata>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentListMetadata>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ConfluentLogFilterAction : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ConfluentLogFilterAction(string value) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction Exclude { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction Include { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction left, Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction left, Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class ConfluentLogFilteringTag : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag>
+    {
+        public ConfluentLogFilteringTag(string name, Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction action) { }
+        public Azure.ResourceManager.Confluent.Models.ConfluentLogFilterAction Action { get { throw null; } set { } }
+        public string Name { get { throw null; } set { } }
+        public string Value { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class ConfluentLogRules : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentLogRules>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentLogRules>
+    {
+        public ConfluentLogRules() { }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Confluent.Models.ConfluentLogFilteringTag> FilteringTags { get { throw null; } }
+        public bool? IsAadLogSendingEnabled { get { throw null; } set { } }
+        public bool? IsActivityLogSendingEnabled { get { throw null; } set { } }
+        public bool? IsSubscriptionLogSendingEnabled { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentLogRules JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentLogRules PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.Models.ConfluentLogRules System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentLogRules>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentLogRules>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.Models.ConfluentLogRules System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentLogRules>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentLogRules>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentLogRules>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class ConfluentMonitorProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties>
+    {
+        public ConfluentMonitorProperties(string environmentId, string clusterId, string topicName) { }
+        public string ClusterId { get { throw null; } set { } }
+        public string ClusterName { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Confluent.Models.ConfluentKeyValuePair> Dictionary { get { throw null; } }
+        public string EnvironmentId { get { throw null; } set { } }
+        public string EnvironmentName { get { throw null; } set { } }
+        public Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus? MonitoringStatus { get { throw null; } }
+        public string OrganizationId { get { throw null; } set { } }
+        public Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? ProvisioningState { get { throw null; } }
+        public string TopicId { get { throw null; } set { } }
+        public string TopicName { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentMonitorProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ConfluentMonitorStatus : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ConfluentMonitorStatus(string value) { throw null; }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus Disabled { get { throw null; } }
+        public static Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus Enabled { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus left, Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus left, Azure.ResourceManager.Confluent.Models.ConfluentMonitorStatus right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class ConfluentNetworkGatewayProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentNetworkGatewayProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentNetworkGatewayProperties>
     {
@@ -1500,6 +1676,19 @@ namespace Azure.ResourceManager.Confluent.Models
         public static implicit operator Azure.ResourceManager.Confluent.Models.ConfluentPackage? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConfluentPackage left, Azure.ResourceManager.Confluent.Models.ConfluentPackage right) { throw null; }
         public override string ToString() { throw null; }
+    }
+    public abstract partial class ConfluentPartnerConnectorInfo : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo>
+    {
+        internal ConfluentPartnerConnectorInfo() { }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct ConfluentProvisionState : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConfluentProvisionState>
@@ -1613,109 +1802,7 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentUserDetail>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConfluentUserDetail>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ConnectorClass : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConnectorClass>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ConnectorClass(string value) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorClass AzureBlobSink { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorClass AzureBlobSource { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorClass AzureCosmosV2Sink { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorClass AzureCosmosV2Source { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Confluent.Models.ConnectorClass other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Confluent.Models.ConnectorClass left, Azure.ResourceManager.Confluent.Models.ConnectorClass right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.ConnectorClass (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.ConnectorClass? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConnectorClass left, Azure.ResourceManager.Confluent.Models.ConnectorClass right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class ConnectorInfoBase : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConnectorInfoBase>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConnectorInfoBase>
-    {
-        public ConnectorInfoBase() { }
-        public Azure.ResourceManager.Confluent.Models.ConnectorClass? ConnectorClass { get { throw null; } set { } }
-        public string ConnectorId { get { throw null; } set { } }
-        public string ConnectorName { get { throw null; } set { } }
-        public Azure.ResourceManager.Confluent.Models.ConnectorStatus? ConnectorState { get { throw null; } set { } }
-        public Azure.ResourceManager.Confluent.Models.ConnectorType? ConnectorType { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Confluent.Models.ConnectorInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Confluent.Models.ConnectorInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Confluent.Models.ConnectorInfoBase System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConnectorInfoBase>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConnectorInfoBase>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.Models.ConnectorInfoBase System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConnectorInfoBase>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConnectorInfoBase>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConnectorInfoBase>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public abstract partial class ConnectorServiceTypeInfoBase : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase>
-    {
-        internal ConnectorServiceTypeInfoBase() { }
-        protected virtual Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.ConnectorServiceTypeInfoBase>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ConnectorStatus : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConnectorStatus>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ConnectorStatus(string value) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorStatus Failed { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorStatus Paused { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorStatus Provisioning { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorStatus Running { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Confluent.Models.ConnectorStatus other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Confluent.Models.ConnectorStatus left, Azure.ResourceManager.Confluent.Models.ConnectorStatus right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.ConnectorStatus (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.ConnectorStatus? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConnectorStatus left, Azure.ResourceManager.Confluent.Models.ConnectorStatus right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ConnectorType : System.IEquatable<Azure.ResourceManager.Confluent.Models.ConnectorType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ConnectorType(string value) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorType Sink { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.ConnectorType Source { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Confluent.Models.ConnectorType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Confluent.Models.ConnectorType left, Azure.ResourceManager.Confluent.Models.ConnectorType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.ConnectorType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.ConnectorType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Confluent.Models.ConnectorType left, Azure.ResourceManager.Confluent.Models.ConnectorType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class FilteringTag : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.FilteringTag>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.FilteringTag>
-    {
-        public FilteringTag(string name, Azure.ResourceManager.Confluent.Models.TagAction action) { }
-        public Azure.ResourceManager.Confluent.Models.TagAction Action { get { throw null; } set { } }
-        public string Name { get { throw null; } set { } }
-        public string Value { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Confluent.Models.FilteringTag JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Confluent.Models.FilteringTag PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Confluent.Models.FilteringTag System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.FilteringTag>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.FilteringTag>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.Models.FilteringTag System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.FilteringTag>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.FilteringTag>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.FilteringTag>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class KafkaAzureBlobStorageSinkConnectorInfo : Azure.ResourceManager.Confluent.Models.PartnerInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo>
+    public partial class KafkaAzureBlobStorageSinkConnectorInfo : Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo>
     {
         public KafkaAzureBlobStorageSinkConnectorInfo() { }
         public string ApiKey { get { throw null; } set { } }
@@ -1730,9 +1817,9 @@ namespace Azure.ResourceManager.Confluent.Models
         public string TimeInterval { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> Topics { get { throw null; } }
         public string TopicsDir { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1740,7 +1827,7 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSinkConnectorInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class KafkaAzureBlobStorageSourceConnectorInfo : Azure.ResourceManager.Confluent.Models.PartnerInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo>
+    public partial class KafkaAzureBlobStorageSourceConnectorInfo : Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo>
     {
         public KafkaAzureBlobStorageSourceConnectorInfo() { }
         public string ApiKey { get { throw null; } set { } }
@@ -1753,9 +1840,9 @@ namespace Azure.ResourceManager.Confluent.Models
         public string ServiceAccountName { get { throw null; } set { } }
         public string TopicRegex { get { throw null; } set { } }
         public string TopicsDir { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1763,7 +1850,7 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureBlobStorageSourceConnectorInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class KafkaAzureCosmosDBSinkConnectorInfo : Azure.ResourceManager.Confluent.Models.PartnerInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo>
+    public partial class KafkaAzureCosmosDBSinkConnectorInfo : Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo>
     {
         public KafkaAzureCosmosDBSinkConnectorInfo() { }
         public string ApiKey { get { throw null; } set { } }
@@ -1778,9 +1865,9 @@ namespace Azure.ResourceManager.Confluent.Models
         public string TimeInterval { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> Topics { get { throw null; } }
         public string TopicsDir { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1788,7 +1875,7 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSinkConnectorInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class KafkaAzureCosmosDBSourceConnectorInfo : Azure.ResourceManager.Confluent.Models.PartnerInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo>
+    public partial class KafkaAzureCosmosDBSourceConnectorInfo : Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo>
     {
         public KafkaAzureCosmosDBSourceConnectorInfo() { }
         public string ApiKey { get { throw null; } set { } }
@@ -1801,9 +1888,9 @@ namespace Azure.ResourceManager.Confluent.Models
         public string ServiceAccountName { get { throw null; } set { } }
         public string TopicRegex { get { throw null; } set { } }
         public string TopicsDir { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1811,7 +1898,7 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureCosmosDBSourceConnectorInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class KafkaAzureSynapseAnalyticsSinkConnectorInfo : Azure.ResourceManager.Confluent.Models.PartnerInfoBase, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo>
+    public partial class KafkaAzureSynapseAnalyticsSinkConnectorInfo : Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo>
     {
         public KafkaAzureSynapseAnalyticsSinkConnectorInfo() { }
         public string ApiKey { get { throw null; } set { } }
@@ -1826,9 +1913,9 @@ namespace Azure.ResourceManager.Confluent.Models
         public string TimeInterval { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> Topics { get { throw null; } }
         public string TopicsDir { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Confluent.Models.PartnerInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override Azure.ResourceManager.Confluent.Models.ConfluentPartnerConnectorInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         Azure.ResourceManager.Confluent.Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1851,23 +1938,6 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.LatestLinkedSaaSResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.LatestLinkedSaaSResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class LogRules : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.LogRules>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.LogRules>
-    {
-        public LogRules() { }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Confluent.Models.FilteringTag> FilteringTags { get { throw null; } }
-        public bool? SendAadLogs { get { throw null; } set { } }
-        public bool? SendActivityLogs { get { throw null; } set { } }
-        public bool? SendSubscriptionLogs { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Confluent.Models.LogRules JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Confluent.Models.LogRules PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Confluent.Models.LogRules System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.LogRules>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.LogRules>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.Models.LogRules System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.LogRules>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.LogRules>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.LogRules>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class MetadataEntity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MetadataEntity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MetadataEntity>
     {
         internal MetadataEntity() { }
@@ -1886,64 +1956,24 @@ namespace Azure.ResourceManager.Confluent.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MetadataEntity>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MetadataEntity>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct MonitoringStatus : System.IEquatable<Azure.ResourceManager.Confluent.Models.MonitoringStatus>
+    public partial class MonitorPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorPatch>
     {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public MonitoringStatus(string value) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.MonitoringStatus Disabled { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.MonitoringStatus Enabled { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Confluent.Models.MonitoringStatus other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Confluent.Models.MonitoringStatus left, Azure.ResourceManager.Confluent.Models.MonitoringStatus right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.MonitoringStatus (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.MonitoringStatus? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Confluent.Models.MonitoringStatus left, Azure.ResourceManager.Confluent.Models.MonitoringStatus right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class MonitorProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorProperties>
-    {
-        public MonitorProperties(string environmentId, string clusterId, string topicName) { }
-        public string ClusterId { get { throw null; } set { } }
-        public string ClusterName { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Confluent.Models.ConfluentKeyValuePair> Dictionary { get { throw null; } }
-        public string EnvironmentId { get { throw null; } set { } }
-        public string EnvironmentName { get { throw null; } set { } }
-        public Azure.ResourceManager.Confluent.Models.MonitoringStatus? MonitoringStatus { get { throw null; } }
-        public string OrganizationId { get { throw null; } set { } }
-        public Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? ProvisioningState { get { throw null; } }
-        public string TopicId { get { throw null; } set { } }
-        public string TopicName { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Confluent.Models.MonitorProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Confluent.Models.MonitorProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Confluent.Models.MonitorProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.Models.MonitorProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class MonitorResourcePatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorResourcePatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorResourcePatch>
-    {
-        public MonitorResourcePatch() { }
+        public MonitorPatch() { }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
-        protected virtual Azure.ResourceManager.Confluent.Models.MonitorResourcePatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Confluent.Models.MonitorPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Confluent.Models.MonitorResourcePatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Confluent.Models.MonitorPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Confluent.Models.MonitorResourcePatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorResourcePatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorResourcePatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.Models.MonitorResourcePatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorResourcePatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorResourcePatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorResourcePatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Confluent.Models.MonitorPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Confluent.Models.MonitorPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class MonitorTagRuleProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties>
     {
         public MonitorTagRuleProperties() { }
-        public Azure.ResourceManager.Confluent.Models.LogRules LogRules { get { throw null; } set { } }
+        public Azure.ResourceManager.Confluent.Models.ConfluentLogRules LogRules { get { throw null; } set { } }
         public Azure.ResourceManager.Confluent.Models.ConfluentProvisionState? ProvisioningState { get { throw null; } }
         protected virtual Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1954,19 +1984,6 @@ namespace Azure.ResourceManager.Confluent.Models
         Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.MonitorTagRuleProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public abstract partial class PartnerInfoBase : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.PartnerInfoBase>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.PartnerInfoBase>
-    {
-        internal PartnerInfoBase() { }
-        protected virtual Azure.ResourceManager.Confluent.Models.PartnerInfoBase JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Confluent.Models.PartnerInfoBase PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Confluent.Models.PartnerInfoBase System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.PartnerInfoBase>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.PartnerInfoBase>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Confluent.Models.PartnerInfoBase System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.PartnerInfoBase>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.PartnerInfoBase>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.PartnerInfoBase>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class RegionSpecEntity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.RegionSpecEntity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.RegionSpecEntity>
     {
@@ -2158,23 +2175,6 @@ namespace Azure.ResourceManager.Confluent.Models
         Azure.ResourceManager.Confluent.Models.SCMetadataEntity System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.SCMetadataEntity>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.SCMetadataEntity>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.SCMetadataEntity>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct TagAction : System.IEquatable<Azure.ResourceManager.Confluent.Models.TagAction>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public TagAction(string value) { throw null; }
-        public static Azure.ResourceManager.Confluent.Models.TagAction Exclude { get { throw null; } }
-        public static Azure.ResourceManager.Confluent.Models.TagAction Include { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Confluent.Models.TagAction other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Confluent.Models.TagAction left, Azure.ResourceManager.Confluent.Models.TagAction right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.TagAction (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Confluent.Models.TagAction? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Confluent.Models.TagAction left, Azure.ResourceManager.Confluent.Models.TagAction right) { throw null; }
-        public override string ToString() { throw null; }
     }
     public partial class TopicMetadataEntity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Confluent.Models.TopicMetadataEntity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Confluent.Models.TopicMetadataEntity>
     {

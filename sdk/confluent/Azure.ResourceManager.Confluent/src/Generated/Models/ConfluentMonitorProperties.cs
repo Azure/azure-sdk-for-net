@@ -12,12 +12,12 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The Confluent log destination and current status of a monitor. </summary>
-    public partial class MonitorProperties
+    public partial class ConfluentMonitorProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MonitorProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentMonitorProperties"/>. </summary>
         /// <param name="environmentId">
         /// The identifier of the Confluent environment that contains the destination
         /// cluster.
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="clusterId"> The identifier of the Confluent cluster containing the destination topic. </param>
         /// <param name="topicName"> The name of the Confluent topic that receives the selected Azure logs. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="environmentId"/>, <paramref name="clusterId"/> or <paramref name="topicName"/> is null. </exception>
-        public MonitorProperties(string environmentId, string clusterId, string topicName)
+        public ConfluentMonitorProperties(string environmentId, string clusterId, string topicName)
         {
             Argument.AssertNotNull(environmentId, nameof(environmentId));
             Argument.AssertNotNull(clusterId, nameof(clusterId));
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Confluent.Models
             Dictionary = new ChangeTrackingList<ConfluentKeyValuePair>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="MonitorProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentMonitorProperties"/>. </summary>
         /// <param name="organizationId">
         /// The identifier of the Confluent organization that contains the destination
         /// environment.
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="provisioningState"> The status of the most recent operation performed on the monitor. </param>
         /// <param name="monitoringStatus"> Indicates whether the monitor is currently sending Azure logs to Confluent. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MonitorProperties(string organizationId, string environmentId, string environmentName, string clusterId, string clusterName, string topicId, string topicName, IList<ConfluentKeyValuePair> dictionary, ConfluentProvisionState? provisioningState, MonitoringStatus? monitoringStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentMonitorProperties(string organizationId, string environmentId, string environmentName, string clusterId, string clusterName, string topicId, string topicName, IList<ConfluentKeyValuePair> dictionary, ConfluentProvisionState? provisioningState, ConfluentMonitorStatus? monitoringStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OrganizationId = organizationId;
             EnvironmentId = environmentId;
@@ -110,6 +110,6 @@ namespace Azure.ResourceManager.Confluent.Models
         public ConfluentProvisionState? ProvisioningState { get; }
 
         /// <summary> Indicates whether the monitor is currently sending Azure logs to Confluent. </summary>
-        public MonitoringStatus? MonitoringStatus { get; }
+        public ConfluentMonitorStatus? MonitoringStatus { get; }
     }
 }

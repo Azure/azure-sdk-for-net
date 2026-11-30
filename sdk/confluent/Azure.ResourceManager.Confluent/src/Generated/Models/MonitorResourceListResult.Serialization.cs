@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Confluent.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (MonitorResourceData item in Value)
+            foreach (MonitorData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Confluent.Models
             {
                 return null;
             }
-            IList<MonitorResourceData> value = default;
+            IList<MonitorData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<MonitorResourceData> array = new List<MonitorResourceData>();
+                    List<MonitorData> array = new List<MonitorData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MonitorResourceData.DeserializeMonitorResourceData(item, options));
+                        array.Add(MonitorData.DeserializeMonitorData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MonitorResourceListResult(value ?? new ChangeTrackingList<MonitorResourceData>(), nextLink, additionalBinaryDataProperties);
+            return new MonitorResourceListResult(value ?? new ChangeTrackingList<MonitorData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

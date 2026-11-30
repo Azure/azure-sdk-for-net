@@ -2218,11 +2218,11 @@ namespace Azure.ResourceManager.Confluent
             }
         }
 
-        /// <summary> Gets a collection of MonitorResources in the <see cref="ConfluentOrganizationResource"/>. </summary>
-        /// <returns> An object representing collection of MonitorResources and their operations over a MonitorResource. </returns>
-        public virtual MonitorResourceCollection GetMonitorResources()
+        /// <summary> Gets a collection of Monitors in the <see cref="ConfluentOrganizationResource"/>. </summary>
+        /// <returns> An object representing collection of Monitors and their operations over a MonitorResource. </returns>
+        public virtual MonitorCollection GetMonitors()
         {
-            return GetCachedClient(client => new MonitorResourceCollection(client, Id));
+            return GetCachedClient(client => new MonitorCollection(client, Id));
         }
 
         /// <summary> Gets a monitor and its configured Confluent log destination. </summary>
@@ -2231,11 +2231,11 @@ namespace Azure.ResourceManager.Confluent
         /// <exception cref="ArgumentNullException"> <paramref name="monitorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="monitorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<MonitorResource>> GetMonitorResourceAsync(string monitorName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MonitorResource>> GetMonitorAsync(string monitorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(monitorName, nameof(monitorName));
 
-            return await GetMonitorResources().GetAsync(monitorName, cancellationToken).ConfigureAwait(false);
+            return await GetMonitors().GetAsync(monitorName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a monitor and its configured Confluent log destination. </summary>
@@ -2244,11 +2244,11 @@ namespace Azure.ResourceManager.Confluent
         /// <exception cref="ArgumentNullException"> <paramref name="monitorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="monitorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<MonitorResource> GetMonitorResource(string monitorName, CancellationToken cancellationToken = default)
+        public virtual Response<MonitorResource> GetMonitor(string monitorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(monitorName, nameof(monitorName));
 
-            return GetMonitorResources().Get(monitorName, cancellationToken);
+            return GetMonitors().Get(monitorName, cancellationToken);
         }
 
         /// <summary> Gets a collection of SCEnvironmentRecords in the <see cref="ConfluentOrganizationResource"/>. </summary>

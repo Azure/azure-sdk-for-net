@@ -17,23 +17,23 @@ namespace Azure.ResourceManager.Confluent
     /// A monitor that defines the Confluent environment, cluster, and topic to which
     /// selected Azure logs are sent.
     /// </summary>
-    public partial class MonitorResourceData : TrackedResourceData
+    public partial class MonitorData : TrackedResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="MonitorResourceData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="MonitorData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The configured Confluent log destination and current status of the monitor. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
-        public MonitorResourceData(AzureLocation location, MonitorProperties properties) : base(location)
+        public MonitorData(AzureLocation location, ConfluentMonitorProperties properties) : base(location)
         {
             Argument.AssertNotNull(properties, nameof(properties));
 
             Properties = properties;
         }
 
-        /// <summary> Initializes a new instance of <see cref="MonitorResourceData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="MonitorData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -42,13 +42,13 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The configured Confluent log destination and current status of the monitor. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MonitorResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MonitorProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal MonitorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ConfluentMonitorProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The configured Confluent log destination and current status of the monitor. </summary>
-        public MonitorProperties Properties { get; set; }
+        public ConfluentMonitorProperties Properties { get; set; }
     }
 }

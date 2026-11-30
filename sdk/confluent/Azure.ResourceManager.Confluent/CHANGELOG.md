@@ -4,9 +4,16 @@
 
 ### Features Added
 
+- Upgraded the service API version to `2026-10-21-preview`.
+- Added Confluent monitor resources and tag rules for selecting Azure logs sent to Confluent.
+
 ### Breaking Changes
 
+- Renamed preview connector models with Confluent-specific names.
+
 ### Bugs Fixed
+
+- Restored JSON serialization and deserialization for the backward-compatible `SCClusterRecord` and `SCEnvironmentRecord` models.
 
 ### Other Changes
 

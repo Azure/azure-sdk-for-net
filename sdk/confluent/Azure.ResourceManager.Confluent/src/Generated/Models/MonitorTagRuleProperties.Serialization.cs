@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 return null;
             }
             ConfluentProvisionState? provisioningState = default;
-            LogRules logRules = default;
+            ConfluentLogRules logRules = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    logRules = LogRules.DeserializeLogRules(prop.Value, options);
+                    logRules = ConfluentLogRules.DeserializeConfluentLogRules(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -15,21 +15,21 @@ namespace Azure.ResourceManager.Confluent.Models
     /// Rules that select Azure log categories and Azure resources whose logs are
     /// sent to the monitor's configured Confluent topic.
     /// </summary>
-    public partial class LogRules
+    public partial class ConfluentLogRules
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LogRules"/>. </summary>
-        public LogRules()
+        /// <summary> Initializes a new instance of <see cref="ConfluentLogRules"/>. </summary>
+        public ConfluentLogRules()
         {
-            FilteringTags = new ChangeTrackingList<FilteringTag>();
+            FilteringTags = new ChangeTrackingList<ConfluentLogFilteringTag>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="LogRules"/>. </summary>
-        /// <param name="sendAadLogs"> Specifies whether Microsoft Entra ID logs are sent to Confluent. </param>
-        /// <param name="sendSubscriptionLogs"> Specifies whether Azure subscription logs are sent to Confluent. </param>
-        /// <param name="sendActivityLogs"> Specifies whether activity logs from Azure resources are sent to Confluent. </param>
+        /// <summary> Initializes a new instance of <see cref="ConfluentLogRules"/>. </summary>
+        /// <param name="isAadLogSendingEnabled"> Specifies whether Microsoft Entra ID logs are sent to Confluent. </param>
+        /// <param name="isSubscriptionLogSendingEnabled"> Specifies whether Azure subscription logs are sent to Confluent. </param>
+        /// <param name="isActivityLogSendingEnabled"> Specifies whether activity logs from Azure resources are sent to Confluent. </param>
         /// <param name="filteringTags">
         /// Azure resource-tag filters applied when activity logs are enabled. If only
         /// exclusion filters are present, logs from all resources except matching
@@ -38,23 +38,23 @@ namespace Azure.ResourceManager.Confluent.Models
         /// filters.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LogRules(bool? sendAadLogs, bool? sendSubscriptionLogs, bool? sendActivityLogs, IList<FilteringTag> filteringTags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentLogRules(bool? isAadLogSendingEnabled, bool? isSubscriptionLogSendingEnabled, bool? isActivityLogSendingEnabled, IList<ConfluentLogFilteringTag> filteringTags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            SendAadLogs = sendAadLogs;
-            SendSubscriptionLogs = sendSubscriptionLogs;
-            SendActivityLogs = sendActivityLogs;
+            IsAadLogSendingEnabled = isAadLogSendingEnabled;
+            IsSubscriptionLogSendingEnabled = isSubscriptionLogSendingEnabled;
+            IsActivityLogSendingEnabled = isActivityLogSendingEnabled;
             FilteringTags = filteringTags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies whether Microsoft Entra ID logs are sent to Confluent. </summary>
-        public bool? SendAadLogs { get; set; }
+        public bool? IsAadLogSendingEnabled { get; set; }
 
         /// <summary> Specifies whether Azure subscription logs are sent to Confluent. </summary>
-        public bool? SendSubscriptionLogs { get; set; }
+        public bool? IsSubscriptionLogSendingEnabled { get; set; }
 
         /// <summary> Specifies whether activity logs from Azure resources are sent to Confluent. </summary>
-        public bool? SendActivityLogs { get; set; }
+        public bool? IsActivityLogSendingEnabled { get; set; }
 
         /// <summary>
         /// Azure resource-tag filters applied when activity logs are enabled. If only
@@ -63,6 +63,6 @@ namespace Azure.ResourceManager.Confluent.Models
         /// from matching resources. Exclusion filters take precedence over inclusion
         /// filters.
         /// </summary>
-        public IList<FilteringTag> FilteringTags { get; }
+        public IList<ConfluentLogFilteringTag> FilteringTags { get; }
     }
 }

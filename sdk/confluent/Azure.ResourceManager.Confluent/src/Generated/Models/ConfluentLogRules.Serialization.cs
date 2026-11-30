@@ -17,51 +17,51 @@ namespace Azure.ResourceManager.Confluent.Models
     /// Rules that select Azure log categories and Azure resources whose logs are
     /// sent to the monitor's configured Confluent topic.
     /// </summary>
-    public partial class LogRules : IJsonModel<LogRules>
+    public partial class ConfluentLogRules : IJsonModel<ConfluentLogRules>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual LogRules PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ConfluentLogRules PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogRules>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentLogRules>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeLogRules(document.RootElement, options);
+                        return DeserializeConfluentLogRules(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(LogRules)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentLogRules)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogRules>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentLogRules>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerConfluentContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(LogRules)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentLogRules)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<LogRules>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConfluentLogRules>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LogRules IPersistableModel<LogRules>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ConfluentLogRules IPersistableModel<ConfluentLogRules>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<LogRules>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ConfluentLogRules>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<LogRules>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ConfluentLogRules>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -72,31 +72,31 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogRules>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentLogRules>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(LogRules)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentLogRules)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(SendAadLogs))
+            if (Optional.IsDefined(IsAadLogSendingEnabled))
             {
                 writer.WritePropertyName("sendAadLogs"u8);
-                writer.WriteBooleanValue(SendAadLogs.Value);
+                writer.WriteBooleanValue(IsAadLogSendingEnabled.Value);
             }
-            if (Optional.IsDefined(SendSubscriptionLogs))
+            if (Optional.IsDefined(IsSubscriptionLogSendingEnabled))
             {
                 writer.WritePropertyName("sendSubscriptionLogs"u8);
-                writer.WriteBooleanValue(SendSubscriptionLogs.Value);
+                writer.WriteBooleanValue(IsSubscriptionLogSendingEnabled.Value);
             }
-            if (Optional.IsDefined(SendActivityLogs))
+            if (Optional.IsDefined(IsActivityLogSendingEnabled))
             {
                 writer.WritePropertyName("sendActivityLogs"u8);
-                writer.WriteBooleanValue(SendActivityLogs.Value);
+                writer.WriteBooleanValue(IsActivityLogSendingEnabled.Value);
             }
             if (Optional.IsCollectionDefined(FilteringTags))
             {
                 writer.WritePropertyName("filteringTags"u8);
                 writer.WriteStartArray();
-                foreach (FilteringTag item in FilteringTags)
+                foreach (ConfluentLogFilteringTag item in FilteringTags)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -121,33 +121,33 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LogRules IJsonModel<LogRules>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ConfluentLogRules IJsonModel<ConfluentLogRules>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual LogRules JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ConfluentLogRules JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LogRules>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentLogRules>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(LogRules)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentLogRules)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeLogRules(document.RootElement, options);
+            return DeserializeConfluentLogRules(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static LogRules DeserializeLogRules(JsonElement element, ModelReaderWriterOptions options)
+        internal static ConfluentLogRules DeserializeConfluentLogRules(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            bool? sendAadLogs = default;
-            bool? sendSubscriptionLogs = default;
-            bool? sendActivityLogs = default;
-            IList<FilteringTag> filteringTags = default;
+            bool? isAadLogSendingEnabled = default;
+            bool? isSubscriptionLogSendingEnabled = default;
+            bool? isActivityLogSendingEnabled = default;
+            IList<ConfluentLogFilteringTag> filteringTags = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    sendAadLogs = prop.Value.GetBoolean();
+                    isAadLogSendingEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("sendSubscriptionLogs"u8))
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    sendSubscriptionLogs = prop.Value.GetBoolean();
+                    isSubscriptionLogSendingEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("sendActivityLogs"u8))
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    sendActivityLogs = prop.Value.GetBoolean();
+                    isActivityLogSendingEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("filteringTags"u8))
@@ -184,10 +184,10 @@ namespace Azure.ResourceManager.Confluent.Models
                     {
                         continue;
                     }
-                    List<FilteringTag> array = new List<FilteringTag>();
+                    List<ConfluentLogFilteringTag> array = new List<ConfluentLogFilteringTag>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FilteringTag.DeserializeFilteringTag(item, options));
+                        array.Add(ConfluentLogFilteringTag.DeserializeConfluentLogFilteringTag(item, options));
                     }
                     filteringTags = array;
                     continue;
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LogRules(sendAadLogs, sendSubscriptionLogs, sendActivityLogs, filteringTags ?? new ChangeTrackingList<FilteringTag>(), additionalBinaryDataProperties);
+            return new ConfluentLogRules(isAadLogSendingEnabled, isSubscriptionLogSendingEnabled, isActivityLogSendingEnabled, filteringTags ?? new ChangeTrackingList<ConfluentLogFilteringTag>(), additionalBinaryDataProperties);
         }
     }
 }

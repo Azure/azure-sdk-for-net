@@ -1,6 +1,6 @@
 directory: specification/confluent/resource-manager/Microsoft.Confluent/Confluent
-commit: bd275910182c2fffe8805f45c69a2b6f17532471
-repo: Azure/azure-rest-api-specs
+commit: c70b4d92b3d04634992ad5aea8e66dac0099efe3
+repo: ArcturusZhang/azure-rest-api-specs
 additionalDirectories: 
 
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// Confluent topic.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MonitorTagRuleProperties(ConfluentProvisionState? provisioningState, LogRules logRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MonitorTagRuleProperties(ConfluentProvisionState? provisioningState, ConfluentLogRules logRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             LogRules = logRules;
@@ -42,6 +42,6 @@ namespace Azure.ResourceManager.Confluent.Models
         /// Rules that specify which Azure logs are sent to the monitor's configured
         /// Confluent topic.
         /// </summary>
-        public LogRules LogRules { get; set; }
+        public ConfluentLogRules LogRules { get; set; }
     }
 }

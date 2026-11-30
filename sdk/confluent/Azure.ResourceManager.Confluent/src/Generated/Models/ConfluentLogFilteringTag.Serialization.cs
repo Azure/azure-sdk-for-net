@@ -17,56 +17,56 @@ namespace Azure.ResourceManager.Confluent.Models
     /// A tag filter that includes or excludes activity logs from matching Azure
     /// resources.
     /// </summary>
-    public partial class FilteringTag : IJsonModel<FilteringTag>
+    public partial class ConfluentLogFilteringTag : IJsonModel<ConfluentLogFilteringTag>
     {
-        /// <summary> Initializes a new instance of <see cref="FilteringTag"/> for deserialization. </summary>
-        internal FilteringTag()
+        /// <summary> Initializes a new instance of <see cref="ConfluentLogFilteringTag"/> for deserialization. </summary>
+        internal ConfluentLogFilteringTag()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual FilteringTag PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ConfluentLogFilteringTag PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FilteringTag>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentLogFilteringTag>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeFilteringTag(document.RootElement, options);
+                        return DeserializeConfluentLogFilteringTag(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(FilteringTag)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentLogFilteringTag)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FilteringTag>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentLogFilteringTag>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerConfluentContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(FilteringTag)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentLogFilteringTag)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<FilteringTag>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConfluentLogFilteringTag>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FilteringTag IPersistableModel<FilteringTag>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ConfluentLogFilteringTag IPersistableModel<ConfluentLogFilteringTag>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<FilteringTag>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ConfluentLogFilteringTag>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<FilteringTag>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ConfluentLogFilteringTag>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -77,10 +77,10 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FilteringTag>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentLogFilteringTag>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(FilteringTag)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentLogFilteringTag)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
@@ -110,24 +110,24 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FilteringTag IJsonModel<FilteringTag>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ConfluentLogFilteringTag IJsonModel<ConfluentLogFilteringTag>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual FilteringTag JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ConfluentLogFilteringTag JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FilteringTag>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentLogFilteringTag>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(FilteringTag)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentLogFilteringTag)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeFilteringTag(document.RootElement, options);
+            return DeserializeConfluentLogFilteringTag(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static FilteringTag DeserializeFilteringTag(JsonElement element, ModelReaderWriterOptions options)
+        internal static ConfluentLogFilteringTag DeserializeConfluentLogFilteringTag(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.Confluent.Models
             }
             string name = default;
             string value = default;
-            TagAction action = default;
+            ConfluentLogFilterAction action = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 }
                 if (prop.NameEquals("action"u8))
                 {
-                    action = new TagAction(prop.Value.GetString());
+                    action = new ConfluentLogFilterAction(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Confluent.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FilteringTag(name, value, action, additionalBinaryDataProperties);
+            return new ConfluentLogFilteringTag(name, value, action, additionalBinaryDataProperties);
         }
     }
 }

@@ -15,19 +15,19 @@ namespace Azure.ResourceManager.Confluent.Models
     /// A tag filter that includes or excludes activity logs from matching Azure
     /// resources.
     /// </summary>
-    public partial class FilteringTag
+    public partial class ConfluentLogFilteringTag
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="FilteringTag"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentLogFilteringTag"/>. </summary>
         /// <param name="name"> The Azure resource tag name to match. </param>
         /// <param name="action">
         /// Specifies whether logs from resources matching the tag filter are included
         /// or excluded.
         /// </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
-        public FilteringTag(string name, TagAction action)
+        public ConfluentLogFilteringTag(string name, ConfluentLogFilterAction action)
         {
             Argument.AssertNotNull(name, nameof(name));
 
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.Confluent.Models
             Action = action;
         }
 
-        /// <summary> Initializes a new instance of <see cref="FilteringTag"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentLogFilteringTag"/>. </summary>
         /// <param name="name"> The Azure resource tag name to match. </param>
         /// <param name="value">
         /// The Azure resource tag value to match. When omitted, the filter matches any
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// or excluded.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FilteringTag(string name, string value, TagAction action, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentLogFilteringTag(string name, string value, ConfluentLogFilterAction action, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Value = value;
@@ -67,6 +67,6 @@ namespace Azure.ResourceManager.Confluent.Models
         /// Specifies whether logs from resources matching the tag filter are included
         /// or excluded.
         /// </summary>
-        public TagAction Action { get; set; }
+        public ConfluentLogFilterAction Action { get; set; }
     }
 }

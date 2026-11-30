@@ -7,7 +7,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Text.Json;
 
 namespace Azure.ResourceManager.Confluent.Models
 {
@@ -18,11 +17,13 @@ namespace Azure.ResourceManager.Confluent.Models
     [EditorBrowsable(EditorBrowsableState.Never)]
     public partial class SCClusterRecord : IJsonModel<SCClusterRecord>, IPersistableModel<SCClusterRecord>
     {
+        private readonly IDictionary<string, BinaryData> _serializedAdditionalRawData;
+
         internal SCClusterRecord()
         {
         }
 
-        internal SCClusterRecord(string kind, string id, string name, SCMetadataEntity metadata, SCClusterSpecEntity spec, ClusterStatusEntity status)
+        internal SCClusterRecord(string kind, string id, string name, SCMetadataEntity metadata, SCClusterSpecEntity spec, ClusterStatusEntity status, IDictionary<string, BinaryData> serializedAdditionalRawData = null)
         {
             Kind = kind;
             Id = id;
@@ -30,6 +31,7 @@ namespace Azure.ResourceManager.Confluent.Models
             Metadata = metadata;
             Spec = spec;
             Status = status;
+            _serializedAdditionalRawData = serializedAdditionalRawData;
         }
 
         /// <summary> Id of the cluster. </summary>
@@ -63,34 +65,6 @@ namespace Azure.ResourceManager.Confluent.Models
                 data.Metadata,
                 data.Spec,
                 data.Status);
-        }
-
-        /// <summary> Serialization is not supported for this backward-compatible type. </summary>
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-            throw new NotSupportedException("SCClusterRecord serialization is not supported. Use SCClusterRecordData instead.");
-        }
-
-        SCClusterRecord IJsonModel<SCClusterRecord>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        {
-            throw new NotSupportedException("SCClusterRecord deserialization is not supported. Use SCClusterRecordData instead.");
-        }
-
-        void IJsonModel<SCClusterRecord>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-            JsonModelWriteCore(writer, options);
-        }
-
-        SCClusterRecord IPersistableModel<SCClusterRecord>.Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            throw new NotSupportedException("SCClusterRecord deserialization is not supported. Use SCClusterRecordData instead.");
-        }
-
-        string IPersistableModel<SCClusterRecord>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        BinaryData IPersistableModel<SCClusterRecord>.Write(ModelReaderWriterOptions options)
-        {
-            throw new NotSupportedException("SCClusterRecord serialization is not supported. Use SCClusterRecordData instead.");
         }
     }
 }

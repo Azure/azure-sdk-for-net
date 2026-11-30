@@ -21,15 +21,15 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.Confluent
 {
     /// <summary>
-    /// A class representing a MonitorResource along with the instance operations that can be performed on it.
+    /// A class representing a Monitor along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="MonitorResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ConfluentOrganizationResource"/> using the GetMonitorResources method.
+    /// Otherwise you can get one from its parent resource <see cref="ConfluentOrganizationResource"/> using the GetMonitors method.
     /// </summary>
     public partial class MonitorResource : ArmResource
     {
-        private readonly ClientDiagnostics _monitorResourcesClientDiagnostics;
-        private readonly MonitorResources _monitorResourcesRestClient;
-        private readonly MonitorResourceData _data;
+        private readonly ClientDiagnostics _monitorClientDiagnostics;
+        private readonly Monitor _monitorRestClient;
+        private readonly MonitorData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Confluent/organizations/monitors";
 
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Confluent
         /// <summary> Initializes a new instance of <see cref="MonitorResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal MonitorResource(ArmClient client, MonitorResourceData data) : this(client, data.Id)
+        internal MonitorResource(ArmClient client, MonitorData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -52,9 +52,9 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal MonitorResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string monitorResourceApiVersion);
-            _monitorResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
-            _monitorResourcesRestClient = new MonitorResources(_monitorResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, monitorResourceApiVersion ?? "2026-10-21-preview");
+            TryGetApiVersion(ResourceType, out string monitorApiVersion);
+            _monitorClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
+            _monitorRestClient = new Monitor(_monitorClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, monitorApiVersion ?? "2026-10-21-preview");
             ValidateResourceId(id);
         }
 
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Confluent
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual MonitorResourceData Data
+        public virtual MonitorData Data
         {
             get
             {
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<MonitorResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.Get");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.Get");
             scope.Start();
             try
             {
@@ -127,9 +127,9 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _monitorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<MonitorResourceData> response = Response.FromValue(MonitorResourceData.FromResponse(result), result);
+                Response<MonitorData> response = Response.FromValue(MonitorData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<MonitorResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.Get");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.Get");
             scope.Start();
             try
             {
@@ -175,9 +175,9 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _monitorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<MonitorResourceData> response = Response.FromValue(MonitorResourceData.FromResponse(result), result);
+                Response<MonitorData> response = Response.FromValue(MonitorData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -216,11 +216,11 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<ArmOperation<MonitorResource>> UpdateAsync(WaitUntil waitUntil, MonitorResourcePatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<MonitorResource>> UpdateAsync(WaitUntil waitUntil, MonitorPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.Update");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.Update");
             scope.Start();
             try
             {
@@ -228,11 +228,11 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, MonitorResourcePatch.ToRequestContent(patch), context);
+                HttpMessage message = _monitorRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, MonitorPatch.ToRequestContent(patch), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ConfluentArmOperation<MonitorResource> operation = new ConfluentArmOperation<MonitorResource>(
                     new MonitorResourceOperationSource(Client),
-                    _monitorResourcesClientDiagnostics,
+                    _monitorClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -275,11 +275,11 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual ArmOperation<MonitorResource> Update(WaitUntil waitUntil, MonitorResourcePatch patch, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<MonitorResource> Update(WaitUntil waitUntil, MonitorPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.Update");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.Update");
             scope.Start();
             try
             {
@@ -287,11 +287,11 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, MonitorResourcePatch.ToRequestContent(patch), context);
+                HttpMessage message = _monitorRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, MonitorPatch.ToRequestContent(patch), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ConfluentArmOperation<MonitorResource> operation = new ConfluentArmOperation<MonitorResource>(
                     new MonitorResourceOperationSource(Client),
-                    _monitorResourcesClientDiagnostics,
+                    _monitorClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.Delete");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.Delete");
             scope.Start();
             try
             {
@@ -343,9 +343,9 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorResourcesRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _monitorRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ConfluentArmOperation operation = new ConfluentArmOperation(_monitorResourcesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ConfluentArmOperation operation = new ConfluentArmOperation(_monitorClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     await operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
@@ -385,7 +385,7 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.Delete");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.Delete");
             scope.Start();
             try
             {
@@ -393,9 +393,9 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _monitorResourcesRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _monitorRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ConfluentArmOperation operation = new ConfluentArmOperation(_monitorResourcesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ConfluentArmOperation operation = new ConfluentArmOperation(_monitorClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     operation.WaitForCompletionResponse(cancellationToken);
@@ -419,7 +419,7 @@ namespace Azure.ResourceManager.Confluent
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.AddTag");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.AddTag");
             scope.Start();
             try
             {
@@ -432,15 +432,15 @@ namespace Azure.ResourceManager.Confluent
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _monitorResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                    HttpMessage message = _monitorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<MonitorResourceData> response = Response.FromValue(MonitorResourceData.FromResponse(result), result);
+                    Response<MonitorData> response = Response.FromValue(MonitorData.FromResponse(result), result);
                     return Response.FromValue(new MonitorResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    MonitorResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    MonitorResourcePatch patch = new MonitorResourcePatch();
+                    MonitorData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    MonitorPatch patch = new MonitorPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.Confluent
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.AddTag");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.AddTag");
             scope.Start();
             try
             {
@@ -480,15 +480,15 @@ namespace Azure.ResourceManager.Confluent
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _monitorResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                    HttpMessage message = _monitorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<MonitorResourceData> response = Response.FromValue(MonitorResourceData.FromResponse(result), result);
+                    Response<MonitorData> response = Response.FromValue(MonitorData.FromResponse(result), result);
                     return Response.FromValue(new MonitorResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    MonitorResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    MonitorResourcePatch patch = new MonitorResourcePatch();
+                    MonitorData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    MonitorPatch patch = new MonitorPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -513,7 +513,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.SetTags");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.SetTags");
             scope.Start();
             try
             {
@@ -526,15 +526,15 @@ namespace Azure.ResourceManager.Confluent
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _monitorResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                    HttpMessage message = _monitorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<MonitorResourceData> response = Response.FromValue(MonitorResourceData.FromResponse(result), result);
+                    Response<MonitorData> response = Response.FromValue(MonitorData.FromResponse(result), result);
                     return Response.FromValue(new MonitorResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    MonitorResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    MonitorResourcePatch patch = new MonitorResourcePatch();
+                    MonitorData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    MonitorPatch patch = new MonitorPatch();
                     patch.Tags.ReplaceWith(tags);
                     ArmOperation<MonitorResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -555,7 +555,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.SetTags");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.SetTags");
             scope.Start();
             try
             {
@@ -568,15 +568,15 @@ namespace Azure.ResourceManager.Confluent
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _monitorResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                    HttpMessage message = _monitorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<MonitorResourceData> response = Response.FromValue(MonitorResourceData.FromResponse(result), result);
+                    Response<MonitorData> response = Response.FromValue(MonitorData.FromResponse(result), result);
                     return Response.FromValue(new MonitorResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    MonitorResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    MonitorResourcePatch patch = new MonitorResourcePatch();
+                    MonitorData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    MonitorPatch patch = new MonitorPatch();
                     patch.Tags.ReplaceWith(tags);
                     ArmOperation<MonitorResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -597,7 +597,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.RemoveTag");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.RemoveTag");
             scope.Start();
             try
             {
@@ -610,15 +610,15 @@ namespace Azure.ResourceManager.Confluent
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _monitorResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                    HttpMessage message = _monitorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<MonitorResourceData> response = Response.FromValue(MonitorResourceData.FromResponse(result), result);
+                    Response<MonitorData> response = Response.FromValue(MonitorData.FromResponse(result), result);
                     return Response.FromValue(new MonitorResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    MonitorResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    MonitorResourcePatch patch = new MonitorResourcePatch();
+                    MonitorData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    MonitorPatch patch = new MonitorPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -643,7 +643,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _monitorResourcesClientDiagnostics.CreateScope("MonitorResource.RemoveTag");
+            using DiagnosticScope scope = _monitorClientDiagnostics.CreateScope("MonitorResource.RemoveTag");
             scope.Start();
             try
             {
@@ -656,15 +656,15 @@ namespace Azure.ResourceManager.Confluent
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _monitorResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                    HttpMessage message = _monitorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<MonitorResourceData> response = Response.FromValue(MonitorResourceData.FromResponse(result), result);
+                    Response<MonitorData> response = Response.FromValue(MonitorData.FromResponse(result), result);
                     return Response.FromValue(new MonitorResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    MonitorResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    MonitorResourcePatch patch = new MonitorResourcePatch();
+                    MonitorData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    MonitorPatch patch = new MonitorPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);

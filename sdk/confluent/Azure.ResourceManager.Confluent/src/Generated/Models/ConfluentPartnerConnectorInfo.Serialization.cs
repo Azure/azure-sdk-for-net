@@ -16,57 +16,57 @@ namespace Azure.ResourceManager.Confluent.Models
     /// The partner info base
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KafkaAzureBlobStorageSinkConnectorInfo"/>, <see cref="KafkaAzureBlobStorageSourceConnectorInfo"/>, <see cref="KafkaAzureCosmosDBSinkConnectorInfo"/>, <see cref="KafkaAzureCosmosDBSourceConnectorInfo"/>, and <see cref="KafkaAzureSynapseAnalyticsSinkConnectorInfo"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownPartnerInfoBase))]
-    public abstract partial class PartnerInfoBase : IJsonModel<PartnerInfoBase>
+    [PersistableModelProxy(typeof(UnknownConfluentPartnerConnectorInfo))]
+    public abstract partial class ConfluentPartnerConnectorInfo : IJsonModel<ConfluentPartnerConnectorInfo>
     {
-        /// <summary> Initializes a new instance of <see cref="PartnerInfoBase"/> for deserialization. </summary>
-        internal PartnerInfoBase()
+        /// <summary> Initializes a new instance of <see cref="ConfluentPartnerConnectorInfo"/> for deserialization. </summary>
+        internal ConfluentPartnerConnectorInfo()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PartnerInfoBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ConfluentPartnerConnectorInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PartnerInfoBase>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentPartnerConnectorInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePartnerInfoBase(document.RootElement, options);
+                        return DeserializeConfluentPartnerConnectorInfo(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PartnerInfoBase)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentPartnerConnectorInfo)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PartnerInfoBase>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentPartnerConnectorInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerConfluentContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PartnerInfoBase)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentPartnerConnectorInfo)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PartnerInfoBase>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConfluentPartnerConnectorInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PartnerInfoBase IPersistableModel<PartnerInfoBase>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ConfluentPartnerConnectorInfo IPersistableModel<ConfluentPartnerConnectorInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PartnerInfoBase>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ConfluentPartnerConnectorInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PartnerInfoBase>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ConfluentPartnerConnectorInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -77,10 +77,10 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PartnerInfoBase>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentPartnerConnectorInfo>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PartnerInfoBase)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentPartnerConnectorInfo)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("partnerConnectorType"u8);
             writer.WriteStringValue(PartnerConnectorType.ToString());
@@ -103,24 +103,24 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PartnerInfoBase IJsonModel<PartnerInfoBase>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ConfluentPartnerConnectorInfo IJsonModel<ConfluentPartnerConnectorInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PartnerInfoBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ConfluentPartnerConnectorInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PartnerInfoBase>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentPartnerConnectorInfo>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PartnerInfoBase)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentPartnerConnectorInfo)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePartnerInfoBase(document.RootElement, options);
+            return DeserializeConfluentPartnerConnectorInfo(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PartnerInfoBase DeserializePartnerInfoBase(JsonElement element, ModelReaderWriterOptions options)
+        internal static ConfluentPartnerConnectorInfo DeserializeConfluentPartnerConnectorInfo(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Confluent.Models
                         return KafkaAzureSynapseAnalyticsSinkConnectorInfo.DeserializeKafkaAzureSynapseAnalyticsSinkConnectorInfo(element, options);
                 }
             }
-            return UnknownPartnerInfoBase.DeserializeUnknownPartnerInfoBase(element, options);
+            return UnknownConfluentPartnerConnectorInfo.DeserializeUnknownConfluentPartnerConnectorInfo(element, options);
         }
     }
 }

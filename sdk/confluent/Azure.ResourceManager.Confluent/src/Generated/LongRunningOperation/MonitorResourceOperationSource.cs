@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Confluent
         MonitorResource IOperationSource<MonitorResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            MonitorResourceData data = MonitorResourceData.DeserializeMonitorResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            MonitorData data = MonitorData.DeserializeMonitorData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new MonitorResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Confluent
         async ValueTask<MonitorResource> IOperationSource<MonitorResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            MonitorResourceData data = MonitorResourceData.DeserializeMonitorResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            MonitorData data = MonitorData.DeserializeMonitorData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new MonitorResource(_client, data);
         }
     }

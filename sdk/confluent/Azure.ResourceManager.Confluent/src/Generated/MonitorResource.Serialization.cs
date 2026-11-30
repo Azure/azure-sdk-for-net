@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.Confluent
 {
     /// <summary></summary>
-    public partial class MonitorResource : IJsonModel<MonitorResourceData>
+    public partial class MonitorResource : IJsonModel<MonitorData>
     {
-        private static IJsonModel<MonitorResourceData> s_dataDeserializationInstance;
+        private static IJsonModel<MonitorData> s_dataDeserializationInstance;
 
-        private static IJsonModel<MonitorResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new MonitorResourceData();
+        private static IJsonModel<MonitorData> DataDeserializationInstance => s_dataDeserializationInstance ??= new MonitorData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<MonitorResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<MonitorResourceData>)Data).Write(writer, options);
+        void IJsonModel<MonitorData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<MonitorData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MonitorResourceData IJsonModel<MonitorResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        MonitorData IJsonModel<MonitorData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MonitorResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<MonitorResourceData>(Data, options, AzureResourceManagerConfluentContext.Default);
+        BinaryData IPersistableModel<MonitorData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<MonitorData>(Data, options, AzureResourceManagerConfluentContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MonitorResourceData IPersistableModel<MonitorResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<MonitorResourceData>(data, options, AzureResourceManagerConfluentContext.Default);
+        MonitorData IPersistableModel<MonitorData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<MonitorData>(data, options, AzureResourceManagerConfluentContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<MonitorResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<MonitorData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

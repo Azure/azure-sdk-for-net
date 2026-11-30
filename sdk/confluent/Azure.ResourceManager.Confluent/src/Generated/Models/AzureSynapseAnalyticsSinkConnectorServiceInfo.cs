@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The authentication info when auth_type is AzureSynapseAnalyticsSinkConnector. </summary>
-    public partial class AzureSynapseAnalyticsSinkConnectorServiceInfo : ConnectorServiceTypeInfoBase
+    public partial class AzureSynapseAnalyticsSinkConnectorServiceInfo : ConfluentConnectorServiceTypeInfo
     {
         /// <summary> Initializes a new instance of <see cref="AzureSynapseAnalyticsSinkConnectorServiceInfo"/>. </summary>
         public AzureSynapseAnalyticsSinkConnectorServiceInfo() : base(ConnectorServiceType.AzureSynapseAnalyticsSinkConnector)

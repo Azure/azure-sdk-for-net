@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Confluent
         internal ConnectorResourceProperties Properties { get; set; }
 
         /// <summary> Connector Info Base. </summary>
-        public ConnectorInfoBase ConnectorBasicInfo
+        public ConfluentConnectorInfo ConnectorBasicInfo
         {
             get
             {
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Confluent
         }
 
         /// <summary> Connector Service type info base properties. </summary>
-        public ConnectorServiceTypeInfoBase ConnectorServiceTypeInfo
+        public ConfluentConnectorServiceTypeInfo ConnectorServiceTypeInfo
         {
             get
             {
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Confluent
         }
 
         /// <summary> The connection information consumed by applications. </summary>
-        public PartnerInfoBase PartnerConnectorInfo
+        public ConfluentPartnerConnectorInfo PartnerConnectorInfo
         {
             get
             {
