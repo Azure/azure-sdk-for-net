@@ -182,9 +182,11 @@ namespace Azure.Generator.Management
         {
             if (inputType is InputModelType model)
             {
-                if (KnownManagementTypes.TryGetInheritableSystemType(model.CrossLanguageDefinitionId, out _))
+                if (KnownManagementTypes.TryGetInheritableSystemType(model.CrossLanguageDefinitionId, out var inheritableSystemType))
                 {
-                    return CreateModel(model)?.Type;
+                    // References need the CLR type to use framework deserialization.
+                    // Inheritance resolves the mapped provider separately through CreateModel.
+                    return inheritableSystemType;
                 }
                 if (KnownManagementTypes.TryGetSystemType(model.CrossLanguageDefinitionId, out var systemType))
                 {

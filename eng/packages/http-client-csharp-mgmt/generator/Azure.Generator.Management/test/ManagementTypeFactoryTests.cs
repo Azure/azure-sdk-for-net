@@ -125,7 +125,8 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.Multiple(() =>
             {
                 Assert.That(proxyProvider, Is.SameAs(resourceProvider));
-                Assert.That(factory.CreateCSharpType(proxy), Is.SameAs(resourceProvider.Type));
+                Assert.That(factory.CreateCSharpType(proxy)!.IsFrameworkType, Is.True);
+                Assert.That(factory.CreateCSharpType(proxy)!.AreNamesEqual(resourceProvider.Type), Is.True);
                 Assert.That(trackedProvider.BaseModelProvider, Is.SameAs(resourceProvider));
                 Assert.That(widgetProvider.BaseModelProvider, Is.SameAs(resourceProvider));
                 Assert.That(widgetProvider.Properties.Select(property => property.Name), Does.Not.Contain("Name"));
@@ -141,6 +142,40 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(code, Does.Contain("prop.NameEquals(\"name\"u8)"));
             Assert.That(code, Does.Contain("prop.NameEquals(\"type\"u8)"));
             Assert.That(code, Does.Contain("prop.NameEquals(\"systemData\"u8)"));
+        }
+
+        [TestCase("Resource", false)]
+        [TestCase("Resource", true)]
+        [TestCase("ProxyResource", false)]
+        [TestCase("ProxyResource", true)]
+        [TestCase("ExtensionResource", false)]
+        [TestCase("ExtensionResource", true)]
+        [TestCase("TrackedResource", false)]
+        [TestCase("TrackedResource", true)]
+        public void CommonResourcePropertiesUseFrameworkDeserialization(string commonType, bool nullable)
+        {
+            var common = InputFactory.Model(commonType, properties: [],
+                usage: InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+            typeof(InputModelType).GetProperty(nameof(InputModelType.CrossLanguageDefinitionId))!
+                .GetSetMethod(true)!.Invoke(common, [$"Azure.ResourceManager.CommonTypes.{commonType}"]);
+            InputType propertyType = nullable ? new InputNullableType(common) : common;
+            var container = InputFactory.Model("Container",
+                properties:
+                [
+                    InputFactory.Property("resource", propertyType),
+                    InputFactory.Property("resources", new InputArrayType("resources", "Sample.Models", propertyType)),
+                    InputFactory.Property("resourcesByName", new InputDictionaryType("resourcesByName", InputPrimitiveType.String, propertyType))
+                ],
+                usage: InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [common, container]);
+            var provider = plugin.Object.TypeFactory.CreateModel(container)!;
+            var serialization = provider.SerializationProviders.OfType<MrwSerializationTypeDefinition>().Single();
+
+            var code = new TypeProviderWriter(serialization).Write().Content;
+
+            Assert.That(code, Does.Contain("ModelReaderWriter.Read<"));
+            Assert.That(code, Does.Not.Contain("ResourceData.DeserializeResourceData"));
+            Assert.That(code, Does.Not.Contain("TrackedResourceData.DeserializeTrackedResourceData"));
         }
 
         [TestCase("Azure.ResourceManager.Compute", ExpectedResult = "Compute")]

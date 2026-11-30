@@ -377,8 +377,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="boolValue"> boolean value. </param>
         /// <param name="floatValue"> float value. </param>
         /// <param name="doubleValue"> double value. </param>
+        /// <param name="trackedResource"> Common ARM types used as properties must use framework deserialization. </param>
         /// <returns> A new <see cref="Models.BarProperties"/> instance for mocking. </returns>
-        public static BarProperties BarProperties(Uri serviceUri = default, string something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default)
+        public static BarProperties BarProperties(Uri serviceUri = default, string something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default, TrackedResourceData trackedResource = default)
         {
             return new BarProperties(
                 serviceUri,
@@ -386,6 +387,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 boolValue,
                 floatValue,
                 doubleValue,
+                trackedResource,
                 default);
         }
 
