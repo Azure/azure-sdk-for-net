@@ -17,20 +17,6 @@ namespace Azure.ResourceManager.PrivateDns.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PrivateDnsResourceReferenceResult"/>. </summary>
-        internal PrivateDnsResourceReferenceResult()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="PrivateDnsResourceReferenceResult"/>. </summary>
-        /// <param name="properties"> The result of private dns resource reference request. Returns a list of private dns resource references for each of the azure resource in the request. </param>
-        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateDnsResourceReferenceResult(PrivateDnsResourceReferenceResultProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
-        {
-            Properties = properties;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
-        }
-
         /// <summary> The result of private dns resource reference request. Returns a list of private dns resource references for each of the azure resource in the request. </summary>
         [WirePath("properties")]
         internal PrivateDnsResourceReferenceResultProperties Properties { get; }

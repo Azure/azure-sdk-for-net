@@ -78,5 +78,24 @@ namespace Azure.ResourceManager.PrivateDns
 
         /// <summary> Is the record set auto-registered in the Private DNS zone through a virtual network link?. </summary>
         public bool? IsAutoRegistered => Properties is null ? default : Properties.IsAutoRegistered;
+
+        // The generated record-set properties are internal; forward the new feature through the preserved public record hierarchy.
+        /// <summary> Gets or sets the resource ID of the private traffic manager profile supplying this record set's value. Cannot be combined with A, AAAA, or CNAME records. </summary>
+        public ResourceIdentifier TrafficManagementProfileId
+        {
+            get => Properties is null ? default : Properties.TrafficManagementProfileId;
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new PrivateDnsRecordSetProperties();
+                }
+                Properties.TrafficManagementProfileId = value;
+            }
+        }
+
+        // Forward the service's read-only provisioning state without adding a setter.
+        /// <summary> Gets the provisioning state of the record set. </summary>
+        public PrivateDnsProvisioningState? ProvisioningState => Properties is null ? default : Properties.ProvisioningState;
     }
 }

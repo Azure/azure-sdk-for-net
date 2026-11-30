@@ -5,15 +5,12 @@
 
 #nullable disable
 
-using System;
 using System.Threading;
-using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.PrivateDns;
-using Azure.ResourceManager.PrivateDns.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.PrivateDns.Mocking
@@ -102,102 +99,6 @@ namespace Azure.ResourceManager.PrivateDns.Mocking
                 CancellationToken = cancellationToken
             };
             return new PageableWrapper<PrivateDnsZoneData, PrivateDnsZoneResource>(new PrivateDnsZoneData0CollectionResultOfT(PrivateZonesRestClient, Id.SubscriptionId, top, context, "MockablePrivateDnsSubscriptionResource.GetPrivateDnsZones"), data => new PrivateDnsZoneResource(Client, data));
-        }
-
-        /// <summary>
-        /// Returns the private DNS zone records specified by the referencing targetResourceIds.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Network/getPrivateDnsResourceReference. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> PrivateDnsResourceReferenceOperations_GetByTargetResources. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<PrivateDnsResourceReferenceResult>> GetPrivateDnsResourceReferencesByTargetResourcesAsync(PrivateDnsResourceReferenceContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = PrivateDnsResourceReferenceClientDiagnostics.CreateScope("MockablePrivateDnsSubscriptionResource.GetPrivateDnsResourceReferencesByTargetResources");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = PrivateDnsResourceReferenceRestClient.CreateGetPrivateDnsResourceReferencesByTargetResourcesRequest(Id.SubscriptionId, PrivateDnsResourceReferenceContent.ToRequestContent(content), context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PrivateDnsResourceReferenceResult> response = Response.FromValue(PrivateDnsResourceReferenceResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Returns the private DNS zone records specified by the referencing targetResourceIds.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Network/getPrivateDnsResourceReference. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> PrivateDnsResourceReferenceOperations_GetByTargetResources. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<PrivateDnsResourceReferenceResult> GetPrivateDnsResourceReferencesByTargetResources(PrivateDnsResourceReferenceContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = PrivateDnsResourceReferenceClientDiagnostics.CreateScope("MockablePrivateDnsSubscriptionResource.GetPrivateDnsResourceReferencesByTargetResources");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = PrivateDnsResourceReferenceRestClient.CreateGetPrivateDnsResourceReferencesByTargetResourcesRequest(Id.SubscriptionId, PrivateDnsResourceReferenceContent.ToRequestContent(content), context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<PrivateDnsResourceReferenceResult> response = Response.FromValue(PrivateDnsResourceReferenceResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
         }
     }
 }

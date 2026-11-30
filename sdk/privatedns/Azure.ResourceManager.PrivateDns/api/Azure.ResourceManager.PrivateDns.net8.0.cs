@@ -109,6 +109,8 @@ namespace Azure.ResourceManager.PrivateDns
         public string Fqdn { get { throw null; } }
         public bool? IsAutoRegistered { get { throw null; } }
         public System.Collections.Generic.IDictionary<string, string> Metadata { get { throw null; } }
+        public Azure.ResourceManager.PrivateDns.Models.PrivateDnsProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.Core.ResourceIdentifier TrafficManagementProfileId { get { throw null; } set { } }
         public long? TtlInSeconds { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }

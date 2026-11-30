@@ -4,9 +4,15 @@
 
 ### Features Added
 
+- Upgraded the service API version from `2024-06-01` to `2026-06-01-preview`.
+- Added resource-reference lookup by target resource and support for traffic-management-backed record sets, including their provisioning state.
+
 ### Breaking Changes
 
 ### Bugs Fixed
+
+- Ensured resource-reference results expose an empty collection when the response properties are absent.
+- Released request resources after resource-reference lookups without disposing the returned response.
 
 ### Other Changes
 
