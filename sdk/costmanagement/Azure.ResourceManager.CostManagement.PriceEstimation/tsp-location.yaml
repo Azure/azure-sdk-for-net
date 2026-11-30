@@ -1,5 +1,5 @@
 directory: specification/cost-management/resource-manager/Microsoft.CostManagement/PriceEstimation
-commit: 6f85bbb3b12e33f8b08eebcf220a4fb8086fffb1
+commit: c0fe5afb9bbe0bd6ebf7c4d820fc552354b9b5ab
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

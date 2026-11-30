@@ -10,7 +10,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation
+namespace Azure.ResourceManager.CostManagement.PriceEstimation
 {
     internal partial class ChangeTrackingList<T> : IList<T>, IReadOnlyList<T>
     {

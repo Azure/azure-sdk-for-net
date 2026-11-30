@@ -11,7 +11,7 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation
+namespace Azure.ResourceManager.CostManagement.PriceEstimation
 {
     internal static partial class ClientPipelineExtensions
     {

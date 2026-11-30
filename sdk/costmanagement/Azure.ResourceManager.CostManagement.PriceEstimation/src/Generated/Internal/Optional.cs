@@ -8,7 +8,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation
+namespace Azure.ResourceManager.CostManagement.PriceEstimation
 {
     internal static partial class Optional
     {

@@ -8,7 +8,7 @@
 using System.Threading;
 using Azure;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation
+namespace Azure.ResourceManager.CostManagement.PriceEstimation
 {
     internal static partial class CancellationTokenExtensions
     {

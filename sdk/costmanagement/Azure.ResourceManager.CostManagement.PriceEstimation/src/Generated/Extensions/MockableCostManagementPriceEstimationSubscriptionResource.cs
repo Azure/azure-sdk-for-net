@@ -12,17 +12,17 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.CostManagement._PriceEstimation;
-using Azure.ResourceManager.CostManagement._PriceEstimation.Models;
+using Azure.ResourceManager.CostManagement.PriceEstimation;
+using Azure.ResourceManager.CostManagement.PriceEstimation.Models;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
+namespace Azure.ResourceManager.CostManagement.PriceEstimation.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableCostManagementPriceEstimationSubscriptionResource : ArmResource
     {
-        private ClientDiagnostics _priceEstimationClientDiagnostics;
-        private PriceEstimation _priceEstimationRestClient;
+        private ClientDiagnostics _priceEstimationOperationsClientDiagnostics;
+        private PriceEstimationOperations _priceEstimationOperationsRestClient;
 
         /// <summary> Initializes a new instance of MockableCostManagementPriceEstimationSubscriptionResource for mocking. </summary>
         protected MockableCostManagementPriceEstimationSubscriptionResource()
@@ -36,9 +36,9 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
         {
         }
 
-        private ClientDiagnostics PriceEstimationClientDiagnostics => _priceEstimationClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.CostManagement._PriceEstimation.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics PriceEstimationOperationsClientDiagnostics => _priceEstimationOperationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.CostManagement.PriceEstimation.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PriceEstimation PriceEstimationRestClient => _priceEstimationRestClient ??= new PriceEstimation(PriceEstimationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-10-01-preview");
+        private PriceEstimationOperations PriceEstimationOperationsRestClient => _priceEstimationOperationsRestClient ??= new PriceEstimationOperations(PriceEstimationOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-10-01-preview");
 
         /// <summary>
         /// Estimates recurring monthly prices and separate upfront charges using prices
@@ -119,11 +119,11 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<EstimateResult>> EstimatePricesAsync(WaitUntil waitUntil, EstimateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<PriceEstimateResult>> EstimatePricesAsync(WaitUntil waitUntil, PriceEstimateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = PriceEstimationClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.EstimatePrices");
+            using DiagnosticScope scope = PriceEstimationOperationsClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.EstimatePrices");
             scope.Start();
             try
             {
@@ -131,11 +131,11 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PriceEstimationRestClient.CreateEstimatePricesRequest(Guid.Parse(Id.SubscriptionId), EstimateContent.ToRequestContent(content), context);
+                HttpMessage message = PriceEstimationOperationsRestClient.CreateEstimatePricesRequest(Guid.Parse(Id.SubscriptionId), PriceEstimateContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                PriceEstimationArmOperation<EstimateResult> operation = new PriceEstimationArmOperation<EstimateResult>(
-                    new EstimateResultOperationSource(),
-                    PriceEstimationClientDiagnostics,
+                PriceEstimationArmOperation<PriceEstimateResult> operation = new PriceEstimationArmOperation<PriceEstimateResult>(
+                    new PriceEstimateResultOperationSource(),
+                    PriceEstimationOperationsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -232,11 +232,11 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<EstimateResult> EstimatePrices(WaitUntil waitUntil, EstimateContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<PriceEstimateResult> EstimatePrices(WaitUntil waitUntil, PriceEstimateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = PriceEstimationClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.EstimatePrices");
+            using DiagnosticScope scope = PriceEstimationOperationsClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.EstimatePrices");
             scope.Start();
             try
             {
@@ -244,11 +244,11 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PriceEstimationRestClient.CreateEstimatePricesRequest(Guid.Parse(Id.SubscriptionId), EstimateContent.ToRequestContent(content), context);
+                HttpMessage message = PriceEstimationOperationsRestClient.CreateEstimatePricesRequest(Guid.Parse(Id.SubscriptionId), PriceEstimateContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                PriceEstimationArmOperation<EstimateResult> operation = new PriceEstimationArmOperation<EstimateResult>(
-                    new EstimateResultOperationSource(),
-                    PriceEstimationClientDiagnostics,
+                PriceEstimationArmOperation<PriceEstimateResult> operation = new PriceEstimationArmOperation<PriceEstimateResult>(
+                    new PriceEstimateResultOperationSource(),
+                    PriceEstimationOperationsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -293,11 +293,11 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<EstimateResult>> GetEstimatePricesOperationResultAsync(WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<PriceEstimateResult>> GetEstimatePricesOperationResultAsync(WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = PriceEstimationClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.GetEstimatePricesOperationResult");
+            using DiagnosticScope scope = PriceEstimationOperationsClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.GetEstimatePricesOperationResult");
             scope.Start();
             try
             {
@@ -305,11 +305,11 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PriceEstimationRestClient.CreateGetEstimatePricesOperationResultRequest(Guid.Parse(Id.SubscriptionId), operationId, context);
+                HttpMessage message = PriceEstimationOperationsRestClient.CreateGetEstimatePricesOperationResultRequest(Guid.Parse(Id.SubscriptionId), operationId, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                PriceEstimationArmOperation<EstimateResult> operation = new PriceEstimationArmOperation<EstimateResult>(
-                    new EstimateResultOperationSource(),
-                    PriceEstimationClientDiagnostics,
+                PriceEstimationArmOperation<PriceEstimateResult> operation = new PriceEstimationArmOperation<PriceEstimateResult>(
+                    new PriceEstimateResultOperationSource(),
+                    PriceEstimationOperationsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -354,11 +354,11 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<EstimateResult> GetEstimatePricesOperationResult(WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<PriceEstimateResult> GetEstimatePricesOperationResult(WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = PriceEstimationClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.GetEstimatePricesOperationResult");
+            using DiagnosticScope scope = PriceEstimationOperationsClientDiagnostics.CreateScope("MockableCostManagementPriceEstimationSubscriptionResource.GetEstimatePricesOperationResult");
             scope.Start();
             try
             {
@@ -366,11 +366,11 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PriceEstimationRestClient.CreateGetEstimatePricesOperationResultRequest(Guid.Parse(Id.SubscriptionId), operationId, context);
+                HttpMessage message = PriceEstimationOperationsRestClient.CreateGetEstimatePricesOperationResultRequest(Guid.Parse(Id.SubscriptionId), operationId, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                PriceEstimationArmOperation<EstimateResult> operation = new PriceEstimationArmOperation<EstimateResult>(
-                    new EstimateResultOperationSource(),
-                    PriceEstimationClientDiagnostics,
+                PriceEstimationArmOperation<PriceEstimateResult> operation = new PriceEstimationArmOperation<PriceEstimateResult>(
+                    new PriceEstimateResultOperationSource(),
+                    PriceEstimationOperationsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,

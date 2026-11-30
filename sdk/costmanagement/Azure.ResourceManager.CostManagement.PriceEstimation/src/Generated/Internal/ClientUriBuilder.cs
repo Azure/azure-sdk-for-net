@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation
+namespace Azure.ResourceManager.CostManagement.PriceEstimation
 {
     internal partial class ClientUriBuilder
     {

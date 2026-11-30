@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.CostManagement._PriceEstimation;
+using Azure.ResourceManager.CostManagement.PriceEstimation;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
+namespace Azure.ResourceManager.CostManagement.PriceEstimation.Models
 {
     /// <summary> Completeness of one charge period. Clients must not treat unknown statuses as Complete. </summary>
     public readonly partial struct EstimateCostStatus : IEquatable<EstimateCostStatus>

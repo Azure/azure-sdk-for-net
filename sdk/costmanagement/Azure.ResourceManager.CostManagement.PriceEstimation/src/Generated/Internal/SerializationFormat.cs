@@ -5,7 +5,7 @@
 
 #nullable disable
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation
+namespace Azure.ResourceManager.CostManagement.PriceEstimation
 {
     internal enum SerializationFormat
     {

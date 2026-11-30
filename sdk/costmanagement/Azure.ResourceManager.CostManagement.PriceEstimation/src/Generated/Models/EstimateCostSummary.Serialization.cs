@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.CostManagement._PriceEstimation;
+using Azure.ResourceManager.CostManagement.PriceEstimation;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
+namespace Azure.ResourceManager.CostManagement.PriceEstimation.Models
 {
     /// <summary>
     /// A summary for exactly one charge period. Complete requires amount and forbids
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerCostManagement_PriceEstimationContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerCostManagementPriceEstimationContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(EstimateCostSummary)} does not support writing '{options.Format}' format.");
             }

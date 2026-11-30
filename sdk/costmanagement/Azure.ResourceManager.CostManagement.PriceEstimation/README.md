@@ -1,6 +1,6 @@
-# Azure.ResourceManager.CostManagement.PriceEstimation management client library for .NET
+# Azure Cost Management Price Estimation management client library for .NET
 
-This library supports managing Microsoft Azure resources.
+This library estimates recurring monthly costs and separate upfront charges for proposed resource configurations using prices applicable to an Azure subscription. It supports service API version `2026-10-01-preview` and does not deploy or purchase resources.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 
@@ -29,6 +29,10 @@ dotnet add package Azure.ResourceManager.CostManagement.PriceEstimation --prerel
 To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).
 
 ## Key concepts
+
+Submit proposed resource types, resource API versions, and explicitly typed resource and usage inputs through the subscription's `EstimatePrices` or `EstimatePricesAsync` extension method. The returned `ArmOperation` polls the service until the estimate completes.
+
+Monthly and upfront costs are reported separately. Each cost summary distinguishes complete prices, partial known costs, and unavailable prices; an unknown cost must not be treated as zero. Results also describe applied configuration defaults, assumed usage, and pricing gaps.
 
 Key concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).
 

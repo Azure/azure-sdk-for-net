@@ -10,13 +10,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.ResourceManager;
-using Azure.ResourceManager.CostManagement._PriceEstimation.Mocking;
-using Azure.ResourceManager.CostManagement._PriceEstimation.Models;
+using Azure.ResourceManager.CostManagement.PriceEstimation.Mocking;
+using Azure.ResourceManager.CostManagement.PriceEstimation.Models;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation
+namespace Azure.ResourceManager.CostManagement.PriceEstimation
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.CostManagement._PriceEstimation. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager.CostManagement.PriceEstimation. </summary>
     public static partial class CostManagementPriceEstimationExtensions
     {
         /// <param name="subscriptionResource"></param>
@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation
         /// server assumed because they were omitted.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementPriceEstimationSubscriptionResource.EstimatePricesAsync(WaitUntil, EstimateContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementPriceEstimationSubscriptionResource.EstimatePricesAsync(WaitUntil, PriceEstimateContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<ArmOperation<EstimateResult>> EstimatePricesAsync(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, EstimateContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<PriceEstimateResult>> EstimatePricesAsync(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, PriceEstimateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation
         /// server assumed because they were omitted.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementPriceEstimationSubscriptionResource.EstimatePrices(WaitUntil, EstimateContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementPriceEstimationSubscriptionResource.EstimatePrices(WaitUntil, PriceEstimateContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static ArmOperation<EstimateResult> EstimatePrices(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, EstimateContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<PriceEstimateResult> EstimatePrices(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, PriceEstimateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation
         /// <param name="operationId"> The operation identifier from the estimatePrices Location header. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<ArmOperation<EstimateResult>> GetEstimatePricesOperationResultAsync(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<PriceEstimateResult>> GetEstimatePricesOperationResultAsync(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation
         /// <param name="operationId"> The operation identifier from the estimatePrices Location header. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static ArmOperation<EstimateResult> GetEstimatePricesOperationResult(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
+        public static ArmOperation<PriceEstimateResult> GetEstimatePricesOperationResult(this SubscriptionResource subscriptionResource, WaitUntil waitUntil, string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 

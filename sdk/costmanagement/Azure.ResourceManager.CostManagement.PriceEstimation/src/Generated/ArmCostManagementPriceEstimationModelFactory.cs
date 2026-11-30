@@ -8,9 +8,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.ResourceManager.CostManagement._PriceEstimation;
+using Azure.Core;
+using Azure.ResourceManager.CostManagement.PriceEstimation;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
+namespace Azure.ResourceManager.CostManagement.PriceEstimation.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmCostManagementPriceEstimationModelFactory
@@ -18,54 +19,54 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
 
         /// <summary> Resolved pricing configurations and explicitly supplied usage for a normalized month. </summary>
         /// <param name="resources"> Charge-once entries. Position correlates results; no customer identifiers are accepted. </param>
-        /// <returns> A new <see cref="Models.EstimateContent"/> instance for mocking. </returns>
-        public static EstimateContent EstimateContent(IEnumerable<EstimateResourceInput> resources = default)
+        /// <returns> A new <see cref="Models.PriceEstimateContent"/> instance for mocking. </returns>
+        public static PriceEstimateContent PriceEstimateContent(IEnumerable<PriceEstimateResourceInput> resources = default)
         {
-            resources ??= new ChangeTrackingList<EstimateResourceInput>();
+            resources ??= new ChangeTrackingList<PriceEstimateResourceInput>();
 
-            return new EstimateContent((resources ?? new ChangeTrackingList<EstimateResourceInput>()).ToList(), default);
+            return new PriceEstimateContent((resources ?? new ChangeTrackingList<PriceEstimateResourceInput>()).ToList(), default);
         }
 
         /// <summary> One proposed charge entry validated against server-owned metadata. </summary>
         /// <param name="resourceType"> Supported resource type, matched case-insensitively. </param>
         /// <param name="resourceApiVersion"> Supported source resource API version; the service never evaluates that resource or deploys it. </param>
         /// <param name="inputs"> Two named object inputs: resource (an allowlisted subset of the native ARM resource) and usage (consumption and purchase assumptions). Omitted values are completed only by applicable advertised defaults. </param>
-        /// <returns> A new <see cref="Models.EstimateResourceInput"/> instance for mocking. </returns>
-        public static EstimateResourceInput EstimateResourceInput(string resourceType = default, string resourceApiVersion = default, IEnumerable<EstimateNamedValue> inputs = default)
+        /// <returns> A new <see cref="Models.PriceEstimateResourceInput"/> instance for mocking. </returns>
+        public static PriceEstimateResourceInput PriceEstimateResourceInput(ResourceType resourceType = default, string resourceApiVersion = default, IEnumerable<PriceEstimateNamedValue> inputs = default)
         {
-            inputs ??= new ChangeTrackingList<EstimateNamedValue>();
+            inputs ??= new ChangeTrackingList<PriceEstimateNamedValue>();
 
-            return new EstimateResourceInput(resourceType, resourceApiVersion, (inputs ?? new ChangeTrackingList<EstimateNamedValue>()).ToList(), default);
+            return new PriceEstimateResourceInput(resourceType, resourceApiVersion, (inputs ?? new ChangeTrackingList<PriceEstimateNamedValue>()).ToList(), default);
         }
 
         /// <summary> A case-sensitive allowlisted business name and an explicitly typed value. </summary>
         /// <param name="name"> Unique sibling business name, not a customer resource name or a path expression. </param>
         /// <param name="value"> Typed value. Null and coercion from another JSON kind are not accepted. </param>
-        /// <returns> A new <see cref="Models.EstimateNamedValue"/> instance for mocking. </returns>
-        public static EstimateNamedValue EstimateNamedValue(string name = default, EstimateValue value = default)
+        /// <returns> A new <see cref="Models.PriceEstimateNamedValue"/> instance for mocking. </returns>
+        public static PriceEstimateNamedValue PriceEstimateNamedValue(string name = default, PriceEstimateValue value = default)
         {
-            return new EstimateNamedValue(name, value, default);
+            return new PriceEstimateNamedValue(name, value, default);
         }
 
         /// <summary>
         /// Base for the five typed variants. The service rejects unknown kinds, unexpected
         /// properties, duplicate JSON members and malformed variants. A missing value is
         /// represented by omission of its named entry, not by null or a sentinel.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.EstimateArrayValue"/>, <see cref="Models.EstimateBooleanValue"/>, <see cref="Models.EstimateNumberValue"/>, <see cref="Models.EstimateObjectValue"/>, and <see cref="Models.EstimateStringValue"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.PriceEstimateArrayValue"/>, <see cref="Models.PriceEstimateBooleanValue"/>, <see cref="Models.PriceEstimateNumberValue"/>, <see cref="Models.PriceEstimateObjectValue"/>, and <see cref="Models.PriceEstimateStringValue"/>.
         /// </summary>
         /// <param name="kind"> Exact discriminator selecting a supported typed variant. </param>
-        /// <returns> A new <see cref="Models.EstimateValue"/> instance for mocking. </returns>
-        public static EstimateValue EstimateValue(string kind = default)
+        /// <returns> A new <see cref="Models.PriceEstimateValue"/> instance for mocking. </returns>
+        public static PriceEstimateValue PriceEstimateValue(string kind = default)
         {
-            return new UnknownEstimateValue(kind is null ? default : new EstimateValueKind(kind), default);
+            return new UnknownPriceEstimateValue(kind is null ? default : new EstimateValueKind(kind), default);
         }
 
         /// <summary> A resolved string pricing value; not a template, expression, script or secret. </summary>
         /// <param name="value"> Text accepted only when permitted by the selected input definition. </param>
-        /// <returns> A new <see cref="Models.EstimateStringValue"/> instance for mocking. </returns>
-        public static EstimateStringValue EstimateStringValue(string value = default)
+        /// <returns> A new <see cref="Models.PriceEstimateStringValue"/> instance for mocking. </returns>
+        public static PriceEstimateStringValue PriceEstimateStringValue(string value = default)
         {
-            return new EstimateStringValue(EstimateValueKind.String, default, value);
+            return new PriceEstimateStringValue(EstimateValueKind.String, default, value);
         }
 
         /// <summary>
@@ -76,38 +77,38 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
         /// arithmetic is not exact decimal arithmetic.
         /// </summary>
         /// <param name="value"> Parsed using decimal arithmetic. Integer magnitude must not exceed 9007199254740991; non-integer magnitude must not exceed 1000000000. Excess precision and out-of-range values are rejected, not rounded or coerced. </param>
-        /// <returns> A new <see cref="Models.EstimateNumberValue"/> instance for mocking. </returns>
-        public static EstimateNumberValue EstimateNumberValue(double value = default)
+        /// <returns> A new <see cref="Models.PriceEstimateNumberValue"/> instance for mocking. </returns>
+        public static PriceEstimateNumberValue PriceEstimateNumberValue(double value = default)
         {
-            return new EstimateNumberValue(EstimateValueKind.Number, default, value);
+            return new PriceEstimateNumberValue(EstimateValueKind.Number, default, value);
         }
 
         /// <summary> A native JSON true or false pricing value. </summary>
-        /// <param name="value"> Explicit boolean; omission is distinct from false. </param>
-        /// <returns> A new <see cref="Models.EstimateBooleanValue"/> instance for mocking. </returns>
-        public static EstimateBooleanValue EstimateBooleanValue(bool value = default)
+        /// <param name="isTrue"> Explicit boolean; omission is distinct from false. </param>
+        /// <returns> A new <see cref="Models.PriceEstimateBooleanValue"/> instance for mocking. </returns>
+        public static PriceEstimateBooleanValue PriceEstimateBooleanValue(bool isTrue = default)
         {
-            return new EstimateBooleanValue(EstimateValueKind.Boolean, default, value);
+            return new PriceEstimateBooleanValue(EstimateValueKind.Boolean, default, isTrue);
         }
 
         /// <summary> A complete object represented by allowlisted named typed members. </summary>
         /// <param name="members"> Unique, case-sensitive member names. Empty members is an explicit empty object, not an omitted input. </param>
-        /// <returns> A new <see cref="Models.EstimateObjectValue"/> instance for mocking. </returns>
-        public static EstimateObjectValue EstimateObjectValue(IEnumerable<EstimateNamedValue> members = default)
+        /// <returns> A new <see cref="Models.PriceEstimateObjectValue"/> instance for mocking. </returns>
+        public static PriceEstimateObjectValue PriceEstimateObjectValue(IEnumerable<PriceEstimateNamedValue> members = default)
         {
-            members ??= new ChangeTrackingList<EstimateNamedValue>();
+            members ??= new ChangeTrackingList<PriceEstimateNamedValue>();
 
-            return new EstimateObjectValue(EstimateValueKind.Object, default, (members ?? new ChangeTrackingList<EstimateNamedValue>()).ToList());
+            return new PriceEstimateObjectValue(EstimateValueKind.Object, default, (members ?? new ChangeTrackingList<PriceEstimateNamedValue>()).ToList());
         }
 
         /// <summary> A complete ordered array; individual elements cannot be supplied through separate paths. </summary>
         /// <param name="items"> Explicit items, recursively validated. Empty items is distinct from an omitted array. </param>
-        /// <returns> A new <see cref="Models.EstimateArrayValue"/> instance for mocking. </returns>
-        public static EstimateArrayValue EstimateArrayValue(IEnumerable<EstimateValue> items = default)
+        /// <returns> A new <see cref="Models.PriceEstimateArrayValue"/> instance for mocking. </returns>
+        public static PriceEstimateArrayValue PriceEstimateArrayValue(IEnumerable<PriceEstimateValue> items = default)
         {
-            items ??= new ChangeTrackingList<EstimateValue>();
+            items ??= new ChangeTrackingList<PriceEstimateValue>();
 
-            return new EstimateArrayValue(EstimateValueKind.Array, default, (items ?? new ChangeTrackingList<EstimateValue>()).ToList());
+            return new PriceEstimateArrayValue(EstimateValueKind.Array, default, (items ?? new ChangeTrackingList<PriceEstimateValue>()).ToList());
         }
 
         /// <summary>
@@ -126,23 +127,23 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
         /// otherwise. Results, defaults, assumptions and pricing issues are never truncated.
         /// </summary>
         /// <param name="currency"> Subscription billing currency for every amount; never a caller-selected currency or silent fallback. </param>
-        /// <param name="pricingAsOf"> UTC instant used to select applicable prices. This is not a future price guarantee. </param>
+        /// <param name="pricingEffectiveOn"> UTC instant used to select applicable prices. This is not a future price guarantee. </param>
         /// <param name="results"> Exactly one result per input, in the same order. </param>
         /// <param name="totals"> Independent recurring and upfront totals. </param>
         /// <param name="assumptions"> Request-wide assumptions; never raw input values or customer identifiers. </param>
-        /// <returns> A new <see cref="Models.EstimateResult"/> instance for mocking. </returns>
-        public static EstimateResult EstimateResult(string currency = default, DateTimeOffset pricingAsOf = default, IEnumerable<EstimateResourceResult> results = default, EstimateTotals totals = default, IEnumerable<EstimateDiagnostic> assumptions = default)
+        /// <returns> A new <see cref="Models.PriceEstimateResult"/> instance for mocking. </returns>
+        public static PriceEstimateResult PriceEstimateResult(string currency = default, DateTimeOffset pricingEffectiveOn = default, IEnumerable<PriceEstimateResourceResult> results = default, PriceEstimateTotals totals = default, IEnumerable<PriceEstimateDiagnostic> assumptions = default)
         {
-            results ??= new ChangeTrackingList<EstimateResourceResult>();
-            assumptions ??= new ChangeTrackingList<EstimateDiagnostic>();
+            results ??= new ChangeTrackingList<PriceEstimateResourceResult>();
+            assumptions ??= new ChangeTrackingList<PriceEstimateDiagnostic>();
 
-            return new EstimateResult(
+            return new PriceEstimateResult(
                 currency,
-                pricingAsOf,
+                pricingEffectiveOn,
                 "SubmittedPricingInputs",
-                (results ?? new ChangeTrackingList<EstimateResourceResult>()).ToList(),
+                (results ?? new ChangeTrackingList<PriceEstimateResourceResult>()).ToList(),
                 totals,
-                (assumptions ?? new ChangeTrackingList<EstimateDiagnostic>()).ToList(),
+                (assumptions ?? new ChangeTrackingList<PriceEstimateDiagnostic>()).ToList(),
                 default);
         }
 
@@ -154,21 +155,21 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
         /// <param name="components"> Component breakdown, including components whose cost could not be determined. </param>
         /// <param name="issues"> Reasons for incomplete coverage or costs. Nonempty whenever either summary is incomplete. </param>
         /// <param name="assumptions"> Defaults and other assumptions actually applied to this entry. </param>
-        /// <returns> A new <see cref="Models.EstimateResourceResult"/> instance for mocking. </returns>
-        public static EstimateResourceResult EstimateResourceResult(int inputIndex = default, EstimateEffectiveConfiguration configuration = default, EstimateCostSummary monthly = default, EstimateCostSummary upfront = default, IEnumerable<EstimateComponentResult> components = default, IEnumerable<EstimateDiagnostic> issues = default, IEnumerable<EstimateDiagnostic> assumptions = default)
+        /// <returns> A new <see cref="Models.PriceEstimateResourceResult"/> instance for mocking. </returns>
+        public static PriceEstimateResourceResult PriceEstimateResourceResult(int inputIndex = default, PriceEstimateEffectiveConfiguration configuration = default, EstimateCostSummary monthly = default, EstimateCostSummary upfront = default, IEnumerable<PriceEstimateComponentResult> components = default, IEnumerable<PriceEstimateDiagnostic> issues = default, IEnumerable<PriceEstimateDiagnostic> assumptions = default)
         {
-            components ??= new ChangeTrackingList<EstimateComponentResult>();
-            issues ??= new ChangeTrackingList<EstimateDiagnostic>();
-            assumptions ??= new ChangeTrackingList<EstimateDiagnostic>();
+            components ??= new ChangeTrackingList<PriceEstimateComponentResult>();
+            issues ??= new ChangeTrackingList<PriceEstimateDiagnostic>();
+            assumptions ??= new ChangeTrackingList<PriceEstimateDiagnostic>();
 
-            return new EstimateResourceResult(
+            return new PriceEstimateResourceResult(
                 inputIndex,
                 configuration,
                 monthly,
                 upfront,
-                (components ?? new ChangeTrackingList<EstimateComponentResult>()).ToList(),
-                (issues ?? new ChangeTrackingList<EstimateDiagnostic>()).ToList(),
-                (assumptions ?? new ChangeTrackingList<EstimateDiagnostic>()).ToList(),
+                (components ?? new ChangeTrackingList<PriceEstimateComponentResult>()).ToList(),
+                (issues ?? new ChangeTrackingList<PriceEstimateDiagnostic>()).ToList(),
+                (assumptions ?? new ChangeTrackingList<PriceEstimateDiagnostic>()).ToList(),
                 default);
         }
 
@@ -178,29 +179,29 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
         /// <param name="defaultedFields"> JSON Pointers of configuration defaults the server applied to omitted inputs. </param>
         /// <param name="assumedUsageFields"> JSON Pointers of usage quantities the caller omitted and the server assumed, such as /usage/storedGB. A non-empty list means the price rests on quantities the caller did not state. </param>
         /// <param name="appliedValues"> Every field the server set or changed: defaulted fields, assumed usage quantities and canonicalized spellings. Every other priced value is exactly what the caller submitted. </param>
-        /// <returns> A new <see cref="Models.EstimateEffectiveConfiguration"/> instance for mocking. </returns>
-        public static EstimateEffectiveConfiguration EstimateEffectiveConfiguration(string resourceType = default, string resourceApiVersion = default, IEnumerable<string> defaultedFields = default, IEnumerable<string> assumedUsageFields = default, IEnumerable<EstimateAppliedValue> appliedValues = default)
+        /// <returns> A new <see cref="Models.PriceEstimateEffectiveConfiguration"/> instance for mocking. </returns>
+        public static PriceEstimateEffectiveConfiguration PriceEstimateEffectiveConfiguration(ResourceType resourceType = default, string resourceApiVersion = default, IEnumerable<string> defaultedFields = default, IEnumerable<string> assumedUsageFields = default, IEnumerable<PriceEstimateAppliedValue> appliedValues = default)
         {
             defaultedFields ??= new ChangeTrackingList<string>();
             assumedUsageFields ??= new ChangeTrackingList<string>();
-            appliedValues ??= new ChangeTrackingList<EstimateAppliedValue>();
+            appliedValues ??= new ChangeTrackingList<PriceEstimateAppliedValue>();
 
-            return new EstimateEffectiveConfiguration(
+            return new PriceEstimateEffectiveConfiguration(
                 resourceType,
                 resourceApiVersion,
                 (defaultedFields ?? new ChangeTrackingList<string>()).ToList(),
                 (assumedUsageFields ?? new ChangeTrackingList<string>()).ToList(),
-                (appliedValues ?? new ChangeTrackingList<EstimateAppliedValue>()).ToList(),
+                (appliedValues ?? new ChangeTrackingList<PriceEstimateAppliedValue>()).ToList(),
                 default);
         }
 
         /// <summary> One input value the server set or changed, in the same typed encoding as request inputs. </summary>
         /// <param name="field"> JSON Pointer of the field within the decoded resource and usage inputs, such as /usage/accessTier. </param>
         /// <param name="value"> The value the server priced for this field. </param>
-        /// <returns> A new <see cref="Models.EstimateAppliedValue"/> instance for mocking. </returns>
-        public static EstimateAppliedValue EstimateAppliedValue(string @field = default, EstimateValue value = default)
+        /// <returns> A new <see cref="Models.PriceEstimateAppliedValue"/> instance for mocking. </returns>
+        public static PriceEstimateAppliedValue PriceEstimateAppliedValue(string @field = default, PriceEstimateValue value = default)
         {
-            return new EstimateAppliedValue(@field, value, default);
+            return new PriceEstimateAppliedValue(@field, value, default);
         }
 
         /// <summary>
@@ -235,12 +236,12 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
         /// <param name="meterIds"> Resolved internal pricing meter identifiers, distinct from customer resource IDs. Absent when unresolved or not needed. </param>
         /// <param name="monthly"> Component's recurring monthly cost. </param>
         /// <param name="upfront"> Component's upfront charge. A known non-applicable charge is Complete with amount zero. </param>
-        /// <returns> A new <see cref="Models.EstimateComponentResult"/> instance for mocking. </returns>
-        public static EstimateComponentResult EstimateComponentResult(string component = default, IEnumerable<string> meterIds = default, EstimateCostSummary monthly = default, EstimateCostSummary upfront = default)
+        /// <returns> A new <see cref="Models.PriceEstimateComponentResult"/> instance for mocking. </returns>
+        public static PriceEstimateComponentResult PriceEstimateComponentResult(string component = default, IEnumerable<string> meterIds = default, EstimateCostSummary monthly = default, EstimateCostSummary upfront = default)
         {
             meterIds ??= new ChangeTrackingList<string>();
 
-            return new EstimateComponentResult(component, (meterIds ?? new ChangeTrackingList<string>()).ToList(), monthly, upfront, default);
+            return new PriceEstimateComponentResult(component, (meterIds ?? new ChangeTrackingList<string>()).ToList(), monthly, upfront, default);
         }
 
         /// <summary> A safe explanation of a pricing gap or an applied assumption. </summary>
@@ -248,19 +249,19 @@ namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
         /// <param name="message"> Explanation without input values, customer information or tokens. </param>
         /// <param name="target"> Optional RFC 6901 request location, using entry positions and business field names only. </param>
         /// <param name="component"> Affected business component name when the issue is component-specific. </param>
-        /// <returns> A new <see cref="Models.EstimateDiagnostic"/> instance for mocking. </returns>
-        public static EstimateDiagnostic EstimateDiagnostic(string code = default, string message = default, string target = default, string component = default)
+        /// <returns> A new <see cref="Models.PriceEstimateDiagnostic"/> instance for mocking. </returns>
+        public static PriceEstimateDiagnostic PriceEstimateDiagnostic(string code = default, string message = default, string target = default, string component = default)
         {
-            return new EstimateDiagnostic(code, message, target, component, default);
+            return new PriceEstimateDiagnostic(code, message, target, component, default);
         }
 
         /// <summary> Separately aggregated monthly and upfront costs across submitted entries. </summary>
         /// <param name="monthly"> Recurring monthly aggregate; an upfront payment is never included. </param>
         /// <param name="upfront"> Upfront aggregate, without amortization. </param>
-        /// <returns> A new <see cref="Models.EstimateTotals"/> instance for mocking. </returns>
-        public static EstimateTotals EstimateTotals(EstimateCostSummary monthly = default, EstimateCostSummary upfront = default)
+        /// <returns> A new <see cref="Models.PriceEstimateTotals"/> instance for mocking. </returns>
+        public static PriceEstimateTotals PriceEstimateTotals(EstimateCostSummary monthly = default, EstimateCostSummary upfront = default)
         {
-            return new EstimateTotals(monthly, upfront, default);
+            return new PriceEstimateTotals(monthly, upfront, default);
         }
     }
 }

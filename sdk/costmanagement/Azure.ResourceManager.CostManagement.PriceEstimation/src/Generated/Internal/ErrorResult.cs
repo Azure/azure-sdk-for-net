@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation
+namespace Azure.ResourceManager.CostManagement.PriceEstimation
 {
     internal partial class ErrorResult<T> : Response<T>
     {

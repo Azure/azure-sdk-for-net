@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
+namespace Azure.ResourceManager.CostManagement.PriceEstimation.Models
 {
     /// <summary>
     /// A summary for exactly one charge period. Complete requires amount and forbids

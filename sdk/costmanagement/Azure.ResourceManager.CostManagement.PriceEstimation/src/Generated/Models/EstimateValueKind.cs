@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.CostManagement._PriceEstimation;
+using Azure.ResourceManager.CostManagement.PriceEstimation;
 
-namespace Azure.ResourceManager.CostManagement._PriceEstimation.Models
+namespace Azure.ResourceManager.CostManagement.PriceEstimation.Models
 {
     /// <summary>
     /// Supported decoded kinds. The extensible representation supports client
