@@ -11,21 +11,21 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DigitalAssets.Models
 {
     /// <summary> Read-only status properties of a ZkpRollup partition. In Public Preview, shared service configuration comes from the parent rollup. The partition name and location select the deployment, so no writable service-specific properties are needed. PATCH updates tags only. </summary>
-    public partial class PartitionProperties
+    public partial class ZkpRollupPartitionProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PartitionProperties"/>. </summary>
-        public PartitionProperties()
+        /// <summary> Initializes a new instance of <see cref="ZkpRollupPartitionProperties"/>. </summary>
+        public ZkpRollupPartitionProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="PartitionProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ZkpRollupPartitionProperties"/>. </summary>
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="operationalStatus"> Operational status of the partition. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PartitionProperties(ProvisioningState? provisioningState, OperationalStatus operationalStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ZkpRollupPartitionProperties(DigitalAssetsProvisioningState? provisioningState, DigitalAssetsOperationalStatus operationalStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             OperationalStatus = operationalStatus;
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         }
 
         /// <summary> The status of the last operation. </summary>
-        public ProvisioningState? ProvisioningState { get; }
+        public DigitalAssetsProvisioningState? ProvisioningState { get; }
 
         /// <summary> Operational status of the partition. </summary>
-        public OperationalStatus OperationalStatus { get; }
+        public DigitalAssetsOperationalStatus OperationalStatus { get; }
     }
 }

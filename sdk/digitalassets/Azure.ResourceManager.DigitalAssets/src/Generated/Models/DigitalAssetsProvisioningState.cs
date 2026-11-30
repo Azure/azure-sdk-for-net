@@ -12,7 +12,7 @@ using Azure.ResourceManager.DigitalAssets;
 namespace Azure.ResourceManager.DigitalAssets.Models
 {
     /// <summary> The status of the current operation. </summary>
-    public readonly partial struct ProvisioningState : IEquatable<ProvisioningState>
+    public readonly partial struct DigitalAssetsProvisioningState : IEquatable<DigitalAssetsProvisioningState>
     {
         private readonly string _value;
         /// <summary> Resource has been created. </summary>
@@ -30,10 +30,10 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <summary> Change accepted for processing. </summary>
         private const string AcceptedValue = "Accepted";
 
-        /// <summary> Initializes a new instance of <see cref="ProvisioningState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DigitalAssetsProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ProvisioningState(string value)
+        public DigitalAssetsProvisioningState(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -41,50 +41,50 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         }
 
         /// <summary> Resource has been created. </summary>
-        public static ProvisioningState Succeeded { get; } = new ProvisioningState(SucceededValue);
+        public static DigitalAssetsProvisioningState Succeeded { get; } = new DigitalAssetsProvisioningState(SucceededValue);
 
         /// <summary> Resource creation failed. </summary>
-        public static ProvisioningState Failed { get; } = new ProvisioningState(FailedValue);
+        public static DigitalAssetsProvisioningState Failed { get; } = new DigitalAssetsProvisioningState(FailedValue);
 
         /// <summary> Resource creation was canceled. </summary>
-        public static ProvisioningState Canceled { get; } = new ProvisioningState(CanceledValue);
+        public static DigitalAssetsProvisioningState Canceled { get; } = new DigitalAssetsProvisioningState(CanceledValue);
 
         /// <summary> Initial provisioning in progress. </summary>
-        public static ProvisioningState Provisioning { get; } = new ProvisioningState(ProvisioningValue);
+        public static DigitalAssetsProvisioningState Provisioning { get; } = new DigitalAssetsProvisioningState(ProvisioningValue);
 
         /// <summary> Update in progress. </summary>
-        public static ProvisioningState Updating { get; } = new ProvisioningState(UpdatingValue);
+        public static DigitalAssetsProvisioningState Updating { get; } = new DigitalAssetsProvisioningState(UpdatingValue);
 
         /// <summary> Deletion in progress. </summary>
-        public static ProvisioningState Deleting { get; } = new ProvisioningState(DeletingValue);
+        public static DigitalAssetsProvisioningState Deleting { get; } = new DigitalAssetsProvisioningState(DeletingValue);
 
         /// <summary> Change accepted for processing. </summary>
-        public static ProvisioningState Accepted { get; } = new ProvisioningState(AcceptedValue);
+        public static DigitalAssetsProvisioningState Accepted { get; } = new DigitalAssetsProvisioningState(AcceptedValue);
 
-        /// <summary> Determines if two <see cref="ProvisioningState"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="DigitalAssetsProvisioningState"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ProvisioningState left, ProvisioningState right) => left.Equals(right);
+        public static bool operator ==(DigitalAssetsProvisioningState left, DigitalAssetsProvisioningState right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ProvisioningState"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="DigitalAssetsProvisioningState"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ProvisioningState left, ProvisioningState right) => !left.Equals(right);
+        public static bool operator !=(DigitalAssetsProvisioningState left, DigitalAssetsProvisioningState right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ProvisioningState"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DigitalAssetsProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProvisioningState(string value) => new ProvisioningState(value);
+        public static implicit operator DigitalAssetsProvisioningState(string value) => new DigitalAssetsProvisioningState(value);
 
-        /// <summary> Converts a string to a <see cref="ProvisioningState"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DigitalAssetsProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProvisioningState?(string value) => value == null ? null : new ProvisioningState(value);
+        public static implicit operator DigitalAssetsProvisioningState?(string value) => value == null ? null : new DigitalAssetsProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ProvisioningState other && Equals(other);
+        public override bool Equals(object obj) => obj is DigitalAssetsProvisioningState other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ProvisioningState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(DigitalAssetsProvisioningState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

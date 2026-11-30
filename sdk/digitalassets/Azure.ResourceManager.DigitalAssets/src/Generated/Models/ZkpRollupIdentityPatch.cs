@@ -7,28 +7,29 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.DigitalAssets;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DigitalAssets.Models
 {
     /// <summary> Partial managed-identity update. Omitted attachments remain; object entries add or retain an identity and null entries remove it. The selected Key Vault identity must remain attached. </summary>
-    public partial class ZkpRollupIdentityUpdate
+    public partial class ZkpRollupIdentityPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ZkpRollupIdentityUpdate"/>. </summary>
-        public ZkpRollupIdentityUpdate()
+        /// <summary> Initializes a new instance of <see cref="ZkpRollupIdentityPatch"/>. </summary>
+        public ZkpRollupIdentityPatch()
         {
-            UserAssignedIdentities = new ChangeTrackingDictionary<string, UserAssignedIdentity>();
+            UserAssignedIdentities = new ChangeTrackingDictionary<ResourceIdentifier, UserAssignedIdentity>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ZkpRollupIdentityUpdate"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ZkpRollupIdentityPatch"/>. </summary>
         /// <param name="type"> The type of managed identity assigned to this resource. </param>
         /// <param name="userAssignedIdentities"> The identities assigned to this resource by the user. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ZkpRollupIdentityUpdate(ManagedServiceIdentityType? @type, IDictionary<string, UserAssignedIdentity> userAssignedIdentities, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ZkpRollupIdentityPatch(ManagedServiceIdentityType? @type, IDictionary<ResourceIdentifier, UserAssignedIdentity> userAssignedIdentities, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             UserAssignedIdentities = userAssignedIdentities;
@@ -37,8 +38,5 @@ namespace Azure.ResourceManager.DigitalAssets.Models
 
         /// <summary> The type of managed identity assigned to this resource. </summary>
         public ManagedServiceIdentityType? Type { get; set; }
-
-        /// <summary> The identities assigned to this resource by the user. </summary>
-        public IDictionary<string, UserAssignedIdentity> UserAssignedIdentities { get; }
     }
 }

@@ -15,13 +15,13 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.DigitalAssets
 {
     /// <summary></summary>
-    internal partial class PartitionResourceOperationSource : IOperationSource<PartitionResource>
+    internal partial class ZkpRollupPartitionResourceOperationSource : IOperationSource<ZkpRollupPartitionResource>
     {
         private readonly ArmClient _client;
 
         /// <summary></summary>
         /// <param name="client"></param>
-        internal PartitionResourceOperationSource(ArmClient client)
+        internal ZkpRollupPartitionResourceOperationSource(ArmClient client)
         {
             _client = client;
         }
@@ -29,21 +29,21 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        PartitionResource IOperationSource<PartitionResource>.CreateResult(Response response, CancellationToken cancellationToken)
+        ZkpRollupPartitionResource IOperationSource<ZkpRollupPartitionResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            PartitionData data = PartitionData.DeserializePartitionData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new PartitionResource(_client, data);
+            ZkpRollupPartitionData data = ZkpRollupPartitionData.DeserializeZkpRollupPartitionData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new ZkpRollupPartitionResource(_client, data);
         }
 
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        async ValueTask<PartitionResource> IOperationSource<PartitionResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
+        async ValueTask<ZkpRollupPartitionResource> IOperationSource<ZkpRollupPartitionResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            PartitionData data = PartitionData.DeserializePartitionData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new PartitionResource(_client, data);
+            ZkpRollupPartitionData data = ZkpRollupPartitionData.DeserializeZkpRollupPartitionData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new ZkpRollupPartitionResource(_client, data);
         }
     }
 }

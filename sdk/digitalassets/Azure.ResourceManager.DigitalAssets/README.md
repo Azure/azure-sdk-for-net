@@ -23,6 +23,7 @@ dotnet add package Azure.ResourceManager.DigitalAssets --prerelease
 ### Prerequisites
 
 * You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).
+* During private preview, the subscription must be enabled for the `Microsoft.DigitalAssets/zkpPrivatePreview` feature.
 
 ### Authenticate the Client
 

@@ -56,21 +56,21 @@ namespace Azure.ResourceManager.DigitalAssets
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="PartitionResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ZkpRollupPartitionResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDigitalAssetsArmClient.GetPartitionResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDigitalAssetsArmClient.GetZkpRollupPartitionResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="PartitionResource"/> object. </returns>
-        public static PartitionResource GetPartitionResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ZkpRollupPartitionResource"/> object. </returns>
+        public static ZkpRollupPartitionResource GetZkpRollupPartitionResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDigitalAssetsArmClient(client).GetPartitionResource(id);
+            return GetMockableDigitalAssetsArmClient(client).GetZkpRollupPartitionResource(id);
         }
 
         /// <summary>

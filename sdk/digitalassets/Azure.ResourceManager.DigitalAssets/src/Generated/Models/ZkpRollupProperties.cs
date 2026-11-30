@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="operationalStatus"> Operational status of the rollup. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ZkpRollupProperties(IList<string> tokenOwnerAccounts, ResourceIdentifier keyVaultId, ResourceIdentifier keyVaultUserAssignedIdentityResourceId, int? blocksPerProof, string customerVpnPublicIP, IList<string> customerOnPremAddressPrefixes, string serviceVpnPublicIP, string serviceVpnAddressSpace, string bootNodeId, string bootNodeIP, int bootNodeP2pPort, int bootNodeRpcPort, Uri serviceBusEndpoint, string serviceBusQueueName, ProvisioningState? provisioningState, OperationalStatus operationalStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ZkpRollupProperties(IList<string> tokenOwnerAccounts, ResourceIdentifier keyVaultId, ResourceIdentifier keyVaultUserAssignedIdentityResourceId, int? blocksPerProof, string customerVpnPublicIP, IList<string> customerOnPremAddressPrefixes, string serviceVpnPublicIP, string serviceVpnAddressSpace, string bootNodeId, string bootNodeIP, int bootNodeP2pPort, int bootNodeRpcPort, Uri serviceBusEndpoint, string serviceBusQueueName, DigitalAssetsProvisioningState? provisioningState, DigitalAssetsOperationalStatus operationalStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TokenOwnerAccounts = tokenOwnerAccounts;
             KeyVaultId = keyVaultId;
@@ -134,9 +134,9 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         public string ServiceBusQueueName { get; set; }
 
         /// <summary> The status of the last operation. </summary>
-        public ProvisioningState? ProvisioningState { get; }
+        public DigitalAssetsProvisioningState? ProvisioningState { get; }
 
         /// <summary> Operational status of the rollup. </summary>
-        public OperationalStatus OperationalStatus { get; }
+        public DigitalAssetsOperationalStatus OperationalStatus { get; }
     }
 }

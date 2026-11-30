@@ -14,51 +14,51 @@ using Azure.ResourceManager.DigitalAssets;
 namespace Azure.ResourceManager.DigitalAssets.Models
 {
     /// <summary> Read-only status properties of a ZkpRollup partition. In Public Preview, shared service configuration comes from the parent rollup. The partition name and location select the deployment, so no writable service-specific properties are needed. PATCH updates tags only. </summary>
-    public partial class PartitionProperties : IJsonModel<PartitionProperties>
+    public partial class ZkpRollupPartitionProperties : IJsonModel<ZkpRollupPartitionProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PartitionProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ZkpRollupPartitionProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PartitionProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ZkpRollupPartitionProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePartitionProperties(document.RootElement, options);
+                        return DeserializeZkpRollupPartitionProperties(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PartitionProperties)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ZkpRollupPartitionProperties)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PartitionProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ZkpRollupPartitionProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerDigitalAssetsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PartitionProperties)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ZkpRollupPartitionProperties)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PartitionProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ZkpRollupPartitionProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PartitionProperties IPersistableModel<PartitionProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ZkpRollupPartitionProperties IPersistableModel<ZkpRollupPartitionProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PartitionProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ZkpRollupPartitionProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PartitionProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ZkpRollupPartitionProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PartitionProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ZkpRollupPartitionProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PartitionProperties)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ZkpRollupPartitionProperties)} does not support writing '{format}' format.");
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -103,31 +103,31 @@ namespace Azure.ResourceManager.DigitalAssets.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PartitionProperties IJsonModel<PartitionProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ZkpRollupPartitionProperties IJsonModel<ZkpRollupPartitionProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PartitionProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ZkpRollupPartitionProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PartitionProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ZkpRollupPartitionProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PartitionProperties)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ZkpRollupPartitionProperties)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePartitionProperties(document.RootElement, options);
+            return DeserializeZkpRollupPartitionProperties(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PartitionProperties DeserializePartitionProperties(JsonElement element, ModelReaderWriterOptions options)
+        internal static ZkpRollupPartitionProperties DeserializeZkpRollupPartitionProperties(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            ProvisioningState? provisioningState = default;
-            OperationalStatus operationalStatus = default;
+            DigitalAssetsProvisioningState? provisioningState = default;
+            DigitalAssetsOperationalStatus operationalStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                     {
                         continue;
                     }
-                    provisioningState = new ProvisioningState(prop.Value.GetString());
+                    provisioningState = new DigitalAssetsProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("operationalStatus"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                     {
                         continue;
                     }
-                    operationalStatus = OperationalStatus.DeserializeOperationalStatus(prop.Value, options);
+                    operationalStatus = DigitalAssetsOperationalStatus.DeserializeDigitalAssetsOperationalStatus(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PartitionProperties(provisioningState, operationalStatus, additionalBinaryDataProperties);
+            return new ZkpRollupPartitionProperties(provisioningState, operationalStatus, additionalBinaryDataProperties);
         }
     }
 }

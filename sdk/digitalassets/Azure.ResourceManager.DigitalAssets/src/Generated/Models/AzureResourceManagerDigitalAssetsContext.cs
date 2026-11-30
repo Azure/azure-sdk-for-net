@@ -15,16 +15,16 @@ namespace Azure.ResourceManager.DigitalAssets
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(DigitalAssetsOperationalStatus))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
-    [ModelReaderWriterBuildable(typeof(OperationalStatus))]
-    [ModelReaderWriterBuildable(typeof(PartitionData))]
-    [ModelReaderWriterBuildable(typeof(PartitionPatch))]
-    [ModelReaderWriterBuildable(typeof(PartitionProperties))]
-    [ModelReaderWriterBuildable(typeof(PartitionResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     [ModelReaderWriterBuildable(typeof(ZkpRollupData))]
-    [ModelReaderWriterBuildable(typeof(ZkpRollupIdentityUpdate))]
+    [ModelReaderWriterBuildable(typeof(ZkpRollupIdentityPatch))]
+    [ModelReaderWriterBuildable(typeof(ZkpRollupPartitionData))]
+    [ModelReaderWriterBuildable(typeof(ZkpRollupPartitionPatch))]
+    [ModelReaderWriterBuildable(typeof(ZkpRollupPartitionProperties))]
+    [ModelReaderWriterBuildable(typeof(ZkpRollupPartitionResource))]
     [ModelReaderWriterBuildable(typeof(ZkpRollupPatch))]
     [ModelReaderWriterBuildable(typeof(ZkpRollupPatchProperties))]
     [ModelReaderWriterBuildable(typeof(ZkpRollupProperties))]

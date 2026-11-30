@@ -21,40 +21,40 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.DigitalAssets
 {
     /// <summary>
-    /// A class representing a Partition along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="PartitionResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ZkpRollupResource"/> using the GetPartitions method.
+    /// A class representing a ZkpRollupPartition along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ZkpRollupPartitionResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="ZkpRollupResource"/> using the GetZkpRollupPartitions method.
     /// </summary>
-    public partial class PartitionResource : ArmResource
+    public partial class ZkpRollupPartitionResource : ArmResource
     {
         private readonly ClientDiagnostics _partitionsClientDiagnostics;
         private readonly Partitions _partitionsRestClient;
-        private readonly PartitionData _data;
+        private readonly ZkpRollupPartitionData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DigitalAssets/zkpRollups/partitions";
 
-        /// <summary> Initializes a new instance of PartitionResource for mocking. </summary>
-        protected PartitionResource()
+        /// <summary> Initializes a new instance of ZkpRollupPartitionResource for mocking. </summary>
+        protected ZkpRollupPartitionResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="PartitionResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ZkpRollupPartitionResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal PartitionResource(ArmClient client, PartitionData data) : this(client, data.Id)
+        internal ZkpRollupPartitionResource(ArmClient client, ZkpRollupPartitionData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="PartitionResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ZkpRollupPartitionResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal PartitionResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal ZkpRollupPartitionResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string partitionApiVersion);
+            TryGetApiVersion(ResourceType, out string zkpRollupPartitionApiVersion);
             _partitionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DigitalAssets", ResourceType.Namespace, Diagnostics);
-            _partitionsRestClient = new Partitions(_partitionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, partitionApiVersion ?? "2025-09-01-preview");
+            _partitionsRestClient = new Partitions(_partitionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, zkpRollupPartitionApiVersion ?? "2025-09-01-preview");
             ValidateResourceId(id);
         }
 
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DigitalAssets
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual PartitionData Data
+        public virtual ZkpRollupPartitionData Data
         {
             get
             {
@@ -112,14 +112,14 @@ namespace Azure.ResourceManager.DigitalAssets
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="PartitionResource"/>. </description>
+        /// <description> <see cref="ZkpRollupPartitionResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<PartitionResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ZkpRollupPartitionResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.Get");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.Get");
             scope.Start();
             try
             {
@@ -129,12 +129,12 @@ namespace Azure.ResourceManager.DigitalAssets
                 };
                 HttpMessage message = _partitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
+                Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -160,14 +160,14 @@ namespace Azure.ResourceManager.DigitalAssets
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="PartitionResource"/>. </description>
+        /// <description> <see cref="ZkpRollupPartitionResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<PartitionResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<ZkpRollupPartitionResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.Get");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.Get");
             scope.Start();
             try
             {
@@ -177,12 +177,12 @@ namespace Azure.ResourceManager.DigitalAssets
                 };
                 HttpMessage message = _partitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
+                Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -208,18 +208,18 @@ namespace Azure.ResourceManager.DigitalAssets
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="PartitionResource"/>. </description>
+        /// <description> <see cref="ZkpRollupPartitionResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<PartitionResource>> UpdateAsync(PartitionPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ZkpRollupPartitionResource>> UpdateAsync(ZkpRollupPartitionPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.Update");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.Update");
             scope.Start();
             try
             {
@@ -227,14 +227,14 @@ namespace Azure.ResourceManager.DigitalAssets
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _partitionsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, PartitionPatch.ToRequestContent(patch), context);
+                HttpMessage message = _partitionsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ZkpRollupPartitionPatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
+                Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -260,18 +260,18 @@ namespace Azure.ResourceManager.DigitalAssets
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="PartitionResource"/>. </description>
+        /// <description> <see cref="ZkpRollupPartitionResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<PartitionResource> Update(PartitionPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<ZkpRollupPartitionResource> Update(ZkpRollupPartitionPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.Update");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.Update");
             scope.Start();
             try
             {
@@ -279,14 +279,14 @@ namespace Azure.ResourceManager.DigitalAssets
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _partitionsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, PartitionPatch.ToRequestContent(patch), context);
+                HttpMessage message = _partitionsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, ZkpRollupPartitionPatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
+                Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -312,7 +312,7 @@ namespace Azure.ResourceManager.DigitalAssets
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="PartitionResource"/>. </description>
+        /// <description> <see cref="ZkpRollupPartitionResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.Delete");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.Delete");
             scope.Start();
             try
             {
@@ -361,7 +361,7 @@ namespace Azure.ResourceManager.DigitalAssets
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="PartitionResource"/>. </description>
+        /// <description> <see cref="ZkpRollupPartitionResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.Delete");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.Delete");
             scope.Start();
             try
             {
@@ -398,12 +398,12 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="value"> The value for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="value"/> is null. </exception>
-        public virtual async Task<Response<PartitionResource>> AddTagAsync(string key, string value, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ZkpRollupPartitionResource>> AddTagAsync(string key, string value, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.AddTag");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.AddTag");
             scope.Start();
             try
             {
@@ -418,19 +418,19 @@ namespace Azure.ResourceManager.DigitalAssets
                     };
                     HttpMessage message = _partitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
-                    return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                    Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
+                    return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    PartitionData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    PartitionPatch patch = new PartitionPatch();
+                    ZkpRollupPartitionData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    ZkpRollupPartitionPatch patch = new ZkpRollupPartitionPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    Response<PartitionResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    Response<ZkpRollupPartitionResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -446,12 +446,12 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="value"> The value for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="value"/> is null. </exception>
-        public virtual Response<PartitionResource> AddTag(string key, string value, CancellationToken cancellationToken = default)
+        public virtual Response<ZkpRollupPartitionResource> AddTag(string key, string value, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.AddTag");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.AddTag");
             scope.Start();
             try
             {
@@ -466,19 +466,19 @@ namespace Azure.ResourceManager.DigitalAssets
                     };
                     HttpMessage message = _partitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
-                    return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                    Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
+                    return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    PartitionData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    PartitionPatch patch = new PartitionPatch();
+                    ZkpRollupPartitionData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    ZkpRollupPartitionPatch patch = new ZkpRollupPartitionPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    Response<PartitionResource> result = Update(patch, cancellationToken: cancellationToken);
+                    Response<ZkpRollupPartitionResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -493,11 +493,11 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="tags"> The tags to set on the resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
-        public virtual async Task<Response<PartitionResource>> SetTagsAsync(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ZkpRollupPartitionResource>> SetTagsAsync(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.SetTags");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.SetTags");
             scope.Start();
             try
             {
@@ -512,15 +512,15 @@ namespace Azure.ResourceManager.DigitalAssets
                     };
                     HttpMessage message = _partitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
-                    return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                    Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
+                    return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    PartitionData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    PartitionPatch patch = new PartitionPatch();
+                    ZkpRollupPartitionData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    ZkpRollupPartitionPatch patch = new ZkpRollupPartitionPatch();
                     patch.Tags.ReplaceWith(tags);
-                    Response<PartitionResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    Response<ZkpRollupPartitionResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -535,11 +535,11 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="tags"> The tags to set on the resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
-        public virtual Response<PartitionResource> SetTags(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
+        public virtual Response<ZkpRollupPartitionResource> SetTags(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.SetTags");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.SetTags");
             scope.Start();
             try
             {
@@ -554,15 +554,15 @@ namespace Azure.ResourceManager.DigitalAssets
                     };
                     HttpMessage message = _partitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
-                    return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                    Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
+                    return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    PartitionData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    PartitionPatch patch = new PartitionPatch();
+                    ZkpRollupPartitionData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    ZkpRollupPartitionPatch patch = new ZkpRollupPartitionPatch();
                     patch.Tags.ReplaceWith(tags);
-                    Response<PartitionResource> result = Update(patch, cancellationToken: cancellationToken);
+                    Response<ZkpRollupPartitionResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -577,11 +577,11 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="key"> The key for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
-        public virtual async Task<Response<PartitionResource>> RemoveTagAsync(string key, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ZkpRollupPartitionResource>> RemoveTagAsync(string key, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.RemoveTag");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.RemoveTag");
             scope.Start();
             try
             {
@@ -596,19 +596,19 @@ namespace Azure.ResourceManager.DigitalAssets
                     };
                     HttpMessage message = _partitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
-                    return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                    Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
+                    return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    PartitionData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    PartitionPatch patch = new PartitionPatch();
+                    ZkpRollupPartitionData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    ZkpRollupPartitionPatch patch = new ZkpRollupPartitionPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    Response<PartitionResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    Response<ZkpRollupPartitionResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -623,11 +623,11 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <param name="key"> The key for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
-        public virtual Response<PartitionResource> RemoveTag(string key, CancellationToken cancellationToken = default)
+        public virtual Response<ZkpRollupPartitionResource> RemoveTag(string key, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("PartitionResource.RemoveTag");
+            using DiagnosticScope scope = _partitionsClientDiagnostics.CreateScope("ZkpRollupPartitionResource.RemoveTag");
             scope.Start();
             try
             {
@@ -642,19 +642,19 @@ namespace Azure.ResourceManager.DigitalAssets
                     };
                     HttpMessage message = _partitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<PartitionData> response = Response.FromValue(PartitionData.FromResponse(result), result);
-                    return Response.FromValue(new PartitionResource(Client, response.Value), response.GetRawResponse());
+                    Response<ZkpRollupPartitionData> response = Response.FromValue(ZkpRollupPartitionData.FromResponse(result), result);
+                    return Response.FromValue(new ZkpRollupPartitionResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    PartitionData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    PartitionPatch patch = new PartitionPatch();
+                    ZkpRollupPartitionData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    ZkpRollupPartitionPatch patch = new ZkpRollupPartitionPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    Response<PartitionResource> result = Update(patch, cancellationToken: cancellationToken);
+                    Response<ZkpRollupPartitionResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }

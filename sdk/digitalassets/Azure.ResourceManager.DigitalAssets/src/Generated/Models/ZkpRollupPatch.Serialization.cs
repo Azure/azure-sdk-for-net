@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            ZkpRollupIdentityUpdate identity = default;
+            ZkpRollupIdentityPatch identity = default;
             ZkpRollupPatchProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                     {
                         continue;
                     }
-                    identity = ZkpRollupIdentityUpdate.DeserializeZkpRollupIdentityUpdate(prop.Value, options);
+                    identity = ZkpRollupIdentityPatch.DeserializeZkpRollupIdentityPatch(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))

@@ -8,69 +8,13 @@ namespace Azure.ResourceManager.DigitalAssets
     }
     public static partial class DigitalAssetsExtensions
     {
-        public static Azure.ResourceManager.DigitalAssets.PartitionResource GetPartitionResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupResource> GetZkpRollup(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string zkpRollupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupResource>> GetZkpRollupAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string zkpRollupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource GetZkpRollupPartitionResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.DigitalAssets.ZkpRollupResource GetZkpRollupResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.DigitalAssets.ZkpRollupCollection GetZkpRollups(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource) { throw null; }
         public static Azure.Pageable<Azure.ResourceManager.DigitalAssets.ZkpRollupResource> GetZkpRollups(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.AsyncPageable<Azure.ResourceManager.DigitalAssets.ZkpRollupResource> GetZkpRollupsAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-    }
-    public partial class PartitionCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.DigitalAssets.PartitionResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.DigitalAssets.PartitionResource>, System.Collections.IEnumerable
-    {
-        protected PartitionCollection() { }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.DigitalAssets.PartitionResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string partitionName, Azure.ResourceManager.DigitalAssets.PartitionData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.DigitalAssets.PartitionResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string partitionName, Azure.ResourceManager.DigitalAssets.PartitionData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<bool> Exists(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource> Get(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.DigitalAssets.PartitionResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.DigitalAssets.PartitionResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource>> GetAsync(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.DigitalAssets.PartitionResource> GetIfExists(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.DigitalAssets.PartitionResource>> GetIfExistsAsync(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.DigitalAssets.PartitionResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.DigitalAssets.PartitionResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
-        System.Collections.Generic.IEnumerator<Azure.ResourceManager.DigitalAssets.PartitionResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.DigitalAssets.PartitionResource>.GetEnumerator() { throw null; }
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
-    }
-    public partial class PartitionData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.PartitionData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.PartitionData>
-    {
-        public PartitionData(Azure.Core.AzureLocation location) { }
-        public Azure.ResourceManager.DigitalAssets.Models.PartitionProperties Properties { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.DigitalAssets.PartitionData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.PartitionData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.PartitionData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.DigitalAssets.PartitionData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.PartitionData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.PartitionData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.PartitionData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class PartitionResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.PartitionData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.PartitionData>
-    {
-        public static readonly Azure.Core.ResourceType ResourceType;
-        protected PartitionResource() { }
-        public virtual Azure.ResourceManager.DigitalAssets.PartitionData Data { get { throw null; } }
-        public virtual bool HasData { get { throw null; } }
-        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource> AddTag(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource>> AddTagAsync(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string zkpRollupName, string partitionName) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource> RemoveTag(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource> SetTags(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource>> SetTagsAsync(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        Azure.ResourceManager.DigitalAssets.PartitionData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.PartitionData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.PartitionData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.DigitalAssets.PartitionData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.PartitionData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.PartitionData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.PartitionData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource> Update(Azure.ResourceManager.DigitalAssets.Models.PartitionPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource>> UpdateAsync(Azure.ResourceManager.DigitalAssets.Models.PartitionPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     public partial class ZkpRollupCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.DigitalAssets.ZkpRollupResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.DigitalAssets.ZkpRollupResource>, System.Collections.IEnumerable
     {
@@ -104,6 +48,62 @@ namespace Azure.ResourceManager.DigitalAssets
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class ZkpRollupPartitionCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>, System.Collections.IEnumerable
+    {
+        protected ZkpRollupPartitionCollection() { }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string partitionName, Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string partitionName, Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<bool> Exists(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> Get(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> GetAsync(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> GetIfExists(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> GetIfExistsAsync(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>.GetEnumerator() { throw null; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
+    }
+    public partial class ZkpRollupPartitionData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>
+    {
+        public ZkpRollupPartitionData(Azure.Core.AzureLocation location) { }
+        public Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties Properties { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class ZkpRollupPartitionResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>
+    {
+        public static readonly Azure.Core.ResourceType ResourceType;
+        protected ZkpRollupPartitionResource() { }
+        public virtual Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData Data { get { throw null; } }
+        public virtual bool HasData { get { throw null; } }
+        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> AddTag(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> AddTagAsync(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string zkpRollupName, string partitionName) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> RemoveTag(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> SetTags(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> SetTagsAsync(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> Update(Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> UpdateAsync(Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
     public partial class ZkpRollupResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.ZkpRollupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.ZkpRollupData>
     {
         public static readonly Azure.Core.ResourceType ResourceType;
@@ -117,9 +117,9 @@ namespace Azure.ResourceManager.DigitalAssets
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource> GetPartition(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.PartitionResource>> GetPartitionAsync(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.DigitalAssets.PartitionCollection GetPartitions() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource> GetZkpRollupPartition(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource>> GetZkpRollupPartitionAsync(string partitionName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionCollection GetZkpRollupPartitions() { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupResource> RemoveTag(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.DigitalAssets.ZkpRollupResource> SetTags(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.DigitalAssets.Mocking
     public partial class MockableDigitalAssetsArmClient : Azure.ResourceManager.ArmResource
     {
         protected MockableDigitalAssetsArmClient() { }
-        public virtual Azure.ResourceManager.DigitalAssets.PartitionResource GetPartitionResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionResource GetZkpRollupPartitionResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.DigitalAssets.ZkpRollupResource GetZkpRollupResource(Azure.Core.ResourceIdentifier id) { throw null; }
     }
     public partial class MockableDigitalAssetsResourceGroupResource : Azure.ResourceManager.ArmResource
@@ -159,102 +159,102 @@ namespace Azure.ResourceManager.DigitalAssets.Models
 {
     public static partial class ArmDigitalAssetsModelFactory
     {
-        public static Azure.ResourceManager.DigitalAssets.Models.OperationalStatus OperationalStatus(string status = null, System.DateTimeOffset evaluatedOn = default(System.DateTimeOffset), System.DateTimeOffset validUntil = default(System.DateTimeOffset)) { throw null; }
-        public static Azure.ResourceManager.DigitalAssets.PartitionData PartitionData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.DigitalAssets.Models.PartitionProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.DigitalAssets.Models.PartitionPatch PartitionPatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
-        public static Azure.ResourceManager.DigitalAssets.Models.PartitionProperties PartitionProperties(Azure.ResourceManager.DigitalAssets.Models.ProvisioningState? provisioningState = default(Azure.ResourceManager.DigitalAssets.Models.ProvisioningState?), Azure.ResourceManager.DigitalAssets.Models.OperationalStatus operationalStatus = null) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus DigitalAssetsOperationalStatus(string status = null, System.DateTimeOffset evaluatedOn = default(System.DateTimeOffset), System.DateTimeOffset expiresOn = default(System.DateTimeOffset)) { throw null; }
         public static Azure.ResourceManager.DigitalAssets.ZkpRollupData ZkpRollupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties properties = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
-        public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate ZkpRollupIdentityUpdate(Azure.ResourceManager.Models.ManagedServiceIdentityType? type = default(Azure.ResourceManager.Models.ManagedServiceIdentityType?), System.Collections.Generic.IDictionary<string, Azure.ResourceManager.Models.UserAssignedIdentity> userAssignedIdentities = null) { throw null; }
-        public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatch ZkpRollupPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate identity = null, Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatchProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch ZkpRollupIdentityPatch(Azure.ResourceManager.Models.ManagedServiceIdentityType? type = default(Azure.ResourceManager.Models.ManagedServiceIdentityType?), System.Collections.Generic.IDictionary<Azure.Core.ResourceIdentifier, Azure.ResourceManager.Models.UserAssignedIdentity> userAssignedIdentities = null) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.ZkpRollupPartitionData ZkpRollupPartitionData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch ZkpRollupPartitionPatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties ZkpRollupPartitionProperties(Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState? provisioningState = default(Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState?), Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus operationalStatus = null) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatch ZkpRollupPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch identity = null, Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatchProperties properties = null) { throw null; }
         public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatchProperties ZkpRollupPatchProperties(System.Collections.Generic.IEnumerable<string> tokenOwnerAccounts = null, string bootNodeId = null, string bootNodeIP = null, int? bootNodeP2pPort = default(int?), int? bootNodeRpcPort = default(int?)) { throw null; }
-        public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties ZkpRollupProperties(System.Collections.Generic.IEnumerable<string> tokenOwnerAccounts = null, Azure.Core.ResourceIdentifier keyVaultId = null, Azure.Core.ResourceIdentifier keyVaultUserAssignedIdentityResourceId = null, int? blocksPerProof = default(int?), string customerVpnPublicIP = null, System.Collections.Generic.IEnumerable<string> customerOnPremAddressPrefixes = null, string serviceVpnPublicIP = null, string serviceVpnAddressSpace = null, string bootNodeId = null, string bootNodeIP = null, int bootNodeP2pPort = 0, int bootNodeRpcPort = 0, System.Uri serviceBusEndpoint = null, string serviceBusQueueName = null, Azure.ResourceManager.DigitalAssets.Models.ProvisioningState? provisioningState = default(Azure.ResourceManager.DigitalAssets.Models.ProvisioningState?), Azure.ResourceManager.DigitalAssets.Models.OperationalStatus operationalStatus = null) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties ZkpRollupProperties(System.Collections.Generic.IEnumerable<string> tokenOwnerAccounts = null, Azure.Core.ResourceIdentifier keyVaultId = null, Azure.Core.ResourceIdentifier keyVaultUserAssignedIdentityResourceId = null, int? blocksPerProof = default(int?), string customerVpnPublicIP = null, System.Collections.Generic.IEnumerable<string> customerOnPremAddressPrefixes = null, string serviceVpnPublicIP = null, string serviceVpnAddressSpace = null, string bootNodeId = null, string bootNodeIP = null, int bootNodeP2pPort = 0, int bootNodeRpcPort = 0, System.Uri serviceBusEndpoint = null, string serviceBusQueueName = null, Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState? provisioningState = default(Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState?), Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus operationalStatus = null) { throw null; }
     }
-    public partial class OperationalStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.OperationalStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.OperationalStatus>
+    public partial class DigitalAssetsOperationalStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus>
     {
-        internal OperationalStatus() { }
+        internal DigitalAssetsOperationalStatus() { }
         public System.DateTimeOffset EvaluatedOn { get { throw null; } }
+        public System.DateTimeOffset ExpiresOn { get { throw null; } }
         public string Status { get { throw null; } }
-        public System.DateTimeOffset ValidUntil { get { throw null; } }
-        protected virtual Azure.ResourceManager.DigitalAssets.Models.OperationalStatus JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.DigitalAssets.Models.OperationalStatus PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.DigitalAssets.Models.OperationalStatus System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.OperationalStatus>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.OperationalStatus>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.DigitalAssets.Models.OperationalStatus System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.OperationalStatus>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.OperationalStatus>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.OperationalStatus>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class PartitionPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.PartitionPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.PartitionPatch>
-    {
-        public PartitionPatch() { }
-        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
-        protected virtual Azure.ResourceManager.DigitalAssets.Models.PartitionPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.DigitalAssets.Models.PartitionPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.DigitalAssets.Models.PartitionPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.PartitionPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.PartitionPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.DigitalAssets.Models.PartitionPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.PartitionPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.PartitionPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.PartitionPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class PartitionProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.PartitionProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.PartitionProperties>
-    {
-        public PartitionProperties() { }
-        public Azure.ResourceManager.DigitalAssets.Models.OperationalStatus OperationalStatus { get { throw null; } }
-        public Azure.ResourceManager.DigitalAssets.Models.ProvisioningState? ProvisioningState { get { throw null; } }
-        protected virtual Azure.ResourceManager.DigitalAssets.Models.PartitionProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.DigitalAssets.Models.PartitionProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.DigitalAssets.Models.PartitionProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.PartitionProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.PartitionProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.DigitalAssets.Models.PartitionProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.PartitionProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.PartitionProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.PartitionProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ProvisioningState : System.IEquatable<Azure.ResourceManager.DigitalAssets.Models.ProvisioningState>
+    public readonly partial struct DigitalAssetsProvisioningState : System.IEquatable<Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState>
     {
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
-        public ProvisioningState(string value) { throw null; }
-        public static Azure.ResourceManager.DigitalAssets.Models.ProvisioningState Accepted { get { throw null; } }
-        public static Azure.ResourceManager.DigitalAssets.Models.ProvisioningState Canceled { get { throw null; } }
-        public static Azure.ResourceManager.DigitalAssets.Models.ProvisioningState Deleting { get { throw null; } }
-        public static Azure.ResourceManager.DigitalAssets.Models.ProvisioningState Failed { get { throw null; } }
-        public static Azure.ResourceManager.DigitalAssets.Models.ProvisioningState Provisioning { get { throw null; } }
-        public static Azure.ResourceManager.DigitalAssets.Models.ProvisioningState Succeeded { get { throw null; } }
-        public static Azure.ResourceManager.DigitalAssets.Models.ProvisioningState Updating { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.DigitalAssets.Models.ProvisioningState other) { throw null; }
+        public DigitalAssetsProvisioningState(string value) { throw null; }
+        public static Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState Accepted { get { throw null; } }
+        public static Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState Canceled { get { throw null; } }
+        public static Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState Deleting { get { throw null; } }
+        public static Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState Failed { get { throw null; } }
+        public static Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState Provisioning { get { throw null; } }
+        public static Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState Succeeded { get { throw null; } }
+        public static Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState Updating { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.DigitalAssets.Models.ProvisioningState left, Azure.ResourceManager.DigitalAssets.Models.ProvisioningState right) { throw null; }
-        public static implicit operator Azure.ResourceManager.DigitalAssets.Models.ProvisioningState (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.DigitalAssets.Models.ProvisioningState? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.DigitalAssets.Models.ProvisioningState left, Azure.ResourceManager.DigitalAssets.Models.ProvisioningState right) { throw null; }
+        public static bool operator ==(Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState left, Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState right) { throw null; }
+        public static implicit operator Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState left, Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState right) { throw null; }
         public override string ToString() { throw null; }
     }
-    public partial class ZkpRollupIdentityUpdate : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate>
+    public partial class ZkpRollupIdentityPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch>
     {
-        public ZkpRollupIdentityUpdate() { }
+        public ZkpRollupIdentityPatch() { }
         public Azure.ResourceManager.Models.ManagedServiceIdentityType? Type { get { throw null; } set { } }
-        public System.Collections.Generic.IDictionary<string, Azure.ResourceManager.Models.UserAssignedIdentity> UserAssignedIdentities { get { throw null; } }
-        protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public System.Collections.Generic.IDictionary<Azure.Core.ResourceIdentifier, Azure.ResourceManager.Models.UserAssignedIdentity> UserAssignedIdentities { get { throw null; } }
+        protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class ZkpRollupPartitionPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch>
+    {
+        public ZkpRollupPartitionPatch() { }
+        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class ZkpRollupPartitionProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties>
+    {
+        public ZkpRollupPartitionProperties() { }
+        public Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus OperationalStatus { get { throw null; } }
+        public Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState? ProvisioningState { get { throw null; } }
+        protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPartitionProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class ZkpRollupPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatch>
     {
         public ZkpRollupPatch() { }
-        public Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityUpdate Identity { get { throw null; } set { } }
+        public Azure.ResourceManager.DigitalAssets.Models.ZkpRollupIdentityPatch Identity { get { throw null; } set { } }
         public Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatchProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -297,8 +297,8 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         public string CustomerVpnPublicIP { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier KeyVaultId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier KeyVaultUserAssignedIdentityResourceId { get { throw null; } set { } }
-        public Azure.ResourceManager.DigitalAssets.Models.OperationalStatus OperationalStatus { get { throw null; } }
-        public Azure.ResourceManager.DigitalAssets.Models.ProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus OperationalStatus { get { throw null; } }
+        public Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState? ProvisioningState { get { throw null; } }
         public System.Uri ServiceBusEndpoint { get { throw null; } set { } }
         public string ServiceBusQueueName { get { throw null; } set { } }
         public string ServiceVpnAddressSpace { get { throw null; } }

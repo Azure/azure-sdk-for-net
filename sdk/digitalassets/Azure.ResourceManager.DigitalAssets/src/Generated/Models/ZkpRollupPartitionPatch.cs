@@ -12,21 +12,21 @@ using Azure.ResourceManager.DigitalAssets;
 namespace Azure.ResourceManager.DigitalAssets.Models
 {
     /// <summary> The type used for updating tags in Partition resources. </summary>
-    public partial class PartitionPatch
+    public partial class ZkpRollupPartitionPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PartitionPatch"/>. </summary>
-        public PartitionPatch()
+        /// <summary> Initializes a new instance of <see cref="ZkpRollupPartitionPatch"/>. </summary>
+        public ZkpRollupPartitionPatch()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PartitionPatch"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ZkpRollupPartitionPatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PartitionPatch(IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ZkpRollupPartitionPatch(IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

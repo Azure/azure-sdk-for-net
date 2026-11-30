@@ -35,13 +35,13 @@ namespace Azure.ResourceManager.DigitalAssets.Mocking
             return new ZkpRollupResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="PartitionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ZkpRollupPartitionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PartitionResource"/> object. </returns>
-        public virtual PartitionResource GetPartitionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ZkpRollupPartitionResource"/> object. </returns>
+        public virtual ZkpRollupPartitionResource GetZkpRollupPartitionResource(ResourceIdentifier id)
         {
-            PartitionResource.ValidateResourceId(id);
-            return new PartitionResource(Client, id);
+            ZkpRollupPartitionResource.ValidateResourceId(id);
+            return new ZkpRollupPartitionResource(Client, id);
         }
     }
 }

@@ -677,11 +677,11 @@ namespace Azure.ResourceManager.DigitalAssets
             }
         }
 
-        /// <summary> Gets a collection of Partitions in the <see cref="ZkpRollupResource"/>. </summary>
-        /// <returns> An object representing collection of Partitions and their operations over a PartitionResource. </returns>
-        public virtual PartitionCollection GetPartitions()
+        /// <summary> Gets a collection of ZkpRollupPartitions in the <see cref="ZkpRollupResource"/>. </summary>
+        /// <returns> An object representing collection of ZkpRollupPartitions and their operations over a ZkpRollupPartitionResource. </returns>
+        public virtual ZkpRollupPartitionCollection GetZkpRollupPartitions()
         {
-            return GetCachedClient(client => new PartitionCollection(client, Id));
+            return GetCachedClient(client => new ZkpRollupPartitionCollection(client, Id));
         }
 
         /// <summary> Get a Partition. </summary>
@@ -690,11 +690,11 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <exception cref="ArgumentNullException"> <paramref name="partitionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="partitionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<PartitionResource>> GetPartitionAsync(string partitionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ZkpRollupPartitionResource>> GetZkpRollupPartitionAsync(string partitionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(partitionName, nameof(partitionName));
 
-            return await GetPartitions().GetAsync(partitionName, cancellationToken).ConfigureAwait(false);
+            return await GetZkpRollupPartitions().GetAsync(partitionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a Partition. </summary>
@@ -703,11 +703,11 @@ namespace Azure.ResourceManager.DigitalAssets
         /// <exception cref="ArgumentNullException"> <paramref name="partitionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="partitionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<PartitionResource> GetPartition(string partitionName, CancellationToken cancellationToken = default)
+        public virtual Response<ZkpRollupPartitionResource> GetZkpRollupPartition(string partitionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(partitionName, nameof(partitionName));
 
-            return GetPartitions().Get(partitionName, cancellationToken);
+            return GetZkpRollupPartitions().Get(partitionName, cancellationToken);
         }
     }
 }

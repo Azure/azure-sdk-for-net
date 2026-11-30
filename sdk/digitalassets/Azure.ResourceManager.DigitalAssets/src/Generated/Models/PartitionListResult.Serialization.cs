@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (PartitionData item in Value)
+            foreach (ZkpRollupPartitionData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DigitalAssets.Models
             {
                 return null;
             }
-            IList<PartitionData> value = default;
+            IList<ZkpRollupPartitionData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<PartitionData> array = new List<PartitionData>();
+                    List<ZkpRollupPartitionData> array = new List<ZkpRollupPartitionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PartitionData.DeserializePartitionData(item, options));
+                        array.Add(ZkpRollupPartitionData.DeserializeZkpRollupPartitionData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PartitionListResult(value ?? new ChangeTrackingList<PartitionData>(), nextLink, additionalBinaryDataProperties);
+            return new PartitionListResult(value ?? new ChangeTrackingList<ZkpRollupPartitionData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

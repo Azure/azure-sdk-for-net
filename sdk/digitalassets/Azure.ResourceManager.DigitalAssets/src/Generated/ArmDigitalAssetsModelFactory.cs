@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="operationalStatus"> Operational status of the rollup. </param>
         /// <returns> A new <see cref="Models.ZkpRollupProperties"/> instance for mocking. </returns>
-        public static ZkpRollupProperties ZkpRollupProperties(IEnumerable<string> tokenOwnerAccounts = default, ResourceIdentifier keyVaultId = default, ResourceIdentifier keyVaultUserAssignedIdentityResourceId = default, int? blocksPerProof = default, string customerVpnPublicIP = default, IEnumerable<string> customerOnPremAddressPrefixes = default, string serviceVpnPublicIP = default, string serviceVpnAddressSpace = default, string bootNodeId = default, string bootNodeIP = default, int bootNodeP2pPort = default, int bootNodeRpcPort = default, Uri serviceBusEndpoint = default, string serviceBusQueueName = default, ProvisioningState? provisioningState = default, OperationalStatus operationalStatus = default)
+        public static ZkpRollupProperties ZkpRollupProperties(IEnumerable<string> tokenOwnerAccounts = default, ResourceIdentifier keyVaultId = default, ResourceIdentifier keyVaultUserAssignedIdentityResourceId = default, int? blocksPerProof = default, string customerVpnPublicIP = default, IEnumerable<string> customerOnPremAddressPrefixes = default, string serviceVpnPublicIP = default, string serviceVpnAddressSpace = default, string bootNodeId = default, string bootNodeIP = default, int bootNodeP2pPort = default, int bootNodeRpcPort = default, Uri serviceBusEndpoint = default, string serviceBusQueueName = default, DigitalAssetsProvisioningState? provisioningState = default, DigitalAssetsOperationalStatus operationalStatus = default)
         {
             tokenOwnerAccounts ??= new ChangeTrackingList<string>();
             customerOnPremAddressPrefixes ??= new ChangeTrackingList<string>();
@@ -90,11 +90,11 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <summary> Represents the operational status of the resource. </summary>
         /// <param name="status"> The current state of the operational status. </param>
         /// <param name="evaluatedOn"> The timestamp of the last status evaluation. </param>
-        /// <param name="validUntil"> The timestamp until which the current status is considered valid. </param>
-        /// <returns> A new <see cref="Models.OperationalStatus"/> instance for mocking. </returns>
-        public static OperationalStatus OperationalStatus(string status = default, DateTimeOffset evaluatedOn = default, DateTimeOffset validUntil = default)
+        /// <param name="expiresOn"> The timestamp until which the current status is considered valid. </param>
+        /// <returns> A new <see cref="Models.DigitalAssetsOperationalStatus"/> instance for mocking. </returns>
+        public static DigitalAssetsOperationalStatus DigitalAssetsOperationalStatus(string status = default, DateTimeOffset evaluatedOn = default, DateTimeOffset expiresOn = default)
         {
-            return new OperationalStatus(status, evaluatedOn, validUntil, default);
+            return new DigitalAssetsOperationalStatus(status, evaluatedOn, expiresOn, default);
         }
 
         /// <summary> Rollup update payload. Omitted fields are preserved. Configuration changes may restart partition containers; tags and identity-only changes complete synchronously. </summary>
@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <param name="identity"> Managed-identity attachment changes. </param>
         /// <param name="properties"> Mutable rollup configuration fields. </param>
         /// <returns> A new <see cref="Models.ZkpRollupPatch"/> instance for mocking. </returns>
-        public static ZkpRollupPatch ZkpRollupPatch(IDictionary<string, string> tags = default, ZkpRollupIdentityUpdate identity = default, ZkpRollupPatchProperties properties = default)
+        public static ZkpRollupPatch ZkpRollupPatch(IDictionary<string, string> tags = default, ZkpRollupIdentityPatch identity = default, ZkpRollupPatchProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -112,12 +112,12 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <summary> Partial managed-identity update. Omitted attachments remain; object entries add or retain an identity and null entries remove it. The selected Key Vault identity must remain attached. </summary>
         /// <param name="type"> The type of managed identity assigned to this resource. </param>
         /// <param name="userAssignedIdentities"> The identities assigned to this resource by the user. </param>
-        /// <returns> A new <see cref="Models.ZkpRollupIdentityUpdate"/> instance for mocking. </returns>
-        public static ZkpRollupIdentityUpdate ZkpRollupIdentityUpdate(ManagedServiceIdentityType? @type = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
+        /// <returns> A new <see cref="Models.ZkpRollupIdentityPatch"/> instance for mocking. </returns>
+        public static ZkpRollupIdentityPatch ZkpRollupIdentityPatch(ManagedServiceIdentityType? @type = default, IDictionary<ResourceIdentifier, UserAssignedIdentity> userAssignedIdentities = default)
         {
-            userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentity>();
+            userAssignedIdentities ??= new ChangeTrackingDictionary<ResourceIdentifier, UserAssignedIdentity>();
 
-            return new ZkpRollupIdentityUpdate(@type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
+            return new ZkpRollupIdentityPatch(@type, userAssignedIdentities ?? new ChangeTrackingDictionary<ResourceIdentifier, UserAssignedIdentity>(), default);
         }
 
         /// <summary> Properties that may be updated via PATCH on a ZkpRollup. </summary>
@@ -148,12 +148,12 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DigitalAssets.PartitionData"/> instance for mocking. </returns>
-        public static PartitionData PartitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PartitionProperties properties = default)
+        /// <returns> A new <see cref="DigitalAssets.ZkpRollupPartitionData"/> instance for mocking. </returns>
+        public static ZkpRollupPartitionData ZkpRollupPartitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ZkpRollupPartitionProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PartitionData(
+            return new ZkpRollupPartitionData(
                 id,
                 name,
                 resourceType,
@@ -167,20 +167,20 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <summary> Read-only status properties of a ZkpRollup partition. In Public Preview, shared service configuration comes from the parent rollup. The partition name and location select the deployment, so no writable service-specific properties are needed. PATCH updates tags only. </summary>
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="operationalStatus"> Operational status of the partition. </param>
-        /// <returns> A new <see cref="Models.PartitionProperties"/> instance for mocking. </returns>
-        public static PartitionProperties PartitionProperties(ProvisioningState? provisioningState = default, OperationalStatus operationalStatus = default)
+        /// <returns> A new <see cref="Models.ZkpRollupPartitionProperties"/> instance for mocking. </returns>
+        public static ZkpRollupPartitionProperties ZkpRollupPartitionProperties(DigitalAssetsProvisioningState? provisioningState = default, DigitalAssetsOperationalStatus operationalStatus = default)
         {
-            return new PartitionProperties(provisioningState, operationalStatus, default);
+            return new ZkpRollupPartitionProperties(provisioningState, operationalStatus, default);
         }
 
         /// <summary> The type used for updating tags in Partition resources. </summary>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.PartitionPatch"/> instance for mocking. </returns>
-        public static PartitionPatch PartitionPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.ZkpRollupPartitionPatch"/> instance for mocking. </returns>
+        public static ZkpRollupPartitionPatch ZkpRollupPartitionPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PartitionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new ZkpRollupPartitionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
     }
 }

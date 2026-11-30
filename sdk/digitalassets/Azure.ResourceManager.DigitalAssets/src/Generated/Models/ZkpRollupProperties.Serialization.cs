@@ -209,8 +209,8 @@ namespace Azure.ResourceManager.DigitalAssets.Models
             int bootNodeRpcPort = default;
             Uri serviceBusEndpoint = default;
             string serviceBusQueueName = default;
-            ProvisioningState? provisioningState = default;
-            OperationalStatus operationalStatus = default;
+            DigitalAssetsProvisioningState? provisioningState = default;
+            DigitalAssetsOperationalStatus operationalStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                     {
                         continue;
                     }
-                    provisioningState = new ProvisioningState(prop.Value.GetString());
+                    provisioningState = new DigitalAssetsProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("operationalStatus"u8))
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                     {
                         continue;
                     }
-                    operationalStatus = OperationalStatus.DeserializeOperationalStatus(prop.Value, options);
+                    operationalStatus = DigitalAssetsOperationalStatus.DeserializeDigitalAssetsOperationalStatus(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -11,6 +11,10 @@ This is the first preview release of the Microsoft Azure Digital Assets manageme
 
 ### Breaking Changes
 
+- Scope partition types as `ZkpRollupPartition*` and status types as `DigitalAssetsOperationalStatus` and `DigitalAssetsProvisioningState`. Rename `ValidUntil` to `ExpiresOn` and `ZkpRollupIdentityUpdate` to `ZkpRollupIdentityPatch`; wire names remain unchanged.
+
 ### Bugs Fixed
+
+- Use `ResourceIdentifier` keys for user-assigned identity PATCH attachments while preserving omitted identity types and null entries for attachment removal.
 
 ### Other Changes

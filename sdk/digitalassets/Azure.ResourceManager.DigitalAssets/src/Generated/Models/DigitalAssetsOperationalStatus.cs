@@ -11,32 +11,32 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DigitalAssets.Models
 {
     /// <summary> Represents the operational status of the resource. </summary>
-    public partial class OperationalStatus
+    public partial class DigitalAssetsOperationalStatus
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="OperationalStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DigitalAssetsOperationalStatus"/>. </summary>
         /// <param name="status"> The current state of the operational status. </param>
         /// <param name="evaluatedOn"> The timestamp of the last status evaluation. </param>
-        /// <param name="validUntil"> The timestamp until which the current status is considered valid. </param>
-        internal OperationalStatus(string status, DateTimeOffset evaluatedOn, DateTimeOffset validUntil)
+        /// <param name="expiresOn"> The timestamp until which the current status is considered valid. </param>
+        internal DigitalAssetsOperationalStatus(string status, DateTimeOffset evaluatedOn, DateTimeOffset expiresOn)
         {
             Status = status;
             EvaluatedOn = evaluatedOn;
-            ValidUntil = validUntil;
+            ExpiresOn = expiresOn;
         }
 
-        /// <summary> Initializes a new instance of <see cref="OperationalStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DigitalAssetsOperationalStatus"/>. </summary>
         /// <param name="status"> The current state of the operational status. </param>
         /// <param name="evaluatedOn"> The timestamp of the last status evaluation. </param>
-        /// <param name="validUntil"> The timestamp until which the current status is considered valid. </param>
+        /// <param name="expiresOn"> The timestamp until which the current status is considered valid. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OperationalStatus(string status, DateTimeOffset evaluatedOn, DateTimeOffset validUntil, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DigitalAssetsOperationalStatus(string status, DateTimeOffset evaluatedOn, DateTimeOffset expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             EvaluatedOn = evaluatedOn;
-            ValidUntil = validUntil;
+            ExpiresOn = expiresOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -47,6 +47,6 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         public DateTimeOffset EvaluatedOn { get; }
 
         /// <summary> The timestamp until which the current status is considered valid. </summary>
-        public DateTimeOffset ValidUntil { get; }
+        public DateTimeOffset ExpiresOn { get; }
     }
 }
