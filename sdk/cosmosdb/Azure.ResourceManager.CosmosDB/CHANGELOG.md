@@ -4,7 +4,15 @@
 
 ### Features Added
 
+- Upgraded the default API version to `2026-07-15`.
+- Added `BackupRetentionLockExpiresOn` to account backup policies.
+- Added `PerPartitionAutomaticFailoverEnabled` to account data, create/update content, and patches.
+
 ### Breaking Changes
+
+- Removed preview-only APIs that are not available in API version `2026-07-15`, including Cassandra views and asynchronous commands/backups, chaos faults, copy and data transfer jobs, Cosmos DB graph resources, Garnet clusters, network security perimeter configurations, soft-deleted resources, throughput pools, fleet analytics, and partition merge/throughput redistribution operations.
+- Removed preview-only account capacity-mode, materialized-view, soft-delete, key-usage, and SQL container data-masking settings, and the `Continuous35Days` backup tier.
+- Replaced the preview `AccountKeyMetadata`-based model factory parameters with the flattened key-generation timestamp parameters.
 
 ### Bugs Fixed
 
