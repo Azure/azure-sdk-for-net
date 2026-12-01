@@ -67,9 +67,7 @@ internal class ModelReaderWriterSamples
         ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
         options.Proxies.Add(new InputModelProxy());
 
-        // ResolveProxy returns the proxy if one is registered, otherwise the model itself.
-        IJsonModel<InputModel> resolved = options.ResolveProxy((IJsonModel<InputModel>)model);
-        BinaryData data = ((IPersistableModel<InputModel>)resolved).Write(options);
+        BinaryData data = ModelReaderWriter.Write(model, options);
         #endregion
     }
 

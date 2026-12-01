@@ -111,8 +111,7 @@ Using a proxy with the following definition
 public class InputModelProxy : ModelProxy<InputModel>, IJsonModel<InputModel>
 ```
 
-The example below shows how to write a persistable model using a proxy to `BinaryData`. On the write path, call `ResolveProxy` to get the proxy (or the model itself if none matches),
-then write through the returned interface.
+The example below shows how to write a model to `BinaryData` using a proxy. `ModelReaderWriter.Write` writes the model through the first registered proxy that handles it, or with the model's own serialization if none does.
 
 ```C# Snippet:Readme_Write_Proxy
 InputModel model = new InputModel();
@@ -120,9 +119,7 @@ InputModel model = new InputModel();
 ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
 options.Proxies.Add(new InputModelProxy());
 
-// ResolveProxy returns the proxy if one is registered, otherwise the model itself.
-IJsonModel<InputModel> resolved = options.ResolveProxy((IJsonModel<InputModel>)model);
-BinaryData data = ((IPersistableModel<InputModel>)resolved).Write(options);
+BinaryData data = ModelReaderWriter.Write(model, options);
 ```
 
 ### Conditional proxy
@@ -211,11 +208,9 @@ OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(j
 
 A proxy derived from `ModelProxy<T>` is considered for `T` and every type derived from it; use `CanHandle` to select the derived types it applies to.
 
-**Write path:** Call `options.ResolveProxy(model)`. Proxies for the model's runtime type are consulted first, then proxies for each of its base classes, so the same instance produces identical output whether it is written as `BaseModel` or `DerivedModel`. Interfaces implemented by a model are not consulted; to restrict a proxy to models implementing an interface, check for it in `CanHandle`.
+**Write path:** Use `ModelReaderWriter.Write(model, options)`. Proxies for the model's runtime type are consulted first, then proxies for each of its base classes, so the same instance produces identical output whether it is written as `BaseModel` or `DerivedModel`. Interfaces implemented by a model are not consulted; to restrict a proxy to models implementing an interface, check for it in `CanHandle`.
 
 **Read path:** Use `ModelReaderWriter.Read<T>(data, options)`. Matching starts at the requested model type `T` and continues through its base classes. A proxy selected for a base class must return a model assignable to `T`; otherwise an `InvalidOperationException` is thrown.
-
-`ResolveProxy` returns an object that writes the model through the selected proxy, not the proxy instance itself; rely on serialization behavior, not reference identity.
 
 ### Writing nested models with proxies
 
@@ -231,9 +226,11 @@ proxies.
 
 For streaming JSON, resolve the child's proxy before writing it:
 `options.ResolveProxy((IJsonModel<TChild>)child).Write(writer, options)`.
-`options.ProxiedModel` returns the model of the proxy call that is running, so it
-refers to the child only while the child's proxy writes it, and to the parent again
-afterward.
+`ResolveProxy` returns the child itself if no proxy handles it; otherwise it returns
+an object that writes the child through the selected proxy, not the proxy instance
+itself. `options.ProxiedModel` returns the model of the proxy call that is running,
+so it refers to the child only while the child's proxy writes it, and to the parent
+again afterward.
 
 For example, suppose `Node` implements `IJsonModel<Node>` and has `Name` and
 `Node? Child` properties. The following method belongs to a proxy for `Node`:
