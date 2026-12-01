@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.KeyVault.Tests
         [RecordedTest]
         public async Task ManagedHsmFull()
         {
-            ManagedHsmProperties.NetworkRuleSet.PublicNetworkIPAddressType = MhsmPublicNetworkIPAddressType.DualStack;
+            ManagedHsmProperties.NetworkRuleSet.PublicNetworkIPAddressType = ManagedHsmPublicNetworkIPAddressType.DualStack;
             ManagedHsmProperties.NetworkRuleSet.IPRules.Add(new ManagedHsmIPRule("192.0.2.10/32"));
             // ManagedHsmProperties.NetworkRuleSet.IPRules.Add(new ManagedHsmIPRule("2001:db8::1/128"));
             // ManagedHsmProperties.NetworkRuleSet.IPRules.Add(new ManagedHsmIPRule("2001:db8:1234::/64"));

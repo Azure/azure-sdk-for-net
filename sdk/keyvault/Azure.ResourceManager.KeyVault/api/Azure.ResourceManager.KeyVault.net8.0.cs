@@ -552,7 +552,7 @@ namespace Azure.ResourceManager.KeyVault.Models
         public static Azure.ResourceManager.KeyVault.Models.ManagedHsmNameAvailabilityContent ManagedHsmNameAvailabilityContent(string name = null) { throw null; }
         public static Azure.ResourceManager.KeyVault.Models.ManagedHsmNameAvailabilityResult ManagedHsmNameAvailabilityResult(bool? isNameAvailable = default(bool?), Azure.ResourceManager.KeyVault.Models.ManagedHsmNameUnavailableReason? reason = default(Azure.ResourceManager.KeyVault.Models.ManagedHsmNameUnavailableReason?), string message = null) { throw null; }
         public static Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleSet ManagedHsmNetworkRuleSet(Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleBypassOption? bypass, Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleAction? defaultAction, System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmIPRule> ipRules, System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmServiceTagRule> serviceTags, System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmVirtualNetworkRule> virtualNetworkRules) { throw null; }
-        public static Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleSet ManagedHsmNetworkRuleSet(Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleBypassOption? bypass = default(Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleBypassOption?), Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleAction? defaultAction = default(Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleAction?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmIPRule> ipRules = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmServiceTagRule> serviceTags = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmVirtualNetworkRule> virtualNetworkRules = null, Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType? publicNetworkIPAddressType = default(Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType?)) { throw null; }
+        public static Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleSet ManagedHsmNetworkRuleSet(Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleBypassOption? bypass = default(Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleBypassOption?), Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleAction? defaultAction = default(Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleAction?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmIPRule> ipRules = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmServiceTagRule> serviceTags = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.KeyVault.Models.ManagedHsmVirtualNetworkRule> virtualNetworkRules = null, Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType? publicNetworkIPAddressType = default(Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType?)) { throw null; }
         public static Azure.ResourceManager.KeyVault.ManagedHsmPrivateEndpointConnectionData ManagedHsmPrivateEndpointConnectionData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.KeyVault.Models.ManagedHsmPrivateLinkServiceConnectionState privateLinkServiceConnectionState = null, Azure.ResourceManager.KeyVault.Models.ManagedHsmPrivateEndpointConnectionProvisioningState? provisioningState = default(Azure.ResourceManager.KeyVault.Models.ManagedHsmPrivateEndpointConnectionProvisioningState?), Azure.Core.ResourceIdentifier privateEndpointId = null, Azure.ResourceManager.KeyVault.Models.ManagedHsmSku sku = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ETag? etag = default(Azure.ETag?), System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.ResourceManager.KeyVault.ManagedHsmPrivateEndpointConnectionData ManagedHsmPrivateEndpointConnectionData(Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary<string, string> tags, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.KeyVault.Models.ManagedHsmSku sku = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ETag? etag = default(Azure.ETag?), Azure.Core.ResourceIdentifier privateEndpointId = null, Azure.ResourceManager.KeyVault.Models.ManagedHsmPrivateLinkServiceConnectionState privateLinkServiceConnectionState = null, Azure.ResourceManager.KeyVault.Models.ManagedHsmPrivateEndpointConnectionProvisioningState? provisioningState = default(Azure.ResourceManager.KeyVault.Models.ManagedHsmPrivateEndpointConnectionProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.KeyVault.ManagedHsmPrivateEndpointConnectionData ManagedHsmPrivateEndpointConnectionData(Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary<string, string> tags, Azure.Core.AzureLocation location, Azure.ETag? etag, Azure.Core.ResourceIdentifier privateEndpointId, Azure.ResourceManager.KeyVault.Models.ManagedHsmPrivateLinkServiceConnectionState privateLinkServiceConnectionState, Azure.ResourceManager.KeyVault.Models.ManagedHsmPrivateEndpointConnectionProvisioningState? provisioningState, Azure.ResourceManager.KeyVault.Models.ManagedHsmSku sku) { throw null; }
@@ -1621,7 +1621,7 @@ namespace Azure.ResourceManager.KeyVault.Models
         public Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleBypassOption? Bypass { get { throw null; } set { } }
         public Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleAction? DefaultAction { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.KeyVault.Models.ManagedHsmIPRule> IPRules { get { throw null; } }
-        public Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType? PublicNetworkIPAddressType { get { throw null; } set { } }
+        public Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType? PublicNetworkIPAddressType { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.KeyVault.Models.ManagedHsmServiceTagRule> ServiceTags { get { throw null; } }
         public System.Collections.Generic.IList<Azure.ResourceManager.KeyVault.Models.ManagedHsmVirtualNetworkRule> VirtualNetworkRules { get { throw null; } }
         protected virtual Azure.ResourceManager.KeyVault.Models.ManagedHsmNetworkRuleSet JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1795,6 +1795,23 @@ namespace Azure.ResourceManager.KeyVault.Models
         public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct ManagedHsmPublicNetworkIPAddressType : System.IEquatable<Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public ManagedHsmPublicNetworkIPAddressType(string value) { throw null; }
+        public static Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType DualStack { get { throw null; } }
+        public static Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType IPv4 { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType left, Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType left, Azure.ResourceManager.KeyVault.Models.ManagedHsmPublicNetworkIPAddressType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct ManagedHSMSecurityDomainActivationStatus : System.IEquatable<Azure.ResourceManager.KeyVault.Models.ManagedHSMSecurityDomainActivationStatus>
     {
         private readonly object _dummy;
@@ -1900,23 +1917,6 @@ namespace Azure.ResourceManager.KeyVault.Models
         Azure.ResourceManager.KeyVault.Models.ManagedHsmVirtualNetworkRule System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.ManagedHsmVirtualNetworkRule>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.ManagedHsmVirtualNetworkRule>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.ManagedHsmVirtualNetworkRule>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct MhsmPublicNetworkIPAddressType : System.IEquatable<Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public MhsmPublicNetworkIPAddressType(string value) { throw null; }
-        public static Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType DualStack { get { throw null; } }
-        public static Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType IPv4 { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType left, Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType left, Azure.ResourceManager.KeyVault.Models.MhsmPublicNetworkIPAddressType right) { throw null; }
-        public override string ToString() { throw null; }
     }
     public partial class SecretAttributes : Azure.ResourceManager.KeyVault.Models.SecretBaseAttributes, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.KeyVault.Models.SecretAttributes>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.KeyVault.Models.SecretAttributes>
     {

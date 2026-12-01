@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.KeyVault.Models
             }
             ManagedHsmNetworkRuleBypassOption? bypass = default;
             ManagedHsmNetworkRuleAction? defaultAction = default;
-            MhsmPublicNetworkIPAddressType? publicNetworkIPAddressType = default;
+            ManagedHsmPublicNetworkIPAddressType? publicNetworkIPAddressType = default;
             IList<ManagedHsmIPRule> ipRules = default;
             IList<ManagedHsmServiceTagRule> serviceTags = default;
             IList<ManagedHsmVirtualNetworkRule> virtualNetworkRules = default;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.KeyVault.Models
                     {
                         continue;
                     }
-                    publicNetworkIPAddressType = new MhsmPublicNetworkIPAddressType(prop.Value.GetString());
+                    publicNetworkIPAddressType = new ManagedHsmPublicNetworkIPAddressType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("ipRules"u8))

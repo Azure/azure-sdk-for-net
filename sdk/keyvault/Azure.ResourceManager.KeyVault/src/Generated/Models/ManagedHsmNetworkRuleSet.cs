@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.KeyVault.Models
         /// <param name="serviceTags"> The list of service tags. </param>
         /// <param name="virtualNetworkRules"> The list of virtual network rules. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedHsmNetworkRuleSet(ManagedHsmNetworkRuleBypassOption? bypass, ManagedHsmNetworkRuleAction? defaultAction, MhsmPublicNetworkIPAddressType? publicNetworkIPAddressType, IList<ManagedHsmIPRule> ipRules, IList<ManagedHsmServiceTagRule> serviceTags, IList<ManagedHsmVirtualNetworkRule> virtualNetworkRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedHsmNetworkRuleSet(ManagedHsmNetworkRuleBypassOption? bypass, ManagedHsmNetworkRuleAction? defaultAction, ManagedHsmPublicNetworkIPAddressType? publicNetworkIPAddressType, IList<ManagedHsmIPRule> ipRules, IList<ManagedHsmServiceTagRule> serviceTags, IList<ManagedHsmVirtualNetworkRule> virtualNetworkRules, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Bypass = bypass;
             DefaultAction = defaultAction;
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.KeyVault.Models
 
         /// <summary> The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating a pool, the existing value is preserved. IPv4 accepts only IPv4 rules; requests containing IPv6 rules are rejected. DualStack accepts both IPv4 and IPv6 rules in ipRules. </summary>
         [WirePath("publicNetworkIpAddressType")]
-        public MhsmPublicNetworkIPAddressType? PublicNetworkIPAddressType { get; set; }
+        public ManagedHsmPublicNetworkIPAddressType? PublicNetworkIPAddressType { get; set; }
 
         /// <summary> The list of IP address rules. </summary>
         [WirePath("ipRules")]

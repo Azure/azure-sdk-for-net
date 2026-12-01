@@ -32,9 +32,9 @@ namespace Azure.ResourceManager.KeyVault.Tests
         public void ManagedHsmNetworkRuleSetSupportsAppendedIPAddressType()
         {
             ManagedHsmNetworkRuleSet rules = ArmKeyVaultModelFactory.ManagedHsmNetworkRuleSet(
-                publicNetworkIPAddressType: MhsmPublicNetworkIPAddressType.DualStack);
+                publicNetworkIPAddressType: ManagedHsmPublicNetworkIPAddressType.DualStack);
 
-            Assert.AreEqual(MhsmPublicNetworkIPAddressType.DualStack, rules.PublicNetworkIPAddressType);
+            Assert.AreEqual(ManagedHsmPublicNetworkIPAddressType.DualStack, rules.PublicNetworkIPAddressType);
             Assert.IsEmpty(rules.IPRules);
             Assert.IsEmpty(rules.ServiceTags);
             Assert.IsEmpty(rules.VirtualNetworkRules);

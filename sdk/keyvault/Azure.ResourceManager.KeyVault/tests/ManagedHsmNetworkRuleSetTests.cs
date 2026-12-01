@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.KeyVault.Tests
         {
             var rules = new ManagedHsmNetworkRuleSet
             {
-                PublicNetworkIPAddressType = new MhsmPublicNetworkIPAddressType(addressType)
+                PublicNetworkIPAddressType = new ManagedHsmPublicNetworkIPAddressType(addressType)
             };
 
             BinaryData data = ModelReaderWriter.Write(rules, ModelReaderWriterOptions.Json);
