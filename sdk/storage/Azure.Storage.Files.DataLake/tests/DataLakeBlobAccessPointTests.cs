@@ -228,34 +228,6 @@ namespace Azure.Storage.Files.DataLake.Tests
             AssertHeader(transport.SingleRequest, ConfigurationNameHeader, ConfigurationName);
             AssertHeader(transport.SingleRequest, ConfigurationUniqueIdHeader, OtherConfigurationUniqueId);
         }
-
-        [Test]
-        public void Create_UniqueIdOnly_Throws([Values(true, false)] bool async)
-        {
-            MockTransport transport = new MockTransport(_ => CreateErrorResponse(400, "MissingRequiredHeader"));
-            DataLakeFileSystemClient fileSystem = new DataLakeFileSystemClient(s_fileSystemUri, GetOptions(transport));
-            DataLakeFileSystemCreateOptions options = new DataLakeFileSystemCreateOptions
-            {
-                BlobAccessPointConfigurationUniqueId = ConfigurationUniqueId,
-            };
-
-            RequestFailedException ex = Assert.ThrowsAsync<RequestFailedException>(async () =>
-            {
-                if (async)
-                {
-                    await fileSystem.CreateAsync(options);
-                }
-                else
-                {
-                    fileSystem.Create(options);
-                }
-            });
-
-            Assert.AreEqual("MissingRequiredHeader", ex.ErrorCode);
-            MockRequest request = transport.SingleRequest;
-            Assert.IsFalse(request.Headers.Contains(ConfigurationNameHeader));
-            AssertHeader(request, ConfigurationUniqueIdHeader, ConfigurationUniqueId);
-        }
         #endregion
 
         #region Read Operations

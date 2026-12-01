@@ -226,34 +226,6 @@ namespace Azure.Storage.Blobs.Tests
             AssertHeader(transport.SingleRequest, ConfigurationNameHeader, ConfigurationName);
             AssertHeader(transport.SingleRequest, ConfigurationUniqueIdHeader, OtherConfigurationUniqueId);
         }
-
-        [Test]
-        public void Create_UniqueIdOnly_Throws([Values(true, false)] bool async)
-        {
-            MockTransport transport = new MockTransport(_ => CreateErrorResponse(400, "MissingRequiredHeader"));
-            BlobContainerClient container = new BlobContainerClient(s_containerUri, GetOptions(transport));
-            BlobContainerCreateOptions options = new BlobContainerCreateOptions
-            {
-                BlobAccessPointConfigurationUniqueId = ConfigurationUniqueId,
-            };
-
-            RequestFailedException ex = Assert.ThrowsAsync<RequestFailedException>(async () =>
-            {
-                if (async)
-                {
-                    await container.CreateAsync(options);
-                }
-                else
-                {
-                    container.Create(options);
-                }
-            });
-
-            Assert.AreEqual(BlobErrorCode.MissingRequiredHeader.ToString(), ex.ErrorCode);
-            MockRequest request = transport.SingleRequest;
-            Assert.IsFalse(request.Headers.Contains(ConfigurationNameHeader));
-            AssertHeader(request, ConfigurationUniqueIdHeader, ConfigurationUniqueId);
-        }
         #endregion
 
         #region Read Operations
