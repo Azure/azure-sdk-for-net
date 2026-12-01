@@ -6,6 +6,7 @@ import type {
   SdkMethod,
   SdkModelType,
   SdkPathParameter,
+  SdkQueryParameter,
   SdkType
 } from "@azure-tools/typespec-client-generator-core";
 import {
@@ -66,6 +67,99 @@ function getPathParameter(
       parameter.kind === "path" &&
       parameter.serializedName === getVariableSegmentName(segment)
   );
+}
+
+interface PathSerialization {
+  parameter: SdkPathParameter;
+  operator: string;
+  modifier: string;
+}
+
+/** Resolve an unambiguous single-variable URI-template expression for a path parameter. */
+function getPathSerialization(
+  method: SdkMethod<SdkHttpOperation>,
+  segment: string
+): PathSerialization | undefined {
+  const parameter = getPathParameter(method, segment);
+  if (!parameter || !method.operation.uriTemplate) return undefined;
+  let found: PathSerialization | undefined;
+  const pathTemplate = method.operation.uriTemplate.split("?", 1)[0];
+  for (const match of pathTemplate.matchAll(/\{([^{}]+)\}/g)) {
+    const expression = match[1];
+    const operator = "+#./;?&".includes(expression[0]) ? expression[0] : "";
+    if (operator === "?" || operator === "&") continue;
+    const variables = expression.slice(operator.length).split(",");
+    for (const variable of variables) {
+      const modifierIndex = variable.search(/[:*]/);
+      const name =
+        modifierIndex < 0 ? variable : variable.slice(0, modifierIndex);
+      if (name !== parameter.serializedName) continue;
+      const modifier = modifierIndex < 0 ? "" : variable.slice(modifierIndex);
+      if (
+        found ||
+        variables.length !== 1 ||
+        (modifier !== "" && modifier !== "*" && !/^:\d+$/.test(modifier))
+      )
+        return undefined;
+      found = { parameter, operator, modifier };
+    }
+  }
+  return found;
+}
+
+function isSimpleFixedLiteral(
+  serialization: PathSerialization,
+  segment: string
+): boolean {
+  return (
+    serialization.parameter.style === "simple" &&
+    !serialization.parameter.explode &&
+    !serialization.parameter.allowReserved &&
+    serialization.operator === "" &&
+    serialization.modifier === "" &&
+    !isVariableSegment(segment) &&
+    /^[A-Za-z0-9._~-]+$/.test(segment)
+  );
+}
+
+/** Compare the raw template serialization before fixed-enum paths become literals. */
+function hasCompatiblePathSerialization(
+  candidateMethod: SdkMethod<SdkHttpOperation>,
+  candidateRaw: string,
+  candidateResolved: string,
+  evidenceMethod: SdkMethod<SdkHttpOperation>,
+  evidenceRaw: string,
+  evidenceResolved: string
+): boolean {
+  const candidateVariable = isVariableSegment(candidateRaw);
+  const evidenceVariable = isVariableSegment(evidenceRaw);
+  if (!candidateVariable && !evidenceVariable) return true;
+  const candidate = candidateVariable
+    ? getPathSerialization(candidateMethod, candidateRaw)
+    : undefined;
+  const evidence = evidenceVariable
+    ? getPathSerialization(evidenceMethod, evidenceRaw)
+    : undefined;
+  if ((candidateVariable && !candidate) || (evidenceVariable && !evidence))
+    return false;
+  if (candidate && evidence) {
+    // Matrix expansion includes the parameter name in the wire path.
+    return (
+      candidate.parameter.style === evidence.parameter.style &&
+      candidate.parameter.explode === evidence.parameter.explode &&
+      candidate.parameter.allowReserved === evidence.parameter.allowReserved &&
+      candidate.operator === evidence.operator &&
+      candidate.modifier === evidence.modifier &&
+      (candidate.operator !== ";" ||
+        candidate.parameter.serializedName ===
+          evidence.parameter.serializedName)
+    );
+  }
+  return candidate
+    ? isSimpleFixedLiteral(candidate, candidateResolved)
+    : evidence
+      ? isSimpleFixedLiteral(evidence, evidenceResolved)
+      : false;
 }
 
 function hasNoStringConstraints(program: Program, target: Type): boolean {
@@ -378,6 +472,88 @@ function getFixedQueryParameters(
   return result.sort();
 }
 
+/** Return a finite array-element domain, or null when it cannot be compared safely. */
+function getFiniteQueryArrayDomain(
+  parameter: SdkQueryParameter
+): string | null | undefined {
+  if (parameter.type.kind !== "array") return undefined;
+  const element = parameter.type.valueType;
+  if (element.kind === "constant") {
+    if (
+      typeof element.value === "number" &&
+      !Number.isSafeInteger(element.value)
+    )
+      return null;
+    return JSON.stringify([
+      element.kind,
+      element.valueType.kind,
+      element.value
+    ]);
+  }
+  if (element.kind === "enumvalue") {
+    if (
+      typeof element.value === "number" &&
+      !Number.isSafeInteger(element.value)
+    )
+      return null;
+    return JSON.stringify([
+      element.kind,
+      element.value,
+      element.serializationOptions ?? null
+    ]);
+  }
+  if (element.kind === "enum" && element.isFixed) {
+    if (
+      element.values.some(
+        (value) =>
+          typeof value.value === "number" && !Number.isSafeInteger(value.value)
+      )
+    )
+      return null;
+    const values = element.values
+      .map((value) =>
+        JSON.stringify([value.value, value.serializationOptions ?? null])
+      )
+      .sort();
+    return JSON.stringify([element.kind, element.valueType.kind, values]);
+  }
+  return undefined;
+}
+
+/** Compare finite array domains only when both operations declare the same wire name. */
+function haveCompatibleFiniteQueryArrays(
+  candidate: SdkMethod<SdkHttpOperation>,
+  evidence: SdkMethod<SdkHttpOperation>
+): boolean {
+  const evidenceQueries = new Map(
+    evidence.operation.parameters
+      .filter(
+        (parameter): parameter is SdkQueryParameter =>
+          parameter.kind === "query"
+      )
+      .map((parameter) => [parameter.serializedName, parameter])
+  );
+  for (const parameter of candidate.operation.parameters) {
+    if (parameter.kind !== "query") continue;
+    const other = evidenceQueries.get(parameter.serializedName);
+    if (!other) continue;
+    const candidateDomain = getFiniteQueryArrayDomain(parameter);
+    const evidenceDomain = getFiniteQueryArrayDomain(other);
+    if (candidateDomain === undefined && evidenceDomain === undefined) continue;
+    if (
+      candidateDomain == null ||
+      evidenceDomain == null ||
+      candidateDomain !== evidenceDomain ||
+      parameter.optional !== other.optional ||
+      parameter.collectionFormat !== other.collectionFormat ||
+      parameter.explode !== other.explode ||
+      parameter.encode !== other.encode
+    )
+      return false;
+  }
+  return true;
+}
+
 type QueryConstraintValues = (string | null)[];
 
 /** Read exact string and numeric constraints without losing numeric precision. */
@@ -616,6 +792,8 @@ function isCompatiblePrefix(
     candidateQuery.some((value, index) => value !== evidenceQuery[index])
   )
     return false;
+  if (!haveCompatibleFiniteQueryArrays(candidateMethod, evidence.method))
+    return false;
   const candidateConstraints = getConstrainedQueryParameters(
     candidateMethod,
     program
@@ -633,9 +811,33 @@ function isCompatiblePrefix(
     )
   )
     return false;
+  const evidenceRaw = new RequestPath(
+    evidence.method.operation.path.split("?", 1)[0]
+  );
+  // Fixed enum values containing slashes can change or obscure segment
+  // boundaries when the canonical RequestPath is rebuilt. Such paths are
+  // not safe to compare as corresponding URI-template segments.
+  if (
+    candidateRaw.length !== candidate.length ||
+    evidenceRaw.length !== evidence.path.length ||
+    candidate.path !== `/${candidate.segments.join("/")}` ||
+    evidence.path.path !== `/${evidence.path.segments.join("/")}`
+  )
+    return false;
   for (let i = 0; i < candidate.length; i++) {
     const left = candidate.segments[i];
     const right = evidence.path.segments[i];
+    if (
+      !hasCompatiblePathSerialization(
+        candidateMethod,
+        candidateRaw.segments[i],
+        left,
+        evidence.method,
+        evidenceRaw.segments[i],
+        right
+      )
+    )
+      return false;
     if (isVariableSegment(left) && isVariableSegment(right)) {
       if (
         !areVariableDomainsCompatible(

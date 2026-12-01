@@ -35,10 +35,46 @@ describe("constrained query evidence", () => {
       preserve: true
     },
     {
+      name: "matching closed enum query arrays",
+      candidate: "@query kind: QueryKind[],",
+      evidence: "@query kind: QueryKind[],",
+      preserve: true
+    },
+    {
+      name: "disjoint closed enum query arrays",
+      candidate: "@query kind: QueryKind[],",
+      evidence: "@query kind: OtherQueryKind[],",
+      preserve: false
+    },
+    {
+      name: "closed enum versus open string query arrays",
+      candidate: "@query kind: QueryKind[],",
+      evidence: "@query kind: string[],",
+      preserve: false
+    },
+    {
+      name: "open string versus closed enum query arrays",
+      candidate: "@query kind: string[],",
+      evidence: "@query kind: QueryKind[],",
+      preserve: false
+    },
+    {
       name: "unconstrained literal array query",
       candidate: "",
       evidence: '@query kind: "a"[],',
       preserve: true
+    },
+    {
+      name: "matching literal query arrays",
+      candidate: '@query kind: "a"[],',
+      evidence: '@query kind: "a"[],',
+      preserve: true
+    },
+    {
+      name: "disjoint literal query arrays",
+      candidate: '@query kind: "a"[],',
+      evidence: '@query kind: "b"[],',
+      preserve: false
     },
     {
       name: "unconstrained union with enum query",
@@ -168,6 +204,7 @@ model WidgetDetailProperties { value?: string; }
 @pattern("^resource$") scalar ResourceName extends string;
 @encode("rfc3339") scalar EncodedTime extends utcDateTime;
 enum QueryKind { first: "first", second: "second" }
+enum OtherQueryKind { third: "third", fourth: "fourth" }
 union OpenKind { string, other: "other" }
 union RestrictedKind { PollName, other: "other" }
 union NumericKind { int32, float64 }
