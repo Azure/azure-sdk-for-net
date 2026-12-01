@@ -88,7 +88,7 @@ Describe 'PR re-review manual-review notifications' {
         $result.comments.Count | Should -Be 1
         $result.comments[0].body | Should -Match 'manual review'
         $result.comments[0].body | Should -Match 'did not complete'
-        $result.comments[0].body | Should -Match 'actions/runs/123'
+        $result.comments[0].body | Should -Match ([regex]::Escape('[View workflow run](https://github.com/Azure/azure-sdk-for-net/actions/runs/123)'))
         $result.comments[0].body | Should -Match '&#45; by copilot$'
     }
 
@@ -153,6 +153,7 @@ Describe 'PR re-review manual-review notifications' {
         $result.updates.Count | Should -Be 1
         $result.updates[0].comment_id | Should -Be 22
         $result.updates[0].body | Should -Match 'completed'
+        $result.updates[0].body | Should -Match ([regex]::Escape('[View workflow run](https://github.com/Azure/azure-sdk-for-net/actions/runs/123)'))
         $result.updates[0].body | Should -Not -Match 'please request a manual review'
     }
 
@@ -208,6 +209,12 @@ Describe 'PR re-review manual-review notifications' {
         }
         (Get-NotificationScript 'notify_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'notify_manual_review' $script:Source)
         (Get-NotificationScript 'update_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'update_manual_review' $script:Source)
+    }
+
+    It 'does not expose a template URL as a literal Markdown link to the link checker' {
+        foreach ($text in @($script:Source, $script:Lock)) {
+            $text | Should -Not -Match ([regex]::Escape('[View workflow run](${url})'))
+        }
     }
 
     It 'reports the same size limit the workflow passes to the helper' {

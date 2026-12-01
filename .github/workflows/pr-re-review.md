@@ -199,7 +199,9 @@ jobs:
             const previous = comments.find(comment => comment.user?.login === 'github-actions[bot]' && comment.body?.includes(marker));
             const url = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
             const baseNote = pr.data.base.sha !== eventPr.base.sha ? ' The base has changed since this run.' : '';
-            const body = `${marker}\n${reason} The run analyzed base \`${eventPr.base.sha}\`.${baseNote} Please request a manual review of commit \`${eventPr.head.sha}\` against the current base unless a later automated re-review completes. [View workflow run](${url}).\n\n&#45; by copilot`;
+            // Construct the link at runtime so the Markdown link checker does not treat the template URL as a file.
+            const runLink = '[View workflow run]' + `(${url})`;
+            const body = `${marker}\n${reason} The run analyzed base \`${eventPr.base.sha}\`.${baseNote} Please request a manual review of commit \`${eventPr.head.sha}\` against the current base unless a later automated re-review completes. ${runLink}.\n\n&#45; by copilot`;
             if (previous) {
               if (previous.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
             } else {
@@ -236,11 +238,13 @@ jobs:
             if (!Number.isFinite(startedAt)) throw new Error('Missing workflow attempt start time');
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pull_number, per_page: 100 });
             const url = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            // Construct the link at runtime so the Markdown link checker does not treat the template URL as a file.
+            const runLink = '[View workflow run]' + `(${url})`;
             for (const comment of comments) {
               const marker = /^<!-- pr-re-review-manual-review:\d+ -->/.exec(comment.body || '')?.[0];
               const updatedAt = Date.parse(comment.updated_at);
               if (comment.user?.login !== 'github-actions[bot]' || !marker || !comment.body.includes('Please request a manual review') || !Number.isFinite(updatedAt) || updatedAt >= startedAt) continue;
-              const body = `${marker}\nThe automated re-review of commit \`${eventPr.head.sha}\` completed in a later run or attempt. [View workflow run](${url}).\n\n&#45; by copilot`;
+              const body = `${marker}\nThe automated re-review of commit \`${eventPr.head.sha}\` completed in a later run or attempt. ${runLink}.\n\n&#45; by copilot`;
               await github.rest.issues.updateComment({ owner, repo, comment_id: comment.id, body });
             }
 inlined-imports: true
