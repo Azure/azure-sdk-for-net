@@ -27,6 +27,11 @@ parameters:
   type: object
   default: {}
 
+# Timeout in minutes for the Test job. When 0, the Azure Pipelines default (60 minutes) is used.
+- name: TestTimeoutInMinutes
+  type: number
+  default: 0
+
 # Whether to run the publish and regeneration stages. If false, only the build stage will run.
 - name: ShouldPublish
   type: boolean
@@ -714,6 +719,8 @@ extends:
         pool: ${{ parameters.Pool }}
         jobs:
         - job: Test
+          ${{ if ne(parameters.TestTimeoutInMinutes, 0) }}:
+            timeoutInMinutes: ${{ parameters.TestTimeoutInMinutes }}
           strategy:
             matrix: ${{ parameters.TestMatrix }}
           variables:
