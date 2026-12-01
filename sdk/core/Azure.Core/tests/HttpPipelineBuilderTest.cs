@@ -356,6 +356,53 @@ namespace Azure.Core.Tests
         }
 
         [Test]
+        [NonParallelizable]
+        public async Task RedirectEventsRespectLoggedQueryParameters([Values(true, false)] bool isClientRedirectEnabled)
+        {
+            using var testListener = new TestEventListener();
+            testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
+
+            var transport = new MockTransport(
+                new MockResponse(302).AddHeader("Location", "https://new.host/?api-version=2021&custom=value&token=secret"),
+                new MockResponse(200));
+
+            var options = new TestOptions
+            {
+                Transport = transport
+            };
+            options.Diagnostics.LoggedQueryParameters.Add("custom");
+
+            using DisposableHttpPipeline pipeline = HttpPipelineBuilder.Build(
+                new HttpPipelineOptions(options),
+                new HttpPipelineTransportOptions { IsClientRedirectEnabled = isClientRedirectEnabled });
+
+            using HttpMessage message = pipeline.CreateMessage();
+            message.Request.Method = RequestMethod.Get;
+            message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&custom=value&sig=secret"));
+            if (!isClientRedirectEnabled)
+            {
+                RedirectPolicy.SetAllowAutoRedirect(message, true);
+            }
+
+            await pipeline.SendAsync(message, CancellationToken.None);
+
+            Assert.AreEqual(200, message.Response.Status);
+            Assert.AreEqual(2, transport.Requests.Count);
+
+            string requestId = message.Request.ClientRequestId;
+            EventWrittenEventArgs redirectEvent = testListener.SingleEventById(20, e => e.GetProperty<string>("requestId") == requestId);
+
+            Assert.AreEqual("https://example.com/?api-version=2020&custom=value&sig=REDACTED", redirectEvent.GetProperty<string>("from"));
+            Assert.AreEqual("https://new.host/?api-version=2021&custom=value&token=REDACTED", redirectEvent.GetProperty<string>("to"));
+
+            // The redirect URLs should be formatted consistently with the Request events.
+            var requestEvents = testListener.EventsById(1).Where(e => e.GetProperty<string>("requestId") == requestId).ToList();
+            Assert.AreEqual(2, requestEvents.Count);
+            Assert.AreEqual(redirectEvent.GetProperty<string>("from"), requestEvents[0].GetProperty<string>("uri"));
+            Assert.AreEqual(redirectEvent.GetProperty<string>("to"), requestEvents[1].GetProperty<string>("uri"));
+        }
+
+        [Test]
         public void CanPassNullPolicies([Values(true, false)] bool isCustomTransportSet)
         {
             var pipeline = HttpPipelineBuilder.Build(
