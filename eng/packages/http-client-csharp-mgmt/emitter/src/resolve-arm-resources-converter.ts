@@ -134,7 +134,6 @@ export function resolveArmResources(
 
   const isPollingOperation = createPollingOperationClassifier(
     sdkContext,
-    methodMap,
     collectResourceModelIds(sdkContext.sdkPackage.models)
   );
   const isPollingMethodId = (id: string) =>

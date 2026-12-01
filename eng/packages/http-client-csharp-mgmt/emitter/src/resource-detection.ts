@@ -114,7 +114,6 @@ export function buildArmProviderSchema(
 
   const isPollingOperation = createPollingOperationClassifier(
     sdkContext,
-    serviceMethods,
     resourceModelIds
   );
 
