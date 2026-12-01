@@ -91,9 +91,7 @@ public static class ConfigurationExtensions
     public static CredentialSettings? GetCredentialSettings(
         this IConfiguration configuration,
         string sectionName)
-    {
-        return configuration.GetCredentialSettings(sectionName, Array.Empty<CredentialResolver>());
-    }
+        => configuration.GetCredentialSettings(sectionName, Array.Empty<CredentialResolver>());
 
     /// <summary>
     /// Walks the supplied <see cref="CredentialResolver"/> chain in order
