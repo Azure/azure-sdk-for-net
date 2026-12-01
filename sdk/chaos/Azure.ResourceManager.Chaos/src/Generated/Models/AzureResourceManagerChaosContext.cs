@@ -97,7 +97,6 @@ namespace Azure.ResourceManager.Chaos
     [ModelReaderWriterBuildable(typeof(ExperimentListResult))]
     [ModelReaderWriterBuildable(typeof(ExperimentProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
-    [ModelReaderWriterBuildable(typeof(OperationStatusResult))]
     [ModelReaderWriterBuildable(typeof(PermissionError))]
     [ModelReaderWriterBuildable(typeof(PermissionsFixProperties))]
     [ModelReaderWriterBuildable(typeof(PermissionsFixSummary))]
