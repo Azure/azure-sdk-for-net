@@ -43,7 +43,7 @@ public class ConfigurationApiExperimentalTests
     }
 
     [Test]
-    public void OnlyResolverSpecificConfigurationExtensionsAreExperimental()
+    public void OnlyCredentialResolutionConfigurationExtensionsAreExperimental()
     {
         MethodInfo[] methods = typeof(ConfigurationExtensions).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
         int stableCount = 0;
@@ -52,6 +52,7 @@ public class ConfigurationApiExperimentalTests
         foreach (MethodInfo method in methods)
         {
             bool isResolverSpecific = method.Name == nameof(ConfigurationExtensions.AddCredentialResolver)
+                || method.Name == nameof(ConfigurationExtensions.GetCredentialSettings)
                 || method.GetParameters().Any(p => IsCredentialResolverChain(p.ParameterType));
 
             if (isResolverSpecific)
@@ -66,10 +67,10 @@ public class ConfigurationApiExperimentalTests
             }
         }
 
-        // GetClientSettings, GetCredentialSettings, AddClient x2, and AddKeyedClient x2.
-        Assert.AreEqual(6, stableCount);
-        // GetClientSettings x2, GetCredentialSettings x2, and AddCredentialResolver x2.
-        Assert.AreEqual(6, experimentalCount);
+        // GetClientSettings, AddClient x2, and AddKeyedClient x2.
+        Assert.AreEqual(5, stableCount);
+        // GetClientSettings x2, GetCredentialSettings x3, and AddCredentialResolver x2.
+        Assert.AreEqual(7, experimentalCount);
     }
 
     [Test]

@@ -4,9 +4,11 @@
 
 ### Features Added
 
-- The configuration and dependency injection APIs are now generally available and no longer require suppressing the `SCME0002` experimental diagnostic. This includes `ClientSettings`, `CredentialSettings`, `IClientBuilder`, `ConfigurationExtensions.GetClientSettings<T>(IConfiguration, string)`, `ConfigurationExtensions.GetCredentialSettings(IConfiguration, string)`, `ConfigurationExtensions.AddClient`, `ConfigurationExtensions.AddKeyedClient`, `AuthenticationPolicy.Create`, and the `ClientPipelineOptions(IConfigurationSection)` constructor. `CredentialResolver`, `AddCredentialResolver<T>`, the `GetClientSettings<T>` and `GetCredentialSettings` overloads that accept a resolver chain, and `IClientBuilder.ConfigureCredential` remain experimental (`SCME0002`), as do `IClientBuilder.PostConfigure`, `ClientSettings.PostConfigure`, and `ClientSettings.CredentialProvider`, which are planned for removal.
+- The configuration and dependency injection APIs are now generally available and no longer require suppressing the `SCME0002` experimental diagnostic. This includes `ClientSettings`, `CredentialSettings`, `IClientBuilder`, `ConfigurationExtensions.GetClientSettings<T>(IConfiguration, string)`, `ConfigurationExtensions.AddClient`, `ConfigurationExtensions.AddKeyedClient`, `AuthenticationPolicy.Create`, and the `ClientPipelineOptions(IConfigurationSection)` constructor. `CredentialResolver`, `AddCredentialResolver<T>`, `GetCredentialSettings`, the `GetClientSettings<T>` overloads that accept a resolver chain, and `IClientBuilder.ConfigureCredential` remain experimental (`SCME0002`), as do `IClientBuilder.PostConfigure`, `ClientSettings.PostConfigure`, and `ClientSettings.CredentialProvider`, which are planned for removal.
 
 ### Breaking Changes
+
+- Moving `SCME0002` annotations from configuration types to individual members can require extending narrowly scoped suppressions. For example, calls to inherited `ClientSettings.CredentialProvider` and `ClientSettings.PostConfigure` now produce the diagnostic even when the derived type's declaration suppresses it. These members remain experimental; their signatures and runtime behavior are unchanged.
 
 ### Bugs Fixed
 

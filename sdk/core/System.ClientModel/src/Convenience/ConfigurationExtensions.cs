@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -87,16 +88,12 @@ public static class ConfigurationExtensions
     /// <see cref="CredentialSettings.TokenProvider"/> set to
     /// <see langword="null"/>. Never throws.
     /// </summary>
+    [Experimental("SCME0002")]
     public static CredentialSettings? GetCredentialSettings(
         this IConfiguration configuration,
         string sectionName)
     {
-        // The resolver chain remains experimental. With no resolvers, this
-        // only binds the inline credential values, so it is safe to expose
-        // as part of the GA configuration surface.
-#pragma warning disable SCME0002 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         return configuration.GetCredentialSettings(sectionName, Array.Empty<CredentialResolver>());
-#pragma warning restore SCME0002
     }
 
     /// <summary>
@@ -303,19 +300,20 @@ public static class ConfigurationExtensions
         // TODO (Phase 5a removal): Remove this line when PostConfigure is removed.
         builder.PostConfigureAction?.Invoke(settings);
 
-        // The GA AddClient/AddKeyedClient paths auto-resolve credentials from any
-        // registered CredentialResolver services. Registering resolvers and
-        // overriding the credential section still require opting in to the
-        // experimental resolver APIs; when none are used, this is a no-op that
-        // leaves the inline credential settings untouched.
+        // Resolver behavior is only reachable after opting in through
+        // AddCredentialResolver or ConfigureCredential, as permitted by the
+        // experimental attribute guidelines' inline suppression exception.
 #pragma warning disable SCME0002 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-        if (settings.CredentialProvider is null)
+        if (settings.Credential?.TokenProvider is null)
         {
-            IEnumerable<CredentialResolver> resolvers = serviceProvider.GetServices<CredentialResolver>();
-            IConfigurationSection credentialSection = builder.ConfigurationSection.GetSection("Credential");
-            settings.CredentialProvider = CredentialResolverEngine
-                .Resolve(credentialSection, resolvers, builder.ConfigureCredentialAction)
-                ?.TokenProvider;
+            CredentialResolver[] resolvers = serviceProvider.GetServices<CredentialResolver>().ToArray();
+            if (resolvers.Length > 0 || builder.ConfigureCredentialAction is not null)
+            {
+                IConfigurationSection credentialSection = builder.ConfigurationSection.GetSection("Credential");
+                settings.CredentialProvider = CredentialResolverEngine
+                    .Resolve(credentialSection, resolvers, builder.ConfigureCredentialAction)
+                    ?.TokenProvider;
+            }
         }
 #pragma warning restore SCME0002
 
