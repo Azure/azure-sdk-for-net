@@ -390,15 +390,11 @@ namespace Azure.AI.Projects.Agents
         /// <param name="contentFilterConfiguration"> Configuration for Responsible AI (RAI) content filtering and safety features. </param>
         /// <param name="workflowYaml"> The CSDL YAML definition of the workflow. </param>
         /// <returns> A new <see cref="Agents.WorkflowAgentDefinition"/> instance for mocking. </returns>
-#pragma warning disable CS0612 // This generated code references obsolete functionality.
-#pragma warning disable CS0618 // This generated code references obsolete functionality.
         [Experimental("AAIP001")]
         public static WorkflowAgentDefinition WorkflowAgentDefinition(ContentFilterConfiguration contentFilterConfiguration = default, string workflowYaml = default)
         {
             return new WorkflowAgentDefinition(ProjectsAgentKind.Workflow, contentFilterConfiguration, additionalBinaryDataProperties: null, workflowYaml);
         }
-#pragma warning restore CS0612 // This generated code references obsolete functionality.
-#pragma warning restore CS0618 // This generated code references obsolete functionality.
 
         /// <summary>
         /// The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).
@@ -1661,11 +1657,11 @@ namespace Azure.AI.Projects.Agents
         /// </param>
         /// <param name="audio"> The audio configuration used for the response, including the voice and audio format used for output. </param>
         /// <param name="temperature"> The sampling temperature used for the response. </param>
-        /// <param name="createdOn"> The Unix timestamp (in seconds) for when the response was created. </param>
-        /// <param name="completedOn"> The Unix timestamp (in seconds) for when the response completed. </param>
+        /// <param name="createdAt"> The Unix timestamp (in seconds) for when the response was created. </param>
+        /// <param name="completedAt"> The Unix timestamp (in seconds) for when the response completed. </param>
         /// <returns> A new <see cref="Agents.VoiceResult"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static VoiceResult VoiceResult(string id = default, VoiceResponseObject? @object = default, RealtimeResponseStatus? status = default, RealtimeResponseStatusDetails statusDetails = default, IEnumerable<RealtimeItem> output = default, IDictionary<string, BinaryData> metadata = default, RealtimeResponseUsage usage = default, string conversationId = default, IEnumerable<RealtimeOutputModality> outputModalities = default, BinaryData maxOutputTokens = default, VoiceResponseAudio audio = default, float? temperature = default, DateTimeOffset? createdOn = default, DateTimeOffset? completedOn = default)
+        public static VoiceResult VoiceResult(string id = default, VoiceResponseObject? @object = default, RealtimeResponseStatus? status = default, RealtimeResponseStatusDetails statusDetails = default, IEnumerable<RealtimeItem> output = default, IDictionary<string, BinaryData> metadata = default, RealtimeResponseUsage usage = default, string conversationId = default, IEnumerable<RealtimeOutputModality> outputModalities = default, BinaryData maxOutputTokens = default, VoiceResponseAudio audio = default, float? temperature = default, DateTimeOffset? createdAt = default, DateTimeOffset? completedAt = default)
         {
             output ??= new ChangeTrackingList<RealtimeItem>();
             metadata ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -1684,8 +1680,8 @@ namespace Azure.AI.Projects.Agents
                 maxOutputTokens,
                 audio,
                 temperature,
-                createdOn,
-                completedOn,
+                createdAt,
+                completedAt,
                 additionalBinaryDataProperties: null);
         }
 
@@ -2014,11 +2010,11 @@ namespace Azure.AI.Projects.Agents
         /// <param name="providerNumber"> The Teams Phone extensibility or Twilio number that received the call. </param>
         /// <param name="status"> The lifecycle status of the call. </param>
         /// <param name="phase"> The provider-neutral lifecycle phase reached by the call. </param>
-        /// <param name="startedOn"> The Unix timestamp (in seconds) for when the inbound webhook was received. </param>
-        /// <param name="answeredOn"> The Unix timestamp (in seconds) for when the provider reported the call as answered. </param>
-        /// <param name="mediaConnectedOn"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
-        /// <param name="agentSessionReadyOn"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
-        /// <param name="endedOn"> The Unix timestamp (in seconds) for when the call ended. </param>
+        /// <param name="startedAt"> The Unix timestamp (in seconds) for when the inbound webhook was received. </param>
+        /// <param name="answeredAt"> The Unix timestamp (in seconds) for when the provider reported the call as answered. </param>
+        /// <param name="mediaConnectedAt"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
+        /// <param name="agentSessionReadyAt"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
+        /// <param name="endedAt"> The Unix timestamp (in seconds) for when the call ended. </param>
         /// <param name="duration"> The call duration. </param>
         /// <param name="endReason"> The service-generated reason that this single call ended, rather than the outcome of an overall outbound call job. Additional string codes may be returned. </param>
         /// <param name="providerStatusCode"> The provider status code associated with the terminal result. </param>
@@ -2026,7 +2022,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="providerMessage"> The provider message associated with the terminal result. </param>
         /// <returns> A new <see cref="Agents.TelephonyCallSummary"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TelephonyCallSummary TelephonyCallSummary(string id = default, TelephonyProvider provider = default, string providerCallId = default, string callerNumber = default, string providerNumber = default, TelephonyCallStatus status = default, TelephonyCallPhase phase = default, DateTimeOffset startedOn = default, DateTimeOffset? answeredOn = default, DateTimeOffset? mediaConnectedOn = default, DateTimeOffset? agentSessionReadyOn = default, DateTimeOffset? endedOn = default, TimeSpan? duration = default, TelephonyCallEndReason? endReason = default, int? providerStatusCode = default, int? providerSubCode = default, string providerMessage = default)
+        public static TelephonyCallSummary TelephonyCallSummary(string id = default, TelephonyProvider provider = default, string providerCallId = default, string callerNumber = default, string providerNumber = default, TelephonyCallStatus status = default, TelephonyCallPhase phase = default, DateTimeOffset startedAt = default, DateTimeOffset? answeredAt = default, DateTimeOffset? mediaConnectedAt = default, DateTimeOffset? agentSessionReadyAt = default, DateTimeOffset? endedAt = default, TimeSpan? duration = default, TelephonyCallEndReason? endReason = default, int? providerStatusCode = default, int? providerSubCode = default, string providerMessage = default)
         {
             return new TelephonyCallSummary(
                 id,
@@ -2036,11 +2032,11 @@ namespace Azure.AI.Projects.Agents
                 providerNumber,
                 status,
                 phase,
-                startedOn,
-                answeredOn,
-                mediaConnectedOn,
-                agentSessionReadyOn,
-                endedOn,
+                startedAt,
+                answeredAt,
+                mediaConnectedAt,
+                agentSessionReadyAt,
+                endedAt,
                 duration,
                 endReason,
                 providerStatusCode,
@@ -2057,11 +2053,11 @@ namespace Azure.AI.Projects.Agents
         /// <param name="providerNumber"> The Teams Phone extensibility or Twilio number that received the call. </param>
         /// <param name="status"> The lifecycle status of the call. </param>
         /// <param name="phase"> The provider-neutral lifecycle phase reached by the call. </param>
-        /// <param name="startedOn"> The Unix timestamp (in seconds) for when the inbound webhook was received. </param>
-        /// <param name="answeredOn"> The Unix timestamp (in seconds) for when the provider reported the call as answered. </param>
-        /// <param name="mediaConnectedOn"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
-        /// <param name="agentSessionReadyOn"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
-        /// <param name="endedOn"> The Unix timestamp (in seconds) for when the call ended. </param>
+        /// <param name="startedAt"> The Unix timestamp (in seconds) for when the inbound webhook was received. </param>
+        /// <param name="answeredAt"> The Unix timestamp (in seconds) for when the provider reported the call as answered. </param>
+        /// <param name="mediaConnectedAt"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
+        /// <param name="agentSessionReadyAt"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
+        /// <param name="endedAt"> The Unix timestamp (in seconds) for when the call ended. </param>
         /// <param name="duration"> The call duration. </param>
         /// <param name="endReason"> The service-generated reason that this single call ended, rather than the outcome of an overall outbound call job. Additional string codes may be returned. </param>
         /// <param name="providerStatusCode"> The provider status code associated with the terminal result. </param>
@@ -2073,7 +2069,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="eventsTruncated"> Whether older lifecycle events were omitted from the timeline. </param>
         /// <returns> A new <see cref="Agents.TelephonyCallRecord"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TelephonyCallRecord TelephonyCallRecord(string id = default, TelephonyProvider provider = default, string providerCallId = default, string callerNumber = default, string providerNumber = default, TelephonyCallStatus status = default, TelephonyCallPhase phase = default, DateTimeOffset startedOn = default, DateTimeOffset? answeredOn = default, DateTimeOffset? mediaConnectedOn = default, DateTimeOffset? agentSessionReadyOn = default, DateTimeOffset? endedOn = default, TimeSpan? duration = default, TelephonyCallEndReason? endReason = default, int? providerStatusCode = default, int? providerSubCode = default, string providerMessage = default, TelephonyCallTiming timing = default, TelephonyCallTrace trace = default, IEnumerable<TelephonyCallLifecycleEvent> events = default, bool eventsTruncated = default)
+        public static TelephonyCallRecord TelephonyCallRecord(string id = default, TelephonyProvider provider = default, string providerCallId = default, string callerNumber = default, string providerNumber = default, TelephonyCallStatus status = default, TelephonyCallPhase phase = default, DateTimeOffset startedAt = default, DateTimeOffset? answeredAt = default, DateTimeOffset? mediaConnectedAt = default, DateTimeOffset? agentSessionReadyAt = default, DateTimeOffset? endedAt = default, TimeSpan? duration = default, TelephonyCallEndReason? endReason = default, int? providerStatusCode = default, int? providerSubCode = default, string providerMessage = default, TelephonyCallTiming timing = default, TelephonyCallTrace trace = default, IEnumerable<TelephonyCallLifecycleEvent> events = default, bool eventsTruncated = default)
         {
             events ??= new ChangeTrackingList<TelephonyCallLifecycleEvent>();
 
@@ -2085,11 +2081,11 @@ namespace Azure.AI.Projects.Agents
                 providerNumber,
                 status,
                 phase,
-                startedOn,
-                answeredOn,
-                mediaConnectedOn,
-                agentSessionReadyOn,
-                endedOn,
+                startedAt,
+                answeredAt,
+                mediaConnectedAt,
+                agentSessionReadyAt,
+                endedAt,
                 duration,
                 endReason,
                 providerStatusCode,
@@ -2103,33 +2099,33 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Detailed provider-neutral timing for an inbound telephony call. </summary>
-        /// <param name="receivedOn"> The Unix timestamp (in seconds) for when the provider webhook was received. </param>
-        /// <param name="validatedOn"> The Unix timestamp (in seconds) for when webhook validation completed. </param>
-        /// <param name="admittedOn"> The Unix timestamp (in seconds) for when the call was admitted to an agent binding. </param>
-        /// <param name="answerRequestedOn"> The Unix timestamp (in seconds) for when the service requested that the provider answer the call. </param>
-        /// <param name="answeredOn"> The Unix timestamp (in seconds) for when the provider reported that the call was answered. </param>
-        /// <param name="mediaConnectedOn"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
-        /// <param name="agentSessionReadyOn"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
-        /// <param name="firstCallerAudioOn"> The Unix timestamp (in seconds) for when caller audio was first observed. </param>
-        /// <param name="firstAgentAudioOn"> The Unix timestamp (in seconds) for when agent audio was first observed. </param>
-        /// <param name="endedOn"> The Unix timestamp (in seconds) for when the call reached a terminal state. </param>
+        /// <param name="receivedAt"> The Unix timestamp (in seconds) for when the provider webhook was received. </param>
+        /// <param name="validatedAt"> The Unix timestamp (in seconds) for when webhook validation completed. </param>
+        /// <param name="admittedAt"> The Unix timestamp (in seconds) for when the call was admitted to an agent binding. </param>
+        /// <param name="answerRequestedAt"> The Unix timestamp (in seconds) for when the service requested that the provider answer the call. </param>
+        /// <param name="answeredAt"> The Unix timestamp (in seconds) for when the provider reported that the call was answered. </param>
+        /// <param name="mediaConnectedAt"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
+        /// <param name="agentSessionReadyAt"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
+        /// <param name="firstCallerAudioAt"> The Unix timestamp (in seconds) for when caller audio was first observed. </param>
+        /// <param name="firstAgentAudioAt"> The Unix timestamp (in seconds) for when agent audio was first observed. </param>
+        /// <param name="endedAt"> The Unix timestamp (in seconds) for when the call reached a terminal state. </param>
         /// <param name="durationBasis"> The timestamp used as the basis for duration. </param>
         /// <param name="timestampSource"> The primary source of the timing milestones. Individual lifecycle events identify their own timestamp source separately. </param>
         /// <returns> A new <see cref="Agents.TelephonyCallTiming"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TelephonyCallTiming TelephonyCallTiming(DateTimeOffset? receivedOn = default, DateTimeOffset? validatedOn = default, DateTimeOffset? admittedOn = default, DateTimeOffset? answerRequestedOn = default, DateTimeOffset? answeredOn = default, DateTimeOffset? mediaConnectedOn = default, DateTimeOffset? agentSessionReadyOn = default, DateTimeOffset? firstCallerAudioOn = default, DateTimeOffset? firstAgentAudioOn = default, DateTimeOffset? endedOn = default, TelephonyCallDurationBasis? durationBasis = default, TelephonyCallTimestampSource timestampSource = default)
+        public static TelephonyCallTiming TelephonyCallTiming(DateTimeOffset? receivedAt = default, DateTimeOffset? validatedAt = default, DateTimeOffset? admittedAt = default, DateTimeOffset? answerRequestedAt = default, DateTimeOffset? answeredAt = default, DateTimeOffset? mediaConnectedAt = default, DateTimeOffset? agentSessionReadyAt = default, DateTimeOffset? firstCallerAudioAt = default, DateTimeOffset? firstAgentAudioAt = default, DateTimeOffset? endedAt = default, TelephonyCallDurationBasis? durationBasis = default, TelephonyCallTimestampSource timestampSource = default)
         {
             return new TelephonyCallTiming(
-                receivedOn,
-                validatedOn,
-                admittedOn,
-                answerRequestedOn,
-                answeredOn,
-                mediaConnectedOn,
-                agentSessionReadyOn,
-                firstCallerAudioOn,
-                firstAgentAudioOn,
-                endedOn,
+                receivedAt,
+                validatedAt,
+                admittedAt,
+                answerRequestedAt,
+                answeredAt,
+                mediaConnectedAt,
+                agentSessionReadyAt,
+                firstCallerAudioAt,
+                firstAgentAudioAt,
+                endedAt,
                 durationBasis,
                 timestampSource,
                 additionalBinaryDataProperties: null);
@@ -2159,8 +2155,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="name"> The stable provider-neutral event name. </param>
         /// <param name="source"> The component that supplied the observation. </param>
         /// <param name="outcome"> The outcome of the observed lifecycle operation. </param>
-        /// <param name="observedOn"> The Unix timestamp (in seconds) for when the service observed the event. </param>
-        /// <param name="occurredOn"> The Unix timestamp (in seconds) for when the event occurred according to the provider. </param>
+        /// <param name="observedAt"> The Unix timestamp (in seconds) for when the service observed the event. </param>
+        /// <param name="occurredAt"> The Unix timestamp (in seconds) for when the event occurred according to the provider. </param>
         /// <param name="timestampSource"> The source of the event timestamp. </param>
         /// <param name="reason"> A stable service-generated reason associated with this lifecycle event, not necessarily the final outcome of the call. Additional string codes may be returned. </param>
         /// <param name="providerEventId"> The provider event identifier used for idempotency, when supplied. </param>
@@ -2169,15 +2165,15 @@ namespace Azure.AI.Projects.Agents
         /// <param name="providerSubCode"> The provider subcode associated with the event. </param>
         /// <returns> A new <see cref="Agents.TelephonyCallLifecycleEvent"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TelephonyCallLifecycleEvent TelephonyCallLifecycleEvent(long sequence = default, TelephonyCallLifecycleEventName name = default, TelephonyCallLifecycleEventSource source = default, TelephonyCallLifecycleEventOutcome outcome = default, DateTimeOffset observedOn = default, DateTimeOffset? occurredOn = default, TelephonyCallTimestampSource timestampSource = default, TelephonyCallLifecycleEventReason? reason = default, string providerEventId = default, long? providerSequence = default, int? providerStatusCode = default, int? providerSubCode = default)
+        public static TelephonyCallLifecycleEvent TelephonyCallLifecycleEvent(long sequence = default, TelephonyCallLifecycleEventName name = default, TelephonyCallLifecycleEventSource source = default, TelephonyCallLifecycleEventOutcome outcome = default, DateTimeOffset observedAt = default, DateTimeOffset? occurredAt = default, TelephonyCallTimestampSource timestampSource = default, TelephonyCallLifecycleEventReason? reason = default, string providerEventId = default, long? providerSequence = default, int? providerStatusCode = default, int? providerSubCode = default)
         {
             return new TelephonyCallLifecycleEvent(
                 sequence,
                 name,
                 source,
                 outcome,
-                observedOn,
-                occurredOn,
+                observedAt,
+                occurredAt,
                 timestampSource,
                 reason,
                 providerEventId,
@@ -2285,12 +2281,12 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> The optional execution window for a direct outbound call. </summary>
         /// <param name="notBefore"> The earliest instant at which dispatch may begin. </param>
-        /// <param name="expiresOn"> The instant after which the call job expires without dispatch. </param>
+        /// <param name="expiresAt"> The instant after which the call job expires without dispatch. </param>
         /// <returns> A new <see cref="Agents.TelephonyCallJobSchedule"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TelephonyCallJobSchedule TelephonyCallJobSchedule(DateTimeOffset? notBefore = default, DateTimeOffset? expiresOn = default)
+        public static TelephonyCallJobSchedule TelephonyCallJobSchedule(DateTimeOffset? notBefore = default, DateTimeOffset? expiresAt = default)
         {
-            return new TelephonyCallJobSchedule(notBefore, expiresOn, additionalBinaryDataProperties: null);
+            return new TelephonyCallJobSchedule(notBefore, expiresAt, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -2329,14 +2325,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="cancellation"> The recorded cancellation request, when cancellation was requested. </param>
         /// <param name="retryPolicy"> The frozen provider-attempt retry policy. </param>
         /// <param name="attemptCount"> The number of provider attempts created so far. </param>
-        /// <param name="nextAttemptOn"> The Unix timestamp in seconds at which the next retry becomes eligible. </param>
+        /// <param name="nextAttemptAt"> The Unix timestamp in seconds at which the next retry becomes eligible. </param>
         /// <param name="terminalReason"> The stable service-generated reason for the overall outbound call job, which can span multiple provider attempts, when available. Interpret this with `status`: a queued job can retain a temporary dispatch-deferral reason. Additional string codes may be returned. </param>
         /// <param name="revision"> The monotonically increasing optimistic-concurrency revision. </param>
-        /// <param name="createdOn"> The Unix timestamp in seconds when the call job was created. </param>
-        /// <param name="updatedOn"> The Unix timestamp in seconds when the call job was last updated. </param>
+        /// <param name="createdAt"> The Unix timestamp in seconds when the call job was created. </param>
+        /// <param name="updatedAt"> The Unix timestamp in seconds when the call job was last updated. </param>
         /// <returns> A new <see cref="Agents.TelephonyCallJob"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TelephonyCallJob TelephonyCallJob(TelephonyOutboundDestination destination = default, string connectionName = default, string source = default, string purpose = default, IDictionary<string, BinaryData> structuredInputs = default, TelephonyCallJobSchedule schedule = default, string id = default, string agentName = default, TelephonyCallJobStatus status = default, TelephonyCallJobCancellation cancellation = default, TelephonyOutboundRetryPolicy retryPolicy = default, int attemptCount = default, DateTimeOffset? nextAttemptOn = default, TelephonyCallJobTerminalReason? terminalReason = default, long revision = default, DateTimeOffset createdOn = default, DateTimeOffset updatedOn = default)
+        public static TelephonyCallJob TelephonyCallJob(TelephonyOutboundDestination destination = default, string connectionName = default, string source = default, string purpose = default, IDictionary<string, BinaryData> structuredInputs = default, TelephonyCallJobSchedule schedule = default, string id = default, string agentName = default, TelephonyCallJobStatus status = default, TelephonyCallJobCancellation cancellation = default, TelephonyOutboundRetryPolicy retryPolicy = default, int attemptCount = default, DateTimeOffset? nextAttemptAt = default, TelephonyCallJobTerminalReason? terminalReason = default, long revision = default, DateTimeOffset createdAt = default, DateTimeOffset updatedAt = default)
         {
             structuredInputs ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -2354,24 +2350,24 @@ namespace Azure.AI.Projects.Agents
                 cancellation,
                 retryPolicy,
                 attemptCount,
-                nextAttemptOn,
+                nextAttemptAt,
                 terminalReason,
                 revision,
-                createdOn,
-                updatedOn,
+                createdAt,
+                updatedAt,
                 additionalBinaryDataProperties: null);
         }
 
         /// <summary> A cancellation request recorded for an outbound call job. </summary>
         /// <param name="requestedBy"> The authenticated principal that requested cancellation. </param>
         /// <param name="mode"> The cancellation mode applied to the call job. </param>
-        /// <param name="requestedOn"> The Unix timestamp in seconds when cancellation was requested. </param>
+        /// <param name="requestedAt"> The Unix timestamp in seconds when cancellation was requested. </param>
         /// <param name="revision"> The call-job revision at which cancellation was recorded. </param>
         /// <returns> A new <see cref="Agents.TelephonyCallJobCancellation"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TelephonyCallJobCancellation TelephonyCallJobCancellation(string requestedBy = default, string mode = default, DateTimeOffset requestedOn = default, long revision = default)
+        public static TelephonyCallJobCancellation TelephonyCallJobCancellation(string requestedBy = default, string mode = default, DateTimeOffset requestedAt = default, long revision = default)
         {
-            return new TelephonyCallJobCancellation(requestedBy, mode, requestedOn, revision, additionalBinaryDataProperties: null);
+            return new TelephonyCallJobCancellation(requestedBy, mode, requestedAt, revision, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -2757,8 +2753,6 @@ namespace Azure.AI.Projects.Agents
         /// </param>
         /// <param name="toolParameters"> The Browser Automation Tool parameters. </param>
         /// <returns> A new <see cref="Agents.BrowserAutomationPreviewToolboxTool"/> instance for mocking. </returns>
-#pragma warning disable CS0612 // This generated code references obsolete functionality.
-#pragma warning disable CS0618 // This generated code references obsolete functionality.
         [Experimental("AAIP001")]
         public static BrowserAutomationPreviewToolboxTool BrowserAutomationPreviewToolboxTool(string name = default, string description = default, IDictionary<string, ToolConfig> toolConfigs = default, BrowserAutomationToolOptions toolParameters = default)
         {
@@ -2772,8 +2766,6 @@ namespace Azure.AI.Projects.Agents
                 additionalBinaryDataProperties: null,
                 toolParameters);
         }
-#pragma warning restore CS0612 // This generated code references obsolete functionality.
-#pragma warning restore CS0618 // This generated code references obsolete functionality.
 
         /// <summary> A browser automation tool stored in a toolbox. </summary>
         /// <param name="name"> Optional user-defined name for this tool or configuration. </param>
@@ -3024,18 +3016,18 @@ namespace Azure.AI.Projects.Agents
         /// <param name="id"> The unique identifier of the skill. </param>
         /// <param name="name"> The unique name of the skill. </param>
         /// <param name="description"> A human-readable description of the skill. </param>
-        /// <param name="createdOn"> The Unix timestamp (seconds) when the skill was created. </param>
+        /// <param name="createdAt"> The Unix timestamp (seconds) when the skill was created. </param>
         /// <param name="defaultVersion"> The default version for the skill. Can be changed via updateSkill. </param>
         /// <param name="latestVersion"> The latest version for the skill. </param>
         /// <returns> A new <see cref="Agents.AgentsSkill"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static AgentsSkill AgentsSkill(string id = default, string name = default, string description = default, DateTimeOffset createdOn = default, string defaultVersion = default, string latestVersion = default)
+        public static AgentsSkill AgentsSkill(string id = default, string name = default, string description = default, DateTimeOffset createdAt = default, string defaultVersion = default, string latestVersion = default)
         {
             return new AgentsSkill(
                 id,
                 name,
                 description,
-                createdOn,
+                createdAt,
                 defaultVersion,
                 latestVersion,
                 additionalBinaryDataProperties: null);
@@ -3082,10 +3074,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="name"> The name of the skill version. </param>
         /// <param name="version"> The version identifier. Skill versions are immutable. </param>
         /// <param name="description"> A human-readable description of the skill version. </param>
-        /// <param name="createdOn"> The Unix timestamp (seconds) when the skill version was created. </param>
+        /// <param name="createdAt"> The Unix timestamp (seconds) when the skill version was created. </param>
         /// <returns> A new <see cref="Agents.SkillVersion"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static SkillVersion SkillVersion(string id = default, string skillId = default, string name = default, string version = default, string description = default, DateTimeOffset createdOn = default)
+        public static SkillVersion SkillVersion(string id = default, string skillId = default, string name = default, string version = default, string description = default, DateTimeOffset createdAt = default)
         {
             return new SkillVersion(
                 id,
@@ -3093,7 +3085,7 @@ namespace Azure.AI.Projects.Agents
                 name,
                 version,
                 description,
-                createdOn,
+                createdAt,
                 additionalBinaryDataProperties: null);
         }
 
@@ -3828,10 +3820,10 @@ namespace Azure.AI.Projects.Agents
         /// <summary> The ProjectsAgentVersion. </summary>
         /// <param name="metadata">
         /// Set of 16 key-value pairs that can be attached to an object. This can be
-        ///             useful for storing additional information about the object in a structured
-        ///             format, and querying for objects via API or the dashboard.
-        ///             Keys are strings with a maximum length of 64 characters. Values are strings
-        ///             with a maximum length of 512 characters.
+        ///                         useful for storing additional information about the object in a structured
+        ///                         format, and querying for objects via API or the dashboard.
+        ///                         Keys are strings with a maximum length of 64 characters. Values are strings
+        ///                         with a maximum length of 512 characters.
         /// </param>
         /// <param name="id"> The unique identifier of the agent version. </param>
         /// <param name="name"> The name of the agent. Name can be used to retrieve/update/delete the agent. </param>
@@ -3858,10 +3850,10 @@ namespace Azure.AI.Projects.Agents
         /// <summary> The ProjectsAgentVersionCreationOptions. </summary>
         /// <param name="metadata">
         /// Set of 16 key-value pairs that can be attached to an object. This can be
-        ///             useful for storing additional information about the object in a structured
-        ///             format, and querying for objects via API or the dashboard.
-        ///             Keys are strings with a maximum length of 64 characters. Values are strings
-        ///             with a maximum length of 512 characters.
+        ///                         useful for storing additional information about the object in a structured
+        ///                         format, and querying for objects via API or the dashboard.
+        ///                         Keys are strings with a maximum length of 64 characters. Values are strings
+        ///                         with a maximum length of 512 characters.
         /// </param>
         /// <param name="description"> A human-readable description of the agent. </param>
         /// <param name="definition"> The agent definition. This can be a workflow, hosted agent, or a simple agent definition. </param>
