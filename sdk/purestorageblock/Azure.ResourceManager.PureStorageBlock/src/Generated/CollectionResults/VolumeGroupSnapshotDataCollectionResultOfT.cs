@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.PureStorageBlock
         private readonly string _storagePoolName;
         private readonly string _volumeGroupName;
         private readonly string _filter;
-        private readonly string _orderby;
+        private readonly string _orderBy;
         private readonly int? _maxCount;
         private readonly int? _skip;
         private readonly RequestContext _context;
@@ -35,12 +35,12 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <param name="storagePoolName"> Name of the storage pool. </param>
         /// <param name="volumeGroupName"> Name of the volume group. </param>
         /// <param name="filter"> OData filter expression (e.g. $filter=substringof('sna', name) and space/unique gt 1000). </param>
-        /// <param name="orderby"> OData order-by expression (e.g. $orderby=name asc). </param>
+        /// <param name="orderBy"> OData order-by expression (e.g. $orderby=name asc). </param>
         /// <param name="maxCount"> Maximum number of results to return per page. </param>
         /// <param name="skip"> Number of results to skip (page offset). </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public VolumeGroupSnapshotDataCollectionResultOfT(VolumeGroupSnapshots client, Guid subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName, string filter, string @orderby, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+        public VolumeGroupSnapshotDataCollectionResultOfT(VolumeGroupSnapshots client, Guid subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName, string filter, string orderBy, int? maxCount, int? skip, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
         {
             _client = client;
             _subscriptionId = subscriptionId;
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             _storagePoolName = storagePoolName;
             _volumeGroupName = volumeGroupName;
             _filter = filter;
-            _orderby = @orderby;
+            _orderBy = orderBy;
             _maxCount = maxCount;
             _skip = skip;
             _context = context;
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByVolumeGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _storagePoolName, _volumeGroupName, _filter, _orderby, _maxCount, _skip, _context) : _client.CreateGetByVolumeGroupRequest(_subscriptionId, _resourceGroupName, _storagePoolName, _volumeGroupName, _filter, _orderby, _maxCount, _skip, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextGetByVolumeGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _storagePoolName, _volumeGroupName, _filter, _orderBy, _maxCount, _skip, _context) : _client.CreateGetByVolumeGroupRequest(_subscriptionId, _resourceGroupName, _storagePoolName, _volumeGroupName, _filter, _orderBy, _maxCount, _skip, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try
