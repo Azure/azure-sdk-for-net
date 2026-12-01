@@ -119,10 +119,16 @@ namespace Azure.ResourceManager.Consumption.Mocking
 
         /// <summary> Gets an object representing a <see cref="PriceSheetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="PriceSheetResource"/> object. </returns>
         public virtual PriceSheetResource GetPriceSheetResource(ResourceIdentifier id)
         {
-            PriceSheetResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == PriceSheetResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new PriceSheetResource(Client, id);
         }
 
@@ -136,10 +142,16 @@ namespace Azure.ResourceManager.Consumption.Mocking
 
         /// <summary> Gets an object representing a <see cref="PriceSheetResultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="PriceSheetResultResource"/> object. </returns>
         public virtual PriceSheetResultResource GetPriceSheetResultResource(ResourceIdentifier id)
         {
-            PriceSheetResultResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == PriceSheetResultResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new PriceSheetResultResource(Client, id);
         }
 
@@ -148,7 +160,6 @@ namespace Azure.ResourceManager.Consumption.Mocking
         /// <returns> Returns a <see cref="ConsumptionBudgetResource"/> object. </returns>
         public virtual ConsumptionBudgetResource GetConsumptionBudgetResource(ResourceIdentifier id)
         {
-            ConsumptionBudgetResource.ValidateResourceId(id);
             return new ConsumptionBudgetResource(Client, id);
         }
 
@@ -190,10 +201,16 @@ namespace Azure.ResourceManager.Consumption.Mocking
 
         /// <summary> Gets an object representing a <see cref="ConsumptionCreditSummaryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ConsumptionCreditSummaryResource"/> object. </returns>
         public virtual ConsumptionCreditSummaryResource GetConsumptionCreditSummaryResource(ResourceIdentifier id)
         {
-            ConsumptionCreditSummaryResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ConsumptionCreditSummaryResource.ResourceType && !string.Equals(id.Name, "balanceSummary", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "balanceSummary"), nameof(id));
+            }
             return new ConsumptionCreditSummaryResource(Client, id);
         }
 

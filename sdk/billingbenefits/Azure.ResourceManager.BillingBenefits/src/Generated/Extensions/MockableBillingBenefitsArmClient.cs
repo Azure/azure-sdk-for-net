@@ -91,7 +91,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="ContributorResource"/> object. </returns>
         public virtual ContributorResource GetContributorResource(ResourceIdentifier id)
         {
-            ContributorResource.ValidateResourceId(id);
             return new ContributorResource(Client, id);
         }
 
@@ -100,7 +99,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="CreditResource"/> object. </returns>
         public virtual CreditResource GetCreditResource(ResourceIdentifier id)
         {
-            CreditResource.ValidateResourceId(id);
             return new CreditResource(Client, id);
         }
 
@@ -109,7 +107,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="ConditionalCreditResource"/> object. </returns>
         public virtual ConditionalCreditResource GetConditionalCreditResource(ResourceIdentifier id)
         {
-            ConditionalCreditResource.ValidateResourceId(id);
             return new ConditionalCreditResource(Client, id);
         }
 
@@ -118,7 +115,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="ConditionalCreditContributorResource"/> object. </returns>
         public virtual ConditionalCreditContributorResource GetConditionalCreditContributorResource(ResourceIdentifier id)
         {
-            ConditionalCreditContributorResource.ValidateResourceId(id);
             return new ConditionalCreditContributorResource(Client, id);
         }
 
@@ -127,7 +123,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="MaccResource"/> object. </returns>
         public virtual MaccResource GetMaccResource(ResourceIdentifier id)
         {
-            MaccResource.ValidateResourceId(id);
             return new MaccResource(Client, id);
         }
 
@@ -136,7 +131,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanOrderAliasResource"/> object. </returns>
         public virtual BillingBenefitsSavingsPlanOrderAliasResource GetBillingBenefitsSavingsPlanOrderAliasResource(ResourceIdentifier id)
         {
-            BillingBenefitsSavingsPlanOrderAliasResource.ValidateResourceId(id);
             return new BillingBenefitsSavingsPlanOrderAliasResource(Client, id);
         }
 
@@ -145,7 +139,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanOrderResource"/> object. </returns>
         public virtual BillingBenefitsSavingsPlanOrderResource GetBillingBenefitsSavingsPlanOrderResource(ResourceIdentifier id)
         {
-            BillingBenefitsSavingsPlanOrderResource.ValidateResourceId(id);
             return new BillingBenefitsSavingsPlanOrderResource(Client, id);
         }
 
@@ -154,7 +147,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanResource"/> object. </returns>
         public virtual BillingBenefitsSavingsPlanResource GetBillingBenefitsSavingsPlanResource(ResourceIdentifier id)
         {
-            BillingBenefitsSavingsPlanResource.ValidateResourceId(id);
             return new BillingBenefitsSavingsPlanResource(Client, id);
         }
 
@@ -163,7 +155,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="BillingBenefitsReservationOrderAliasResource"/> object. </returns>
         public virtual BillingBenefitsReservationOrderAliasResource GetBillingBenefitsReservationOrderAliasResource(ResourceIdentifier id)
         {
-            BillingBenefitsReservationOrderAliasResource.ValidateResourceId(id);
             return new BillingBenefitsReservationOrderAliasResource(Client, id);
         }
 
@@ -172,7 +163,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="DiscountResource"/> object. </returns>
         public virtual DiscountResource GetDiscountResource(ResourceIdentifier id)
         {
-            DiscountResource.ValidateResourceId(id);
             return new DiscountResource(Client, id);
         }
 
@@ -181,7 +171,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="CreditSourceResource"/> object. </returns>
         public virtual CreditSourceResource GetCreditSourceResource(ResourceIdentifier id)
         {
-            CreditSourceResource.ValidateResourceId(id);
             return new CreditSourceResource(Client, id);
         }
 
@@ -190,7 +179,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <returns> Returns a <see cref="FreeServicesResource"/> object. </returns>
         public virtual FreeServicesResource GetFreeServicesResource(ResourceIdentifier id)
         {
-            FreeServicesResource.ValidateResourceId(id);
             return new FreeServicesResource(Client, id);
         }
 
@@ -343,7 +331,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="CreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CreditResource> GetApplicableAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<CreditResource> GetApplicableCreditsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -351,7 +339,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CreditData, CreditResource>(new CreditDataAsync1CollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicable"), data => new CreditResource(Client, data));
+            return new AsyncPageableWrapper<CreditData, CreditResource>(new CreditDataAsync1CollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicableCredits"), data => new CreditResource(Client, data));
         }
 
         /// <summary>
@@ -375,7 +363,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="CreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CreditResource> GetApplicable(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual Pageable<CreditResource> GetApplicableCredits(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -383,7 +371,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CreditData, CreditResource>(new CreditData1CollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicable"), data => new CreditResource(Client, data));
+            return new PageableWrapper<CreditData, CreditResource>(new CreditData1CollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicableCredits"), data => new CreditResource(Client, data));
         }
 
         /// <summary>
@@ -535,7 +523,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="ApplicableMacc"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ApplicableMacc> GetAllAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ApplicableMacc> GetApplicableMaccsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -543,7 +531,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicableMaccAsyncCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetAll");
+            return new ApplicableMaccAsyncCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetApplicableMaccs");
         }
 
         /// <summary>
@@ -567,7 +555,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="ApplicableMacc"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ApplicableMacc> GetAll(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual Pageable<ApplicableMacc> GetApplicableMaccs(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -575,7 +563,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ApplicableMaccCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetAll");
+            return new ApplicableMaccCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetApplicableMaccs");
         }
     }
 }
