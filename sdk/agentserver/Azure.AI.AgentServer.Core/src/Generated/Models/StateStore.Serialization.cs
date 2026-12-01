@@ -45,7 +45,7 @@ namespace Azure.AI.AgentServer.Core.Storage
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureAIAgentServerCoreStorageContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureAIAgentServerCoreContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(StateStore)} does not support writing '{options.Format}' format.");
             }
