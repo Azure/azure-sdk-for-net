@@ -5,6 +5,7 @@
 ### Features Added
 
 ### Breaking Changes
+- Removed the `Obsolete` attribute from experimental `BrowserAutomationPreviewTool`. The legacy tool remains deprecated; use `BrowserAutomationTool` instead.
 
 ### Bugs Fixed
 
