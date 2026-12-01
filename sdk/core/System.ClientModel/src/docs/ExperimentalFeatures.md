@@ -36,7 +36,7 @@ Or in your project file:
 
 ### Description
 
-The credential resolver APIs, which plug custom credential sources into the configuration pipeline or override the credential section handed to a resolver chain, remain experimental. A small number of configuration members that are planned for removal also remain experimental. These APIs are subject to change or removal in future updates as we gather feedback and refine the implementation.
+The credential resolver APIs, which plug custom credential sources into the configuration pipeline or override the credential section handed to a resolver chain, remain experimental. A small number of configuration members also remain experimental. These APIs are subject to change or removal in future updates as we gather feedback and refine the implementation.
 
 ### Affected APIs
 
@@ -45,9 +45,9 @@ The credential resolver APIs, which plug custom credential sources into the conf
 - `System.ClientModel.ConfigurationExtensions.GetClientSettings<T>` overloads that accept a `CredentialResolver` chain
 - `System.ClientModel.ConfigurationExtensions.GetCredentialSettings` methods
 - `System.ClientModel.Primitives.IClientBuilder.ConfigureCredential` method
-- `System.ClientModel.Primitives.IClientBuilder.PostConfigure` method (planned for removal; use the `configureSettings` parameter of `AddClient` or `AddKeyedClient` instead)
-- `System.ClientModel.Primitives.ClientSettings.PostConfigure` method (planned for removal)
-- `System.ClientModel.Primitives.ClientSettings.CredentialProvider` property (planned for removal; use `ClientSettings.Credential.TokenProvider` instead)
+- `System.ClientModel.Primitives.IClientBuilder.PostConfigure` method
+- `System.ClientModel.Primitives.ClientSettings.PostConfigure` method
+- `System.ClientModel.Primitives.ClientSettings.CredentialProvider` property
 
 ### Example Usage
 

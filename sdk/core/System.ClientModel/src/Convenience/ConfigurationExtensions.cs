@@ -300,11 +300,8 @@ public static class ConfigurationExtensions
         // TODO (Phase 5a removal): Remove this line when PostConfigure is removed.
         builder.PostConfigureAction?.Invoke(settings);
 
-        // Resolver behavior is only reachable after opting in through
-        // AddCredentialResolver or ConfigureCredential, as permitted by the
-        // experimental attribute guidelines' inline suppression exception.
 #pragma warning disable SCME0002 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-        if (settings.Credential?.TokenProvider is null)
+        if (settings.CredentialProvider is null)
         {
             CredentialResolver[] resolvers = serviceProvider.GetServices<CredentialResolver>().ToArray();
             if (resolvers.Length > 0 || builder.ConfigureCredentialAction is not null)
