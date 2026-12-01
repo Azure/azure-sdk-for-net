@@ -905,7 +905,7 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary> Specifies the workload application type. </summary>
-        public WorkloadApplicationType? WorkloadApplicationType
+        public NetAppVolumeWorkloadApplicationType? WorkloadApplicationType
         {
             get
             {

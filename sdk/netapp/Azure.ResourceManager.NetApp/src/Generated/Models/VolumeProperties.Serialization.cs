@@ -584,7 +584,7 @@ namespace Azure.ResourceManager.NetApp.Models
             NetAppVolumeLanguage? language = default;
             BreakthroughMode? breakthroughMode = default;
             VolumeNamespaceProperties geoNamespaceProperties = default;
-            WorkloadApplicationType? workloadApplicationType = default;
+            NetAppVolumeWorkloadApplicationType? workloadApplicationType = default;
             SubvolumeEnablement? enableSubvolumes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -1173,7 +1173,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    workloadApplicationType = new WorkloadApplicationType(prop.Value.GetString());
+                    workloadApplicationType = new NetAppVolumeWorkloadApplicationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("enableSubvolumes"u8))
