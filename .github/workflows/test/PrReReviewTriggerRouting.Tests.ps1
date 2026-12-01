@@ -236,12 +236,43 @@ Describe 'pr-re-review trigger routing' {
             $pushContext = New-PushContext -EventName $EventName -FromFork $FromFork -Draft $Draft
             Test-WorkflowCondition $condition $pushContext | Should -Be $Runs
         }
+
+        It 'replay dispatched without a pull request runs' {
+            $dispatchContext = @{
+                github = @{ event_name = 'workflow_dispatch'; repository_id = '1000'; event = @{ inputs = @{ pull_request = '1' } } }
+                needs = @{ pre_activation = @{ outputs = @{ activated = 'true' } } }
+            }
+            Test-WorkflowCondition $condition $dispatchContext | Should -BeTrue
+        }
+    }
+
+    It 'reopens review threads for a pull request but never for a replay' {
+        $condition = Get-JobCondition 'unresolve_review_thread'
+        # Stand in for the two functions the evaluator does not support: the run is not cancelled, and the agent asked to reopen a thread.
+        foreach ($call in '!cancelled()', "contains(needs.agent.outputs.output_types, 'unresolve_review_thread')") {
+            $condition.Contains($call, [StringComparison]::Ordinal) | Should -BeTrue -Because 'a changed condition shape means this test needs revisiting'
+            $condition = $condition.Replace($call, 'true')
+        }
+        $needs = @{ agent = @{ result = 'success' }; safe_outputs = @{ result = 'success' } }
+        Test-WorkflowCondition $condition @{ github = @{ event_name = 'pull_request' }; needs = $needs } | Should -BeTrue
+        Test-WorkflowCondition $condition @{ github = @{ event_name = 'workflow_dispatch' }; needs = $needs } | Should -BeFalse
+    }
+
+    It 'starts the agent only when the size gate measured a read set within the limit (within_cap ''<WithinCap>'')' -ForEach @(
+        @{ WithinCap = 'true'; Runs = $true }
+        @{ WithinCap = 'false'; Runs = $false }
+        # A failed or skipped gate leaves the output empty.
+        @{ WithinCap = ''; Runs = $false }
+    ) {
+        $needs = @{ activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }; size_gate = @{ outputs = @{ within_cap = $WithinCap } } }
+        Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
     }
 
     It 'skips activation and the agent only for an explicitly verified README-only gate' {
         $context = New-PushContext -EventName 'pull_request' -FromFork $false -Draft $false
         $context.needs.pre_activation.outputs.eligible = 'false'
         $context.needs.activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }
+        $context.needs.size_gate = @{ outputs = @{ within_cap = 'true' } }
         Test-WorkflowCondition (Get-JobCondition 'activation') $context | Should -BeFalse
         Test-WorkflowCondition (Get-JobCondition 'agent') $context | Should -BeFalse
         $context.needs.pre_activation.outputs.eligible = 'true'
@@ -250,6 +281,52 @@ Describe 'pr-re-review trigger routing' {
         $context.needs.pre_activation.outputs.Remove('eligible')
         Test-WorkflowCondition (Get-JobCondition 'activation') $context | Should -BeTrue
         Test-WorkflowCondition (Get-JobCondition 'agent') $context | Should -BeTrue
+    }
+
+    It 'runs the size gate only for activated reviews not skipped by the README gate (activated <Activated>, eligible <Eligible>)' -ForEach @(
+        @{ Activated = 'true'; Eligible = 'true'; Runs = $true }
+        @{ Activated = 'true'; Eligible = ''; Runs = $true }
+        @{ Activated = 'true'; Eligible = 'false'; Runs = $false }
+        @{ Activated = 'false'; Eligible = 'true'; Runs = $false }
+        @{ Activated = ''; Eligible = ''; Runs = $false }
+    ) {
+        $needs = @{ pre_activation = @{ outputs = @{ activated = $Activated; eligible = $Eligible } } }
+        Test-WorkflowCondition (Get-JobCondition 'size_gate') @{ needs = $needs } | Should -Be $Runs
+    }
+
+    It 'requires both README eligibility and the size gate for the agent (eligible <Eligible>, within_cap <WithinCap>)' -ForEach @(
+        @{ Eligible = 'true'; WithinCap = 'true'; Runs = $true }
+        @{ Eligible = ''; WithinCap = 'true'; Runs = $true }
+        @{ Eligible = 'false'; WithinCap = 'true'; Runs = $false }
+        @{ Eligible = 'true'; WithinCap = 'false'; Runs = $false }
+        @{ Eligible = ''; WithinCap = 'false'; Runs = $false }
+        @{ Eligible = 'false'; WithinCap = 'false'; Runs = $false }
+        @{ Eligible = ''; WithinCap = ''; Runs = $false }
+    ) {
+        $needs = @{
+            pre_activation = @{ outputs = @{ eligible = $Eligible } }
+            activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }
+            size_gate = @{ outputs = @{ within_cap = $WithinCap } }
+        }
+        Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
+    }
+
+    It 'never creates a baseline receipt for a replay' {
+        $condition = Get-JobCondition 'baseline-receipt'
+        foreach ($call in '!cancelled()', "!contains(needs.agent.outputs.output_types, 'unresolve_review_thread')") {
+            $condition.Contains($call, [StringComparison]::Ordinal) | Should -BeTrue
+            $condition = $condition.Replace($call, 'true')
+        }
+        $needs = @{
+            agent = @{ result = 'success' }
+            detection = @{ result = 'success'; outputs = @{ detection_conclusion = 'success' } }
+            safe_outputs = @{ result = 'success'; outputs = @{ process_safe_outputs_status = 'success'; process_safe_outputs_items_applied = '1' } }
+            validate_agent_output = @{ result = 'success' }
+        }
+        $github = @{ run_attempt = 1; event = @{ repository = @{ default_branch = 'main' }; pull_request = @{ base = @{ ref = 'main' } } } }
+        Test-WorkflowCondition $condition @{ github = $github; needs = $needs } | Should -BeTrue
+        $github.event.Remove('pull_request')
+        Test-WorkflowCondition $condition @{ github = $github; needs = $needs } | Should -BeFalse
     }
 
     It 'only runs the pre-activation gate for authorized default-branch PRs using default-branch helpers' {
@@ -287,7 +364,26 @@ Describe 'pr-re-review trigger routing' {
         $group = (Get-YamlSection $LockLines 'concurrency' 0) -cmatch '^  group: '
         $group | Should -HaveCount 1
         $group | Should -Match '\$\{\{\s*github\.event_name\s*\}\}'
-        $group | Should -Match '\$\{\{\s*github\.event\.pull_request\.number\s*\}\}'
+        # A replay has no pull request number, so each one gets its own group instead of queuing behind the others.
+        $group | Should -Match '\$\{\{\s*github\.event\.pull_request\.number\s*\|\|\s*github\.run_id\s*\}\}'
+    }
+
+    It 'adds the replay instructions to the prompt only for a dispatched replay' {
+        $bindings = @($LockLines | ForEach-Object {
+            if ($_ -cmatch '^\s+GH_AW_EXPR_[0-9A-F]+: \$\{\{ (?<expr>.*\bgithub\.event\.inputs\..*) \}\}$') { $Matches['expr'] }
+        } | Select-Object -Unique)
+        $replay = @($bindings | Where-Object { $_.Contains('This run replays', [StringComparison]::Ordinal) })
+        $replay | Should -HaveCount 1
+        $pullRequestContext = @{ github = @{ event_name = 'pull_request'; event = @{ pull_request = @{ number = 1; head = @{ sha = 'a' * 40 } } } } }
+        $dispatchContext = @{ github = @{ event_name = 'workflow_dispatch'; event = @{ inputs = @{ pull_request = '1'; head_sha = 'b' * 40 } } } }
+        Test-WorkflowCondition $replay[0] $pullRequestContext | Should -BeFalse
+        Test-WorkflowCondition $replay[0] $dispatchContext | Should -BeTrue
+        $targets = @($bindings | Where-Object { $_ -cnotin $replay })
+        $targets | Should -HaveCount 2
+        foreach ($target in $targets) {
+            Test-WorkflowCondition $target $pullRequestContext | Should -BeTrue
+            Test-WorkflowCondition $target $dispatchContext | Should -BeTrue
+        }
     }
 
     # The pull_request_target path is safe partly because a fork cannot steer the agent through

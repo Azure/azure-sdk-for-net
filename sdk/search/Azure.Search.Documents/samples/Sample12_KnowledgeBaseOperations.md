@@ -12,7 +12,7 @@ No Search or OpenAI API keys are required.
 
 ## Required Namespaces
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseOperations_Namespaces
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample12_KnowledgeBase_Namespaces
 using Azure.Identity;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
@@ -23,7 +23,7 @@ using Newtonsoft.Json;
 
 Create a knowledge base that references one or more knowledge sources and optionally includes an Azure OpenAI model for query planning.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseOperations_Create
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample12_KnowledgeBase_Create
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 DefaultAzureCredential credential = new DefaultAzureCredential();
 string indexName = Environment.GetEnvironmentVariable("SEARCH_INDEX");
@@ -67,7 +67,7 @@ KnowledgeBase createdBase = await indexClient.CreateKnowledgeBaseAsync(knowledge
 
 Retrieve a specific knowledge base by name and inspect its properties.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseOperations_Get
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample12_KnowledgeBase_Get
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 DefaultAzureCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
@@ -89,7 +89,7 @@ foreach (KnowledgeSourceReference sourceRef in knowledgeBase.KnowledgeSources)
 
 Enumerate all knowledge bases in a search service.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseOperations_List
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample12_KnowledgeBase_List
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 DefaultAzureCredential credential = new DefaultAzureCredential();
 
@@ -106,7 +106,7 @@ await foreach (KnowledgeBase kb in indexClient.GetKnowledgeBasesAsync())
 
 Get an existing knowledge base, modify it, and save the changes back.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseOperations_Update
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample12_KnowledgeBase_Update
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 DefaultAzureCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
@@ -127,7 +127,7 @@ Console.WriteLine($"Updated knowledge base '{updatedBase.Name}': {updatedBase.De
 
 Delete a knowledge base by name.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseOperations_Delete
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample12_KnowledgeBase_Delete
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 DefaultAzureCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
