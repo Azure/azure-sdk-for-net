@@ -162,7 +162,7 @@ it also requires a complete summary and a configured storage account.
 Each consuming pipeline must opt in through its repo-local entrypoint. A repo-local
 1ES redirect must expose the existing `AllowAzureStorage` hook. The pipeline owner
 must authorize the publisher service connection and configure storage before uploads
-can run. This support does not enable the separate TypeSpec authoring benchmarks.
+can run.
 
 There is no separate automatic-publication, feature-branch override or network-access
 flag. Publication requests the documented
