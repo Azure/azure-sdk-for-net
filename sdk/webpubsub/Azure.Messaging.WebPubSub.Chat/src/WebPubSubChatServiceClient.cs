@@ -21,7 +21,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new WebPubSubChatServiceClientGetMessagesCollectionResultOfT(
+            return new GetMessagesCollectionResultOfT(
                 this,
                 conversationId,
                 latestMessageId,
@@ -35,7 +35,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new WebPubSubChatServiceClientGetMessagesAsyncCollectionResultOfT(
+            return new GetMessagesAsyncCollectionResultOfT(
                 this,
                 conversationId,
                 latestMessageId,
