@@ -4,7 +4,6 @@
 using System.Collections.Generic;
 using System.ClientModel.Primitives;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -303,14 +302,11 @@ public static class ConfigurationExtensions
 #pragma warning disable SCME0002 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         if (settings.CredentialProvider is null)
         {
-            CredentialResolver[] resolvers = serviceProvider.GetServices<CredentialResolver>().ToArray();
-            if (resolvers.Length > 0 || builder.ConfigureCredentialAction is not null)
-            {
-                IConfigurationSection credentialSection = builder.ConfigurationSection.GetSection("Credential");
-                settings.CredentialProvider = CredentialResolverEngine
-                    .Resolve(credentialSection, resolvers, builder.ConfigureCredentialAction)
-                    ?.TokenProvider;
-            }
+            IEnumerable<CredentialResolver> resolvers = serviceProvider.GetServices<CredentialResolver>();
+            IConfigurationSection credentialSection = builder.ConfigurationSection.GetSection("Credential");
+            settings.CredentialProvider = CredentialResolverEngine
+                .Resolve(credentialSection, resolvers, builder.ConfigureCredentialAction)
+                ?.TokenProvider;
         }
 #pragma warning restore SCME0002
 

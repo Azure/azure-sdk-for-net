@@ -58,8 +58,7 @@ public abstract class ClientSettings
 
     // TODO (Phase 5a removal): Remove. Its only consumers (the Azure default-scope
     // quirk + credential override) move into AzureCredentialResolver.TryResolve
-    // and IClientBuilder.ConfigureCredential. Remains experimental so it isn't
-    // locked into the GA configuration surface before it is removed.
+    // and IClientBuilder.ConfigureCredential.
     /// <summary>
     /// Allows for additional configuration using the <see cref="IConfigurationSection"/> after the initial binding.
     /// </summary>
