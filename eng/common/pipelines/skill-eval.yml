@@ -42,7 +42,7 @@ extends:
     mcpSetupTemplate: /eng/common/pipelines/templates/steps/eval-mcp-setup.yml
     TestType: mock
     vallyRoot: .github/skills
-    # Single-level glob excludes azure-typespec-author/evaluate/ (its own benchmark pipeline).
+    # Discover eval files directly under each skill's evals directory.
     evalGlobs:
       - '*/evals/*.eval.yaml'
       - 'azsdk-common-typespec-naming/evals/eval.yaml'

@@ -85,8 +85,8 @@ in shared code, and no pipeline paths or runner globs are needed.
 
 For each skill, candidates are `eval.yaml` or `eval.yml` at the skill root, or
 `eval.yaml`, `eval.yml`, `*.eval.yaml` and `*.eval.yml` recursively under `evals/`
-or `evaluate/evals/`. Paths inside `fixtures/` are excluded. This includes nested
-TypeSpec-author benchmark Evals without knowing which pipeline executes them.
+or `evaluate/evals/`. Paths inside `fixtures/` are excluded. Discovery does not
+depend on which pipeline executes the Evals.
 Whitespace in a valid Eval path does not change presence; runner compatibility
 is a separate concern. A coverage-config or shared skills-config change inventories
 all skills. Pipeline-only edits do not create coverage comments.
