@@ -7,6 +7,7 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Search.Documents;
 
@@ -100,13 +101,10 @@ namespace Azure.Search.Documents.Models
                     writer.WriteNull("highlights"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            foreach (var item in (IEnumerable<KeyValuePair<string, object>>)AdditionalProperties ?? _additionalBinaryDataProperties)
             {
-                foreach (var item in _additionalBinaryDataProperties)
-                {
-                    writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue<object>(item.Value, options);
-                }
+                writer.WritePropertyName(item.Key);
+                writer.WriteObjectValue<object>(item.Value, options);
             }
         }
 
