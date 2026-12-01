@@ -195,6 +195,171 @@ namespace Azure.Messaging.WebPubSub.Chat
             }
         }
 
+        internal partial class GetMessagesCollectionResultOfT : Pageable<WebPubSubChatMessage>
+        {
+            private readonly WebPubSubChatServiceClient _client;
+            private readonly string _conversationId;
+            private readonly string _latestMessageId;
+            private readonly string _earliestMessageId;
+            private readonly int? _maxPageSize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetMessagesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="conversationId"> Conversation identifier. </param>
+            /// <param name="latestMessageId"> Latest message ID (exclusive) for pagination. </param>
+            /// <param name="earliestMessageId"> Earliest message ID (exclusive) for pagination. </param>
+            /// <param name="maxPageSize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetMessagesCollectionResultOfT(WebPubSubChatServiceClient client, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _conversationId = conversationId;
+                _latestMessageId = latestMessageId;
+                _earliestMessageId = earliestMessageId;
+                _maxPageSize = maxPageSize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetMessagesCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetMessagesCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<WebPubSubChatMessage>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedChatMessage result = (PagedChatMessage)response;
+                    nextPage = result.NextLink;
+                    yield return Page<WebPubSubChatMessage>.FromValues((IReadOnlyList<WebPubSubChatMessage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
+                HttpMessage message = nextLink != null ? _client.CreateNextGetMessagesRequest(nextLink, pageSize, _context) : _client.CreateGetMessagesRequest(_conversationId, _latestMessageId, _earliestMessageId, pageSize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetMessagesAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatMessage>
+        {
+            private readonly WebPubSubChatServiceClient _client;
+            private readonly string _conversationId;
+            private readonly string _latestMessageId;
+            private readonly string _earliestMessageId;
+            private readonly int? _maxPageSize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetMessagesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The WebPubSubChatServiceClient client used to send requests. </param>
+            /// <param name="conversationId"> Conversation identifier. </param>
+            /// <param name="latestMessageId"> Latest message ID (exclusive) for pagination. </param>
+            /// <param name="earliestMessageId"> Earliest message ID (exclusive) for pagination. </param>
+            /// <param name="maxPageSize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetMessagesAsyncCollectionResultOfT(WebPubSubChatServiceClient client, string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _conversationId = conversationId;
+                _latestMessageId = latestMessageId;
+                _earliestMessageId = earliestMessageId;
+                _maxPageSize = maxPageSize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetMessagesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetMessagesAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<WebPubSubChatMessage>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<WebPubSubChatMessage>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedChatMessage result = (PagedChatMessage)response;
+                    nextPage = result.NextLink;
+                    yield return Page<WebPubSubChatMessage>.FromValues((IReadOnlyList<WebPubSubChatMessage>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
+                HttpMessage message = nextLink != null ? _client.CreateNextGetMessagesRequest(nextLink, pageSize, _context) : _client.CreateGetMessagesRequest(_conversationId, _latestMessageId, _earliestMessageId, pageSize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
         internal partial class GetRolesCollectionResult : Pageable<BinaryData>
         {
             private readonly WebPubSubChatServiceClient _client;
