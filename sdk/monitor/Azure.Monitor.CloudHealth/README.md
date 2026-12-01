@@ -1,4 +1,4 @@
-# Azure.Monitor.CloudHealth client library for .NET
+# Azure Monitor CloudHealth client library for .NET
 
 The Azure.Monitor.CloudHealth client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.
 
@@ -15,6 +15,10 @@ dotnet add package Azure.Monitor.CloudHealth --prerelease
 ### Prerequisites
 
 - You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).
+
+### Authenticate the client
+
+To authenticate with Microsoft Entra ID, pass a `TokenCredential`, such as `DefaultAzureCredential` from `Azure.Identity`, to the `DataPlaneClient` constructor.
 
 ## Key concepts
 
