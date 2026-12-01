@@ -23,7 +23,6 @@ namespace Azure.ResourceManager.PlatformValidation
     [ModelReaderWriterBuildable(typeof(ExecutionPlanRunData))]
     [ModelReaderWriterBuildable(typeof(ExecutionPlanRunProperties))]
     [ModelReaderWriterBuildable(typeof(ExecutionPlanRunResource))]
-    [ModelReaderWriterBuildable(typeof(OperationStatusResult))]
     [ModelReaderWriterBuildable(typeof(PlatformValidationMoboBrokerResourceInfo))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
