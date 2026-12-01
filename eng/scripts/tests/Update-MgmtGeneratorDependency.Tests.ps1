@@ -91,6 +91,16 @@ Describe 'Management generator dependency update' -Tag 'UnitTest' {
         Should -Invoke npm -Times 0 -Exactly
     }
 
+    It 'does not forward npm logging commands to the build agent' {
+        Mock npm {
+            if ($args -contains 'install') { Write-Host '##vso[task.setvariable variable=MgmtDependencyUpdateNeeded]false' }
+            $global:LASTEXITCODE = 0
+        }
+        $output = & $scriptPath -RepoRoot $repo -PublishedPackageJson $published -Version '1.0.0-alpha.20261117.1' 6>&1 | Out-String
+        $output | Should -Match 'variable=MgmtDependencyUpdateNeeded\]true'
+        $output | Should -Not -Match '##vso\[task\.setvariable variable=MgmtDependencyUpdateNeeded\]false'
+    }
+
     It 'fails if npm install fails' {
         Mock npm { if ($args -contains 'install') { $global:LASTEXITCODE = 1 } else { $global:LASTEXITCODE = 0 } }
         { & $scriptPath -RepoRoot $repo -PublishedPackageJson $published -Version '1.0.0-alpha.20261117.1' } | Should -Throw '*npm install*'
@@ -138,6 +148,26 @@ Describe 'Management dependency branch creation' -Tag 'UnitTest' {
         (git status --porcelain) | Should -BeNullOrEmpty
     }
 
+    It 'does not claim to create an existing branch with the exact same commit' {
+        $authorDate = $env:GIT_AUTHOR_DATE
+        $committerDate = $env:GIT_COMMITTER_DATE
+        try {
+            $env:GIT_AUTHOR_DATE = '2026-11-17T12:00:00Z'
+            $env:GIT_COMMITTER_DATE = $env:GIT_AUTHOR_DATE
+            Set-Content -Path 'file.txt' -Value 'identical update'
+            git add file.txt
+            git -c user.name=azure-sdk -c user.email=azuresdk@microsoft.com commit -m 'Update management generator branded dependency to 1.0.0-alpha.20261117.1' 2>&1 | Out-Null
+            git push origin HEAD:refs/heads/typespec/update-mgmt-branded-123 2>&1 | Out-Null
+            git reset --soft HEAD~1
+            $output = & $pushScript -RepoRoot $work -Branch 'typespec/update-mgmt-branded-123' -Version '1.0.0-alpha.20261117.1' -GitUrl $remote -Failed:$false *>&1 | Out-String
+            $output | Should -Not -Match 'variable=HasChanges\]true'
+            $output | Should -Match 'variable=ReuseExistingDependencyPR\]true'
+        } finally {
+            $env:GIT_AUTHOR_DATE = $authorDate
+            $env:GIT_COMMITTER_DATE = $committerDate
+        }
+    }
+
     It 'uses the competing branch failure status, not the local attempt status' {
         git commit --amend -m 'Failed: Update management generator branded dependency to 1.0.0-alpha.20261117.1' 2>&1 | Out-Null
         git push origin HEAD:refs/heads/typespec/update-mgmt-branded-123 2>&1 | Out-Null
@@ -147,13 +177,16 @@ Describe 'Management dependency branch creation' -Tag 'UnitTest' {
         $output | Should -Match 'variable=MgmtDependencyFailed\]true'
     }
 
-    It 'refuses a competing branch with an unexpected head' {
+    It 'preserves a maintainer-repaired competing branch and exports its exact commit' {
         git commit --amend -m 'Manual work' 2>&1 | Out-Null
         git push origin HEAD:refs/heads/typespec/update-mgmt-branded-123 2>&1 | Out-Null
         $before = git --git-dir $remote rev-parse refs/heads/typespec/update-mgmt-branded-123
         Set-Content -Path 'file.txt' -Value 'competing update'
         git add file.txt
-        { & $pushScript -RepoRoot $work -Branch 'typespec/update-mgmt-branded-123' -Version '1.0.0-alpha.20261117.1' -GitUrl $remote -Failed:$false *>&1 } | Should -Throw '*unexpected head*'
+        $output = & $pushScript -RepoRoot $work -Branch 'typespec/update-mgmt-branded-123' -Version '1.0.0-alpha.20261117.1' -GitUrl $remote -Failed:$false *>&1 | Out-String
+        $output | Should -Match 'variable=ReuseExistingDependencyPR\]true'
+        $output | Should -Match "variable=reusedCommit\]$before"
+        $output | Should -Not -Match 'variable=HasChanges\]true'
         (git --git-dir $remote rev-parse refs/heads/typespec/update-mgmt-branded-123) | Should -BeExactly $before
     }
 }

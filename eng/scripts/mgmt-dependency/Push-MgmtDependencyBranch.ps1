@@ -32,15 +32,20 @@ try {
     git diff --cached --quiet --exit-code
     if ($LASTEXITCODE -eq 0) { Write-Host 'No staged update to push.'; return }
     if ($LASTEXITCODE -ne 1) { throw 'Failed to inspect staged changes.' }
+    $base = git rev-parse HEAD
+    if ($LASTEXITCODE -ne 0 -or $base -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the update base.' }
     git -c user.name=azure-sdk -c user.email=azuresdk@microsoft.com commit -m $title
     if ($LASTEXITCODE -ne 0) { throw 'Failed to commit the management update.' }
 
     # An empty expected value makes this atomic: the push succeeds only if the
     # remote branch does not already exist, even if a normal push would fast-forward.
-    $pushOutput = git push "--force-with-lease=refs/heads/${Branch}:" $GitUrl "HEAD:refs/heads/$Branch" 2>&1
+    $ref = "refs/heads/$Branch"
+    $pushOutput = git push --porcelain "--force-with-lease=${ref}:" $GitUrl "HEAD:$ref" 2>&1
     $pushResult = $LASTEXITCODE
     $pushOutput | ForEach-Object { Write-Host $_ }
-    if ($pushResult -eq 0) {
+    # An identical existing tip can also exit zero; only '*' denotes a new ref.
+    $created = $pushOutput -cmatch ('^\*\t[^\t]+:' + [regex]::Escape($ref) + '\t')
+    if ($pushResult -eq 0 -and $created) {
         Write-Host '##vso[task.setvariable variable=HasChanges]true'
         return
     }
@@ -51,14 +56,16 @@ try {
     if ($LASTEXITCODE -ne 0 -or -not $remote) { throw 'Failed to create the update branch.' }
     git fetch --no-tags --depth=1 $GitUrl "refs/heads/$Branch"
     if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch the competing update branch.' }
+    $reusedCommit = git rev-parse FETCH_HEAD
+    if ($LASTEXITCODE -ne 0 -or $reusedCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the competing update commit.' }
     $subject = git log -1 --format=%s FETCH_HEAD
-    if ($LASTEXITCODE -ne 0 -or ($subject -ne $normalTitle -and $subject -ne $failedTitle)) {
-        throw 'The competing update branch has an unexpected head; refusing to overwrite it.'
-    }
-    git reset --hard HEAD~1
+    if ($LASTEXITCODE -ne 0) { throw 'Failed to read the competing update commit.' }
+    # Fetching an identical tip at depth one can hide its parent.
+    git reset --hard $base
     if ($LASTEXITCODE -ne 0) { throw 'Failed to discard the local competing update.' }
     Write-Host '##vso[task.setvariable variable=HasChanges]false'
     Write-Host '##vso[task.setvariable variable=ReuseExistingDependencyPR]true'
+    Write-Host "##vso[task.setvariable variable=reusedCommit]$reusedCommit"
     $remoteFailed = ($subject -eq $failedTitle).ToString().ToLowerInvariant()
     Write-Host "##vso[task.setvariable variable=MgmtDependencyFailed]$remoteFailed"
 } finally {

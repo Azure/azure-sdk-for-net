@@ -44,11 +44,13 @@ stages:
                 & ./eng/scripts/mgmt-dependency/Get-ApprovedEmitterChange.ps1 -RepoRoot $env:BUILD_SOURCESDIRECTORY -SourceVersion $env:BUILD_SOURCEVERSION -PreviousVersion $env:BUILD_SOURCEVERSION -ForceUpdate
                 return
               }
-              $url = "$endpoint&reasonFilter=individualCI%2CbatchedCI%2Cmanual&queryOrder=queueTimeDescending&%24top=100&api-version=7.1"
+              # Only completed successes represent handled pins; a failed, canceled,
+              # or still-running attempt must not suppress a later retry.
+              $url = "$endpoint&reasonFilter=individualCI%2CbatchedCI%2Cmanual&resultFilter=succeeded&statusFilter=completed&queryOrder=queueTimeDescending&%24top=100&api-version=7.1"
               $builds = Invoke-RestMethod -Uri $url -Headers $headers
               if ($null -eq $builds.value) { throw 'The pipeline run history response is invalid.' }
-              $previous = @($builds.value | Where-Object { $_.id -lt [int]$env:BUILD_BUILDID -and $_.sourceVersion -and ($_.reason -ne 'manual' -or $_.result -eq 'succeeded') } | Sort-Object id -Descending | Select-Object -First 1)
-              if ($previous.Count -ne 1) { throw 'No previous pipeline source version was found.' }
+              $previous = @($builds.value | Where-Object { $_.id -lt [int]$env:BUILD_BUILDID -and $_.sourceVersion } | Sort-Object id -Descending | Select-Object -First 1)
+              if ($previous.Count -ne 1) { throw 'No earlier successful completed pipeline source version was found in the recent history.' }
               $base = $previous[0].sourceVersion
               if ($base -notmatch '^[0-9a-f]{40}$') { throw 'Previous pipeline run has an invalid source version.' }
               git fetch --no-tags --depth=1 origin $base
@@ -61,12 +63,31 @@ stages:
               SYSTEM_ACCESSTOKEN: $(System.AccessToken)
               SEED_BASELINE: ${{ parameters.SeedBaseline }}
               RETRY_APPROVED_VERSION: ${{ parameters.RetryApprovedVersion }}
+
+          # Establish the base independently of the job that executes packages.
+          - pwsh: |
+              git fetch --no-tags --depth=1 origin refs/heads/main
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch main.' }
+              $base = git rev-parse FETCH_HEAD
+              if ($LASTEXITCODE -ne 0 -or $base -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the update base.' }
+              Write-Host "##vso[task.setvariable variable=baseCommit;isOutput=true]$base"
+            name: checkoutBase
+            displayName: Record trusted update base
+            condition: and(succeeded(), eq(variables['approval.pinChanged'], 'True'))
+            workingDirectory: $(Build.SourcesDirectory)
+
       - job: UpdateManagement
         dependsOn: ReadApproval
         condition: and(succeeded(), eq(dependencies.ReadApproval.outputs['approval.pinChanged'], 'True'))
         timeoutInMinutes: 120
+        templateContext:
+          outputs:
+            - output: pipelineArtifact
+              artifactName: mgmt-dependency-changes
+              targetPath: $(Agent.TempDirectory)/mgmt-dependency-result
         variables:
           emitterVersion: $[ dependencies.ReadApproval.outputs['approval.emitterVersion'] ]
+          baseCommit: $[ dependencies.ReadApproval.outputs['checkoutBase.baseCommit'] ]
           dependencyBranch: typespec/update-mgmt-branded-$(emitterVersion)
           mgmtNpmrcPath: $(Agent.TempDirectory)/mgmt-dependency/.npmrc
           MgmtDependencyUpdateNeeded: 'false'
@@ -78,16 +99,19 @@ stages:
             fetchDepth: 1
             fetchTags: false
 
-          # Start from current main and refuse obsolete runs.
           - pwsh: |
-              git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
-              if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch main.' }
-              git checkout --detach origin/main
-              if ($LASTEXITCODE -ne 0) { throw 'Failed to check out main.' }
+              if ($env:MGMT_BASE -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid update base.' }
+              git fetch --no-tags --depth=1 origin $env:MGMT_BASE
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch the update base.' }
+              git checkout --detach $env:MGMT_BASE
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to check out the update base.' }
               $approved = (Get-Content 'eng/azure-typespec-http-client-csharp-emitter-package.json' -Raw | ConvertFrom-Json -AsHashtable).dependencies['@azure-typespec/http-client-csharp']
-              if ($approved -cne '$(emitterVersion)') { throw 'The approved emitter pin changed after this run was queued; refusing the obsolete update.' }
-            displayName: Check out latest main
+              if ($approved -cne $env:MGMT_VERSION) { throw 'The approved emitter pin changed after this run was queued; refusing the obsolete update.' }
+            displayName: Check out trusted update base
             workingDirectory: $(Build.SourcesDirectory)
+            env:
+              MGMT_BASE: $(baseCommit)
+              MGMT_VERSION: $(emitterVersion)
 
           # An earlier attempt may already have pushed its branch. Reuse it as-is,
           # including its success/failure status; never overwrite maintainer edits.
@@ -99,25 +123,32 @@ stages:
               if ($remote) {
                 git fetch --no-tags --depth=1 origin "refs/heads/$branch"
                 if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch the existing update branch.' }
+                $branchCommit = git rev-parse FETCH_HEAD
+                if ($LASTEXITCODE -ne 0 -or $branchCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the existing update branch.' }
+                Write-Host "##vso[task.setvariable variable=branchCommit;isOutput=true]$branchCommit"
                 $subject = git log -1 --format=%s FETCH_HEAD
                 if ($LASTEXITCODE -ne 0) { throw 'Failed to inspect the existing update commit.' }
-                $expected = "Update management generator branded dependency to $version"
+                # A maintainer can repair the branch with a different subject.
+                # The publisher only looks up an existing PR for this branch.
                 $failed = "Failed: Update management generator branded dependency to $version"
-                if ($subject -ne $expected -and $subject -ne $failed) {
-                  throw 'The existing update branch has an unexpected head; refusing to overwrite it.'
-                }
                 Write-Host '##vso[task.setvariable variable=ReuseExistingDependencyPR]true'
                 Write-Host '##vso[task.setvariable variable=MgmtDependencyUpdateNeeded]true'
                 if ($subject -eq $failed) { Write-Host '##vso[task.setvariable variable=MgmtDependencyFailed]true' }
               }
+            name: existingBranch
             displayName: Detect previous update attempt
             workingDirectory: $(Build.SourcesDirectory)
 
           - ${{ parameters.InitializationSteps }}
 
+          - template: /eng/common/pipelines/templates/steps/create-authenticated-npmrc.yml
+            parameters:
+              npmrcPath: $(mgmtNpmrcPath)
+              CustomCondition: and(succeeded(), eq(variables['ReuseExistingDependencyPR'], 'false'))
+
           - pwsh: |
               $PSNativeCommandUseErrorActionPreference = $false
-              $metadata = npm view "@azure-typespec/http-client-csharp@$(emitterVersion)" name version dependencies --json --registry=https://registry.npmjs.org --@azure-typespec:registry=https://registry.npmjs.org
+              $metadata = npm view "@azure-typespec/http-client-csharp@$(emitterVersion)" name version dependencies --json --registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/ --@azure-typespec:registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
               if ($LASTEXITCODE -ne 0) { throw 'Failed to retrieve the approved npm package metadata.' }
               $package = ($metadata -join "`n") | ConvertFrom-Json -AsHashtable
               if ($package -is [array]) {
@@ -128,10 +159,8 @@ stages:
               [System.IO.File]::WriteAllText('$(Agent.TempDirectory)/approved-emitter.json', $json, [System.Text.UTF8Encoding]::new($false))
             displayName: Retrieve exact approved npm package metadata
             condition: and(succeeded(), eq(variables['ReuseExistingDependencyPR'], 'false'))
-
-          - template: /eng/common/pipelines/templates/steps/create-authenticated-npmrc.yml
-            parameters:
-              npmrcPath: $(mgmtNpmrcPath)
+            env:
+              npm_config_userconfig: $(mgmtNpmrcPath)
 
           # Record failures explicitly instead of depending on Agent.JobStatus:
           # unrelated optional steps (for example, the NuGet cache) can also warn.
@@ -168,7 +197,7 @@ stages:
 
           - pwsh: |
               $PSNativeCommandUseErrorActionPreference = $false
-              npm ci
+              npm ci *>&1 | ForEach-Object { Write-Host (([string]$_) -replace '(?i)##vso\[', '## vso[' -replace '##\[', '## [') }
               if ($LASTEXITCODE -ne 0) {
                 Write-Warning 'Installing locked management dependencies failed.'
                 Write-Host '##vso[task.setvariable variable=MgmtDependencyFailed]true'
@@ -182,7 +211,7 @@ stages:
 
           - pwsh: |
               $PSNativeCommandUseErrorActionPreference = $false
-              & pwsh -NoLogo -NoProfile -Command '$ErrorActionPreference = "Stop"; $global:LASTEXITCODE = 0; & $env:MGMT_GENERATE_SCRIPT; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'
+              & pwsh -NoLogo -NoProfile -Command '$ErrorActionPreference = "Stop"; $global:LASTEXITCODE = 0; & $env:MGMT_GENERATE_SCRIPT; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }' *>&1 | ForEach-Object { Write-Host (([string]$_) -replace '(?i)##vso\[', '## vso[' -replace '##\[', '## [') }
               if ($LASTEXITCODE -ne 0) {
                 Write-Warning 'Management test-project regeneration failed.'
                 Write-Host '##vso[task.setvariable variable=MgmtDependencyFailed]true'
@@ -222,62 +251,300 @@ stages:
             condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'))
             workingDirectory: $(Build.SourcesDirectory)
 
-          # Mint the short-lived token only after the potentially long regeneration.
-          - template: /eng/common/pipelines/templates/steps/login-to-github.yml
-            parameters:
-              TokenOwners:
-                - Azure
-
+          # Export only a patch as untrusted data; the publishing job validates it
+          # on a separate agent before obtaining any GitHub credentials.
           - pwsh: |
-              if ('$(ReuseExistingDependencyPR)' -eq 'true' -and (git status --porcelain)) {
-                throw 'Unexpected working tree changes while reusing an existing branch.'
+              $output = Join-Path $env:AGENT_TEMPDIRECTORY 'mgmt-dependency-result'
+              foreach ($value in @($env:MGMT_UPDATE_NEEDED, $env:MGMT_FAILED, $env:MGMT_REUSE)) {
+                if ($value -cnotin @('true', 'false')) { throw 'Invalid update result.' }
               }
-            displayName: Check reused branch
+              New-Item -ItemType Directory -Force $output | Out-Null
+              git reset
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to clear the generation index.' }
+              if ($env:MGMT_UPDATE_NEEDED -eq 'true' -and $env:MGMT_REUSE -eq 'false') {
+                git add -A -- eng/packages/http-client-csharp-mgmt eng/centralpackagemanagement/Directory.Generation.Packages.props
+                if ($LASTEXITCODE -ne 0) { throw 'Failed to stage generated changes.' }
+              }
+              git diff --cached --binary --full-index "--output=$output/changes.patch"
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to export generated changes.' }
+              Write-Host "##vso[task.setvariable variable=needed;isOutput=true]$env:MGMT_UPDATE_NEEDED"
+              Write-Host "##vso[task.setvariable variable=failed;isOutput=true]$env:MGMT_FAILED"
+              Write-Host "##vso[task.setvariable variable=reuse;isOutput=true]$env:MGMT_REUSE"
+            name: result
+            displayName: Export management update data
+            workingDirectory: $(Build.SourcesDirectory)
+            env:
+              MGMT_UPDATE_NEEDED: $(MgmtDependencyUpdateNeeded)
+              MGMT_FAILED: $(MgmtDependencyFailed)
+              MGMT_REUSE: $(ReuseExistingDependencyPR)
+
+      - job: PublishManagement
+        displayName: Publish management dependency update
+        dependsOn:
+          - ReadApproval
+          - UpdateManagement
+        condition: and(succeeded(), eq(dependencies.ReadApproval.outputs['approval.pinChanged'], 'True'))
+        variables:
+          emitterVersion: $[ dependencies.ReadApproval.outputs['approval.emitterVersion'] ]
+          baseCommit: $[ dependencies.ReadApproval.outputs['checkoutBase.baseCommit'] ]
+          reusedCommit: $[ dependencies.UpdateManagement.outputs['existingBranch.branchCommit'] ]
+          skipExistingPR: 'false'
+          dependencyBranch: typespec/update-mgmt-branded-$(emitterVersion)
+          MgmtDependencyUpdateNeeded: $[ dependencies.UpdateManagement.outputs['result.needed'] ]
+          MgmtDependencyFailed: $[ dependencies.UpdateManagement.outputs['result.failed'] ]
+          ReuseExistingDependencyPR: $[ dependencies.UpdateManagement.outputs['result.reuse'] ]
+          mgmtNpmrcPath: $(Agent.TempDirectory)/publisher-npm/.npmrc
+          HasChanges: 'false'
+        steps:
+          - checkout: self
+            clean: true
+            fetchDepth: 1
+            fetchTags: false
+          - download: current
+            artifact: mgmt-dependency-changes
+          # Resolve metadata again on the trusted publisher; generator output is
+          # not authoritative for the unbranded dependency or lockfile.
+          - task: UseNode@1
+            displayName: Install Node.js for publisher metadata
+            condition: and(succeeded(), eq(variables['MgmtDependencyFailed'], 'false'), eq(variables['ReuseExistingDependencyPR'], 'false'))
+            inputs:
+              version: '22.x'
+          - template: /eng/common/pipelines/templates/steps/create-authenticated-npmrc.yml
+            parameters:
+              npmrcPath: $(mgmtNpmrcPath)
+              CustomCondition: and(succeeded(), eq(variables['MgmtDependencyFailed'], 'false'), eq(variables['ReuseExistingDependencyPR'], 'false'))
+          - pwsh: |
+              $PSNativeCommandUseErrorActionPreference = $false
+              $mirror = 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/'
+              $metadata = npm view "@azure-typespec/http-client-csharp@$env:MGMT_VERSION" name version dependencies --json "--registry=$mirror" "--@azure-typespec:registry=$mirror"
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to retrieve approved package metadata.' }
+              $package = ($metadata -join "`n") | ConvertFrom-Json -AsHashtable
+              if ($package -is [array]) {
+                if ($package.Count -ne 1) { throw 'Expected exactly one approved package.' }
+                $package = $package[0]
+              }
+              if ($package.name -cne '@azure-typespec/http-client-csharp' -or $package.version -cne $env:MGMT_VERSION) { throw 'Unexpected approved package metadata.' }
+              $unbranded = $package.dependencies['@typespec/http-client-csharp']
+              try { [void][System.Management.Automation.SemanticVersion]::Parse($unbranded) } catch { throw 'Invalid approved unbranded version.' }
+              Write-Host "##vso[task.setvariable variable=approvedUnbranded]$unbranded"
+            displayName: Verify approved publisher metadata
+            condition: and(succeeded(), eq(variables['MgmtDependencyFailed'], 'false'), eq(variables['ReuseExistingDependencyPR'], 'false'))
+            env:
+              MGMT_VERSION: $(emitterVersion)
+              npm_config_userconfig: $(mgmtNpmrcPath)
+          - pwsh: |
+              try {
+                $index = Invoke-RestMethod 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-net/nuget/v3/index.json'
+                $flat = @($index.resources | Where-Object { $_.'@type' -eq 'PackageBaseAddress/3.0.0' } | Select-Object -First 1)[0].'@id'
+                if (-not $flat) { throw 'PackageBaseAddress is absent from the NuGet feed.' }
+                $versions = Invoke-RestMethod "${flat}azure.generator/index.json"
+                if ($env:MGMT_VERSION -cnotin $versions.versions) { throw 'Matching Azure.Generator package is not available in the NuGet feed.' }
+              } catch {
+                Write-Warning 'Could not verify the matching NuGet package on the clean publisher.'
+                Write-Host '##vso[task.setvariable variable=MgmtDependencyFailed]true'
+              }
+            displayName: Recheck NuGet publication on clean publisher
+            condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'false'), eq(variables['MgmtDependencyFailed'], 'false'))
+            env:
+              MGMT_VERSION: $(emitterVersion)
 
           - pwsh: |
-              git add -A -- eng/packages/http-client-csharp-mgmt eng/centralpackagemanagement/Directory.Generation.Packages.props
-              if ($LASTEXITCODE -ne 0) { throw 'Failed to stage generated changes.' }
-            displayName: Stage management changes
+              foreach ($value in @($env:MGMT_UPDATE_NEEDED, $env:MGMT_FAILED, $env:MGMT_REUSE)) {
+                if ($value -cnotin @('true', 'false')) { throw 'Invalid update result.' }
+              }
+              if ($env:MGMT_REUSE -eq 'true' -and $env:MGMT_UPDATE_NEEDED -ne 'true') { throw 'Invalid reused branch result.' }
+              $checkPins = $env:MGMT_UPDATE_NEEDED -eq 'true' -and $env:MGMT_FAILED -eq 'false' -and $env:MGMT_REUSE -eq 'false'
+              & ./eng/scripts/mgmt-dependency/Apply-MgmtDependencyPatch.ps1 -RepoRoot $env:BUILD_SOURCESDIRECTORY `
+                -PatchPath (Join-Path $env:PIPELINE_WORKSPACE 'mgmt-dependency-changes/changes.patch') `
+                -BaseCommit $env:MGMT_BASE -Version $env:MGMT_VERSION -UnbrandedVersion $env:MGMT_UNBRANDED -CheckPins:$checkPins
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to validate generated changes.' }
+              git diff --cached --quiet --exit-code
+              if ($LASTEXITCODE -gt 1) { throw 'Failed to inspect generated changes.' }
+              if ($env:MGMT_REUSE -eq 'true' -and $LASTEXITCODE -ne 0) { throw 'Unexpected changes for a reused branch.' }
+              if ($env:MGMT_UPDATE_NEEDED -ne 'true' -and $LASTEXITCODE -ne 0) { throw 'Unexpected changes without an update.' }
+              if ($checkPins -and $LASTEXITCODE -eq 0) { throw 'A successful update produced no changes.' }
+              if ($env:MGMT_UPDATE_NEEDED -eq 'false' -and $env:MGMT_FAILED -eq 'false') {
+                $manifest = git show ':eng/packages/http-client-csharp-mgmt/package.json'
+                if ($LASTEXITCODE -ne 0) { throw 'Failed to read the management manifest.' }
+                $pins = ($manifest -join "`n" | ConvertFrom-Json -AsHashtable).dependencies
+                $props = git show ':eng/centralpackagemanagement/Directory.Generation.Packages.props'
+                if ($LASTEXITCODE -ne 0) { throw 'Failed to read the generator version.' }
+                $matches = [regex]::Matches(($props -join "`n"), '<AzureGeneratorVersion>([^<]+)</AzureGeneratorVersion>')
+                if ($matches.Count -ne 1) { throw 'Invalid generator version.' }
+                $approved = [System.Management.Automation.SemanticVersion]::Parse($env:MGMT_VERSION)
+                $current = [System.Management.Automation.SemanticVersion]::Parse($pins['@azure-typespec/http-client-csharp'])
+                $central = [System.Management.Automation.SemanticVersion]::Parse($matches[0].Groups[1].Value)
+                if ($approved -ge $current -and $approved -ge $central -and ($approved -ne $current -or $approved -ne $central -or $pins['@typespec/http-client-csharp'] -cne $env:MGMT_UNBRANDED)) { throw 'A required update was reported as unnecessary.' }
+              }
+              $global:LASTEXITCODE = 0
+            displayName: Validate management update data
+            workingDirectory: $(Build.SourcesDirectory)
+            env:
+              MGMT_UPDATE_NEEDED: $(MgmtDependencyUpdateNeeded)
+              MGMT_FAILED: $(MgmtDependencyFailed)
+              MGMT_REUSE: $(ReuseExistingDependencyPR)
+              MGMT_BASE: $(baseCommit)
+              MGMT_VERSION: $(emitterVersion)
+              MGMT_UNBRANDED: $(approvedUnbranded)
+
+          - pwsh: |
+              $failed = $env:MGMT_FAILED -eq 'true'
+              & ./eng/scripts/mgmt-dependency/Rebuild-MgmtDependencyLock.ps1 -RepoRoot $env:BUILD_SOURCESDIRECTORY `
+                -BaseCommit $env:MGMT_BASE -Version $env:MGMT_VERSION -UnbrandedVersion $env:MGMT_UNBRANDED -Failed:$failed
+              if (-not $failed) {
+                git diff --cached --quiet --exit-code
+                if ($LASTEXITCODE -eq 0) { throw 'A successful update produced no trusted changes.' }
+                if ($LASTEXITCODE -ne 1) { throw 'Failed to inspect reconstructed changes.' }
+                $global:LASTEXITCODE = 0
+              }
+            displayName: Reconstruct trusted management lockfile
             condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'false'))
             workingDirectory: $(Build.SourcesDirectory)
+            env:
+              MGMT_FAILED: $(MgmtDependencyFailed)
+              MGMT_BASE: $(baseCommit)
+              MGMT_VERSION: $(emitterVersion)
+              MGMT_UNBRANDED: $(approvedUnbranded)
+              npm_config_userconfig: $(mgmtNpmrcPath)
+              npm_config_cache: $(Agent.TempDirectory)/publisher-npm/cache
+
+          # Recheck the remote branch on the clean publisher, not just on the
+          # generation agent. A deleted or modified branch must fail closed.
+          - pwsh: |
+              if ($env:MGMT_REUSE -eq 'true') {
+                git fetch --no-tags --depth=1 origin "refs/heads/$env:MGMT_BRANCH"
+                if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch the existing update branch.' }
+                $actualCommit = git rev-parse FETCH_HEAD
+                if ($LASTEXITCODE -ne 0 -or $env:MGMT_REUSED_COMMIT -cnotmatch '^[0-9a-f]{40}$' -or $actualCommit -cne $env:MGMT_REUSED_COMMIT) { throw 'The existing update branch changed; refusing to publish.' }
+              }
+            displayName: Recheck reused branch
+            workingDirectory: $(Build.SourcesDirectory)
+            env:
+              MGMT_REUSE: $(ReuseExistingDependencyPR)
+              MGMT_BRANCH: $(dependencyBranch)
+              MGMT_REUSED_COMMIT: $(reusedCommit)
 
           - pwsh: |
-              & ./eng/scripts/mgmt-dependency/Push-MgmtDependencyBranch.ps1 `
-                -RepoRoot '$(Build.SourcesDirectory)' -Branch '$(dependencyBranch)' `
-                -Version '$(emitterVersion)' -GitUrl 'https://github.com/Azure/azure-sdk-for-net.git' `
-                -Failed:('$(MgmtDependencyFailed)' -eq 'true') -AuthToken $env:GH_TOKEN
-            displayName: Create update branch
+              git fetch --no-tags --depth=1 origin refs/heads/main
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to refresh main before publishing.' }
+              $descriptor = git show FETCH_HEAD:eng/azure-typespec-http-client-csharp-emitter-package.json
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to read the current approved descriptor.' }
+              $approved = ($descriptor -join "`n" | ConvertFrom-Json -AsHashtable).dependencies['@azure-typespec/http-client-csharp']
+              if ($approved -cne $env:MGMT_VERSION) { throw 'The approved emitter pin changed before publishing.' }
+              if ($env:MGMT_REUSE -ne 'true') {
+                $manifest = git show FETCH_HEAD:eng/packages/http-client-csharp-mgmt/package.json
+                if ($LASTEXITCODE -ne 0) { throw 'Failed to read the management manifest on main.' }
+                $branded = ($manifest -join "`n" | ConvertFrom-Json -AsHashtable).dependencies['@azure-typespec/http-client-csharp']
+                $props = git show FETCH_HEAD:eng/centralpackagemanagement/Directory.Generation.Packages.props
+                if ($LASTEXITCODE -ne 0) { throw 'Failed to read the generator version on main.' }
+                $versions = [regex]::Matches(($props -join "`n"), '<AzureGeneratorVersion>([^<]+)</AzureGeneratorVersion>')
+                if ($versions.Count -ne 1) { throw 'Invalid generator version on main.' }
+                $candidate = [System.Management.Automation.SemanticVersion]::Parse($approved)
+                if ($candidate -lt [System.Management.Automation.SemanticVersion]::Parse($branded) -or $candidate -lt [System.Management.Automation.SemanticVersion]::Parse($versions[0].Groups[1].Value)) {
+                  throw 'Main already uses a newer management generator pin; refusing to publish a downgrade.'
+                }
+              }
+            displayName: Recheck approval before publishing
+            condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'))
+            workingDirectory: $(Build.SourcesDirectory)
+            env:
+              MGMT_VERSION: $(emitterVersion)
+              MGMT_REUSE: $(ReuseExistingDependencyPR)
+
+          - template: /eng/common/pipelines/templates/steps/login-to-github.yml
+            parameters:
+              Condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'))
+              TokenOwners:
+                - Azure
+              TokenRequest:
+                repositories:
+                  - azure-sdk-for-net
+                permissions:
+                  contents: write
+                  pull_requests: write
+
+          - pwsh: |
+              . ./eng/common/scripts/common.ps1
+              $existing = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State all -Head "Azure:$env:MGMT_BRANCH" -Base main -AuthToken $env:GH_TOKEN
+              if ($existing) {
+                Write-Host 'An update PR already exists or was closed; not recreating its branch.'
+                Write-Host '##vso[task.setvariable variable=skipExistingPR]true'
+              }
+            displayName: Check for prior PR before pushing
             condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'false'))
             workingDirectory: $(Build.SourcesDirectory)
             env:
               GH_TOKEN: $(GH_TOKEN)
+              MGMT_BRANCH: $(dependencyBranch)
 
           - pwsh: |
-              $failed = '$(MgmtDependencyFailed)' -eq 'true'
+              & ./eng/scripts/mgmt-dependency/Push-MgmtDependencyBranch.ps1 `
+                -RepoRoot $env:BUILD_SOURCESDIRECTORY -Branch $env:MGMT_BRANCH `
+                -Version $env:MGMT_VERSION -GitUrl 'https://github.com/Azure/azure-sdk-for-net.git' `
+                -Failed:($env:MGMT_FAILED -eq 'true') -AuthToken $env:GH_TOKEN
+            displayName: Create update branch
+            condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'false'), eq(variables['skipExistingPR'], 'false'))
+            workingDirectory: $(Build.SourcesDirectory)
+            env:
+              GH_TOKEN: $(GH_TOKEN)
+              MGMT_BRANCH: $(dependencyBranch)
+              MGMT_VERSION: $(emitterVersion)
+              MGMT_FAILED: $(MgmtDependencyFailed)
+
+          - pwsh: |
+              $failed = $env:MGMT_FAILED -eq 'true'
               $prefix = if ($failed) { 'Failed: ' } else { '' }
-              $title = "${prefix}Update management generator branded dependency to $(emitterVersion)"
-              $run = "$(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)"
-              $body = "Update the management generator to branded C# emitter $(emitterVersion) and its matching unbranded emitter.`n`nPipeline run: $run"
+              $title = "${prefix}Update management generator branded dependency to $env:MGMT_VERSION"
+              $run = "$env:SYSTEM_COLLECTIONURI$env:SYSTEM_TEAMPROJECT/_build/results?buildId=$env:BUILD_BUILDID"
+              $body = "Update the management generator to branded C# emitter $env:MGMT_VERSION and its matching unbranded emitter.`n`nPipeline run: $run"
               if ($failed) { $body += "`n`nThis draft requires review of the run logs before it can be merged. If the branded version exceeds the approved emitter descriptor, wait for that descriptor update, update this branch from main, and rerun validation. If installation or regeneration failed, repair it and run full local management regeneration." }
               $global:LASTEXITCODE = 0
               . ./eng/common/scripts/common.ps1
-              $head = 'Azure:$(dependencyBranch)'
-              $existing = @(Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State all -Head $head -Base main -AuthToken $env:GH_TOKEN)
+              $head = "Azure:$env:MGMT_BRANCH"
+              function Assert-PublishedCommit {
+                $ref = "refs/heads/$env:MGMT_BRANCH"
+                $remote = git ls-remote --exit-code origin $ref
+                if ($LASTEXITCODE -ne 0 -or $remote -cne "$expectedCommit`t$ref") { throw 'The update branch does not match the published commit.' }
+              }
+              if ($env:MGMT_PUSHED -eq 'true') {
+                $expectedCommit = git rev-parse HEAD
+                if ($LASTEXITCODE -ne 0 -or $expectedCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the published commit.' }
+                Assert-PublishedCommit
+              } elseif ($env:MGMT_REUSE -eq 'true') {
+                $expectedCommit = $env:MGMT_REUSED_COMMIT
+                if ($expectedCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the reused update commit.' }
+                Assert-PublishedCommit
+              }
+              $created = $false
+              $existing = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State all -Head $head -Base main -AuthToken $env:GH_TOKEN
               $pr = $existing | Where-Object state -eq 'open' | Select-Object -First 1
               if (-not $pr -and ($existing | Where-Object state -eq 'closed')) {
                 Write-Host 'The update PR was already closed; not creating another.'
                 return
               }
               if (-not $pr) {
+                if ($env:MGMT_REUSE -eq 'true') {
+                  throw 'The existing update branch has no PR. Verify its commit and open the PR manually; the branch was not changed.'
+                }
+                if ($env:MGMT_PUSHED -eq 'true') { Assert-PublishedCommit }
                 try {
                   $pr = New-GitHubPullRequest -RepoOwner Azure -RepoName azure-sdk-for-net -Title $title -Head $head -Base main -Body $body -Maintainer_Can_Modify $true -Draft $failed -AuthToken $env:GH_TOKEN
+                  $created = $true
                 } catch {
                   # A competing attempt can create the PR after our lookup. Only
                   # suppress the failure if that exact branch now has an open PR.
                   $creationError = $_
-                  $pr = @(Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State open -Head $head -Base main -AuthToken $env:GH_TOKEN) | Select-Object -First 1
+                  $openPullRequests = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State open -Head $head -Base main -AuthToken $env:GH_TOKEN
+                  $pr = $openPullRequests | Select-Object -First 1
                   if (-not $pr) { throw $creationError }
                 }
+              }
+              if (($env:MGMT_PUSHED -eq 'true' -or $env:MGMT_REUSE -eq 'true') -and $pr.head.sha -cne $expectedCommit) {
+                Write-Warning "PR $($pr.html_url) has head $($pr.head.sha); expected $expectedCommit."
+                if ($created -and $pr.number -is [ValueType] -and $pr.number -gt 0) {
+                  Close-GitHubPullRequest -ApiUrl "https://api.github.com/repos/Azure/azure-sdk-for-net/pulls/$($pr.number)" -AuthToken $env:GH_TOKEN | Out-Null
+                }
+                throw 'The update PR head does not match the published commit.'
               }
               Write-Host "Management dependency PR: $($pr.html_url)"
               Write-Host "##vso[task.setvariable variable=Submitted.PullRequest.Number]$($pr.number)"
@@ -286,6 +553,12 @@ stages:
             workingDirectory: $(Build.SourcesDirectory)
             env:
               GH_TOKEN: $(GH_TOKEN)
+              MGMT_FAILED: $(MgmtDependencyFailed)
+              MGMT_VERSION: $(emitterVersion)
+              MGMT_BRANCH: $(dependencyBranch)
+              MGMT_REUSE: $(ReuseExistingDependencyPR)
+              MGMT_PUSHED: $(HasChanges)
+              MGMT_REUSED_COMMIT: $(reusedCommit)
 
           - pwsh: throw 'Management dependency update failed; see earlier logs and the draft PR if created.'
             displayName: Report failed update

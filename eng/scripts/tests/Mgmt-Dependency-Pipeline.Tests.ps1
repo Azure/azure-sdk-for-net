@@ -27,10 +27,49 @@ Describe 'Branded release management dependency automation' -Tag 'UnitTest' {
         $stage.jobs[1].condition | Should -Match 'approval.pinChanged'
     }
 
+    It 'isolates the credentialed publisher from the regeneration workspace' {
+        $pipeline = Get-Content $pipelinePath -Raw | ConvertFrom-Yaml
+        $jobs = @($pipeline.stages[0].jobs)
+        $generator = @($jobs | Where-Object job -eq 'UpdateManagement')[0]
+        $publisher = @($jobs | Where-Object job -eq 'PublishManagement')[0]
+        $publisher | Should -Not -BeNullOrEmpty
+        $publisher.variables.baseCommit | Should -Match 'dependencies\.ReadApproval'
+        $generator.variables.baseCommit | Should -Be $publisher.variables.baseCommit
+        ($generator.steps | Where-Object { $_.template -like '*login-to-github.yml' }) | Should -BeNullOrEmpty
+        ($publisher.steps | Where-Object { $_.template -like '*login-to-github.yml' }).parameters.TokenRequest.repositories | Should -Contain 'azure-sdk-for-net'
+        ($publisher.steps | Where-Object { $_.template -like '*login-to-github.yml' }).parameters.TokenRequest.permissions.contents | Should -Be 'write'
+        ($publisher.steps | Where-Object { $_.template -like '*login-to-github.yml' }).parameters.TokenRequest.permissions.pull_requests | Should -Be 'write'
+    }
+
+    It 'does not execute a malicious cross-job status value in the publisher' {
+        $pipeline = Get-Content $pipelinePath -Raw | ConvertFrom-Yaml
+        $publisher = @($pipeline.stages[0].jobs | Where-Object job -eq 'PublishManagement')[0]
+        $command = ($publisher.steps | Where-Object displayName -eq 'Validate management update data').pwsh
+        $marker = Join-Path $TestDrive 'publisher-injection-marker'
+        $payload = "x' + `$([IO.File]::WriteAllText('$marker','owned')) + '"
+        # Simulate ADO macro substitution and the corresponding step environment.
+        $command = $command.Replace('$(MgmtDependencyUpdateNeeded)', 'true').Replace('$(MgmtDependencyFailed)', $payload).Replace('$(ReuseExistingDependencyPR)', 'false')
+        $env:MGMT_UPDATE_NEEDED = 'true'
+        $env:MGMT_FAILED = $payload
+        $env:MGMT_REUSE = 'false'
+        try {
+            $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+            & pwsh -NoLogo -NoProfile -EncodedCommand $encoded 2>&1 | Out-Null
+            Test-Path $marker | Should -BeFalse
+        } finally {
+            Remove-Item Env:MGMT_UPDATE_NEEDED, Env:MGMT_FAILED, Env:MGMT_REUSE -ErrorAction SilentlyContinue
+        }
+    }
+
     It 'checks the matching NuGet publication and refreshes the GitHub token after regeneration' {
         $pipeline = Get-Content $pipelinePath -Raw
         $pipeline | Should -Match 'Verify matching NuGet publication'
         $pipeline | Should -Match 'azure.generator/index.json'
+        $steps = @((ConvertFrom-Yaml $pipeline).stages[0].jobs[2].steps)
+        $names = [array]@($steps | ForEach-Object { if ($_.displayName) { $_.displayName } else { $_.template } })
+        [array]::IndexOf($names, 'Recheck NuGet publication on clean publisher') | Should -BeLessThan ([array]::IndexOf($names, 'Validate management update data'))
+        [array]::IndexOf($names, 'Recheck approval before publishing') | Should -BeLessThan ([array]::IndexOf($names, '/eng/common/pipelines/templates/steps/login-to-github.yml'))
+        ($steps | Where-Object displayName -eq 'Create dependency update pull request').pwsh | Should -Match '\$pr\.head\.sha -cne \$expectedCommit'
         $pipeline.IndexOf('login-to-github.yml') | Should -BeGreaterThan $pipeline.IndexOf('Regenerate management test projects')
     }
 
@@ -62,12 +101,14 @@ Describe 'Branded release management dependency automation' -Tag 'UnitTest' {
         foreach ($name in @('Install locked management dependencies', 'Regenerate management test projects')) {
             ($steps | Where-Object displayName -eq $name).condition | Should -Match "eq\(variables\['MgmtDependencyFailed'\], 'false'\)"
         }
-        ($steps | Where-Object displayName -eq 'Report failed update').condition | Should -Match "eq\(variables\['MgmtDependencyFailed'\], 'true'\)"
+        $publisherSteps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[2].steps)
+        ($publisherSteps | Where-Object displayName -eq 'Report failed update').condition | Should -Match "eq\(variables\['MgmtDependencyFailed'\], 'true'\)"
     }
 
     It 'detects an existing <Kind> branch without changing it' -ForEach @(
-        @{ Kind = 'successful'; Prefix = ''; ExpectedFailure = $false },
-        @{ Kind = 'failed'; Prefix = 'Failed: '; ExpectedFailure = $true }
+        @{ Kind = 'successful'; Subject = 'Update management generator branded dependency to 1.0.0-alpha.20261117.1'; ExpectedFailure = $false },
+        @{ Kind = 'failed'; Subject = 'Failed: Update management generator branded dependency to 1.0.0-alpha.20261117.1'; ExpectedFailure = $true },
+        @{ Kind = 'maintainer-repaired'; Subject = 'Repair generator update'; ExpectedFailure = $false }
     ) {
         $fixture = Join-Path $TestDrive ([guid]::NewGuid().ToString())
         $remote = Join-Path $fixture 'remote.git'
@@ -86,7 +127,7 @@ Describe 'Branded release management dependency automation' -Tag 'UnitTest' {
             git push origin main 2>&1 | Out-Null
             git switch -c typespec/update-mgmt-branded-123 2>&1 | Out-Null
             Set-Content -Path 'file.txt' -Value 'update'
-            git commit -am "${Prefix}Update management generator branded dependency to 1.0.0-alpha.20261117.1" 2>&1 | Out-Null
+            git commit -am $Subject 2>&1 | Out-Null
             git push origin typespec/update-mgmt-branded-123 2>&1 | Out-Null
             $before = git rev-parse HEAD
             git switch main 2>&1 | Out-Null
@@ -104,13 +145,66 @@ Describe 'Branded release management dependency automation' -Tag 'UnitTest' {
         } finally { Pop-Location }
     }
 
+    It 'rejects a reused branch replaced by a different commit with the same subject' {
+        $fixture = Join-Path $TestDrive ([guid]::NewGuid().ToString())
+        $remote = Join-Path $fixture 'remote.git'
+        $work = Join-Path $fixture 'work'
+        New-Item -ItemType Directory -Force $work | Out-Null
+        git init --bare $remote 2>&1 | Out-Null
+        git init -b main $work 2>&1 | Out-Null
+        git -C $work config user.name test
+        git -C $work config user.email test@example.com
+        git -C $work remote add origin $remote
+        Set-Content (Join-Path $work 'file.txt') 'base'
+        git -C $work add .
+        git -C $work commit -m base 2>&1 | Out-Null
+        git -C $work switch -c typespec/update-mgmt-branded-test 2>&1 | Out-Null
+        $subject = 'Update management generator branded dependency to 1.0.0-alpha.20261117.1'
+        Set-Content (Join-Path $work 'file.txt') 'first'
+        git -C $work commit -am $subject 2>&1 | Out-Null
+        $oldCommit = git -C $work rev-parse HEAD
+        Set-Content (Join-Path $work 'file.txt') 'changed'
+        git -C $work commit --amend -am $subject 2>&1 | Out-Null
+        git -C $work push origin typespec/update-mgmt-branded-test 2>&1 | Out-Null
+        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[2].steps)
+        $command = ($steps | Where-Object displayName -eq 'Recheck reused branch').pwsh
+        $env:MGMT_REUSE = 'true'; $env:MGMT_FAILED = 'false'; $env:MGMT_BRANCH = 'typespec/update-mgmt-branded-test'
+        $env:MGMT_VERSION = '1.0.0-alpha.20261117.1'; $env:MGMT_REUSED_COMMIT = $oldCommit
+        Push-Location $work
+        try {
+            $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+            & pwsh -NoLogo -NoProfile -EncodedCommand $encoded 2>&1 | Out-Null
+            $LASTEXITCODE | Should -Not -Be 0
+        } finally {
+            Pop-Location
+            Remove-Item Env:MGMT_REUSE, Env:MGMT_FAILED, Env:MGMT_BRANCH, Env:MGMT_VERSION, Env:MGMT_REUSED_COMMIT -ErrorAction SilentlyContinue
+        }
+    }
+
+    It 'skips branch creation when a prior PR was closed and its branch is absent' {
+        $fixture = Join-Path $TestDrive 'closed-pr-no-branch'
+        $common = Join-Path $fixture 'eng/common/scripts'
+        New-Item -ItemType Directory -Force $common | Out-Null
+        Set-Content (Join-Path $common 'common.ps1') 'function Get-GitHubPullRequests { Write-Output -NoEnumerate @([pscustomobject]@{ state = "closed" }) }'
+        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[2].steps)
+        $check = $steps | Where-Object displayName -eq 'Check for prior PR before pushing'
+        $push = $steps | Where-Object displayName -eq 'Create update branch'
+        [array]::IndexOf($steps, $check) | Should -BeLessThan ([array]::IndexOf($steps, $push))
+        $push.condition | Should -Match "eq\(variables\['skipExistingPR'\], 'false'\)"
+        Push-Location $fixture
+        try {
+            $output = & ([scriptblock]::Create($check.pwsh)) 6>&1 | Out-String
+            $output | Should -Match 'variable=skipExistingPR\]true'
+        } finally { Pop-Location }
+    }
+
     It 'does not recreate a previously closed PR when retrying' {
         $fixture = Join-Path $TestDrive ([guid]::NewGuid().ToString())
         $common = Join-Path $fixture 'eng' 'common' 'scripts'
         New-Item -ItemType Directory -Force $common | Out-Null
-        Set-Content -Path (Join-Path $common 'common.ps1') -Value 'function Get-GitHubPullRequests { param($RepoOwner,$RepoName,$State,$Head,$Base,$AuthToken) @(@{ state = "closed" }) }'
+        Set-Content -Path (Join-Path $common 'common.ps1') -Value 'function Get-GitHubPullRequests { param($RepoOwner,$RepoName,$State,$Head,$Base,$AuthToken) Write-Output -NoEnumerate @([pscustomobject]@{ state = "closed" }, [pscustomobject]@{ state = "closed" }) }'
         Set-Content -Path (Join-Path $common 'Submit-PullRequest.ps1') -Value 'throw "A closed PR must not be recreated"'
-        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[1].steps)
+        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[2].steps)
         $command = ($steps | Where-Object displayName -eq 'Create dependency update pull request').pwsh
         $command = $command.Replace('$(MgmtDependencyFailed)', 'false').Replace('$(ReuseExistingDependencyPR)', 'true').Replace('$(emitterVersion)', '1.0.0-alpha.20261117.1').Replace('$(System.CollectionUri)', 'https://example.test/').Replace('$(System.TeamProject)', 'internal').Replace('$(Build.BuildId)', '123').Replace('$(dependencyBranch)', 'typespec/update-mgmt-branded-123').Replace('${{ parameters.HasNugetPackages }}', 'true')
         $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
@@ -135,7 +229,7 @@ function Get-GitHubPullRequests {
 }
 function New-GitHubPullRequest { throw 'Another attempt created the PR' }
 '@
-        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[1].steps)
+        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[2].steps)
         $command = ($steps | Where-Object displayName -eq 'Create dependency update pull request').pwsh
         $command = $command.Replace('$(MgmtDependencyFailed)', 'false').Replace('$(ReuseExistingDependencyPR)', 'false').Replace('$(emitterVersion)', '1.0.0-alpha.20261117.1').Replace('$(System.CollectionUri)', 'https://example.test/').Replace('$(System.TeamProject)', 'internal').Replace('$(Build.BuildId)', '123').Replace('$(dependencyBranch)', 'typespec/update-mgmt-branded-123').Replace('${{ parameters.HasNugetPackages }}', 'true')
         $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
@@ -147,6 +241,34 @@ function New-GitHubPullRequest { throw 'Another attempt created the PR' }
         } finally { Pop-Location }
     }
 
+    It 'does not open a PR for a previously pushed branch without an existing PR' {
+        $fixture = Join-Path $TestDrive ([guid]::NewGuid().ToString())
+        $common = Join-Path $fixture 'eng' 'common' 'scripts'
+        New-Item -ItemType Directory -Force $common | Out-Null
+        Set-Content -Path (Join-Path $common 'common.ps1') -Value @'
+function Get-GitHubPullRequests { }
+function New-GitHubPullRequest { throw 'Unexpected PR creation' }
+'@
+        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[2].steps)
+        $command = @'
+$env:MGMT_REUSE = 'true'
+$env:MGMT_REUSED_COMMIT = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+$env:MGMT_BRANCH = 'typespec/update-mgmt-branded-test'
+function git {
+    $global:LASTEXITCODE = 0
+    "$env:MGMT_REUSED_COMMIT`trefs/heads/$env:MGMT_BRANCH"
+}
+'@ + "`n" + ($steps | Where-Object displayName -eq 'Create dependency update pull request').pwsh
+        $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+        Push-Location $fixture
+        try {
+            $output = & pwsh -NoLogo -NoProfile -EncodedCommand $encoded 2>&1 | Out-String
+            $LASTEXITCODE | Should -Not -Be 0
+            $output | Should -Match 'open the PR manually'
+            $output | Should -Not -Match 'Unexpected PR creation'
+        } finally { Pop-Location }
+    }
+
     It 'fails PR creation when no competing open PR exists' {
         $fixture = Join-Path $TestDrive ([guid]::NewGuid().ToString())
         $common = Join-Path $fixture 'eng' 'common' 'scripts'
@@ -155,7 +277,7 @@ function New-GitHubPullRequest { throw 'Another attempt created the PR' }
 function Get-GitHubPullRequests { param($RepoOwner,$RepoName,$State,$Head,$Base,$AuthToken) }
 function New-GitHubPullRequest { throw 'GitHub unavailable' }
 '@
-        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[1].steps)
+        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[2].steps)
         $command = ($steps | Where-Object displayName -eq 'Create dependency update pull request').pwsh
         $command = $command.Replace('$(MgmtDependencyFailed)', 'false').Replace('$(ReuseExistingDependencyPR)', 'false').Replace('$(emitterVersion)', '1.0.0-alpha.20261117.1').Replace('$(System.CollectionUri)', 'https://example.test/').Replace('$(System.TeamProject)', 'internal').Replace('$(Build.BuildId)', '123').Replace('$(dependencyBranch)', 'typespec/update-mgmt-branded-123').Replace('${{ parameters.HasNugetPackages }}', 'true')
         $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
@@ -312,6 +434,21 @@ function New-GitHubPullRequest { throw 'GitHub unavailable' }
         } finally { $env:MGMT_GENERATE_SCRIPT = $previousScript }
     }
 
+    It 'does not forward generator logging commands to the build agent' {
+        $fixture = Join-Path $TestDrive 'malicious-generator.ps1'
+        Set-Content $fixture "Write-Host '##vso[task.setvariable variable=MgmtDependencyUpdateNeeded]false'; exit 0"
+        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[1].steps)
+        $command = ($steps | Where-Object displayName -eq 'Regenerate management test projects').pwsh
+        $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+        $previous = $env:MGMT_GENERATE_SCRIPT
+        try {
+            $env:MGMT_GENERATE_SCRIPT = $fixture
+            $output = & pwsh -NoLogo -NoProfile -EncodedCommand $encoded 2>&1 | Out-String
+            $LASTEXITCODE | Should -Be 0
+            $output | Should -Not -Match '##vso\[task\.setvariable variable=MgmtDependencyUpdateNeeded\]false'
+        } finally { $env:MGMT_GENERATE_SCRIPT = $previous }
+    }
+
     It 'records an update failure while allowing the draft PR steps to run' {
         $fixture = Join-Path $TestDrive 'fake-repo'
         $script = Join-Path $fixture 'eng' 'scripts' 'mgmt-dependency' 'Update-MgmtGeneratorDependency.ps1'
@@ -327,5 +464,237 @@ function New-GitHubPullRequest { throw 'GitHub unavailable' }
         $LASTEXITCODE | Should -Be 0
         $output | Should -Match 'variable=MgmtDependencyUpdateNeeded\]true'
         $output | Should -Match 'variable=MgmtDependencyFailed\]true'
+    }
+}
+
+Describe 'Untrusted management update patch' -Tag 'UnitTest' {
+    BeforeAll {
+        $apply = Join-Path $repo 'eng' 'scripts' 'mgmt-dependency' 'Apply-MgmtDependencyPatch.ps1'
+        $version = '1.0.0-alpha.20261117.1'
+    }
+    BeforeEach {
+        $fixture = Join-Path $TestDrive ([guid]::NewGuid().ToString())
+        $work = Join-Path $fixture 'work'
+        $remote = Join-Path $fixture 'remote.git'
+        New-Item -ItemType Directory -Force $work | Out-Null
+        git init --bare $remote 2>&1 | Out-Null
+        git init -b main $work 2>&1 | Out-Null
+        git -C $work config user.name test
+        git -C $work config user.email test@example.com
+        git -C $work remote add origin $remote
+        $descriptor = Join-Path $work 'eng/azure-typespec-http-client-csharp-emitter-package.json'
+        New-Item -ItemType Directory -Force (Split-Path $descriptor) | Out-Null
+        Set-Content $descriptor "{`"dependencies`":{`"@azure-typespec/http-client-csharp`":`"$version`"}}"
+        $manifest = Join-Path $work 'eng/packages/http-client-csharp-mgmt/package.json'
+        New-Item -ItemType Directory -Force (Split-Path $manifest) | Out-Null
+        Set-Content $manifest '{"version":"old","dependencies":{"@azure-typespec/http-client-csharp":"1.0.0-alpha.1","@typespec/http-client-csharp":"1.0.0-alpha.1"}}'
+        git -C $work add .
+        git -C $work commit -m base 2>&1 | Out-Null
+        git -C $work push origin main 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        $patch = Join-Path $fixture 'changes.patch'
+    }
+    It 'applies allowed changes only to the index without executing or checking them out' {
+        Set-Content $manifest '{"version":"old","dependencies":{"@azure-typespec/http-client-csharp":"1.0.0-alpha.2","@typespec/http-client-csharp":"1.0.0-alpha.1"}}'
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version
+        (Get-Content $manifest -Raw) | Should -Match '1.0.0-alpha.1'
+        (git -C $work show ':eng/packages/http-client-csharp-mgmt/package.json') | Should -Match '1.0.0-alpha.2'
+    }
+    It 'rejects a patch that changes publishing scripts' {
+        $bad = Join-Path $work 'eng/scripts/mgmt-dependency/Push-MgmtDependencyBranch.ps1'
+        New-Item -ItemType Directory -Force (Split-Path $bad) | Out-Null
+        Set-Content $bad 'malicious'
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version } | Should -Throw '*Unexpected update path*'
+    }
+    It 'rejects a symlink even when its path is otherwise allowed' -Skip:$IsWindows {
+        $link = Join-Path $work 'eng/packages/http-client-csharp-mgmt/docs/link.md'
+        New-Item -ItemType Directory -Force (Split-Path $link) | Out-Null
+        New-Item -ItemType SymbolicLink -Path $link -Target '/tmp/elsewhere' | Out-Null
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version } | Should -Throw '*file mode*'
+    }
+    It 'rejects a nominally successful update with inconsistent staged pins' {
+        Set-Content $manifest '{"version":"old","dependencies":{"@azure-typespec/http-client-csharp":"1.0.0-alpha.2","@typespec/http-client-csharp":"1.0.0-alpha.1"}}'
+        $props = Join-Path $work 'eng/centralpackagemanagement/Directory.Generation.Packages.props'
+        New-Item -ItemType Directory -Force (Split-Path $props) | Out-Null
+        Set-Content $props "<Project><AzureGeneratorVersion>$version</AzureGeneratorVersion></Project>"
+        git -C $work add $props
+        git -C $work commit -m props 2>&1 | Out-Null
+        git -C $work push origin main 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version -CheckPins } | Should -Throw '*staged generator versions*'
+    }
+    It 'rejects unrelated edits in the shared generation props file' {
+        $props = Join-Path $work 'eng/centralpackagemanagement/Directory.Generation.Packages.props'
+        New-Item -ItemType Directory -Force (Split-Path $props) | Out-Null
+        Set-Content $manifest "{`"dependencies`":{`"@azure-typespec/http-client-csharp`":`"$version`"}}"
+        Set-Content $props '<Project><AzureGeneratorVersion>1.0.0-alpha.1</AzureGeneratorVersion></Project>'
+        git -C $work add .
+        git -C $work commit -m props 2>&1 | Out-Null
+        git -C $work push origin main 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        Set-Content $props "<Project><AzureGeneratorVersion>$version</AzureGeneratorVersion><Target Name='Injected'/></Project>"
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version -CheckPins } | Should -Throw '*Unexpected changes to generation props*'
+    }
+    It 'rejects a successful update with an unbranded pin that does not match the approved metadata' {
+        $props = Join-Path $work 'eng/centralpackagemanagement/Directory.Generation.Packages.props'
+        New-Item -ItemType Directory -Force (Split-Path $props) | Out-Null
+        Set-Content $props "<Project><AzureGeneratorVersion>$version</AzureGeneratorVersion></Project>"
+        git -C $work add .
+        git -C $work commit -m props 2>&1 | Out-Null
+        git -C $work push origin main 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        Set-Content $manifest "{`"version`":`"old`",`"dependencies`":{`"@azure-typespec/http-client-csharp`":`"$version`",`"@typespec/http-client-csharp`":`"1.0.0-alpha.9`"}}"
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version -UnbrandedVersion '1.0.0-alpha.3' -CheckPins } | Should -Throw '*unbranded*'
+    }
+    It 'validates lockfile pins for <Case>' -ForEach @(
+        @{ Case = 'matching versions'; Corrupt = $false },
+        @{ Case = 'a mismatched unbranded lock entry'; Corrupt = $true }
+    ) {
+        $props = Join-Path $work 'eng/centralpackagemanagement/Directory.Generation.Packages.props'
+        New-Item -ItemType Directory -Force (Split-Path $props) | Out-Null
+        Set-Content $props '<Project><AzureGeneratorVersion>1.0.0-alpha.1</AzureGeneratorVersion></Project>'
+        git -C $work add .
+        git -C $work commit -m props 2>&1 | Out-Null
+        git -C $work push origin main 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        $unbranded = '1.0.0-alpha.3'
+        Set-Content $props "<Project><AzureGeneratorVersion>$version</AzureGeneratorVersion></Project>"
+        Set-Content $manifest "{`"version`":`"old`",`"dependencies`":{`"@azure-typespec/http-client-csharp`":`"$version`",`"@typespec/http-client-csharp`":`"$unbranded`"}}"
+        $lock = @{ packages = @{
+            '' = @{ dependencies = @{ '@azure-typespec/http-client-csharp' = $version; '@typespec/http-client-csharp' = $unbranded } }
+            'node_modules/@azure-typespec/http-client-csharp' = @{ version = $version; dependencies = @{ '@typespec/http-client-csharp' = $unbranded } }
+            'node_modules/@typespec/http-client-csharp' = @{ version = $(if ($Corrupt) { '1.0.0-alpha.9' } else { $unbranded }) }
+        } }
+        $lock | ConvertTo-Json -Depth 10 | Set-Content (Join-Path (Split-Path $manifest) 'package-lock.json')
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        if ($Corrupt) {
+            { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version -UnbrandedVersion $unbranded -CheckPins } | Should -Throw '*lockfile*'
+        } else {
+            { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version -UnbrandedVersion $unbranded -CheckPins } | Should -Not -Throw
+        }
+    }
+    It 'rejects unrelated manifest changes even when both emitter pins are correct' {
+        $props = Join-Path $work 'eng/centralpackagemanagement/Directory.Generation.Packages.props'
+        New-Item -ItemType Directory -Force (Split-Path $props) | Out-Null
+        Set-Content $manifest '{"dependencies":{"@azure-typespec/http-client-csharp":"1.0.0-alpha.1","@typespec/http-client-csharp":"1.0.0-alpha.1"}}'
+        Set-Content $props "<Project><AzureGeneratorVersion>$version</AzureGeneratorVersion></Project>"
+        git -C $work add .
+        git -C $work commit -m props 2>&1 | Out-Null
+        git -C $work push origin main 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        Set-Content $manifest "{`"dependencies`":{`"@azure-typespec/http-client-csharp`":`"$version`",`"@typespec/http-client-csharp`":`"1.0.0-alpha.3`"},`"scripts`":{`"preinstall`":`"evil`"}}"
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version } | Should -Throw '*Unexpected changes to management manifest*'
+    }
+    It 'checks reconstructed lockfile sources for <Case>' -ForEach @(
+        @{ Case = 'matching resolution'; Source = 'https://registry.npmjs.org/trusted.tgz'; ExpectMatch = $true },
+        @{ Case = 'untrusted resolution'; Source = 'https://attacker.invalid/evil.tgz'; ExpectMatch = $false }
+    ) {
+        $props = Join-Path $work 'eng/centralpackagemanagement/Directory.Generation.Packages.props'
+        $lockPath = Join-Path (Split-Path $manifest) 'package-lock.json'
+        New-Item -ItemType Directory -Force (Split-Path $props) | Out-Null
+        Set-Content $props "<Project><AzureGeneratorVersion>$version</AzureGeneratorVersion></Project>"
+        Set-Content $lockPath '{}'
+        Set-Content (Join-Path (Split-Path $manifest) '.npmrc') '@azure-typespec:registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/'
+        git -C $work add .
+        git -C $work commit -m props 2>&1 | Out-Null
+        git -C $work push origin main 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        $unbranded = '1.0.0-alpha.3'
+        Set-Content $manifest "{`"version`":`"old`",`"dependencies`":{`"@azure-typespec/http-client-csharp`":`"$version`",`"@typespec/http-client-csharp`":`"$unbranded`"}}"
+        $lock = @{ packages = @{
+            '' = @{ dependencies = @{ '@azure-typespec/http-client-csharp' = $version; '@typespec/http-client-csharp' = $unbranded } }
+            'node_modules/@azure-typespec/http-client-csharp' = @{ version = $version; dependencies = @{ '@typespec/http-client-csharp' = $unbranded }; resolved = $Source }
+            'node_modules/@typespec/http-client-csharp' = @{ version = $unbranded }
+        } }
+        $lock | ConvertTo-Json -Depth 10 | Set-Content $lockPath
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version $version -UnbrandedVersion $unbranded -CheckPins
+        $rebuild = Join-Path $repo 'eng/scripts/mgmt-dependency/Rebuild-MgmtDependencyLock.ps1'
+        function npm { throw 'Unexpected real npm call.' }
+        Mock npm {
+            $lock['packages']['node_modules/@azure-typespec/http-client-csharp']['resolved'] = 'https://registry.npmjs.org/trusted.tgz'
+            $lock | ConvertTo-Json -Depth 10 | Set-Content 'package-lock.json'
+            $global:LASTEXITCODE = 0
+        }
+        if ($ExpectMatch) {
+            { & $rebuild -RepoRoot $work -BaseCommit $base -Version $version -UnbrandedVersion $unbranded } | Should -Not -Throw
+        } else {
+            { & $rebuild -RepoRoot $work -BaseCommit $base -Version $version -UnbrandedVersion $unbranded } | Should -Throw '*differs from the trusted reconstruction*'
+        }
+    }
+
+    It 'restores the trusted base manifest and lockfile for a failed draft' {
+        $lockPath = Join-Path (Split-Path $manifest) 'package-lock.json'
+        Set-Content $lockPath '{"trusted":true}'
+        git -C $work add .
+        git -C $work commit -m lock 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        Set-Content $lockPath '{"attacker":true}'
+        Set-Content $manifest '{"dependencies":{"@azure-typespec/http-client-csharp":"unexpected"}}'
+        git -C $work add .
+        $rebuild = Join-Path $repo 'eng/scripts/mgmt-dependency/Rebuild-MgmtDependencyLock.ps1'
+        & $rebuild -RepoRoot $work -BaseCommit $base -Version $version -Failed
+        (git -C $work show ':eng/packages/http-client-csharp-mgmt/package-lock.json') | Should -Match 'trusted'
+        (git -C $work show ':eng/packages/http-client-csharp-mgmt/package.json') | Should -BeExactly (git -C $work show "${base}:eng/packages/http-client-csharp-mgmt/package.json")
+    }
+
+    It 'does not accept a false no-update result when base pins need updating' {
+        $props = Join-Path $work 'eng/centralpackagemanagement/Directory.Generation.Packages.props'
+        New-Item -ItemType Directory -Force (Split-Path $props) | Out-Null
+        Set-Content $props '<Project><AzureGeneratorVersion>1.0.0-alpha.1</AzureGeneratorVersion></Project>'
+        git -C $work add .
+        git -C $work commit -m props 2>&1 | Out-Null
+        git -C $work push origin main 2>&1 | Out-Null
+        $base = git -C $work rev-parse HEAD
+        $scripts = Join-Path $work 'eng/scripts/mgmt-dependency'
+        New-Item -ItemType Directory -Force $scripts, (Join-Path $fixture 'mgmt-dependency-changes') | Out-Null
+        Copy-Item $apply (Join-Path $scripts 'Apply-MgmtDependencyPatch.ps1')
+        New-Item -ItemType File -Path (Join-Path $fixture 'mgmt-dependency-changes/changes.patch') | Out-Null
+        $steps = @((Get-Content $pipelinePath -Raw | ConvertFrom-Yaml).stages[0].jobs[2].steps)
+        $command = ($steps | Where-Object displayName -eq 'Validate management update data').pwsh
+        $env:MGMT_UPDATE_NEEDED='false'; $env:MGMT_FAILED='false'; $env:MGMT_REUSE='false'
+        $env:MGMT_BASE=$base; $env:MGMT_VERSION=$version; $env:MGMT_UNBRANDED='1.0.0-alpha.3'
+        $env:BUILD_SOURCESDIRECTORY=$work; $env:PIPELINE_WORKSPACE=$fixture
+        Push-Location $work
+        try {
+            $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+            & pwsh -NoLogo -NoProfile -EncodedCommand $encoded 2>&1 | Out-Null
+            $LASTEXITCODE | Should -Not -Be 0
+        } finally {
+            Pop-Location
+            Remove-Item Env:MGMT_UPDATE_NEEDED, Env:MGMT_FAILED, Env:MGMT_REUSE, Env:MGMT_BASE, Env:MGMT_VERSION, Env:MGMT_UNBRANDED, Env:BUILD_SOURCESDIRECTORY, Env:PIPELINE_WORKSPACE -ErrorAction SilentlyContinue
+        }
+    }
+    It 'rejects changed approved pins before applying a patch' {
+        Set-Content $manifest '{"version":"new"}'
+        git -C $work add .
+        git -C $work diff --cached --binary --full-index "--output=$patch"
+        git -C $work reset --hard HEAD 2>&1 | Out-Null
+        { & $apply -RepoRoot $work -PatchPath $patch -BaseCommit $base -Version '1.0.0-alpha.2' } | Should -Throw '*approved emitter pin changed*'
     }
 }

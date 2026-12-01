@@ -47,7 +47,9 @@ try {
     [System.IO.File]::WriteAllText($propsPath, $updatedProps, [System.Text.UTF8Encoding]::new($false))
     # Set this before install so a failed update can still be surfaced for manual repair.
     Write-Host '##vso[task.setvariable variable=MgmtDependencyUpdateNeeded]true'
-    npm install
+    # Dependency lifecycle scripts are untrusted: do not forward agent logging
+    # commands from their output to the pipeline worker.
+    npm install *>&1 | ForEach-Object { Write-Host (([string]$_) -replace '(?i)##vso\[', '## vso[' -replace '##\[', '## [') }
     if ($LASTEXITCODE -ne 0) { throw 'npm install failed.' }
 } finally {
     Pop-Location

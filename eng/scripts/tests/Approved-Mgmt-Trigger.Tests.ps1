@@ -23,16 +23,23 @@ Describe 'Approved management dependency trigger' -Tag 'UnitTest' {
         $template | Should -Not -Match 'stages/update-mgmt-generator-dependency.yml'
     }
 
-    It 'forces the public registry even when a user config overrides the scope' {
+    It 'uses the authenticated mirror for scoped metadata even when a user config conflicts' {
         $stage = Get-Content (Join-Path $repo 'eng' 'pipelines' 'templates' 'stages' 'update-mgmt-generator-dependency.yml') -Raw | ConvertFrom-Yaml
-        $step = @($stage.stages[0].jobs[1].steps | Where-Object displayName -eq 'Retrieve exact approved npm package metadata')[0]
-        $step.pwsh | Should -Match '--@azure-typespec:registry=https://registry\.npmjs\.org'
+        $steps = @($stage.stages[0].jobs[1].steps)
+        $authIndex = [array]::FindIndex($steps, [Predicate[object]]{ param($s) $s.template -like '*create-authenticated-npmrc.yml' })
+        $metadataIndex = [array]::FindIndex($steps, [Predicate[object]]{ param($s) $s.displayName -eq 'Retrieve exact approved npm package metadata' })
+        $authIndex | Should -BeGreaterOrEqual 0
+        $metadataIndex | Should -BeGreaterThan $authIndex
+        $step = $steps[$metadataIndex]
+        $mirror = 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/'
+        $step.pwsh | Should -Match ([regex]::Escape("--@azure-typespec:registry=$mirror"))
+        $step.env.npm_config_userconfig | Should -Be '$(mgmtNpmrcPath)'
         $config = Join-Path $TestDrive 'conflicting-npmrc'
         '@azure-typespec:registry=http://127.0.0.1:9/' | Set-Content $config
         $npmExe = (Get-Command npm -CommandType Application | Select-Object -First 1).Source
-        $output = & $npmExe config get '@azure-typespec:registry' "--userconfig=$config" '--registry=https://registry.npmjs.org' '--@azure-typespec:registry=https://registry.npmjs.org'
+        $output = & $npmExe config get '@azure-typespec:registry' "--userconfig=$config" "--registry=$mirror" "--@azure-typespec:registry=$mirror"
         $LASTEXITCODE | Should -Be 0
-        $output.TrimEnd('/') | Should -BeExactly 'https://registry.npmjs.org'
+        $output.TrimEnd('/') | Should -BeExactly $mirror.TrimEnd('/')
     }
 
     It 'only removes the skip marker from branded regeneration' {
@@ -159,6 +166,34 @@ Describe 'Pipeline approval baseline' -Tag 'UnitTest' {
         Mock Invoke-RestMethod { return @{ value = @(@{ id = 1; sourceVersion = $source; reason = 'individualCI' }) } }
         { & $approvalScript } | Should -Throw '*only be retried by a manual run*'
     }
+    It 'retries a pin when the previous CI run is <Result>' -ForEach @(
+        @{ Result = 'failed'; Status = 'completed' },
+        @{ Result = 'canceled'; Status = 'completed' },
+        @{ Result = $null; Status = 'inProgress' }
+    ) {
+        $baseline = $source
+        '{"dependencies":{"@azure-typespec/http-client-csharp":"1.0.0-alpha.2"},"other":1}' | Set-Content $descriptor
+        git -C $fixture commit -am pin 2>&1 | Out-Null
+        $attempt = git -C $fixture rev-parse HEAD
+        '{"dependencies":{"@azure-typespec/http-client-csharp":"1.0.0-alpha.2"},"other":2}' | Set-Content $descriptor
+        git -C $fixture commit -am unrelated 2>&1 | Out-Null
+        $env:BUILD_SOURCEVERSION = git -C $fixture rev-parse HEAD
+        $env:BUILD_REASON = 'IndividualCI'
+        $env:SEED_BASELINE = 'False'
+        $gitBinary = (Get-Command git -CommandType Application | Select-Object -First 1).Source
+        Mock git {
+            if ($args[0] -eq 'fetch') { $global:LASTEXITCODE = 0 }
+            else { & $gitBinary @args }
+        }
+        Mock Invoke-RestMethod {
+            $success = @{ id = 1; reason = 'manual'; status = 'completed'; result = 'succeeded'; sourceVersion = $baseline }
+            if ($Uri -match 'resultFilter=succeeded' -and $Uri -match 'statusFilter=completed') { return @{ value = @($success) } }
+            return @{ value = @(@{ id = 9; reason = 'individualCI'; status = $Status; result = $Result; sourceVersion = $attempt }, $success) }
+        }
+        $output = & $approvalScript 6>&1 | Out-String
+        $output | Should -Match 'variable=pinChanged;isOutput=true\]True'
+    }
+
     It 'compares with the previous CI run across multiple commits' {
         $baseline = $source
         '{"dependencies":{"@azure-typespec/http-client-csharp":"1.0.0-alpha.2"},"other":1}' | Set-Content $descriptor
