@@ -292,7 +292,6 @@ namespace Azure.ResourceManager.ApiManagement
     [ModelReaderWriterBuildable(typeof(OAuth2AuthenticationSettingsContract))]
     [ModelReaderWriterBuildable(typeof(OpenIdAuthenticationSettingsContract))]
     [ModelReaderWriterBuildable(typeof(OperationResultLogItemContract))]
-    [ModelReaderWriterBuildable(typeof(OperationStatusResult))]
     [ModelReaderWriterBuildable(typeof(OutboundEnvironmentEndpoint))]
     [ModelReaderWriterBuildable(typeof(OutboundEnvironmentEndpointList))]
     [ModelReaderWriterBuildable(typeof(ParameterContract))]
