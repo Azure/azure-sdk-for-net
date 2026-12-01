@@ -42,15 +42,15 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
 
         private ClientDiagnostics ReservationsClientDiagnostics => _reservationsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PureStorageBlock.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Reservations ReservationsRestClient => _reservationsRestClient ??= new Reservations(ReservationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("PureStorage.Block/reservations", out string apiVersion) ? apiVersion : "2026-05-01-preview");
+        private Reservations ReservationsRestClient => _reservationsRestClient ??= new Reservations(ReservationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("PureStorage.Block/reservations", out string apiVersion) ? apiVersion : "2026-10-01");
 
         private ClientDiagnostics StoragePoolsClientDiagnostics => _storagePoolsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PureStorageBlock.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private StoragePools StoragePoolsRestClient => _storagePoolsRestClient ??= new StoragePools(StoragePoolsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("PureStorage.Block/storagePools", out string apiVersion0) ? apiVersion0 : "2026-05-01-preview");
+        private StoragePools StoragePoolsRestClient => _storagePoolsRestClient ??= new StoragePools(StoragePoolsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("PureStorage.Block/storagePools", out string apiVersion0) ? apiVersion0 : "2026-10-01");
 
         private ClientDiagnostics SaaSOperationGroupClientDiagnostics => _saaSOperationGroupClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.PureStorageBlock.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private SaaSOperationGroup SaaSOperationGroupRestClient => _saaSOperationGroupRestClient ??= new SaaSOperationGroup(SaaSOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-05-01-preview");
+        private SaaSOperationGroup SaaSOperationGroupRestClient => _saaSOperationGroupRestClient ??= new SaaSOperationGroup(SaaSOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-10-01");
 
         /// <summary>
         /// List reservations by Azure subscription ID
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>

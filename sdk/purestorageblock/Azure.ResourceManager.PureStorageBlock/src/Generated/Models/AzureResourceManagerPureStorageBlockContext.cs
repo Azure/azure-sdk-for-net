@@ -114,6 +114,7 @@ namespace Azure.ResourceManager.PureStorageBlock
     [ModelReaderWriterBuildable(typeof(VolumeGroupProperties))]
     [ModelReaderWriterBuildable(typeof(VolumeGroupResource))]
     [ModelReaderWriterBuildable(typeof(VolumeGroupSnapshotData))]
+    [ModelReaderWriterBuildable(typeof(VolumeGroupSnapshotPostListResult))]
     [ModelReaderWriterBuildable(typeof(VolumeGroupSnapshotProperties))]
     [ModelReaderWriterBuildable(typeof(VolumeGroupSnapshotResource))]
     [ModelReaderWriterBuildable(typeof(VolumeGroupStatus))]

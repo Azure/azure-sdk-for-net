@@ -1143,6 +1143,18 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new PureStorageBlockVolumeGroupSnapshotListContent(filter, orderBy, top, skip, default);
         }
 
+        /// <summary> List result for volume group snapshots returned by the listSnapshots POST action. </summary>
+        /// <param name="value"> Array of volume group snapshots. </param>
+        /// <param name="count"> Number of snapshots in this response page. </param>
+        /// <param name="totalCount"> Total number of snapshots. </param>
+        /// <returns> A new <see cref="Models.VolumeGroupSnapshotPostListResult"/> instance for mocking. </returns>
+        public static VolumeGroupSnapshotPostListResult VolumeGroupSnapshotPostListResult(IEnumerable<VolumeGroupSnapshotData> value = default, int? count = default, int? totalCount = default)
+        {
+            value ??= new ChangeTrackingList<VolumeGroupSnapshotData>();
+
+            return new VolumeGroupSnapshotPostListResult((value ?? new ChangeTrackingList<VolumeGroupSnapshotData>()).ToList(), count, totalCount, default);
+        }
+
         /// <summary> Marketplace details. </summary>
         /// <param name="subscriptionId"> Marketplace subscription ID. </param>
         /// <param name="subscriptionStatus"> Marketplace subscription status. </param>

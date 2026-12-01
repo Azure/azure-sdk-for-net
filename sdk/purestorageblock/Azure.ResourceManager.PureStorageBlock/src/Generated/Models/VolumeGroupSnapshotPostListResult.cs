@@ -12,7 +12,8 @@ using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    internal partial class VolumeGroupSnapshotPostListResult
+    /// <summary> List result for volume group snapshots returned by the listSnapshots POST action. </summary>
+    public partial class VolumeGroupSnapshotPostListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
