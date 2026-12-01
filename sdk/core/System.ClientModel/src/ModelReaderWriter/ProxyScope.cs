@@ -49,7 +49,9 @@ internal readonly struct ProxyScope : IDisposable
         return new ProxyScope(frames);
     }
 
-    internal static ProxyScope EnterRead(ModelReaderWriterOptions options, ProxyEntry entry, object? model)
+    // Makes the model available through ProxiedModel without registering a write or a payload read that the
+    // re-entry guard checks; used for format queries and for reads that don't have the payload as BinaryData.
+    internal static ProxyScope Enter(ModelReaderWriterOptions options, ProxyEntry entry, object? model)
     {
         List<Frame> frames = t_frames ??= [];
         frames.Add(new Frame(options, entry, model, isWrite: false, data: default, hasData: false));

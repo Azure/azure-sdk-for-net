@@ -99,6 +99,15 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.IsNull(options.ProxiedModel);
         }
 
+        [Test]
+        public void NestedWrite_FormatQueryForSameModel_DoesNotThrow()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            options.Proxies.Add(new FormatQueryingProxy());
+
+            Assert.AreEqual("{\"format\":\"J\"}", ModelReaderWriter.Write(new PlainTextModel(), options).ToString());
+        }
+
         public enum NestedChildWrite
         {
             ModelReaderWriter,
@@ -275,6 +284,24 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             }
 
             public override BinaryData Write(ModelReaderWriterOptions options)
+                => throw new NotSupportedException();
+
+            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        }
+
+        /// <summary>
+        /// Resolves the model it is writing to query its format, which doesn't write the model again.
+        /// </summary>
+        private sealed class FormatQueryingProxy : ModelProxy<PlainTextModel>
+        {
+            public override BinaryData Write(ModelReaderWriterOptions options)
+            {
+                var model = (PlainTextModel)options.ProxiedModel!;
+                string format = options.ResolveProxy((IPersistableModel<PlainTextModel>)model).GetFormatFromOptions(options);
+                return BinaryData.FromString($"{{\"format\":\"{format}\"}}");
+            }
+
+            public override PlainTextModel Create(BinaryData data, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";

@@ -164,7 +164,7 @@ public class ModelReaderWriterOptions
         {
             if (entry.HasJsonModel && entry.CanHandleReader(reader, this))
             {
-                using ProxyScope scope = ProxyScope.EnterRead(this, entry, model);
+                using ProxyScope scope = ProxyScope.Enter(this, entry, model);
                 return ValidateResult(entry.Create(ref reader, this), modelType);
             }
         }

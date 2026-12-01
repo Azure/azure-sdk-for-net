@@ -123,6 +123,39 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.IsNull(options.ProxiedModel);
         }
 
+        [Test]
+        public void Proxy_ReimplementingPersistableInterface_IsCalledThroughTheInterface()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            options.Proxies.Add(new ReimplementingProxy());
+            var model = new PlainTextModel { Value = "hello" };
+
+            Assert.AreEqual("interface", ModelReaderWriter.Write(model, options).ToString());
+            Assert.AreEqual("interface", WriteBinaryContent(model, options).ToString());
+            Assert.AreEqual("interface", ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString("{}"), options)!.Value);
+        }
+
+        /// <summary>
+        /// A proxy that reimplements <see cref="IPersistableModel{T}"/>; serialization calls the interface methods.
+        /// </summary>
+        private sealed class ReimplementingProxy : ModelProxy<PlainTextModel>, IPersistableModel<PlainTextModel>
+        {
+            public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("class");
+
+            public override PlainTextModel Create(BinaryData data, ModelReaderWriterOptions options)
+                => new PlainTextModel { Value = "class" };
+
+            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+
+            BinaryData IPersistableModel<PlainTextModel>.Write(ModelReaderWriterOptions options)
+                => BinaryData.FromString("interface");
+
+            PlainTextModel IPersistableModel<PlainTextModel>.Create(BinaryData data, ModelReaderWriterOptions options)
+                => new PlainTextModel { Value = "interface" };
+
+            string IPersistableModel<PlainTextModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        }
+
         private sealed class PersistableWriteProxy : ModelProxy<PlainTextModel>
         {
             private readonly string _wireFormat;
