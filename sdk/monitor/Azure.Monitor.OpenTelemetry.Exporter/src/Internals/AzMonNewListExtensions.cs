@@ -24,7 +24,7 @@ internal static class AzMonNewListExtensions
 
             var queryString = tagObjects[SemanticSlot.UrlQuery]?.ToString() ?? string.Empty;
             // semantic convention says url.query attribute does not include ?, so we need to add it to construct a full URL.
-            if (queryString.Length > 0 && queryString[0] != '?'))
+            if (queryString.Length > 0 && queryString[0] != '?')
             {
                 queryString = "?" + queryString;
             }
