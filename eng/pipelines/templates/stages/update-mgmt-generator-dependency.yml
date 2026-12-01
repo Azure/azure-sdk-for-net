@@ -1,4 +1,7 @@
 parameters:
+  - name: SmokeTest
+    type: boolean
+    default: false
   - name: Pool
     type: object
   - name: InitializationSteps
@@ -13,7 +16,7 @@ parameters:
 stages:
   - stage: UpdateMgmtGeneratorDependency
     displayName: Update management generator dependency
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    condition: and(succeeded(), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), and(${{ parameters.SmokeTest }}, eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.SourceBranch'], 'refs/heads/feature/pr65022-updater-smoke'))))
     pool: ${{ parameters.Pool }}
     jobs:
       - job: ReadApproval
@@ -24,6 +27,14 @@ stages:
             fetchTags: false
           - pwsh: |
               $ErrorActionPreference = 'Stop'
+              if ($env:SMOKE_TEST -eq 'True') {
+                git fetch --no-tags --depth=1 origin refs/heads/main
+                if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch main for smoke validation.' }
+                $main = git rev-parse FETCH_HEAD
+                if ($LASTEXITCODE -ne 0) { throw 'Failed to identify main for smoke validation.' }
+                & ./eng/scripts/mgmt-dependency/Get-ApprovedEmitterChange.ps1 -RepoRoot $env:BUILD_SOURCESDIRECTORY -SourceVersion $main -PreviousVersion $main -ForceUpdate
+                return
+              }
               if ($env:SEED_BASELINE -eq 'True' -and $env:RETRY_APPROVED_VERSION -eq 'True') { throw 'A run cannot seed and retry at the same time.' }
               $project = [uri]::EscapeDataString($env:SYSTEM_TEAMPROJECT)
               $endpoint = "$($env:SYSTEM_COLLECTIONURI)$project/_apis/build/builds?definitions=$($env:SYSTEM_DEFINITIONID)&branchName=refs%2Fheads%2Fmain"
@@ -61,6 +72,7 @@ stages:
             workingDirectory: $(Build.SourcesDirectory)
             env:
               SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+              SMOKE_TEST: ${{ parameters.SmokeTest }}
               SEED_BASELINE: ${{ parameters.SeedBaseline }}
               RETRY_APPROVED_VERSION: ${{ parameters.RetryApprovedVersion }}
 
@@ -103,6 +115,9 @@ stages:
               if ($env:MGMT_BASE -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid update base.' }
               git fetch --no-tags --depth=1 origin $env:MGMT_BASE
               if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch the update base.' }
+              if ($env:SMOKE_TEST -eq 'True') {
+                Copy-Item ./eng/scripts/mgmt-dependency/Update-MgmtGeneratorDependency.ps1 (Join-Path $env:AGENT_TEMPDIRECTORY 'Smoke-Update-MgmtGeneratorDependency.ps1')
+              }
               git checkout --detach $env:MGMT_BASE
               if ($LASTEXITCODE -ne 0) { throw 'Failed to check out the update base.' }
               $approved = (Get-Content 'eng/azure-typespec-http-client-csharp-emitter-package.json' -Raw | ConvertFrom-Json -AsHashtable).dependencies['@azure-typespec/http-client-csharp']
@@ -110,6 +125,7 @@ stages:
             displayName: Check out trusted update base
             workingDirectory: $(Build.SourcesDirectory)
             env:
+              SMOKE_TEST: ${{ parameters.SmokeTest }}
               MGMT_BASE: $(baseCommit)
               MGMT_VERSION: $(emitterVersion)
 
@@ -137,6 +153,7 @@ stages:
               }
             name: existingBranch
             displayName: Detect previous update attempt
+            condition: and(succeeded(), not(${{ parameters.SmokeTest }}))
             workingDirectory: $(Build.SourcesDirectory)
 
           - ${{ parameters.InitializationSteps }}
@@ -167,7 +184,8 @@ stages:
           # The job is failed after a draft PR is created, if there are changes.
           - pwsh: |
               $PSNativeCommandUseErrorActionPreference = $false
-              & pwsh -NoLogo -NoProfile -File '$(Build.SourcesDirectory)/eng/scripts/mgmt-dependency/Update-MgmtGeneratorDependency.ps1' `
+              $script = if ($env:SMOKE_TEST -eq 'True') { Join-Path $env:AGENT_TEMPDIRECTORY 'Smoke-Update-MgmtGeneratorDependency.ps1' } else { './eng/scripts/mgmt-dependency/Update-MgmtGeneratorDependency.ps1' }
+              & pwsh -NoLogo -NoProfile -File $script `
                 -RepoRoot '$(Build.SourcesDirectory)' `
                 -PublishedPackageJson '$(Agent.TempDirectory)/approved-emitter.json' `
                 -Version '$(emitterVersion)'
@@ -179,6 +197,7 @@ stages:
             displayName: Update management dependencies
             condition: and(succeeded(), eq(variables['ReuseExistingDependencyPR'], 'false'))
             env:
+              SMOKE_TEST: ${{ parameters.SmokeTest }}
               npm_config_userconfig: $(mgmtNpmrcPath)
 
           - pwsh: |
@@ -451,115 +470,122 @@ stages:
               MGMT_VERSION: $(emitterVersion)
               MGMT_REUSE: $(ReuseExistingDependencyPR)
 
-          - template: /eng/common/pipelines/templates/steps/login-to-github.yml
-            parameters:
-              Condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'))
-              TokenOwners:
-                - Azure
-              TokenRequest:
-                repositories:
-                  - azure-sdk-for-net
-                permissions:
-                  contents: write
-                  pull_requests: write
+          - ${{ if parameters.SmokeTest }}:
+            - pwsh: |
+                Write-Host "Clean publisher validation completed (generation failed: $env:MGMT_FAILED). No GitHub signing or writes were performed."
+              displayName: Report updater smoke result
+              env:
+                MGMT_FAILED: $(MgmtDependencyFailed)
+          - ${{ else }}:
+            - template: /eng/common/pipelines/templates/steps/login-to-github.yml
+              parameters:
+                Condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'))
+                TokenOwners:
+                  - Azure
+                TokenRequest:
+                  repositories:
+                    - azure-sdk-for-net
+                  permissions:
+                    contents: write
+                    pull_requests: write
 
-          - pwsh: |
-              . ./eng/common/scripts/common.ps1
-              $existing = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State all -Head "Azure:$env:MGMT_BRANCH" -Base main -AuthToken $env:GH_TOKEN
-              if ($existing) {
-                Write-Host 'An update PR already exists or was closed; not recreating its branch.'
-                Write-Host '##vso[task.setvariable variable=skipExistingPR]true'
-              }
-            displayName: Check for prior PR before pushing
-            condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'false'))
-            workingDirectory: $(Build.SourcesDirectory)
-            env:
-              GH_TOKEN: $(GH_TOKEN)
-              MGMT_BRANCH: $(dependencyBranch)
-
-          - pwsh: |
-              & ./eng/scripts/mgmt-dependency/Push-MgmtDependencyBranch.ps1 `
-                -RepoRoot $env:BUILD_SOURCESDIRECTORY -Branch $env:MGMT_BRANCH `
-                -Version $env:MGMT_VERSION -GitUrl 'https://github.com/Azure/azure-sdk-for-net.git' `
-                -Failed:($env:MGMT_FAILED -eq 'true') -AuthToken $env:GH_TOKEN
-            displayName: Create update branch
-            condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'false'), eq(variables['skipExistingPR'], 'false'))
-            workingDirectory: $(Build.SourcesDirectory)
-            env:
-              GH_TOKEN: $(GH_TOKEN)
-              MGMT_BRANCH: $(dependencyBranch)
-              MGMT_VERSION: $(emitterVersion)
-              MGMT_FAILED: $(MgmtDependencyFailed)
-
-          - pwsh: |
-              $failed = $env:MGMT_FAILED -eq 'true'
-              $prefix = if ($failed) { 'Failed: ' } else { '' }
-              $title = "${prefix}Update management generator branded dependency to $env:MGMT_VERSION"
-              $run = "$env:SYSTEM_COLLECTIONURI$env:SYSTEM_TEAMPROJECT/_build/results?buildId=$env:BUILD_BUILDID"
-              $body = "Update the management generator to branded C# emitter $env:MGMT_VERSION and its matching unbranded emitter.`n`nPipeline run: $run"
-              if ($failed) { $body += "`n`nThis draft requires review of the run logs before it can be merged. If the branded version exceeds the approved emitter descriptor, wait for that descriptor update, update this branch from main, and rerun validation. If installation or regeneration failed, repair it and run full local management regeneration." }
-              $global:LASTEXITCODE = 0
-              . ./eng/common/scripts/common.ps1
-              $head = "Azure:$env:MGMT_BRANCH"
-              function Assert-PublishedCommit {
-                $ref = "refs/heads/$env:MGMT_BRANCH"
-                $remote = git ls-remote --exit-code origin $ref
-                if ($LASTEXITCODE -ne 0 -or $remote -cne "$expectedCommit`t$ref") { throw 'The update branch does not match the published commit.' }
-              }
-              if ($env:MGMT_PUSHED -eq 'true') {
-                $expectedCommit = git rev-parse HEAD
-                if ($LASTEXITCODE -ne 0 -or $expectedCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the published commit.' }
-                Assert-PublishedCommit
-              } elseif ($env:MGMT_REUSE -eq 'true') {
-                $expectedCommit = $env:MGMT_REUSED_COMMIT
-                if ($expectedCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the reused update commit.' }
-                Assert-PublishedCommit
-              }
-              $created = $false
-              $existing = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State all -Head $head -Base main -AuthToken $env:GH_TOKEN
-              $pr = $existing | Where-Object state -eq 'open' | Select-Object -First 1
-              if (-not $pr -and ($existing | Where-Object state -eq 'closed')) {
-                Write-Host 'The update PR was already closed; not creating another.'
-                return
-              }
-              if (-not $pr) {
-                if ($env:MGMT_REUSE -eq 'true') {
-                  throw 'The existing update branch has no PR. Verify its commit and open the PR manually; the branch was not changed.'
+            - pwsh: |
+                . ./eng/common/scripts/common.ps1
+                $existing = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State all -Head "Azure:$env:MGMT_BRANCH" -Base main -AuthToken $env:GH_TOKEN
+                if ($existing) {
+                  Write-Host 'An update PR already exists or was closed; not recreating its branch.'
+                  Write-Host '##vso[task.setvariable variable=skipExistingPR]true'
                 }
-                if ($env:MGMT_PUSHED -eq 'true') { Assert-PublishedCommit }
-                try {
-                  $pr = New-GitHubPullRequest -RepoOwner Azure -RepoName azure-sdk-for-net -Title $title -Head $head -Base main -Body $body -Maintainer_Can_Modify $true -Draft $failed -AuthToken $env:GH_TOKEN
-                  $created = $true
-                } catch {
-                  # A competing attempt can create the PR after our lookup. Only
-                  # suppress the failure if that exact branch now has an open PR.
-                  $creationError = $_
-                  $openPullRequests = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State open -Head $head -Base main -AuthToken $env:GH_TOKEN
-                  $pr = $openPullRequests | Select-Object -First 1
-                  if (-not $pr) { throw $creationError }
-                }
-              }
-              if (($env:MGMT_PUSHED -eq 'true' -or $env:MGMT_REUSE -eq 'true') -and $pr.head.sha -cne $expectedCommit) {
-                Write-Warning "PR $($pr.html_url) has head $($pr.head.sha); expected $expectedCommit."
-                if ($created -and $pr.number -is [ValueType] -and $pr.number -gt 0) {
-                  Close-GitHubPullRequest -ApiUrl "https://api.github.com/repos/Azure/azure-sdk-for-net/pulls/$($pr.number)" -AuthToken $env:GH_TOKEN | Out-Null
-                }
-                throw 'The update PR head does not match the published commit.'
-              }
-              Write-Host "Management dependency PR: $($pr.html_url)"
-              Write-Host "##vso[task.setvariable variable=Submitted.PullRequest.Number]$($pr.number)"
-            displayName: Create dependency update pull request
-            condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), or(eq(variables['HasChanges'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'true')))
-            workingDirectory: $(Build.SourcesDirectory)
-            env:
-              GH_TOKEN: $(GH_TOKEN)
-              MGMT_FAILED: $(MgmtDependencyFailed)
-              MGMT_VERSION: $(emitterVersion)
-              MGMT_BRANCH: $(dependencyBranch)
-              MGMT_REUSE: $(ReuseExistingDependencyPR)
-              MGMT_PUSHED: $(HasChanges)
-              MGMT_REUSED_COMMIT: $(reusedCommit)
+              displayName: Check for prior PR before pushing
+              condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'false'))
+              workingDirectory: $(Build.SourcesDirectory)
+              env:
+                GH_TOKEN: $(GH_TOKEN)
+                MGMT_BRANCH: $(dependencyBranch)
 
-          - pwsh: throw 'Management dependency update failed; see earlier logs and the draft PR if created.'
-            displayName: Report failed update
-            condition: and(succeeded(), eq(variables['MgmtDependencyFailed'], 'true'))
+            - pwsh: |
+                & ./eng/scripts/mgmt-dependency/Push-MgmtDependencyBranch.ps1 `
+                  -RepoRoot $env:BUILD_SOURCESDIRECTORY -Branch $env:MGMT_BRANCH `
+                  -Version $env:MGMT_VERSION -GitUrl 'https://github.com/Azure/azure-sdk-for-net.git' `
+                  -Failed:($env:MGMT_FAILED -eq 'true') -AuthToken $env:GH_TOKEN
+              displayName: Create update branch
+              condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'false'), eq(variables['skipExistingPR'], 'false'))
+              workingDirectory: $(Build.SourcesDirectory)
+              env:
+                GH_TOKEN: $(GH_TOKEN)
+                MGMT_BRANCH: $(dependencyBranch)
+                MGMT_VERSION: $(emitterVersion)
+                MGMT_FAILED: $(MgmtDependencyFailed)
+
+            - pwsh: |
+                $failed = $env:MGMT_FAILED -eq 'true'
+                $prefix = if ($failed) { 'Failed: ' } else { '' }
+                $title = "${prefix}Update management generator branded dependency to $env:MGMT_VERSION"
+                $run = "$env:SYSTEM_COLLECTIONURI$env:SYSTEM_TEAMPROJECT/_build/results?buildId=$env:BUILD_BUILDID"
+                $body = "Update the management generator to branded C# emitter $env:MGMT_VERSION and its matching unbranded emitter.`n`nPipeline run: $run"
+                if ($failed) { $body += "`n`nThis draft requires review of the run logs before it can be merged. If the branded version exceeds the approved emitter descriptor, wait for that descriptor update, update this branch from main, and rerun validation. If installation or regeneration failed, repair it and run full local management regeneration." }
+                $global:LASTEXITCODE = 0
+                . ./eng/common/scripts/common.ps1
+                $head = "Azure:$env:MGMT_BRANCH"
+                function Assert-PublishedCommit {
+                  $ref = "refs/heads/$env:MGMT_BRANCH"
+                  $remote = git ls-remote --exit-code origin $ref
+                  if ($LASTEXITCODE -ne 0 -or $remote -cne "$expectedCommit`t$ref") { throw 'The update branch does not match the published commit.' }
+                }
+                if ($env:MGMT_PUSHED -eq 'true') {
+                  $expectedCommit = git rev-parse HEAD
+                  if ($LASTEXITCODE -ne 0 -or $expectedCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the published commit.' }
+                  Assert-PublishedCommit
+                } elseif ($env:MGMT_REUSE -eq 'true') {
+                  $expectedCommit = $env:MGMT_REUSED_COMMIT
+                  if ($expectedCommit -cnotmatch '^[0-9a-f]{40}$') { throw 'Failed to identify the reused update commit.' }
+                  Assert-PublishedCommit
+                }
+                $created = $false
+                $existing = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State all -Head $head -Base main -AuthToken $env:GH_TOKEN
+                $pr = $existing | Where-Object state -eq 'open' | Select-Object -First 1
+                if (-not $pr -and ($existing | Where-Object state -eq 'closed')) {
+                  Write-Host 'The update PR was already closed; not creating another.'
+                  return
+                }
+                if (-not $pr) {
+                  if ($env:MGMT_REUSE -eq 'true') {
+                    throw 'The existing update branch has no PR. Verify its commit and open the PR manually; the branch was not changed.'
+                  }
+                  if ($env:MGMT_PUSHED -eq 'true') { Assert-PublishedCommit }
+                  try {
+                    $pr = New-GitHubPullRequest -RepoOwner Azure -RepoName azure-sdk-for-net -Title $title -Head $head -Base main -Body $body -Maintainer_Can_Modify $true -Draft $failed -AuthToken $env:GH_TOKEN
+                    $created = $true
+                  } catch {
+                    # A competing attempt can create the PR after our lookup. Only
+                    # suppress the failure if that exact branch now has an open PR.
+                    $creationError = $_
+                    $openPullRequests = Get-GitHubPullRequests -RepoOwner Azure -RepoName azure-sdk-for-net -State open -Head $head -Base main -AuthToken $env:GH_TOKEN
+                    $pr = $openPullRequests | Select-Object -First 1
+                    if (-not $pr) { throw $creationError }
+                  }
+                }
+                if (($env:MGMT_PUSHED -eq 'true' -or $env:MGMT_REUSE -eq 'true') -and $pr.head.sha -cne $expectedCommit) {
+                  Write-Warning "PR $($pr.html_url) has head $($pr.head.sha); expected $expectedCommit."
+                  if ($created -and $pr.number -is [ValueType] -and $pr.number -gt 0) {
+                    Close-GitHubPullRequest -ApiUrl "https://api.github.com/repos/Azure/azure-sdk-for-net/pulls/$($pr.number)" -AuthToken $env:GH_TOKEN | Out-Null
+                  }
+                  throw 'The update PR head does not match the published commit.'
+                }
+                Write-Host "Management dependency PR: $($pr.html_url)"
+                Write-Host "##vso[task.setvariable variable=Submitted.PullRequest.Number]$($pr.number)"
+              displayName: Create dependency update pull request
+              condition: and(succeeded(), eq(variables['MgmtDependencyUpdateNeeded'], 'true'), or(eq(variables['HasChanges'], 'true'), eq(variables['ReuseExistingDependencyPR'], 'true')))
+              workingDirectory: $(Build.SourcesDirectory)
+              env:
+                GH_TOKEN: $(GH_TOKEN)
+                MGMT_FAILED: $(MgmtDependencyFailed)
+                MGMT_VERSION: $(emitterVersion)
+                MGMT_BRANCH: $(dependencyBranch)
+                MGMT_REUSE: $(ReuseExistingDependencyPR)
+                MGMT_PUSHED: $(HasChanges)
+                MGMT_REUSED_COMMIT: $(reusedCommit)
+
+            - pwsh: throw 'Management dependency update failed; see earlier logs and the draft PR if created.'
+              displayName: Report failed update
+              condition: and(succeeded(), eq(variables['MgmtDependencyFailed'], 'true'))
