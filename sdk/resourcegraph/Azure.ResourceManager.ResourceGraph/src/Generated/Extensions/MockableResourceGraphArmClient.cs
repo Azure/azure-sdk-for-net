@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.ResourceGraph;
@@ -60,9 +61,16 @@ namespace Azure.ResourceManager.ResourceGraph.Mocking
 
         /// <summary> Gets an object representing a <see cref="DataOnboardingActivationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="DataOnboardingActivationResource"/> object. </returns>
         public virtual DataOnboardingActivationResource GetDataOnboardingActivationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == DataOnboardingActivationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new DataOnboardingActivationResource(Client, id);
         }
 
@@ -92,17 +100,31 @@ namespace Azure.ResourceManager.ResourceGraph.Mocking
 
         /// <summary> Gets an object representing a <see cref="OntologyActivationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="OntologyActivationResource"/> object. </returns>
         public virtual OntologyActivationResource GetOntologyActivationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == OntologyActivationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new OntologyActivationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="QueryEndpointActivationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="QueryEndpointActivationResource"/> object. </returns>
         public virtual QueryEndpointActivationResource GetQueryEndpointActivationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == QueryEndpointActivationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new QueryEndpointActivationResource(Client, id);
         }
 
