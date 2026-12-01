@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
-using Azure;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.NetworkSecurity.Models;
 
@@ -39,8 +38,6 @@ namespace Azure.ResourceManager.NetworkSecurity
     [ModelReaderWriterBuildable(typeof(NeuroShieldSummaryData))]
     [ModelReaderWriterBuildable(typeof(NeuroShieldSummaryProperties))]
     [ModelReaderWriterBuildable(typeof(NeuroShieldSummaryResource))]
-    [ModelReaderWriterBuildable(typeof(OperationStatusResult))]
-    [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     public partial class AzureResourceManagerNetworkSecurityContext : ModelReaderWriterContext
     {
