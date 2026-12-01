@@ -738,26 +738,6 @@ namespace Azure.ResourceManager.HealthcareApis.Models
                 default);
         }
 
-        /// <summary> The properties indicating the operation result of an operation on a service. </summary>
-        /// <param name="id"> The ID of the operation returned. </param>
-        /// <param name="name"> The name of the operation result. </param>
-        /// <param name="status"> The status of the operation being performed. </param>
-        /// <param name="startTime"> The time that the operation was started. </param>
-        /// <param name="endTime"> The time that the operation finished. </param>
-        /// <param name="properties"> Additional properties of the operation result. </param>
-        /// <returns> A new <see cref="Models.OperationResultsDescription"/> instance for mocking. </returns>
-        public static OperationResultsDescription OperationResultsDescription(string id = default, string name = default, OperationResultStatus? status = default, string startTime = default, string endTime = default, BinaryData properties = default)
-        {
-            return new OperationResultsDescription(
-                id,
-                name,
-                status,
-                startTime,
-                endTime,
-                properties,
-                default);
-        }
-
         /// <summary> The description of Fhir Service. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>

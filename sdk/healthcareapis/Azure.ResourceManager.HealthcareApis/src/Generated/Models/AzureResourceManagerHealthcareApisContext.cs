@@ -74,7 +74,6 @@ namespace Azure.ResourceManager.HealthcareApis
     [ModelReaderWriterBuildable(typeof(MetricSpecification))]
     [ModelReaderWriterBuildable(typeof(OperationDetail))]
     [ModelReaderWriterBuildable(typeof(OperationDisplay))]
-    [ModelReaderWriterBuildable(typeof(OperationResultsDescription))]
     [ModelReaderWriterBuildable(typeof(PrivateEndpointConnectionListResultDescription))]
     [ModelReaderWriterBuildable(typeof(PrivateLinkResourceListResultDescription))]
     [ModelReaderWriterBuildable(typeof(ServiceExportConfigurationInfo))]
