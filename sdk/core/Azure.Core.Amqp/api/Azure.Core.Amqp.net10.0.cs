@@ -100,5 +100,6 @@ namespace Azure.Core.Amqp
         internal AmqpUtf8String() { }
         public System.ReadOnlyMemory<byte> Bytes { get { throw null; } }
         public static Azure.Core.Amqp.AmqpUtf8String FromBytes(System.ReadOnlyMemory<byte> bytes) { throw null; }
+        public override string ToString() { throw null; }
     }
 }

@@ -13,10 +13,10 @@ namespace Azure.Core.Amqp.Tests
     public class AmqpUtf8StringEncodingTests
     {
         [Test]
-        public void Utf8DescriptorSample()
+        public void Utf8ValueSample()
         {
-            #region Snippet:AmqpUtf8StringDescriptor
-            ReadOnlyMemory<byte> utf8Bytes = Encoding.UTF8.GetBytes("order-created");
+            #region Snippet:AmqpUtf8StringValue
+            ReadOnlyMemory<byte> utf8Bytes = "order-created"u8.ToArray();
             AmqpUtf8String value = AmqpUtf8String.FromBytes(utf8Bytes);
             #endregion
             Assert.AreEqual(utf8Bytes, value.Bytes);
@@ -45,7 +45,40 @@ namespace Azure.Core.Amqp.Tests
         [Test]
         public void DefaultMemoryRepresentsEmptyString()
         {
-            Assert.AreEqual("", ReadValue(Serialize(AmqpUtf8String.FromBytes(default))));
+            var value = AmqpUtf8String.FromBytes(default);
+            Assert.AreEqual("", ReadValue(Serialize(value)));
+            Assert.AreEqual("", value.ToString());
+        }
+
+        [Test]
+        public void RoundTripsThroughAnnotatedMessage()
+        {
+            byte[] bytes = Encoding.UTF8.GetBytes("caf\u00e9");
+            var value = AmqpUtf8String.FromBytes(bytes);
+            var message = new AmqpAnnotatedMessage(AmqpMessageBody.FromData(new ReadOnlyMemory<byte>[] { new byte[] { 1 } }));
+            message.ApplicationProperties["value"] = value;
+            message.MessageAnnotations["value"] = value;
+            message.DeliveryAnnotations["value"] = value;
+            message.Footer["value"] = value;
+
+            BinaryData encoded = message.ToBytes();
+            bytes[0] = (byte)'b';
+            var decoded = AmqpAnnotatedMessage.FromBytes(encoded);
+
+            Assert.AreEqual("caf\u00e9", decoded.ApplicationProperties["value"]);
+            Assert.AreEqual("caf\u00e9", decoded.MessageAnnotations["value"]);
+            Assert.AreEqual("caf\u00e9", decoded.DeliveryAnnotations["value"]);
+            Assert.AreEqual("caf\u00e9", decoded.Footer["value"]);
+        }
+
+        [Test]
+        public void ToStringReplacesInvalidBorrowedBytes()
+        {
+            byte[] bytes = { (byte)'a', (byte)'b' };
+            var value = AmqpUtf8String.FromBytes(bytes);
+            bytes[0] = 0xFF;
+
+            Assert.AreEqual("\uFFFDb", value.ToString());
         }
 
         [TestCase(new byte[] { 0xC3, 0x28 })]
@@ -66,7 +99,9 @@ namespace Azure.Core.Amqp.Tests
             byte[] bytes = { (byte)'a', (byte)'b' };
             var value = AmqpUtf8String.FromBytes(bytes);
             bytes[0] = 0xFF;
-            Assert.Throws<DecoderFallbackException>(() => Serialize(value));
+            var exception = Assert.Throws<InvalidOperationException>(() => Serialize(value));
+            StringAssert.Contains(nameof(AmqpUtf8String), exception.Message);
+            Assert.IsInstanceOf<DecoderFallbackException>(exception.InnerException);
         }
 
         [Test]
@@ -86,6 +121,7 @@ namespace Azure.Core.Amqp.Tests
             using var memory = new TestMemoryManager(Encoding.UTF8.GetBytes("caf\u00e9-\u6771\u4eac"));
             var value = AmqpUtf8String.FromBytes(memory.Memory);
             Assert.AreEqual("caf\u00e9-\u6771\u4eac", ReadValue(Serialize(value)));
+            Assert.AreEqual("caf\u00e9-\u6771\u4eac", value.ToString());
         }
 
         private static void AssertStringEncoding(string text)
@@ -94,6 +130,7 @@ namespace Azure.Core.Amqp.Tests
             var bytes = padded.AsMemory(1, padded.Length - 2);
             var value = AmqpUtf8String.FromBytes(bytes);
             Assert.AreEqual(bytes, value.Bytes);
+            Assert.AreEqual(text, value.ToString());
             BinaryData actual = Serialize(value);
             BinaryData expected = Serialize(text);
             Assert.True(actual.ToMemory().Span.SequenceEqual(expected.ToMemory().Span));

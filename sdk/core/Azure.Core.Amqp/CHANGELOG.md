@@ -4,7 +4,7 @@
 
 ### Features Added
 
-- Added `AmqpUtf8String.FromBytes` to represent borrowed UTF-8 bytes for AMQP string encoding without creating intermediate managed strings.
+- Added `AmqpUtf8String.FromBytes` to represent borrowed UTF-8 bytes as AMQP strings in `AmqpAnnotatedMessage` application properties, annotations, and the footer without creating intermediate managed strings.
 
 ### Breaking Changes
 

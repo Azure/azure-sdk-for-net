@@ -2,17 +2,22 @@
 
 Azure.Core.Amqp contains AMQP primitives. 
 
-`AmqpUtf8String.FromBytes` creates a validated descriptor for existing UTF-8
+`AmqpUtf8String.FromBytes` creates a validated AMQP string value for existing UTF-8
 bytes without creating an intermediate managed string.
 
-```C# Snippet:AmqpUtf8StringDescriptor
-ReadOnlyMemory<byte> utf8Bytes = Encoding.UTF8.GetBytes("order-created");
+```C# Snippet:AmqpUtf8StringValue
+ReadOnlyMemory<byte> utf8Bytes = "order-created"u8.ToArray();
 AmqpUtf8String value = AmqpUtf8String.FromBytes(utf8Bytes);
 ```
 
-The descriptor borrows the bytes. Keep them valid and unchanged until the
-operation using the value completes, or until its message batch is disposed.
-Malformed UTF-8 is rejected.
+The value borrows the bytes. When serializing an `AmqpAnnotatedMessage` with
+`ToBytes()`, keep the bytes valid and unchanged until the call returns. Retain
+the memory for every later serialization that uses the value. Malformed UTF-8
+is rejected at creation; serialization throws `InvalidOperationException` if
+the borrowed bytes have become invalid UTF-8.
 
-Service Bus application-property support follows in the
-[dependent change](https://github.com/Azure/azure-sdk-for-net/pull/64454).
+`AmqpAnnotatedMessage` supports the value in application properties, message
+annotations, delivery annotations, and the footer. Received values are ordinary
+strings. This release does not enable support in Service Bus, Event Hubs, or
+the WebJobs extensions. Those client libraries must explicitly adopt the type
+and document their memory lifetimes for sends, retries, buffering, and batches.
