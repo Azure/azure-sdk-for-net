@@ -5,10 +5,6 @@ on:
     # These are generated/confirmed using https://crontab.cronhub.io/
     # Close stale issues, runs every day at 1am - CloseStaleIssues
     - cron: '0 1 * * *'
-    # Identify stale pull requests, every Friday at 5am - IdentifyStalePullRequests
-    - cron: '0 5 * * FRI'
-    # Close stale pull requests, every 6 hours at 02:30 AM, 08:30 AM, 02:30 PM and 08:30 PM - CloseStalePullRequests
-    - cron: '30 2,8,14,20 * * *'
     # Identify stale issues, every 6 hours at 03:30 AM, 09:30 AM, 03:30 PM and 09:30 PM - IdentifyStaleIssues
     - cron: '30 3,9,15,21 * * *'
     # Close addressed issues, every 6 hours at 04:30 AM, 10:30 AM, 04:30 PM and 10:30 PM - CloseAddressedIssues
@@ -70,22 +66,6 @@ jobs:
         if: github.event.schedule == '0 1 * * *'
         run: |
           github-event-processor ${{ github.event_name }} ${{ github.event_path }} CloseStaleIssues
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Identify Stale PullRequests Scheduled Event
-        if: github.event.schedule == '0 5 * * FRI'
-        run: |
-          github-event-processor ${{ github.event_name }} ${{ github.event_path }} IdentifyStalePullRequests
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Close Stale PullRequests Scheduled Event
-        if: github.event.schedule == '30 2,8,14,20 * * *'
-        run: |
-          github-event-processor ${{ github.event_name }} ${{ github.event_path }} CloseStalePullRequests
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
