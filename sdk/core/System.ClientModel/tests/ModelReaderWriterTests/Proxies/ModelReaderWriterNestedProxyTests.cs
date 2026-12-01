@@ -48,19 +48,15 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.AreEqual(1, outerProxy.WriteCount);
             Assert.AreEqual(expectChildProxy ? 1 : 0, innerProxy.WriteCount);
             Assert.AreSame(options, outerProxy.ObservedOptions);
-            Assert.AreNotSame(options, outerProxy.WorkingOptions);
-            Assert.IsNull(options.ProxiedModel, "Writing must not mutate the caller's proxy execution state.");
+            Assert.AreSame(options, outerProxy.WriteOptions);
+            Assert.IsNull(options.ProxiedModel, "ProxiedModel must only be set while a proxy runs.");
+            Assert.AreSame(model, outerProxy.ProxiedModelAfterChild,
+                "After the child is written, ProxiedModel must return the outer proxy's model again.");
 
             if (expectChildProxy)
             {
                 Assert.AreSame(options, innerProxy.ObservedOptions);
-                Assert.AreSame(outerProxy.WorkingOptions, innerProxy.WorkingOptions);
-            }
-
-            if (childWrite == NestedChildWrite.ModelReaderWriter)
-            {
-                Assert.AreSame(model, outerProxy.ProxiedModelAfterChild,
-                    "A recursive ModelReaderWriter.Write must restore the outer proxy's original model.");
+                Assert.AreSame(options, innerProxy.WriteOptions);
             }
         }
 
@@ -128,7 +124,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             private readonly ModelReaderWriterContext _context;
             internal ModelReaderWriterOptions? ObservedOptions { get; private set; }
             internal int WriteCount { get; private set; }
-            internal ModelReaderWriterOptions? WorkingOptions { get; private set; }
+            internal ModelReaderWriterOptions? WriteOptions { get; private set; }
             internal object? ProxiedModelAfterChild { get; private set; }
 
             internal NestedNodeProxy(string name, NestedChildWrite childWrite, ModelReaderWriterContext context)
@@ -152,8 +148,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             void IJsonModel<NestedNode>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 WriteCount++;
-                WorkingOptions = options;
-                // ResolveProxy updates ProxiedModel; retain this node across streaming child writes.
+                WriteOptions = options;
                 var model = (NestedNode)options.ProxiedModel!;
                 writer.WriteStartObject();
                 writer.WriteString("writer"u8, $"{_name}-proxy");

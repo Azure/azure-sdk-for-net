@@ -12,7 +12,6 @@ internal static class ProxyRegistrationStorage
 {
     private const int BatchSize = 10000;
     private const int Repetitions = 5;
-    private static readonly ProxyResolutionBenchmark.BenchmarkModel s_model = new();
 
     public static void Run()
     {
@@ -73,11 +72,11 @@ internal static class ProxyRegistrationStorage
         return ((double)retained / BatchSize, (double)allocated / BatchSize);
     }
 
-    // Resolving builds the lookup index that the first serialization would otherwise build.
+    // Builds the lookup index that the first serialization would otherwise build.
     private static ModelReaderWriterOptions CreateIndexedOptions(ProxyResolutionBenchmark.Scenario scenario, int count)
     {
         ModelReaderWriterOptions options = ProxyResolutionBenchmark.CreateOptions(scenario, count);
-        options.ResolveProxy((IPersistableModel<ProxyResolutionBenchmark.BenchmarkModel>)s_model);
+        _ = options.HasProxies;
         return options;
     }
 #endif

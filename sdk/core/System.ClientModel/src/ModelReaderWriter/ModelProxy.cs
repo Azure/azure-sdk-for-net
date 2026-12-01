@@ -26,11 +26,11 @@ public abstract class ModelProxy
 /// <remarks>
 /// A proxy is considered for <typeparamref name="T"/> and every type derived from it. By default it handles
 /// every such model and payload; override the <c>CanHandle</c> methods to select the models and payloads it
-/// handles. Proxy implementations must not retain per-operation state. Writers obtain the original model from
-/// <see cref="ModelReaderWriterOptions.ProxiedModel"/>.
+/// handles. Proxy implementations must not retain per-operation state. While a proxy reads or writes,
+/// <see cref="ModelReaderWriterOptions.ProxiedModel"/> returns the model it is handling.
 /// <para>
-/// The options passed to <c>CanHandle</c> are the options supplied by the caller, so derived options types and
-/// custom flags are preserved.
+/// Every method receives the options supplied by the caller, so derived options types and custom flags are
+/// preserved.
 /// </para>
 /// </remarks>
 /// <typeparam name="T">The model type this proxy handles.</typeparam>

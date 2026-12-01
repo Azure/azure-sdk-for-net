@@ -32,10 +32,12 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var calls = proxy.Observed.ToArray();
             Assert.AreEqual(2, calls.Length);
-            Assert.AreNotSame(wireOptions, calls[0].Options);
-            Assert.AreNotSame(wireOptions, calls[1].Options);
-            Assert.AreNotSame(calls[0].Options, calls[1].Options);
+            Assert.AreSame(wireOptions, calls[0].Options);
+            Assert.AreSame(wireOptions, calls[1].Options);
+            Assert.IsNotNull(calls[0].Model);
+            Assert.IsNotNull(calls[1].Model);
             Assert.AreNotSame(calls[0].Model, calls[1].Model);
+            Assert.IsNull(wireOptions.ProxiedModel);
         }
 
         [Test]
@@ -58,9 +60,9 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.AreEqual("{\"value\":\"second\"}", second.Result);
             var calls = proxy.Observed.ToArray();
             Assert.AreEqual(2, calls.Length);
-            Assert.AreNotSame(wireOptions, calls[0]);
-            Assert.AreNotSame(wireOptions, calls[1]);
-            Assert.AreNotSame(calls[0], calls[1]);
+            Assert.AreSame(wireOptions, calls[0]);
+            Assert.AreSame(wireOptions, calls[1]);
+            Assert.IsNull(wireOptions.ProxiedModel);
         }
 
         [Test]
@@ -74,7 +76,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.AreEqual("{\"value\":\"original\"}",
                 WriteBinaryContent(new PlainTextModel { Value = "original" }, options).ToString());
             Assert.IsNull(options.ProxiedModel);
-            Assert.AreNotSame(options, proxy.Observed.ToArray()[0]);
+            Assert.AreSame(options, proxy.Observed.ToArray()[0]);
         }
 
         [Test]
@@ -98,9 +100,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.IsNull(options.ProxiedModel);
             var calls = proxy.Observed.ToArray();
             Assert.AreEqual(2, calls.Length);
-            Assert.AreNotSame(options, calls[0]);
-            Assert.AreNotSame(options, calls[1]);
-            Assert.AreNotSame(calls[0], calls[1]);
+            Assert.AreSame(options, calls[0]);
+            Assert.AreSame(options, calls[1]);
         }
 
         [Test]
@@ -115,7 +116,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.AreEqual("[{\"proxied\":\"first\"},{\"proxied\":\"second\"}]", json);
         }
 
-        // Forwards the received core-owned options to two BinaryContent instances and only
+        // Forwards the received options to two BinaryContent instances and only
         // serializes them after both exist.
         private sealed class DeferredBodiesParentProxy : ModelProxy<SimpleModel>, IJsonModel<SimpleModel>
         {

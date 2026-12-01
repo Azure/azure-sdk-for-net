@@ -15,6 +15,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
         public object? CapturedProxiedModelOnReaderCreate { get; private set; }
         public object? CapturedProxiedModelOnWrite { get; private set; }
         public List<object?> ProxiedModelsOnReaderCreate { get; } = [];
+        public ModelReaderWriterOptions? CallbackOptions { get; private set; }
 
         public void Reset()
         {
@@ -24,12 +25,14 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
             CapturedProxiedModelOnReaderCreate = null;
             CapturedProxiedModelOnWrite = null;
             ProxiedModelsOnReaderCreate.Clear();
+            CallbackOptions = null;
         }
 
         public override SimpleModel Create(BinaryData data, ModelReaderWriterOptions options)
         {
             CreateWasCalled = true;
             CapturedProxiedModelOnBinaryCreate = options.ProxiedModel;
+            CallbackOptions = options;
             return new SimpleModel();
         }
 
@@ -38,6 +41,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
             CreateWasCalled = true;
             CapturedProxiedModelOnReaderCreate = options.ProxiedModel;
             ProxiedModelsOnReaderCreate.Add(options.ProxiedModel);
+            CallbackOptions = options;
             using var doc = JsonDocument.ParseValue(ref reader);
             return new SimpleModel();
         }
@@ -46,6 +50,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
         {
             WriteWasCalled = true;
             CapturedProxiedModelOnWrite = options.ProxiedModel;
+            CallbackOptions = options;
             writer.WriteStartObject();
             writer.WriteEndObject();
         }
@@ -54,6 +59,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
         {
             WriteWasCalled = true;
             CapturedProxiedModelOnWrite = options.ProxiedModel;
+            CallbackOptions = options;
             return BinaryData.FromString("{}");
         }
 

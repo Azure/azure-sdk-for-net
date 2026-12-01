@@ -32,7 +32,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             options.Proxies.Insert(0, inserted);
 
             Assert.That(options.Proxies, Is.EqualTo(new ModelProxy[] { inserted, first, second }));
-            Assert.AreSame(inserted, options.ResolveProxy((IJsonModel<Animal>)new Animal()));
             Assert.AreEqual("inserted", GetLabel(ModelReaderWriter.Write(new Animal(), options)));
             Assert.AreEqual("inserted", ModelReaderWriter.Read<Animal>(AnimalJson, options)!.Name);
             Assert.AreEqual(0, first.WriteCount + first.CreateCount);
@@ -152,7 +151,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         [Test]
-        public void BinaryContent_UsesProxiesPresentAtCreation()
+        public void BinaryContent_SelectsModelProxyAtCreation()
         {
             var options = new ModelReaderWriterOptions("J");
             options.Proxies.Add(new LabelProxy("created"));
@@ -162,9 +161,10 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             options.Proxies.Clear();
             options.Proxies.Add(new LabelProxy("changed"));
 
+            // The body's model keeps the proxy selected at creation; nested models are resolved when the body is written.
             using JsonDocument written = JsonDocument.Parse(WriteToBinaryData(content).ToMemory());
             Assert.AreEqual("created", written.RootElement.GetProperty("label").GetString());
-            Assert.AreEqual("created", written.RootElement.GetProperty("child").GetProperty("label").GetString());
+            Assert.AreEqual("changed", written.RootElement.GetProperty("child").GetProperty("label").GetString());
 
             using BinaryContent later = BinaryContent.Create(model, options);
             using JsonDocument laterWritten = JsonDocument.Parse(WriteToBinaryData(later).ToMemory());

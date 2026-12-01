@@ -36,7 +36,7 @@ or `Write<T>(model, options)`, JSON (`J`) format, the **same seven-property clas
 payload and serialization helpers**, and reused caller-owned options. There are
 no collections. Payload/model construction, proxy registration, reflection-cache
 warmup and validation occur in global setup, outside measured operations.
-The operation-local options copy performed by the library remains in the hot path.
+Writes that select a proxy allocate the small object that binds the proxy to the model being written.
 Proxies are registered for `BenchmarkModel` itself, so a miss looks up `BenchmarkModel`
 and then `System.Object` before falling back to the model. The `DerivedModel` write
 scenarios write a `DerivedBenchmarkModel` through those same proxies, adding one
@@ -83,7 +83,7 @@ measurements after changing the proxy implementation.
   registration storage. Its Gen0 column is collections per 1,000 operations.
 - Runtime/JIT inlining and escape analysis can eliminate other temporary wrappers
   differently between call sites. An observed net allocation delta is not
-  necessarily the size of the options copy alone. Use allocation traces and
+  necessarily the size of the proxy binding alone. Use allocation traces and
   source-level accounting before attributing every byte to proxy resolution.
 - Storage mode roots 10,000 options graphs, each including the proxy lookup index
   that the first operation builds, and samples full-GC heap differences

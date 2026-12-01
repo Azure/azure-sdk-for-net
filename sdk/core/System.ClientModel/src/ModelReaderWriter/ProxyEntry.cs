@@ -12,8 +12,12 @@ internal abstract class ProxyEntry
     internal abstract bool CanHandleModel(object model, ModelReaderWriterOptions options);
     internal abstract bool CanHandleData(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options);
     internal abstract bool CanHandleReader(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-    internal abstract IPersistableModel<TRequested> GetPersistableModel<TRequested>();
-    internal abstract IJsonModel<TRequested>? GetJsonModel<TRequested>();
+    internal abstract object? Create(BinaryData data, ModelReaderWriterOptions options);
+    internal abstract object? Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+
+    // Returns a serializer that writes the model through this proxy. It implements IJsonModel<TRequested>
+    // when the proxy is a JSON proxy.
+    internal abstract IPersistableModel<TRequested> Bind<TRequested>(object model);
 }
 
 // The closed generic registration fixes the serializer specialization, even when callers
@@ -21,23 +25,16 @@ internal abstract class ProxyEntry
 internal sealed class ModelProxyEntry<T> : ProxyEntry
 {
     private readonly ModelProxy<T> _proxy;
-    private readonly IPersistableModel<T> _model;
-    private readonly IPersistableModel<object>? _objectAdapter;
+    private readonly IJsonModel<T>? _jsonProxy;
 
     internal ModelProxyEntry(ModelProxy<T> proxy)
     {
         _proxy = proxy;
-        _model = proxy;
-        if (typeof(T) != typeof(object))
-        {
-            _objectAdapter = proxy is IJsonModel<T>
-                ? new JsonProxyAdapter<object>(this)
-                : new PersistableProxyAdapter<object>(this);
-        }
+        _jsonProxy = proxy as IJsonModel<T>;
     }
 
     internal override Type ModelType => typeof(T);
-    internal override bool HasJsonModel => _model is IJsonModel<T>;
+    internal override bool HasJsonModel => _jsonProxy is not null;
 
     internal override bool CanHandleModel(object model, ModelReaderWriterOptions options)
         => model is T typed && _proxy.CanHandle(typed, options);
@@ -48,30 +45,47 @@ internal sealed class ModelProxyEntry<T> : ProxyEntry
     internal override bool CanHandleReader(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         => _proxy.CanHandle(ref reader, options);
 
-    internal override IPersistableModel<TRequested> GetPersistableModel<TRequested>()
-        => typeof(T) == typeof(TRequested)
-            ? (IPersistableModel<TRequested>)_model
-            : typeof(TRequested) == typeof(object) ? (IPersistableModel<TRequested>)_objectAdapter!
-            : HasJsonModel ? new JsonProxyAdapter<TRequested>(this) : new PersistableProxyAdapter<TRequested>(this);
+    internal override object? Create(BinaryData data, ModelReaderWriterOptions options)
+        => _proxy.Create(data, options);
 
-    internal override IJsonModel<TRequested>? GetJsonModel<TRequested>()
-        => !HasJsonModel ? null
-            : typeof(T) == typeof(TRequested) ? (IJsonModel<TRequested>)_model
-            : typeof(TRequested) == typeof(object) ? (IJsonModel<TRequested>)_objectAdapter!
-            : new JsonProxyAdapter<TRequested>(this);
+    internal override object? Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        => _jsonProxy!.Create(ref reader, options);
 
-    private class PersistableProxyAdapter<TRequested> : IPersistableModel<TRequested>
+    internal override IPersistableModel<TRequested> Bind<TRequested>(object model)
+        => _jsonProxy is null ? new BoundProxy<TRequested>(this, model) : new BoundJsonProxy<TRequested>(this, model);
+
+    // Each call runs in a proxy scope, so ModelReaderWriterOptions.ProxiedModel returns the bound model
+    // to the proxy without changing the options instance the caller supplied.
+    private class BoundProxy<TRequested> : IPersistableModel<TRequested>
     {
-        protected ModelProxyEntry<T> Entry { get; }
+        private protected readonly ModelProxyEntry<T> _entry;
+        private protected readonly object _model;
 
-        internal PersistableProxyAdapter(ModelProxyEntry<T> entry) => Entry = entry;
+        internal BoundProxy(ModelProxyEntry<T> entry, object model)
+        {
+            _entry = entry;
+            _model = model;
+        }
 
-        public BinaryData Write(ModelReaderWriterOptions options) => Entry._model.Write(options);
-        public string GetFormatFromOptions(ModelReaderWriterOptions options) => Entry._model.GetFormatFromOptions(options);
+        public BinaryData Write(ModelReaderWriterOptions options)
+        {
+            using ProxyScope scope = ProxyScope.EnterWrite(options, _entry, _model);
+            return _entry._proxy.Write(options);
+        }
+
+        public string GetFormatFromOptions(ModelReaderWriterOptions options)
+        {
+            using ProxyScope scope = ProxyScope.EnterWrite(options, _entry, _model);
+            return _entry._proxy.GetFormatFromOptions(options);
+        }
+
         public TRequested Create(BinaryData data, ModelReaderWriterOptions options)
-            => CastResult(Entry._model.Create(data, options));
+        {
+            using ProxyScope scope = ProxyScope.EnterRead(options, _entry, _model);
+            return CastResult(_entry._proxy.Create(data, options));
+        }
 
-        protected static TRequested CastResult(object? result)
+        private protected static TRequested CastResult(object? result)
         {
             if (result is TRequested typed)
             {
@@ -85,14 +99,20 @@ internal sealed class ModelProxyEntry<T> : ProxyEntry
         }
     }
 
-    private sealed class JsonProxyAdapter<TRequested> : PersistableProxyAdapter<TRequested>, IJsonModel<TRequested>
+    private sealed class BoundJsonProxy<TRequested> : BoundProxy<TRequested>, IJsonModel<TRequested>
     {
-        internal JsonProxyAdapter(ModelProxyEntry<T> entry) : base(entry) { }
+        internal BoundJsonProxy(ModelProxyEntry<T> entry, object model) : base(entry, model) { }
 
         public void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-            => ((IJsonModel<T>)Entry._model).Write(writer, options);
+        {
+            using ProxyScope scope = ProxyScope.EnterWrite(options, _entry, _model);
+            _entry._jsonProxy!.Write(writer, options);
+        }
 
         public TRequested Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-            => CastResult(((IJsonModel<T>)Entry._model).Create(ref reader, options));
+        {
+            using ProxyScope scope = ProxyScope.EnterRead(options, _entry, _model);
+            return CastResult(_entry._jsonProxy!.Create(ref reader, options));
+        }
     }
 }

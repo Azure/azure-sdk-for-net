@@ -33,7 +33,7 @@ public static class ModelReaderWriter
 
         options ??= ModelReaderWriterOptions.Json;
 
-        return WritePersistableOrEnumerable(model, GetOptions(options), ModelReaderWriterReflectionContext.Default);
+        return WritePersistableOrEnumerable(model, options, ModelReaderWriterReflectionContext.Default);
     }
 
     /// <summary>
@@ -56,7 +56,7 @@ public static class ModelReaderWriter
 
         options ??= ModelReaderWriterOptions.Json;
 
-        return WritePersistableOrEnumerable(model, GetOptions(options), ModelReaderWriterReflectionContext.Default);
+        return WritePersistableOrEnumerable(model, options, ModelReaderWriterReflectionContext.Default);
     }
 
     /// <summary>
@@ -81,7 +81,7 @@ public static class ModelReaderWriter
             throw new ArgumentNullException(nameof(model));
         }
 
-        return WritePersistableOrEnumerable(model, GetOptions(options), context);
+        return WritePersistableOrEnumerable(model, options, context);
     }
 
     /// <summary>
@@ -106,30 +106,10 @@ public static class ModelReaderWriter
             throw new ArgumentNullException(nameof(model));
         }
 
-        return WritePersistableOrEnumerable(model, GetOptions(options), context);
+        return WritePersistableOrEnumerable(model, options, context);
     }
 
     private static BinaryData WritePersistableOrEnumerable<T>(T model, ModelReaderWriterOptions options, ModelReaderWriterContext context)
-    {
-        if (options.IsCoreOwned && options.HasProxies)
-        {
-            object? proxiedModel = options.ProxiedModel;
-            options.EnterWrite(model!);
-            try
-            {
-                return WritePersistableOrEnumerableCore(model, options, context);
-            }
-            finally
-            {
-                options.ProxiedModel = proxiedModel;
-                options.ExitWrite();
-            }
-        }
-
-        return WritePersistableOrEnumerableCore(model, options, context);
-    }
-
-    private static BinaryData WritePersistableOrEnumerableCore<T>(T model, ModelReaderWriterOptions options, ModelReaderWriterContext context)
     {
         if (model is IPersistableModel<T> iModel)
         {
@@ -185,7 +165,7 @@ public static class ModelReaderWriter
     [RequiresUnreferencedCode("This method uses reflection.  Use the overload that takes a ModelReaderWriterContext to be AOT compatible.")]
     public static T? Read<T>(BinaryData data, ModelReaderWriterOptions? options = default)
     {
-        return ReadInternal<T>(data, GetOptions(options), ModelReaderWriterReflectionContext.Default);
+        return ReadInternal<T>(data, options ??= ModelReaderWriterOptions.Json, ModelReaderWriterReflectionContext.Default);
     }
 
     /// <summary>
@@ -211,7 +191,7 @@ public static class ModelReaderWriter
             throw new ArgumentNullException(nameof(context));
         }
 
-        return ReadInternal<T>(data, GetOptions(options), context);
+        return ReadInternal<T>(data, options, context);
     }
 
     /// <summary>
@@ -230,7 +210,7 @@ public static class ModelReaderWriter
     [RequiresUnreferencedCode("This method uses reflection.  Use the overload that takes a ModelReaderWriterContext to be AOT compatible.")]
     public static object? Read(BinaryData data, Type returnType, ModelReaderWriterOptions? options = default)
     {
-        return ReadInternal(data, returnType, GetOptions(options), ModelReaderWriterReflectionContext.Default);
+        return ReadInternal(data, returnType, options ??= ModelReaderWriterOptions.Json, ModelReaderWriterReflectionContext.Default);
     }
 
     /// <summary>
@@ -258,7 +238,7 @@ public static class ModelReaderWriter
             throw new ArgumentNullException(nameof(context));
         }
 
-        return ReadInternal(data, returnType, GetOptions(options), context);
+        return ReadInternal(data, returnType, options, context);
     }
 
     private static T? ReadInternal<T>(BinaryData data, ModelReaderWriterOptions options, ModelReaderWriterContext context)
@@ -273,20 +253,7 @@ public static class ModelReaderWriter
                 throw new ArgumentNullException(nameof(data));
             }
 
-            if (options.IsCoreOwned && options.HasProxies)
-            {
-                object? proxiedModel = options.ProxiedModel;
-                try
-                {
-                    return options.ReadWithChain<T>(template, data);
-                }
-                finally
-                {
-                    options.ProxiedModel = proxiedModel;
-                }
-            }
-
-            return options.ReadWithChain<T>(template, data);
+            return options.ReadWithChain(template, data);
         }
 
         var obj = ReadInternal(data, typeof(T), options, context);
@@ -294,24 +261,6 @@ public static class ModelReaderWriter
     }
 
     private static object? ReadInternal(BinaryData data, Type returnType, ModelReaderWriterOptions options, ModelReaderWriterContext context)
-    {
-        if (options.IsCoreOwned && options.HasProxies)
-        {
-            object? proxiedModel = options.ProxiedModel;
-            try
-            {
-                return ReadInternalCore(data, returnType, options, context);
-            }
-            finally
-            {
-                options.ProxiedModel = proxiedModel;
-            }
-        }
-
-        return ReadInternalCore(data, returnType, options, context);
-    }
-
-    private static object? ReadInternalCore(BinaryData data, Type returnType, ModelReaderWriterOptions options, ModelReaderWriterContext context)
     {
         if (data is null)
         {
@@ -360,16 +309,4 @@ public static class ModelReaderWriter
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static bool IsJsonFormatRequested<T>(IPersistableModel<T> model, ModelReaderWriterOptions options)
         => options.Format == "J" || (options.Format == "W" && model.GetFormatFromOptions(options) == "J");
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static ModelReaderWriterOptions GetOptions(ModelReaderWriterOptions? options)
-    {
-        if (options is null)
-            return ModelReaderWriterOptions.Json;
-
-        if (options.IsCoreOwned)
-            return options;
-
-        return options.HasProxies ? new ModelReaderWriterOptions(options) : options;
-    }
 }

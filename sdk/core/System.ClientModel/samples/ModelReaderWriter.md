@@ -216,13 +216,13 @@ A proxy derived from `ModelProxy<T>` is considered for `T` and every type derive
 
 **Read path:** Use `ModelReaderWriter.Read<T>(data, options)`. Matching starts at the requested model type `T` and continues through its base classes. A proxy selected for a base class must return a model assignable to `T`; otherwise an `InvalidOperationException` is thrown.
 
-Resolving through a different generic contract than the proxy's `T` may return an adapter rather than the proxy instance itself; rely on serialization behavior, not reference identity.
+`ResolveProxy` returns an object that writes the model through the selected proxy, not the proxy instance itself; rely on serialization behavior, not reference identity.
 
 ### Writing nested models with proxies
 
 Proxy registration does not automatically intercept every model in an object graph.
 Each model or proxy serializer that writes child models must use a proxy-aware path
-and forward the working `ModelReaderWriterOptions` it receives. This applies even
+and forward the `ModelReaderWriterOptions` it receives. This applies even
 when the parent and child have the same model type.
 
 Calling a child's original `IJsonModel<T>.Write` method directly bypasses its proxy,
@@ -232,9 +232,9 @@ proxies.
 
 For streaming JSON, resolve the child's proxy before writing it:
 `options.ResolveProxy((IJsonModel<TChild>)child).Write(writer, options)`.
-Resolution updates `options.ProxiedModel` to the child, or clears it if no proxy
-matches. It does not restore the parent's value afterward, so capture the parent
-in a local variable before resolving children.
+`options.ProxiedModel` returns the model of the proxy call that is running, so it
+refers to the child only while the child's proxy writes it, and to the parent again
+afterward.
 
 For example, suppose `Node` implements `IJsonModel<Node>` and has `Name` and
 `Node? Child` properties. The following method belongs to a proxy for `Node`:
@@ -255,7 +255,6 @@ void IJsonModel<Node>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions opti
         options.ResolveProxy((IJsonModel<Node>)parent.Child).Write(writer, options);
     }
 
-    // Use the captured parent: ProxiedModel may now refer to the child or be null.
     writer.WriteString("name", parent.Name);
     writer.WriteEndObject();
 }
@@ -267,6 +266,6 @@ authors of model and proxy serializers, not an extra step for callers that
 register proxies and use a client.
 
 When the appropriate `ModelReaderWriterContext` is available, recursively calling
-`ModelReaderWriter.Write(child, options, context)` is another proxy-aware path.
-That call saves and restores the parent's proxy execution state, but returns
-`BinaryData` rather than writing directly to the existing `Utf8JsonWriter`.
+`ModelReaderWriter.Write(child, options, context)` is another proxy-aware path,
+but it returns `BinaryData` rather than writing directly to the existing
+`Utf8JsonWriter`.

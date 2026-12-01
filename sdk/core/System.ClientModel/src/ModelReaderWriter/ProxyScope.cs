@@ -1,0 +1,79 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System.Collections.Generic;
+
+namespace System.ClientModel.Primitives;
+
+// Tracks the proxy calls running on the current thread. Proxies read and write synchronously, so keeping
+// this state per thread instead of on ModelReaderWriterOptions lets every serializer receive the caller's
+// options instance, which concurrent operations may share and which may be a derived options type.
+internal readonly struct ProxyScope : IDisposable
+{
+    [ThreadStatic]
+    private static List<Frame>? t_frames;
+
+    private readonly List<Frame> _frames;
+
+    private ProxyScope(List<Frame> frames) => _frames = frames;
+
+    // Returns the model of the innermost proxy call running with the options on this thread.
+    internal static object? GetProxiedModel(ModelReaderWriterOptions options)
+    {
+        List<Frame>? frames = t_frames;
+        if (frames is not null)
+        {
+            for (int i = frames.Count - 1; i >= 0; i--)
+            {
+                if (ReferenceEquals(frames[i].Options, options))
+                {
+                    return frames[i].Model;
+                }
+            }
+        }
+        return null;
+    }
+
+    internal static ProxyScope EnterWrite(ModelReaderWriterOptions options, ProxyEntry entry, object model)
+    {
+        List<Frame> frames = t_frames ??= [];
+        foreach (Frame frame in frames)
+        {
+            if (frame.IsWrite && frame.IsFor(options, entry) && ReferenceEquals(frame.Model, model))
+            {
+                throw new InvalidOperationException(
+                    "A proxy cannot reenter ModelReaderWriter with the model it is writing. Invoke the original model's writer directly for pass-through.");
+            }
+        }
+        frames.Add(new Frame(options, entry, model, isWrite: true));
+        return new ProxyScope(frames);
+    }
+
+    internal static ProxyScope EnterRead(ModelReaderWriterOptions options, ProxyEntry entry, object? model)
+    {
+        List<Frame> frames = t_frames ??= [];
+        frames.Add(new Frame(options, entry, model, isWrite: false));
+        return new ProxyScope(frames);
+    }
+
+    public void Dispose() => _frames.RemoveAt(_frames.Count - 1);
+
+    private readonly struct Frame
+    {
+        internal Frame(ModelReaderWriterOptions options, ProxyEntry entry, object? model, bool isWrite)
+        {
+            Options = options;
+            Entry = entry;
+            Model = model;
+            IsWrite = isWrite;
+        }
+
+        internal ModelReaderWriterOptions Options { get; }
+        internal ProxyEntry Entry { get; }
+        internal object? Model { get; }
+        internal bool IsWrite { get; }
+
+        internal bool IsFor(ModelReaderWriterOptions options, ProxyEntry entry)
+            => ReferenceEquals(Options, options) && ReferenceEquals(Entry, entry);
+    }
+}

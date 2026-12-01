@@ -411,7 +411,6 @@ internal class ModelReaderWriterSamples
                 options.ResolveProxy((IJsonModel<Node>)parent.Child).Write(writer, options);
             }
 
-            // Use the captured parent: ProxiedModel may now refer to the child or be null.
             writer.WriteString("name", parent.Name);
             writer.WriteEndObject();
         }

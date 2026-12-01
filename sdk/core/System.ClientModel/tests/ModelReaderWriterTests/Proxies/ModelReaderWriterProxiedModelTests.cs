@@ -74,7 +74,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         [Test]
-        public void ProxiedModel_IsStillSetAfterSuccessfulProxyRead()
+        public void ProxiedModel_IsClearedAfterProxyRead()
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new TrackingModel();
@@ -84,9 +84,9 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var data = BinaryData.FromString("{}");
             options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, data);
 
-            Assert.AreSame(model, options.ProxiedModel,
-                "ProxiedModel must remain set to the original model after a proxy successfully handles a read, " +
-                "because downstream code may still need to reference the original model.");
+            Assert.AreSame(model, proxy.CapturedProxiedModelOnBinaryCreate);
+            Assert.IsNull(options.ProxiedModel,
+                "ProxiedModel must only be set while the proxy runs, so no model is retained after the read.");
         }
 
         [Test]
