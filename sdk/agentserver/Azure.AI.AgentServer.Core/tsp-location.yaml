@@ -1,4 +1,4 @@
 directory: specification/ai-foundry/data-plane/Foundry/src/sdk-csharp-azure-ai-agentserver-core
-commit: c13ff7b14d79136316c56d5e6de9f9cc973564b8
+commit: 39253bfe3d4511e084a15e65732fcca3b4c02f77
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json
