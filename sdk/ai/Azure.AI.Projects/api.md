@@ -44,7 +44,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgenticIdentityPreviewCredentials>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsight : IJsonModel<AgentInsight>, IPersistableModel<AgentInsight> {
         public string AgentName { get; }
         public string AgentVersion { get; }
@@ -71,7 +70,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsight>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsightDetails : IJsonModel<AgentInsightDetails>, IPersistableModel<AgentInsightDetails> {
         public IList<AgentInsightHighlightedTrace> HighlightedTraces { get; }
         public IList<AgentInsightLinkedTrace> LinkedTraces { get; }
@@ -87,7 +85,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightDetails>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsightEstimatedCost : IJsonModel<AgentInsightEstimatedCost>, IPersistableModel<AgentInsightEstimatedCost> {
         public double Amount { get; }
         public string Currency { get; }
@@ -102,48 +99,15 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightEstimatedCost>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
-    public class AgentInsightHighlightedTrace : IJsonModel<AgentInsightHighlightedTrace>, IPersistableModel<AgentInsightHighlightedTrace> {
-        public TimeSpan DurationMs { get; }
-        public string Summary { get; }
-        public DateTimeOffset Timestamp { get; }
-        public int? TotalTokens { get; }
-        public string TraceId { get; }
-        protected virtual AgentInsightHighlightedTrace JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected virtual AgentInsightHighlightedTrace PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        AgentInsightHighlightedTrace IJsonModel<AgentInsightHighlightedTrace>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<AgentInsightHighlightedTrace>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        AgentInsightHighlightedTrace IPersistableModel<AgentInsightHighlightedTrace>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<AgentInsightHighlightedTrace>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<AgentInsightHighlightedTrace>.Write(ModelReaderWriterOptions options);
-    }
-
-    [Experimental("AAIP001")]
-    public class AgentInsightLinkedTrace : IJsonModel<AgentInsightLinkedTrace>, IPersistableModel<AgentInsightLinkedTrace> {
-        public DateTimeOffset Timestamp { get; }
-        public string TraceId { get; }
-        protected virtual AgentInsightLinkedTrace JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected virtual AgentInsightLinkedTrace PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        AgentInsightLinkedTrace IJsonModel<AgentInsightLinkedTrace>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<AgentInsightLinkedTrace>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        AgentInsightLinkedTrace IPersistableModel<AgentInsightLinkedTrace>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<AgentInsightLinkedTrace>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<AgentInsightLinkedTrace>.Write(ModelReaderWriterOptions options);
-    }
-
-    [Experimental("AAIP001")]
     public class AgentInsightMonitor : IJsonModel<AgentInsightMonitor>, IPersistableModel<AgentInsightMonitor> {
         public string AgentName { get; }
+        public AgentInsightSummary AgentSummary { get; }
         public bool Enabled { get; }
         public AgentInsightEstimatedCost EstimatedCost { get; }
         public string Id { get; }
         public string ModelDeploymentName { get; }
         public DateTimeOffset? NextScheduledRunOn { get; }
-        public AgentInsightsOverview Overview { get; }
+        public AgentInsightPrioritiesRead Priorities { get; }
         public double RunIntervalHours { get; }
         public AgentInsightSuspension Suspension { get; }
         public DateTimeOffset UpdatedOn { get; }
@@ -159,26 +123,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightMonitor>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
-    public class AgentInsightMonitorCreate : IJsonModel<AgentInsightMonitorCreate>, IPersistableModel<AgentInsightMonitorCreate> {
-        public AgentInsightMonitorCreate(string agentName, string modelDeploymentName);
-        public string AgentName { get; }
-        public bool? Enabled { get; set; }
-        public string ModelDeploymentName { get; }
-        public double? RunIntervalHours { get; set; }
-        public static implicit operator BinaryContent(AgentInsightMonitorCreate agentInsightMonitorCreate);
-        protected virtual AgentInsightMonitorCreate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected virtual AgentInsightMonitorCreate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        AgentInsightMonitorCreate IJsonModel<AgentInsightMonitorCreate>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<AgentInsightMonitorCreate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        AgentInsightMonitorCreate IPersistableModel<AgentInsightMonitorCreate>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<AgentInsightMonitorCreate>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<AgentInsightMonitorCreate>.Write(ModelReaderWriterOptions options);
-    }
-
-    [Experimental("AAIP001")]
     public class AgentInsightMonitorListItem : IJsonModel<AgentInsightMonitorListItem>, IPersistableModel<AgentInsightMonitorListItem> {
         public string AgentName { get; }
         public bool Enabled { get; }
@@ -186,6 +130,7 @@ namespace Azure.AI.Projects {
         public string Id { get; }
         public string ModelDeploymentName { get; }
         public DateTimeOffset? NextScheduledRunOn { get; }
+        public AgentInsightPrioritiesRead Priorities { get; }
         public double RunIntervalHours { get; }
         public AgentInsightSuspension Suspension { get; }
         public DateTimeOffset UpdatedOn { get; }
@@ -209,17 +154,17 @@ namespace Azure.AI.Projects {
         public virtual Task<ClientResult> CancelRunAsync(string monitorId, string runId, RequestOptions options);
         public virtual Task<ClientResult<AgentInsightRun>> CancelRunAsync(string monitorId, string runId, CancellationToken cancellationToken = default);
         public virtual ClientResult Create(BinaryContent content, RequestOptions options = null);
-        public virtual ClientResult<AgentInsightMonitor> Create(AgentInsightMonitorCreate monitor, CancellationToken cancellationToken = default);
+        public virtual ClientResult<AgentInsightMonitor> Create(string agentName, string modelDeploymentName, bool? enabled = null, double? runIntervalHours = null, AgentInsightPriorities priorities = null, CancellationToken cancellationToken = default);
         public virtual Task<ClientResult> CreateAsync(BinaryContent content, RequestOptions options = null);
-        public virtual Task<ClientResult<AgentInsightMonitor>> CreateAsync(AgentInsightMonitorCreate monitor, CancellationToken cancellationToken = default);
+        public virtual Task<ClientResult<AgentInsightMonitor>> CreateAsync(string agentName, string modelDeploymentName, bool? enabled = null, double? runIntervalHours = null, AgentInsightPriorities priorities = null, CancellationToken cancellationToken = default);
         [Experimental("SCME0006")]
         public virtual OperationResult CreateRun(bool waitUntilCompleted, string monitorId, BinaryContent content, string operationId = null, RequestOptions options = null);
         [Experimental("SCME0006")]
-        public virtual OperationResult CreateRun(bool waitUntilCompleted, string monitorId, AgentInsightRunCreate run, string operationId = null, CancellationToken cancellationToken = default);
+        public virtual OperationResult CreateRun(bool waitUntilCompleted, string monitorId, double? lookbackHours = null, string operationId = null, CancellationToken cancellationToken = default);
         [Experimental("SCME0006")]
         public virtual Task<OperationResult> CreateRunAsync(bool waitUntilCompleted, string monitorId, BinaryContent content, string operationId = null, RequestOptions options = null);
         [Experimental("SCME0006")]
-        public virtual Task<OperationResult> CreateRunAsync(bool waitUntilCompleted, string monitorId, AgentInsightRunCreate run, string operationId = null, CancellationToken cancellationToken = default);
+        public virtual Task<OperationResult> CreateRunAsync(bool waitUntilCompleted, string monitorId, double? lookbackHours = null, string operationId = null, CancellationToken cancellationToken = default);
         public virtual ClientResult Delete(string monitorId, RequestOptions options);
         public virtual ClientResult Delete(string monitorId, CancellationToken cancellationToken = default);
         public virtual Task<ClientResult> DeleteAsync(string monitorId, RequestOptions options);
@@ -234,8 +179,8 @@ namespace Azure.AI.Projects {
         public virtual ClientResult<AgentInsight> GetInsight(string monitorId, string insightId, bool? includeDetails = null, CancellationToken cancellationToken = default);
         public virtual Task<ClientResult> GetInsightAsync(string monitorId, string insightId, bool? includeDetails, RequestOptions options);
         public virtual Task<ClientResult<AgentInsight>> GetInsightAsync(string monitorId, string insightId, bool? includeDetails = null, CancellationToken cancellationToken = default);
-        public virtual CollectionResult<AgentInsight> GetInsights(string monitorId, string after = null, string before = null, int? limit = null, MemoryStoreListOrder? order = null, string category = null, AgentInsightSeverity? severity = null, AgentInsightStatus? status = null, bool? includeDetails = null, CancellationToken cancellationToken = default);
-        public virtual AsyncCollectionResult<AgentInsight> GetInsightsAsync(string monitorId, string after = null, string before = null, int? limit = null, MemoryStoreListOrder? order = null, string category = null, AgentInsightSeverity? severity = null, AgentInsightStatus? status = null, bool? includeDetails = null, CancellationToken cancellationToken = default);
+        public virtual CollectionResult<AgentInsight> GetInsights(string monitorId, string after = null, string before = null, int? limit = null, MemoryStoreListOrder? order = null, IEnumerable<string> categories = null, IEnumerable<AgentInsightSeverity> severities = null, IEnumerable<AgentInsightStatus> statuses = null, bool? includeDetails = null, CancellationToken cancellationToken = default);
+        public virtual AsyncCollectionResult<AgentInsight> GetInsightsAsync(string monitorId, string after = null, string before = null, int? limit = null, MemoryStoreListOrder? order = null, IEnumerable<string> categories = null, IEnumerable<AgentInsightSeverity> severities = null, IEnumerable<AgentInsightStatus> statuses = null, bool? includeDetails = null, CancellationToken cancellationToken = default);
         public virtual ClientResult GetRun(string monitorId, string runId, RequestOptions options);
         public virtual ClientResult<AgentInsightRun> GetRun(string monitorId, string runId, CancellationToken cancellationToken = default);
         public virtual Task<ClientResult> GetRunAsync(string monitorId, string runId, RequestOptions options);
@@ -252,22 +197,35 @@ namespace Azure.AI.Projects {
         public virtual Task<ClientResult> UpdateInsightAsync(string monitorId, string insightId, BinaryContent content, RequestOptions options = null);
     }
 
-    [Experimental("AAIP001")]
-    public readonly struct AgentInsightOverviewSource : IEquatable<AgentInsightOverviewSource> {
-        public AgentInsightOverviewSource(string value);
-        public static AgentInsightOverviewSource Generated { get; }
-        public static AgentInsightOverviewSource UserOverride { get; }
-        public static bool operator ==(AgentInsightOverviewSource left, AgentInsightOverviewSource right);
-        public static implicit operator AgentInsightOverviewSource(string value);
-        public static implicit operator AgentInsightOverviewSource?(string value);
-        public static bool operator !=(AgentInsightOverviewSource left, AgentInsightOverviewSource right);
-        public bool Equals(AgentInsightOverviewSource other);
-        public override bool Equals(object obj);
-        public override int GetHashCode();
-        public override string ToString();
+    public class AgentInsightPriorities : IJsonModel<AgentInsightPriorities>, IPersistableModel<AgentInsightPriorities> {
+        public AgentInsightPriorities(IEnumerable<string> categories);
+        public IList<string> Categories { get; }
+        public string Instructions { get; set; }
+        protected virtual AgentInsightPriorities JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual AgentInsightPriorities PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        AgentInsightPriorities IJsonModel<AgentInsightPriorities>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AgentInsightPriorities>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AgentInsightPriorities IPersistableModel<AgentInsightPriorities>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AgentInsightPriorities>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AgentInsightPriorities>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
+    public class AgentInsightPrioritiesRead : IJsonModel<AgentInsightPrioritiesRead>, IPersistableModel<AgentInsightPrioritiesRead> {
+        public IList<string> Categories { get; }
+        public string Instructions { get; }
+        protected virtual AgentInsightPrioritiesRead JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual AgentInsightPrioritiesRead PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        AgentInsightPrioritiesRead IJsonModel<AgentInsightPrioritiesRead>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AgentInsightPrioritiesRead>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AgentInsightPrioritiesRead IPersistableModel<AgentInsightPrioritiesRead>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AgentInsightPrioritiesRead>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AgentInsightPrioritiesRead>.Write(ModelReaderWriterOptions options);
+    }
+
     public readonly struct AgentInsightPromptSurface : IEquatable<AgentInsightPromptSurface> {
         public AgentInsightPromptSurface(string value);
         public static AgentInsightPromptSurface Instructions { get; }
@@ -282,7 +240,6 @@ namespace Azure.AI.Projects {
         public override string ToString();
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsightProposedFix : IJsonModel<AgentInsightProposedFix>, IPersistableModel<AgentInsightProposedFix> {
         public IList<AgentInsightProposedFixChange> Changes { get; }
         public AgentInsightProposedFixKind Kind { get; }
@@ -298,7 +255,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightProposedFix>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsightProposedFixChange : IJsonModel<AgentInsightProposedFixChange>, IPersistableModel<AgentInsightProposedFixChange> {
         public string Diff { get; }
         public string Language { get; }
@@ -318,7 +274,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightProposedFixChange>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public readonly struct AgentInsightProposedFixKind : IEquatable<AgentInsightProposedFixKind> {
         public AgentInsightProposedFixKind(string value);
         public static AgentInsightProposedFixKind CodeChange { get; }
@@ -334,7 +289,6 @@ namespace Azure.AI.Projects {
         public override string ToString();
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsightRecommendedAction : IJsonModel<AgentInsightRecommendedAction>, IPersistableModel<AgentInsightRecommendedAction> {
         public AgentInsightProposedFix ProposedFix { get; }
         protected virtual AgentInsightRecommendedAction JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
@@ -348,13 +302,12 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightRecommendedAction>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsightRun : IJsonModel<AgentInsightRun>, IPersistableModel<AgentInsightRun> {
         public string AgentName { get; }
         public DateTimeOffset? CompletedOn { get; }
         public DateTimeOffset CreatedOn { get; }
         public string Id { get; }
-        public AgentInsightRunCreate Inputs { get; }
+        public AgentInsightRunInputs Inputs { get; }
         public string ModelDeploymentName { get; }
         public string MonitorId { get; }
         public AgentInsightRunResult Result { get; }
@@ -376,23 +329,19 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightRun>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
-    public class AgentInsightRunCreate : IJsonModel<AgentInsightRunCreate>, IPersistableModel<AgentInsightRunCreate> {
-        public AgentInsightRunCreate();
-        public double? LookbackHours { get; set; }
-        public static implicit operator BinaryContent(AgentInsightRunCreate agentInsightRunCreate);
-        protected virtual AgentInsightRunCreate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+    public class AgentInsightRunInputs : IJsonModel<AgentInsightRunInputs>, IPersistableModel<AgentInsightRunInputs> {
+        public double? LookbackHours { get; }
+        protected virtual AgentInsightRunInputs JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected virtual AgentInsightRunCreate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual AgentInsightRunInputs PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        AgentInsightRunCreate IJsonModel<AgentInsightRunCreate>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<AgentInsightRunCreate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        AgentInsightRunCreate IPersistableModel<AgentInsightRunCreate>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<AgentInsightRunCreate>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<AgentInsightRunCreate>.Write(ModelReaderWriterOptions options);
+        AgentInsightRunInputs IJsonModel<AgentInsightRunInputs>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AgentInsightRunInputs>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AgentInsightRunInputs IPersistableModel<AgentInsightRunInputs>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AgentInsightRunInputs>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AgentInsightRunInputs>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsightRunResult : IJsonModel<AgentInsightRunResult>, IPersistableModel<AgentInsightRunResult> {
         public int InsightsCreated { get; }
         public int InsightsReopened { get; }
@@ -412,7 +361,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightRunResult>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public readonly struct AgentInsightRunTrigger : IEquatable<AgentInsightRunTrigger> {
         public AgentInsightRunTrigger(string value);
         public static AgentInsightRunTrigger OnDemand { get; }
@@ -427,7 +375,6 @@ namespace Azure.AI.Projects {
         public override string ToString();
     }
 
-    [Experimental("AAIP001")]
     public readonly struct AgentInsightSeverity : IEquatable<AgentInsightSeverity> {
         public AgentInsightSeverity(string value);
         public static AgentInsightSeverity High { get; }
@@ -443,23 +390,6 @@ namespace Azure.AI.Projects {
         public override string ToString();
     }
 
-    [Experimental("AAIP001")]
-    public class AgentInsightsOverview : IJsonModel<AgentInsightsOverview>, IPersistableModel<AgentInsightsOverview> {
-        public string Content { get; }
-        public AgentInsightOverviewSource Source { get; }
-        public DateTimeOffset UpdatedOn { get; }
-        protected virtual AgentInsightsOverview JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected virtual AgentInsightsOverview PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        AgentInsightsOverview IJsonModel<AgentInsightsOverview>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<AgentInsightsOverview>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        AgentInsightsOverview IPersistableModel<AgentInsightsOverview>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<AgentInsightsOverview>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<AgentInsightsOverview>.Write(ModelReaderWriterOptions options);
-    }
-
-    [Experimental("AAIP001")]
     public readonly struct AgentInsightStatus : IEquatable<AgentInsightStatus> {
         public AgentInsightStatus(string value);
         public static AgentInsightStatus Active { get; }
@@ -475,7 +405,19 @@ namespace Azure.AI.Projects {
         public override string ToString();
     }
 
-    [Experimental("AAIP001")]
+    public class AgentInsightSummary : IJsonModel<AgentInsightSummary>, IPersistableModel<AgentInsightSummary> {
+        public string Markdown { get; }
+        protected virtual AgentInsightSummary JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual AgentInsightSummary PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        AgentInsightSummary IJsonModel<AgentInsightSummary>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AgentInsightSummary>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AgentInsightSummary IPersistableModel<AgentInsightSummary>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AgentInsightSummary>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AgentInsightSummary>.Write(ModelReaderWriterOptions options);
+    }
+
     public class AgentInsightSuspension : IJsonModel<AgentInsightSuspension>, IPersistableModel<AgentInsightSuspension> {
         public string Code { get; }
         public IDictionary<string, BinaryData> Details { get; }
@@ -492,7 +434,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<AgentInsightSuspension>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class AgentInsightTokenUsage : IJsonModel<AgentInsightTokenUsage>, IPersistableModel<AgentInsightTokenUsage> {
         public int? CachedTokens { get; }
         public int InputTokens { get; }
@@ -1041,6 +982,7 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(AgentClusterInsightResult))]
     [ModelReaderWriterBuildable(typeof(AgentDataGenerationJobSource))]
     [ModelReaderWriterBuildable(typeof(AgentEvaluatorGenerationJobSource))]
+    [ModelReaderWriterBuildable(typeof(AgentFilterTraceSource))]
     [ModelReaderWriterBuildable(typeof(AgenticIdentityPreviewCredentials))]
     [ModelReaderWriterBuildable(typeof(AgentInsight))]
     [ModelReaderWriterBuildable(typeof(AgentInsightDetails))]
@@ -1048,15 +990,16 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(AgentInsightHighlightedTrace))]
     [ModelReaderWriterBuildable(typeof(AgentInsightLinkedTrace))]
     [ModelReaderWriterBuildable(typeof(AgentInsightMonitor))]
-    [ModelReaderWriterBuildable(typeof(AgentInsightMonitorCreate))]
     [ModelReaderWriterBuildable(typeof(AgentInsightMonitorListItem))]
+    [ModelReaderWriterBuildable(typeof(AgentInsightPriorities))]
+    [ModelReaderWriterBuildable(typeof(AgentInsightPrioritiesRead))]
     [ModelReaderWriterBuildable(typeof(AgentInsightProposedFix))]
     [ModelReaderWriterBuildable(typeof(AgentInsightProposedFixChange))]
     [ModelReaderWriterBuildable(typeof(AgentInsightRecommendedAction))]
     [ModelReaderWriterBuildable(typeof(AgentInsightRun))]
-    [ModelReaderWriterBuildable(typeof(AgentInsightRunCreate))]
+    [ModelReaderWriterBuildable(typeof(AgentInsightRunInputs))]
     [ModelReaderWriterBuildable(typeof(AgentInsightRunResult))]
-    [ModelReaderWriterBuildable(typeof(AgentInsightsOverview))]
+    [ModelReaderWriterBuildable(typeof(AgentInsightSummary))]
     [ModelReaderWriterBuildable(typeof(AgentInsightSuspension))]
     [ModelReaderWriterBuildable(typeof(AgentInsightTokenUsage))]
     [ModelReaderWriterBuildable(typeof(AgentInvocationsApiDispatchPayload))]
@@ -1080,15 +1023,26 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(AzureAIAgentTarget))]
     [ModelReaderWriterBuildable(typeof(AzureAIModelTarget))]
     [ModelReaderWriterBuildable(typeof(AzureAISearchIndex))]
+    [ModelReaderWriterBuildable(typeof(AzureAITraceDataSourceEvalRunDataSource))]
+    [ModelReaderWriterBuildable(typeof(AzureAITraceDataSourcePreviewEvalRunDataSource))]
     [ModelReaderWriterBuildable(typeof(AzureOpenAIModelConfiguration))]
     [ModelReaderWriterBuildable(typeof(BlobReferenceSasCredential))]
     [ModelReaderWriterBuildable(typeof(ChartCoordinate))]
+    [ModelReaderWriterBuildable(typeof(ChatCompletionTool))]
     [ModelReaderWriterBuildable(typeof(ChatSummaryMemoryItem))]
     [ModelReaderWriterBuildable(typeof(ClusterInsightResult))]
     [ModelReaderWriterBuildable(typeof(ClusterTokenUsage))]
     [ModelReaderWriterBuildable(typeof(CodeBasedEvaluatorDefinition))]
     [ModelReaderWriterBuildable(typeof(ContinuousEvaluationRuleAction))]
+    [ModelReaderWriterBuildable(typeof(ConversationIdTraceSource))]
+    [ModelReaderWriterBuildable(typeof(ConversationsDataGenerationJobConfiguration))]
     [ModelReaderWriterBuildable(typeof(CreateAsyncResult))]
+    [ModelReaderWriterBuildable(typeof(CreateChatCompletionRequestResponseFormat))]
+    [ModelReaderWriterBuildable(typeof(CreateEvalCompletionsRunDataSource))]
+    [ModelReaderWriterBuildable(typeof(CreateEvalCompletionsRunDataSourceInputMessagesItemReference))]
+    [ModelReaderWriterBuildable(typeof(CreateEvalCompletionsRunDataSourceInputMessagesTemplate))]
+    [ModelReaderWriterBuildable(typeof(CreateEvalCompletionsRunDataSourceSamplingParams))]
+    [ModelReaderWriterBuildable(typeof(CreateEvalJsonlRunDataSource))]
     [ModelReaderWriterBuildable(typeof(CronTrigger))]
     [ModelReaderWriterBuildable(typeof(CustomRoutineTrigger))]
     [ModelReaderWriterBuildable(typeof(DailyRecurrenceSchedule))]
@@ -1100,25 +1054,40 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(DataGenerationJobSource))]
     [ModelReaderWriterBuildable(typeof(DataGenerationModelOptions))]
     [ModelReaderWriterBuildable(typeof(DataGenerationTokenUsage))]
+    [ModelReaderWriterBuildable(typeof(DataGenerationWarning))]
     [ModelReaderWriterBuildable(typeof(DatasetCredential))]
     [ModelReaderWriterBuildable(typeof(DatasetDataGenerationJobOutput))]
+    [ModelReaderWriterBuildable(typeof(DatasetEvaluationRuleAction))]
     [ModelReaderWriterBuildable(typeof(DatasetEvaluatorGenerationJobSource))]
-    [ModelReaderWriterBuildable(typeof(DatasetReference))]
+    [ModelReaderWriterBuildable(typeof(DefinitionUpdatedDiagnosticChange))]
     [ModelReaderWriterBuildable(typeof(DeleteMemoryStoreResponse))]
     [ModelReaderWriterBuildable(typeof(DeleteScopeRequest))]
+    [ModelReaderWriterBuildable(typeof(DimensionAddedDiagnosticChange))]
+    [ModelReaderWriterBuildable(typeof(DimensionRemovedDiagnosticChange))]
+    [ModelReaderWriterBuildable(typeof(DimensionUpdatedDiagnosticChange))]
     [ModelReaderWriterBuildable(typeof(DispatchRoutineResult))]
     [ModelReaderWriterBuildable(typeof(EmbeddingConfiguration))]
     [ModelReaderWriterBuildable(typeof(EndpointBasedEvaluatorDefinition))]
+    [ModelReaderWriterBuildable(typeof(EvalCsvFileIdSource))]
+    [ModelReaderWriterBuildable(typeof(EvalCsvRunDataSource))]
+    [ModelReaderWriterBuildable(typeof(EvalItem))]
+    [ModelReaderWriterBuildable(typeof(EvalJsonlFileContentSource))]
+    [ModelReaderWriterBuildable(typeof(EvalJsonlFileContentSourceContent))]
+    [ModelReaderWriterBuildable(typeof(EvalJsonlFileIdSource))]
     [ModelReaderWriterBuildable(typeof(EvalResult))]
+    [ModelReaderWriterBuildable(typeof(EvalRunDataSource))]
     [ModelReaderWriterBuildable(typeof(EvalRunResultCompareItem))]
     [ModelReaderWriterBuildable(typeof(EvalRunResultComparison))]
     [ModelReaderWriterBuildable(typeof(EvalRunResultSummary))]
+    [ModelReaderWriterBuildable(typeof(EvalStoredCompletionsSource))]
+    [ModelReaderWriterBuildable(typeof(EvaluationAzureStandardVoiceModelConfiguration))]
     [ModelReaderWriterBuildable(typeof(EvaluationComparisonInsightRequest))]
     [ModelReaderWriterBuildable(typeof(EvaluationComparisonInsightResult))]
     [ModelReaderWriterBuildable(typeof(EvaluationCredentialContent))]
     [ModelReaderWriterBuildable(typeof(EvaluationDataGenerationJob))]
     [ModelReaderWriterBuildable(typeof(EvaluationDataGenerationJobInputs))]
     [ModelReaderWriterBuildable(typeof(EvaluationDataGenerationJobOutputConfiguration))]
+    [ModelReaderWriterBuildable(typeof(EvaluationModelConfiguration))]
     [ModelReaderWriterBuildable(typeof(EvaluationResultSample))]
     [ModelReaderWriterBuildable(typeof(EvaluationRule))]
     [ModelReaderWriterBuildable(typeof(EvaluationRuleAction))]
@@ -1130,12 +1099,17 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(EvaluationTarget))]
     [ModelReaderWriterBuildable(typeof(EvaluationTaxonomy))]
     [ModelReaderWriterBuildable(typeof(EvaluationTaxonomyInput))]
+    [ModelReaderWriterBuildable(typeof(EvaluationVoiceModelConfiguration))]
     [ModelReaderWriterBuildable(typeof(EvaluatorDefinition))]
+    [ModelReaderWriterBuildable(typeof(EvaluatorDiagnostic))]
+    [ModelReaderWriterBuildable(typeof(EvaluatorDiagnosticActor))]
+    [ModelReaderWriterBuildable(typeof(EvaluatorFieldChange))]
     [ModelReaderWriterBuildable(typeof(EvaluatorGenerationArtifacts))]
     [ModelReaderWriterBuildable(typeof(EvaluatorGenerationInputs))]
     [ModelReaderWriterBuildable(typeof(EvaluatorGenerationJob))]
     [ModelReaderWriterBuildable(typeof(EvaluatorGenerationJobSource))]
     [ModelReaderWriterBuildable(typeof(EvaluatorGenerationTokenUsage))]
+    [ModelReaderWriterBuildable(typeof(EvaluatorHealthMetrics))]
     [ModelReaderWriterBuildable(typeof(EvaluatorMetric))]
     [ModelReaderWriterBuildable(typeof(EvaluatorVersion))]
     [ModelReaderWriterBuildable(typeof(FileDataGenerationJobOutput))]
@@ -1144,7 +1118,10 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(FolderDataset))]
     [ModelReaderWriterBuildable(typeof(FoundryModelWarning))]
     [ModelReaderWriterBuildable(typeof(FoundryOpenAIError))]
+    [ModelReaderWriterBuildable(typeof(FunctionObject))]
+    [ModelReaderWriterBuildable(typeof(FunctionParameters))]
     [ModelReaderWriterBuildable(typeof(GitHubIssueRoutineTrigger))]
+    [ModelReaderWriterBuildable(typeof(HealthComputedDiagnosticChange))]
     [ModelReaderWriterBuildable(typeof(HourlyRecurrenceSchedule))]
     [ModelReaderWriterBuildable(typeof(HumanEvaluationPreviewRuleAction))]
     [ModelReaderWriterBuildable(typeof(InsightCluster))]
@@ -1156,6 +1133,7 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(InsightsMetadata))]
     [ModelReaderWriterBuildable(typeof(InsightSummary))]
     [ModelReaderWriterBuildable(typeof(InternalCreateMemoryStoreRequest))]
+    [ModelReaderWriterBuildable(typeof(ItemGenerationParams))]
     [ModelReaderWriterBuildable(typeof(LoraConfig))]
     [ModelReaderWriterBuildable(typeof(ManagedAzureAISearchIndex))]
     [ModelReaderWriterBuildable(typeof(MemoryDeletionResult))]
@@ -1198,7 +1176,10 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(PendingUploadConfiguration))]
     [ModelReaderWriterBuildable(typeof(PendingUploadResult))]
     [ModelReaderWriterBuildable(typeof(ProceduralMemoryItem))]
+    [ModelReaderWriterBuildable(typeof(ProjectsError))]
+    [ModelReaderWriterBuildable(typeof(ProjectsInnerError))]
     [ModelReaderWriterBuildable(typeof(ProjectsInsight))]
+    [ModelReaderWriterBuildable(typeof(ProjectsMetadata))]
     [ModelReaderWriterBuildable(typeof(ProjectsRoutine))]
     [ModelReaderWriterBuildable(typeof(ProjectsSchedule))]
     [ModelReaderWriterBuildable(typeof(ProjectsScheduleTask))]
@@ -1208,11 +1189,19 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(RecurrenceSchedule))]
     [ModelReaderWriterBuildable(typeof(RecurrenceTrigger))]
     [ModelReaderWriterBuildable(typeof(RedTeam))]
+    [ModelReaderWriterBuildable(typeof(RedTeamItemGenerationParams))]
+    [ModelReaderWriterBuildable(typeof(RedTeamSeedPromptsItemGenerationParams))]
+    [ModelReaderWriterBuildable(typeof(RedTeamTaxonomyItemGenerationParams))]
     [ModelReaderWriterBuildable(typeof(ReinforcementFineTuningDataGenerationJob))]
     [ModelReaderWriterBuildable(typeof(ReinforcementFineTuningDataGenerationJobInputs))]
     [ModelReaderWriterBuildable(typeof(ReinforcementFineTuningDataGenerationJobOutputConfiguration))]
+    [ModelReaderWriterBuildable(typeof(ResponseFormatJsonObject))]
+    [ModelReaderWriterBuildable(typeof(ResponseFormatJsonSchema))]
+    [ModelReaderWriterBuildable(typeof(ResponseFormatJsonSchemaJsonSchema))]
+    [ModelReaderWriterBuildable(typeof(ResponseFormatText))]
     [ModelReaderWriterBuildable(typeof(ResponseInputTokenUsageDetails))]
     [ModelReaderWriterBuildable(typeof(ResponseOutputTokenUsageDetails))]
+    [ModelReaderWriterBuildable(typeof(ResponseRetrievalItemGenerationParams))]
     [ModelReaderWriterBuildable(typeof(ResponseTool))]
     [ModelReaderWriterBuildable(typeof(RoutineAction))]
     [ModelReaderWriterBuildable(typeof(RoutineDispatchPayload))]
@@ -1220,23 +1209,33 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(RoutineTrigger))]
     [ModelReaderWriterBuildable(typeof(RubricBasedEvaluatorDefinition))]
     [ModelReaderWriterBuildable(typeof(RubricGenerationInputQualityWarning))]
+    [ModelReaderWriterBuildable(typeof(RubricScoring))]
     [ModelReaderWriterBuildable(typeof(ScheduleRoutineTrigger))]
     [ModelReaderWriterBuildable(typeof(ScheduleRun))]
     [ModelReaderWriterBuildable(typeof(ScheduleTrigger))]
+    [ModelReaderWriterBuildable(typeof(ServiceEvaluatorDiagnosticActor))]
     [ModelReaderWriterBuildable(typeof(SimpleQnADataGenerationJobConfiguration))]
     [ModelReaderWriterBuildable(typeof(SimulationSeedDataGenerationJobConfiguration))]
     [ModelReaderWriterBuildable(typeof(SupervisedFineTuningDataGenerationJob))]
     [ModelReaderWriterBuildable(typeof(SupervisedFineTuningDataGenerationJobInputs))]
     [ModelReaderWriterBuildable(typeof(SupervisedFineTuningDataGenerationJobOutputConfiguration))]
+    [ModelReaderWriterBuildable(typeof(SyntheticDataGenerationItemGenerationParams))]
+    [ModelReaderWriterBuildable(typeof(TargetCompletionEvalRunDataSource))]
+    [ModelReaderWriterBuildable(typeof(TargetCompletionItemGenerationParams))]
     [ModelReaderWriterBuildable(typeof(TargetConfig))]
     [ModelReaderWriterBuildable(typeof(TaxonomyCategory))]
     [ModelReaderWriterBuildable(typeof(TaxonomySubCategory))]
     [ModelReaderWriterBuildable(typeof(TimerRoutineTrigger))]
     [ModelReaderWriterBuildable(typeof(ToolDescription))]
     [ModelReaderWriterBuildable(typeof(ToolUseFineTuningDataGenerationJobConfiguration))]
+    [ModelReaderWriterBuildable(typeof(TraceEvaluationRuleAction))]
+    [ModelReaderWriterBuildable(typeof(TraceIdTraceSource))]
     [ModelReaderWriterBuildable(typeof(TracesDataGenerationJobConfiguration))]
     [ModelReaderWriterBuildable(typeof(TracesDataGenerationJobSource))]
+    [ModelReaderWriterBuildable(typeof(TracesEvalRunDataSource))]
     [ModelReaderWriterBuildable(typeof(TracesEvaluatorGenerationJobSource))]
+    [ModelReaderWriterBuildable(typeof(TraceSource))]
+    [ModelReaderWriterBuildable(typeof(TracesPreviewEvalRunDataSource))]
     [ModelReaderWriterBuildable(typeof(UnknownAIProjectConnectionBaseCredential))]
     [ModelReaderWriterBuildable(typeof(UnknownAIProjectDataset))]
     [ModelReaderWriterBuildable(typeof(UnknownAIProjectDeployment))]
@@ -1256,7 +1255,20 @@ namespace Azure.AI.Projects {
     [ModelReaderWriterBuildable(typeof(UnknownTrigger))]
     [ModelReaderWriterBuildable(typeof(UpdateMemoryStoreRequest))]
     [ModelReaderWriterBuildable(typeof(UpdateModelVersionOptions))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationAudioEffectsConfiguration))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationConfiguration))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationDefaultConfiguration))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationDefaultInterruptionConfiguration))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationEvalRunDataSource))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationInlineTestCasesSource))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationInterruptionConfiguration))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationPreviewEvalRunDataSource))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationTestCase))]
+    [ModelReaderWriterBuildable(typeof(UserConversationSimulationUserBehaviorConfiguration))]
+    [ModelReaderWriterBuildable(typeof(UserEvaluatorDiagnosticActor))]
     [ModelReaderWriterBuildable(typeof(UserProfileMemoryItem))]
+    [ModelReaderWriterBuildable(typeof(VersionCreatedDiagnosticChange))]
+    [ModelReaderWriterBuildable(typeof(VersionedDatasetReference))]
     [ModelReaderWriterBuildable(typeof(WeeklyRecurrenceSchedule))]
     public class AzureAIProjectsContext : ModelReaderWriterContext {
         public static AzureAIProjectsContext Default { get; }
@@ -1270,38 +1282,24 @@ namespace Azure.AI.Projects {
         public static AgentClusterInsightResult AgentClusterInsightResult(ClusterInsightResult clusterInsight = null);
         public static AgentDataGenerationJobSource AgentDataGenerationJobSource(string description = null, string agentName = null, string agentVersion = null);
         public static AgentEvaluatorGenerationJobSource AgentEvaluatorGenerationJobSource(string description = null, string agentName = null, string agentVersion = null);
+        public static AgentFilterTraceSource AgentFilterTraceSource(string agentId = null, string agentName = null, string agentVersion = null, DateTimeOffset? startsOn = null, DateTimeOffset? endsOn = null, int? maxTraces = null, FilterStrategyType? filterStrategy = null);
         public static AgenticIdentityPreviewCredentials AgenticIdentityPreviewCredentials();
-        [Experimental("AAIP001")]
         public static AgentInsight AgentInsight(string id = null, string monitorId = null, string agentName = null, string agentVersion = null, string title = null, AgentInsightSeverity severity = default, string category = null, AgentInsightStatus status = default, int traceCount = 0, DateTimeOffset createdOn = default, DateTimeOffset updatedOn = default, string description = null, AgentInsightDetails details = null);
-        [Experimental("AAIP001")]
         public static AgentInsightDetails AgentInsightDetails(IEnumerable<AgentInsightHighlightedTrace> highlightedTraces = null, IEnumerable<AgentInsightLinkedTrace> linkedTraces = null, AgentInsightRecommendedAction recommendedActions = null);
-        [Experimental("AAIP001")]
         public static AgentInsightEstimatedCost AgentInsightEstimatedCost(double amount = 0);
-        [Experimental("AAIP001")]
         public static AgentInsightHighlightedTrace AgentInsightHighlightedTrace(string traceId = null, string summary = null, TimeSpan durationMs = default, int? totalTokens = null, DateTimeOffset timestamp = default);
-        [Experimental("AAIP001")]
         public static AgentInsightLinkedTrace AgentInsightLinkedTrace(string traceId = null, DateTimeOffset timestamp = default);
-        [Experimental("AAIP001")]
-        public static AgentInsightMonitor AgentInsightMonitor(string id = null, string agentName = null, bool enabled = false, double runIntervalHours = 0, string modelDeploymentName = null, DateTimeOffset? nextScheduledRunOn = null, AgentInsightEstimatedCost estimatedCost = null, AgentInsightSuspension suspension = null, AgentInsightsOverview overview = null, DateTimeOffset updatedOn = default);
-        [Experimental("AAIP001")]
-        public static AgentInsightMonitorCreate AgentInsightMonitorCreate(string agentName = null, bool? enabled = null, double? runIntervalHours = null, string modelDeploymentName = null);
-        [Experimental("AAIP001")]
-        public static AgentInsightMonitorListItem AgentInsightMonitorListItem(string id = null, string agentName = null, bool enabled = false, double runIntervalHours = 0, string modelDeploymentName = null, DateTimeOffset? nextScheduledRunOn = null, AgentInsightEstimatedCost estimatedCost = null, AgentInsightSuspension suspension = null, DateTimeOffset updatedOn = default);
-        [Experimental("AAIP001")]
+        public static AgentInsightMonitor AgentInsightMonitor(string id = null, string agentName = null, bool enabled = false, double runIntervalHours = 0, string modelDeploymentName = null, DateTimeOffset? nextScheduledRunOn = null, AgentInsightEstimatedCost estimatedCost = null, AgentInsightSuspension suspension = null, AgentInsightSummary agentSummary = null, AgentInsightPrioritiesRead priorities = null, DateTimeOffset updatedOn = default);
+        public static AgentInsightMonitorListItem AgentInsightMonitorListItem(string id = null, string agentName = null, bool enabled = false, double runIntervalHours = 0, string modelDeploymentName = null, DateTimeOffset? nextScheduledRunOn = null, AgentInsightEstimatedCost estimatedCost = null, AgentInsightSuspension suspension = null, AgentInsightPrioritiesRead priorities = null, DateTimeOffset updatedOn = default);
+        public static AgentInsightPriorities AgentInsightPriorities(IEnumerable<string> categories = null, string instructions = null);
+        public static AgentInsightPrioritiesRead AgentInsightPrioritiesRead(IEnumerable<string> categories = null, string instructions = null);
         public static AgentInsightProposedFix AgentInsightProposedFix(AgentInsightProposedFixKind kind = default, string text = null, IEnumerable<AgentInsightProposedFixChange> changes = null);
-        [Experimental("AAIP001")]
         public static AgentInsightProposedFixChange AgentInsightProposedFixChange(string path = null, string language = null, string diff = null, AgentInsightPromptSurface? surface = null, string target = null, BinaryData oldValue = null, BinaryData newValue = null);
-        [Experimental("AAIP001")]
         public static AgentInsightRecommendedAction AgentInsightRecommendedAction(AgentInsightProposedFix proposedFix = null);
-        [Experimental("AAIP001")]
-        public static AgentInsightRunCreate AgentInsightRunCreate(double? lookbackHours = null);
-        [Experimental("AAIP001")]
+        public static AgentInsightRunInputs AgentInsightRunInputs(double? lookbackHours = null);
         public static AgentInsightRunResult AgentInsightRunResult(int tracesInWindow = 0, int tracesAnalyzed = 0, int insightsCreated = 0, int insightsUpdated = 0, int insightsReopened = 0, AgentInsightTokenUsage tokenUsage = null);
-        [Experimental("AAIP001")]
-        public static AgentInsightsOverview AgentInsightsOverview(string content = null, AgentInsightOverviewSource source = default, DateTimeOffset updatedOn = default);
-        [Experimental("AAIP001")]
+        public static AgentInsightSummary AgentInsightSummary(string markdown = null);
         public static AgentInsightSuspension AgentInsightSuspension(string code = null, string message = null, DateTimeOffset occurredOn = default, IDictionary<string, BinaryData> details = null);
-        [Experimental("AAIP001")]
         public static AgentInsightTokenUsage AgentInsightTokenUsage(int inputTokens = 0, int outputTokens = 0, int? cachedTokens = null, int totalTokens = 0);
         [Experimental("AAIP001")]
         public static AgentInvocationsApiDispatchPayload AgentInvocationsApiDispatchPayload(BinaryData input = null);
@@ -1333,12 +1331,15 @@ namespace Azure.AI.Projects {
         public static AzureAIAgentTarget AzureAIAgentTarget(string name, string version, IEnumerable<ToolDescription> toolDescriptions, IEnumerable<ResponseTool> tools);
         public static AzureAIModelTarget AzureAIModelTarget(string model = null, ModelSamplingParams samplingParams = null);
         public static AzureAISearchIndex AzureAISearchIndex(string id = null, string name = null, string version = null, string description = null, IDictionary<string, string> tags = null, string connectionName = null, string indexName = null, AIProjectIndexFieldMapping fieldMapping = null);
+        public static AzureAITraceDataSourceEvalRunDataSource AzureAITraceDataSourceEvalRunDataSource(TraceSource traceSource = null);
+        public static AzureAITraceDataSourcePreviewEvalRunDataSource AzureAITraceDataSourcePreviewEvalRunDataSource(TraceSource traceSource = null);
         [Experimental("AAIP001")]
         public static AzureOpenAIModelConfiguration AzureOpenAIModelConfiguration(string modelDeploymentName = null);
         public static BlobReferenceSasCredential BlobReferenceSasCredential(Uri sasUri = null);
         public static BlobReferenceSasCredential BlobReferenceSasCredential(Uri sasUri, string type);
         [Experimental("AAIP001")]
         public static ChartCoordinate ChartCoordinate(int x = 0, int y = 0, int size = 0);
+        public static ChatCompletionTool ChatCompletionTool(FunctionObject function = null);
         [Experimental("AAIP001")]
         public static ChatSummaryMemoryItem ChatSummaryMemoryItem(string memoryId = null, DateTimeOffset updatedAt = default, string scope = null, string content = null);
         [Experimental("AAIP001")]
@@ -1351,39 +1352,63 @@ namespace Azure.AI.Projects {
         public static CodeBasedEvaluatorDefinition CodeBasedEvaluatorDefinition(BinaryData initParameters, BinaryData dataSchema, IDictionary<string, EvaluatorMetric> metrics, string codeText);
         public static ContinuousEvaluationRuleAction ContinuousEvaluationRuleAction(string evalId = null, int? maxHourlyRuns = null, double? samplingRate = null);
         public static ContinuousEvaluationRuleAction ContinuousEvaluationRuleAction(string evalId, int? maxHourlyRuns);
+        public static ConversationIdTraceSource ConversationIdTraceSource(IEnumerable<string> conversationIds = null);
+        public static ConversationsDataGenerationJobConfiguration ConversationsDataGenerationJobConfiguration(float? trainSplit = null, int? maxSamples = null, bool? redactPrivateContent = null, bool? generateTestCaseDescription = null, bool? generateTestCaseRubric = null, DataGenerationModelOptions modelOptions = null);
         public static CreateAsyncResult CreateAsyncResult(Uri location = null, Uri operationResult = null);
-        [Experimental("AAIP001")]
+        public static CreateChatCompletionRequestResponseFormat CreateChatCompletionRequestResponseFormat(string type = null);
+        public static CreateEvalCompletionsRunDataSource CreateEvalCompletionsRunDataSource(BinaryData inputMessages = null, CreateEvalCompletionsRunDataSourceSamplingParams samplingParams = null, string model = null, BinaryData source = null);
+        public static CreateEvalCompletionsRunDataSourceInputMessagesItemReference CreateEvalCompletionsRunDataSourceInputMessagesItemReference(string itemReference = null);
+        public static CreateEvalCompletionsRunDataSourceInputMessagesTemplate CreateEvalCompletionsRunDataSourceInputMessagesTemplate(IEnumerable<BinaryData> template = null);
+        public static CreateEvalCompletionsRunDataSourceSamplingParams CreateEvalCompletionsRunDataSourceSamplingParams(ReasoningEffort? reasoningEffort = null, double? temperature = null, long? maxCompletionTokens = null, double? topP = null, long? seed = null, BinaryData responseFormat = null, IEnumerable<ChatCompletionTool> tools = null);
+        public static CreateEvalJsonlRunDataSource CreateEvalJsonlRunDataSource(BinaryData source = null);
         public static CronTrigger CronTrigger(string expression = null, string timeZone = null, DateTimeOffset? startTime = null, DateTimeOffset? endTime = null);
         [Experimental("AAIP001")]
         public static CustomRoutineTrigger CustomRoutineTrigger(string provider = null, string eventName = null, IDictionary<string, BinaryData> parameters = null);
-        [Experimental("AAIP001")]
         public static DailyRecurrenceSchedule DailyRecurrenceSchedule(IEnumerable<int> hours = null);
         public static DataGenerationJobConfiguration DataGenerationJobConfiguration(string type = null, float? trainSplit = null, DataGenerationModelOptions modelOptions = null);
         public static DataGenerationJobInputs DataGenerationJobInputs(string name = null, IEnumerable<DataGenerationJobSource> sources = null, DataGenerationJobConfiguration generationConfiguration = null, string scenario = null);
         public static DataGenerationJobOutput DataGenerationJobOutput(string type = null);
-        public static DataGenerationJobResult DataGenerationJobResult(IEnumerable<DataGenerationJobOutput> outputs = null, int generatedSamples = 0, DataGenerationTokenUsage tokenUsage = null);
+        public static DataGenerationJobResult DataGenerationJobResult(IEnumerable<DataGenerationJobOutput> outputs = null, int generatedSamples = 0, DataGenerationTokenUsage tokenUsage = null, IEnumerable<DataGenerationWarning> warnings = null);
         public static DataGenerationJobSource DataGenerationJobSource(string type = null, string description = null);
         public static DataGenerationModelOptions DataGenerationModelOptions(string model = null);
         public static DataGenerationTokenUsage DataGenerationTokenUsage(long promptTokens = 0, long completionTokens = 0, long totalTokens = 0);
+        public static DataGenerationWarning DataGenerationWarning(DataGenerationWarningCode? code = null, string message = null);
         public static DatasetCredential DatasetCredential(AIProjectBlobReference blobReference = null);
         public static DatasetDataGenerationJobOutput DatasetDataGenerationJobOutput(string id = null, string name = null, string version = null, string description = null, IReadOnlyDictionary<string, string> tags = null);
+        public static DatasetEvaluationRuleAction DatasetEvaluationRuleAction(string evalId = null, BinaryData source = null, ProjectsEvaluationLevel? evaluationLevel = null);
         public static DatasetEvaluatorGenerationJobSource DatasetEvaluatorGenerationJobSource(string description = null, string name = null, string version = null);
-        public static DatasetReference DatasetReference(string name = null, string version = null);
+        [Experimental("AAIP001")]
+        public static DefinitionUpdatedDiagnosticChange DefinitionUpdatedDiagnosticChange(string id = null, string evaluatorVersion = null, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = null, EvaluatorDiagnosticActor actor = null, IEnumerable<EvaluatorFieldChange> fieldChanges = null);
         [Experimental("AAIP001")]
         public static DeleteMemoryStoreResponse DeleteMemoryStoreResponse(string name = null, bool isDeleted = false);
+        [Experimental("AAIP001")]
+        public static DimensionAddedDiagnosticChange DimensionAddedDiagnosticChange(string id = null, string evaluatorVersion = null, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = null, EvaluatorDiagnosticActor actor = null, string dimensionId = null, EvaluationsDimension after = null, IEnumerable<string> changedFields = null);
+        [Experimental("AAIP001")]
+        public static DimensionRemovedDiagnosticChange DimensionRemovedDiagnosticChange(string id = null, string evaluatorVersion = null, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = null, EvaluatorDiagnosticActor actor = null, string dimensionId = null, EvaluationsDimension before = null, IEnumerable<string> changedFields = null);
+        [Experimental("AAIP001")]
+        public static DimensionUpdatedDiagnosticChange DimensionUpdatedDiagnosticChange(string id = null, string evaluatorVersion = null, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = null, EvaluatorDiagnosticActor actor = null, string dimensionId = null, EvaluationsDimension before = null, EvaluationsDimension after = null, IEnumerable<string> changedFields = null);
         [Experimental("AAIP001")]
         public static DispatchRoutineResult DispatchRoutineResult(string dispatchId = null, string actionCorrelationId = null, string taskId = null);
         public static EmbeddingConfiguration EmbeddingConfiguration(string modelDeploymentName = null, string embeddingField = null);
         [Experimental("AAIP001")]
-        public static EndpointBasedEvaluatorDefinition EndpointBasedEvaluatorDefinition(BinaryData initParameters = null, BinaryData dataSchema = null, IDictionary<string, EvaluatorMetric> metrics = null, string connectionName = null);
+        public static EndpointBasedEvaluatorDefinition EndpointBasedEvaluatorDefinition(BinaryData initParameters = null, BinaryData dataSchema = null, IDictionary<string, EvaluatorMetric> metrics = null, string connectionName = null, EndpointEvaluatorSchemaVersion? schemaVersion = null);
+        public static EvalCsvFileIdSource EvalCsvFileIdSource(string id = null);
+        public static EvalCsvRunDataSource EvalCsvRunDataSource(EvalCsvFileIdSource source = null);
+        public static EvalItem EvalItem(CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole role = User, BinaryData content = null, EvalItemType? type = null);
+        public static EvalJsonlFileContentSource EvalJsonlFileContentSource(IEnumerable<EvalJsonlFileContentSourceContent> content = null);
+        public static EvalJsonlFileContentSourceContent EvalJsonlFileContentSourceContent(IDictionary<string, BinaryData> item = null, IDictionary<string, BinaryData> sample = null);
+        public static EvalJsonlFileIdSource EvalJsonlFileIdSource(string id = null);
         [Experimental("AAIP001")]
         public static EvalResult EvalResult(string name = null, string type = null, float score = 0, bool isPassed = false);
+        public static EvalRunDataSource EvalRunDataSource(string type = null);
         [Experimental("AAIP001")]
         public static EvalRunResultCompareItem EvalRunResultCompareItem(string treatmentRunId = null, EvalRunResultSummary treatmentRunSummary = null, float deltaEstimate = 0, float pValue = 0, TreatmentEffectType treatmentEffect = default);
         [Experimental("AAIP001")]
         public static EvalRunResultComparison EvalRunResultComparison(string testingCriteria = null, string metricName = null, string evaluatorName = null, EvalRunResultSummary baselineRunSummary = null, IEnumerable<EvalRunResultCompareItem> compareItems = null);
         [Experimental("AAIP001")]
         public static EvalRunResultSummary EvalRunResultSummary(string runId = null, int sampleCount = 0, float average = 0, float standardDeviation = 0);
+        public static EvalStoredCompletionsSource EvalStoredCompletionsSource(ProjectsMetadata metadata = null, string model = null, long? createdAfter = null, long? createdBefore = null, long? limit = null);
+        public static EvaluationAzureStandardVoiceModelConfiguration EvaluationAzureStandardVoiceModelConfiguration(string name = null, float? temperature = null);
         [Experimental("AAIP001")]
         public static EvaluationComparisonInsightRequest EvaluationComparisonInsightRequest(string evalId = null, string baselineRunId = null, IEnumerable<string> treatmentRunIds = null);
         [Experimental("AAIP001")]
@@ -1391,9 +1416,11 @@ namespace Azure.AI.Projects {
         public static EvaluationCredentialContent EvaluationCredentialContent(Uri blobUri = null);
         public static EvaluationDataGenerationJobInputs EvaluationDataGenerationJobInputs(string name = null, IEnumerable<DataGenerationJobSource> sources = null, DataGenerationJobConfiguration generationConfiguration = null, EvaluationDataGenerationJobOutputConfiguration outputConfiguration = null);
         public static EvaluationDataGenerationJobOutputConfiguration EvaluationDataGenerationJobOutputConfiguration(string name = null, string description = null, IDictionary<string, string> tags = null, DataGenerationJobOutputWriteMode? writeMode = null);
+        public static EvaluationModelConfiguration EvaluationModelConfiguration(string model = null, ModelSamplingParams samplingParams = null, EvaluationVoiceModelConfiguration voiceModel = null);
         [Experimental("AAIP001")]
         public static EvaluationResultSample EvaluationResultSample(string id = null, IDictionary<string, BinaryData> features = null, IDictionary<string, BinaryData> correlationInfo = null, EvalResult evaluationResult = null);
-        public static EvaluationRule EvaluationRule(string id = null, string displayName = null, string description = null, EvaluationRuleAction action = null, EvaluationRuleFilter filter = null, EvaluationRuleEventType eventType = default, bool enabled = false, IReadOnlyDictionary<string, string> systemData = null);
+        public static EvaluationRule EvaluationRule(string id = null, string displayName = null, string description = null, EvaluationRuleAction action = null, EvaluationRuleFilter filter = null, EvaluationRuleEventType eventType = default, ScheduleTrigger schedule = null, ScheduleProvisioningStatus? provisioningStatus = null, ProjectsError error = null, bool enabled = false, IReadOnlyDictionary<string, string> systemData = null);
+        public static EvaluationRule EvaluationRule(string id, string displayName, string description, EvaluationRuleAction action, EvaluationRuleFilter filter, EvaluationRuleEventType eventType, bool enabled, IReadOnlyDictionary<string, string> systemData);
         public static EvaluationRuleAction EvaluationRuleAction(string type = null);
         public static EvaluationRuleFilter EvaluationRuleFilter(string agentName = null);
         [Experimental("AAIP001")]
@@ -1402,17 +1429,27 @@ namespace Azure.AI.Projects {
         public static EvaluationRunClusterInsightResult EvaluationRunClusterInsightResult(ClusterInsightResult clusterInsight = null);
         [Experimental("AAIP001")]
         public static EvaluationScheduleTask EvaluationScheduleTask(IDictionary<string, string> configuration = null, string evalId = null, BinaryData evalRun = null);
-        public static EvaluationsDimension EvaluationsDimension(string id = null, string description = null, int weight = 0, bool? isAlwaysApplicable = null);
+        public static EvaluationsDimension EvaluationsDimension(string id = null, string description = null, bool? allowed = null, int? weight = null, int? generatedWeight = null, bool? isAlwaysApplicable = null);
         public static EvaluationTarget EvaluationTarget(string type = null);
         [Experimental("AAIP001")]
         public static EvaluationTaxonomy EvaluationTaxonomy(string id = null, string name = null, string version = null, string description = null, IDictionary<string, string> tags = null, EvaluationTaxonomyInput taxonomyInput = null, IEnumerable<TaxonomyCategory> taxonomyCategories = null, IDictionary<string, string> properties = null);
         [Experimental("AAIP001")]
         public static EvaluationTaxonomyInput EvaluationTaxonomyInput(string type = null);
+        public static EvaluationVoiceModelConfiguration EvaluationVoiceModelConfiguration(string type = null);
         public static EvaluatorDefinition EvaluatorDefinition(string type = null, BinaryData initParameters = null, BinaryData dataSchema = null, IDictionary<string, EvaluatorMetric> metrics = null);
-        public static EvaluatorGenerationArtifacts EvaluatorGenerationArtifacts(DatasetReference reference = null, IEnumerable<string> datasetRowKinds = null);
-        public static EvaluatorGenerationInputs EvaluatorGenerationInputs(IEnumerable<EvaluatorGenerationJobSource> sources = null, string model = null, string evaluatorName = null, string evaluatorDisplayName = null, string description = null);
+        [Experimental("AAIP001")]
+        public static EvaluatorDiagnostic EvaluatorDiagnostic(string id = null, string evaluatorVersion = null, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = null, string type = null);
+        [Experimental("AAIP001")]
+        public static EvaluatorDiagnosticActor EvaluatorDiagnosticActor(string type = null, string id = null);
+        [Experimental("AAIP001")]
+        public static EvaluatorFieldChange EvaluatorFieldChange(string field = null, IDictionary<string, BinaryData> before = null, IDictionary<string, BinaryData> after = null);
+        public static EvaluatorGenerationArtifacts EvaluatorGenerationArtifacts(VersionedDatasetReference reference = null, IEnumerable<string> datasetRowKinds = null);
+        [Experimental("AAIP001")]
+        public static EvaluatorGenerationInputs EvaluatorGenerationInputs(IEnumerable<EvaluatorGenerationJobSource> sources = null, EvaluatorGenerationCategory? category = null, string model = null, string evaluatorName = null, string evaluatorDisplayName = null, string description = null, RubricScoring scoring = null, float? passThreshold = null, IEnumerable<EvaluationsDimension> dimensions = null);
         public static EvaluatorGenerationJobSource EvaluatorGenerationJobSource(string type = null);
         public static EvaluatorGenerationTokenUsage EvaluatorGenerationTokenUsage(long inputTokens = 0, long outputTokens = 0, long totalTokens = 0);
+        [Experimental("AAIP001")]
+        public static EvaluatorHealthMetrics EvaluatorHealthMetrics(int nDimensions = 0, IEnumerable<string> dimensionIds = null, double? diversity = null, double? coverage = null, double negativeVsPositive = 0, double? overall = null, EvaluatorHealthConfidence confidence = default, IEnumerable<IList<int>> redundantPairs = null);
         public static EvaluatorMetric EvaluatorMetric(EvaluatorMetricType? type = null, EvaluatorMetricDirection? desirableDirection = null, float? minValue = null, float? maxValue = null, float? threshold = null, bool? isPrimary = null);
         public static EvaluatorMetric EvaluatorMetric(EvaluatorMetricType? type, EvaluatorMetricDirection? desirableDirection, float? minValue, float? maxValue, bool? isPrimary);
         public static EvaluatorVersion EvaluatorVersion(string displayName = null, IDictionary<string, string> metadata = null, EvaluatorType evaluatorType = default, IEnumerable<EvaluatorCategory> categories = null, IEnumerable<ProjectsEvaluationLevel> supportedEvaluationLevels = null, EvaluatorDefinition definition = null, EvaluatorGenerationArtifacts generationArtifacts = null, string generationJobId = null, IEnumerable<GenerationWarningType> warnings = null, string createdBy = null, string createdAt = null, string modifiedAt = null, string id = null, string name = null, string version = null, string description = null, IDictionary<string, string> tags = null);
@@ -1424,9 +1461,12 @@ namespace Azure.AI.Projects {
         public static FolderDataset FolderDataset(Uri dataUri = null, bool? isReference = null, string connectionName = null, string id = null, string name = null, string version = null, string description = null, IDictionary<string, string> tags = null);
         [Experimental("AAIP001")]
         public static FoundryModelWarning FoundryModelWarning(FoundryModelWarningCode? code = null, string message = null);
+        public static FunctionObject FunctionObject(string description = null, string name = null, FunctionParameters parameters = null, bool? strict = null);
+        public static FunctionParameters FunctionParameters(IDictionary<string, BinaryData> additionalProperties = null);
         [Experimental("AAIP001")]
         public static GitHubIssueRoutineTrigger GitHubIssueRoutineTrigger(string connectionId = null, string owner = null, string repository = null, GitHubIssueEvent issueEvent = default);
         [Experimental("AAIP001")]
+        public static HealthComputedDiagnosticChange HealthComputedDiagnosticChange(string id = null, string evaluatorVersion = null, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = null, EvaluatorDiagnosticActor actor = null, string generationJobId = null, EvaluatorHealthMetrics health = null);
         public static HourlyRecurrenceSchedule HourlyRecurrenceSchedule();
         [Experimental("AAIP001")]
         public static HumanEvaluationPreviewRuleAction HumanEvaluationPreviewRuleAction(string templateId = null);
@@ -1446,6 +1486,7 @@ namespace Azure.AI.Projects {
         public static InsightsMetadata InsightsMetadata(DateTimeOffset createdAt = default, DateTimeOffset? completedAt = null);
         [Experimental("AAIP001")]
         public static InsightSummary InsightSummary(int sampleCount = 0, int uniqueSubclusterCount = 0, int uniqueClusterCount = 0, string methodName = null, ClusterTokenUsage usage = null);
+        public static ItemGenerationParams ItemGenerationParams(string type = null);
         [Experimental("AAIP001")]
         public static LoraConfig LoraConfig(int? rank = null, int? alpha = null, IEnumerable<string> targetModules = null, float? dropout = null);
         public static ManagedAzureAISearchIndex ManagedAzureAISearchIndex(string id = null, string name = null, string version = null, string description = null, IDictionary<string, string> tags = null, string vectorStoreId = null);
@@ -1492,10 +1533,8 @@ namespace Azure.AI.Projects {
         public static ModelSourceData ModelSourceData(FoundryModelSourceType? sourceType = null, string jobId = null);
         [Experimental("AAIP001")]
         public static ModelVersion ModelVersion(Uri blobUri = null, FoundryModelWeightType? weightType = null, string baseModel = null, ModelSourceData source = null, LoraConfig loraConfig = null, ArtifactProfile artifactProfile = null, IEnumerable<FoundryModelWarning> warnings = null, string id = null, string name = null, string version = null, string description = null, IDictionary<string, string> tags = null);
-        [Experimental("AAIP001")]
         public static MonthlyRecurrenceSchedule MonthlyRecurrenceSchedule(IEnumerable<int> daysOfMonth = null);
         public static NoAuthenticationCredentials NoAuthenticationCredentials();
-        [Experimental("AAIP001")]
         public static OneTimeTrigger OneTimeTrigger(DateTimeOffset triggerAt = default, string timeZone = null);
         public static PendingUploadConfiguration PendingUploadConfiguration(string pendingUploadId = null, string connectionName = null);
         public static PendingUploadConfiguration PendingUploadConfiguration(string pendingUploadId, string connectionName, PendingUploadType pendingUploadType);
@@ -1503,8 +1542,11 @@ namespace Azure.AI.Projects {
         public static PendingUploadResult PendingUploadResult(AIProjectBlobReference blobReference, string pendingUploadId, string version, PendingUploadType pendingUploadType);
         [Experimental("AAIP001")]
         public static ProceduralMemoryItem ProceduralMemoryItem(string memoryId = null, DateTimeOffset updatedAt = default, string scope = null, string content = null);
+        public static ProjectsError ProjectsError(string code = null, string message = null, string target = null, IEnumerable<ProjectsError> details = null, ProjectsInnerError innererror = null);
+        public static ProjectsInnerError ProjectsInnerError(string code = null, ProjectsInnerError innererror = null);
         [Experimental("AAIP001")]
         public static ProjectsInsight ProjectsInsight(string id = null, InsightsMetadata metadata = null, OperationStatus state = default, string displayName = null, InsightRequest request = null, InsightResult result = null);
+        public static ProjectsMetadata ProjectsMetadata(IDictionary<string, string> additionalProperties = null);
         [Experimental("AAIP001")]
         public static ProjectsRoutine ProjectsRoutine(string name = null, string description = null, bool isEnabled = false, IDictionary<string, RoutineTrigger> triggers = null, RoutineAction action = null, DateTimeOffset? createdOn = null, DateTimeOffset? updatedOn = null);
         [Experimental("AAIP001")]
@@ -1515,16 +1557,25 @@ namespace Azure.AI.Projects {
         public static PromptBasedEvaluatorDefinition PromptBasedEvaluatorDefinition(BinaryData initParameters = null, BinaryData dataSchema = null, IDictionary<string, EvaluatorMetric> metrics = null, string promptText = null);
         public static PromptDataGenerationJobSource PromptDataGenerationJobSource(string description = null, string prompt = null);
         public static PromptEvaluatorGenerationJobSource PromptEvaluatorGenerationJobSource(string description = null, string prompt = null);
-        [Experimental("AAIP001")]
         public static RecurrenceSchedule RecurrenceSchedule(string type = null);
-        [Experimental("AAIP001")]
         public static RecurrenceTrigger RecurrenceTrigger(DateTimeOffset? startTime = null, DateTimeOffset? endTime = null, string timeZone = null, int interval = 0, RecurrenceSchedule schedule = null);
         [Experimental("AAIP001")]
         public static RedTeam RedTeam(string name = null, string displayName = null, int? turnCount = null, IEnumerable<AttackStrategy> attackStrategies = null, bool? isSimulationOnly = null, IEnumerable<RiskCategory> riskCategories = null, string applicationScenario = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string status = null, TargetConfig target = null);
         [Experimental("AAIP001")]
+        public static RedTeamItemGenerationParams RedTeamItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies = null, int numTurns = 0);
+        [Experimental("AAIP001")]
+        public static RedTeamSeedPromptsItemGenerationParams RedTeamSeedPromptsItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies = null, int numTurns = 0, EvalJsonlFileContentSource source = null);
+        [Experimental("AAIP001")]
+        public static RedTeamTaxonomyItemGenerationParams RedTeamTaxonomyItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies = null, int numTurns = 0, EvalJsonlFileContentSource source = null);
+        [Experimental("AAIP001")]
         public static ReinforcementFineTuningDataGenerationJobInputs ReinforcementFineTuningDataGenerationJobInputs(string name = null, IEnumerable<DataGenerationJobSource> sources = null, DataGenerationJobConfiguration generationConfiguration = null, ReinforcementFineTuningDataGenerationJobOutputConfiguration outputConfiguration = null);
         [Experimental("AAIP001")]
         public static ReinforcementFineTuningDataGenerationJobOutputConfiguration ReinforcementFineTuningDataGenerationJobOutputConfiguration(string name = null, DataGenerationJobOutputWriteMode? writeMode = null, string mergeFileId = null);
+        public static ResponseFormatJsonObject ResponseFormatJsonObject();
+        public static ResponseFormatJsonSchema ResponseFormatJsonSchema(ResponseFormatJsonSchemaJsonSchema jsonSchema = null);
+        public static ResponseFormatJsonSchemaJsonSchema ResponseFormatJsonSchemaJsonSchema(string description = null, string name = null, object schema = null, bool? strict = null);
+        public static ResponseFormatText ResponseFormatText();
+        public static ResponseRetrievalItemGenerationParams ResponseRetrievalItemGenerationParams(int maxNumTurns = 0, IDictionary<string, string> dataMapping = null, BinaryData source = null);
         [Experimental("AAIP001")]
         public static RoutineAction RoutineAction(string type = null);
         [Experimental("AAIP001")]
@@ -1533,14 +1584,18 @@ namespace Azure.AI.Projects {
         public static RoutineRun RoutineRun(string id = null, BinaryData statusInternal = null, RoutineRunPhase? phase = null, RoutineTriggerKind? triggerType = null, string triggerName = null, IDictionary<string, BinaryData> triggerEventPayload = null, RoutineAttemptSource? attemptSource = null, RoutineActionKind? actionType = null, string agentId = null, string agentEndpointId = null, string conversationId = null, string sessionId = null, DateTimeOffset? triggeredOn = null, DateTimeOffset? scheduledFireOn = null, DateTimeOffset? startedOn = null, DateTimeOffset? endedOn = null, string dispatchId = null, string actionCorrelationId = null, string responseId = null, string taskId = null, int? errorStatusCode = null, string errorType = null, string errorMessage = null);
         [Experimental("AAIP001")]
         public static RoutineTrigger RoutineTrigger(string type = null);
-        public static RubricBasedEvaluatorDefinition RubricBasedEvaluatorDefinition(BinaryData initParameters = null, BinaryData dataSchema = null, IDictionary<string, EvaluatorMetric> metrics = null, IEnumerable<EvaluationsDimension> dimensions = null, float? passThreshold = null);
+        [Experimental("AAIP001")]
+        public static RubricBasedEvaluatorDefinition RubricBasedEvaluatorDefinition(BinaryData initParameters = null, BinaryData dataSchema = null, IDictionary<string, EvaluatorMetric> metrics = null, IEnumerable<EvaluationsDimension> dimensions = null, float? passThreshold = null, RubricScoring scoring = null);
         public static RubricGenerationInputQualityWarning RubricGenerationInputQualityWarning(RubricGenerationInputQualityWarningCode code = default, RubricGenerationInputQualityWarningSeverity severity = default, string message = null, RubricGenerationInputQualityWarningSource source = default, int? sourceIndex = null);
+        [Experimental("AAIP001")]
+        public static RubricScoring RubricScoring(RubricScoringMode? mode = null);
         [Experimental("AAIP001")]
         public static ScheduleRoutineTrigger ScheduleRoutineTrigger(string cronExpression = null, string timeZone = null);
         [Experimental("AAIP001")]
         public static ScheduleRun ScheduleRun(string runId = null, string scheduleId = null, bool success = false, DateTimeOffset? triggerTime = null, string error = null, IReadOnlyDictionary<string, string> properties = null);
-        [Experimental("AAIP001")]
         public static ScheduleTrigger ScheduleTrigger(string type = null);
+        [Experimental("AAIP001")]
+        public static ServiceEvaluatorDiagnosticActor ServiceEvaluatorDiagnosticActor(string id = null);
         [Experimental("AAIP001")]
         public static SimpleQnADataGenerationJobConfiguration SimpleQnADataGenerationJobConfiguration(float? trainSplit = null, DataGenerationModelOptions modelOptions = null, int maxSamples = 0, IEnumerable<SimpleQnAFineTuningQuestionType> questionTypes = null);
         public static SimulationSeedDataGenerationJobConfiguration SimulationSeedDataGenerationJobConfiguration(float? trainSplit = null, DataGenerationModelOptions modelOptions = null, int maxSamples = 0);
@@ -1548,6 +1603,9 @@ namespace Azure.AI.Projects {
         public static SupervisedFineTuningDataGenerationJobInputs SupervisedFineTuningDataGenerationJobInputs(string name = null, IEnumerable<DataGenerationJobSource> sources = null, DataGenerationJobConfiguration generationConfiguration = null, SupervisedFineTuningDataGenerationJobOutputConfiguration outputConfiguration = null);
         [Experimental("AAIP001")]
         public static SupervisedFineTuningDataGenerationJobOutputConfiguration SupervisedFineTuningDataGenerationJobOutputConfiguration(string name = null, DataGenerationJobOutputWriteMode? writeMode = null, string mergeFileId = null);
+        public static SyntheticDataGenerationItemGenerationParams SyntheticDataGenerationItemGenerationParams(int samplesCount = 0, string prompt = null, string modelDeploymentName = null, string outputDatasetName = null, string outputDatasetId = null, IEnumerable<EvalJsonlFileIdSource> sources = null);
+        public static TargetCompletionEvalRunDataSource TargetCompletionEvalRunDataSource(CreateEvalCompletionsRunDataSourceInputMessagesItemReference inputMessages = null, BinaryData source = null, EvaluationTarget target = null, ItemGenerationParams itemGenerationParams = null);
+        public static TargetCompletionItemGenerationParams TargetCompletionItemGenerationParams(int? maxConcurrency = null);
         [Experimental("AAIP001")]
         public static TargetConfig TargetConfig(string type = null);
         [Experimental("AAIP001")]
@@ -1559,14 +1617,33 @@ namespace Azure.AI.Projects {
         public static ToolDescription ToolDescription(string name = null, string description = null);
         [Experimental("AAIP001")]
         public static ToolUseFineTuningDataGenerationJobConfiguration ToolUseFineTuningDataGenerationJobConfiguration(float? trainSplit = null, DataGenerationModelOptions modelOptions = null, int maxSamples = 0);
-        public static TracesDataGenerationJobConfiguration TracesDataGenerationJobConfiguration(float? trainSplit = null, DataGenerationModelOptions modelOptions = null, int? maxSamples = null, bool? redactPrivateContent = null);
+        public static TraceEvaluationRuleAction TraceEvaluationRuleAction(string evalId = null, BinaryData source = null, ProjectsEvaluationLevel? evaluationLevel = null);
+        public static TraceIdTraceSource TraceIdTraceSource(IEnumerable<string> traceIds = null);
+        public static TracesDataGenerationJobConfiguration TracesDataGenerationJobConfiguration(float? trainSplit = null, DataGenerationModelOptions modelOptions = null, int? maxSamples = null, bool? redactPrivateContent = null, bool? generateTestCaseRubric = null);
         public static TracesDataGenerationJobSource TracesDataGenerationJobSource(string description = null, string agentId = null, string agentName = null, string agentVersion = null, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = null, IEnumerable<string> traceIds = null);
-        public static TracesEvaluatorGenerationJobSource TracesEvaluatorGenerationJobSource(string description = null, string agentId = null, string agentName = null, string agentVersion = null, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = null);
+        public static TracesEvalRunDataSource TracesEvalRunDataSource(IEnumerable<string> traceIds = null, IEnumerable<string> conversationIds = null, string agentId = null, string agentName = null, int? lookbackHours = null, DateTimeOffset? endsOn = null, int? maxTraces = null, TimeSpan? ingestionDelaySeconds = null);
+        public static TracesEvaluatorGenerationJobSource TracesEvaluatorGenerationJobSource(string description = null, string agentId = null, string agentName = null, string agentVersion = null, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = null, IEnumerable<string> traceIds = null);
+        public static TraceSource TraceSource(string type = null);
+        public static TracesPreviewEvalRunDataSource TracesPreviewEvalRunDataSource(IEnumerable<string> traceIds = null, IEnumerable<string> conversationIds = null, string agentId = null, string agentName = null, int? lookbackHours = null, DateTimeOffset? endsOn = null, int? maxTraces = null, TimeSpan? ingestionDelaySeconds = null);
         [Experimental("AAIP001")]
         public static UpdateModelVersionOptions UpdateModelVersionOptions(string description = null, IDictionary<string, string> tags = null);
+        public static UserConversationSimulationAudioEffectsConfiguration UserConversationSimulationAudioEffectsConfiguration(IEnumerable<UserConversationSimulationAudioEffect> effects = null, int? volumePercentage = null);
+        public static UserConversationSimulationConfiguration UserConversationSimulationConfiguration(int? maxNumTurns = null, int? conversationRepetitions = null, int? desiredNumTurns = null, UserConversationSimulationAudioEffectsConfiguration audioEffects = null, UserConversationSimulationUserBehaviorConfiguration userBehavior = null);
+        public static UserConversationSimulationDefaultConfiguration UserConversationSimulationDefaultConfiguration(int? maxNumTurns = null, int? conversationRepetitions = null, int? desiredNumTurns = null, UserConversationSimulationAudioEffectsConfiguration audioEffects = null, UserConversationSimulationUserBehaviorConfiguration userBehavior = null, bool? enableConversationDatasetGeneration = null, string outputConversationDatasetName = null);
+        public static UserConversationSimulationDefaultInterruptionConfiguration UserConversationSimulationDefaultInterruptionConfiguration();
+        public static UserConversationSimulationEvalRunDataSource UserConversationSimulationEvalRunDataSource(BinaryData source = null, EvaluationTarget target = null, EvaluationModelConfiguration modelConfiguration = null, UserConversationSimulationDefaultConfiguration defaultSimulationConfiguration = null, IDictionary<string, string> dataMapping = null);
+        public static UserConversationSimulationInlineTestCasesSource UserConversationSimulationInlineTestCasesSource(IEnumerable<UserConversationSimulationTestCase> testCases = null);
+        public static UserConversationSimulationInterruptionConfiguration UserConversationSimulationInterruptionConfiguration(string type = null);
+        public static UserConversationSimulationPreviewEvalRunDataSource UserConversationSimulationPreviewEvalRunDataSource(BinaryData source = null, EvaluationTarget target = null, EvaluationModelConfiguration modelConfiguration = null, UserConversationSimulationDefaultConfiguration defaultSimulationConfiguration = null, IDictionary<string, string> dataMapping = null);
+        public static UserConversationSimulationTestCase UserConversationSimulationTestCase(string testCaseId = null, string testCaseCategory = null, string testCaseDescription = null, UserConversationSimulationConfiguration simulationConfiguration = null);
+        public static UserConversationSimulationUserBehaviorConfiguration UserConversationSimulationUserBehaviorConfiguration(UserConversationSimulationInterruptionConfiguration interruption = null);
+        [Experimental("AAIP001")]
+        public static UserEvaluatorDiagnosticActor UserEvaluatorDiagnosticActor(string id = null);
         [Experimental("AAIP001")]
         public static UserProfileMemoryItem UserProfileMemoryItem(string memoryId = null, DateTimeOffset updatedAt = default, string scope = null, string content = null);
         [Experimental("AAIP001")]
+        public static VersionCreatedDiagnosticChange VersionCreatedDiagnosticChange(string id = null, string evaluatorVersion = null, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = null, EvaluatorDiagnosticActor actor = null, string priorVersion = null, string generationJobId = null);
+        public static VersionedDatasetReference VersionedDatasetReference(string name = null, string version = null);
         public static WeeklyRecurrenceSchedule WeeklyRecurrenceSchedule(IEnumerable<DayOfWeek> daysOfWeek = null);
     }
 
@@ -1599,6 +1676,21 @@ namespace Azure.AI.Projects {
         BlobReferenceSasCredential IPersistableModel<BlobReferenceSasCredential>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<BlobReferenceSasCredential>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<BlobReferenceSasCredential>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class ChatCompletionTool : IJsonModel<ChatCompletionTool>, IPersistableModel<ChatCompletionTool> {
+        public ChatCompletionTool(FunctionObject function);
+        public FunctionObject Function { get; set; }
+        public string Type { get; }
+        protected virtual ChatCompletionTool JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual ChatCompletionTool PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ChatCompletionTool IJsonModel<ChatCompletionTool>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ChatCompletionTool>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ChatCompletionTool IPersistableModel<ChatCompletionTool>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ChatCompletionTool>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ChatCompletionTool>.Write(ModelReaderWriterOptions options);
     }
 
     public readonly struct ConnectionType : IEquatable<ConnectionType> {
@@ -1638,6 +1730,26 @@ namespace Azure.AI.Projects {
         CreateAsyncResult IPersistableModel<CreateAsyncResult>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<CreateAsyncResult>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<CreateAsyncResult>.Write(ModelReaderWriterOptions options);
+    }
+
+    [PersistableModelProxy(typeof(UnknownCreateChatCompletionRequestResponseFormat))]
+    public abstract class CreateChatCompletionRequestResponseFormat : IJsonModel<CreateChatCompletionRequestResponseFormat>, IPersistableModel<CreateChatCompletionRequestResponseFormat> {
+        protected virtual CreateChatCompletionRequestResponseFormat JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual CreateChatCompletionRequestResponseFormat PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        CreateChatCompletionRequestResponseFormat IJsonModel<CreateChatCompletionRequestResponseFormat>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<CreateChatCompletionRequestResponseFormat>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        CreateChatCompletionRequestResponseFormat IPersistableModel<CreateChatCompletionRequestResponseFormat>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<CreateChatCompletionRequestResponseFormat>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<CreateChatCompletionRequestResponseFormat>.Write(ModelReaderWriterOptions options);
+    }
+
+    public enum CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole {
+        User = 0,
+        Assistant = 1,
+        System = 2,
+        Developer = 3,
     }
 
     [Experimental("AAIP001")]
@@ -1681,7 +1793,7 @@ namespace Azure.AI.Projects {
 
     [PersistableModelProxy(typeof(UnknownDataGenerationJobConfiguration))]
     public abstract class DataGenerationJobConfiguration : IJsonModel<DataGenerationJobConfiguration>, IPersistableModel<DataGenerationJobConfiguration> {
-        public DataGenerationModelOptions ModelOptions { get; set; }
+        public virtual DataGenerationModelOptions ModelOptions { get; set; }
         public float? TrainSplit { get; set; }
         protected virtual DataGenerationJobConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
@@ -1742,6 +1854,7 @@ namespace Azure.AI.Projects {
         public int GeneratedSamples { get; }
         public IList<DataGenerationJobOutput> Outputs { get; }
         public DataGenerationTokenUsage TokenUsage { get; }
+        public IList<DataGenerationWarning> Warnings { get; }
         public static explicit operator DataGenerationJobResult(ClientResult result);
         protected virtual DataGenerationJobResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
@@ -1818,6 +1931,33 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<DataGenerationTokenUsage>.Write(ModelReaderWriterOptions options);
     }
 
+    public class DataGenerationWarning : IJsonModel<DataGenerationWarning>, IPersistableModel<DataGenerationWarning> {
+        public DataGenerationWarningCode? Code { get; }
+        public string Message { get; }
+        protected virtual DataGenerationWarning JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual DataGenerationWarning PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        DataGenerationWarning IJsonModel<DataGenerationWarning>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<DataGenerationWarning>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        DataGenerationWarning IPersistableModel<DataGenerationWarning>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<DataGenerationWarning>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<DataGenerationWarning>.Write(ModelReaderWriterOptions options);
+    }
+
+    public readonly struct DataGenerationWarningCode : IEquatable<DataGenerationWarningCode> {
+        public DataGenerationWarningCode(string value);
+        public static DataGenerationWarningCode TestCaseDescriptionGenerationIncomplete { get; }
+        public static bool operator ==(DataGenerationWarningCode left, DataGenerationWarningCode right);
+        public static implicit operator DataGenerationWarningCode(string value);
+        public static implicit operator DataGenerationWarningCode?(string value);
+        public static bool operator !=(DataGenerationWarningCode left, DataGenerationWarningCode right);
+        public bool Equals(DataGenerationWarningCode other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
     public class DatasetCredential : IJsonModel<DatasetCredential>, IPersistableModel<DatasetCredential> {
         public AIProjectBlobReference BlobReference { get; }
         public static explicit operator DatasetCredential(ClientResult result);
@@ -1865,18 +2005,19 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<DatasetEvaluatorGenerationJobSource>.Write(ModelReaderWriterOptions options);
     }
 
-    public class DatasetReference : IJsonModel<DatasetReference>, IPersistableModel<DatasetReference> {
-        public string Name { get; }
-        public string Version { get; }
-        protected virtual DatasetReference JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected virtual DatasetReference PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        DatasetReference IJsonModel<DatasetReference>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<DatasetReference>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        DatasetReference IPersistableModel<DatasetReference>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<DatasetReference>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<DatasetReference>.Write(ModelReaderWriterOptions options);
+    [Experimental("AAIP001")]
+    public class DefinitionUpdatedDiagnosticChange : EvaluatorDiagnostic, IJsonModel<DefinitionUpdatedDiagnosticChange>, IPersistableModel<DefinitionUpdatedDiagnosticChange> {
+        public EvaluatorDiagnosticActor Actor { get; }
+        public IList<EvaluatorFieldChange> FieldChanges { get; }
+        protected override EvaluatorDiagnostic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDiagnostic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        DefinitionUpdatedDiagnosticChange IJsonModel<DefinitionUpdatedDiagnosticChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<DefinitionUpdatedDiagnosticChange>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        DefinitionUpdatedDiagnosticChange IPersistableModel<DefinitionUpdatedDiagnosticChange>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<DefinitionUpdatedDiagnosticChange>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<DefinitionUpdatedDiagnosticChange>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -1912,19 +2053,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<EmbeddingConfiguration>.Write(ModelReaderWriterOptions options);
     }
 
-    public class EvaluationDataGenerationJob : DataGenerationJob, IJsonModel<EvaluationDataGenerationJob>, IPersistableModel<EvaluationDataGenerationJob> {
-        public EvaluationDataGenerationJobOutputConfiguration OutputConfiguration { get; }
-        protected override DataGenerationJob JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected override DataGenerationJob PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        EvaluationDataGenerationJob IJsonModel<EvaluationDataGenerationJob>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<EvaluationDataGenerationJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        EvaluationDataGenerationJob IPersistableModel<EvaluationDataGenerationJob>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<EvaluationDataGenerationJob>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<EvaluationDataGenerationJob>.Write(ModelReaderWriterOptions options);
-    }
-
     public class EvaluationDataGenerationJobInputs : DataGenerationJobInputs, IJsonModel<EvaluationDataGenerationJobInputs>, IPersistableModel<EvaluationDataGenerationJobInputs> {
         public EvaluationDataGenerationJobInputs(string name, IEnumerable<DataGenerationJobSource> sources, DataGenerationJobConfiguration generationConfiguration);
         public EvaluationDataGenerationJobOutputConfiguration OutputConfiguration { get; set; }
@@ -1937,37 +2065,6 @@ namespace Azure.AI.Projects {
         EvaluationDataGenerationJobInputs IPersistableModel<EvaluationDataGenerationJobInputs>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<EvaluationDataGenerationJobInputs>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<EvaluationDataGenerationJobInputs>.Write(ModelReaderWriterOptions options);
-    }
-
-    public class EvaluationDataGenerationJobOutputConfiguration : IJsonModel<EvaluationDataGenerationJobOutputConfiguration>, IPersistableModel<EvaluationDataGenerationJobOutputConfiguration> {
-        public EvaluationDataGenerationJobOutputConfiguration();
-        public string Description { get; set; }
-        public string Name { get; set; }
-        public IDictionary<string, string> Tags { get; }
-        public DataGenerationJobOutputWriteMode? WriteMode { get; set; }
-        protected virtual EvaluationDataGenerationJobOutputConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected virtual EvaluationDataGenerationJobOutputConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        EvaluationDataGenerationJobOutputConfiguration IJsonModel<EvaluationDataGenerationJobOutputConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<EvaluationDataGenerationJobOutputConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        EvaluationDataGenerationJobOutputConfiguration IPersistableModel<EvaluationDataGenerationJobOutputConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<EvaluationDataGenerationJobOutputConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<EvaluationDataGenerationJobOutputConfiguration>.Write(ModelReaderWriterOptions options);
-    }
-
-    public readonly struct EvaluationRuleActionType : IEquatable<EvaluationRuleActionType> {
-        public EvaluationRuleActionType(string value);
-        public static EvaluationRuleActionType ContinuousEvaluation { get; }
-        public static EvaluationRuleActionType HumanEvaluationPreview { get; }
-        public static bool operator ==(EvaluationRuleActionType left, EvaluationRuleActionType right);
-        public static implicit operator EvaluationRuleActionType(string value);
-        public static implicit operator EvaluationRuleActionType?(string value);
-        public static bool operator !=(EvaluationRuleActionType left, EvaluationRuleActionType right);
-        public bool Equals(EvaluationRuleActionType other);
-        public override bool Equals(object obj);
-        public override int GetHashCode();
-        public override string ToString();
     }
 
     public readonly struct EvaluatorType : IEquatable<EvaluatorType> {
@@ -2027,6 +2124,20 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<FileDataset>.Write(ModelReaderWriterOptions options);
     }
 
+    public readonly struct FilterStrategyType : IEquatable<FilterStrategyType> {
+        public FilterStrategyType(string value);
+        public static FilterStrategyType RandomSampling { get; }
+        public static FilterStrategyType SmartFiltering { get; }
+        public static bool operator ==(FilterStrategyType left, FilterStrategyType right);
+        public static implicit operator FilterStrategyType(string value);
+        public static implicit operator FilterStrategyType?(string value);
+        public static bool operator !=(FilterStrategyType left, FilterStrategyType right);
+        public bool Equals(FilterStrategyType other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
     public class FolderDataset : AIProjectDataset, IJsonModel<FolderDataset>, IPersistableModel<FolderDataset> {
         public FolderDataset();
         public FolderDataset(Uri dataUri);
@@ -2047,13 +2158,12 @@ namespace Azure.AI.Projects {
         RedTeamsV1Preview = 2,
         InsightsV1Preview = 3,
         MemoryStoresV1Preview = 4,
-        AgentInsightsV1Preview = 5,
-        RoutinesV2Preview = 6,
-        SkillsV1Preview = 7,
-        DataGenerationJobsV1Preview = 8,
-        ModelsV1Preview = 9,
-        ModelRouterControlsV1Preview = 10,
-        FinetuningSessionsV1Preview = 11,
+        RoutinesV2Preview = 5,
+        SkillsV1Preview = 6,
+        DataGenerationJobsV1Preview = 7,
+        ModelsV1Preview = 8,
+        ModelRouterControlsV1Preview = 9,
+        FinetuningSessionsV1Preview = 10,
     }
 
     [Experimental("AAIP001")]
@@ -2151,6 +2261,37 @@ namespace Azure.AI.Projects {
         public override string ToString();
     }
 
+    public class FunctionObject : IJsonModel<FunctionObject>, IPersistableModel<FunctionObject> {
+        public FunctionObject(string name);
+        public string Description { get; set; }
+        public string Name { get; set; }
+        public FunctionParameters Parameters { get; set; }
+        public bool? Strict { get; set; }
+        protected virtual FunctionObject JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual FunctionObject PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        FunctionObject IJsonModel<FunctionObject>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<FunctionObject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        FunctionObject IPersistableModel<FunctionObject>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<FunctionObject>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<FunctionObject>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class FunctionParameters : IJsonModel<FunctionParameters>, IPersistableModel<FunctionParameters> {
+        public FunctionParameters();
+        public IDictionary<string, BinaryData> AdditionalProperties { get; }
+        protected virtual FunctionParameters JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual FunctionParameters PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        FunctionParameters IJsonModel<FunctionParameters>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<FunctionParameters>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        FunctionParameters IPersistableModel<FunctionParameters>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<FunctionParameters>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<FunctionParameters>.Write(ModelReaderWriterOptions options);
+    }
+
     public readonly struct GenerationWarningType : IEquatable<GenerationWarningType> {
         public GenerationWarningType(string value);
         public static GenerationWarningType InputQuality { get; }
@@ -2195,6 +2336,35 @@ namespace Azure.AI.Projects {
         GitHubIssueRoutineTrigger IPersistableModel<GitHubIssueRoutineTrigger>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<GitHubIssueRoutineTrigger>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<GitHubIssueRoutineTrigger>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public class HealthComputedDiagnosticChange : EvaluatorDiagnostic, IJsonModel<HealthComputedDiagnosticChange>, IPersistableModel<HealthComputedDiagnosticChange> {
+        public EvaluatorDiagnosticActor Actor { get; }
+        public string GenerationJobId { get; }
+        public EvaluatorHealthMetrics Health { get; }
+        protected override EvaluatorDiagnostic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDiagnostic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        HealthComputedDiagnosticChange IJsonModel<HealthComputedDiagnosticChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<HealthComputedDiagnosticChange>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        HealthComputedDiagnosticChange IPersistableModel<HealthComputedDiagnosticChange>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<HealthComputedDiagnosticChange>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<HealthComputedDiagnosticChange>.Write(ModelReaderWriterOptions options);
+    }
+
+    [PersistableModelProxy(typeof(UnknownItemGenerationParams))]
+    public abstract class ItemGenerationParams : IJsonModel<ItemGenerationParams>, IPersistableModel<ItemGenerationParams> {
+        protected virtual ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ItemGenerationParams IJsonModel<ItemGenerationParams>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ItemGenerationParams>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ItemGenerationParams IPersistableModel<ItemGenerationParams>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ItemGenerationParams>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ItemGenerationParams>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -2464,6 +2634,37 @@ namespace Azure.AI.Projects {
         public virtual AsyncCollectionResult<ScheduleRun> GetRunsAsync(string id, ScheduleTaskType? type = null, bool? enabled = null, CancellationToken cancellationToken = default);
     }
 
+    public class ProjectsError : IJsonModel<ProjectsError>, IPersistableModel<ProjectsError> {
+        public string Code { get; }
+        public IList<ProjectsError> Details { get; }
+        public ProjectsInnerError Innererror { get; }
+        public string Message { get; }
+        public string Target { get; }
+        protected virtual ProjectsError JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual ProjectsError PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ProjectsError IJsonModel<ProjectsError>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ProjectsError>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ProjectsError IPersistableModel<ProjectsError>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ProjectsError>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ProjectsError>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class ProjectsInnerError : IJsonModel<ProjectsInnerError>, IPersistableModel<ProjectsInnerError> {
+        public string Code { get; }
+        public ProjectsInnerError Innererror { get; }
+        protected virtual ProjectsInnerError JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual ProjectsInnerError PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ProjectsInnerError IJsonModel<ProjectsInnerError>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ProjectsInnerError>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ProjectsInnerError IPersistableModel<ProjectsInnerError>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ProjectsInnerError>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ProjectsInnerError>.Write(ModelReaderWriterOptions options);
+    }
+
     public readonly struct ProjectsJobStatus : IEquatable<ProjectsJobStatus> {
         public ProjectsJobStatus(string value);
         public static ProjectsJobStatus Cancelled { get; }
@@ -2479,6 +2680,20 @@ namespace Azure.AI.Projects {
         public override bool Equals(object obj);
         public override int GetHashCode();
         public override string ToString();
+    }
+
+    public class ProjectsMetadata : IJsonModel<ProjectsMetadata>, IPersistableModel<ProjectsMetadata> {
+        public ProjectsMetadata();
+        public IDictionary<string, string> AdditionalProperties { get; }
+        protected virtual ProjectsMetadata JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual ProjectsMetadata PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ProjectsMetadata IJsonModel<ProjectsMetadata>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ProjectsMetadata>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ProjectsMetadata IPersistableModel<ProjectsMetadata>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ProjectsMetadata>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ProjectsMetadata>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP002")]
@@ -2574,6 +2789,75 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<PromptEvaluatorGenerationJobSource>.Write(ModelReaderWriterOptions options);
     }
 
+    public readonly struct ReasoningEffort : IEquatable<ReasoningEffort> {
+        public ReasoningEffort(string value);
+        public static ReasoningEffort High { get; }
+        public static ReasoningEffort Low { get; }
+        public static ReasoningEffort Max { get; }
+        public static ReasoningEffort Medium { get; }
+        public static ReasoningEffort Minimal { get; }
+        public static ReasoningEffort None { get; }
+        public static ReasoningEffort Xhigh { get; }
+        public static bool operator ==(ReasoningEffort left, ReasoningEffort right);
+        public static implicit operator ReasoningEffort(string value);
+        public static implicit operator ReasoningEffort?(string value);
+        public static bool operator !=(ReasoningEffort left, ReasoningEffort right);
+        public bool Equals(ReasoningEffort other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
+    [Experimental("AAIP001")]
+    public class RedTeamItemGenerationParams : ItemGenerationParams, IJsonModel<RedTeamItemGenerationParams>, IPersistableModel<RedTeamItemGenerationParams> {
+        public RedTeamItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns);
+        public IList<AttackStrategy> AttackStrategies { get; }
+        public int NumTurns { get; set; }
+        protected override ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        RedTeamItemGenerationParams IJsonModel<RedTeamItemGenerationParams>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<RedTeamItemGenerationParams>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        RedTeamItemGenerationParams IPersistableModel<RedTeamItemGenerationParams>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<RedTeamItemGenerationParams>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<RedTeamItemGenerationParams>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public class RedTeamSeedPromptsItemGenerationParams : ItemGenerationParams, IJsonModel<RedTeamSeedPromptsItemGenerationParams>, IPersistableModel<RedTeamSeedPromptsItemGenerationParams> {
+        public RedTeamSeedPromptsItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source);
+        public IList<AttackStrategy> AttackStrategies { get; }
+        public int NumTurns { get; set; }
+        public EvalJsonlFileContentSource Source { get; set; }
+        protected override ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        RedTeamSeedPromptsItemGenerationParams IJsonModel<RedTeamSeedPromptsItemGenerationParams>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<RedTeamSeedPromptsItemGenerationParams>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        RedTeamSeedPromptsItemGenerationParams IPersistableModel<RedTeamSeedPromptsItemGenerationParams>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<RedTeamSeedPromptsItemGenerationParams>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<RedTeamSeedPromptsItemGenerationParams>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public class RedTeamTaxonomyItemGenerationParams : ItemGenerationParams, IJsonModel<RedTeamTaxonomyItemGenerationParams>, IPersistableModel<RedTeamTaxonomyItemGenerationParams> {
+        public RedTeamTaxonomyItemGenerationParams(IEnumerable<AttackStrategy> attackStrategies, int numTurns, EvalJsonlFileContentSource source);
+        public IList<AttackStrategy> AttackStrategies { get; }
+        public int NumTurns { get; set; }
+        public EvalJsonlFileContentSource Source { get; set; }
+        protected override ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        RedTeamTaxonomyItemGenerationParams IJsonModel<RedTeamTaxonomyItemGenerationParams>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<RedTeamTaxonomyItemGenerationParams>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        RedTeamTaxonomyItemGenerationParams IPersistableModel<RedTeamTaxonomyItemGenerationParams>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<RedTeamTaxonomyItemGenerationParams>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<RedTeamTaxonomyItemGenerationParams>.Write(ModelReaderWriterOptions options);
+    }
+
     [Experimental("AAIP001")]
     public class ReinforcementFineTuningDataGenerationJob : DataGenerationJob, IJsonModel<ReinforcementFineTuningDataGenerationJob>, IPersistableModel<ReinforcementFineTuningDataGenerationJob> {
         public ReinforcementFineTuningDataGenerationJobOutputConfiguration OutputConfiguration { get; }
@@ -2618,6 +2902,65 @@ namespace Azure.AI.Projects {
         ReinforcementFineTuningDataGenerationJobOutputConfiguration IPersistableModel<ReinforcementFineTuningDataGenerationJobOutputConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<ReinforcementFineTuningDataGenerationJobOutputConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<ReinforcementFineTuningDataGenerationJobOutputConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class ResponseFormatJsonObject : IJsonModel<ResponseFormatJsonObject>, IPersistableModel<ResponseFormatJsonObject> {
+        public ResponseFormatJsonObject();
+        public string Type { get; }
+        protected virtual ResponseFormatJsonObject JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual ResponseFormatJsonObject PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ResponseFormatJsonObject IJsonModel<ResponseFormatJsonObject>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ResponseFormatJsonObject>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ResponseFormatJsonObject IPersistableModel<ResponseFormatJsonObject>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ResponseFormatJsonObject>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ResponseFormatJsonObject>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class ResponseFormatJsonSchema : CreateChatCompletionRequestResponseFormat, IJsonModel<ResponseFormatJsonSchema>, IPersistableModel<ResponseFormatJsonSchema> {
+        public ResponseFormatJsonSchema(ResponseFormatJsonSchemaJsonSchema jsonSchema);
+        public ResponseFormatJsonSchemaJsonSchema JsonSchema { get; set; }
+        protected override CreateChatCompletionRequestResponseFormat JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override CreateChatCompletionRequestResponseFormat PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ResponseFormatJsonSchema IJsonModel<ResponseFormatJsonSchema>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ResponseFormatJsonSchema>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ResponseFormatJsonSchema IPersistableModel<ResponseFormatJsonSchema>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ResponseFormatJsonSchema>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ResponseFormatJsonSchema>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class ResponseFormatJsonSchemaJsonSchema : IJsonModel<ResponseFormatJsonSchemaJsonSchema>, IPersistableModel<ResponseFormatJsonSchemaJsonSchema> {
+        public ResponseFormatJsonSchemaJsonSchema(string name);
+        public string Description { get; set; }
+        public string Name { get; set; }
+        public object Schema { get; set; }
+        public bool? Strict { get; set; }
+        protected virtual ResponseFormatJsonSchemaJsonSchema JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual ResponseFormatJsonSchemaJsonSchema PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ResponseFormatJsonSchemaJsonSchema IJsonModel<ResponseFormatJsonSchemaJsonSchema>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ResponseFormatJsonSchemaJsonSchema>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ResponseFormatJsonSchemaJsonSchema IPersistableModel<ResponseFormatJsonSchemaJsonSchema>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ResponseFormatJsonSchemaJsonSchema>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ResponseFormatJsonSchemaJsonSchema>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class ResponseFormatText : IJsonModel<ResponseFormatText>, IPersistableModel<ResponseFormatText> {
+        public ResponseFormatText();
+        public string Type { get; }
+        protected virtual ResponseFormatText JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual ResponseFormatText PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ResponseFormatText IJsonModel<ResponseFormatText>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ResponseFormatText>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ResponseFormatText IPersistableModel<ResponseFormatText>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ResponseFormatText>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ResponseFormatText>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -2763,21 +3106,6 @@ namespace Azure.AI.Projects {
         public override bool Equals(object obj);
         public override int GetHashCode();
         public override string ToString();
-    }
-
-    public class RubricBasedEvaluatorDefinition : EvaluatorDefinition, IJsonModel<RubricBasedEvaluatorDefinition>, IPersistableModel<RubricBasedEvaluatorDefinition> {
-        public RubricBasedEvaluatorDefinition(IEnumerable<EvaluationsDimension> dimensions);
-        public IList<EvaluationsDimension> Dimensions { get; }
-        public float? PassThreshold { get; set; }
-        protected override EvaluatorDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected override EvaluatorDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        RubricBasedEvaluatorDefinition IJsonModel<RubricBasedEvaluatorDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<RubricBasedEvaluatorDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        RubricBasedEvaluatorDefinition IPersistableModel<RubricBasedEvaluatorDefinition>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<RubricBasedEvaluatorDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<RubricBasedEvaluatorDefinition>.Write(ModelReaderWriterOptions options);
     }
 
     public class RubricGenerationInputQualityWarning : IJsonModel<RubricGenerationInputQualityWarning>, IPersistableModel<RubricGenerationInputQualityWarning> {
@@ -2953,6 +3281,39 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<SupervisedFineTuningDataGenerationJobOutputConfiguration>.Write(ModelReaderWriterOptions options);
     }
 
+    public class SyntheticDataGenerationItemGenerationParams : ItemGenerationParams, IJsonModel<SyntheticDataGenerationItemGenerationParams>, IPersistableModel<SyntheticDataGenerationItemGenerationParams> {
+        public SyntheticDataGenerationItemGenerationParams(int samplesCount, string modelDeploymentName, IEnumerable<EvalJsonlFileIdSource> sources);
+        public string ModelDeploymentName { get; set; }
+        public string OutputDatasetId { get; }
+        public string OutputDatasetName { get; set; }
+        public string Prompt { get; set; }
+        public int SamplesCount { get; set; }
+        public IList<EvalJsonlFileIdSource> Sources { get; }
+        protected override ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        SyntheticDataGenerationItemGenerationParams IJsonModel<SyntheticDataGenerationItemGenerationParams>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<SyntheticDataGenerationItemGenerationParams>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        SyntheticDataGenerationItemGenerationParams IPersistableModel<SyntheticDataGenerationItemGenerationParams>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<SyntheticDataGenerationItemGenerationParams>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<SyntheticDataGenerationItemGenerationParams>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class TargetCompletionItemGenerationParams : ItemGenerationParams, IJsonModel<TargetCompletionItemGenerationParams>, IPersistableModel<TargetCompletionItemGenerationParams> {
+        public TargetCompletionItemGenerationParams();
+        public int? MaxConcurrency { get; set; }
+        protected override ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TargetCompletionItemGenerationParams IJsonModel<TargetCompletionItemGenerationParams>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TargetCompletionItemGenerationParams>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TargetCompletionItemGenerationParams IPersistableModel<TargetCompletionItemGenerationParams>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TargetCompletionItemGenerationParams>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TargetCompletionItemGenerationParams>.Write(ModelReaderWriterOptions options);
+    }
+
     [Experimental("AAIP001")]
     public class TimerRoutineTrigger : RoutineTrigger, IJsonModel<TimerRoutineTrigger>, IPersistableModel<TimerRoutineTrigger> {
         public TimerRoutineTrigger();
@@ -2998,21 +3359,6 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<ToolUseFineTuningDataGenerationJobConfiguration>.Write(ModelReaderWriterOptions options);
     }
 
-    public class TracesDataGenerationJobConfiguration : DataGenerationJobConfiguration, IJsonModel<TracesDataGenerationJobConfiguration>, IPersistableModel<TracesDataGenerationJobConfiguration> {
-        public TracesDataGenerationJobConfiguration();
-        public int? MaxSamples { get; set; }
-        public bool? RedactPrivateContent { get; set; }
-        protected override DataGenerationJobConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected override DataGenerationJobConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        TracesDataGenerationJobConfiguration IJsonModel<TracesDataGenerationJobConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<TracesDataGenerationJobConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        TracesDataGenerationJobConfiguration IPersistableModel<TracesDataGenerationJobConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<TracesDataGenerationJobConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<TracesDataGenerationJobConfiguration>.Write(ModelReaderWriterOptions options);
-    }
-
     public class TracesDataGenerationJobSource : DataGenerationJobSource, IJsonModel<TracesDataGenerationJobSource>, IPersistableModel<TracesDataGenerationJobSource> {
         public TracesDataGenerationJobSource(DateTimeOffset startsOn);
         public string AgentId { get; set; }
@@ -3031,25 +3377,6 @@ namespace Azure.AI.Projects {
         TracesDataGenerationJobSource IPersistableModel<TracesDataGenerationJobSource>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<TracesDataGenerationJobSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<TracesDataGenerationJobSource>.Write(ModelReaderWriterOptions options);
-    }
-
-    public class TracesEvaluatorGenerationJobSource : EvaluatorGenerationJobSource, IJsonModel<TracesEvaluatorGenerationJobSource>, IPersistableModel<TracesEvaluatorGenerationJobSource> {
-        public TracesEvaluatorGenerationJobSource(DateTimeOffset startsOn);
-        public string AgentId { get; set; }
-        public string AgentName { get; set; }
-        public string AgentVersion { get; set; }
-        public string Description { get; set; }
-        public DateTimeOffset? EndsOn { get; set; }
-        public DateTimeOffset StartsOn { get; set; }
-        protected override EvaluatorGenerationJobSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        protected override EvaluatorGenerationJobSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
-        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
-        TracesEvaluatorGenerationJobSource IJsonModel<TracesEvaluatorGenerationJobSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
-        void IJsonModel<TracesEvaluatorGenerationJobSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
-        TracesEvaluatorGenerationJobSource IPersistableModel<TracesEvaluatorGenerationJobSource>.Create(BinaryData data, ModelReaderWriterOptions options);
-        string IPersistableModel<TracesEvaluatorGenerationJobSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
-        BinaryData IPersistableModel<TracesEvaluatorGenerationJobSource>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -3086,6 +3413,22 @@ namespace Azure.AI.Projects {
         BinaryData IPersistableModel<UpdateModelVersionOptions>.Write(ModelReaderWriterOptions options);
     }
 
+    [Experimental("AAIP001")]
+    public class VersionCreatedDiagnosticChange : EvaluatorDiagnostic, IJsonModel<VersionCreatedDiagnosticChange>, IPersistableModel<VersionCreatedDiagnosticChange> {
+        public EvaluatorDiagnosticActor Actor { get; }
+        public string GenerationJobId { get; }
+        public string PriorVersion { get; }
+        protected override EvaluatorDiagnostic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDiagnostic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        VersionCreatedDiagnosticChange IJsonModel<VersionCreatedDiagnosticChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<VersionCreatedDiagnosticChange>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        VersionCreatedDiagnosticChange IPersistableModel<VersionCreatedDiagnosticChange>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<VersionCreatedDiagnosticChange>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<VersionCreatedDiagnosticChange>.Write(ModelReaderWriterOptions options);
+    }
+
 }
 
 namespace Azure.AI.Projects.Evaluation {
@@ -3117,6 +3460,57 @@ namespace Azure.AI.Projects.Evaluation {
         AgentClusterInsightResult IPersistableModel<AgentClusterInsightResult>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<AgentClusterInsightResult>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<AgentClusterInsightResult>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class AgentFilterTraceSource : TraceSource, IJsonModel<AgentFilterTraceSource>, IPersistableModel<AgentFilterTraceSource> {
+        public AgentFilterTraceSource();
+        public string AgentId { get; set; }
+        public string AgentName { get; set; }
+        public string AgentVersion { get; set; }
+        public DateTimeOffset? EndsOn { get; set; }
+        public FilterStrategyType? FilterStrategy { get; set; }
+        public int? MaxTraces { get; set; }
+        public DateTimeOffset? StartsOn { get; set; }
+        protected override TraceSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override TraceSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        AgentFilterTraceSource IJsonModel<AgentFilterTraceSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AgentFilterTraceSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AgentFilterTraceSource IPersistableModel<AgentFilterTraceSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AgentFilterTraceSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AgentFilterTraceSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class AgentInsightHighlightedTrace : IJsonModel<AgentInsightHighlightedTrace>, IPersistableModel<AgentInsightHighlightedTrace> {
+        public TimeSpan DurationMs { get; }
+        public string Summary { get; }
+        public DateTimeOffset Timestamp { get; }
+        public int? TotalTokens { get; }
+        public string TraceId { get; }
+        protected virtual AgentInsightHighlightedTrace JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual AgentInsightHighlightedTrace PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        AgentInsightHighlightedTrace IJsonModel<AgentInsightHighlightedTrace>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AgentInsightHighlightedTrace>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AgentInsightHighlightedTrace IPersistableModel<AgentInsightHighlightedTrace>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AgentInsightHighlightedTrace>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AgentInsightHighlightedTrace>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class AgentInsightLinkedTrace : IJsonModel<AgentInsightLinkedTrace>, IPersistableModel<AgentInsightLinkedTrace> {
+        public DateTimeOffset Timestamp { get; }
+        public string TraceId { get; }
+        protected virtual AgentInsightLinkedTrace JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual AgentInsightLinkedTrace PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        AgentInsightLinkedTrace IJsonModel<AgentInsightLinkedTrace>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AgentInsightLinkedTrace>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AgentInsightLinkedTrace IPersistableModel<AgentInsightLinkedTrace>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AgentInsightLinkedTrace>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AgentInsightLinkedTrace>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -3209,6 +3603,34 @@ namespace Azure.AI.Projects.Evaluation {
         AzureAIModelTarget IPersistableModel<AzureAIModelTarget>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<AzureAIModelTarget>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<AzureAIModelTarget>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class AzureAITraceDataSourceEvalRunDataSource : EvalRunDataSource, IJsonModel<AzureAITraceDataSourceEvalRunDataSource>, IPersistableModel<AzureAITraceDataSourceEvalRunDataSource> {
+        public AzureAITraceDataSourceEvalRunDataSource();
+        public TraceSource TraceSource { get; set; }
+        protected override EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        AzureAITraceDataSourceEvalRunDataSource IJsonModel<AzureAITraceDataSourceEvalRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AzureAITraceDataSourceEvalRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AzureAITraceDataSourceEvalRunDataSource IPersistableModel<AzureAITraceDataSourceEvalRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AzureAITraceDataSourceEvalRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AzureAITraceDataSourceEvalRunDataSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class AzureAITraceDataSourcePreviewEvalRunDataSource : EvalRunDataSource, IJsonModel<AzureAITraceDataSourcePreviewEvalRunDataSource>, IPersistableModel<AzureAITraceDataSourcePreviewEvalRunDataSource> {
+        public AzureAITraceDataSourcePreviewEvalRunDataSource();
+        public TraceSource TraceSource { get; set; }
+        protected override EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        AzureAITraceDataSourcePreviewEvalRunDataSource IJsonModel<AzureAITraceDataSourcePreviewEvalRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<AzureAITraceDataSourcePreviewEvalRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        AzureAITraceDataSourcePreviewEvalRunDataSource IPersistableModel<AzureAITraceDataSourcePreviewEvalRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<AzureAITraceDataSourcePreviewEvalRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<AzureAITraceDataSourcePreviewEvalRunDataSource>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -3310,7 +3732,121 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<ContinuousEvaluationRuleAction>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
+    public class ConversationIdTraceSource : TraceSource, IJsonModel<ConversationIdTraceSource>, IPersistableModel<ConversationIdTraceSource> {
+        public ConversationIdTraceSource(IEnumerable<string> conversationIds);
+        public IList<string> ConversationIds { get; }
+        protected override TraceSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override TraceSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ConversationIdTraceSource IJsonModel<ConversationIdTraceSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ConversationIdTraceSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ConversationIdTraceSource IPersistableModel<ConversationIdTraceSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ConversationIdTraceSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ConversationIdTraceSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class ConversationsDataGenerationJobConfiguration : DataGenerationJobConfiguration, IJsonModel<ConversationsDataGenerationJobConfiguration>, IPersistableModel<ConversationsDataGenerationJobConfiguration> {
+        public ConversationsDataGenerationJobConfiguration();
+        public bool? GenerateTestCaseDescription { get; set; }
+        public bool? GenerateTestCaseRubric { get; set; }
+        public int? MaxSamples { get; set; }
+        public override DataGenerationModelOptions ModelOptions { get; set; }
+        public bool? RedactPrivateContent { get; set; }
+        protected override DataGenerationJobConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override DataGenerationJobConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ConversationsDataGenerationJobConfiguration IJsonModel<ConversationsDataGenerationJobConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ConversationsDataGenerationJobConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ConversationsDataGenerationJobConfiguration IPersistableModel<ConversationsDataGenerationJobConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ConversationsDataGenerationJobConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ConversationsDataGenerationJobConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class CreateEvalCompletionsRunDataSource : IJsonModel<CreateEvalCompletionsRunDataSource>, IPersistableModel<CreateEvalCompletionsRunDataSource> {
+        public CreateEvalCompletionsRunDataSource(BinaryData source);
+        public BinaryData InputMessages { get; set; }
+        public string Model { get; set; }
+        public CreateEvalCompletionsRunDataSourceSamplingParams SamplingParams { get; set; }
+        public BinaryData Source { get; set; }
+        public string Type { get; }
+        protected virtual CreateEvalCompletionsRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual CreateEvalCompletionsRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        CreateEvalCompletionsRunDataSource IJsonModel<CreateEvalCompletionsRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<CreateEvalCompletionsRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        CreateEvalCompletionsRunDataSource IPersistableModel<CreateEvalCompletionsRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<CreateEvalCompletionsRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<CreateEvalCompletionsRunDataSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class CreateEvalCompletionsRunDataSourceInputMessagesItemReference : IJsonModel<CreateEvalCompletionsRunDataSourceInputMessagesItemReference>, IPersistableModel<CreateEvalCompletionsRunDataSourceInputMessagesItemReference> {
+        public CreateEvalCompletionsRunDataSourceInputMessagesItemReference(string itemReference);
+        public string ItemReference { get; set; }
+        public string Type { get; }
+        protected virtual CreateEvalCompletionsRunDataSourceInputMessagesItemReference JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual CreateEvalCompletionsRunDataSourceInputMessagesItemReference PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        CreateEvalCompletionsRunDataSourceInputMessagesItemReference IJsonModel<CreateEvalCompletionsRunDataSourceInputMessagesItemReference>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<CreateEvalCompletionsRunDataSourceInputMessagesItemReference>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        CreateEvalCompletionsRunDataSourceInputMessagesItemReference IPersistableModel<CreateEvalCompletionsRunDataSourceInputMessagesItemReference>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<CreateEvalCompletionsRunDataSourceInputMessagesItemReference>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<CreateEvalCompletionsRunDataSourceInputMessagesItemReference>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class CreateEvalCompletionsRunDataSourceInputMessagesTemplate : IJsonModel<CreateEvalCompletionsRunDataSourceInputMessagesTemplate>, IPersistableModel<CreateEvalCompletionsRunDataSourceInputMessagesTemplate> {
+        public CreateEvalCompletionsRunDataSourceInputMessagesTemplate(IEnumerable<BinaryData> template);
+        public IList<BinaryData> Template { get; }
+        public string Type { get; }
+        protected virtual CreateEvalCompletionsRunDataSourceInputMessagesTemplate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual CreateEvalCompletionsRunDataSourceInputMessagesTemplate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        CreateEvalCompletionsRunDataSourceInputMessagesTemplate IJsonModel<CreateEvalCompletionsRunDataSourceInputMessagesTemplate>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<CreateEvalCompletionsRunDataSourceInputMessagesTemplate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        CreateEvalCompletionsRunDataSourceInputMessagesTemplate IPersistableModel<CreateEvalCompletionsRunDataSourceInputMessagesTemplate>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<CreateEvalCompletionsRunDataSourceInputMessagesTemplate>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<CreateEvalCompletionsRunDataSourceInputMessagesTemplate>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class CreateEvalCompletionsRunDataSourceSamplingParams : IJsonModel<CreateEvalCompletionsRunDataSourceSamplingParams>, IPersistableModel<CreateEvalCompletionsRunDataSourceSamplingParams> {
+        public CreateEvalCompletionsRunDataSourceSamplingParams();
+        public long? MaxCompletionTokens { get; set; }
+        public ReasoningEffort? ReasoningEffort { get; set; }
+        public BinaryData ResponseFormat { get; set; }
+        public long? Seed { get; set; }
+        public double? Temperature { get; set; }
+        public IList<ChatCompletionTool> Tools { get; }
+        public double? TopP { get; set; }
+        protected virtual CreateEvalCompletionsRunDataSourceSamplingParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual CreateEvalCompletionsRunDataSourceSamplingParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        CreateEvalCompletionsRunDataSourceSamplingParams IJsonModel<CreateEvalCompletionsRunDataSourceSamplingParams>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<CreateEvalCompletionsRunDataSourceSamplingParams>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        CreateEvalCompletionsRunDataSourceSamplingParams IPersistableModel<CreateEvalCompletionsRunDataSourceSamplingParams>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<CreateEvalCompletionsRunDataSourceSamplingParams>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<CreateEvalCompletionsRunDataSourceSamplingParams>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class CreateEvalJsonlRunDataSource : IJsonModel<CreateEvalJsonlRunDataSource>, IPersistableModel<CreateEvalJsonlRunDataSource> {
+        public CreateEvalJsonlRunDataSource(BinaryData source);
+        public BinaryData Source { get; set; }
+        public string Type { get; }
+        protected virtual CreateEvalJsonlRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual CreateEvalJsonlRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        CreateEvalJsonlRunDataSource IJsonModel<CreateEvalJsonlRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<CreateEvalJsonlRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        CreateEvalJsonlRunDataSource IPersistableModel<CreateEvalJsonlRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<CreateEvalJsonlRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<CreateEvalJsonlRunDataSource>.Write(ModelReaderWriterOptions options);
+    }
+
     public class CronTrigger : ScheduleTrigger, IJsonModel<CronTrigger>, IPersistableModel<CronTrigger> {
         public CronTrigger(string expression);
         public DateTimeOffset? EndTime { get; set; }
@@ -3328,8 +3864,8 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<CronTrigger>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class DailyRecurrenceSchedule : RecurrenceSchedule, IJsonModel<DailyRecurrenceSchedule>, IPersistableModel<DailyRecurrenceSchedule> {
+        public DailyRecurrenceSchedule();
         public DailyRecurrenceSchedule(IEnumerable<int> hours);
         public IList<int> Hours { get; }
         protected override RecurrenceSchedule JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
@@ -3343,10 +3879,79 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<DailyRecurrenceSchedule>.Write(ModelReaderWriterOptions options);
     }
 
+    public class DatasetEvaluationRuleAction : EvaluationRuleAction, IJsonModel<DatasetEvaluationRuleAction>, IPersistableModel<DatasetEvaluationRuleAction> {
+        public DatasetEvaluationRuleAction(string evalId, BinaryData source);
+        public string EvalId { get; set; }
+        public ProjectsEvaluationLevel? EvaluationLevel { get; set; }
+        public BinaryData Source { get; set; }
+        protected override EvaluationRuleAction JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluationRuleAction PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        DatasetEvaluationRuleAction IJsonModel<DatasetEvaluationRuleAction>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<DatasetEvaluationRuleAction>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        DatasetEvaluationRuleAction IPersistableModel<DatasetEvaluationRuleAction>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<DatasetEvaluationRuleAction>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<DatasetEvaluationRuleAction>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public class DimensionAddedDiagnosticChange : EvaluatorDiagnostic, IJsonModel<DimensionAddedDiagnosticChange>, IPersistableModel<DimensionAddedDiagnosticChange> {
+        public EvaluatorDiagnosticActor Actor { get; }
+        public EvaluationsDimension After { get; }
+        public IList<string> ChangedFields { get; }
+        public string DimensionId { get; }
+        protected override EvaluatorDiagnostic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDiagnostic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        DimensionAddedDiagnosticChange IJsonModel<DimensionAddedDiagnosticChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<DimensionAddedDiagnosticChange>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        DimensionAddedDiagnosticChange IPersistableModel<DimensionAddedDiagnosticChange>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<DimensionAddedDiagnosticChange>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<DimensionAddedDiagnosticChange>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public class DimensionRemovedDiagnosticChange : EvaluatorDiagnostic, IJsonModel<DimensionRemovedDiagnosticChange>, IPersistableModel<DimensionRemovedDiagnosticChange> {
+        public EvaluatorDiagnosticActor Actor { get; }
+        public EvaluationsDimension Before { get; }
+        public IList<string> ChangedFields { get; }
+        public string DimensionId { get; }
+        protected override EvaluatorDiagnostic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDiagnostic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        DimensionRemovedDiagnosticChange IJsonModel<DimensionRemovedDiagnosticChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<DimensionRemovedDiagnosticChange>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        DimensionRemovedDiagnosticChange IPersistableModel<DimensionRemovedDiagnosticChange>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<DimensionRemovedDiagnosticChange>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<DimensionRemovedDiagnosticChange>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public class DimensionUpdatedDiagnosticChange : EvaluatorDiagnostic, IJsonModel<DimensionUpdatedDiagnosticChange>, IPersistableModel<DimensionUpdatedDiagnosticChange> {
+        public EvaluatorDiagnosticActor Actor { get; }
+        public EvaluationsDimension After { get; }
+        public EvaluationsDimension Before { get; }
+        public IList<string> ChangedFields { get; }
+        public string DimensionId { get; }
+        protected override EvaluatorDiagnostic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDiagnostic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        DimensionUpdatedDiagnosticChange IJsonModel<DimensionUpdatedDiagnosticChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<DimensionUpdatedDiagnosticChange>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        DimensionUpdatedDiagnosticChange IPersistableModel<DimensionUpdatedDiagnosticChange>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<DimensionUpdatedDiagnosticChange>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<DimensionUpdatedDiagnosticChange>.Write(ModelReaderWriterOptions options);
+    }
+
     [Experimental("AAIP001")]
     public class EndpointBasedEvaluatorDefinition : EvaluatorDefinition, IJsonModel<EndpointBasedEvaluatorDefinition>, IPersistableModel<EndpointBasedEvaluatorDefinition> {
         public EndpointBasedEvaluatorDefinition(string connectionName);
         public string ConnectionName { get; set; }
+        public EndpointEvaluatorSchemaVersion? SchemaVersion { get; set; }
         protected override EvaluatorDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
         protected override EvaluatorDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
@@ -3356,6 +3961,123 @@ namespace Azure.AI.Projects.Evaluation {
         EndpointBasedEvaluatorDefinition IPersistableModel<EndpointBasedEvaluatorDefinition>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<EndpointBasedEvaluatorDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<EndpointBasedEvaluatorDefinition>.Write(ModelReaderWriterOptions options);
+    }
+
+    public readonly struct EndpointEvaluatorSchemaVersion : IEquatable<EndpointEvaluatorSchemaVersion> {
+        public EndpointEvaluatorSchemaVersion(string value);
+        public static EndpointEvaluatorSchemaVersion V001 { get; }
+        public static EndpointEvaluatorSchemaVersion V002 { get; }
+        public static bool operator ==(EndpointEvaluatorSchemaVersion left, EndpointEvaluatorSchemaVersion right);
+        public static implicit operator EndpointEvaluatorSchemaVersion(string value);
+        public static implicit operator EndpointEvaluatorSchemaVersion?(string value);
+        public static bool operator !=(EndpointEvaluatorSchemaVersion left, EndpointEvaluatorSchemaVersion right);
+        public bool Equals(EndpointEvaluatorSchemaVersion other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
+    public class EvalCsvFileIdSource : IJsonModel<EvalCsvFileIdSource>, IPersistableModel<EvalCsvFileIdSource> {
+        public EvalCsvFileIdSource(string id);
+        public string Id { get; set; }
+        public string Type { get; }
+        protected virtual EvalCsvFileIdSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvalCsvFileIdSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvalCsvFileIdSource IJsonModel<EvalCsvFileIdSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvalCsvFileIdSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvalCsvFileIdSource IPersistableModel<EvalCsvFileIdSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvalCsvFileIdSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvalCsvFileIdSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class EvalCsvRunDataSource : EvalRunDataSource, IJsonModel<EvalCsvRunDataSource>, IPersistableModel<EvalCsvRunDataSource> {
+        public EvalCsvRunDataSource(EvalCsvFileIdSource source);
+        public EvalCsvFileIdSource Source { get; set; }
+        protected override EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvalCsvRunDataSource IJsonModel<EvalCsvRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvalCsvRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvalCsvRunDataSource IPersistableModel<EvalCsvRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvalCsvRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvalCsvRunDataSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class EvalItem : IJsonModel<EvalItem>, IPersistableModel<EvalItem> {
+        public EvalItem(CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole role, BinaryData content);
+        public BinaryData Content { get; set; }
+        public CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole Role { get; set; }
+        public EvalItemType? Type { get; set; }
+        protected virtual EvalItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvalItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvalItem IJsonModel<EvalItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvalItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvalItem IPersistableModel<EvalItem>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvalItem>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvalItem>.Write(ModelReaderWriterOptions options);
+    }
+
+    public readonly struct EvalItemType : IEquatable<EvalItemType> {
+        public EvalItemType(string value);
+        public static EvalItemType Message { get; }
+        public static bool operator ==(EvalItemType left, EvalItemType right);
+        public static implicit operator EvalItemType(string value);
+        public static implicit operator EvalItemType?(string value);
+        public static bool operator !=(EvalItemType left, EvalItemType right);
+        public bool Equals(EvalItemType other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
+    public class EvalJsonlFileContentSource : IJsonModel<EvalJsonlFileContentSource>, IPersistableModel<EvalJsonlFileContentSource> {
+        public EvalJsonlFileContentSource(IEnumerable<EvalJsonlFileContentSourceContent> content);
+        public IList<EvalJsonlFileContentSourceContent> Content { get; }
+        public string Type { get; }
+        protected virtual EvalJsonlFileContentSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvalJsonlFileContentSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvalJsonlFileContentSource IJsonModel<EvalJsonlFileContentSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvalJsonlFileContentSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvalJsonlFileContentSource IPersistableModel<EvalJsonlFileContentSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvalJsonlFileContentSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvalJsonlFileContentSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class EvalJsonlFileContentSourceContent : IJsonModel<EvalJsonlFileContentSourceContent>, IPersistableModel<EvalJsonlFileContentSourceContent> {
+        public EvalJsonlFileContentSourceContent(IDictionary<string, BinaryData> item);
+        public IDictionary<string, BinaryData> Item { get; }
+        public IDictionary<string, BinaryData> Sample { get; }
+        protected virtual EvalJsonlFileContentSourceContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvalJsonlFileContentSourceContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvalJsonlFileContentSourceContent IJsonModel<EvalJsonlFileContentSourceContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvalJsonlFileContentSourceContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvalJsonlFileContentSourceContent IPersistableModel<EvalJsonlFileContentSourceContent>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvalJsonlFileContentSourceContent>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvalJsonlFileContentSourceContent>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class EvalJsonlFileIdSource : IJsonModel<EvalJsonlFileIdSource>, IPersistableModel<EvalJsonlFileIdSource> {
+        public EvalJsonlFileIdSource(string id);
+        public string Id { get; set; }
+        public string Type { get; }
+        protected virtual EvalJsonlFileIdSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvalJsonlFileIdSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvalJsonlFileIdSource IJsonModel<EvalJsonlFileIdSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvalJsonlFileIdSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvalJsonlFileIdSource IPersistableModel<EvalJsonlFileIdSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvalJsonlFileIdSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvalJsonlFileIdSource>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -3373,6 +4095,19 @@ namespace Azure.AI.Projects.Evaluation {
         EvalResult IPersistableModel<EvalResult>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<EvalResult>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<EvalResult>.Write(ModelReaderWriterOptions options);
+    }
+
+    [PersistableModelProxy(typeof(UnknownEvalRunDataSource))]
+    public abstract class EvalRunDataSource : IJsonModel<EvalRunDataSource>, IPersistableModel<EvalRunDataSource> {
+        protected virtual EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvalRunDataSource IJsonModel<EvalRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvalRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvalRunDataSource IPersistableModel<EvalRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvalRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvalRunDataSource>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -3428,6 +4163,40 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<EvalRunResultSummary>.Write(ModelReaderWriterOptions options);
     }
 
+    public class EvalStoredCompletionsSource : IJsonModel<EvalStoredCompletionsSource>, IPersistableModel<EvalStoredCompletionsSource> {
+        public EvalStoredCompletionsSource();
+        public long? CreatedAfter { get; set; }
+        public long? CreatedBefore { get; set; }
+        public long? Limit { get; set; }
+        public ProjectsMetadata Metadata { get; set; }
+        public string Model { get; set; }
+        public string Type { get; }
+        protected virtual EvalStoredCompletionsSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvalStoredCompletionsSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvalStoredCompletionsSource IJsonModel<EvalStoredCompletionsSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvalStoredCompletionsSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvalStoredCompletionsSource IPersistableModel<EvalStoredCompletionsSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvalStoredCompletionsSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvalStoredCompletionsSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class EvaluationAzureStandardVoiceModelConfiguration : EvaluationVoiceModelConfiguration, IJsonModel<EvaluationAzureStandardVoiceModelConfiguration>, IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration> {
+        public EvaluationAzureStandardVoiceModelConfiguration(string name);
+        public string Name { get; set; }
+        public float? Temperature { get; set; }
+        protected override EvaluationVoiceModelConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluationVoiceModelConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluationAzureStandardVoiceModelConfiguration IJsonModel<EvaluationAzureStandardVoiceModelConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluationAzureStandardVoiceModelConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluationAzureStandardVoiceModelConfiguration IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluationAzureStandardVoiceModelConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
     [Experimental("AAIP001")]
     public class EvaluationComparisonInsightRequest : InsightRequest, IJsonModel<EvaluationComparisonInsightRequest>, IPersistableModel<EvaluationComparisonInsightRequest> {
         public EvaluationComparisonInsightRequest(string evalId, string baselineRunId, IEnumerable<string> treatmentRunIds);
@@ -3475,6 +4244,52 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<EvaluationCredentialContent>.Write(ModelReaderWriterOptions options);
     }
 
+    public class EvaluationDataGenerationJob : DataGenerationJob, IJsonModel<EvaluationDataGenerationJob>, IPersistableModel<EvaluationDataGenerationJob> {
+        public EvaluationDataGenerationJobOutputConfiguration OutputConfiguration { get; }
+        protected override DataGenerationJob JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override DataGenerationJob PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluationDataGenerationJob IJsonModel<EvaluationDataGenerationJob>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluationDataGenerationJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluationDataGenerationJob IPersistableModel<EvaluationDataGenerationJob>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluationDataGenerationJob>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluationDataGenerationJob>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class EvaluationDataGenerationJobOutputConfiguration : IJsonModel<EvaluationDataGenerationJobOutputConfiguration>, IPersistableModel<EvaluationDataGenerationJobOutputConfiguration> {
+        public EvaluationDataGenerationJobOutputConfiguration();
+        public string Description { get; set; }
+        public string Name { get; set; }
+        public IDictionary<string, string> Tags { get; }
+        public DataGenerationJobOutputWriteMode? WriteMode { get; set; }
+        protected virtual EvaluationDataGenerationJobOutputConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvaluationDataGenerationJobOutputConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluationDataGenerationJobOutputConfiguration IJsonModel<EvaluationDataGenerationJobOutputConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluationDataGenerationJobOutputConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluationDataGenerationJobOutputConfiguration IPersistableModel<EvaluationDataGenerationJobOutputConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluationDataGenerationJobOutputConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluationDataGenerationJobOutputConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class EvaluationModelConfiguration : IJsonModel<EvaluationModelConfiguration>, IPersistableModel<EvaluationModelConfiguration> {
+        public EvaluationModelConfiguration(string model);
+        public string Model { get; set; }
+        public ModelSamplingParams SamplingParams { get; set; }
+        public EvaluationVoiceModelConfiguration VoiceModel { get; set; }
+        protected virtual EvaluationModelConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvaluationModelConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluationModelConfiguration IJsonModel<EvaluationModelConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluationModelConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluationModelConfiguration IPersistableModel<EvaluationModelConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluationModelConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluationModelConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
     [Experimental("AAIP001")]
     public class EvaluationResultSample : InsightSample, IJsonModel<EvaluationResultSample>, IPersistableModel<EvaluationResultSample> {
         public EvalResult EvaluationResult { get; }
@@ -3495,9 +4310,12 @@ namespace Azure.AI.Projects.Evaluation {
         public string Description { get; set; }
         public string DisplayName { get; set; }
         public bool Enabled { get; set; }
+        public ProjectsError Error { get; }
         public EvaluationRuleEventType EventType { get; set; }
         public EvaluationRuleFilter Filter { get; set; }
         public string Id { get; }
+        public ScheduleProvisioningStatus? ProvisioningStatus { get; }
+        public ScheduleTrigger Schedule { get; set; }
         public IReadOnlyDictionary<string, string> SystemData { get; }
         public static explicit operator EvaluationRule(ClientResult result);
         public static implicit operator BinaryContent(EvaluationRule evaluationRule);
@@ -3525,10 +4343,27 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<EvaluationRuleAction>.Write(ModelReaderWriterOptions options);
     }
 
+    public readonly struct EvaluationRuleActionType : IEquatable<EvaluationRuleActionType> {
+        public EvaluationRuleActionType(string value);
+        public static EvaluationRuleActionType ContinuousEvaluation { get; }
+        public static EvaluationRuleActionType DatasetEvaluation { get; }
+        public static EvaluationRuleActionType HumanEvaluationPreview { get; }
+        public static EvaluationRuleActionType TraceEvaluation { get; }
+        public static bool operator ==(EvaluationRuleActionType left, EvaluationRuleActionType right);
+        public static implicit operator EvaluationRuleActionType(string value);
+        public static implicit operator EvaluationRuleActionType?(string value);
+        public static bool operator !=(EvaluationRuleActionType left, EvaluationRuleActionType right);
+        public bool Equals(EvaluationRuleActionType other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
     public readonly struct EvaluationRuleEventType : IEquatable<EvaluationRuleEventType> {
         public EvaluationRuleEventType(string value);
         public static EvaluationRuleEventType Manual { get; }
         public static EvaluationRuleEventType ResponseCompleted { get; }
+        public static EvaluationRuleEventType TimerTrigger { get; }
         public static bool operator ==(EvaluationRuleEventType left, EvaluationRuleEventType right);
         public static implicit operator EvaluationRuleEventType(string value);
         public static implicit operator EvaluationRuleEventType?(string value);
@@ -3622,11 +4457,14 @@ namespace Azure.AI.Projects.Evaluation {
     }
 
     public class EvaluationsDimension : IJsonModel<EvaluationsDimension>, IPersistableModel<EvaluationsDimension> {
-        public EvaluationsDimension(string id, string description, int weight);
+        public EvaluationsDimension(string id, string description);
+        [Experimental("AAIP001")]
+        public bool? Allowed { get; set; }
         public string Description { get; set; }
+        public int? GeneratedWeight { get; }
         public string Id { get; set; }
         public bool? IsAlwaysApplicable { get; set; }
-        public int Weight { get; set; }
+        public int? Weight { get; set; }
         protected virtual EvaluationsDimension JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
         protected virtual EvaluationsDimension PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
@@ -3714,6 +4552,19 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<EvaluationTaxonomyInput>.Write(ModelReaderWriterOptions options);
     }
 
+    [PersistableModelProxy(typeof(UnknownEvaluationVoiceModelConfiguration))]
+    public abstract class EvaluationVoiceModelConfiguration : IJsonModel<EvaluationVoiceModelConfiguration>, IPersistableModel<EvaluationVoiceModelConfiguration> {
+        protected virtual EvaluationVoiceModelConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvaluationVoiceModelConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluationVoiceModelConfiguration IJsonModel<EvaluationVoiceModelConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluationVoiceModelConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluationVoiceModelConfiguration IPersistableModel<EvaluationVoiceModelConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluationVoiceModelConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluationVoiceModelConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
     public readonly struct EvaluatorCategory : IEquatable<EvaluatorCategory> {
         public EvaluatorCategory(string value);
         public static EvaluatorCategory Agents { get; }
@@ -3764,9 +4615,99 @@ namespace Azure.AI.Projects.Evaluation {
         public override string ToString();
     }
 
+    [Experimental("AAIP001")]
+    [PersistableModelProxy(typeof(UnknownEvaluatorDiagnostic))]
+    public abstract class EvaluatorDiagnostic : IJsonModel<EvaluatorDiagnostic>, IPersistableModel<EvaluatorDiagnostic> {
+        public EvaluatorDiagnosticChangeType ChangeType { get; }
+        public string EvaluatorVersion { get; }
+        public string Explanation { get; }
+        public string Id { get; }
+        public DateTimeOffset OccurredOn { get; }
+        protected virtual EvaluatorDiagnostic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvaluatorDiagnostic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluatorDiagnostic IJsonModel<EvaluatorDiagnostic>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluatorDiagnostic>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluatorDiagnostic IPersistableModel<EvaluatorDiagnostic>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluatorDiagnostic>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluatorDiagnostic>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    [PersistableModelProxy(typeof(UnknownEvaluatorDiagnosticActor))]
+    public abstract class EvaluatorDiagnosticActor : IJsonModel<EvaluatorDiagnosticActor>, IPersistableModel<EvaluatorDiagnosticActor> {
+        public string Id { get; }
+        protected virtual EvaluatorDiagnosticActor JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvaluatorDiagnosticActor PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluatorDiagnosticActor IJsonModel<EvaluatorDiagnosticActor>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluatorDiagnosticActor>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluatorDiagnosticActor IPersistableModel<EvaluatorDiagnosticActor>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluatorDiagnosticActor>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluatorDiagnosticActor>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public readonly struct EvaluatorDiagnosticChangeType : IEquatable<EvaluatorDiagnosticChangeType> {
+        public EvaluatorDiagnosticChangeType(string value);
+        public static EvaluatorDiagnosticChangeType Generated { get; }
+        public static EvaluatorDiagnosticChangeType GenerationCompleted { get; }
+        public static EvaluatorDiagnosticChangeType HumanAdded { get; }
+        public static EvaluatorDiagnosticChangeType HumanCreated { get; }
+        public static EvaluatorDiagnosticChangeType HumanEdited { get; }
+        public static EvaluatorDiagnosticChangeType HumanRemoved { get; }
+        public static EvaluatorDiagnosticChangeType NotPresentInGeneratedRubric { get; }
+        public static EvaluatorDiagnosticChangeType Regenerated { get; }
+        public static bool operator ==(EvaluatorDiagnosticChangeType left, EvaluatorDiagnosticChangeType right);
+        public static implicit operator EvaluatorDiagnosticChangeType(string value);
+        public static implicit operator EvaluatorDiagnosticChangeType?(string value);
+        public static bool operator !=(EvaluatorDiagnosticChangeType left, EvaluatorDiagnosticChangeType right);
+        public bool Equals(EvaluatorDiagnosticChangeType other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
+    [Experimental("AAIP001")]
+    public readonly struct EvaluatorDiagnosticType : IEquatable<EvaluatorDiagnosticType> {
+        public EvaluatorDiagnosticType(string value);
+        public static EvaluatorDiagnosticType DefinitionUpdated { get; }
+        public static EvaluatorDiagnosticType DimensionAdded { get; }
+        public static EvaluatorDiagnosticType DimensionRemoved { get; }
+        public static EvaluatorDiagnosticType DimensionUpdated { get; }
+        public static EvaluatorDiagnosticType HealthComputed { get; }
+        public static EvaluatorDiagnosticType VersionCreated { get; }
+        public static bool operator ==(EvaluatorDiagnosticType left, EvaluatorDiagnosticType right);
+        public static implicit operator EvaluatorDiagnosticType(string value);
+        public static implicit operator EvaluatorDiagnosticType?(string value);
+        public static bool operator !=(EvaluatorDiagnosticType left, EvaluatorDiagnosticType right);
+        public bool Equals(EvaluatorDiagnosticType other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
+    [Experimental("AAIP001")]
+    public class EvaluatorFieldChange : IJsonModel<EvaluatorFieldChange>, IPersistableModel<EvaluatorFieldChange> {
+        public IDictionary<string, BinaryData> After { get; }
+        public IDictionary<string, BinaryData> Before { get; }
+        public string Field { get; }
+        protected virtual EvaluatorFieldChange JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvaluatorFieldChange PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluatorFieldChange IJsonModel<EvaluatorFieldChange>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluatorFieldChange>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluatorFieldChange IPersistableModel<EvaluatorFieldChange>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluatorFieldChange>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluatorFieldChange>.Write(ModelReaderWriterOptions options);
+    }
+
     public class EvaluatorGenerationArtifacts : IJsonModel<EvaluatorGenerationArtifacts>, IPersistableModel<EvaluatorGenerationArtifacts> {
         public IList<string> DatasetRowKinds { get; }
-        public DatasetReference Reference { get; }
+        public VersionedDatasetReference Reference { get; }
         protected virtual EvaluatorGenerationArtifacts JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
         protected virtual EvaluatorGenerationArtifacts PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
@@ -3778,12 +4719,33 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<EvaluatorGenerationArtifacts>.Write(ModelReaderWriterOptions options);
     }
 
+    [Experimental("AAIP001")]
+    public readonly struct EvaluatorGenerationCategory : IEquatable<EvaluatorGenerationCategory> {
+        public EvaluatorGenerationCategory(string value);
+        public static EvaluatorGenerationCategory Quality { get; }
+        public static EvaluatorGenerationCategory Safety { get; }
+        public static bool operator ==(EvaluatorGenerationCategory left, EvaluatorGenerationCategory right);
+        public static implicit operator EvaluatorGenerationCategory(string value);
+        public static implicit operator EvaluatorGenerationCategory?(string value);
+        public static bool operator !=(EvaluatorGenerationCategory left, EvaluatorGenerationCategory right);
+        public bool Equals(EvaluatorGenerationCategory other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
     public class EvaluatorGenerationInputs : IJsonModel<EvaluatorGenerationInputs>, IPersistableModel<EvaluatorGenerationInputs> {
-        public EvaluatorGenerationInputs(IEnumerable<EvaluatorGenerationJobSource> sources, string model, string evaluatorName);
+        public EvaluatorGenerationInputs(IEnumerable<EvaluatorGenerationJobSource> sources, string evaluatorName);
+        [Experimental("AAIP001")]
+        public EvaluatorGenerationCategory? Category { get; set; }
         public string Description { get; set; }
+        public IList<EvaluationsDimension> Dimensions { get; }
         public string EvaluatorDisplayName { get; set; }
         public string EvaluatorName { get; }
-        public string Model { get; }
+        public string Model { get; set; }
+        public float? PassThreshold { get; set; }
+        [Experimental("AAIP001")]
+        public RubricScoring Scoring { get; set; }
         public IList<EvaluatorGenerationJobSource> Sources { get; }
         public static implicit operator BinaryContent(EvaluatorGenerationInputs evaluatorGenerationInputs);
         protected virtual EvaluatorGenerationInputs JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
@@ -3798,7 +4760,10 @@ namespace Azure.AI.Projects.Evaluation {
     }
 
     public class EvaluatorGenerationJob : IJsonModel<EvaluatorGenerationJob>, IPersistableModel<EvaluatorGenerationJob> {
+        [Experimental("AAIP001")]
+        public EvaluatorGenerationCategory? Category { get; }
         public DateTimeOffset CreatedOn { get; }
+        public IReadOnlyList<EvaluationsDimension> Dimensions { get; }
         public string EvaluatorDescription { get; }
         public string EvaluatorDisplayName { get; }
         public string EvaluatorName { get; }
@@ -3806,7 +4771,10 @@ namespace Azure.AI.Projects.Evaluation {
         public string Id { get; }
         public IReadOnlyList<RubricGenerationInputQualityWarning> InputQualityWarnings { get; }
         public string Model { get; }
+        public float? PassThreshold { get; }
         public EvaluatorVersion Result { get; }
+        [Experimental("AAIP001")]
+        public RubricScoring Scoring { get; }
         public IList<EvaluatorGenerationJobSource> Sources { get; }
         public ProjectsJobStatus Status { get; }
         public EvaluatorGenerationTokenUsage Usage { get; }
@@ -3876,6 +4844,43 @@ namespace Azure.AI.Projects.Evaluation {
         EvaluatorGenerationTokenUsage IPersistableModel<EvaluatorGenerationTokenUsage>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<EvaluatorGenerationTokenUsage>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<EvaluatorGenerationTokenUsage>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public readonly struct EvaluatorHealthConfidence : IEquatable<EvaluatorHealthConfidence> {
+        public EvaluatorHealthConfidence(string value);
+        public static EvaluatorHealthConfidence High { get; }
+        public static EvaluatorHealthConfidence Low { get; }
+        public static EvaluatorHealthConfidence Med { get; }
+        public static bool operator ==(EvaluatorHealthConfidence left, EvaluatorHealthConfidence right);
+        public static implicit operator EvaluatorHealthConfidence(string value);
+        public static implicit operator EvaluatorHealthConfidence?(string value);
+        public static bool operator !=(EvaluatorHealthConfidence left, EvaluatorHealthConfidence right);
+        public bool Equals(EvaluatorHealthConfidence other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
+    [Experimental("AAIP001")]
+    public class EvaluatorHealthMetrics : IJsonModel<EvaluatorHealthMetrics>, IPersistableModel<EvaluatorHealthMetrics> {
+        public EvaluatorHealthConfidence Confidence { get; }
+        public double? Coverage { get; }
+        public IList<string> DimensionIds { get; }
+        public double? Diversity { get; }
+        public int NDimensions { get; }
+        public double NegativeVsPositive { get; }
+        public double? Overall { get; }
+        public IList<IList<int>> RedundantPairs { get; }
+        protected virtual EvaluatorHealthMetrics JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual EvaluatorHealthMetrics PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        EvaluatorHealthMetrics IJsonModel<EvaluatorHealthMetrics>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<EvaluatorHealthMetrics>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        EvaluatorHealthMetrics IPersistableModel<EvaluatorHealthMetrics>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<EvaluatorHealthMetrics>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<EvaluatorHealthMetrics>.Write(ModelReaderWriterOptions options);
     }
 
     public class EvaluatorMetric : IJsonModel<EvaluatorMetric>, IPersistableModel<EvaluatorMetric> {
@@ -3960,7 +4965,6 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<EvaluatorVersion>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class HourlyRecurrenceSchedule : RecurrenceSchedule, IJsonModel<HourlyRecurrenceSchedule>, IPersistableModel<HourlyRecurrenceSchedule> {
         public HourlyRecurrenceSchedule();
         protected override RecurrenceSchedule JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
@@ -4167,7 +5171,6 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<ModelSamplingParams>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class MonthlyRecurrenceSchedule : RecurrenceSchedule, IJsonModel<MonthlyRecurrenceSchedule>, IPersistableModel<MonthlyRecurrenceSchedule> {
         public MonthlyRecurrenceSchedule(IEnumerable<int> daysOfMonth);
         public IList<int> DaysOfMonth { get; }
@@ -4182,7 +5185,6 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<MonthlyRecurrenceSchedule>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class OneTimeTrigger : ScheduleTrigger, IJsonModel<OneTimeTrigger>, IPersistableModel<OneTimeTrigger> {
         public OneTimeTrigger(DateTimeOffset triggerAt);
         public string TimeZone { get; set; }
@@ -4228,6 +5230,14 @@ namespace Azure.AI.Projects.Evaluation {
         public virtual Task<ClientResult> DeleteVersionAsync(string name, string version, CancellationToken cancellationToken = default);
         public virtual ClientResult<DatasetCredential> GetCredential(string name, string version, EvaluationCredentialContent credentialRequest, CancellationToken cancellationToken = default);
         public virtual Task<ClientResult<DatasetCredential>> GetCredentialAsync(string name, string version, EvaluationCredentialContent credentialRequest, CancellationToken cancellationToken = default);
+        [Experimental("AAIP001")]
+        public virtual CollectionResult GetDiagnostics(string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> type, RequestOptions options);
+        [Experimental("AAIP001")]
+        public virtual CollectionResult<EvaluatorDiagnostic> GetDiagnostics(string name, string after = null, string before = null, int? limit = null, MemoryStoreListOrder? order = null, DateTimeOffset? startTime = null, DateTimeOffset? endTime = null, string evaluatorVersion = null, string dimensionId = null, IEnumerable<EvaluatorDiagnosticType> type = null, CancellationToken cancellationToken = default);
+        [Experimental("AAIP001")]
+        public virtual AsyncCollectionResult GetDiagnosticsAsync(string name, string after, string before, int? limit, string order, DateTimeOffset? startTime, DateTimeOffset? endTime, string evaluatorVersion, string dimensionId, IEnumerable<EvaluatorDiagnosticType> type, RequestOptions options);
+        [Experimental("AAIP001")]
+        public virtual AsyncCollectionResult<EvaluatorDiagnostic> GetDiagnosticsAsync(string name, string after = null, string before = null, int? limit = null, MemoryStoreListOrder? order = null, DateTimeOffset? startTime = null, DateTimeOffset? endTime = null, string evaluatorVersion = null, string dimensionId = null, IEnumerable<EvaluatorDiagnosticType> type = null, CancellationToken cancellationToken = default);
         public virtual CollectionResult GetLatestVersions(string type, int? limit, RequestOptions options);
         public virtual CollectionResult<EvaluatorVersion> GetLatestVersions(ListVersionsRequestType? type = null, int? limit = null, CancellationToken cancellationToken = default);
         public virtual AsyncCollectionResult GetLatestVersionsAsync(string type, int? limit, RequestOptions options);
@@ -4346,7 +5356,6 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<PromptBasedEvaluatorDefinition>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     [PersistableModelProxy(typeof(UnknownRecurrenceSchedule))]
     public abstract class RecurrenceSchedule : IJsonModel<RecurrenceSchedule>, IPersistableModel<RecurrenceSchedule> {
         protected virtual RecurrenceSchedule JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
@@ -4360,7 +5369,6 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<RecurrenceSchedule>.Write(ModelReaderWriterOptions options);
     }
 
-    [Experimental("AAIP001")]
     public class RecurrenceTrigger : ScheduleTrigger, IJsonModel<RecurrenceTrigger>, IPersistableModel<RecurrenceTrigger> {
         public RecurrenceTrigger(int interval, RecurrenceSchedule schedule);
         public DateTimeOffset? EndTime { get; set; }
@@ -4426,6 +5434,22 @@ namespace Azure.AI.Projects.Evaluation {
         public virtual Task<ClientResult<RedTeam>> GetAsync(string name, CancellationToken cancellationToken = default);
     }
 
+    public class ResponseRetrievalItemGenerationParams : ItemGenerationParams, IJsonModel<ResponseRetrievalItemGenerationParams>, IPersistableModel<ResponseRetrievalItemGenerationParams> {
+        public ResponseRetrievalItemGenerationParams(int maxNumTurns, IDictionary<string, string> dataMapping, BinaryData source);
+        public IDictionary<string, string> DataMapping { get; }
+        public int MaxNumTurns { get; set; }
+        public BinaryData Source { get; set; }
+        protected override ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ResponseRetrievalItemGenerationParams IJsonModel<ResponseRetrievalItemGenerationParams>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ResponseRetrievalItemGenerationParams>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ResponseRetrievalItemGenerationParams IPersistableModel<ResponseRetrievalItemGenerationParams>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ResponseRetrievalItemGenerationParams>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ResponseRetrievalItemGenerationParams>.Write(ModelReaderWriterOptions options);
+    }
+
     [Experimental("AAIP001")]
     public readonly struct RiskCategory : IEquatable<RiskCategory> {
         public RiskCategory(string value);
@@ -4449,7 +5473,53 @@ namespace Azure.AI.Projects.Evaluation {
         public override string ToString();
     }
 
+    public class RubricBasedEvaluatorDefinition : EvaluatorDefinition, IJsonModel<RubricBasedEvaluatorDefinition>, IPersistableModel<RubricBasedEvaluatorDefinition> {
+        public RubricBasedEvaluatorDefinition(IEnumerable<EvaluationsDimension> dimensions);
+        public IList<EvaluationsDimension> Dimensions { get; }
+        public float? PassThreshold { get; set; }
+        [Experimental("AAIP001")]
+        public RubricScoring Scoring { get; set; }
+        protected override EvaluatorDefinition JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDefinition PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        RubricBasedEvaluatorDefinition IJsonModel<RubricBasedEvaluatorDefinition>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<RubricBasedEvaluatorDefinition>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        RubricBasedEvaluatorDefinition IPersistableModel<RubricBasedEvaluatorDefinition>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<RubricBasedEvaluatorDefinition>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<RubricBasedEvaluatorDefinition>.Write(ModelReaderWriterOptions options);
+    }
+
     [Experimental("AAIP001")]
+    public class RubricScoring : IJsonModel<RubricScoring>, IPersistableModel<RubricScoring> {
+        public RubricScoring();
+        public RubricScoringMode? Mode { get; set; }
+        protected virtual RubricScoring JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual RubricScoring PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        RubricScoring IJsonModel<RubricScoring>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<RubricScoring>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        RubricScoring IPersistableModel<RubricScoring>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<RubricScoring>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<RubricScoring>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public readonly struct RubricScoringMode : IEquatable<RubricScoringMode> {
+        public RubricScoringMode(string value);
+        public static RubricScoringMode Boolean { get; }
+        public static RubricScoringMode Likert { get; }
+        public static bool operator ==(RubricScoringMode left, RubricScoringMode right);
+        public static implicit operator RubricScoringMode(string value);
+        public static implicit operator RubricScoringMode?(string value);
+        public static bool operator !=(RubricScoringMode left, RubricScoringMode right);
+        public bool Equals(RubricScoringMode other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
     public readonly struct ScheduleProvisioningStatus : IEquatable<ScheduleProvisioningStatus> {
         public ScheduleProvisioningStatus(string value);
         public static ScheduleProvisioningStatus Creating { get; }
@@ -4502,7 +5572,6 @@ namespace Azure.AI.Projects.Evaluation {
         public override string ToString();
     }
 
-    [Experimental("AAIP001")]
     [PersistableModelProxy(typeof(UnknownTrigger))]
     public abstract class ScheduleTrigger : IJsonModel<ScheduleTrigger>, IPersistableModel<ScheduleTrigger> {
         protected virtual ScheduleTrigger JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
@@ -4514,6 +5583,36 @@ namespace Azure.AI.Projects.Evaluation {
         ScheduleTrigger IPersistableModel<ScheduleTrigger>.Create(BinaryData data, ModelReaderWriterOptions options);
         string IPersistableModel<ScheduleTrigger>.GetFormatFromOptions(ModelReaderWriterOptions options);
         BinaryData IPersistableModel<ScheduleTrigger>.Write(ModelReaderWriterOptions options);
+    }
+
+    [Experimental("AAIP001")]
+    public class ServiceEvaluatorDiagnosticActor : EvaluatorDiagnosticActor, IJsonModel<ServiceEvaluatorDiagnosticActor>, IPersistableModel<ServiceEvaluatorDiagnosticActor> {
+        protected override EvaluatorDiagnosticActor JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDiagnosticActor PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        ServiceEvaluatorDiagnosticActor IJsonModel<ServiceEvaluatorDiagnosticActor>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<ServiceEvaluatorDiagnosticActor>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        ServiceEvaluatorDiagnosticActor IPersistableModel<ServiceEvaluatorDiagnosticActor>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<ServiceEvaluatorDiagnosticActor>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<ServiceEvaluatorDiagnosticActor>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class TargetCompletionEvalRunDataSource : EvalRunDataSource, IJsonModel<TargetCompletionEvalRunDataSource>, IPersistableModel<TargetCompletionEvalRunDataSource> {
+        public TargetCompletionEvalRunDataSource(BinaryData source, EvaluationTarget target);
+        public CreateEvalCompletionsRunDataSourceInputMessagesItemReference InputMessages { get; set; }
+        public ItemGenerationParams ItemGenerationParams { get; set; }
+        public BinaryData Source { get; set; }
+        public EvaluationTarget Target { get; set; }
+        protected override EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TargetCompletionEvalRunDataSource IJsonModel<TargetCompletionEvalRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TargetCompletionEvalRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TargetCompletionEvalRunDataSource IPersistableModel<TargetCompletionEvalRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TargetCompletionEvalRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TargetCompletionEvalRunDataSource>.Write(ModelReaderWriterOptions options);
     }
 
     [Experimental("AAIP001")]
@@ -4569,7 +5668,332 @@ namespace Azure.AI.Projects.Evaluation {
         BinaryData IPersistableModel<TaxonomySubCategory>.Write(ModelReaderWriterOptions options);
     }
 
+    public class TraceEvaluationRuleAction : EvaluationRuleAction, IJsonModel<TraceEvaluationRuleAction>, IPersistableModel<TraceEvaluationRuleAction> {
+        public TraceEvaluationRuleAction(string evalId, BinaryData source);
+        public string EvalId { get; set; }
+        public ProjectsEvaluationLevel? EvaluationLevel { get; set; }
+        public BinaryData Source { get; set; }
+        protected override EvaluationRuleAction JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluationRuleAction PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TraceEvaluationRuleAction IJsonModel<TraceEvaluationRuleAction>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TraceEvaluationRuleAction>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TraceEvaluationRuleAction IPersistableModel<TraceEvaluationRuleAction>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TraceEvaluationRuleAction>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TraceEvaluationRuleAction>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class TraceIdTraceSource : TraceSource, IJsonModel<TraceIdTraceSource>, IPersistableModel<TraceIdTraceSource> {
+        public TraceIdTraceSource(IEnumerable<string> traceIds);
+        public IList<string> TraceIds { get; }
+        protected override TraceSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override TraceSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TraceIdTraceSource IJsonModel<TraceIdTraceSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TraceIdTraceSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TraceIdTraceSource IPersistableModel<TraceIdTraceSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TraceIdTraceSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TraceIdTraceSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class TracesDataGenerationJobConfiguration : DataGenerationJobConfiguration, IJsonModel<TracesDataGenerationJobConfiguration>, IPersistableModel<TracesDataGenerationJobConfiguration> {
+        public TracesDataGenerationJobConfiguration();
+        public bool? GenerateTestCaseRubric { get; set; }
+        public int? MaxSamples { get; set; }
+        public bool? RedactPrivateContent { get; set; }
+        protected override DataGenerationJobConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override DataGenerationJobConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TracesDataGenerationJobConfiguration IJsonModel<TracesDataGenerationJobConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TracesDataGenerationJobConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TracesDataGenerationJobConfiguration IPersistableModel<TracesDataGenerationJobConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TracesDataGenerationJobConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TracesDataGenerationJobConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class TracesEvalRunDataSource : EvalRunDataSource, IJsonModel<TracesEvalRunDataSource>, IPersistableModel<TracesEvalRunDataSource> {
+        public TracesEvalRunDataSource();
+        public string AgentId { get; set; }
+        public string AgentName { get; set; }
+        public IList<string> ConversationIds { get; }
+        public DateTimeOffset? EndsOn { get; set; }
+        public TimeSpan? IngestionDelaySeconds { get; set; }
+        public int? LookbackHours { get; set; }
+        public int? MaxTraces { get; set; }
+        public IList<string> TraceIds { get; }
+        protected override EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TracesEvalRunDataSource IJsonModel<TracesEvalRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TracesEvalRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TracesEvalRunDataSource IPersistableModel<TracesEvalRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TracesEvalRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TracesEvalRunDataSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class TracesEvaluatorGenerationJobSource : EvaluatorGenerationJobSource, IJsonModel<TracesEvaluatorGenerationJobSource>, IPersistableModel<TracesEvaluatorGenerationJobSource> {
+        public TracesEvaluatorGenerationJobSource(DateTimeOffset startsOn);
+        public string AgentId { get; set; }
+        public string AgentName { get; set; }
+        public string AgentVersion { get; set; }
+        public string Description { get; set; }
+        public DateTimeOffset? EndsOn { get; set; }
+        public DateTimeOffset StartsOn { get; set; }
+        public IList<string> TraceIds { get; }
+        protected override EvaluatorGenerationJobSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorGenerationJobSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TracesEvaluatorGenerationJobSource IJsonModel<TracesEvaluatorGenerationJobSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TracesEvaluatorGenerationJobSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TracesEvaluatorGenerationJobSource IPersistableModel<TracesEvaluatorGenerationJobSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TracesEvaluatorGenerationJobSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TracesEvaluatorGenerationJobSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    [PersistableModelProxy(typeof(UnknownTraceSource))]
+    public abstract class TraceSource : IJsonModel<TraceSource>, IPersistableModel<TraceSource> {
+        protected virtual TraceSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual TraceSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TraceSource IJsonModel<TraceSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TraceSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TraceSource IPersistableModel<TraceSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TraceSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TraceSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class TracesPreviewEvalRunDataSource : EvalRunDataSource, IJsonModel<TracesPreviewEvalRunDataSource>, IPersistableModel<TracesPreviewEvalRunDataSource> {
+        public TracesPreviewEvalRunDataSource();
+        public string AgentId { get; set; }
+        public string AgentName { get; set; }
+        public IList<string> ConversationIds { get; }
+        public DateTimeOffset? EndsOn { get; set; }
+        public TimeSpan? IngestionDelaySeconds { get; set; }
+        public int? LookbackHours { get; set; }
+        public int? MaxTraces { get; set; }
+        public IList<string> TraceIds { get; }
+        protected override EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        TracesPreviewEvalRunDataSource IJsonModel<TracesPreviewEvalRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<TracesPreviewEvalRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        TracesPreviewEvalRunDataSource IPersistableModel<TracesPreviewEvalRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<TracesPreviewEvalRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<TracesPreviewEvalRunDataSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public readonly struct UserConversationSimulationAudioEffect : IEquatable<UserConversationSimulationAudioEffect> {
+        public UserConversationSimulationAudioEffect(string value);
+        public static UserConversationSimulationAudioEffect BackgroundTv { get; }
+        public static UserConversationSimulationAudioEffect CrowdChatter { get; }
+        public static UserConversationSimulationAudioEffect MetroStation { get; }
+        public static UserConversationSimulationAudioEffect StreetTraffic { get; }
+        public static UserConversationSimulationAudioEffect TelephonicVoice { get; }
+        public static bool operator ==(UserConversationSimulationAudioEffect left, UserConversationSimulationAudioEffect right);
+        public static implicit operator UserConversationSimulationAudioEffect(string value);
+        public static implicit operator UserConversationSimulationAudioEffect?(string value);
+        public static bool operator !=(UserConversationSimulationAudioEffect left, UserConversationSimulationAudioEffect right);
+        public bool Equals(UserConversationSimulationAudioEffect other);
+        public override bool Equals(object obj);
+        public override int GetHashCode();
+        public override string ToString();
+    }
+
+    public class UserConversationSimulationAudioEffectsConfiguration : IJsonModel<UserConversationSimulationAudioEffectsConfiguration>, IPersistableModel<UserConversationSimulationAudioEffectsConfiguration> {
+        public UserConversationSimulationAudioEffectsConfiguration();
+        public IList<UserConversationSimulationAudioEffect> Effects { get; }
+        public int? VolumePercentage { get; set; }
+        protected virtual UserConversationSimulationAudioEffectsConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual UserConversationSimulationAudioEffectsConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationAudioEffectsConfiguration IJsonModel<UserConversationSimulationAudioEffectsConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationAudioEffectsConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationAudioEffectsConfiguration IPersistableModel<UserConversationSimulationAudioEffectsConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationAudioEffectsConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationAudioEffectsConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class UserConversationSimulationConfiguration : IJsonModel<UserConversationSimulationConfiguration>, IPersistableModel<UserConversationSimulationConfiguration> {
+        public UserConversationSimulationConfiguration();
+        public UserConversationSimulationAudioEffectsConfiguration AudioEffects { get; set; }
+        public int? ConversationRepetitions { get; set; }
+        public int? DesiredNumTurns { get; set; }
+        public int? MaxNumTurns { get; set; }
+        public UserConversationSimulationUserBehaviorConfiguration UserBehavior { get; set; }
+        protected virtual UserConversationSimulationConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual UserConversationSimulationConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationConfiguration IJsonModel<UserConversationSimulationConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationConfiguration IPersistableModel<UserConversationSimulationConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class UserConversationSimulationDefaultConfiguration : IJsonModel<UserConversationSimulationDefaultConfiguration>, IPersistableModel<UserConversationSimulationDefaultConfiguration> {
+        public UserConversationSimulationDefaultConfiguration();
+        public UserConversationSimulationAudioEffectsConfiguration AudioEffects { get; set; }
+        public int? ConversationRepetitions { get; set; }
+        public int? DesiredNumTurns { get; set; }
+        public bool? EnableConversationDatasetGeneration { get; set; }
+        public int? MaxNumTurns { get; set; }
+        public string OutputConversationDatasetName { get; set; }
+        public UserConversationSimulationUserBehaviorConfiguration UserBehavior { get; set; }
+        protected virtual UserConversationSimulationDefaultConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual UserConversationSimulationDefaultConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationDefaultConfiguration IJsonModel<UserConversationSimulationDefaultConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationDefaultConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationDefaultConfiguration IPersistableModel<UserConversationSimulationDefaultConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationDefaultConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationDefaultConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class UserConversationSimulationDefaultInterruptionConfiguration : UserConversationSimulationInterruptionConfiguration, IJsonModel<UserConversationSimulationDefaultInterruptionConfiguration>, IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration> {
+        public UserConversationSimulationDefaultInterruptionConfiguration();
+        protected override UserConversationSimulationInterruptionConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override UserConversationSimulationInterruptionConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationDefaultInterruptionConfiguration IJsonModel<UserConversationSimulationDefaultInterruptionConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationDefaultInterruptionConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationDefaultInterruptionConfiguration IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationDefaultInterruptionConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class UserConversationSimulationEvalRunDataSource : EvalRunDataSource, IJsonModel<UserConversationSimulationEvalRunDataSource>, IPersistableModel<UserConversationSimulationEvalRunDataSource> {
+        public UserConversationSimulationEvalRunDataSource(BinaryData source, EvaluationTarget target, EvaluationModelConfiguration modelConfiguration);
+        public IDictionary<string, string> DataMapping { get; }
+        public UserConversationSimulationDefaultConfiguration DefaultSimulationConfiguration { get; set; }
+        public EvaluationModelConfiguration ModelConfiguration { get; set; }
+        public BinaryData Source { get; set; }
+        public EvaluationTarget Target { get; set; }
+        protected override EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationEvalRunDataSource IJsonModel<UserConversationSimulationEvalRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationEvalRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationEvalRunDataSource IPersistableModel<UserConversationSimulationEvalRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationEvalRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationEvalRunDataSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class UserConversationSimulationInlineTestCasesSource : IJsonModel<UserConversationSimulationInlineTestCasesSource>, IPersistableModel<UserConversationSimulationInlineTestCasesSource> {
+        public UserConversationSimulationInlineTestCasesSource(IEnumerable<UserConversationSimulationTestCase> testCases);
+        public IList<UserConversationSimulationTestCase> TestCases { get; }
+        public string Type { get; }
+        protected virtual UserConversationSimulationInlineTestCasesSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual UserConversationSimulationInlineTestCasesSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationInlineTestCasesSource IJsonModel<UserConversationSimulationInlineTestCasesSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationInlineTestCasesSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationInlineTestCasesSource IPersistableModel<UserConversationSimulationInlineTestCasesSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationInlineTestCasesSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationInlineTestCasesSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    [PersistableModelProxy(typeof(UnknownUserConversationSimulationInterruptionConfiguration))]
+    public abstract class UserConversationSimulationInterruptionConfiguration : IJsonModel<UserConversationSimulationInterruptionConfiguration>, IPersistableModel<UserConversationSimulationInterruptionConfiguration> {
+        protected virtual UserConversationSimulationInterruptionConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual UserConversationSimulationInterruptionConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationInterruptionConfiguration IJsonModel<UserConversationSimulationInterruptionConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationInterruptionConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationInterruptionConfiguration IPersistableModel<UserConversationSimulationInterruptionConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationInterruptionConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationInterruptionConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class UserConversationSimulationPreviewEvalRunDataSource : EvalRunDataSource, IJsonModel<UserConversationSimulationPreviewEvalRunDataSource>, IPersistableModel<UserConversationSimulationPreviewEvalRunDataSource> {
+        public UserConversationSimulationPreviewEvalRunDataSource(BinaryData source, EvaluationTarget target, EvaluationModelConfiguration modelConfiguration);
+        public IDictionary<string, string> DataMapping { get; }
+        public UserConversationSimulationDefaultConfiguration DefaultSimulationConfiguration { get; set; }
+        public EvaluationModelConfiguration ModelConfiguration { get; set; }
+        public BinaryData Source { get; set; }
+        public EvaluationTarget Target { get; set; }
+        protected override EvalRunDataSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvalRunDataSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationPreviewEvalRunDataSource IJsonModel<UserConversationSimulationPreviewEvalRunDataSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationPreviewEvalRunDataSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationPreviewEvalRunDataSource IPersistableModel<UserConversationSimulationPreviewEvalRunDataSource>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationPreviewEvalRunDataSource>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationPreviewEvalRunDataSource>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class UserConversationSimulationTestCase : IJsonModel<UserConversationSimulationTestCase>, IPersistableModel<UserConversationSimulationTestCase> {
+        public UserConversationSimulationTestCase();
+        public UserConversationSimulationConfiguration SimulationConfiguration { get; set; }
+        public string TestCaseCategory { get; set; }
+        public string TestCaseDescription { get; set; }
+        public string TestCaseId { get; set; }
+        protected virtual UserConversationSimulationTestCase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual UserConversationSimulationTestCase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationTestCase IJsonModel<UserConversationSimulationTestCase>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationTestCase>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationTestCase IPersistableModel<UserConversationSimulationTestCase>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationTestCase>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationTestCase>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class UserConversationSimulationUserBehaviorConfiguration : IJsonModel<UserConversationSimulationUserBehaviorConfiguration>, IPersistableModel<UserConversationSimulationUserBehaviorConfiguration> {
+        public UserConversationSimulationUserBehaviorConfiguration();
+        public UserConversationSimulationInterruptionConfiguration Interruption { get; set; }
+        protected virtual UserConversationSimulationUserBehaviorConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual UserConversationSimulationUserBehaviorConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserConversationSimulationUserBehaviorConfiguration IJsonModel<UserConversationSimulationUserBehaviorConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserConversationSimulationUserBehaviorConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserConversationSimulationUserBehaviorConfiguration IPersistableModel<UserConversationSimulationUserBehaviorConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserConversationSimulationUserBehaviorConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserConversationSimulationUserBehaviorConfiguration>.Write(ModelReaderWriterOptions options);
+    }
+
     [Experimental("AAIP001")]
+    public class UserEvaluatorDiagnosticActor : EvaluatorDiagnosticActor, IJsonModel<UserEvaluatorDiagnosticActor>, IPersistableModel<UserEvaluatorDiagnosticActor> {
+        protected override EvaluatorDiagnosticActor JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected override EvaluatorDiagnosticActor PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        UserEvaluatorDiagnosticActor IJsonModel<UserEvaluatorDiagnosticActor>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<UserEvaluatorDiagnosticActor>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        UserEvaluatorDiagnosticActor IPersistableModel<UserEvaluatorDiagnosticActor>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<UserEvaluatorDiagnosticActor>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<UserEvaluatorDiagnosticActor>.Write(ModelReaderWriterOptions options);
+    }
+
+    public class VersionedDatasetReference : IJsonModel<VersionedDatasetReference>, IPersistableModel<VersionedDatasetReference> {
+        public string Name { get; }
+        public string Version { get; }
+        protected virtual VersionedDatasetReference JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        protected virtual VersionedDatasetReference PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options);
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options);
+        VersionedDatasetReference IJsonModel<VersionedDatasetReference>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+        void IJsonModel<VersionedDatasetReference>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+        VersionedDatasetReference IPersistableModel<VersionedDatasetReference>.Create(BinaryData data, ModelReaderWriterOptions options);
+        string IPersistableModel<VersionedDatasetReference>.GetFormatFromOptions(ModelReaderWriterOptions options);
+        BinaryData IPersistableModel<VersionedDatasetReference>.Write(ModelReaderWriterOptions options);
+    }
+
     public class WeeklyRecurrenceSchedule : RecurrenceSchedule, IJsonModel<WeeklyRecurrenceSchedule>, IPersistableModel<WeeklyRecurrenceSchedule> {
         public WeeklyRecurrenceSchedule(IEnumerable<DayOfWeek> daysOfWeek);
         public IList<DayOfWeek> DaysOfWeek { get; }
