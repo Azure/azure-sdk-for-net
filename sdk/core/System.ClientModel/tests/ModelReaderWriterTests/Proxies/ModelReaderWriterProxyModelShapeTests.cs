@@ -40,6 +40,28 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.AreEqual("{\"number\":999}", data.ToString());
         }
 
+        [TestCase(true, TestName = "Read_StructModel_ReentrantProxy_Throws")]
+        [TestCase(false, TestName = "Write_StructModel_ReentrantProxy_Throws")]
+        public void StructModel_ReentrantProxy_Throws(bool read)
+        {
+            var options = new ModelReaderWriterOptions("J");
+            options.Proxies.Add(new ReentrantStructModelProxy());
+
+            var exception = Assert.Throws<InvalidOperationException>(() =>
+            {
+                if (read)
+                {
+                    ModelReaderWriter.Read<StructModel>(BinaryData.FromString("{\"number\":1}"), options);
+                }
+                else
+                {
+                    ModelReaderWriter.Write(new StructModel { Number = 1 }, options);
+                }
+            });
+            StringAssert.Contains("reenter", exception!.Message);
+            Assert.IsNull(options.ProxiedModel);
+        }
+
         [Test]
         public void ConditionalProxy_CustomPlainTextFormat_RoundTrips()
         {
@@ -226,6 +248,41 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override BinaryData Write(ModelReaderWriterOptions options)
                 => BinaryData.FromString("{\"number\":999}");
+        }
+
+        /// <summary>
+        /// A proxy that falls back to <see cref="ModelReaderWriter"/> with the struct model or payload it is handling,
+        /// which selects this proxy again.
+        /// </summary>
+        private sealed class ReentrantStructModelProxy : ModelProxy<StructModel>
+        {
+            private int _depth;
+
+            public override StructModel Create(BinaryData data, ModelReaderWriterOptions options)
+                => Reenter(() => ModelReaderWriter.Read<StructModel>(data, options));
+
+            // Unboxes the model; ModelReaderWriter boxes it again.
+            public override BinaryData Write(ModelReaderWriterOptions options)
+                => Reenter(() => ModelReaderWriter.Write((StructModel)options.ProxiedModel!, options));
+
+            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+
+            private TResult Reenter<TResult>(Func<TResult> operation)
+            {
+                if (++_depth > 25)
+                {
+                    Assert.Fail("The re-entry guard did not stop the recursion.");
+                }
+
+                try
+                {
+                    return operation();
+                }
+                finally
+                {
+                    _depth--;
+                }
+            }
         }
     }
 }

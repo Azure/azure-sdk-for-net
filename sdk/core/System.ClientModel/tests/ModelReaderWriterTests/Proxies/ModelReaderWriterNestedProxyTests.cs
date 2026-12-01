@@ -75,6 +75,30 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.AreSame(proxy.BeforeNestedRead, proxy.AfterNestedRead);
         }
 
+        [Test]
+        public void NestedRead_SameProxyReadsChildPayload()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            options.Proxies.Add(new ChildReadProxy(reenter: false));
+
+            PlainTextModel? result = ModelReaderWriter.Read<PlainTextModel>(
+                BinaryData.FromString("{\"value\":\"outer\",\"child\":{\"value\":\"inner\"}}"), options);
+
+            Assert.AreEqual("outer/inner", result!.Value);
+        }
+
+        [Test]
+        public void NestedRead_ReenteringWithSamePayload_Throws()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            options.Proxies.Add(new ChildReadProxy(reenter: true));
+
+            var exception = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Read<PlainTextModel>(
+                BinaryData.FromString("{\"value\":\"outer\"}"), options));
+            StringAssert.Contains("reenter", exception!.Message);
+            Assert.IsNull(options.ProxiedModel);
+        }
+
         public enum NestedChildWrite
         {
             ModelReaderWriter,
@@ -207,6 +231,51 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override BinaryData Write(ModelReaderWriterOptions options)
                 => BinaryData.FromString("{}");
+
+            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        }
+
+        /// <summary>
+        /// Reads a nested "child" payload through <see cref="ModelReaderWriter"/>, which selects this proxy again.
+        /// With <c>reenter</c>, it instead reads a copy of the payload it is reading.
+        /// </summary>
+        private sealed class ChildReadProxy : ModelProxy<PlainTextModel>
+        {
+            private readonly bool _reenter;
+            private int _depth;
+
+            internal ChildReadProxy(bool reenter) => _reenter = reenter;
+
+            public override PlainTextModel Create(BinaryData data, ModelReaderWriterOptions options)
+            {
+                if (++_depth > 25)
+                {
+                    Assert.Fail("The re-entry guard did not stop the recursion.");
+                }
+
+                try
+                {
+                    if (_reenter)
+                    {
+                        return ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString(data.ToString()), options)!;
+                    }
+
+                    using JsonDocument document = JsonDocument.Parse(data);
+                    string value = document.RootElement.GetProperty("value").GetString()!;
+                    if (document.RootElement.TryGetProperty("child", out JsonElement child))
+                    {
+                        value += "/" + ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString(child.GetRawText()), options)!.Value;
+                    }
+                    return new PlainTextModel { Value = value };
+                }
+                finally
+                {
+                    _depth--;
+                }
+            }
+
+            public override BinaryData Write(ModelReaderWriterOptions options)
+                => throw new NotSupportedException();
 
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }

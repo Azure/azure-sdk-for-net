@@ -181,7 +181,7 @@ public class ModelReaderWriterOptions
         {
             if (entry.CanHandleData(memory, this))
             {
-                using ProxyScope scope = ProxyScope.EnterRead(this, entry, model);
+                using ProxyScope scope = ProxyScope.EnterRead(this, entry, model, memory);
                 result = ValidateResult(entry.Create(data, this), requestedType);
                 return true;
             }
