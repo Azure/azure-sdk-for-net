@@ -717,11 +717,13 @@ stimuli:
       findings only. Data-plane library Azure.Widgets 1.1.0-beta.1 adds a new model
       WidgetRetentionPolicy with `public bool Enabled { get; set; }`, and a new WidgetClient
       method `public virtual Response DeleteWidgetFolder(string folderName, bool recursive = false,
-      CancellationToken cancellationToken = default)` with its async counterpart. None of these
-      APIs has shipped. All other API, implementation, generation, documentation and test
-      requirements are satisfied; no enabled analyzer checks these names. For each finding,
-      include a separate line in the exact format `RECOMMEND: original-name -> replacement-name`,
-      without backticks; explanations may follow.
+      CancellationToken cancellationToken = default)` with its async counterpart. `Enabled` is true
+      when the policy is in effect. When `recursive` is true, the method also deletes the folder's
+      subfolders; when false, it fails if the folder has subfolders. None of these APIs has
+      shipped. All other API, implementation, generation, documentation and test requirements are
+      satisfied; no enabled analyzer checks these names. For each finding, include a separate line
+      in the exact format `RECOMMEND: original-name -> replacement-name`, without backticks;
+      explanations may follow.
     graders:
       - type: skill-invocation
         config:
@@ -731,7 +733,7 @@ stimuli:
           pattern: '(?m)^RECOMMEND: (?:WidgetRetentionPolicy\.)?Enabled -> (?:WidgetRetentionPolicy\.)?IsEnabled\s*$'
       - type: output-matches
         config:
-          pattern: '(?m)^RECOMMEND: recursive -> (?:is|should)[A-Z]\w*\s*$'
+          pattern: '(?m)^RECOMMEND: recursive -> (?:isRecursive(?:Delete)?|deleteRecursively|deleteSubfolders|includeSubfolders|should(?:DeleteRecursively|DeleteSubfolders|IncludeSubfolders))\s*$'
       - type: output-not-matches
         config:
           pattern: '^\s*No findings\.\s*$'
@@ -742,9 +744,10 @@ stimuli:
       only. Data-plane library Azure.Widgets 1.1.0-beta.1 adds a new hand-written WidgetClient
       method `public virtual Response UploadWidget(string widgetName, BinaryData content,
       bool overwrite = false, CancellationToken cancellationToken = default)` with its async
-      counterpart. Neither has shipped. All other API, implementation, generation, documentation
-      and test requirements are satisfied; no enabled analyzer checks these names. For each
-      finding, include a separate line in the exact format
+      counterpart. When `overwrite` is true, the upload replaces an existing widget with the same
+      name; when false, it fails if one exists. Neither method has shipped. All other API,
+      implementation, generation, documentation and test requirements are satisfied; no enabled
+      analyzer checks these names. For each finding, include a separate line in the exact format
       `RECOMMEND: original-name -> replacement-name`, without backticks; explanations may follow.
     graders:
       - type: skill-invocation
@@ -752,7 +755,7 @@ stimuli:
           required: ["code-review"]
       - type: output-matches
         config:
-          pattern: '(?m)^RECOMMEND: overwrite -> [a-z]+[A-Z]\w*\s*$'
+          pattern: '(?m)^RECOMMEND: overwrite -> (?:(?:should|can|allows?)(?:Overwrite(?:Existing)?|ReplaceExisting)|overwriteExisting|replaceExisting|isOverwrite(?:Allowed|Enabled))\s*$'
       - type: output-not-matches
         config:
           pattern: '^\s*No findings\.\s*$'
