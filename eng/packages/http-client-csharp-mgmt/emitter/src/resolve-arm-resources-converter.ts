@@ -154,11 +154,12 @@ export function resolveArmResources(
   // `serviceVersions` after resolving the namespace and exact Version objects.
   // TCGC accepts both dotted namespace keys and nested namespace dictionaries,
   // so flatten nested keys before looking up the corresponding TypeSpec types.
-  // TODO: Have TCGC expose the exact selected date-like version for each service,
-  // including when the emitter option is omitted or uses `latest` / `all`.
-  // Do not resolve those configuration values to a version in this converter.
-  // Strings remain unchanged, so TARM currently diagnoses
-  // `latest` / `all` if they are not declared service versions.
+  // TODO: Use TCGC's explicit selected version for every service, including
+  // services omitted from partial maps, once available:
+  // https://github.com/Azure/typespec-azure/issues/6203
+  // Until then, partial maps omit those services from ARM resource resolution.
+  // Do not infer their selected versions in this converter.
+  // `latest` / `all` are DPG-only; management should never receive them.
   let versionOptions: ResolveArmResourcesOptions;
   if (
     sdkContext.apiVersion !== undefined &&
