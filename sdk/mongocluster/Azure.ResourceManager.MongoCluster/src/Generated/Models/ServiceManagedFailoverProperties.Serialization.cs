@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
             {
                 return null;
             }
-            ServiceManagedFailoverMode? mode = default;
+            MongoClusterServiceManagedFailoverMode? mode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
                     {
                         continue;
                     }
-                    mode = new ServiceManagedFailoverMode(prop.Value.GetString());
+                    mode = new MongoClusterServiceManagedFailoverMode(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -254,7 +254,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
         }
 
         /// <summary> Whether service-managed failover is enabled for the cluster. </summary>
-        public ServiceManagedFailoverMode? ServiceManagedFailoverMode
+        public MongoClusterServiceManagedFailoverMode? ServiceManagedFailoverMode
         {
             get
             {

@@ -5,7 +5,7 @@
 ### Features Added
 
 - Upgraded API version to `2026-10-15-preview`.
-- Added model `ServiceManagedFailoverMode` with `Enabled` and `Disabled` values.
+- Added model `MongoClusterServiceManagedFailoverMode` with `Enabled` and `Disabled` values.
 - Added property `ServiceManagedFailoverMode` to `MongoClusterProperties` and `MongoClusterUpdateProperties` to configure service-managed cross-region failover.
 
 ### Breaking Changes

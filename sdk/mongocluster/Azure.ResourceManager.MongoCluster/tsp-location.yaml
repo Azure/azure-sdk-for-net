@@ -1,5 +1,5 @@
 directory: specification/mongocluster/resource-manager/Microsoft.DocumentDB/MongoCluster
-commit: 4cbca15236d131c2566eedc4a076ed458bcfd0d5
+commit: 14841ee37568742204a9826b2a9788b0df456d47
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

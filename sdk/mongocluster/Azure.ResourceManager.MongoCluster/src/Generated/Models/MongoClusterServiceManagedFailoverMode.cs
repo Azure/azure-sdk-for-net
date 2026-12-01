@@ -12,7 +12,7 @@ using Azure.ResourceManager.MongoCluster;
 namespace Azure.ResourceManager.MongoCluster.Models
 {
     /// <summary> The service-managed failover modes for a cluster. </summary>
-    public readonly partial struct ServiceManagedFailoverMode : IEquatable<ServiceManagedFailoverMode>
+    public readonly partial struct MongoClusterServiceManagedFailoverMode : IEquatable<MongoClusterServiceManagedFailoverMode>
     {
         private readonly string _value;
         /// <summary> The service automatically promotes a cross-region replica when it detects a regional outage on the primary cluster. Writes not yet replicated to the replica cluster can be lost. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.MongoCluster.Models
         /// <summary> The service does not automatically promote a cross-region replica during a regional outage. </summary>
         private const string DisabledValue = "Disabled";
 
-        /// <summary> Initializes a new instance of <see cref="ServiceManagedFailoverMode"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="MongoClusterServiceManagedFailoverMode"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ServiceManagedFailoverMode(string value)
+        public MongoClusterServiceManagedFailoverMode(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.MongoCluster.Models
         }
 
         /// <summary> The service automatically promotes a cross-region replica when it detects a regional outage on the primary cluster. Writes not yet replicated to the replica cluster can be lost. </summary>
-        public static ServiceManagedFailoverMode Enabled { get; } = new ServiceManagedFailoverMode(EnabledValue);
+        public static MongoClusterServiceManagedFailoverMode Enabled { get; } = new MongoClusterServiceManagedFailoverMode(EnabledValue);
 
         /// <summary> The service does not automatically promote a cross-region replica during a regional outage. </summary>
-        public static ServiceManagedFailoverMode Disabled { get; } = new ServiceManagedFailoverMode(DisabledValue);
+        public static MongoClusterServiceManagedFailoverMode Disabled { get; } = new MongoClusterServiceManagedFailoverMode(DisabledValue);
 
-        /// <summary> Determines if two <see cref="ServiceManagedFailoverMode"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="MongoClusterServiceManagedFailoverMode"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ServiceManagedFailoverMode left, ServiceManagedFailoverMode right) => left.Equals(right);
+        public static bool operator ==(MongoClusterServiceManagedFailoverMode left, MongoClusterServiceManagedFailoverMode right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ServiceManagedFailoverMode"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="MongoClusterServiceManagedFailoverMode"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ServiceManagedFailoverMode left, ServiceManagedFailoverMode right) => !left.Equals(right);
+        public static bool operator !=(MongoClusterServiceManagedFailoverMode left, MongoClusterServiceManagedFailoverMode right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ServiceManagedFailoverMode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="MongoClusterServiceManagedFailoverMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ServiceManagedFailoverMode(string value) => new ServiceManagedFailoverMode(value);
+        public static implicit operator MongoClusterServiceManagedFailoverMode(string value) => new MongoClusterServiceManagedFailoverMode(value);
 
-        /// <summary> Converts a string to a <see cref="ServiceManagedFailoverMode"/>. </summary>
+        /// <summary> Converts a string to a <see cref="MongoClusterServiceManagedFailoverMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ServiceManagedFailoverMode?(string value) => value == null ? null : new ServiceManagedFailoverMode(value);
+        public static implicit operator MongoClusterServiceManagedFailoverMode?(string value) => value == null ? null : new MongoClusterServiceManagedFailoverMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ServiceManagedFailoverMode other && Equals(other);
+        public override bool Equals(object obj) => obj is MongoClusterServiceManagedFailoverMode other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ServiceManagedFailoverMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(MongoClusterServiceManagedFailoverMode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

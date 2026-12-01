@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.MongoCluster.Models
         /// <summary> Initializes a new instance of <see cref="ServiceManagedFailoverProperties"/>. </summary>
         /// <param name="mode"> Whether service-managed failover is enabled for the cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceManagedFailoverProperties(ServiceManagedFailoverMode? mode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceManagedFailoverProperties(MongoClusterServiceManagedFailoverMode? mode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Mode = mode;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Whether service-managed failover is enabled for the cluster. </summary>
-        public ServiceManagedFailoverMode? Mode { get; set; }
+        public MongoClusterServiceManagedFailoverMode? Mode { get; set; }
     }
 }
