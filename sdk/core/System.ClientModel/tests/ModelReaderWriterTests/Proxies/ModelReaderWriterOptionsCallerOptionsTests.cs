@@ -231,7 +231,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
                 => Observe(options);
 
-            public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => Observe(options);
 
             private bool Observe(ModelReaderWriterOptions options)
@@ -275,7 +275,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
                 => options is FlaggedOptions flagged && flagged.UseProxy;
 
-            public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => options is FlaggedOptions flagged && flagged.UseProxy;
         }
 

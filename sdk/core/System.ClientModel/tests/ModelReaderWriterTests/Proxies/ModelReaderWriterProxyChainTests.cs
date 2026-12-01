@@ -300,7 +300,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 return BinaryData.FromBytes(data).ToString().Contains($"\"type\":\"{_discriminatorValue}\"");
             }
 
-            public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 using var document = JsonDocument.ParseValue(ref reader);
                 return document.RootElement.TryGetProperty("type", out var type) && type.GetString() == _discriminatorValue;

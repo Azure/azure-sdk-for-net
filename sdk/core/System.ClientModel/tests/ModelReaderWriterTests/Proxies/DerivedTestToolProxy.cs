@@ -27,10 +27,9 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             return HasDiscriminator(document.RootElement);
         }
 
-        public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            Utf8JsonReader copy = reader;
-            using JsonDocument document = JsonDocument.ParseValue(ref copy);
+            using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return HasDiscriminator(document.RootElement);
         }
 

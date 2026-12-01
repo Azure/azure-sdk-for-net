@@ -226,7 +226,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override bool CanHandle(StructModel model, ModelReaderWriterOptions options) => _handle;
             public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options) => _handle;
-            public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => _handle;
+            public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options) => _handle;
 
             StructModel IJsonModel<StructModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {

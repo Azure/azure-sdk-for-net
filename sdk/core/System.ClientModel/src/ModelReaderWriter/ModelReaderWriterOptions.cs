@@ -162,8 +162,7 @@ public class ModelReaderWriterOptions
     {
         foreach (ProxyEntry entry in GetCandidates(modelType))
         {
-            Utf8JsonReader snapshot = reader;
-            if (entry.HasJsonModel && entry.CanHandleReader(ref snapshot, this))
+            if (entry.HasJsonModel && entry.CanHandleReader(reader, this))
             {
                 using ProxyScope scope = ProxyScope.EnterRead(this, entry, model);
                 return ValidateResult(entry.Create(ref reader, this), modelType);

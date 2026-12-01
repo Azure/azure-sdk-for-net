@@ -93,18 +93,13 @@ public abstract class ModelProxy<T> : ModelProxy, IPersistableModel<T>
     /// Default returns true.
     /// </summary>
     /// <remarks>
-    /// When called by <see cref="ModelReaderWriter"/>, the reader passed to this method is a
-    /// snapshot. Implementations may freely advance the reader to inspect the JSON structure.
-    /// The reader position will be reset before the model's Create is called.
-    /// <para>
-    /// If you call this method directly outside of <see cref="ModelReaderWriter"/>, you are
-    /// responsible for snapshotting the reader beforehand if you need to preserve its position.
-    /// </para>
+    /// The reader is passed by value, so advancing it to inspect the JSON doesn't change the position of the
+    /// caller's reader.
     /// </remarks>
-    /// <param name="reader">The JSON reader positioned at the start of the element.</param>
+    /// <param name="reader">A copy of the JSON reader, positioned at the start of the element.</param>
     /// <param name="options">The <see cref="ModelReaderWriterOptions"/> in effect for the current operation.</param>
     /// <returns>True if this proxy handles the data; otherwise, false.</returns>
-    public virtual bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => true;
+    public virtual bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options) => true;
 
     internal override ProxyEntry CreateEntry() => new ModelProxyEntry<T>(this);
 }

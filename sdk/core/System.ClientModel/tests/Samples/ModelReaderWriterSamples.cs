@@ -326,10 +326,9 @@ internal class ModelReaderWriterSamples
                 && kind.GetString() == "derived";
         }
 
-        public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            Utf8JsonReader copy = reader;
-            using var doc = JsonDocument.ParseValue(ref copy);
+            using var doc = JsonDocument.ParseValue(ref reader);
             return doc.RootElement.TryGetProperty("kind", out var kind)
                 && kind.GetString() == "derived";
         }

@@ -11,7 +11,7 @@ internal abstract class ProxyEntry
     internal abstract bool HasJsonModel { get; }
     internal abstract bool CanHandleModel(object model, ModelReaderWriterOptions options);
     internal abstract bool CanHandleData(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options);
-    internal abstract bool CanHandleReader(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+    internal abstract bool CanHandleReader(Utf8JsonReader reader, ModelReaderWriterOptions options);
     internal abstract object? Create(BinaryData data, ModelReaderWriterOptions options);
     internal abstract object? Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
 
@@ -42,8 +42,8 @@ internal sealed class ModelProxyEntry<T> : ProxyEntry
     internal override bool CanHandleData(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
         => _proxy.CanHandle(data, options);
 
-    internal override bool CanHandleReader(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        => _proxy.CanHandle(ref reader, options);
+    internal override bool CanHandleReader(Utf8JsonReader reader, ModelReaderWriterOptions options)
+        => _proxy.CanHandle(reader, options);
 
     internal override object? Create(BinaryData data, ModelReaderWriterOptions options)
         => _proxy.Create(data, options);

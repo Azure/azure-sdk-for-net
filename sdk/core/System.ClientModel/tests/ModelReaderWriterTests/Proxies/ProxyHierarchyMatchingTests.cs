@@ -59,7 +59,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var reader = new Utf8JsonReader("{}"u8);
             Assert.IsTrue(proxy.CanHandle(new DerivedNode(), options));
             Assert.IsTrue(proxy.CanHandle(BinaryData.FromString("{}").ToMemory(), options));
-            Assert.IsTrue(proxy.CanHandle(ref reader, options));
+            Assert.IsTrue(proxy.CanHandle(reader, options));
 
             foreach (BaseNode node in new BaseNode[] { new BaseNode(), new DerivedNode(), new OtherNode() })
             {

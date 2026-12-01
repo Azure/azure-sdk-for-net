@@ -189,11 +189,10 @@ namespace System.ClientModel.SourceGeneration.Tests
                 return doc.RootElement.TryGetProperty("kind", out JsonElement kind) && kind.GetString() == "extension";
             }
 
-            public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 LastOptions = options;
-                Utf8JsonReader copy = reader;
-                using JsonDocument doc = JsonDocument.ParseValue(ref copy);
+                using JsonDocument doc = JsonDocument.ParseValue(ref reader);
                 return doc.RootElement.TryGetProperty("kind", out JsonElement kind) && kind.GetString() == "extension";
             }
 
@@ -241,7 +240,7 @@ namespace System.ClientModel.SourceGeneration.Tests
                 return true;
             }
 
-            public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 CanHandleCalled = true;
                 LastOptions = options;

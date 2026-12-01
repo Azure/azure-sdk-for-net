@@ -21,6 +21,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
 
         public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options) => _handleRead;
 
-        public override bool CanHandle(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => _handleRead;
+        public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options) => _handleRead;
     }
 }
