@@ -513,30 +513,6 @@ namespace Azure.ResourceManager.KeyVault.Models
                 default);
         }
 
-        /// <summary> A set of rules governing the network accessibility of a managed hsm pool. </summary>
-        /// <param name="bypass"> Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'. </param>
-        /// <param name="defaultAction"> The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated. </param>
-        /// <param name="publicNetworkIPAddressType"> The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating a pool, the existing value is preserved. IPv4 accepts only IPv4 rules; requests containing IPv6 rules are rejected. DualStack accepts both IPv4 and IPv6 rules in ipRules. </param>
-        /// <param name="ipRules"> The list of IP address rules. </param>
-        /// <param name="serviceTags"> The list of service tags. </param>
-        /// <param name="virtualNetworkRules"> The list of virtual network rules. </param>
-        /// <returns> A new <see cref="Models.ManagedHsmNetworkRuleSet"/> instance for mocking. </returns>
-        public static ManagedHsmNetworkRuleSet ManagedHsmNetworkRuleSet(ManagedHsmNetworkRuleBypassOption? bypass = default, ManagedHsmNetworkRuleAction? defaultAction = default, MhsmPublicNetworkIPAddressType? publicNetworkIPAddressType = default, IEnumerable<ManagedHsmIPRule> ipRules = default, IEnumerable<ManagedHsmServiceTagRule> serviceTags = default, IEnumerable<ManagedHsmVirtualNetworkRule> virtualNetworkRules = default)
-        {
-            ipRules ??= new ChangeTrackingList<ManagedHsmIPRule>();
-            serviceTags ??= new ChangeTrackingList<ManagedHsmServiceTagRule>();
-            virtualNetworkRules ??= new ChangeTrackingList<ManagedHsmVirtualNetworkRule>();
-
-            return new ManagedHsmNetworkRuleSet(
-                bypass,
-                defaultAction,
-                publicNetworkIPAddressType,
-                (ipRules ?? new ChangeTrackingList<ManagedHsmIPRule>()).ToList(),
-                (serviceTags ?? new ChangeTrackingList<ManagedHsmServiceTagRule>()).ToList(),
-                (virtualNetworkRules ?? new ChangeTrackingList<ManagedHsmVirtualNetworkRule>()).ToList(),
-                default);
-        }
-
         /// <summary> A rule governing the accessibility of a managed HSM pool from a specific IP address or IP range. </summary>
         /// <param name="addressRange"> An IP address or address range in CIDR notation. IPv4 examples include '192.0.2.10' and '192.0.2.0/24'. Starting with API version 2026-12-01, IPv6 addresses and ranges, such as '2001:db8::1' and '2001:db8:1234::/64', are also accepted when networkAcls.publicNetworkIpAddressType is DualStack. Earlier API versions and the IPv4 public network IP address type accept only IPv4 rules. </param>
         /// <returns> A new <see cref="Models.ManagedHsmIPRule"/> instance for mocking. </returns>
