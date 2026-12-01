@@ -8,9 +8,11 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.DigitalAssets;
+using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DigitalAssets.Models
 {
@@ -104,7 +106,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
             if (Optional.IsDefined(Identity))
             {
                 writer.WritePropertyName("identity"u8);
-                writer.WriteObjectValue(Identity, options);
+                ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
             }
             if (Optional.IsDefined(Properties))
             {
@@ -154,7 +156,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            ZkpRollupIdentityPatch identity = default;
+            ManagedServiceIdentity identity = default;
             ZkpRollupPatchProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -186,7 +188,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
                     {
                         continue;
                     }
-                    identity = ZkpRollupIdentityPatch.DeserializeZkpRollupIdentityPatch(prop.Value, options);
+                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerDigitalAssetsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))

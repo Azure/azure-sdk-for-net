@@ -20,7 +20,6 @@ namespace Azure.ResourceManager.DigitalAssets
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     [ModelReaderWriterBuildable(typeof(ZkpRollupData))]
-    [ModelReaderWriterBuildable(typeof(ZkpRollupIdentityPatch))]
     [ModelReaderWriterBuildable(typeof(ZkpRollupPartitionData))]
     [ModelReaderWriterBuildable(typeof(ZkpRollupPartitionPatch))]
     [ModelReaderWriterBuildable(typeof(ZkpRollupPartitionProperties))]

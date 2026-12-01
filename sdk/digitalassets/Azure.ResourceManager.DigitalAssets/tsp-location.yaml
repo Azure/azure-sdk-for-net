@@ -1,5 +1,5 @@
 directory: specification/digitalassets/resource-manager/Microsoft.DigitalAssets/DigitalAssets
-commit: efec02512bcf7ee7267f69f8e43b395c76029295
+commit: cb9c817c2a104758f465bf4e98993c60e0581298
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

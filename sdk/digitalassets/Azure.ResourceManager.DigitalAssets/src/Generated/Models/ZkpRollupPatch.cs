@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.DigitalAssets;
+using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DigitalAssets.Models
 {
@@ -28,7 +29,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <param name="identity"> Managed-identity attachment changes. </param>
         /// <param name="properties"> Mutable rollup configuration fields. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ZkpRollupPatch(IDictionary<string, string> tags, ZkpRollupIdentityPatch identity, ZkpRollupPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ZkpRollupPatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, ZkpRollupPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Identity = identity;
@@ -40,7 +41,7 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Managed-identity attachment changes. </summary>
-        public ZkpRollupIdentityPatch Identity { get; set; }
+        public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> Mutable rollup configuration fields. </summary>
         public ZkpRollupPatchProperties Properties { get; set; }

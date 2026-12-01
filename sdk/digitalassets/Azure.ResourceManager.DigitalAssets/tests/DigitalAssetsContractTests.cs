@@ -32,16 +32,17 @@ namespace Azure.ResourceManager.DigitalAssets.Tests
             }
             """;
 
-        [Test]
-        public void IdentityOnlyPatchPreservesNullRemovalAndOmitsType()
+        [TestCase("UserAssigned", "UserAssigned")]
+        [TestCase("SystemAssigned, UserAssigned", "SystemAssigned,UserAssigned")]
+        public void IdentityOnlyPatchPreservesNullRemovalAndExplicitType(string identityType, string wireIdentityType)
         {
-            var patch = new ZkpRollupPatch { Identity = new ZkpRollupIdentityPatch() };
+            var patch = new ZkpRollupPatch { Identity = new ManagedServiceIdentity(new ManagedServiceIdentityType(identityType)) };
             patch.Identity.UserAssignedIdentities[new ResourceIdentifier(IdentityId)] = null;
             patch.Identity.UserAssignedIdentities[new ResourceIdentifier(IdentityId + "-retained")] = new UserAssignedIdentity();
 
             using JsonDocument document = Write(patch);
             JsonElement identity = document.RootElement.GetProperty("identity");
-            Assert.That(identity.TryGetProperty("type", out _), Is.False);
+            Assert.That(identity.GetProperty("type").GetString(), Is.EqualTo(wireIdentityType));
             JsonElement identities = identity.GetProperty("userAssignedIdentities");
             Assert.That(identities.GetProperty(IdentityId).ValueKind, Is.EqualTo(JsonValueKind.Null));
             Assert.That(identities.GetProperty(IdentityId + "-retained").EnumerateObject().MoveNext(), Is.False);
@@ -51,20 +52,20 @@ namespace Azure.ResourceManager.DigitalAssets.Tests
             var roundTrip = ModelReaderWriter.Read<ZkpRollupPatch>(
                 BinaryData.FromString(document.RootElement.GetRawText()), WireOptions, AzureResourceManagerDigitalAssetsContext.Default);
             IDictionary<ResourceIdentifier, UserAssignedIdentity> identitiesByResourceId = roundTrip.Identity.UserAssignedIdentities;
-            Assert.That(roundTrip.Identity.Type, Is.Null);
+            Assert.That(roundTrip.Identity.ManagedServiceIdentityType, Is.EqualTo(new ManagedServiceIdentityType(identityType)));
             Assert.That(identitiesByResourceId[new ResourceIdentifier(IdentityId)], Is.Null);
             Assert.That(identitiesByResourceId[new ResourceIdentifier(IdentityId + "-retained")], Is.Not.Null);
         }
 
-        [TestCase("{}")]
-        [TestCase("{\"userAssignedIdentities\":null}")]
+        [TestCase("{\"type\":\"UserAssigned\"}")]
+        [TestCase("{\"type\":\"UserAssigned\",\"userAssignedIdentities\":null}")]
         public void IdentityPatchAcceptsMissingOrNullIdentities(string json)
         {
-            var identity = ModelReaderWriter.Read<ZkpRollupIdentityPatch>(
-                BinaryData.FromString(json), WireOptions, AzureResourceManagerDigitalAssetsContext.Default);
+            var patch = ModelReaderWriter.Read<ZkpRollupPatch>(
+                BinaryData.FromString("{\"identity\":" + json + "}"), WireOptions, AzureResourceManagerDigitalAssetsContext.Default);
 
-            Assert.That(identity.Type, Is.Null);
-            Assert.That(identity.UserAssignedIdentities, Is.Empty);
+            Assert.That(patch.Identity.ManagedServiceIdentityType, Is.EqualTo(ManagedServiceIdentityType.UserAssigned));
+            Assert.That(patch.Identity.UserAssignedIdentities, Is.Empty);
         }
 
         [Test]
@@ -110,7 +111,7 @@ namespace Azure.ResourceManager.DigitalAssets.Tests
                     request.Content.WriteTo(stream, CancellationToken.None);
                     using JsonDocument document = JsonDocument.Parse(stream.ToArray());
                     JsonElement identity = document.RootElement.GetProperty("identity");
-                    Assert.That(identity.TryGetProperty("type", out _), Is.False);
+                    Assert.That(identity.GetProperty("type").GetString(), Is.EqualTo("UserAssigned"));
                     Assert.That(identity.GetProperty("userAssignedIdentities").GetProperty(IdentityId).ValueKind, Is.EqualTo(JsonValueKind.Null));
                     return new MockResponse(202)
                         .AddHeader("Azure-AsyncOperation", "https://management.azure.com/operations/update")
@@ -127,7 +128,7 @@ namespace Azure.ResourceManager.DigitalAssets.Tests
                 return new MockResponse(200).SetContent(RollupResponse);
             });
             ZkpRollupResource rollup = CreateClient(transport).GetZkpRollupResource(new ResourceIdentifier(RollupId));
-            var patch = new ZkpRollupPatch { Identity = new ZkpRollupIdentityPatch() };
+            var patch = new ZkpRollupPatch { Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.UserAssigned) };
             patch.Identity.UserAssignedIdentities[new ResourceIdentifier(IdentityId)] = null;
 
             ArmOperation<ZkpRollupResource> operation = isAsync

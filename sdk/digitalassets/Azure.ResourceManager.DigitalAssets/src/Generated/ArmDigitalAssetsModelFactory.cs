@@ -102,22 +102,11 @@ namespace Azure.ResourceManager.DigitalAssets.Models
         /// <param name="identity"> Managed-identity attachment changes. </param>
         /// <param name="properties"> Mutable rollup configuration fields. </param>
         /// <returns> A new <see cref="Models.ZkpRollupPatch"/> instance for mocking. </returns>
-        public static ZkpRollupPatch ZkpRollupPatch(IDictionary<string, string> tags = default, ZkpRollupIdentityPatch identity = default, ZkpRollupPatchProperties properties = default)
+        public static ZkpRollupPatch ZkpRollupPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, ZkpRollupPatchProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ZkpRollupPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, properties, default);
-        }
-
-        /// <summary> Partial managed-identity update. Omitted attachments remain; object entries add or retain an identity and null entries remove it. The selected Key Vault identity must remain attached. </summary>
-        /// <param name="type"> The type of managed identity assigned to this resource. </param>
-        /// <param name="userAssignedIdentities"> The identities assigned to this resource by the user. </param>
-        /// <returns> A new <see cref="Models.ZkpRollupIdentityPatch"/> instance for mocking. </returns>
-        public static ZkpRollupIdentityPatch ZkpRollupIdentityPatch(ManagedServiceIdentityType? @type = default, IDictionary<ResourceIdentifier, UserAssignedIdentity> userAssignedIdentities = default)
-        {
-            userAssignedIdentities ??= new ChangeTrackingDictionary<ResourceIdentifier, UserAssignedIdentity>();
-
-            return new ZkpRollupIdentityPatch(@type, userAssignedIdentities ?? new ChangeTrackingDictionary<ResourceIdentifier, UserAssignedIdentity>(), default);
         }
 
         /// <summary> Properties that may be updated via PATCH on a ZkpRollup. </summary>
