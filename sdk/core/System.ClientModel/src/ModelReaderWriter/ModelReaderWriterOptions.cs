@@ -190,21 +190,6 @@ public class ModelReaderWriterOptions
         return false;
     }
 
-    internal bool TryGetProxy<T>(ref Utf8JsonReader reader, out IJsonModel<T>? proxy)
-    {
-        foreach (ProxyEntry entry in GetCandidates(typeof(T)))
-        {
-            Utf8JsonReader snapshot = reader;
-            if (entry.HasJsonModel && entry.CanHandleReader(ref snapshot, PredicateOptions))
-            {
-                proxy = entry.GetJsonModel<T>();
-                return true;
-            }
-        }
-        proxy = null;
-        return false;
-    }
-
     internal T? ReadWithChain<T>(IPersistableModel<T> model, BinaryData data)
     {
         if (TryGetProxy<T>(data.ToMemory(), out IPersistableModel<T>? proxy))
@@ -214,17 +199,6 @@ public class ModelReaderWriterOptions
         }
         ProxiedModel = null;
         return model.Create(data, this);
-    }
-
-    internal T? ReadWithChain<T>(IJsonModel<T> model, ref Utf8JsonReader reader)
-    {
-        if (TryGetProxy<T>(ref reader, out IJsonModel<T>? proxy))
-        {
-            ProxiedModel = model;
-            return proxy!.Create(ref reader, this);
-        }
-        ProxiedModel = null;
-        return model.Create(ref reader, this);
     }
 
     internal object? ReadWithChain(IPersistableModel<object> model, BinaryData data, Type requestedType)

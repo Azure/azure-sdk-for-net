@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.Text.Json;
 
 namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
@@ -13,6 +14,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
         public object? CapturedProxiedModelOnBinaryCreate { get; private set; }
         public object? CapturedProxiedModelOnReaderCreate { get; private set; }
         public object? CapturedProxiedModelOnWrite { get; private set; }
+        public List<object?> ProxiedModelsOnReaderCreate { get; } = [];
 
         public void Reset()
         {
@@ -21,6 +23,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
             CapturedProxiedModelOnBinaryCreate = null;
             CapturedProxiedModelOnReaderCreate = null;
             CapturedProxiedModelOnWrite = null;
+            ProxiedModelsOnReaderCreate.Clear();
         }
 
         public override SimpleModel Create(BinaryData data, ModelReaderWriterOptions options)
@@ -34,6 +37,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
         {
             CreateWasCalled = true;
             CapturedProxiedModelOnReaderCreate = options.ProxiedModel;
+            ProxiedModelsOnReaderCreate.Add(options.ProxiedModel);
             using var doc = JsonDocument.ParseValue(ref reader);
             return new SimpleModel();
         }
