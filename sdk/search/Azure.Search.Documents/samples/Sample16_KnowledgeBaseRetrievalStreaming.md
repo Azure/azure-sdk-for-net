@@ -6,7 +6,7 @@ The stream reports retrieval and activity progress, completed answers and refere
 
 ## Required Namespaces
 
-```C# Snippet:Azure_Search_Tests_Samples_KnowledgeBaseRetrievalStreaming_Namespaces
+```C# Snippet:Azure_Search_Tests_Samples_Sample22_Streaming_Namespaces
 using Azure.Identity;
 using Azure.Core;
 using System.Net.ServerSentEvents;
@@ -25,7 +25,7 @@ Use `SseItem<T>.EventType` for the event name and to identify terminal `response
 events. Unknown events retain their event name and raw JSON payload in
 `UnknownKnowledgeBaseRetrievalStreamEvent`.
 
-```C# Snippet:Azure_Search_Tests_Samples_KnowledgeBaseRetrievalStreaming_Retrieve
+```C# Snippet:Azure_Search_Tests_Samples_Sample22_Streaming_Retrieve
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
