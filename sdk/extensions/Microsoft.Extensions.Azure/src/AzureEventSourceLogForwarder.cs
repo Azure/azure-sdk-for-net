@@ -27,7 +27,11 @@ namespace Microsoft.Extensions.Azure
 
         private readonly bool _canNarrowLevels;
 
+        private readonly object _lock = new object();
+
         private LogForwarderEventListener _listener;
+
+        private bool _disposed;
 
         private IDisposable _filterOptionsRegistration;
 
@@ -57,20 +61,27 @@ namespace Microsoft.Extensions.Azure
         /// </summary>
         public void Start()
         {
-            if (_listener != null)
+            // Start() may be called concurrently (such as when multiple clients are created at the same time),
+            // so ensure exactly one listener and options subscription are created, and that they cannot be
+            // created after the forwarder has been disposed.
+            lock (_lock)
             {
-                return;
-            }
+                if (_listener != null || _disposed)
+                {
+                    return;
+                }
 
-            _listener = new LogForwarderEventListener(LogEvent, GetEventLevel);
+                var listener = new LogForwarderEventListener(LogEvent, GetEventLevel);
+                _listener = listener;
 
-            if (_canNarrowLevels)
-            {
-                // The levels depend on the logging filter rules, so re-evaluate them if they are reloaded.
-                _filterOptionsRegistration = _filterOptions.OnChange((_, _) => _listener?.RequestRefresh());
+                if (_canNarrowLevels)
+                {
+                    // The levels depend on the logging filter rules, so re-evaluate them if they are reloaded.
+                    _filterOptionsRegistration = _filterOptions.OnChange((_, _) => listener.RequestRefresh());
 
-                // The rules may have changed between the levels first being evaluated and the registration above.
-                _listener.RequestRefresh();
+                    // The rules may have changed between the levels first being evaluated and the registration above.
+                    listener.RequestRefresh();
+                }
             }
         }
 
@@ -109,8 +120,25 @@ namespace Microsoft.Extensions.Azure
         /// <inheritdoc />
         public void Dispose()
         {
-            _filterOptionsRegistration?.Dispose();
-            _listener?.Dispose();
+            IDisposable registration;
+            LogForwarderEventListener listener;
+
+            lock (_lock)
+            {
+                if (_disposed)
+                {
+                    return;
+                }
+
+                _disposed = true;
+                registration = _filterOptionsRegistration;
+                listener = _listener;
+                _filterOptionsRegistration = null;
+            }
+
+            // The resources are owned by this call now, so there is no need to hold the lock while disposing them
+            registration?.Dispose();
+            listener?.Dispose();
         }
 
         private static LogLevel MapLevel(EventLevel level)

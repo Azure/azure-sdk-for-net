@@ -307,6 +307,50 @@ namespace Microsoft.Extensions.Azure.Tests
         }
 
         [Test]
+        public void ConcurrentStartCreatesOneListener()
+        {
+            using var harness = new Harness(LogLevel.Debug);
+            using var forwarder = new AzureEventSourceLogForwarder(harness.Factory, harness.Monitor);
+
+            const int Count = 16;
+            using var barrier = new Barrier(Count);
+
+            var tasks = Enumerable.Range(0, Count)
+                .Select(_ => System.Threading.Tasks.Task.Run(() =>
+                {
+                    barrier.SignalAndWait();
+                    forwarder.Start();
+                }))
+                .ToArray();
+
+            System.Threading.Tasks.Task.WaitAll(tasks);
+
+            WaitForEvent(harness.Provider, "Test.source", WarningId, TestSource.Log.Warning, "A warning was not forwarded.");
+
+            // If more than one listener was created, the event would be forwarded more than once
+            int before = harness.Provider.Count("Test.source", WarningId);
+            TestSource.Log.Warning();
+            Assert.That(harness.Provider.Count("Test.source", WarningId), Is.EqualTo(before + 1));
+        }
+
+        [Test]
+        public void StartAfterDisposeDoesNotCreateListener()
+        {
+            using var harness = new Harness(LogLevel.Debug);
+            var forwarder = new AzureEventSourceLogForwarder(harness.Factory, harness.Monitor);
+
+            forwarder.Dispose();
+            forwarder.Start();
+            forwarder.Dispose();
+
+            var field = typeof(AzureEventSourceLogForwarder).GetField("_listener", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(field.GetValue(forwarder), Is.Null);
+
+            TestSource.Log.Warning();
+            Assert.That(harness.Provider.Count("Test.source", WarningId), Is.Zero);
+        }
+
+        [Test]
         public void WorksWithNullLoggerFactory()
         {
             using var forwarder = new AzureEventSourceLogForwarder( null);
