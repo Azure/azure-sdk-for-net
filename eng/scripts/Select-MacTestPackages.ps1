@@ -1,16 +1,12 @@
 <#
 .SYNOPSIS
-Selects approximately one third of direct-package test weight for the PR macOS matrix.
-
+Assigns each eligible direct package a stable macOS framework for SDK PR tests.
 .DESCRIPTION
-Partitions direct packages with an applicable macOS matrix into up to three deterministic,
-approximately balanced groups and selects one according to the PR number. Package metadata is copied to
-an independent directory; the Linux and Windows matrix inputs are not changed. Packages
-with an explicitly non-batched matrix are retained because those jobs are not scoped to
-individual packages. When weights are unavailable, each package has equal weight.
-
-Selected packages with identical matrix configurations are batched together so that
-consolidation cannot discard a selected package's different matrix configuration.
+Assignments depend on the package name and PR number, not runtime weights or other packages.
+Packages with the same assignment and matrix configs are batched together. A sidecar manifest
+records each group's assignment for macOS matrix generation. Non-batched and framework-less
+matrix entries are retained. If a package's batched configs have no common framework, all
+its applicable frameworks are retained rather than dropping a config.
 #>
 [CmdletBinding()]
 param (
@@ -29,112 +25,106 @@ Set-StrictMode -Version 4
 $ErrorActionPreference = 'Stop'
 if ($Target -le 0) { throw 'Target must be greater than zero.' }
 if (Test-Path $OutputFolder) { throw "Output folder already exists: $OutputFolder" }
+$manifestFile = "$OutputFolder.manifest"
+if (Test-Path $manifestFile) { throw "Manifest already exists: $manifestFile" }
 New-Item $OutputFolder -ItemType Directory -Force | Out-Null
 
-$weights = @{}
 $useWeights = $false
 if (Test-Path $WeightsFile) {
   try {
-    $weightData = Get-Content $WeightsFile -Raw | ConvertFrom-Json -AsHashtable
-    foreach ($name in $weightData.Keys) {
-      $weights[$name] = [math]::Max(1, [int]$weightData[$name])
-    }
+    $weights = Get-Content $WeightsFile -Raw | ConvertFrom-Json -AsHashtable
+    foreach ($value in $weights.Values) { [void][int]$value }
     $useWeights = $weights.Count -gt 0
   }
-  catch {
-    Write-Warning "Unable to read test weights; selecting macOS packages by count: $($_.Exception.Message)"
-    $weights = @{}
+  catch { Write-Warning "Unable to read test weights; using count-based batching: $($_.Exception.Message)" }
+}
+$defaultConfigs = if ($DefaultMatrixFile) { @(Get-Content $DefaultMatrixFile -Raw | ConvertFrom-Json -AsHashtable) } else { @() }
+$matrixCache = [System.Collections.Generic.Dictionary[string, object]]::new([StringComparer]::Ordinal)
+function Get-ConfigValue($dictionary, [string]$name) {
+  if ($null -eq $dictionary) { return $null }
+  foreach ($key in $dictionary.Keys) {
+    if ($key -ieq $name) { return $dictionary[$key] }
   }
+  return $null
 }
-
-$defaultConfigs = if ($DefaultMatrixFile) {
-  @(Get-Content $DefaultMatrixFile -Raw | ConvertFrom-Json -AsHashtable)
-} else { @() }
-$eligibility = [System.Collections.Generic.Dictionary[string, bool]]::new([StringComparer]::Ordinal)
-if ($DefaultMatrixFile) {
-  . (Join-Path $PSScriptRoot '..' 'common' 'scripts' 'job-matrix' 'job-matrix-functions.ps1')
-}
-
+if ($DefaultMatrixFile) { . (Join-Path $PSScriptRoot '..' 'common' 'scripts' 'job-matrix' 'job-matrix-functions.ps1') }
 $packages = @(
   Get-ChildItem $PackageInfoFolder -Filter '*.json' -File -Recurse | ForEach-Object {
     $json = Get-Content $_.FullName -Raw | ConvertFrom-Json -AsHashtable
-    if ($json.IncludedForValidation -eq $false) {
-      $configs = if ($json['CIParameters']) { $json['CIParameters']['CIMatrixConfigs'] } else { $null }
-      $effectiveConfigs = if ($configs) { $configs } else { $defaultConfigs }
-      $keepNonBatched = @($effectiveConfigs | Where-Object { $_ -and $_.ContainsKey('PRBatching') -and $_.PRBatching -eq $false }).Count -gt 0
-      $hasMacMatrix = -not $DefaultMatrixFile
-      if ($DefaultMatrixFile) {
-        foreach ($config in $effectiveConfigs) {
-          $key = ConvertTo-Json -InputObject $config -Depth 100 -Compress
-          if (-not $eligibility.ContainsKey($key)) {
-            $nonSparse = if ($config['NonSparseParameters']) { $config['NonSparseParameters'] } else { @() }
-            $matrix = GenerateMatrixForConfig -ConfigPath $config['Path'] -Selection $config['Selection'] `
-              -DisplayNameFilter $DisplayNameFilter `
-              -Filters ($MatrixFilters + @('container=^$', 'SupportedClouds=^$|public', 'Pool=.*MacPool$')) `
-              -Replace $MatrixReplace -NonSparseParameters $nonSparse
-            $eligibility[$key] = [bool]$matrix
-          }
-          if ($eligibility[$key]) { $hasMacMatrix = $true }
-        }
+    if ((Get-ConfigValue $json 'IncludedForValidation') -ne $false) { return }
+    $name = [string](Get-ConfigValue $json 'ArtifactName')
+    $configs = Get-ConfigValue (Get-ConfigValue $json 'CIParameters') 'CIMatrixConfigs'
+    $effectiveConfigs = if ($configs) { $configs } else { $defaultConfigs }
+    $commonFrameworks = $null
+    $nonBatchedNames = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $hasMacMatrix = -not $DefaultMatrixFile
+    foreach ($config in $(if ($DefaultMatrixFile) { $effectiveConfigs } else { @() })) {
+      $key = ConvertTo-Json -InputObject $config -Depth 100 -Compress
+      if (-not $matrixCache.ContainsKey($key)) {
+        $nonSparse = @(Get-ConfigValue $config 'NonSparseParameters') | Where-Object { $null -ne $_ }
+        $matrixCache[$key] = GenerateMatrixForConfig -ConfigPath (Get-ConfigValue $config 'Path') -Selection (Get-ConfigValue $config 'Selection') `
+          -DisplayNameFilter $DisplayNameFilter `
+          -Filters ($MatrixFilters + @('container=^$', 'SupportedClouds=^$|public', 'Pool=.*MacPool$')) `
+          -Replace $MatrixReplace -NonSparseParameters $nonSparse
       }
-      if (-not $hasMacMatrix) {
-        Write-Host "Skipping $($json.ArtifactName): no applicable macOS matrix."
-        return
+      $matrix = @($matrixCache[$key] | Where-Object { $null -ne $_ })
+      if ($matrix.Count -eq 0) { continue }
+      $hasMacMatrix = $true
+      if ((Get-ConfigValue $config 'PRBatching') -eq $false) {
+        foreach ($entry in $matrix) { [void]$nonBatchedNames.Add([string]$entry.name) }
+        continue
       }
-      [PSCustomObject]@{
-        File = $_
-        Name = [string]$json.ArtifactName
-        Weight = if ($weights.ContainsKey($json.ArtifactName)) { $weights[$json.ArtifactName] } else { 1 }
-        ConfigKey = if ($configs) { ConvertTo-Json -InputObject $configs -Depth 100 -Compress } else { '' }
-        KeepNonBatched = $keepNonBatched
-      }
+      # The common serializer drops later entries with duplicate matrix names. Only
+      # choose frameworks that survive that same per-config deduplication.
+      $seenNames = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+      $surviving = @($matrix | Where-Object { $seenNames.Add([string]$_.name) })
+      $frameworks = @($surviving | Where-Object { $_.parameters.Contains('TestTargetFramework') -and $_.parameters.TestTargetFramework } |
+        ForEach-Object { [string]$_.parameters.TestTargetFramework } | Select-Object -Unique)
+      [Array]::Sort($frameworks, [StringComparer]::Ordinal)
+      if ($frameworks.Count -eq 0) { continue }
+      if ($null -eq $commonFrameworks) { $commonFrameworks = $frameworks }
+      else { $commonFrameworks = @($commonFrameworks | Where-Object { $_ -in $frameworks }) }
+    }
+    if (-not $hasMacMatrix) { Write-Host "Skipping ${name}: no applicable macOS matrix."; return }
+    $framework = ''
+    if ($null -ne $commonFrameworks -and $commonFrameworks.Count -gt 0) {
+      $hash = [System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::UTF8.GetBytes($name))
+      [long]$number = ([long]$hash[0] -shl 24) + ([long]$hash[1] -shl 16) + ([long]$hash[2] -shl 8) + $hash[3]
+      $offset = (($SelectionSeed % $commonFrameworks.Count) + $commonFrameworks.Count) % $commonFrameworks.Count
+      $framework = $commonFrameworks[($number + $offset) % $commonFrameworks.Count]
+    }
+    elseif ($null -ne $commonFrameworks) {
+      Write-Warning "Package $name has incompatible macOS framework sets; retaining all applicable frameworks."
+    }
+    [PSCustomObject]@{
+      File = $_
+      Name = $name
+      Framework = $framework
+      NonBatchedNames = @($nonBatchedNames)
+      ConfigKey = if ($configs) { ConvertTo-Json -InputObject $configs -Depth 100 -Compress } else { '' }
     }
   }
 )
-if ($packages.Count -eq 0) {
-  Write-Host 'No direct packages with an applicable macOS matrix.'
-  return
+$groups = [System.Collections.Generic.Dictionary[string, object]]::new([StringComparer]::Ordinal)
+foreach ($package in $packages) {
+  $key = ConvertTo-Json -InputObject @($package.ConfigKey, $package.Framework) -Compress
+  if (-not $groups.ContainsKey($key)) { $groups[$key] = [System.Collections.Generic.List[object]]::new() }
+  $groups[$key].Add($package)
 }
-
-$groupCount = [math]::Min(3, $packages.Count)
-$groups = @(for ($i = 0; $i -lt $groupCount; $i++) {
-  [PSCustomObject]@{ Index = $i; Weight = 0; Items = [System.Collections.ArrayList]::new() }
-})
-foreach ($package in ($packages | Sort-Object @{ Expression = 'Weight'; Descending = $true }, Name)) {
-  $group = $groups | Sort-Object Weight, Index | Select-Object -First 1
-  [void]$group.Items.Add($package)
-  $group.Weight += $package.Weight
-}
-$index = [int](($SelectionSeed % $groupCount + $groupCount) % $groupCount)
-$chosen = @($groups[$index].Items)
-# PRBatching:false matrix entries are emitted without package scoping. Do not remove
-# them merely because the package used to carry the configuration was not selected.
-$selectedNames = @{}
-foreach ($package in $chosen) { $selectedNames[$package.Name] = $true }
-foreach ($package in $packages | Where-Object { $_.KeepNonBatched }) {
-  if (-not $selectedNames.ContainsKey($package.Name)) {
-    $chosen += $package
-    $selectedNames[$package.Name] = $true
+$manifest = @()
+$i = 0
+foreach ($group in $groups.Values) {
+  $folder = Join-Path $OutputFolder "group-$i"
+  New-Item $folder -ItemType Directory -Force | Out-Null
+  $j = 0
+  foreach ($package in $group) {
+    Copy-Item $package.File.FullName -Destination (Join-Path $folder "$j.json")
+    Write-Host "  $($package.Name): $(if ($package.Framework) { $package.Framework } else { 'all applicable frameworks' })"
+    $j++
   }
+  if ($useWeights) { & (Join-Path $PSScriptRoot 'Apply-WeightedBatching.ps1') -PackageInfoFolder $folder -WeightsFile $WeightsFile -Target $Target }
+  $manifest += @{ Folder = $folder; Framework = $group[0].Framework; NonBatchedNames = @($group[0].NonBatchedNames) }
+  $i++
 }
-$totalWeight = ($packages | Measure-Object Weight -Sum).Sum
-$selectedWeight = ($chosen | Measure-Object Weight -Sum).Sum
-Write-Host "macOS selection: $($chosen.Count)/$($packages.Count) direct packages, weight $selectedWeight/$totalWeight, group $($index + 1)/$groupCount ($(if ($useWeights) { 'runtime weights' } else { 'package counts' }))."
-foreach ($package in $chosen | Sort-Object Name) { Write-Host "  $($package.Name) (weight $($package.Weight))" }
-
-# Apply-WeightedBatching retains a representative file's metadata, so never merge
-# packages with different per-package matrix configurations.
-$configGroups = @($chosen | Group-Object ConfigKey -CaseSensitive)
-for ($i = 0; $i -lt $configGroups.Count; $i++) {
-  $destination = Join-Path $OutputFolder "config-$i"
-  New-Item $destination -ItemType Directory -Force | Out-Null
-  $fileIndex = 0
-  foreach ($package in $configGroups[$i].Group) {
-    Copy-Item $package.File.FullName -Destination (Join-Path $destination "$fileIndex.json")
-    $fileIndex++
-  }
-  if ($useWeights) {
-    & (Join-Path $PSScriptRoot 'Apply-WeightedBatching.ps1') `
-      -PackageInfoFolder $destination -WeightsFile $WeightsFile -Target $Target
-  }
-}
+ConvertTo-Json -InputObject @($manifest) -Depth 10 | Set-Content $manifestFile
+Write-Host "Assigned $($packages.Count) macOS-eligible direct packages to $($groups.Count) groups."

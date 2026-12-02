@@ -12,7 +12,7 @@ Describe "Select-MacTestPackages" -Tag UnitTest {
     $inputFolder = Join-Path $TestDrive "input"
     $outputFolder = Join-Path $TestDrive "output"
     $weightsFile = Join-Path $TestDrive "weights.json"
-    Remove-Item $inputFolder, $outputFolder, $weightsFile -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item $inputFolder, "$outputFolder*", $weightsFile -Recurse -Force -ErrorAction SilentlyContinue
     New-Item $inputFolder -ItemType Directory -Force | Out-Null
     $scriptPath = Join-Path $PSScriptRoot ".." "Select-MacTestPackages.ps1"
     $savedEnvironment = @{}
@@ -27,7 +27,23 @@ Describe "Select-MacTestPackages" -Tag UnitTest {
     }
   }
 
-  It "selects one weighted third without changing the original packages" {
+  It "retains every direct package regardless of changing runtime weights" {
+    foreach ($name in @('A', 'B', 'C', 'D')) {
+      @{ ArtifactName = $name; IncludedForValidation = $false; CIParameters = @{} } |
+        ConvertTo-Json -Depth 10 | Set-Content (Join-Path $inputFolder "$name.json")
+    }
+    foreach ($run in 1..2) {
+      if ($run -eq 1) { @{ A = 100; B = 99; C = 98; D = 97 } | ConvertTo-Json | Set-Content $weightsFile }
+      else { @{ A = 99; B = 100; C = 98; D = 97 } | ConvertTo-Json | Set-Content $weightsFile }
+      $folder = "$outputFolder-$run"
+      & $scriptPath -PackageInfoFolder $inputFolder -OutputFolder $folder -WeightsFile $weightsFile -SelectionSeed 0
+      $names = @(Get-ChildItem $folder -Filter '*.json' -Recurse |
+        ForEach-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).ArtifactName -split ',' })
+      @($names | Sort-Object) | Should -Be @('A', 'B', 'C', 'D')
+    }
+  }
+
+  It "retains every weighted direct package without changing the original packages" {
     $weights = @{}
     foreach ($name in @('A', 'B', 'C', 'D', 'E', 'F')) {
       @{ ArtifactName = $name; IncludedForValidation = $false; CIParameters = @{} } |
@@ -42,13 +58,13 @@ Describe "Select-MacTestPackages" -Tag UnitTest {
 
     $selected = @(Get-ChildItem $outputFolder -Filter '*.json' -Recurse |
       ForEach-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).ArtifactName -split ',' })
-    $selected.Count | Should -Be 2
-    @($selected | Select-Object -Unique).Count | Should -Be 2
+    $selected.Count | Should -Be 6
+    @($selected | Select-Object -Unique).Count | Should -Be 6
     $selected | Should -Not -Contain 'Indirect'
     @(Get-ChildItem $inputFolder -Filter '*.json').Count | Should -Be 7
   }
 
-  It "rotates deterministically and uses count-based selection when weights are missing" {
+  It "retains every package for each seed when weights are missing" {
     foreach ($name in @('A', 'B', 'C', 'D', 'E', 'F')) {
       @{ ArtifactName = $name; IncludedForValidation = $false; CIParameters = @{} } |
         ConvertTo-Json -Depth 10 | Set-Content (Join-Path $inputFolder "$name.json")
@@ -60,7 +76,7 @@ Describe "Select-MacTestPackages" -Tag UnitTest {
       ,@(Get-ChildItem $folder -Filter '*.json' -Recurse |
         ForEach-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).ArtifactName })
     })
-    foreach ($group in $groups) { $group.Count | Should -Be 2 }
+    foreach ($group in $groups) { $group.Count | Should -Be 6 }
     @($groups | ForEach-Object { $_ } | Select-Object -Unique).Count | Should -Be 6
   }
 
@@ -128,8 +144,10 @@ Describe "Select-MacTestPackages" -Tag UnitTest {
     $matrix = & $matrixScript -PackagePropertiesFolder $outputFolder -PRMatrixFile $defaultMatrixFile `
       -PRMatrixSetting ProjectNames -DisplayNameFilter '.*' -Filters @('Pool=.*MacPool$') `
       -PackagesPerPRJob 1 -CI:$false | ConvertFrom-Json -AsHashtable
-    $matrix.Count | Should -Be 3
+    $matrix.Count | Should -Be 6
     @($matrix.Values | Where-Object { $_.ProjectNames -eq 'A' }).Count | Should -Be 0
+    @($matrix.Values | Where-Object { $_.ProjectNames -eq 'B' }).Count | Should -Be 3
+    @($matrix.Values | Where-Object { $_.ProjectNames -eq 'C' }).Count | Should -Be 3
   }
 
   It "honors matrix filters when determining macOS eligibility" {
@@ -145,7 +163,7 @@ Describe "Select-MacTestPackages" -Tag UnitTest {
     @(Get-ChildItem $outputFolder -Filter '*.json' -Recurse).Count | Should -Be 0
   }
 
-  It "keeps distinct matrix configurations and every macOS framework for selected packages" {
+  It "keeps distinct matrix configurations and every direct package" {
     $defaultConfig = @{ Name = 'Default'; Path = 'eng/pipelines/templates/stages/platform-matrix.json'; Selection = 'sparse'; GenerateVMJobs = $true }
     $customConfig = @{ Name = 'Custom'; Path = 'eng/pipelines/templates/stages/platform-matrix.json'; Selection = 'sparse'; GenerateVMJobs = $true }
     $weights = @{}
@@ -167,12 +185,11 @@ Describe "Select-MacTestPackages" -Tag UnitTest {
     $matrix = & $matrixScript -PackagePropertiesFolder $outputFolder -PRMatrixFile $matrixFile `
       -PRMatrixSetting ProjectNames -DisplayNameFilter '.*' -Filters @('Pool=.*MacPool$') `
       -PackagesPerPRJob 1 -CI:$false | ConvertFrom-Json -AsHashtable
-    foreach ($name in @('A', 'D')) {
-      $legs = @($matrix.Values | Where-Object { $_.ProjectNames -eq $name })
+    foreach ($name in @('A', 'B', 'C', 'D', 'E', 'F')) {
+      $legs = @($matrix.Values | Where-Object { $name -in ($_.ProjectNames -split ',') })
       $legs.Count | Should -Be 3
       @($legs.TestTargetFramework | Sort-Object) | Should -Be @('net10.0', 'net8.0', 'net9.0')
     }
-    @($matrix.Values | Where-Object { $_.ProjectNames -notin @('A', 'D') }).Count | Should -Be 0
   }
 
   It "leaves Linux and Windows direct and Linux indirect matrix assignments unchanged" {
@@ -223,7 +240,7 @@ Describe "Select-MacTestPackages" -Tag UnitTest {
     & $scriptPath -PackageInfoFolder $inputFolder -OutputFolder $outputFolder -WeightsFile $weightsFile -SelectionSeed 0
     $names = @(Get-ChildItem $outputFolder -Filter '*.json' -Recurse |
       ForEach-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).ArtifactName -split ',' })
-    $names | Should -Be @('A')
+    @($names | Sort-Object) | Should -Be @('A', 'B', 'C', 'D')
   }
 
   It "uses count-based selection when weights are unavailable and keeps a single direct package" {

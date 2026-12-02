@@ -139,7 +139,7 @@ steps:
           -MatrixReplace '${{ join(''',''', parameters.TestMatrixReplace) }}' `
           -DisplayNameFilter '$(displayNameFilter)' `
           -SelectionSeed $selectionSeed
-      displayName: Select direct packages for macOS tests
+      displayName: Assign macOS frameworks to direct packages
       condition: and(succeededOrFailed(), eq(variables['Build.Reason'], 'PullRequest'))
 
     - pwsh: |
