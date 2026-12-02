@@ -9,12 +9,14 @@ namespace System.ClientModel.Primitives;
 /// Represents a proxy that reads and writes models in place of the models' own serialization.
 /// </summary>
 /// <remarks>
-/// Derive from <see cref="ModelProxy{T}"/> to implement a proxy, then register it in
-/// <see cref="ModelReaderWriterOptions.Proxies"/> or <see cref="ClientPipelineOptions.ModelProxies"/>.
+/// Derive from <see cref="PersistableModelProxy{T}"/> to implement a proxy, then register it in
+/// <see cref="ModelReaderWriterOptions.Proxies"/> or <see cref="ClientPipelineOptions.PersistableModelProxies"/>.
+/// This is unrelated to <see cref="PersistableModelProxyAttribute"/>, which names the type to create when reading
+/// an abstract model.
 /// </remarks>
-public abstract class ModelProxy
+public abstract class PersistableModelProxy
 {
-    private protected ModelProxy() { }
+    private protected PersistableModelProxy() { }
 
     internal abstract ProxyEntry CreateEntry();
 }
@@ -37,12 +39,12 @@ public abstract class ModelProxy
 /// </para>
 /// </remarks>
 /// <typeparam name="T">The model type this proxy handles.</typeparam>
-public abstract class ModelProxy<T> : ModelProxy, IPersistableModel<T>
+public abstract class PersistableModelProxy<T> : PersistableModelProxy, IPersistableModel<T>
 {
     /// <summary>
-    /// Initializes a new instance of <see cref="ModelProxy{T}"/>.
+    /// Initializes a new instance of <see cref="PersistableModelProxy{T}"/>.
     /// </summary>
-    protected ModelProxy() { }
+    protected PersistableModelProxy() { }
 
     /// <summary>
     /// Writes the original model supplied through <see cref="ModelReaderWriterOptions.ProxiedModel"/>.

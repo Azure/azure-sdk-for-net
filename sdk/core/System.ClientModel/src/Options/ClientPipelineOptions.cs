@@ -137,7 +137,7 @@ public class ClientPipelineOptions
     /// <see cref="ModelReaderWriterOptions.Proxies"/> for how proxies are matched to models.
     /// The collection becomes read-only when these options are frozen.
     /// </remarks>
-    public IList<ModelProxy> ModelProxies => _modelProxies ??= new ModelProxyCollection(FrozenMessage, frozen: IsReadOnly);
+    public IList<PersistableModelProxy> PersistableModelProxies => _modelProxies ??= new ModelProxyCollection(FrozenMessage, frozen: IsReadOnly);
 
     #endregion
 

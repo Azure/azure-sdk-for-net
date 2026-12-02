@@ -118,7 +118,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
         // Forwards the received options to two BinaryContent instances and only
         // serializes them after both exist.
-        private sealed class DeferredBodiesParentProxy : ModelProxy<SimpleModel>, IJsonModel<SimpleModel>
+        private sealed class DeferredBodiesParentProxy : PersistableModelProxy<SimpleModel>, IJsonModel<SimpleModel>
         {
             SimpleModel IJsonModel<SimpleModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
@@ -145,7 +145,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
-        private sealed class ProxiedValueProxy : ModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
+        private sealed class ProxiedValueProxy : PersistableModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
         {
             PlainTextModel IJsonModel<PlainTextModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
@@ -166,7 +166,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
-        private sealed class ConcurrentWriteProxy : ModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
+        private sealed class ConcurrentWriteProxy : PersistableModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
         {
             private readonly Barrier _barrier;
             internal ConcurrentBag<ModelReaderWriterOptions> Observed { get; } = new();
@@ -198,7 +198,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
-        private sealed class ConcurrentReadProxy : ModelProxy<SimpleModel>
+        private sealed class ConcurrentReadProxy : PersistableModelProxy<SimpleModel>
         {
             private readonly Barrier _barrier;
             internal ConcurrentBag<(ModelReaderWriterOptions Options, object? Model)> Observed { get; } = new();

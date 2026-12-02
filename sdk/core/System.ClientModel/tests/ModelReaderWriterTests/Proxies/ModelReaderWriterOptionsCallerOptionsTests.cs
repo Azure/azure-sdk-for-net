@@ -131,7 +131,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy = new OptionsTrackingProxy();
             original.Proxies.Add(proxy);
             var copy = new FlaggedOptions(useProxy: true, format: "W");
-            foreach (ModelProxy registered in original.Proxies)
+            foreach (PersistableModelProxy registered in original.Proxies)
             {
                 copy.Proxies.Add(registered);
             }
@@ -139,8 +139,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             original.Proxies.Insert(0, inserted);
 
             Assert.AreNotSame(original.Proxies, copy.Proxies);
-            Assert.That(copy.Proxies, Is.EqualTo(new ModelProxy[] { proxy }));
-            Assert.That(original.Proxies, Is.EqualTo(new ModelProxy[] { inserted, proxy }));
+            Assert.That(copy.Proxies, Is.EqualTo(new PersistableModelProxy[] { proxy }));
+            Assert.That(original.Proxies, Is.EqualTo(new PersistableModelProxy[] { inserted, proxy }));
 
             Assert.IsNotNull(ModelReaderWriter.Read<SimpleModel>(BinaryData.FromString("{}"), copy));
             Assert.IsTrue(proxy.CreateWasCalled);
@@ -244,7 +244,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// <summary>
         /// Writes a nested <see cref="SimpleModel"/> through <see cref="ModelReaderWriter"/> with the received options.
         /// </summary>
-        private sealed class NestedWriteParentProxy : ModelProxy<PlainTextModel>
+        private sealed class NestedWriteParentProxy : PersistableModelProxy<PlainTextModel>
         {
             private readonly SimpleModel _child;
 

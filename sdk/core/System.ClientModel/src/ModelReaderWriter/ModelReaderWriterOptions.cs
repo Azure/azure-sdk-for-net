@@ -52,7 +52,7 @@ public class ModelReaderWriterOptions
     /// Gets the proxies used to read and write models with these options.
     /// </summary>
     /// <remarks>
-    /// A proxy derived from <see cref="ModelProxy{T}"/> is considered for any model whose type is <c>T</c> or derives
+    /// A proxy derived from <see cref="PersistableModelProxy{T}"/> is considered for any model whose type is <c>T</c> or derives
     /// from it, regardless of the static type used to read or write it. Proxies for the most derived type are
     /// consulted first, then each base class in turn; proxies for the same type are consulted in collection order.
     /// A proxy declines models and payloads it does not handle through its <c>CanHandle</c> methods. Interfaces
@@ -62,7 +62,7 @@ public class ModelReaderWriterOptions
     /// concurrently with serialization. The collection is read-only for the shared <see cref="Json"/> and
     /// <see cref="Xml"/> options.
     /// </remarks>
-    public IList<ModelProxy> Proxies
+    public IList<PersistableModelProxy> Proxies
         => _proxies ??= new ModelProxyCollection(FrozenProxiesMessage, () => _index = null, frozen: _isFrozen);
 
     private Dictionary<Type, List<ProxyEntry>>? GetProxyIndex()
@@ -70,7 +70,7 @@ public class ModelReaderWriterOptions
         if (_index is null && _proxies is { Count: > 0 } proxies)
         {
             var index = new Dictionary<Type, List<ProxyEntry>>();
-            foreach (ModelProxy proxy in proxies)
+            foreach (PersistableModelProxy proxy in proxies)
             {
                 ProxyEntry entry = proxy.CreateEntry();
                 if (!index.TryGetValue(entry.ModelType, out List<ProxyEntry>? entries))

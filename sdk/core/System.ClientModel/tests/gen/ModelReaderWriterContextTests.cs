@@ -168,7 +168,7 @@ namespace System.ClientModel.SourceGeneration.Tests
             Assert.IsNull(options.ProxiedModel);
         }
 
-        private sealed class ExtendedBaseModelProxy : ModelProxy<BaseModel>, IJsonModel<BaseModel>
+        private sealed class ExtendedBaseModelProxy : PersistableModelProxy<BaseModel>, IJsonModel<BaseModel>
         {
             private readonly bool _modelYOnly;
 
@@ -220,7 +220,7 @@ namespace System.ClientModel.SourceGeneration.Tests
         /// A conditional proxy over the generated-context model <see cref="JsonModel"/> that records the
         /// options passed to <c>CanHandle</c> so the AOT-safe entrypoints can be verified independently.
         /// </summary>
-        private class TrackingJsonModelProxy : ModelProxy<JsonModel>, IJsonModel<JsonModel>
+        private class TrackingJsonModelProxy : PersistableModelProxy<JsonModel>, IJsonModel<JsonModel>
         {
             public bool CanHandleCalled { get; private set; }
             public ModelReaderWriterOptions? LastOptions { get; private set; }

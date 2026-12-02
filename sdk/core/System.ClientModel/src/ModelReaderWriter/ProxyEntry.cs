@@ -24,13 +24,13 @@ internal abstract class ProxyEntry
 // subsequently use a different base/derived interface. No runtime generic activation is needed.
 internal sealed class ModelProxyEntry<T> : ProxyEntry
 {
-    private readonly ModelProxy<T> _proxy;
+    private readonly PersistableModelProxy<T> _proxy;
     // Serialization calls go through the interfaces, as they do for models, so a proxy that
     // reimplements IPersistableModel<T> is called the same way on every path.
     private readonly IPersistableModel<T> _persistableProxy;
     private readonly IJsonModel<T>? _jsonProxy;
 
-    internal ModelProxyEntry(ModelProxy<T> proxy)
+    internal ModelProxyEntry(PersistableModelProxy<T> proxy)
     {
         _proxy = proxy;
         _persistableProxy = proxy;

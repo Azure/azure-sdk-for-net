@@ -13,7 +13,7 @@ namespace System.ClientModel.Tests.Client
     /// Overrides the default serialization of <see cref="ResourceProviderData"/>.
     /// Only change is we omit the "id" property from the serialization.
     /// </summary>
-    public class ResourceProviderDataProxy : ModelProxy<ResourceProviderData>, IJsonModel<ResourceProviderData>
+    public class ResourceProviderDataProxy : PersistableModelProxy<ResourceProviderData>, IJsonModel<ResourceProviderData>
     {
         private void Write(ResourceProviderData model, Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {

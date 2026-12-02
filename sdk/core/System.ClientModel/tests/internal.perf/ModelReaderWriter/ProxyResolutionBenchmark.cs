@@ -255,7 +255,7 @@ public class ProxyResolutionBenchmark
         }
     }
 
-    private class JsonProxy : ModelProxy<BenchmarkModel>, IJsonModel<BenchmarkModel>
+    private class JsonProxy : PersistableModelProxy<BenchmarkModel>, IJsonModel<BenchmarkModel>
     {
         public override BenchmarkModel Create(BinaryData data, ModelReaderWriterOptions options) => BenchmarkModel.Deserialize(data);
         public BenchmarkModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
@@ -285,7 +285,7 @@ public class ProxyResolutionBenchmark
         }
     }
 
-    private sealed class UnrelatedModel<T> : ModelProxy<UnrelatedModel<T>>
+    private sealed class UnrelatedModel<T> : PersistableModelProxy<UnrelatedModel<T>>
     {
         public static readonly UnrelatedModel<T> Instance = new();
         public override UnrelatedModel<T> Create(BinaryData data, ModelReaderWriterOptions options) => throw new InvalidOperationException("An unrelated proxy must not run.");

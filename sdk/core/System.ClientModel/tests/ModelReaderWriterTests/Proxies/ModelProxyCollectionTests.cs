@@ -13,7 +13,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 {
     /// <summary>
     /// Behavior of the <see cref="ModelReaderWriterOptions.Proxies"/> and
-    /// <see cref="ClientPipelineOptions.ModelProxies"/> collections.
+    /// <see cref="ClientPipelineOptions.PersistableModelProxies"/> collections.
     /// </summary>
     public class ModelProxyCollectionTests
     {
@@ -31,14 +31,14 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             options.Proxies.Insert(0, inserted);
 
-            Assert.That(options.Proxies, Is.EqualTo(new ModelProxy[] { inserted, first, second }));
+            Assert.That(options.Proxies, Is.EqualTo(new PersistableModelProxy[] { inserted, first, second }));
             Assert.AreEqual("inserted", GetLabel(ModelReaderWriter.Write(new Animal(), options)));
             Assert.AreEqual("inserted", ModelReaderWriter.Read<Animal>(AnimalJson, options)!.Name);
             Assert.AreEqual(0, first.WriteCount + first.CreateCount);
         }
 
         [TestCaseSource(nameof(MutationsAfterUse))]
-        public void Mutation_AfterUseTakesEffectOnNextOperation(Action<IList<ModelProxy>> mutate, string? expectedLabel)
+        public void Mutation_AfterUseTakesEffectOnNextOperation(Action<IList<PersistableModelProxy>> mutate, string? expectedLabel)
         {
             var options = new ModelReaderWriterOptions("J");
             options.Proxies.Add(new LabelProxy("first"));
@@ -72,7 +72,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 proxies => proxies.RemoveAt(0));
             yield return MutationCase("RemoveAll_AfterUseRestoresOriginalSerialization", null, proxies =>
             {
-                ModelProxy first = proxies[0];
+                PersistableModelProxy first = proxies[0];
                 Assert.IsTrue(proxies.Remove(first));
                 proxies.RemoveAt(0);
                 Assert.That(proxies, Is.Empty);
@@ -94,7 +94,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 proxies => proxies[0] = new TrackingModel());
         }
 
-        private static TestCaseData MutationCase(string name, string? expectedLabel, Action<IList<ModelProxy>> mutate)
+        private static TestCaseData MutationCase(string name, string? expectedLabel, Action<IList<PersistableModelProxy>> mutate)
             => new TestCaseData(mutate, expectedLabel).SetName(name);
 
         [TestCase(false)]
@@ -123,7 +123,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.Throws<ArgumentNullException>(() => options.Proxies.Insert(0, null!));
             Assert.Throws<ArgumentNullException>(() => options.Proxies[0] = null!);
 
-            Assert.That(options.Proxies, Is.EqualTo(new ModelProxy[] { proxy }));
+            Assert.That(options.Proxies, Is.EqualTo(new PersistableModelProxy[] { proxy }));
         }
 
         [Test]
@@ -132,22 +132,22 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var clientOptions = new ClientPipelineOptions();
             var first = new LabelProxy("first");
             var second = new LabelProxy("second");
-            clientOptions.ModelProxies.Add(first);
-            clientOptions.ModelProxies.Add(second);
+            clientOptions.PersistableModelProxies.Add(first);
+            clientOptions.PersistableModelProxies.Add(second);
             ClientPipeline.Create(clientOptions);
 
             ClientPipelineOptions clone = clientOptions.Clone();
 
-            Assert.IsFalse(clone.ModelProxies.IsReadOnly);
-            Assert.AreNotSame(clientOptions.ModelProxies, clone.ModelProxies);
-            Assert.That(clone.ModelProxies, Is.EqualTo(new ModelProxy[] { first, second }));
+            Assert.IsFalse(clone.PersistableModelProxies.IsReadOnly);
+            Assert.AreNotSame(clientOptions.PersistableModelProxies, clone.PersistableModelProxies);
+            Assert.That(clone.PersistableModelProxies, Is.EqualTo(new PersistableModelProxy[] { first, second }));
 
-            clone.ModelProxies.RemoveAt(0);
-            clone.ModelProxies.Add(new LabelProxy("third"));
+            clone.PersistableModelProxies.RemoveAt(0);
+            clone.PersistableModelProxies.Add(new LabelProxy("third"));
 
-            Assert.That(clientOptions.ModelProxies, Is.EqualTo(new ModelProxy[] { first, second }));
-            Assert.AreEqual(2, clone.ModelProxies.Count);
-            Assert.AreSame(second, clone.ModelProxies[0]);
+            Assert.That(clientOptions.PersistableModelProxies, Is.EqualTo(new PersistableModelProxy[] { first, second }));
+            Assert.AreEqual(2, clone.PersistableModelProxies.Count);
+            Assert.AreSame(second, clone.PersistableModelProxies[0]);
         }
 
         [Test]
@@ -216,7 +216,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
         // Handles every Animal (no CanHandle overrides). Writes its label and resolves nested children through
         // the received options; reads produce an Animal named after the label.
-        private sealed class LabelProxy : ModelProxy<Animal>, IJsonModel<Animal>
+        private sealed class LabelProxy : PersistableModelProxy<Animal>, IJsonModel<Animal>
         {
             private readonly string _label;
 

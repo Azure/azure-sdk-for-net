@@ -9,7 +9,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 {
     // Takes over reading a TestTool only when the payload's "type" discriminator matches, and writes DerivedTestTool
     // instances through the proxied model.
-    internal sealed class DerivedTestToolProxy : ModelProxy<TestTool>, IJsonModel<TestTool>
+    internal sealed class DerivedTestToolProxy : PersistableModelProxy<TestTool>, IJsonModel<TestTool>
     {
         private readonly string _discriminator;
 

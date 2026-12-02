@@ -57,21 +57,21 @@ OutputModel? model = JsonSerializer.Deserialize<OutputModel>(json, options);
 
 ## Using a Proxy
 
-In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `ModelProxy<T>`, implement the serialization methods on it (JSON proxies also implement `IJsonModel<T>`), and add it to `ModelReaderWriterOptions.Proxies`. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off.
+In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `PersistableModelProxy<T>`, implement the serialization methods on it (JSON proxies also implement `IJsonModel<T>`), and add it to `ModelReaderWriterOptions.Proxies`. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off.
 
-For a client that uses `ClientPipelineOptions`, add a proxy to the client options' `ModelProxies` **before constructing the client**. The collection becomes read-only once the client pipeline is created:
+For a client that uses `ClientPipelineOptions`, add a proxy to the client options' `PersistableModelProxies` **before constructing the client**. The collection becomes read-only once the client pipeline is created:
 
-```C# Snippet:Readme_ClientOptions_ModelProxies
+```C# Snippet:Readme_ClientOptions_PersistableModelProxies
 var clientOptions = new ClientPipelineOptions();
-clientOptions.ModelProxies.Add(new OutputModelProxy());
+clientOptions.PersistableModelProxies.Add(new OutputModelProxy());
 // Pass clientOptions to the generated client constructor.
 ```
 
-This works when the client adds the proxies from `ModelProxies` to the `ModelReaderWriterOptions` it uses during serialization and deserialization, including for request bodies; support in published generated clients requires the separate generator change. An Azure client that installs its own proxy internally needs no additional customer registration.
+This works when the client adds the proxies from `PersistableModelProxies` to the `ModelReaderWriterOptions` it uses during serialization and deserialization, including for request bodies; support in published generated clients requires the separate generator change. An Azure client that installs its own proxy internally needs no additional customer registration.
 
 ```C# Snippet:Readme_Options_Copy_For_Body
 var options = new ModelReaderWriterOptions("J");
-foreach (ModelProxy proxy in clientOptions.ModelProxies)
+foreach (PersistableModelProxy proxy in clientOptions.PersistableModelProxies)
 {
     options.Proxies.Add(proxy);
 }
@@ -82,12 +82,12 @@ The direct `ModelReaderWriterOptions` examples below are for standalone model se
 
 ### Unconditional Proxy
 
-A proxy that doesn't override `CanHandle` handles every model and payload of the type it's registered for, including derived types. Derive from `ModelProxy<T>` and add it to `Proxies`.
+A proxy that doesn't override `CanHandle` handles every model and payload of the type it's registered for, including derived types. Derive from `PersistableModelProxy<T>` and add it to `Proxies`.
 
 Using a proxy with the following definition
 
 ```C# Snippet:Readme_Read_Proxy_ClassStub
-public class OutputModelProxy : ModelProxy<OutputModel>, IJsonModel<OutputModel>
+public class OutputModelProxy : PersistableModelProxy<OutputModel>, IJsonModel<OutputModel>
 ```
 
 The example below shows how to read JSON to create a strongly-typed model instance using a proxy.
@@ -108,7 +108,7 @@ OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(j
 Using a proxy with the following definition
 
 ```C# Snippet:Readme_Write_Proxy_ClassStub
-public class InputModelProxy : ModelProxy<InputModel>, IJsonModel<InputModel>
+public class InputModelProxy : PersistableModelProxy<InputModel>, IJsonModel<InputModel>
 ```
 
 The example below shows how to write a model to `BinaryData` using a proxy. `ModelReaderWriter.Write` writes the model through the first registered proxy that handles it, or with the model's own serialization if none does.
@@ -124,10 +124,10 @@ BinaryData data = ModelReaderWriter.Write(model, options);
 
 ### Conditional proxy
 
-A conditional proxy inspects the data or model before deciding whether to handle it. Override the `CanHandle` methods of `ModelProxy<T>`; each returns `true` by default, so override every one whose payloads or models the proxy should decline. JSON proxies also implement `IJsonModel<T>`. On writes, `options.ProxiedModel` is the original model being serialized, not the proxy.
+A conditional proxy inspects the data or model before deciding whether to handle it. Override the `CanHandle` methods of `PersistableModelProxy<T>`; each returns `true` by default, so override every one whose payloads or models the proxy should decline. JSON proxies also implement `IJsonModel<T>`. On writes, `options.ProxiedModel` is the original model being serialized, not the proxy.
 
 ```C# Snippet:Readme_Conditional_Proxy
-public class DerivedModelProxy : ModelProxy<BaseModel>, IJsonModel<BaseModel>
+public class DerivedModelProxy : PersistableModelProxy<BaseModel>, IJsonModel<BaseModel>
 {
     // Only handle if the JSON contains "kind": "derived"
     public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
@@ -206,7 +206,7 @@ OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(j
 
 #### Derived models
 
-A proxy derived from `ModelProxy<T>` is considered for `T` and every type derived from it; use `CanHandle` to select the derived types it applies to.
+A proxy derived from `PersistableModelProxy<T>` is considered for `T` and every type derived from it; use `CanHandle` to select the derived types it applies to.
 
 **Write path:** Use `ModelReaderWriter.Write(model, options)`. Proxies for the model's runtime type are consulted first, then proxies for each of its base classes, so the same instance produces identical output whether it is written as `BaseModel` or `DerivedModel`. Interfaces implemented by a model are not consulted; to restrict a proxy to models implementing an interface, check for it in `CanHandle`.
 

@@ -161,7 +161,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void NonGenericRegistrationUsesTheProxyModelType()
         {
             var options = new ModelReaderWriterOptions("J");
-            ModelProxy proxy = new NodeProxy();
+            PersistableModelProxy proxy = new NodeProxy();
             options.Proxies.Add(proxy);
 
             using var other = JsonDocument.Parse(ModelReaderWriter.Write<object>(new OtherNode { Name = "original" }, options).ToMemory());
@@ -257,7 +257,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
         public sealed class MarkedNode : BaseNode, IMarkedNode { }
 
-        private sealed class RecursiveProxy : ModelProxy<BaseNode>
+        private sealed class RecursiveProxy : PersistableModelProxy<BaseNode>
         {
             private readonly BaseNode _first;
             private readonly BaseNode _second;
@@ -274,7 +274,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 => ModelReaderWriter.Write(ReferenceEquals(options.ProxiedModel, _first) ? _second : _first, options);
         }
 
-        private sealed class HandleAllNodeProxy : ModelProxy<BaseNode>, IJsonModel<BaseNode>
+        private sealed class HandleAllNodeProxy : PersistableModelProxy<BaseNode>, IJsonModel<BaseNode>
         {
             public BaseNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
@@ -293,7 +293,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             }
         }
 
-        private sealed class DerivedOnlyProxy : ModelProxy<DerivedNode>, IJsonModel<DerivedNode>
+        private sealed class DerivedOnlyProxy : PersistableModelProxy<DerivedNode>, IJsonModel<DerivedNode>
         {
             public DerivedNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
@@ -312,7 +312,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             }
         }
 
-        private sealed class DecliningDerivedProxy : ModelProxy<DerivedNode>, IJsonModel<DerivedNode>
+        private sealed class DecliningDerivedProxy : PersistableModelProxy<DerivedNode>, IJsonModel<DerivedNode>
         {
             public int Checks { get; private set; }
 
@@ -329,7 +329,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             void IJsonModel<DerivedNode>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw new NotSupportedException();
         }
 
-        private class NodeProxy : ModelProxy<BaseNode>, IJsonModel<BaseNode>
+        private class NodeProxy : PersistableModelProxy<BaseNode>, IJsonModel<BaseNode>
         {
             private readonly string _selected;
             private readonly bool _createOther;

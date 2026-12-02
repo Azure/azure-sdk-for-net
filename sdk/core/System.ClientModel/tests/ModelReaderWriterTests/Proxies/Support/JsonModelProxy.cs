@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
 {
-    internal class JsonModelProxy : ModelProxy<JsonModel>, IJsonModel<JsonModel>
+    internal class JsonModelProxy : PersistableModelProxy<JsonModel>, IJsonModel<JsonModel>
     {
         JsonModel IJsonModel<JsonModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {

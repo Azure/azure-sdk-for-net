@@ -108,7 +108,7 @@ internal class ModelReaderWriterSamples
     }
 
     #region Snippet:Readme_Read_Proxy_ClassStub
-    public class OutputModelProxy : ModelProxy<OutputModel>, IJsonModel<OutputModel>
+    public class OutputModelProxy : PersistableModelProxy<OutputModel>, IJsonModel<OutputModel>
     #endregion
     {
         void IJsonModel<OutputModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -137,7 +137,7 @@ internal class ModelReaderWriterSamples
         }
     }
 
-    public class OutputModelProxyOverride : ModelProxy<OutputModel>, IJsonModel<OutputModel>
+    public class OutputModelProxyOverride : PersistableModelProxy<OutputModel>, IJsonModel<OutputModel>
     {
         void IJsonModel<OutputModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
@@ -166,7 +166,7 @@ internal class ModelReaderWriterSamples
     }
 
     #region Snippet:Readme_Write_Proxy_ClassStub
-    public class InputModelProxy : ModelProxy<InputModel>, IJsonModel<InputModel>
+    public class InputModelProxy : PersistableModelProxy<InputModel>, IJsonModel<InputModel>
     #endregion
     {
         void IJsonModel<InputModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -256,11 +256,11 @@ internal class ModelReaderWriterSamples
         }
     }
 
-    public void ClientOptions_ModelProxies()
+    public void ClientOptions_PersistableModelProxies()
     {
-        #region Snippet:Readme_ClientOptions_ModelProxies
+        #region Snippet:Readme_ClientOptions_PersistableModelProxies
         var clientOptions = new ClientPipelineOptions();
-        clientOptions.ModelProxies.Add(new OutputModelProxy());
+        clientOptions.PersistableModelProxies.Add(new OutputModelProxy());
         // Pass clientOptions to the generated client constructor.
         #endregion
     }
@@ -278,12 +278,12 @@ internal class ModelReaderWriterSamples
     public void Conditional_Proxy_CopyForRequestBody()
     {
         var clientOptions = new ClientPipelineOptions();
-        clientOptions.ModelProxies.Add(new DerivedModelProxy());
+        clientOptions.PersistableModelProxies.Add(new DerivedModelProxy());
         BaseModel model = new DerivedModel();
 
         #region Snippet:Readme_Options_Copy_For_Body
         var options = new ModelReaderWriterOptions("J");
-        foreach (ModelProxy proxy in clientOptions.ModelProxies)
+        foreach (PersistableModelProxy proxy in clientOptions.PersistableModelProxies)
         {
             options.Proxies.Add(proxy);
         }
@@ -314,7 +314,7 @@ internal class ModelReaderWriterSamples
     }
 
     #region Snippet:Readme_Conditional_Proxy
-    public class DerivedModelProxy : ModelProxy<BaseModel>, IJsonModel<BaseModel>
+    public class DerivedModelProxy : PersistableModelProxy<BaseModel>, IJsonModel<BaseModel>
     {
         // Only handle if the JSON contains "kind": "derived"
         public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
@@ -390,7 +390,7 @@ internal class ModelReaderWriterSamples
         }
     }
 
-    public class NodeProxy : ModelProxy<Node>, IJsonModel<Node>
+    public class NodeProxy : PersistableModelProxy<Node>, IJsonModel<Node>
     {
         #region Snippet:Readme_Nested_Proxy_Write
         void IJsonModel<Node>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)

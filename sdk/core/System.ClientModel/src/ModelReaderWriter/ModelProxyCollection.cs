@@ -9,16 +9,16 @@ namespace System.ClientModel.Primitives;
 
 // Registration list exposed by options types. It becomes read-only when its owner freezes and
 // notifies the owner of changes so derived lookup structures can be rebuilt.
-internal sealed class ModelProxyCollection : IList<ModelProxy>
+internal sealed class ModelProxyCollection : IList<PersistableModelProxy>
 {
-    private readonly List<ModelProxy> _items;
+    private readonly List<PersistableModelProxy> _items;
     private readonly string _frozenMessage;
     private readonly Action? _changed;
     private bool _frozen;
 
-    internal ModelProxyCollection(string frozenMessage, Action? changed = null, IEnumerable<ModelProxy>? items = null, bool frozen = false)
+    internal ModelProxyCollection(string frozenMessage, Action? changed = null, IEnumerable<PersistableModelProxy>? items = null, bool frozen = false)
     {
-        _items = items is null ? [] : new List<ModelProxy>(items);
+        _items = items is null ? [] : new List<PersistableModelProxy>(items);
         _frozenMessage = frozenMessage;
         _changed = changed;
         _frozen = frozen;
@@ -26,7 +26,7 @@ internal sealed class ModelProxyCollection : IList<ModelProxy>
 
     internal void Freeze() => _frozen = true;
 
-    public ModelProxy this[int index]
+    public PersistableModelProxy this[int index]
     {
         get => _items[index];
         set
@@ -42,7 +42,7 @@ internal sealed class ModelProxyCollection : IList<ModelProxy>
 
     public bool IsReadOnly => _frozen;
 
-    public void Add(ModelProxy item)
+    public void Add(PersistableModelProxy item)
     {
         AssertNotFrozen();
         Argument.AssertNotNull(item, nameof(item));
@@ -57,17 +57,17 @@ internal sealed class ModelProxyCollection : IList<ModelProxy>
         _changed?.Invoke();
     }
 
-    public bool Contains(ModelProxy item) => _items.Contains(item);
+    public bool Contains(PersistableModelProxy item) => _items.Contains(item);
 
-    public void CopyTo(ModelProxy[] array, int arrayIndex) => _items.CopyTo(array, arrayIndex);
+    public void CopyTo(PersistableModelProxy[] array, int arrayIndex) => _items.CopyTo(array, arrayIndex);
 
-    public IEnumerator<ModelProxy> GetEnumerator() => _items.GetEnumerator();
+    public IEnumerator<PersistableModelProxy> GetEnumerator() => _items.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    public int IndexOf(ModelProxy item) => _items.IndexOf(item);
+    public int IndexOf(PersistableModelProxy item) => _items.IndexOf(item);
 
-    public void Insert(int index, ModelProxy item)
+    public void Insert(int index, PersistableModelProxy item)
     {
         AssertNotFrozen();
         Argument.AssertNotNull(item, nameof(item));
@@ -75,7 +75,7 @@ internal sealed class ModelProxyCollection : IList<ModelProxy>
         _changed?.Invoke();
     }
 
-    public bool Remove(ModelProxy item)
+    public bool Remove(PersistableModelProxy item)
     {
         AssertNotFrozen();
         bool removed = _items.Remove(item);

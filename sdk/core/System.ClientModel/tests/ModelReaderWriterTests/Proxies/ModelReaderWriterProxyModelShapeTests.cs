@@ -138,7 +138,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// <summary>
         /// A proxy that reimplements <see cref="IPersistableModel{T}"/>; serialization calls the interface methods.
         /// </summary>
-        private sealed class ReimplementingProxy : ModelProxy<PlainTextModel>, IPersistableModel<PlainTextModel>
+        private sealed class ReimplementingProxy : PersistableModelProxy<PlainTextModel>, IPersistableModel<PlainTextModel>
         {
             public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("class");
 
@@ -156,7 +156,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             string IPersistableModel<PlainTextModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
-        private sealed class PersistableWriteProxy : ModelProxy<PlainTextModel>
+        private sealed class PersistableWriteProxy : PersistableModelProxy<PlainTextModel>
         {
             private readonly string _wireFormat;
             internal int WriteCount { get; private set; }
@@ -191,7 +191,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// producing a plain-text representation instead of JSON. The condition reads
         /// <see cref="ModelReaderWriterOptions.Format"/>, proving a proxy can key on the format.
         /// </summary>
-        private class PlainTextFormatProxy : ModelProxy<PlainTextModel>
+        private class PlainTextFormatProxy : PersistableModelProxy<PlainTextModel>
         {
             private const string Prefix = "PlainText: ";
 
@@ -248,7 +248,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// <summary>
         /// A proxy over the value-type <see cref="StructModel"/> that produces a sentinel value when it handles the model.
         /// </summary>
-        private class StructModelProxy : ModelProxy<StructModel>, IJsonModel<StructModel>
+        private class StructModelProxy : PersistableModelProxy<StructModel>, IJsonModel<StructModel>
         {
             private readonly bool _handle;
 
@@ -287,7 +287,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// A proxy that falls back to <see cref="ModelReaderWriter"/> with the struct model or payload it is handling,
         /// which selects this proxy again.
         /// </summary>
-        private sealed class ReentrantStructModelProxy : ModelProxy<StructModel>
+        private sealed class ReentrantStructModelProxy : PersistableModelProxy<StructModel>
         {
             private int _depth;
 

@@ -114,7 +114,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// <summary>
         /// A proxy that only supports the persistable (non-JSON) path.
         /// </summary>
-        private class PersistableOnlyProxy : ModelProxy<SimpleModel>
+        private class PersistableOnlyProxy : PersistableModelProxy<SimpleModel>
         {
             public override SimpleModel Create(BinaryData data, ModelReaderWriterOptions options) => new SimpleModel();
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";

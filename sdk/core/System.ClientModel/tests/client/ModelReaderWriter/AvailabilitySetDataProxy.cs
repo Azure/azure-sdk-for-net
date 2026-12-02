@@ -12,7 +12,7 @@ using System.Text.Json;
 
 namespace System.ClientModel.Tests.Client.Models.ResourceManager.Compute
 {
-    public partial class AvailabilitySetDataProxy : ModelProxy<AvailabilitySetData>, IJsonModel<AvailabilitySetData>
+    public partial class AvailabilitySetDataProxy : PersistableModelProxy<AvailabilitySetData>, IJsonModel<AvailabilitySetData>
     {
         void IJsonModel<AvailabilitySetData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {

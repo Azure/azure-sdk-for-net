@@ -150,7 +150,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 => throw new NotSupportedException();
         }
 
-        private sealed class NestedNodeProxy : ModelProxy<NestedNode>, IJsonModel<NestedNode>
+        private sealed class NestedNodeProxy : PersistableModelProxy<NestedNode>, IJsonModel<NestedNode>
         {
             private readonly string _name;
             private readonly NestedChildWrite _childWrite;
@@ -225,7 +225,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 => throw new NotSupportedException();
         }
 
-        private sealed class NestedReadProxy : ModelProxy<PlainTextModel>
+        private sealed class NestedReadProxy : PersistableModelProxy<PlainTextModel>
         {
             internal object? BeforeNestedRead { get; private set; }
             internal object? AfterNestedRead { get; private set; }
@@ -248,7 +248,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// Reads a nested "child" payload through <see cref="ModelReaderWriter"/>, which selects this proxy again.
         /// With <c>reenter</c>, it instead reads a copy of the payload it is reading.
         /// </summary>
-        private sealed class ChildReadProxy : ModelProxy<PlainTextModel>
+        private sealed class ChildReadProxy : PersistableModelProxy<PlainTextModel>
         {
             private readonly bool _reenter;
             private int _depth;
@@ -292,7 +292,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// <summary>
         /// Resolves the model it is writing to query its format, which doesn't write the model again.
         /// </summary>
-        private sealed class FormatQueryingProxy : ModelProxy<PlainTextModel>
+        private sealed class FormatQueryingProxy : PersistableModelProxy<PlainTextModel>
         {
             public override BinaryData Write(ModelReaderWriterOptions options)
             {
@@ -307,7 +307,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
-        private sealed class NestedWriteProxy : ModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
+        private sealed class NestedWriteProxy : PersistableModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
         {
             PlainTextModel IJsonModel<PlainTextModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => new PlainTextModel();
