@@ -268,47 +268,25 @@ Describe 'pr-re-review trigger routing' {
         Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
     }
 
-    It 'skips activation and the agent only for an explicitly verified README-only gate' {
+    It 'runs activation and the agent with or without a verified README baseline' -ForEach @(
+        @{ Baseline = '' }
+        @{ Baseline = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }
+    ) {
         $context = New-PushContext -EventName 'pull_request' -FromFork $false -Draft $false
-        $context.needs.pre_activation.outputs.eligible = 'false'
+        $context.needs.pre_activation.outputs.baseline = $Baseline
         $context.needs.activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }
         $context.needs.size_gate = @{ outputs = @{ within_cap = 'true' } }
-        Test-WorkflowCondition (Get-JobCondition 'activation') $context | Should -BeFalse
-        Test-WorkflowCondition (Get-JobCondition 'agent') $context | Should -BeFalse
-        $context.needs.pre_activation.outputs.eligible = 'true'
-        Test-WorkflowCondition (Get-JobCondition 'activation') $context | Should -BeTrue
-        Test-WorkflowCondition (Get-JobCondition 'agent') $context | Should -BeTrue
-        $context.needs.pre_activation.outputs.Remove('eligible')
         Test-WorkflowCondition (Get-JobCondition 'activation') $context | Should -BeTrue
         Test-WorkflowCondition (Get-JobCondition 'agent') $context | Should -BeTrue
     }
 
-    It 'runs the size gate only for activated reviews not skipped by the README gate (activated <Activated>, eligible <Eligible>)' -ForEach @(
-        @{ Activated = 'true'; Eligible = 'true'; Runs = $true }
-        @{ Activated = 'true'; Eligible = ''; Runs = $true }
-        @{ Activated = 'true'; Eligible = 'false'; Runs = $false }
-        @{ Activated = 'false'; Eligible = 'true'; Runs = $false }
-        @{ Activated = ''; Eligible = ''; Runs = $false }
+    It 'runs the size gate only for activated reviews (activated <Activated>)' -ForEach @(
+        @{ Activated = 'true'; Runs = $true }
+        @{ Activated = 'false'; Runs = $false }
+        @{ Activated = ''; Runs = $false }
     ) {
-        $needs = @{ pre_activation = @{ outputs = @{ activated = $Activated; eligible = $Eligible } } }
+        $needs = @{ pre_activation = @{ outputs = @{ activated = $Activated } } }
         Test-WorkflowCondition (Get-JobCondition 'size_gate') @{ needs = $needs } | Should -Be $Runs
-    }
-
-    It 'requires both README eligibility and the size gate for the agent (eligible <Eligible>, within_cap <WithinCap>)' -ForEach @(
-        @{ Eligible = 'true'; WithinCap = 'true'; Runs = $true }
-        @{ Eligible = ''; WithinCap = 'true'; Runs = $true }
-        @{ Eligible = 'false'; WithinCap = 'true'; Runs = $false }
-        @{ Eligible = 'true'; WithinCap = 'false'; Runs = $false }
-        @{ Eligible = ''; WithinCap = 'false'; Runs = $false }
-        @{ Eligible = 'false'; WithinCap = 'false'; Runs = $false }
-        @{ Eligible = ''; WithinCap = ''; Runs = $false }
-    ) {
-        $needs = @{
-            pre_activation = @{ outputs = @{ eligible = $Eligible } }
-            activation = @{ outputs = @{ daily_ai_credits_exceeded = 'false' } }
-            size_gate = @{ outputs = @{ within_cap = $WithinCap } }
-        }
-        Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
     }
 
     It 'never creates a baseline receipt for a replay' {
@@ -349,6 +327,7 @@ Describe 'pr-re-review trigger routing' {
         $job = Get-YamlSection (Get-YamlSection $LockLines 'jobs' 0) 'baseline-receipt' 2
         $text = $job -join "`n"
         $text | Should -Match '(?m)^      - validate_agent_output$'
+        $text | Should -Match "Only an identified full review can create a baseline"
         $text | Should -Match "needs\.safe_outputs\.outputs\.process_safe_outputs_status == 'success'"
         $text | Should -Match "needs\.safe_outputs\.outputs\.process_safe_outputs_items_applied != '0'"
         $text | Should -Match "needs\.detection\.outputs\.detection_conclusion == 'success'"

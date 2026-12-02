@@ -15,6 +15,7 @@ BeforeAll {
         PR_NUMBER = '63126'
         PR_HEAD_SHA = $script:HeadSha
         PR_BASE_SHA = $script:BaseSha
+        PR_BASE_REF = 'main'
         PR_UPDATED_AT = '2026-11-03T00:35:00Z'
         GH_TOKEN = 'token'
         GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql'
@@ -42,7 +43,7 @@ BeforeAll {
             [ordered]@{ path = $path; marker = $marker; chunks = @(@{ content = "+changed line`n# End of review input [$marker]" }) }
         })
         $path = Join-Path $TestDrive "markers-$([guid]::NewGuid()).json"
-        [IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject ([ordered]@{ headSha = 'abc1234'; files = $files }) -Depth 10))
+        [IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject ([ordered]@{ headSha = $script:HeadSha; files = $files }) -Depth 10))
         return [pscustomobject]@{ Path = $path; Files = $files }
     }
 
@@ -535,7 +536,7 @@ Describe 'Compiled re-review publication guard' {
             $run = @((Get-YamlBlock $guard.Lines.ToArray() 'run: |' 8) | ForEach-Object Trim | Where-Object { $_ })
             $run | Should -Be @('./.github/workflows/pr-re-review/Invoke-PrReReviewGuard.ps1', './.github/workflows/pr-re-review/Invoke-PrReReviewCoverageGuard.ps1')
             $environment = Get-StepMapping $guard 'env'
-            @($environment.Keys | Sort-Object) | Should -Be @('AGENT_OUTPUT', 'AGENT_SESSION_LOG', 'GH_TOKEN', 'PR_BASE_SHA', 'PR_HEAD_SHA', 'PR_NUMBER', 'PR_UPDATED_AT', 'REVIEW_INPUT_MARKERS')
+            @($environment.Keys | Sort-Object) | Should -Be @('AGENT_OUTPUT', 'AGENT_SESSION_LOG', 'GH_TOKEN', 'PR_BASE_REF', 'PR_BASE_SHA', 'PR_HEAD_SHA', 'PR_NUMBER', 'PR_UPDATED_AT', 'REVIEW_INPUT_MARKERS')
             $environment['AGENT_OUTPUT'] | Should -BeExactly '${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}'
             $environment['AGENT_SESSION_LOG'] | Should -BeExactly '/tmp/gh-aw/agent-session.jsonl'
             $environment['REVIEW_INPUT_MARKERS'] | Should -BeExactly '${{ runner.temp }}/pr-re-review-input/markers.json'
@@ -543,6 +544,7 @@ Describe 'Compiled re-review publication guard' {
             $environment['PR_NUMBER'] | Should -BeExactly '${{ github.event.pull_request.number }}'
             $environment['PR_HEAD_SHA'] | Should -BeExactly '${{ github.event.pull_request.head.sha }}'
             $environment['PR_BASE_SHA'] | Should -BeExactly '${{ github.event.pull_request.base.sha }}'
+            $environment['PR_BASE_REF'] | Should -BeExactly '${{ github.event.pull_request.base.ref }}'
             $environment['PR_UPDATED_AT'] | Should -BeExactly '${{ github.event.pull_request.updated_at }}'
             $values = $script:GuardEnvironment + @{ AGENT_OUTPUT = $AgentOutputPath; AGENT_SESSION_LOG = $SessionLogPath; REVIEW_INPUT_MARKERS = $MarkersPath }
             $previous = @{}
@@ -730,7 +732,8 @@ Describe 'Compiled re-review publication guard' {
         $path = Join-Path $TestDrive 'agent_output.json'
         $output = New-AgentOutput @(New-Review "Re-review of head abc1234.`n`n$script:Complete`n`nNo new findings.")
         [IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject $output -Depth 10 -Compress))
-        { Invoke-CompiledGuard $path } | Should -Throw -ExpectedMessage '*changed files*'
+        $markers = New-ReviewInputMarkers @('src/Client.cs')
+        { Invoke-CompiledGuard $path (New-NamesOnlySessionLog) $markers.Path } | Should -Throw -ExpectedMessage '*changed files*'
     }
 }
 

@@ -47,6 +47,7 @@ function Get-WorkflowBlob([string]$RepositoryPath, [string]$Revision) {
 }
 
 $eligible = 'true'
+$baseline = ''
 try {
     foreach ($name in 'GITHUB_REPOSITORY', 'GITHUB_SERVER_URL', 'GITHUB_EVENT_NAME', 'GITHUB_RUN_ATTEMPT', 'PR_NUMBER', 'PR_HEAD_SHA', 'PR_BASE_SHA', 'PR_BASE_REF', 'GH_TOKEN', 'GITHUB_OUTPUT', 'RUNNER_TEMP', 'REVIEW_HEAD_REPOSITORY', 'REVIEW_HELPERS_REPOSITORY') {
         if (![Environment]::GetEnvironmentVariable($name)) { throw "Missing $name." }
@@ -85,7 +86,9 @@ try {
         if ($line.Count -ne 1) { continue }
         $runText = $line[0].Substring($prefix.Length)
         if ($runText -cnotmatch '^[1-9][0-9]{0,18}$') { continue }
-        if (++$checked -gt 20) { break }
+        # A scoped push publishes a review without a receipt. Allow one candidate per
+        # fetched history commit before falling back, while keeping API work bounded.
+        if (++$checked -gt 100) { break }
         try {
             $runId = [long]$runText
             $run = Get-GitHubJson "repos/$env:GITHUB_REPOSITORY/actions/runs/$runId"
@@ -103,12 +106,13 @@ try {
             $null = Get-CurrentPullRequest
             $branch = Get-GitHubJson "repos/$env:GITHUB_REPOSITORY/commits/$([uri]::EscapeDataString($env:PR_BASE_REF))"
             if ($branch.sha -cne $trustedCommit) { throw 'The base branch moved during the gate.' }
-            $eligible = 'false'
-            Write-Host "Skipping README-only changes since verified review $($receipt.review_id) at $($receipt.head)."
+            $baseline = $receipt.head
+            Write-Host "Reviewing README-only changes since verified review $($receipt.review_id) at $baseline."
             break
         } catch { Write-Host "Could not verify candidate baseline $runText; continuing conservatively." }
     }
-} catch { Write-Host "Could not prove a README-only re-review skip; running the review. $_" }
+} catch { Write-Host "Could not prove a README-only scope; running a full review. $_" }
 [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "eligible=$eligible`n")
+if ($baseline) { [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "baseline=$baseline`nbaseline_tip=$trustedCommit`n") }
 # The Actions pwsh wrapper propagates LASTEXITCODE even when the error was handled.
 $global:LASTEXITCODE = 0

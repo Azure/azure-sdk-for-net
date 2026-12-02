@@ -1,5 +1,7 @@
 # Replaying a re-review
 
+On a live push, a verified full-review receipt can scope the fresh pass to the README changes since that baseline. All review threads are still checked. If the receipt, base tip, or intervening history cannot be verified, the run reviews the full PR instead. Scoped runs do not issue full-review receipts; later README-only pushes are reviewed cumulatively from the last verified full baseline. Replays always review the full PR diff.
+
 `pr-re-review.md` can replay an earlier re-review against the same commits and the review history that run saw. Use a replay to measure a change to the workflow, its prompt, or these helpers before it ships, by comparing what the replay finds with what the original run found.
 
 ## Start a replay

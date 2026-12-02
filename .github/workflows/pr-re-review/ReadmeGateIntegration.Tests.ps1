@@ -106,9 +106,24 @@ if ($fixture[$key] -ceq '__archive__') {
         Save-Archive
     }
 
-    It 'skips a verified README-only range' {
+    It 'selects a verified baseline without skipping the review' {
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=false'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT) | Should -Match "baseline=$baseline"
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT) | Should -Not -Match 'eligible=false'
+    }
+
+    It 'finds the full baseline behind more than twenty receiptless scoped reviews' {
+        $newer = @(1..21 | ForEach-Object {
+            $id = 500 + $_
+            $runId = 1000 + $_
+            $fixture["$prefix/actions/runs/$runId"] = @{ id = $runId; repository = @{ full_name = $env:GITHUB_REPOSITORY }; status = 'completed'; conclusion = 'success'; run_attempt = 1 }
+            $fixture["$prefix/actions/runs/$runId/artifacts?per_page=100"] = @{ total_count = 0; artifacts = @() }
+            @{ id = $id; state = 'COMMENTED'; body = "> Re-reviewed by Pull Request Re-Review: https://github.com/Azure/azure-sdk-for-net/actions/runs/$runId" }
+        })
+        $fixture["$prefix/pulls/42/reviews?per_page=100&page=1"] = @($review) + $newer
+        Save-Fixture
+        & $gateScript
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT) | Should -Match "baseline=$baseline"
     }
 
     It 'supports a bare PR object store without checking out PR files' {
@@ -116,7 +131,7 @@ if ($fixture[$key] -ceq '__archive__') {
         git clone --quiet --bare $repository $bare
         $env:REVIEW_HEAD_REPOSITORY = $bare
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=false'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "eligible=true`nbaseline=$baseline`nbaseline_tip=$head"
     }
 
     It 'accepts a review published by a configured publisher' {
@@ -125,7 +140,7 @@ if ($fixture[$key] -ceq '__archive__') {
         Save-Fixture
         Save-Archive
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=false'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "eligible=true`nbaseline=$baseline`nbaseline_tip=$head"
     }
 
     It 'accepts a trusted base-executed fork review even if its head has an older workflow' {
@@ -149,7 +164,7 @@ if ($fixture[$key] -ceq '__archive__') {
         Save-Fixture
         Save-Archive
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=false'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "eligible=true`nbaseline=$baseline`nbaseline_tip=$tip"
     }
 
     It 'exits successfully under the Actions wrapper after a GitHub API failure' {

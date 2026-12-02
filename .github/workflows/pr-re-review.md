@@ -14,8 +14,8 @@ on:
   # default [admin, maintainer, write] role check even though they're trusted automation —
   # e.g. azure-sdk-automation[bot] pushing a synchronize commit to a PR branch.
   bots: ["azure-sdk", "azure-sdk-automation[bot]"]
-  # The gate only skips with a verified receipt and complete README-only history; all
-  # missing evidence, unsupported retries, and base-branch changes fall back to review.
+  # The gate scopes review only with a verified receipt and complete README-only history;
+  # missing evidence, unsupported retries, and base-branch changes fall back to full review.
   permissions:
     actions: read
     contents: read
@@ -95,12 +95,11 @@ description: "Verify prior review threads and catch missed issues after each new
 jobs:
   pre-activation:
     outputs:
-      eligible: ${{ steps.readme-gate.outputs.eligible }}
-  activation:
-    if: needs.pre_activation.outputs.eligible != 'false'
+      baseline: ${{ steps.readme-gate.outputs.baseline }}
+      baseline_tip: ${{ steps.readme-gate.outputs.baseline_tip }}
   agent:
     needs: [activation, pre_activation, size_gate]
-    if: needs.pre_activation.outputs.eligible != 'false' && needs.size_gate.outputs.within_cap == 'true'
+    if: needs.size_gate.outputs.within_cap == 'true'
   # Reopen actions can succeed as a job while skipping individual requests, so those
   # runs conservatively produce no receipt. Only first attempts are unambiguous.
   baseline-receipt:
@@ -150,6 +149,10 @@ jobs:
           RECEIPT_PATH: ${{ runner.temp }}/pr-re-review-receipt/receipt.json
         run: |
           try {
+            $markers = ConvertFrom-Json -AsHashtable ([IO.File]::ReadAllText("$env:RUNNER_TEMP/pr-re-review-receipt/input/markers.json"))
+            if (!$markers.ContainsKey('scopeBaseline') -or $markers.headSha -cne $env:PR_HEAD_SHA -or $markers.scopeBaseline) {
+              throw 'Only an identified full review can create a baseline.'
+            }
             $exported = [IO.File]::ReadAllText("$env:RUNNER_TEMP/pr-re-review-receipt/input/helpers-tree").Trim()
             $current = git rev-parse HEAD:.github/workflows/pr-re-review
             if ($LASTEXITCODE -ne 0 -or $exported -cnotmatch '^[0-9a-f]{40}$' -or $current -cne $exported) {
@@ -184,7 +187,7 @@ jobs:
 # Skips the agent, before it spends any AI credits, when the read set is too large for one run; see pr-re-review/README.md.
   size_gate:
     needs: pre_activation
-    if: needs.pre_activation.outputs.activated == 'true' && needs.pre_activation.outputs.eligible != 'false'
+    if: needs.pre_activation.outputs.activated == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -208,6 +211,9 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          REVIEW_BASELINE: ${{ needs.pre_activation.outputs.baseline }}
+          REVIEW_BASELINE_TIP: ${{ needs.pre_activation.outputs.baseline_tip }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           REPLAY_PULL_REQUEST: ${{ inputs.pull_request }}
           REPLAY_HEAD_SHA: ${{ inputs.head_sha }}
           REPLAY_BASE_SHA: ${{ inputs.base_sha }}
@@ -248,6 +254,9 @@ pre-agent-steps:
       PR_NUMBER: ${{ github.event.pull_request.number }}
       PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      REVIEW_BASELINE: ${{ needs.pre_activation.outputs.baseline }}
+      REVIEW_BASELINE_TIP: ${{ needs.pre_activation.outputs.baseline_tip }}
+      PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
       REVIEW_INPUT_DIR: /tmp/gh-aw/pr-review-input
       REVIEW_INPUT_MARKERS: ${{ runner.temp }}/pr-re-review-input/markers.json
       REPLAY_PULL_REQUEST: ${{ inputs.pull_request }}
@@ -260,6 +269,8 @@ pre-agent-steps:
         throw 'The base branch does not contain the re-review exporter. Deploy the helpers to the base branch before enabling this workflow; do not run the PR version.'
       }
       & $exporter
+      $readSet = (ConvertFrom-Json ([IO.File]::ReadAllText("$env:REVIEW_INPUT_DIR/files.json"))).readSet
+      if ([long]$readSet.characters -gt 700000) { throw 'The exported read set exceeds the size gate.' }
       $tree = git -C .pr-re-review-helpers rev-parse HEAD:.github/workflows/pr-re-review
       if ($LASTEXITCODE -ne 0) {
         throw 'Could not resolve the re-review helpers tree.'
@@ -365,6 +376,7 @@ safe-outputs:
         PR_NUMBER: ${{ github.event.pull_request.number }}
         PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
         PR_UPDATED_AT: ${{ github.event.pull_request.updated_at }}
       run: |
         ./.github/workflows/pr-re-review/Invoke-PrReReviewGuard.ps1
@@ -589,6 +601,8 @@ concurrency:
 
 <!-- After editing this file, run 'gh aw compile pr-re-review' to regenerate the lock file. -->
 
+When `files.json` has a nonempty `scopeBaseline`, its patches cover only the README changes since that verified fully reviewed commit, not the whole PR. Verify all threads as usual and review every exported file. Report findings in the review body when the changed line is no longer in the current PR diff and cannot accept an inline comment.
+
 You are the automated re-review follow-up for `${{ github.repository }}`, running after every new commit pushed to a pull request. GitHub's native Copilot code review (configured via `.github/skills/code-review/SKILL.md`) already performs the first-pass review on this PR. Your job is different: verify what happened since the last review and catch anything that was missed. Do not treat this as a generic from-scratch review — it is a follow-up pass layered on top of the existing review history.
 
 Target pull request number: `${{ github.event.pull_request.number || github.event.inputs.pull_request }}`. Target head commit: `${{ github.event.pull_request.head.sha || github.event.inputs.head_sha }}`.
@@ -664,9 +678,9 @@ For each thread that **is resolved**:
   - If the concern genuinely doesn't apply or the explanation is sound, leave it resolved — no action needed.
   - If you disagree, or the justification is unsupported: post a reply via `reply_to_pull_request_review_comment` explaining why, with concrete supporting evidence (quote the specific test or code that contradicts the resolution, or cite the specific rule from the shared rules files), then call `unresolve_review_thread` with the same `comment_id`. Never call `unresolve_review_thread` without first posting (or simultaneously posting) a substantive, evidenced reply on the same thread — a bare reopen with no explanation is not acceptable.
 
-## Step 3 - Fresh full review pass
+## Step 3 - Fresh review pass
 
-Independently review every changed file listed in `files.json`, one file at a time, using the shared rules, exactly as a first-pass review would, to catch anything missed by earlier passes (including commits pushed after the native reviewer's last pass). This overrides the shared skill's guidance to focus a re-review on commits since the previous review: every changed file is in scope, whether or not it changed since then.
+Independently review every file listed in `files.json`, one file at a time, using the shared rules. When `scopeBaseline` is empty, the list covers the whole PR; otherwise it covers the README changes since the verified full-review baseline. Do not claim a fresh full-PR pass in scoped mode.
 
 A file counts as reviewed only when you have read every file in its `readFiles` array in full, in order, as plain text with no line numbers or filtering. Read them with plain `cat`, at most four parts per command, and never pipe them through `grep`, `cut`, `tail`, or any other filter, including for generated files such as compiled `*.lock.yml` workflows. Never truncate a read (no character or line limits, slicing, or `head`) and never skip a file by name, path, or type. Large patches are split into bounded parts. If a tool saves a response to a file, reread each affected part individually so its complete text appears in a single successful tool result. If you cannot obtain the complete part in a single successful tool result, call `report_incomplete` rather than submitting a review.
 
@@ -688,7 +702,7 @@ When the re-review is complete, submit exactly one `submit_pull_request_review` 
 Coverage: <fetched>/<total> threads fetched, <verified>/<unresolved> unresolved threads verified, <reviewed>/<changed> changed files reviewed
 ```
 
-`<total>` is the `get_review_comments` `totalCount`, `<unresolved>` is the number of threads that were unresolved when you fetched them, and `<changed>` is the pull request's `changed_files`. `<reviewed>` counts only files whose `readFiles` you read in full in Step 3. Publication is blocked unless each count equals its total. The publishing job checks `<total>` and `<changed>` against GitHub, and blocks the review unless this run's tool log shows the full text of every exported read part, whatever the coverage line says.
+`<total>` is the `get_review_comments` `totalCount`, `<unresolved>` is the number of threads that were unresolved when you fetched them, and `<changed>` is `files.json`'s `readSet.changedFiles` (which can be zero). `<reviewed>` counts only files whose `readFiles` you read in full in Step 3. Publication is blocked unless each count equals its total. The publishing job verifies the scope and counts against GitHub and blocks the review unless this run's tool log shows the full text of every exported read part, whatever the coverage line says.
 
 The rest of the review body should summarize:
 
