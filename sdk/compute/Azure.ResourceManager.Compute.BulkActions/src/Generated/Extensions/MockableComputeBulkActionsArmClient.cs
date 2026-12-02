@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <returns> Returns a <see cref="LocationBasedBulkCreateCustomResource"/> object. </returns>
         public virtual LocationBasedBulkCreateCustomResource GetLocationBasedBulkCreateCustomResource(ResourceIdentifier id)
         {
-            LocationBasedBulkCreateCustomResource.ValidateResourceId(id);
             return new LocationBasedBulkCreateCustomResource(Client, id);
         }
 
@@ -40,7 +39,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <returns> Returns a <see cref="LocationBasedBulkCreateResource"/> object. </returns>
         public virtual LocationBasedBulkCreateResource GetLocationBasedBulkCreateResource(ResourceIdentifier id)
         {
-            LocationBasedBulkCreateResource.ValidateResourceId(id);
             return new LocationBasedBulkCreateResource(Client, id);
         }
     }

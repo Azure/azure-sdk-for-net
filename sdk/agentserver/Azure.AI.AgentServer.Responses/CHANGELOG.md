@@ -3,6 +3,7 @@
 ## 1.0.0-beta.10 (Unreleased)
 
 ### Features Added
+- Preserve experimental (`AAAS005`) original-subject context during response handler execution, including active resilient tasks. Queued non-streaming steering turns and recovered tasks do not retain attribution.
 - Either `ResilientBackground` or `SteerableConversations` now activates the Core
   durable task runtime without a separate `SetResilientTasksEnabled()` call. Steering-only
   deployments retain durable task bookkeeping but mark interrupted background responses
@@ -113,6 +114,10 @@
   recovery when Responses task execution is disabled, even if Invocations
   enables the shared Core runtime. Tasks started from a Responses request retain
   Responses ownership across restart.
+- Preserve an inbound `azure.ai.agentserver.conversation_id` baggage value instead of
+  overwriting it with the request's conversation ID (or an empty value), so
+  `gen_ai.conversation.id` stays correlated with the caller's conversation across agent
+  handoffs ([#63636](https://github.com/Azure/azure-sdk-for-net/issues/63636)).
 
 ### Other Changes
 - The package now depends on `OpenAI` 2.15.0 or later and on `Azure.AI.Extensions.OpenAI`,
@@ -123,6 +128,7 @@
   `github_copilot_toolset_preview`, `microsoft_copilot_toolset_preview`,
   `programmatic_tool_calling`, and `web_iq_preview`), so a malformed tool of these types is
   rejected instead of passing through unvalidated.
+- Updated the `Microsoft.OpenTelemetry` dependency from `1.0.0-beta.1` to `1.0.4`. This fixes the `MissingMethodException` that hosted agents hit at startup when Agent365 export is enabled.
 
 ## 1.0.0-beta.9 (2026-10-15)
 

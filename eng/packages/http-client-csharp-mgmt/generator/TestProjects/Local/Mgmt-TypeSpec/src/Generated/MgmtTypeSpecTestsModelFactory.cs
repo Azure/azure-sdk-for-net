@@ -219,12 +219,12 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 default);
         }
 
-        /// <summary> The FooActionRequest. </summary>
+        /// <summary> The FooActionContent. </summary>
         /// <param name="id"></param>
-        /// <returns> A new <see cref="Models.FooActionRequest"/> instance for mocking. </returns>
-        public static FooActionRequest FooActionRequest(string id = default)
+        /// <returns> A new <see cref="Models.FooActionContent"/> instance for mocking. </returns>
+        public static FooActionContent FooActionContent(string id = default)
         {
-            return new FooActionRequest(id, default);
+            return new FooActionContent(id, default);
         }
 
         /// <summary> The FooActionResult. </summary>
@@ -680,10 +680,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
         /// <param name="type"> The resource type. </param>
-        /// <returns> A new <see cref="Models.CheckNameAvailabilityRequest"/> instance for mocking. </returns>
-        public static CheckNameAvailabilityRequest CheckNameAvailabilityRequest(string name = default, string @type = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new CheckNameAvailabilityRequest(name, @type, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The CheckNameAvailabilityResult. </summary>
@@ -870,10 +870,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <summary> Request for querying network sibling set. </summary>
         /// <param name="location"> Location to query. </param>
         /// <param name="subscriptionId"> Subscription ID to query. </param>
-        /// <returns> A new <see cref="Models.QueryNetworkSiblingSetRequest"/> instance for mocking. </returns>
-        public static QueryNetworkSiblingSetRequest QueryNetworkSiblingSetRequest(string location = default, string subscriptionId = default)
+        /// <returns> A new <see cref="Models.QueryNetworkSiblingSetContent"/> instance for mocking. </returns>
+        public static QueryNetworkSiblingSetContent QueryNetworkSiblingSetContent(string location = default, string subscriptionId = default)
         {
-            return new QueryNetworkSiblingSetRequest(location, subscriptionId, default);
+            return new QueryNetworkSiblingSetContent(location, subscriptionId, default);
         }
 
         /// <summary>
@@ -966,12 +966,12 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 default);
         }
 
-        /// <summary> The SAPAvailabilityZoneDetailsRequest. </summary>
+        /// <summary> The SAPAvailabilityZoneDetailsContent. </summary>
         /// <param name="preferredAvailabilityZone"> The preferred availability zone. </param>
-        /// <returns> A new <see cref="Models.SAPAvailabilityZoneDetailsRequest"/> instance for mocking. </returns>
-        public static SAPAvailabilityZoneDetailsRequest SAPAvailabilityZoneDetailsRequest(string preferredAvailabilityZone = default)
+        /// <returns> A new <see cref="Models.SAPAvailabilityZoneDetailsContent"/> instance for mocking. </returns>
+        public static SAPAvailabilityZoneDetailsContent SAPAvailabilityZoneDetailsContent(string preferredAvailabilityZone = default)
         {
-            return new SAPAvailabilityZoneDetailsRequest(preferredAvailabilityZone, default);
+            return new SAPAvailabilityZoneDetailsContent(preferredAvailabilityZone, default);
         }
 
         /// <summary> The SAPAvailabilityZoneDetailsResult. </summary>
@@ -2200,6 +2200,24 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         public static IPv4Address IPv4Address(string address = default)
         {
             return new IPv4Address(address, default);
+        }
+
+        /// <summary> A fixed singleton under a variable subscription location. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Tests.LocationSingletonData"/> instance for mocking. </returns>
+        public static LocationSingletonData LocationSingletonData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PlaywrightQuotaProperties properties = default)
+        {
+            return new LocationSingletonData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
         }
     }
 }
