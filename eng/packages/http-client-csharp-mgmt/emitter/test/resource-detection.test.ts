@@ -264,25 +264,113 @@ interface Temporaries {
 
   it.each([
     {
-      "Microsoft.Services.Compute": "2024-01-01",
-      "Microsoft.Services.Network": "2025-01-01"
+      versions: {
+        "Microsoft.Services.Compute": "2024-01-01",
+        "Microsoft.Services.Network": "2025-01-01"
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
     },
     {
-      Microsoft: {
-        Services: {
-          Compute: "2024-01-01",
-          Network: "2025-01-01"
+      versions: {
+        Microsoft: {
+          Services: {
+            Compute: "2024-01-01",
+            Network: "2025-01-01"
+          }
         }
-      }
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
     },
     {
-      "Microsoft.Services.Compute": "2024-01-01",
-      Microsoft: { Services: { Network: "2025-01-01" } }
+      versions: {
+        "Microsoft.Services.Compute": "2024-01-01",
+        Microsoft: { Services: { Network: "2025-01-01" } }
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Partial map: omitted Network service defaults to latest (2025-01-01) in TCGC
+      versions: {
+        "Microsoft.Services.Compute": "2024-01-01"
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Empty map: both services default to latest (2025-01-01) in TCGC
+      versions: {},
+      expectedResources: [
+        "ComputeGadget",
+        "ComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Overlapping flat + nested keys: TCGC prefers flat key ("2024-01-01") over nested ("2025-01-01")
+      versions: {
+        "Microsoft.Services.Compute": "2024-01-01",
+        Microsoft: {
+          Services: {
+            Compute: "2025-01-01",
+            Network: "2025-01-01"
+          }
+        }
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Overlapping nested + flat keys (reverse insertion order): TCGC still prefers flat key
+      versions: {
+        Microsoft: {
+          Services: {
+            Compute: "2025-01-01",
+            Network: "2025-01-01"
+          }
+        },
+        "Microsoft.Services.Compute": "2024-01-01"
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Global exact-version string on multi-service SDK: TCGC ignores it and defaults all services to latest
+      versions: "2024-01-01",
+      expectedResources: [
+        "ComputeGadget",
+        "ComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
     }
-  ])("resolves independently versioned ARM services: %j", async (versions) => {
-    runner.addTypeSpecFile(
-      "main.tsp",
-      `
+  ])(
+    "resolves independently versioned ARM services: $versions",
+    async ({ versions, expectedResources }) => {
+      runner.addTypeSpecFile(
+        "main.tsp",
+        `
 import "@typespec/http";
 import "@typespec/rest";
 import "@typespec/versioning";
@@ -336,31 +424,36 @@ namespace Microsoft.Services.${service} {
 })
 namespace Combined {}
 `
-    );
-    await runner.compile("main.tsp");
-    const context = createEmitterContext(runner.program);
-    context.options["api-version"] = versions;
-    const sdkContext = await createCSharpSdkContext(context);
-    createModel(sdkContext);
-    const schema = resolveArmResources(runner.program, sdkContext);
-    deepStrictEqual(
-      runner.program.diagnostics.filter((d) => d.severity === "error"),
-      []
-    );
-    deepStrictEqual(
-      schema.resources.map((resource) => resource.metadata.resourceName).sort(),
-      ["LegacyComputeWidget", "NetworkGadget", "NetworkWidget"]
-    );
-  });
+      );
+      await runner.compile("main.tsp");
+      const context = createEmitterContext(runner.program);
+      context.options["api-version"] = versions;
+      const sdkContext = await createCSharpSdkContext(context);
+      createModel(sdkContext);
+      const schema = resolveArmResources(runner.program, sdkContext);
+      deepStrictEqual(
+        runner.program.diagnostics.filter((d) => d.severity === "error"),
+        []
+      );
+      deepStrictEqual(
+        schema.resources
+          .map((resource) => resource.metadata.resourceName)
+          .sort(),
+        expectedResources
+      );
+    }
+  );
 
   it.each([
     { "Microsoft.Unknown": "2021-10-01-preview" },
     { Microsoft: { Unknown: "2021-10-01-preview" } },
     { "Microsoft.ContosoProviderHub": "1900-01-01" },
     { Microsoft: { ContosoProviderHub: "latest" } }
-  ])("reports invalid exact service selections: %j", async (versions) => {
-    const program = await typeSpecCompile(
-      `
+  ])(
+    "follows TCGC fallback resolution for non-matching service selections: %j",
+    async (versions) => {
+      const program = await typeSpecCompile(
+        `
 model Widget is TrackedResource<{}> {
   ...ResourceNameParameter<Widget>;
 }
@@ -369,23 +462,23 @@ interface Widgets {
   get is ArmResourceRead<Widget>;
 }
 `,
-      runner
-    );
-    const context = createEmitterContext(program);
-    context.options["api-version"] = versions;
-    const sdkContext = await createCSharpSdkContext(context);
-    createModel(sdkContext);
-    const schema = resolveArmResources(program, sdkContext);
-    deepStrictEqual(schema.resources, []);
-    ok(
-      program.diagnostics.some(
-        (diagnostic) =>
-          diagnostic.code ===
-            "@azure-typespec/http-client-csharp-mgmt/invalid-arm-service-version" &&
-          diagnostic.severity === "error"
-      )
-    );
-  });
+        runner
+      );
+      const context = createEmitterContext(program);
+      context.options["api-version"] = versions;
+      const sdkContext = await createCSharpSdkContext(context);
+      createModel(sdkContext);
+      const schema = resolveArmResources(program, sdkContext);
+      deepStrictEqual(
+        program.diagnostics.filter((d) => d.severity === "error"),
+        []
+      );
+      deepStrictEqual(
+        schema.resources.map((resource) => resource.metadata.resourceName),
+        ["Widget"]
+      );
+    }
+  );
 
   it("composes resource client names and preserves explicit resource names", async () => {
     const program = await typeSpecCompile(
