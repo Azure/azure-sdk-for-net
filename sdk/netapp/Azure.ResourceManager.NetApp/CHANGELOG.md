@@ -8,6 +8,10 @@
 - Added `NetAppApplicationType.Custom` for custom volume groups containing 2 to 12 data volumes, retaining the service wire value `"CUSTOM"`.
 - Added `WorkloadApplicationType` properties of type `NetAppVolumeWorkloadApplicationType` to `NetAppVolumeData` and `NetAppVolumeGroupVolume` for identifying volume workloads.
 
+### Bugs Fixed
+
+- Fixed `LargeVolumeType` and `Language` request serialization and response deserialization on volume and volume-group models.
+
 ## 1.20.0 (2026-11-24)
 
 ### Features Added

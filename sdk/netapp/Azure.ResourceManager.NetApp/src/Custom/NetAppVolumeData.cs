@@ -13,9 +13,7 @@ namespace Azure.ResourceManager.NetApp
     // GA setter for IsRestoring, which is read-only in the current service contract.
     public partial class NetAppVolumeData
     {
-        private NetAppVolumeLanguage? _language;
         private NetAppLdapServerType? _ldapServerType;
-        private LargeVolumeType? _largeVolumeType;
         private BreakthroughMode? _breakthroughMode;
         private BreakthroughMode? _breakthroughModeOld;
 
@@ -45,11 +43,13 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
+        // Language and LargeVolumeType must forward to Properties because generated
+        // serialization reads and writes them through VolumeProperties.
         /// <summary> Language supported for volume. </summary>
         public NetAppVolumeLanguage? Language
         {
-            get => _language;
-            set => _language = value;
+            get => Properties?.Language;
+            set => (Properties ??= new VolumeProperties()).Language = value;
         }
 
         /// <summary> The type of the LDAP server. </summary>
@@ -62,8 +62,8 @@ namespace Azure.ResourceManager.NetApp
         /// <summary> Specifies whether volume is a Large Volume or Regular Volume. </summary>
         public LargeVolumeType? LargeVolumeType
         {
-            get => _largeVolumeType;
-            set => _largeVolumeType = value;
+            get => Properties?.LargeVolumeType;
+            set => (Properties ??= new VolumeProperties()).LargeVolumeType = value;
         }
 
         /// <summary> Breakthrough mode. </summary>
