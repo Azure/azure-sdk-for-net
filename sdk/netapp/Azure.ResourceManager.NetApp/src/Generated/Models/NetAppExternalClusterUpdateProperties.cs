@@ -13,22 +13,22 @@ using Azure.ResourceManager.NetApp;
 namespace Azure.ResourceManager.NetApp.Models
 {
     /// <summary> The updatable properties of the ExternalCluster. </summary>
-    public partial class ExternalClusterUpdateProperties
+    public partial class NetAppExternalClusterUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ExternalClusterUpdateProperties"/>. </summary>
-        public ExternalClusterUpdateProperties()
+        /// <summary> Initializes a new instance of <see cref="NetAppExternalClusterUpdateProperties"/>. </summary>
+        public NetAppExternalClusterUpdateProperties()
         {
             InterclusterLifsIPAddresses = new ChangeTrackingList<IPAddress>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ExternalClusterUpdateProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="NetAppExternalClusterUpdateProperties"/>. </summary>
         /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
         /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExternalClusterUpdateProperties(IList<IPAddress> interclusterLifsIPAddresses, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetAppExternalClusterUpdateProperties(IList<IPAddress> interclusterLifsIPAddresses, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             InterclusterLifsIPAddresses = interclusterLifsIPAddresses;
             ClusterPeerPassphraseKeyVault = clusterPeerPassphraseKeyVault;

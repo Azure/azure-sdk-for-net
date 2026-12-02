@@ -12,6 +12,7 @@
 
 - Renamed the preview-only `ClusterPeer`, `ExternalCluster`, `ExternalCache`, and `ExternalCacheConnection` resource families to `NetAppClusterPeer`, `NetAppExternalCluster`, `NetAppExternalCache`, and `NetAppExternalCacheConnection`, respectively, including their `Resource`, `Data`, and `Collection` types and associated model and factory signatures.
 - Added the `NetApp` prefix to associated preview properties, patch, status, state, list, and Key Vault passphrase models. Renamed `SetupInformation` to `NetAppExternalCacheConnectionSetupInfo`, `ExternalConnectionSetupState` to `NetAppExternalCacheConnectionSetupState`, and `ExternalResourceNetworkInterfaces` to `NetAppExternalNetworkInterface`.
+- Renamed the preview-only `ExternalClusterUpdateProperties` model to `NetAppExternalClusterUpdateProperties`, including dependent patch properties and model factory signatures.
 - These preview API renames are source- and binary-breaking for applications built against earlier previews. Update affected references and recompile. GA-shipped names, including `ClusterPeerCommandResult`, and service wire values are unchanged.
 
 ### Bugs Fixed

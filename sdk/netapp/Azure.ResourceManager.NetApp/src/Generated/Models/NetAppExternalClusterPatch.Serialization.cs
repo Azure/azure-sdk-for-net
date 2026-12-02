@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
-            ExternalClusterUpdateProperties properties = default;
+            NetAppExternalClusterUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    properties = ExternalClusterUpdateProperties.DeserializeExternalClusterUpdateProperties(prop.Value, options);
+                    properties = NetAppExternalClusterUpdateProperties.DeserializeNetAppExternalClusterUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
