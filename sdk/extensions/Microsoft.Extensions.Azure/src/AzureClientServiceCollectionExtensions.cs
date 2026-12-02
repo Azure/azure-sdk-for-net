@@ -55,7 +55,14 @@ namespace Microsoft.Extensions.Azure
             collection.TryAddSingleton<AzureEventSourceLogForwarder>(provider =>
             {
                 var loggerFactory = provider.GetRequiredService<ILoggerFactory>();
-                var filterOptions = provider.GetService<IOptionsMonitor<LoggerFilterOptions>>();
+
+                // The filter rules of the container can only be used to limit the levels that events are enabled at
+                // if the ILoggerFactory is the default one that the container creates, which uses those rules. If
+                // the application supplied its own ILoggerFactory (instance or factory delegate), it may be using
+                // different filter rules, so all events are enabled as there is no way to know what it uses.
+                var filterOptions = UsesContainerFilterOptions(collection) ?
+                    provider.GetService<IOptionsMonitor<LoggerFilterOptions>>() :
+                    null;
                 var forwarder = new AzureEventSourceLogForwarder(loggerFactory, filterOptions);
                 if (enableLogForwarding)
                 {
@@ -66,6 +73,22 @@ namespace Microsoft.Extensions.Azure
             });
             collection.TryAddSingleton<ILoggerFactory, NullLoggerFactory>();
             collection.TryAddSingleton<AzureComponentFactory, AzureComponentFactoryImpl>();
+        }
+
+        private static bool UsesContainerFilterOptions(IServiceCollection collection)
+        {
+            // The last registration wins, and the factory is only known to use the IOptionsMonitor<LoggerFilterOptions>
+            // of the container if it is the default LoggerFactory that is constructed by the container itself.
+            for (int i = collection.Count - 1; i >= 0; i--)
+            {
+                ServiceDescriptor descriptor = collection[i];
+                if (descriptor.ServiceType == typeof(ILoggerFactory) && !descriptor.IsKeyedService)
+                {
+                    return descriptor.ImplementationType == typeof(LoggerFactory);
+                }
+            }
+
+            return false;
         }
     }
 }

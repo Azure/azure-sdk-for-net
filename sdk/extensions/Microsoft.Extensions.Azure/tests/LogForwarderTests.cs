@@ -270,6 +270,42 @@ namespace Microsoft.Extensions.Azure.Tests
             Assert.That(forwarder.GetEventLevel("Test-source"), Is.EqualTo(EventLevel.Verbose));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ForwardsAllEventsForApplicationSuppliedLoggerFactory(bool useFactoryDelegate)
+        {
+            // The application supplies a LoggerFactory with its own filter rules (Debug) that are independent of the
+            // filter rules of the container (Warning), so the filter rules of the container cannot be used to narrow levels.
+            using var harness = new Harness(LogLevel.Debug);
+            var containerMonitor = new TestOptionsMonitor(CreateOptions(LogLevel.Warning));
+
+            var services = new ServiceCollection();
+            services.AddLogging();
+            services.AddSingleton<IOptionsMonitor<LoggerFilterOptions>>(containerMonitor);
+            if (useFactoryDelegate)
+            {
+                services.AddSingleton<ILoggerFactory>(_ => harness.Factory);
+            }
+            else
+            {
+                services.AddSingleton<ILoggerFactory>(harness.Factory);
+            }
+            services.AddAzureClientsCore();
+
+            using var serviceProvider = services.BuildServiceProvider();
+            var forwarder = serviceProvider.GetRequiredService<AzureEventSourceLogForwarder>();
+            forwarder.Start();
+
+            Assert.That(forwarder.GetEventLevel("Test-source"), Is.EqualTo(EventLevel.Verbose));
+
+            WaitForEvent(harness.Provider, "Test.source", VerboseId, TestSource.Log.Verbose, "A verbose event was not forwarded.");
+
+            // Reloads of the filter rules of the container do not affect the factory that was supplied
+            containerMonitor.Set(CreateOptions(LogLevel.Error));
+
+            Assert.That(forwarder.GetEventLevel("Test-source"), Is.EqualTo(EventLevel.Verbose));
+        }
+
         [Test]
         public void WorksWithNullLoggerFactory()
         {
