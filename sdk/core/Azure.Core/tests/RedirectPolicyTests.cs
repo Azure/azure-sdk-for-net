@@ -157,30 +157,41 @@ namespace Azure.Core.Tests
                 UserName = "test-user",
                 Password = "test-password"
             }.Uri;
-            var mockTransport = new MockTransport(
-                new MockResponse(302).AddHeader("Location", redirectUri.ToString()),
-                new MockResponse(200));
+            var redirectResponse = new MockResponse(302).AddHeader("Location", redirectUri.ToString());
+            var otherClientSanitizer = new HttpMessageSanitizer(new[] { "api-version", "token", "sig" }, Array.Empty<string>());
+            redirectResponse.Sanitizer = otherClientSanitizer;
+            var mockTransport = new MockTransport(new MockResponse(200));
 
             var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
             {
                 UserName = "test-user",
                 Password = "test-password"
             }.Uri;
-            var response = await SendRequestAsync(mockTransport, messageAction: message =>
+            var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
+            var pipeline = new HttpPipeline(
+                mockTransport,
+                new HttpPipelinePolicy[]
+                {
+                    new RedirectPolicy(false, sanitizer),
+                    new CachedResponsePolicy(1, () => redirectResponse)
+                });
+            string requestId = string.Empty;
+            var response = await SendRequestAsync(pipeline, message =>
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
                 message.Request.Uri.Reset(requestUri);
-            }, new RedirectPolicy(false));
+                requestId = message.Request.ClientRequestId;
+            });
 
             Assert.AreEqual(200, response.Status);
-            Assert.AreEqual(2, mockTransport.Requests.Count);
-            Assert.AreEqual("test-user:test-password", mockTransport.Requests[1].Uri.ToUri().UserInfo);
-            Assert.AreEqual("#access_token=redirect-secret", mockTransport.Requests[1].Uri.ToUri().Fragment);
+            Assert.AreEqual(1, mockTransport.Requests.Count);
+            Assert.AreEqual("test-user:test-password", mockTransport.Requests[0].Uri.ToUri().UserInfo);
+            Assert.AreEqual("#access_token=redirect-secret", mockTransport.Requests[0].Uri.ToUri().Fragment);
 
             var e = testListener.SingleEventById(20);
 
             Assert.AreEqual("RequestRedirect", e.EventName);
-            Assert.AreEqual(mockTransport.Requests[0].ClientRequestId, e.GetProperty<string>("requestId"));
+            Assert.AreEqual(requestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://example.com/?api-version=2020&sig=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
             StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
@@ -201,27 +212,42 @@ namespace Azure.Core.Tests
                 UserName = "test-user",
                 Password = "test-password"
             }.Uri;
-            var mockTransport = new MockTransport(_ =>
-                new MockResponse(300).AddHeader("Location", redirectUri.ToString()));
+            var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
+            var otherClientSanitizer = new HttpMessageSanitizer(new[] { "api-version", "token", "sig" }, Array.Empty<string>());
+            var mockTransport = new MockTransport(new MockResponse(200));
 
             var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
             {
                 UserName = "test-user",
                 Password = "test-password"
             }.Uri;
-            var response = await SendRequestAsync(mockTransport, messageAction: message =>
+            var pipeline = new HttpPipeline(
+                mockTransport,
+                new HttpPipelinePolicy[]
+                {
+                    new RedirectPolicy(false, sanitizer),
+                    new CachedResponsePolicy(51, () =>
+                    {
+                        var cachedResponse = new MockResponse(300).AddHeader("Location", redirectUri.ToString());
+                        cachedResponse.Sanitizer = otherClientSanitizer;
+                        return cachedResponse;
+                    })
+                });
+            string requestId = string.Empty;
+            var response = await SendRequestAsync(pipeline, message =>
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
                 message.Request.Uri.Reset(requestUri);
-            }, new RedirectPolicy(false));
+                requestId = message.Request.ClientRequestId;
+            });
 
             Assert.AreEqual(300, response.Status);
-            Assert.AreEqual(51, mockTransport.Requests.Count);
+            Assert.AreEqual(0, mockTransport.Requests.Count);
 
             var e = testListener.SingleEventById(22);
 
             Assert.AreEqual("RequestRedirectCountExceeded", e.EventName);
-            Assert.AreEqual(mockTransport.Requests[0].ClientRequestId, e.GetProperty<string>("requestId"));
+            Assert.AreEqual(requestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
             StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
@@ -242,27 +268,39 @@ namespace Azure.Core.Tests
                 UserName = "test-user",
                 Password = "test-password"
             }.Uri;
-            var mockTransport = new MockTransport(_ =>
-                new MockResponse(300).AddHeader("Location", redirectUri.ToString()));
+            var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
+            var otherClientSanitizer = new HttpMessageSanitizer(new[] { "api-version", "token", "sig" }, Array.Empty<string>());
+            var cachedResponse = new MockResponse(300).AddHeader("Location", redirectUri.ToString());
+            cachedResponse.Sanitizer = otherClientSanitizer;
+            var mockTransport = new MockTransport(new MockResponse(200));
 
             var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
             {
                 UserName = "test-user",
                 Password = "test-password"
             }.Uri;
-            var response = await SendRequestAsync(mockTransport, messageAction: message =>
+            var pipeline = new HttpPipeline(
+                mockTransport,
+                new HttpPipelinePolicy[]
+                {
+                    new RedirectPolicy(false, sanitizer),
+                    new CachedResponsePolicy(1, () => cachedResponse)
+                });
+            string requestId = string.Empty;
+            var response = await SendRequestAsync(pipeline, message =>
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
                 message.Request.Uri.Reset(requestUri);
-            }, new RedirectPolicy(false));
+                requestId = message.Request.ClientRequestId;
+            });
 
             Assert.AreEqual(300, response.Status);
-            Assert.AreEqual(1, mockTransport.Requests.Count);
+            Assert.AreEqual(0, mockTransport.Requests.Count);
 
             var e = testListener.SingleEventById(21);
 
             Assert.AreEqual("RequestRedirectBlocked", e.EventName);
-            Assert.AreEqual(mockTransport.Requests[0].ClientRequestId, e.GetProperty<string>("requestId"));
+            Assert.AreEqual(requestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://example.com/?api-version=2020&sig=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("http://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
             StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
@@ -383,5 +421,41 @@ namespace Azure.Core.Tests
             new object[] { 308, "POST", "POST" },
             new object[] { 308, "HEAD", "HEAD" },
         };
+
+        private sealed class CachedResponsePolicy : HttpPipelinePolicy
+        {
+            private readonly Func<Response> _responseFactory;
+            private int _responsesRemaining;
+
+            public CachedResponsePolicy(int responseCount, Func<Response> responseFactory)
+            {
+                _responsesRemaining = responseCount;
+                _responseFactory = responseFactory;
+            }
+
+            public override ValueTask ProcessAsync(HttpMessage message, ReadOnlyMemory<HttpPipelinePolicy> pipeline)
+            {
+                if (_responsesRemaining > 0)
+                {
+                    _responsesRemaining--;
+                    message.Response = _responseFactory();
+                    return default;
+                }
+
+                return ProcessNextAsync(message, pipeline);
+            }
+
+            public override void Process(HttpMessage message, ReadOnlyMemory<HttpPipelinePolicy> pipeline)
+            {
+                if (_responsesRemaining > 0)
+                {
+                    _responsesRemaining--;
+                    message.Response = _responseFactory();
+                    return;
+                }
+
+                ProcessNext(message, pipeline);
+            }
+        }
     }
 }

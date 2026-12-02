@@ -16,17 +16,20 @@ namespace Azure.Core.Pipeline
     {
         private readonly int _maxAutomaticRedirections;
         private readonly bool _allowAutoRedirects = false;
+        private readonly HttpMessageSanitizer _sanitizer;
 
         internal static RedirectPolicy Shared { get; } = new RedirectPolicy(false);
 
         /// <summary>
         /// Creates a new instance of the <see cref="RedirectPolicy"/> class.
         /// </summary>
-        /// <param name="allowAutoRedirect">Determinds whether redirects will be handled by this policy. Rather than passing false, consider using the static <see cref="Shared"/> instance instead which defaults to false.</param>
-        internal RedirectPolicy(bool allowAutoRedirect)
+        /// <param name="allowAutoRedirect">Determines whether redirects will be handled by this policy.</param>
+        /// <param name="sanitizer">The sanitizer to use when logging redirect URLs.</param>
+        internal RedirectPolicy(bool allowAutoRedirect, HttpMessageSanitizer? sanitizer = null)
         {
             _allowAutoRedirects = allowAutoRedirect;
             _maxAutomaticRedirections = 50;
+            _sanitizer = sanitizer ?? HttpMessageSanitizer.Default;
         }
 
         /// <summary>
@@ -61,7 +64,7 @@ namespace Azure.Core.Pipeline
                 return;
             }
 
-            while ((redirectUri = GetUriForRedirect(request, message.Response)) != null)
+            while ((redirectUri = GetUriForRedirect(request, message.Response, _sanitizer)) != null)
             {
                 redirectCount++;
 
@@ -71,7 +74,7 @@ namespace Azure.Core.Pipeline
                     // then just return the 3xx response.
                     if (AzureCoreEventSource.Singleton.IsEnabled())
                     {
-                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, response.Sanitizer.SanitizeUrl(request.Uri.ToString()), response.Sanitizer.SanitizeUrl(redirectUri));
+                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, _sanitizer.SanitizeUrl(request.Uri.ToString()), _sanitizer.SanitizeUrl(redirectUri));
                     }
 
                     break;
@@ -82,7 +85,7 @@ namespace Azure.Core.Pipeline
                 // Clear the authorization header.
                 request.Headers.Remove(HttpHeader.Names.Authorization);
 
-                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response);
+                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response, _sanitizer);
 
                 // Set up for the redirect
                 request.Uri.Reset(redirectUri);
@@ -106,7 +109,7 @@ namespace Azure.Core.Pipeline
             }
         }
 
-        private static Uri? GetUriForRedirect(Request request, Response response)
+        private static Uri? GetUriForRedirect(Request request, Response response, HttpMessageSanitizer sanitizer)
         {
             switch (response.Status)
             {
@@ -156,7 +159,7 @@ namespace Azure.Core.Pipeline
             {
                 if (AzureCoreEventSource.Singleton.IsEnabled())
                 {
-                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, response.Sanitizer.SanitizeUrl(request.Uri.ToString()), response.Sanitizer.SanitizeUrl(location));
+                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), sanitizer.SanitizeUrl(location));
                 }
 
                 return null;
