@@ -12,7 +12,7 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The partner connector type is KafkaAzureBlobStorageSink. </summary>
-    public partial class KafkaAzureBlobStorageSinkConnectorInfo : PartnerInfoBase
+    public partial class KafkaAzureBlobStorageSinkConnectorInfo : ConfluentPartnerConnectorInfo
     {
         /// <summary> Initializes a new instance of <see cref="KafkaAzureBlobStorageSinkConnectorInfo"/>. </summary>
         public KafkaAzureBlobStorageSinkConnectorInfo() : base(PartnerConnectorType.KafkaAzureBlobStorageSink)

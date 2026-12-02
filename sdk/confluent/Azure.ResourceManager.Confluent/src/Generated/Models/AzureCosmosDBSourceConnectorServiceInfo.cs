@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The authentication info when auth_type is AzureCosmosDBSourceConnector. </summary>
-    public partial class AzureCosmosDBSourceConnectorServiceInfo : ConnectorServiceTypeInfoBase
+    public partial class AzureCosmosDBSourceConnectorServiceInfo : ConfluentConnectorServiceTypeInfo
     {
         /// <summary> Initializes a new instance of <see cref="AzureCosmosDBSourceConnectorServiceInfo"/>. </summary>
         public AzureCosmosDBSourceConnectorServiceInfo() : base(ConnectorServiceType.AzureCosmosDBSourceConnector)

@@ -14,22 +14,22 @@ namespace Azure.ResourceManager.Confluent.Models
     /// The connector service type info
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureBlobStorageSinkConnectorServiceInfo"/>, <see cref="AzureBlobStorageSourceConnectorServiceInfo"/>, <see cref="AzureCosmosDBSinkConnectorServiceInfo"/>, <see cref="AzureCosmosDBSourceConnectorServiceInfo"/>, and <see cref="AzureSynapseAnalyticsSinkConnectorServiceInfo"/>.
     /// </summary>
-    public abstract partial class ConnectorServiceTypeInfoBase
+    public abstract partial class ConfluentConnectorServiceTypeInfo
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConnectorServiceTypeInfoBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentConnectorServiceTypeInfo"/>. </summary>
         /// <param name="connectorServiceType"> The connector service type. </param>
-        private protected ConnectorServiceTypeInfoBase(ConnectorServiceType connectorServiceType)
+        private protected ConfluentConnectorServiceTypeInfo(ConnectorServiceType connectorServiceType)
         {
             ConnectorServiceType = connectorServiceType;
         }
 
-        /// <summary> Initializes a new instance of <see cref="ConnectorServiceTypeInfoBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentConnectorServiceTypeInfo"/>. </summary>
         /// <param name="connectorServiceType"> The connector service type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectorServiceTypeInfoBase(ConnectorServiceType connectorServiceType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentConnectorServiceTypeInfo(ConnectorServiceType connectorServiceType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConnectorServiceType = connectorServiceType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

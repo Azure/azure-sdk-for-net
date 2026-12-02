@@ -16,57 +16,57 @@ namespace Azure.ResourceManager.Confluent.Models
     /// The connector service type info
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureBlobStorageSinkConnectorServiceInfo"/>, <see cref="AzureBlobStorageSourceConnectorServiceInfo"/>, <see cref="AzureCosmosDBSinkConnectorServiceInfo"/>, <see cref="AzureCosmosDBSourceConnectorServiceInfo"/>, and <see cref="AzureSynapseAnalyticsSinkConnectorServiceInfo"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownConnectorServiceTypeInfoBase))]
-    public abstract partial class ConnectorServiceTypeInfoBase : IJsonModel<ConnectorServiceTypeInfoBase>
+    [PersistableModelProxy(typeof(UnknownConfluentConnectorServiceTypeInfo))]
+    public abstract partial class ConfluentConnectorServiceTypeInfo : IJsonModel<ConfluentConnectorServiceTypeInfo>
     {
-        /// <summary> Initializes a new instance of <see cref="ConnectorServiceTypeInfoBase"/> for deserialization. </summary>
-        internal ConnectorServiceTypeInfoBase()
+        /// <summary> Initializes a new instance of <see cref="ConfluentConnectorServiceTypeInfo"/> for deserialization. </summary>
+        internal ConfluentConnectorServiceTypeInfo()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ConnectorServiceTypeInfoBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ConfluentConnectorServiceTypeInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConnectorServiceTypeInfoBase>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentConnectorServiceTypeInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeConnectorServiceTypeInfoBase(document.RootElement, options);
+                        return DeserializeConfluentConnectorServiceTypeInfo(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ConnectorServiceTypeInfoBase)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentConnectorServiceTypeInfo)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConnectorServiceTypeInfoBase>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentConnectorServiceTypeInfo>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerConfluentContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ConnectorServiceTypeInfoBase)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ConfluentConnectorServiceTypeInfo)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ConnectorServiceTypeInfoBase>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ConfluentConnectorServiceTypeInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConnectorServiceTypeInfoBase IPersistableModel<ConnectorServiceTypeInfoBase>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ConfluentConnectorServiceTypeInfo IPersistableModel<ConfluentConnectorServiceTypeInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ConnectorServiceTypeInfoBase>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ConfluentConnectorServiceTypeInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ConnectorServiceTypeInfoBase>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ConfluentConnectorServiceTypeInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -77,10 +77,10 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConnectorServiceTypeInfoBase>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentConnectorServiceTypeInfo>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ConnectorServiceTypeInfoBase)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentConnectorServiceTypeInfo)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("connectorServiceType"u8);
             writer.WriteStringValue(ConnectorServiceType.ToString());
@@ -103,24 +103,24 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ConnectorServiceTypeInfoBase IJsonModel<ConnectorServiceTypeInfoBase>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ConfluentConnectorServiceTypeInfo IJsonModel<ConfluentConnectorServiceTypeInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ConnectorServiceTypeInfoBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ConfluentConnectorServiceTypeInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ConnectorServiceTypeInfoBase>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ConfluentConnectorServiceTypeInfo>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ConnectorServiceTypeInfoBase)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ConfluentConnectorServiceTypeInfo)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeConnectorServiceTypeInfoBase(document.RootElement, options);
+            return DeserializeConfluentConnectorServiceTypeInfo(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ConnectorServiceTypeInfoBase DeserializeConnectorServiceTypeInfoBase(JsonElement element, ModelReaderWriterOptions options)
+        internal static ConfluentConnectorServiceTypeInfo DeserializeConfluentConnectorServiceTypeInfo(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Confluent.Models
                         return AzureSynapseAnalyticsSinkConnectorServiceInfo.DeserializeAzureSynapseAnalyticsSinkConnectorServiceInfo(element, options);
                 }
             }
-            return UnknownConnectorServiceTypeInfoBase.DeserializeUnknownConnectorServiceTypeInfoBase(element, options);
+            return UnknownConfluentConnectorServiceTypeInfo.DeserializeUnknownConfluentConnectorServiceTypeInfo(element, options);
         }
     }
 }

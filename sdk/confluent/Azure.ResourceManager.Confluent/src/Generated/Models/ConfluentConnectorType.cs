@@ -12,16 +12,16 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> Connector Type. </summary>
-    public readonly partial struct ConnectorType : IEquatable<ConnectorType>
+    public readonly partial struct ConfluentConnectorType : IEquatable<ConfluentConnectorType>
     {
         private readonly string _value;
         private const string SinkValue = "SINK";
         private const string SourceValue = "SOURCE";
 
-        /// <summary> Initializes a new instance of <see cref="ConnectorType"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentConnectorType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ConnectorType(string value)
+        public ConfluentConnectorType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -29,35 +29,35 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> Gets the Sink. </summary>
-        public static ConnectorType Sink { get; } = new ConnectorType(SinkValue);
+        public static ConfluentConnectorType Sink { get; } = new ConfluentConnectorType(SinkValue);
 
         /// <summary> Gets the Source. </summary>
-        public static ConnectorType Source { get; } = new ConnectorType(SourceValue);
+        public static ConfluentConnectorType Source { get; } = new ConfluentConnectorType(SourceValue);
 
-        /// <summary> Determines if two <see cref="ConnectorType"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ConfluentConnectorType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ConnectorType left, ConnectorType right) => left.Equals(right);
+        public static bool operator ==(ConfluentConnectorType left, ConfluentConnectorType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ConnectorType"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ConfluentConnectorType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ConnectorType left, ConnectorType right) => !left.Equals(right);
+        public static bool operator !=(ConfluentConnectorType left, ConfluentConnectorType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ConnectorType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ConfluentConnectorType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConnectorType(string value) => new ConnectorType(value);
+        public static implicit operator ConfluentConnectorType(string value) => new ConfluentConnectorType(value);
 
-        /// <summary> Converts a string to a <see cref="ConnectorType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ConfluentConnectorType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConnectorType?(string value) => value == null ? null : new ConnectorType(value);
+        public static implicit operator ConfluentConnectorType?(string value) => value == null ? null : new ConfluentConnectorType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ConnectorType other && Equals(other);
+        public override bool Equals(object obj) => obj is ConfluentConnectorType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ConnectorType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ConfluentConnectorType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

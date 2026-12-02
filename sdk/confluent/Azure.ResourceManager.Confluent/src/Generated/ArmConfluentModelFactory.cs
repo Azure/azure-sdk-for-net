@@ -608,6 +608,165 @@ namespace Azure.ResourceManager.Confluent.Models
                 default);
         }
 
+        /// <summary>
+        /// A monitor that defines the Confluent environment, cluster, and topic to which
+        /// selected Azure logs are sent.
+        /// </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The configured Confluent log destination and current status of the monitor. </param>
+        /// <returns> A new <see cref="Confluent.MonitorData"/> instance for mocking. </returns>
+        public static MonitorData MonitorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConfluentMonitorProperties properties = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new MonitorData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                default);
+        }
+
+        /// <summary> The Confluent log destination and current status of a monitor. </summary>
+        /// <param name="organizationId">
+        /// The identifier of the Confluent organization that contains the destination
+        /// environment.
+        /// </param>
+        /// <param name="environmentId">
+        /// The identifier of the Confluent environment that contains the destination
+        /// cluster.
+        /// </param>
+        /// <param name="environmentName">
+        /// The display name of the Confluent environment that contains the destination
+        /// cluster.
+        /// </param>
+        /// <param name="clusterId"> The identifier of the Confluent cluster containing the destination topic. </param>
+        /// <param name="clusterName"> The display name of the Confluent cluster containing the destination topic. </param>
+        /// <param name="topicId"> The identifier of the Confluent topic that receives the selected Azure logs. </param>
+        /// <param name="topicName"> The name of the Confluent topic that receives the selected Azure logs. </param>
+        /// <param name="dictionary"> Additional key-value information associated with the monitor. </param>
+        /// <param name="provisioningState"> The status of the most recent operation performed on the monitor. </param>
+        /// <param name="monitoringStatus"> Indicates whether the monitor is currently sending Azure logs to Confluent. </param>
+        /// <returns> A new <see cref="Models.ConfluentMonitorProperties"/> instance for mocking. </returns>
+        public static ConfluentMonitorProperties ConfluentMonitorProperties(string organizationId = default, string environmentId = default, string environmentName = default, string clusterId = default, string clusterName = default, string topicId = default, string topicName = default, IEnumerable<ConfluentKeyValuePair> dictionary = default, ConfluentProvisionState? provisioningState = default, ConfluentMonitorStatus? monitoringStatus = default)
+        {
+            dictionary ??= new ChangeTrackingList<ConfluentKeyValuePair>();
+
+            return new ConfluentMonitorProperties(
+                organizationId,
+                environmentId,
+                environmentName,
+                clusterId,
+                clusterName,
+                topicId,
+                topicName,
+                (dictionary ?? new ChangeTrackingList<ConfluentKeyValuePair>()).ToList(),
+                provisioningState,
+                monitoringStatus,
+                default);
+        }
+
+        /// <summary> A key-value pair for extensibility. </summary>
+        /// <param name="key"> The key. </param>
+        /// <param name="value"> The value. </param>
+        /// <returns> A new <see cref="Models.ConfluentKeyValuePair"/> instance for mocking. </returns>
+        public static ConfluentKeyValuePair ConfluentKeyValuePair(string key = default, string value = default)
+        {
+            return new ConfluentKeyValuePair(key, value, default);
+        }
+
+        /// <summary> The parameters for updating the Azure resource tags of a Confluent monitor. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.MonitorPatch"/> instance for mocking. </returns>
+        public static MonitorPatch MonitorPatch(IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new MonitorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary>
+        /// A rule set that specifies which Azure logs are sent to a monitor's configured
+        /// Confluent topic.
+        /// </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The rules that select Azure logs and the current status of the rule set. </param>
+        /// <returns> A new <see cref="Confluent.MonitorTagRuleData"/> instance for mocking. </returns>
+        public static MonitorTagRuleData MonitorTagRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MonitorTagRuleProperties properties = default)
+        {
+            return new MonitorTagRuleData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> The Azure log-selection rules and current status of a monitor rule set. </summary>
+        /// <param name="provisioningState"> The status of the most recent operation performed on the rule set. </param>
+        /// <param name="logRules">
+        /// Rules that specify which Azure logs are sent to the monitor's configured
+        /// Confluent topic.
+        /// </param>
+        /// <returns> A new <see cref="Models.MonitorTagRuleProperties"/> instance for mocking. </returns>
+        public static MonitorTagRuleProperties MonitorTagRuleProperties(ConfluentProvisionState? provisioningState = default, ConfluentLogRules logRules = default)
+        {
+            return new MonitorTagRuleProperties(provisioningState, logRules, default);
+        }
+
+        /// <summary>
+        /// Rules that select Azure log categories and Azure resources whose logs are
+        /// sent to the monitor's configured Confluent topic.
+        /// </summary>
+        /// <param name="isAadLogSendingEnabled"> Specifies whether Microsoft Entra ID logs are sent to Confluent. </param>
+        /// <param name="isSubscriptionLogSendingEnabled"> Specifies whether Azure subscription logs are sent to Confluent. </param>
+        /// <param name="isActivityLogSendingEnabled"> Specifies whether activity logs from Azure resources are sent to Confluent. </param>
+        /// <param name="filteringTags">
+        /// Azure resource-tag filters applied when activity logs are enabled. If only
+        /// exclusion filters are present, logs from all resources except matching
+        /// resources are sent. If any inclusion filter is present, logs are sent only
+        /// from matching resources. Exclusion filters take precedence over inclusion
+        /// filters.
+        /// </param>
+        /// <returns> A new <see cref="Models.ConfluentLogRules"/> instance for mocking. </returns>
+        public static ConfluentLogRules ConfluentLogRules(bool? isAadLogSendingEnabled = default, bool? isSubscriptionLogSendingEnabled = default, bool? isActivityLogSendingEnabled = default, IEnumerable<ConfluentLogFilteringTag> filteringTags = default)
+        {
+            filteringTags ??= new ChangeTrackingList<ConfluentLogFilteringTag>();
+
+            return new ConfluentLogRules(isAadLogSendingEnabled, isSubscriptionLogSendingEnabled, isActivityLogSendingEnabled, (filteringTags ?? new ChangeTrackingList<ConfluentLogFilteringTag>()).ToList(), default);
+        }
+
+        /// <summary>
+        /// A tag filter that includes or excludes activity logs from matching Azure
+        /// resources.
+        /// </summary>
+        /// <param name="name"> The Azure resource tag name to match. </param>
+        /// <param name="value">
+        /// The Azure resource tag value to match. When omitted, the filter matches any
+        /// value for the specified tag name.
+        /// </param>
+        /// <param name="action">
+        /// Specifies whether logs from resources matching the tag filter are included
+        /// or excluded.
+        /// </param>
+        /// <returns> A new <see cref="Models.ConfluentLogFilteringTag"/> instance for mocking. </returns>
+        public static ConfluentLogFilteringTag ConfluentLogFilteringTag(string name = default, string value = default, ConfluentLogFilterAction action = default)
+        {
+            return new ConfluentLogFilteringTag(name, value, action, default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -761,7 +920,7 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="connectorServiceTypeInfo"> Connector Service type info base properties. </param>
         /// <param name="partnerConnectorInfo"> The connection information consumed by applications. </param>
         /// <returns> A new <see cref="Confluent.ConfluentConnectorData"/> instance for mocking. </returns>
-        public static ConfluentConnectorData ConfluentConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectorInfoBase connectorBasicInfo = default, ConnectorServiceTypeInfoBase connectorServiceTypeInfo = default, PartnerInfoBase partnerConnectorInfo = default)
+        public static ConfluentConnectorData ConfluentConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConfluentConnectorInfo connectorBasicInfo = default, ConfluentConnectorServiceTypeInfo connectorServiceTypeInfo = default, ConfluentPartnerConnectorInfo partnerConnectorInfo = default)
         {
             return new ConfluentConnectorData(
                 id,
@@ -778,10 +937,10 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="connectorName"> Connector Name. </param>
         /// <param name="connectorId"> Connector Id. </param>
         /// <param name="connectorState"> Connector Status. </param>
-        /// <returns> A new <see cref="Models.ConnectorInfoBase"/> instance for mocking. </returns>
-        public static ConnectorInfoBase ConnectorInfoBase(ConnectorType? connectorType = default, ConnectorClass? connectorClass = default, string connectorName = default, string connectorId = default, ConnectorStatus? connectorState = default)
+        /// <returns> A new <see cref="Models.ConfluentConnectorInfo"/> instance for mocking. </returns>
+        public static ConfluentConnectorInfo ConfluentConnectorInfo(ConfluentConnectorType? connectorType = default, ConfluentConnectorClass? connectorClass = default, string connectorName = default, string connectorId = default, ConfluentConnectorStatus? connectorState = default)
         {
-            return new ConnectorInfoBase(
+            return new ConfluentConnectorInfo(
                 connectorType,
                 connectorClass,
                 connectorName,
@@ -795,10 +954,10 @@ namespace Azure.ResourceManager.Confluent.Models
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AzureBlobStorageSinkConnectorServiceInfo"/>, <see cref="Models.AzureBlobStorageSourceConnectorServiceInfo"/>, <see cref="Models.AzureCosmosDBSinkConnectorServiceInfo"/>, <see cref="Models.AzureCosmosDBSourceConnectorServiceInfo"/>, and <see cref="Models.AzureSynapseAnalyticsSinkConnectorServiceInfo"/>.
         /// </summary>
         /// <param name="connectorServiceType"> The connector service type. </param>
-        /// <returns> A new <see cref="Models.ConnectorServiceTypeInfoBase"/> instance for mocking. </returns>
-        public static ConnectorServiceTypeInfoBase ConnectorServiceTypeInfoBase(string connectorServiceType = default)
+        /// <returns> A new <see cref="Models.ConfluentConnectorServiceTypeInfo"/> instance for mocking. </returns>
+        public static ConfluentConnectorServiceTypeInfo ConfluentConnectorServiceTypeInfo(string connectorServiceType = default)
         {
-            return new UnknownConnectorServiceTypeInfoBase(connectorServiceType is null ? default : new ConnectorServiceType(connectorServiceType), default);
+            return new UnknownConfluentConnectorServiceTypeInfo(connectorServiceType is null ? default : new ConnectorServiceType(connectorServiceType), default);
         }
 
         /// <summary> The authentication info when auth_type is azureBlobStorageSinkConnector. </summary>
@@ -887,10 +1046,10 @@ namespace Azure.ResourceManager.Confluent.Models
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.KafkaAzureBlobStorageSinkConnectorInfo"/>, <see cref="Models.KafkaAzureBlobStorageSourceConnectorInfo"/>, <see cref="Models.KafkaAzureCosmosDBSinkConnectorInfo"/>, <see cref="Models.KafkaAzureCosmosDBSourceConnectorInfo"/>, and <see cref="Models.KafkaAzureSynapseAnalyticsSinkConnectorInfo"/>.
         /// </summary>
         /// <param name="partnerConnectorType"> The partner connector type. </param>
-        /// <returns> A new <see cref="Models.PartnerInfoBase"/> instance for mocking. </returns>
-        public static PartnerInfoBase PartnerInfoBase(string partnerConnectorType = default)
+        /// <returns> A new <see cref="Models.ConfluentPartnerConnectorInfo"/> instance for mocking. </returns>
+        public static ConfluentPartnerConnectorInfo ConfluentPartnerConnectorInfo(string partnerConnectorType = default)
         {
-            return new UnknownPartnerInfoBase(partnerConnectorType is null ? default : new PartnerConnectorType(partnerConnectorType), default);
+            return new UnknownConfluentPartnerConnectorInfo(partnerConnectorType is null ? default : new PartnerConnectorType(partnerConnectorType), default);
         }
 
         /// <summary> The partner connector type is KafkaAzureBlobStorageSink. </summary>
@@ -1145,15 +1304,6 @@ namespace Azure.ResourceManager.Confluent.Models
                 provisioningState,
                 (dictionary ?? new ChangeTrackingList<ConfluentKeyValuePair>()).ToList(),
                 default);
-        }
-
-        /// <summary> A key-value pair for extensibility. </summary>
-        /// <param name="key"> The key. </param>
-        /// <param name="value"> The value. </param>
-        /// <returns> A new <see cref="Models.ConfluentKeyValuePair"/> instance for mocking. </returns>
-        public static ConfluentKeyValuePair ConfluentKeyValuePair(string key = default, string value = default)
-        {
-            return new ConfluentKeyValuePair(key, value, default);
         }
 
         /// <summary> Details of access point record. </summary>

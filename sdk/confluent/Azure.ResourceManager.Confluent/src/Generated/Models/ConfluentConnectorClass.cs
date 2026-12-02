@@ -12,7 +12,7 @@ using Azure.ResourceManager.Confluent;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> Connector Class. </summary>
-    public readonly partial struct ConnectorClass : IEquatable<ConnectorClass>
+    public readonly partial struct ConfluentConnectorClass : IEquatable<ConfluentConnectorClass>
     {
         private readonly string _value;
         private const string AzureBlobSourceValue = "AZUREBLOBSOURCE";
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.Confluent.Models
         private const string AzureCosmosV2SinkValue = "AZURECOSMOSV2SINK";
         private const string AzureCosmosV2SourceValue = "AZURECOSMOSV2SOURCE";
 
-        /// <summary> Initializes a new instance of <see cref="ConnectorClass"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentConnectorClass"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ConnectorClass(string value)
+        public ConfluentConnectorClass(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,41 +31,41 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> Gets the AzureBlobSource. </summary>
-        public static ConnectorClass AzureBlobSource { get; } = new ConnectorClass(AzureBlobSourceValue);
+        public static ConfluentConnectorClass AzureBlobSource { get; } = new ConfluentConnectorClass(AzureBlobSourceValue);
 
         /// <summary> Gets the AzureBlobSink. </summary>
-        public static ConnectorClass AzureBlobSink { get; } = new ConnectorClass(AzureBlobSinkValue);
+        public static ConfluentConnectorClass AzureBlobSink { get; } = new ConfluentConnectorClass(AzureBlobSinkValue);
 
         /// <summary> Gets the AzureCosmosV2Sink. </summary>
-        public static ConnectorClass AzureCosmosV2Sink { get; } = new ConnectorClass(AzureCosmosV2SinkValue);
+        public static ConfluentConnectorClass AzureCosmosV2Sink { get; } = new ConfluentConnectorClass(AzureCosmosV2SinkValue);
 
         /// <summary> Gets the AzureCosmosV2Source. </summary>
-        public static ConnectorClass AzureCosmosV2Source { get; } = new ConnectorClass(AzureCosmosV2SourceValue);
+        public static ConfluentConnectorClass AzureCosmosV2Source { get; } = new ConfluentConnectorClass(AzureCosmosV2SourceValue);
 
-        /// <summary> Determines if two <see cref="ConnectorClass"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="ConfluentConnectorClass"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ConnectorClass left, ConnectorClass right) => left.Equals(right);
+        public static bool operator ==(ConfluentConnectorClass left, ConfluentConnectorClass right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ConnectorClass"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="ConfluentConnectorClass"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ConnectorClass left, ConnectorClass right) => !left.Equals(right);
+        public static bool operator !=(ConfluentConnectorClass left, ConfluentConnectorClass right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ConnectorClass"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ConfluentConnectorClass"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConnectorClass(string value) => new ConnectorClass(value);
+        public static implicit operator ConfluentConnectorClass(string value) => new ConfluentConnectorClass(value);
 
-        /// <summary> Converts a string to a <see cref="ConnectorClass"/>. </summary>
+        /// <summary> Converts a string to a <see cref="ConfluentConnectorClass"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConnectorClass?(string value) => value == null ? null : new ConnectorClass(value);
+        public static implicit operator ConfluentConnectorClass?(string value) => value == null ? null : new ConfluentConnectorClass(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ConnectorClass other && Equals(other);
+        public override bool Equals(object obj) => obj is ConfluentConnectorClass other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ConnectorClass other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(ConfluentConnectorClass other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

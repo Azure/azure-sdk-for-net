@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The authentication info when auth_type is AzureCosmosDBSinkConnector. </summary>
-    public partial class AzureCosmosDBSinkConnectorServiceInfo : ConnectorServiceTypeInfoBase
+    public partial class AzureCosmosDBSinkConnectorServiceInfo : ConfluentConnectorServiceTypeInfo
     {
         /// <summary> Initializes a new instance of <see cref="AzureCosmosDBSinkConnectorServiceInfo"/>. </summary>
         public AzureCosmosDBSinkConnectorServiceInfo() : base(ConnectorServiceType.AzureCosmosDBSinkConnector)
