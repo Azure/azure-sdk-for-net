@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.CognitiveServices;
 
 namespace Azure.ResourceManager.CognitiveServices.Models
@@ -88,6 +89,11 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             {
                 writer.WritePropertyName("contextCacheContainerId"u8);
                 writer.WriteStringValue(ContextCacheContainerId);
+            }
+            if (Optional.IsDefined(SpeculativeDecoding))
+            {
+                writer.WritePropertyName("speculativeDecoding"u8);
+                writer.WriteObjectValue(SpeculativeDecoding, options);
             }
             if (Optional.IsDefined(ScaleSettings))
             {
@@ -233,7 +239,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             }
             CognitiveServicesAccountDeploymentProvisioningState? provisioningState = default;
             CognitiveServicesAccountDeploymentModel model = default;
-            string contextCacheContainerId = default;
+            ResourceIdentifier contextCacheContainerId = default;
+            DeploymentSpeculativeDecoding speculativeDecoding = default;
             CognitiveServicesAccountDeploymentScaleSettings scaleSettings = default;
             IReadOnlyDictionary<string, string> capabilities = default;
             string raiPolicyName = default;
@@ -273,7 +280,20 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                 }
                 if (prop.NameEquals("contextCacheContainerId"u8))
                 {
-                    contextCacheContainerId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    contextCacheContainerId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("speculativeDecoding"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    speculativeDecoding = DeploymentSpeculativeDecoding.DeserializeDeploymentSpeculativeDecoding(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("scaleSettings"u8))
@@ -420,6 +440,7 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                 provisioningState,
                 model,
                 contextCacheContainerId,
+                speculativeDecoding,
                 scaleSettings,
                 capabilities ?? new ChangeTrackingDictionary<string, string>(),
                 raiPolicyName,

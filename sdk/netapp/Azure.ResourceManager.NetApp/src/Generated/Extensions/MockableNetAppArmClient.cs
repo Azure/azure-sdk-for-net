@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.NetApp;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppResourceQuotaLimitsAccountResource"/> object. </returns>
         public virtual NetAppResourceQuotaLimitsAccountResource GetNetAppResourceQuotaLimitsAccountResource(ResourceIdentifier id)
         {
-            NetAppResourceQuotaLimitsAccountResource.ValidateResourceId(id);
             return new NetAppResourceQuotaLimitsAccountResource(Client, id);
         }
 
@@ -40,7 +40,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppVolumeGroupResource"/> object. </returns>
         public virtual NetAppVolumeGroupResource GetNetAppVolumeGroupResource(ResourceIdentifier id)
         {
-            NetAppVolumeGroupResource.ValidateResourceId(id);
             return new NetAppVolumeGroupResource(Client, id);
         }
 
@@ -49,7 +48,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppBackupVaultBackupResource"/> object. </returns>
         public virtual NetAppBackupVaultBackupResource GetNetAppBackupVaultBackupResource(ResourceIdentifier id)
         {
-            NetAppBackupVaultBackupResource.ValidateResourceId(id);
             return new NetAppBackupVaultBackupResource(Client, id);
         }
 
@@ -58,7 +56,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppVolumeResource"/> object. </returns>
         public virtual NetAppVolumeResource GetNetAppVolumeResource(ResourceIdentifier id)
         {
-            NetAppVolumeResource.ValidateResourceId(id);
             return new NetAppVolumeResource(Client, id);
         }
 
@@ -67,7 +64,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppVolumeSnapshotResource"/> object. </returns>
         public virtual NetAppVolumeSnapshotResource GetNetAppVolumeSnapshotResource(ResourceIdentifier id)
         {
-            NetAppVolumeSnapshotResource.ValidateResourceId(id);
             return new NetAppVolumeSnapshotResource(Client, id);
         }
 
@@ -76,7 +72,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="SnapshotPolicyResource"/> object. </returns>
         public virtual SnapshotPolicyResource GetSnapshotPolicyResource(ResourceIdentifier id)
         {
-            SnapshotPolicyResource.ValidateResourceId(id);
             return new SnapshotPolicyResource(Client, id);
         }
 
@@ -85,7 +80,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppBackupPolicyResource"/> object. </returns>
         public virtual NetAppBackupPolicyResource GetNetAppBackupPolicyResource(ResourceIdentifier id)
         {
-            NetAppBackupPolicyResource.ValidateResourceId(id);
             return new NetAppBackupPolicyResource(Client, id);
         }
 
@@ -94,7 +88,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppVolumeQuotaRuleResource"/> object. </returns>
         public virtual NetAppVolumeQuotaRuleResource GetNetAppVolumeQuotaRuleResource(ResourceIdentifier id)
         {
-            NetAppVolumeQuotaRuleResource.ValidateResourceId(id);
             return new NetAppVolumeQuotaRuleResource(Client, id);
         }
 
@@ -103,7 +96,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="RansomwareReportResource"/> object. </returns>
         public virtual RansomwareReportResource GetRansomwareReportResource(ResourceIdentifier id)
         {
-            RansomwareReportResource.ValidateResourceId(id);
             return new RansomwareReportResource(Client, id);
         }
 
@@ -112,7 +104,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppBackupVaultResource"/> object. </returns>
         public virtual NetAppBackupVaultResource GetNetAppBackupVaultResource(ResourceIdentifier id)
         {
-            NetAppBackupVaultResource.ValidateResourceId(id);
             return new NetAppBackupVaultResource(Client, id);
         }
 
@@ -121,7 +112,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppBucketResource"/> object. </returns>
         public virtual NetAppBucketResource GetNetAppBucketResource(ResourceIdentifier id)
         {
-            NetAppBucketResource.ValidateResourceId(id);
             return new NetAppBucketResource(Client, id);
         }
 
@@ -130,62 +120,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppCacheResource"/> object. </returns>
         public virtual NetAppCacheResource GetNetAppCacheResource(ResourceIdentifier id)
         {
-            NetAppCacheResource.ValidateResourceId(id);
             return new NetAppCacheResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ExternalClusterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ExternalClusterResource"/> object. </returns>
-        public virtual ExternalClusterResource GetExternalClusterResource(ResourceIdentifier id)
-        {
-            ExternalClusterResource.ValidateResourceId(id);
-            return new ExternalClusterResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ClusterPeerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ClusterPeerResource"/> object. </returns>
-        public virtual ClusterPeerResource GetClusterPeerResource(ResourceIdentifier id)
-        {
-            ClusterPeerResource.ValidateResourceId(id);
-            return new ClusterPeerResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ExternalSvmResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ExternalSvmResource"/> object. </returns>
-        public virtual ExternalSvmResource GetExternalSvmResource(ResourceIdentifier id)
-        {
-            ExternalSvmResource.ValidateResourceId(id);
-            return new ExternalSvmResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="SvmPeerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SvmPeerResource"/> object. </returns>
-        public virtual SvmPeerResource GetSvmPeerResource(ResourceIdentifier id)
-        {
-            SvmPeerResource.ValidateResourceId(id);
-            return new SvmPeerResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ExternalCacheResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ExternalCacheResource"/> object. </returns>
-        public virtual ExternalCacheResource GetExternalCacheResource(ResourceIdentifier id)
-        {
-            ExternalCacheResource.ValidateResourceId(id);
-            return new ExternalCacheResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ExternalCacheConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ExternalCacheConnectionResource"/> object. </returns>
-        public virtual ExternalCacheConnectionResource GetExternalCacheConnectionResource(ResourceIdentifier id)
-        {
-            ExternalCacheConnectionResource.ValidateResourceId(id);
-            return new ExternalCacheConnectionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="NetAppSubscriptionQuotaItemResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -193,16 +128,21 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppSubscriptionQuotaItemResource"/> object. </returns>
         public virtual NetAppSubscriptionQuotaItemResource GetNetAppSubscriptionQuotaItemResource(ResourceIdentifier id)
         {
-            NetAppSubscriptionQuotaItemResource.ValidateResourceId(id);
             return new NetAppSubscriptionQuotaItemResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="RegionInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="RegionInfoResource"/> object. </returns>
         public virtual RegionInfoResource GetRegionInfoResource(ResourceIdentifier id)
         {
-            RegionInfoResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == RegionInfoResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new RegionInfoResource(Client, id);
         }
 
@@ -211,7 +151,6 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="NetAppAccountResource"/> object. </returns>
         public virtual NetAppAccountResource GetNetAppAccountResource(ResourceIdentifier id)
         {
-            NetAppAccountResource.ValidateResourceId(id);
             return new NetAppAccountResource(Client, id);
         }
 
@@ -220,17 +159,7 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// <returns> Returns a <see cref="CapacityPoolResource"/> object. </returns>
         public virtual CapacityPoolResource GetCapacityPoolResource(ResourceIdentifier id)
         {
-            CapacityPoolResource.ValidateResourceId(id);
             return new CapacityPoolResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="NetAppSubvolumeInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="NetAppSubvolumeInfoResource"/> object. </returns>
-        public virtual NetAppSubvolumeInfoResource GetNetAppSubvolumeInfoResource(ResourceIdentifier id)
-        {
-            NetAppSubvolumeInfoResource.ValidateResourceId(id);
-            return new NetAppSubvolumeInfoResource(Client, id);
         }
     }
 }
