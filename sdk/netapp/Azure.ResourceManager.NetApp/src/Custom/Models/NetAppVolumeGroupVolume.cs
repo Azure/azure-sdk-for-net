@@ -34,27 +34,11 @@ namespace Azure.ResourceManager.NetApp.Models
             set { /* setter kept for backward compat; value is read-only from service */ }
         }
 
-        // Language and LargeVolumeType must forward to Properties because generated
-        // serialization reads and writes them through VolumeProperties.
-        /// <summary> Language supported for volume. </summary>
-        public NetAppVolumeLanguage? Language
-        {
-            get => Properties?.Language;
-            set => (Properties ??= new VolumeProperties()).Language = value;
-        }
-
         /// <summary> The type of the LDAP server. </summary>
         public NetAppLdapServerType? LdapServerType
         {
             get => _ldapServerType;
             set => _ldapServerType = value;
-        }
-
-        /// <summary> Specifies whether volume is a Large Volume or Regular Volume. </summary>
-        public LargeVolumeType? LargeVolumeType
-        {
-            get => Properties?.LargeVolumeType;
-            set => (Properties ??= new VolumeProperties()).LargeVolumeType = value;
         }
 
         /// <summary> Breakthrough mode. </summary>
