@@ -715,9 +715,9 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<PureStorageBlockLatestLinkedSaaSResult>> LatestLinkedSaaSAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PureStorageBlockLatestLinkedSaaSResult>> GetLatestLinkedSaaSAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _reservationsClientDiagnostics.CreateScope("PureStorageReservationResource.LatestLinkedSaaS");
+            using DiagnosticScope scope = _reservationsClientDiagnostics.CreateScope("PureStorageReservationResource.GetLatestLinkedSaaS");
             scope.Start();
             try
             {
@@ -725,7 +725,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _reservationsRestClient.CreateLatestLinkedSaaSRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _reservationsRestClient.CreateGetLatestLinkedSaaSRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<PureStorageBlockLatestLinkedSaaSResult> response = Response.FromValue(PureStorageBlockLatestLinkedSaaSResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -763,9 +763,9 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<PureStorageBlockLatestLinkedSaaSResult> LatestLinkedSaaS(CancellationToken cancellationToken = default)
+        public virtual Response<PureStorageBlockLatestLinkedSaaSResult> GetLatestLinkedSaaS(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _reservationsClientDiagnostics.CreateScope("PureStorageReservationResource.LatestLinkedSaaS");
+            using DiagnosticScope scope = _reservationsClientDiagnostics.CreateScope("PureStorageReservationResource.GetLatestLinkedSaaS");
             scope.Start();
             try
             {
@@ -773,7 +773,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _reservationsRestClient.CreateLatestLinkedSaaSRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _reservationsRestClient.CreateGetLatestLinkedSaaSRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<PureStorageBlockLatestLinkedSaaSResult> response = Response.FromValue(PureStorageBlockLatestLinkedSaaSResult.FromResponse(result), result);
                 if (response.Value == null)
