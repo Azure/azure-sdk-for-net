@@ -586,6 +586,10 @@ Describe 'Invoke-PrReReviewReadyGate.ps1' {
             @('copilot-swe-agent[bot]', 'head1234', ''),
             @('github-actions[bot]', 'head1234', '<!-- gh-aw-agentic-workflow: SDK Build Repair, engine: copilot, workflow_id: sdk-build-repair, run: https://github.com/Azure/azure-sdk-for-net/actions/runs/2 -->'))
         }
+        @{ Label = 're-reviews a head whose only re-review marker is in another user''s review'; Review = 'true'; Reviews = @(
+            @('copilot-pull-request-reviewer[bot]', 'old1234', '<!-- ccr-overview-v2 -->'),
+            @('a-reviewer', 'head1234', '<!-- gh-aw-agentic-workflow: Pull Request Re-Review, engine: copilot, workflow_id: pr-re-review, run: https://github.com/Azure/azure-sdk-for-net/actions/runs/1 -->'))
+        }
     ) {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1/reviews?per_page=100' } {
             # One review per page, so a review only counts if every page is read.

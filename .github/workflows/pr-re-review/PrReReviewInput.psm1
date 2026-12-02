@@ -365,7 +365,9 @@ function Get-PrReReviewReadyGate {
     if ($copilot.Count -eq 0) {
         return [pscustomobject]@{ Review = $false; Reason = "Copilot has not reviewed #$Number, so its automatic review takes the first pass now that the pull request is ready." }
     }
-    $reReviews = @($reviews | Where-Object { $_.body -cmatch '<!-- gh-aw-agentic-workflow:[^\n]*\bworkflow_id: pr-re-review(?=[,\s])' })
+    # Anyone can copy the marker into a review, but only this repository's workflows publish as github-actions[bot].
+    # Re-reviews published with GH_AW_GITHUB_TOKEN would go unrecognized, costing a redundant re-review, not a skipped one.
+    $reReviews = @($reviews | Where-Object { $_.user.login -ceq 'github-actions[bot]' -and $_.body -cmatch '<!-- gh-aw-agentic-workflow:[^\n]*\bworkflow_id: pr-re-review(?=[,\s])' })
     if (@($copilot + $reReviews | Where-Object { $_.commit_id -ceq $HeadSha }).Count -gt 0) {
         return [pscustomobject]@{ Review = $false; Reason = "Copilot or an earlier re-review already reviewed head $HeadSha." }
     }
