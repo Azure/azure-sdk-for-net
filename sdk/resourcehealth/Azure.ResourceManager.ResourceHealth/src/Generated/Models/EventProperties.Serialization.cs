@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.ResourceHealth.Models
             }
             ResourceHealthEventTypeValue? eventType = default;
             EventSubTypeValue? eventSubType = default;
-            ApiOperationLink advisorRecommendations = default;
+            ResourceHealthEventOperationLink advisorRecommendations = default;
             ResourceHealthEventSourceValue? eventSource = default;
             ResourceHealthEventStatusValue? status = default;
             string title = default;
@@ -384,7 +384,7 @@ namespace Azure.ResourceManager.ResourceHealth.Models
                     {
                         continue;
                     }
-                    advisorRecommendations = ApiOperationLink.DeserializeApiOperationLink(prop.Value, options);
+                    advisorRecommendations = ResourceHealthEventOperationLink.DeserializeResourceHealthEventOperationLink(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("eventSource"u8))

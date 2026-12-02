@@ -11,22 +11,22 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ResourceHealth.Models
 {
     /// <summary> An API operation associated with an event. </summary>
-    public partial class ApiOperationLink
+    public partial class ResourceHealthEventOperationLink
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ApiOperationLink"/>. </summary>
-        internal ApiOperationLink()
+        /// <summary> Initializes a new instance of <see cref="ResourceHealthEventOperationLink"/>. </summary>
+        internal ResourceHealthEventOperationLink()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ApiOperationLink"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ResourceHealthEventOperationLink"/>. </summary>
         /// <param name="httpMethod"> HTTP method to use. Resource Health returns GET for Advisor recommendations. </param>
         /// <param name="uri"> Opaque absolute ARM URL for the associated API operation. </param>
         /// <param name="description"> Human-readable description of the operation. Clients must not parse this value. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApiOperationLink(string httpMethod, Uri uri, string description, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceHealthEventOperationLink(string httpMethod, Uri uri, string description, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             HttpMethod = httpMethod;
             Uri = uri;

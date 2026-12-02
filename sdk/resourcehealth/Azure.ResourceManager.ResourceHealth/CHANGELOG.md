@@ -4,9 +4,13 @@
 
 ### Features Added
 
+- Added support for API version `2026-07-01` and Advisor recommendation operation links on Resource Health events.
+
 ### Breaking Changes
 
 ### Bugs Fixed
+
+- Preserved event descriptions, impact start times, and positional calls when using the model factory overloads from version `1.1.0`.
 
 ### Other Changes
 
