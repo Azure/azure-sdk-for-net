@@ -61,6 +61,7 @@ namespace Azure.Compute.Batch
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <remarks> Requires <see cref="BatchClientOptions.ServiceVersion.V2025_06_01"/>. </remarks>
+        /// <exception cref="NotSupportedException"> The client uses a service version other than <see cref="BatchClientOptions.ServiceVersion.V2025_06_01"/>, including the default service version. </exception>
         /// <returns> The response returned from the service. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual Pageable<BinaryData> GetPoolUsageMetrics(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)
@@ -118,6 +119,7 @@ namespace Azure.Compute.Batch
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <remarks> Requires <see cref="BatchClientOptions.ServiceVersion.V2025_06_01"/>. </remarks>
+        /// <exception cref="NotSupportedException"> The client uses a service version other than <see cref="BatchClientOptions.ServiceVersion.V2025_06_01"/>, including the default service version. </exception>
         /// <returns> The response returned from the service. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual AsyncPageable<BinaryData> GetPoolUsageMetricsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)
@@ -169,6 +171,8 @@ namespace Azure.Compute.Batch
         /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <remarks> Requires <see cref="BatchClientOptions.ServiceVersion.V2025_06_01"/>. </remarks>
+        /// <exception cref="NotSupportedException"> The client uses a service version other than <see cref="BatchClientOptions.ServiceVersion.V2025_06_01"/>, including the default service version. </exception>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual Pageable<BatchPoolUsageMetrics> GetPoolUsageMetrics(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, DateTimeOffset? starttime = default, DateTimeOffset? endtime = default, string filter = default, CancellationToken cancellationToken = default)
         {
@@ -219,6 +223,8 @@ namespace Azure.Compute.Batch
         /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <remarks> Requires <see cref="BatchClientOptions.ServiceVersion.V2025_06_01"/>. </remarks>
+        /// <exception cref="NotSupportedException"> The client uses a service version other than <see cref="BatchClientOptions.ServiceVersion.V2025_06_01"/>, including the default service version. </exception>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual AsyncPageable<BatchPoolUsageMetrics> GetPoolUsageMetricsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, DateTimeOffset? starttime = default, DateTimeOffset? endtime = default, string filter = default, CancellationToken cancellationToken = default)
         {

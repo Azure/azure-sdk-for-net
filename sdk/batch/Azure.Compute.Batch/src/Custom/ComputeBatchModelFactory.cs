@@ -12,6 +12,7 @@ using Microsoft.TypeSpec.Generator.Customizations;
 namespace Azure.Compute.Batch
 {
     [CodeGenType("BatchModelFactory")]
+    [CodeGenSuppress("BatchNode", typeof(string), typeof(Uri), typeof(BatchNodeState), typeof(SchedulingState?), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(IPAddress), typeof(IPAddress), typeof(string), typeof(string), typeof(int), typeof(int?), typeof(int?), typeof(int?), typeof(IEnumerable<BatchTaskInfo>), typeof(BatchStartTask), typeof(BatchStartTaskInfo), typeof(IEnumerable<BatchNodeError>), typeof(bool?), typeof(BatchNodeEndpointConfiguration), typeof(BatchNodeAgentInfo), typeof(VirtualMachineInfo))]
     [CodeGenSuppress("ContainerRegistryReference", typeof(string), typeof(string), typeof(string), typeof(BatchNodeIdentityReference))]
     [CodeGenSuppress("BatchPoolStatistics", typeof(Uri), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(BatchPoolResourceStatistics), typeof(BatchPoolUsageStatistics))]
     [CodeGenSuppress("BatchNode", typeof(string), typeof(Uri), typeof(BatchNodeState), typeof(SchedulingState?), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(IPAddress), typeof(IPAddress), typeof(IPAddress), typeof(IPAddress), typeof(string), typeof(string), typeof(int), typeof(int?), typeof(int?), typeof(int?), typeof(IEnumerable<BatchTaskInfo>), typeof(BatchStartTask), typeof(BatchStartTaskInfo), typeof(IEnumerable<BatchNodeError>), typeof(bool?), typeof(BatchNodeEndpointConfiguration), typeof(BatchNodeAgentInfo), typeof(VirtualMachineInfo))]
@@ -250,6 +251,60 @@ namespace Azure.Compute.Batch
         {
             return BatchPoolUpdateOptions(displayName: displayName, vmSize: vmSize, enableInterNodeCommunication: enableInterNodeCommunication, startTask: startTask, applicationPackageReferences: applicationPackageReferences, metadata: metadata, virtualMachineConfiguration: virtualMachineConfiguration, taskSlotsPerNode: taskSlotsPerNode, taskSchedulingPolicy: taskSchedulingPolicy, networkConfiguration: networkConfiguration, userAccounts: userAccounts, mountConfiguration: mountConfiguration, upgradePolicy: upgradePolicy, vmSkuProfile: default);
         }
+
+        /// <summary> Initializes a Compute Node for mocking using the original factory signature. </summary>
+        /// <param name="id"> The node ID. </param>
+        /// <param name="uri"> The node URL. </param>
+        /// <param name="state"> The node state. </param>
+        /// <param name="schedulingState"> Whether the node is available for scheduling. </param>
+        /// <param name="stateTransitionTime"> The time of the last state change. </param>
+        /// <param name="lastBootTime"> The last boot time. </param>
+        /// <param name="allocationTime"> The allocation time. </param>
+        /// <param name="ipAddress"> The node IPv4 address. </param>
+        /// <param name="ipv6Address"> The node IPv6 address. </param>
+        /// <param name="affinityId"> The scheduling affinity ID. </param>
+        /// <param name="vmSize"> The virtual machine size. </param>
+        /// <param name="totalTasksRun"> The total number of tasks run. </param>
+        /// <param name="runningTasksCount"> The number of running tasks. </param>
+        /// <param name="runningTaskSlotsCount"> The number of occupied task slots. </param>
+        /// <param name="totalTasksSucceeded"> The number of successful tasks. </param>
+        /// <param name="recentTasks"> The recent tasks. </param>
+        /// <param name="startTask"> The node start task. </param>
+        /// <param name="startTaskInfo"> The start task execution information. </param>
+        /// <param name="errors"> The node errors. </param>
+        /// <param name="isDedicated"> Whether this is a dedicated node. </param>
+        /// <param name="endpointConfiguration"> The endpoint configuration. </param>
+        /// <param name="nodeAgentInfo"> The node agent information. </param>
+        /// <param name="virtualMachineInfo"> The virtual machine information. </param>
+        /// <returns> A Compute Node for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BatchNode BatchNode(string id, Uri uri, BatchNodeState state, SchedulingState? schedulingState, DateTimeOffset stateTransitionTime, DateTimeOffset lastBootTime, DateTimeOffset allocationTime, IPAddress ipAddress, IPAddress ipv6Address, string affinityId, string vmSize, int totalTasksRun, int? runningTasksCount, int? runningTaskSlotsCount, int? totalTasksSucceeded, IEnumerable<BatchTaskInfo> recentTasks, BatchStartTask startTask, BatchStartTaskInfo startTaskInfo, IEnumerable<BatchNodeError> errors, bool? isDedicated, BatchNodeEndpointConfiguration endpointConfiguration, BatchNodeAgentInfo nodeAgentInfo, VirtualMachineInfo virtualMachineInfo)
+            => BatchNode(
+                id: id,
+                uri: uri,
+                state: state,
+                schedulingState: schedulingState,
+                stateTransitionTime: stateTransitionTime,
+                lastBootTime: lastBootTime,
+                allocationTime: allocationTime,
+                ipAddress: ipAddress,
+                ipv6Address: ipv6Address,
+                affinityId: affinityId,
+                vmSize: vmSize,
+                totalTasksRun: totalTasksRun,
+                runningTasksCount: runningTasksCount,
+                runningTaskSlotsCount: runningTaskSlotsCount,
+                totalTasksSucceeded: totalTasksSucceeded,
+                recentTasks: recentTasks,
+                startTask: startTask,
+                startTaskInfo: startTaskInfo,
+                errors: errors,
+                isDedicated: isDedicated,
+                endpointConfiguration: endpointConfiguration,
+                nodeAgentInfo: nodeAgentInfo,
+                virtualMachineInfo: virtualMachineInfo,
+                publicIPAddress: null,
+                publicIPv6Address: null);
 
         /// <summary> A Compute Node in the Batch service. </summary>
         /// <param name="id"> The ID of the Compute Node. Every Compute Node that is added to a Pool is assigned a unique ID. Whenever a Compute Node is removed from a Pool, all of its local files are deleted, and the ID is reclaimed and could be reused for new Compute Nodes. </param>

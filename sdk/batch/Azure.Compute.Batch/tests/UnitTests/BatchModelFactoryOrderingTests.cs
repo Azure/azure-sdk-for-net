@@ -55,6 +55,88 @@ namespace Azure.Compute.Batch.Tests.UnitTests
 
         [TestCase(false)]
         [TestCase(true)]
+        public void NodePreservesAllArguments(bool useLegacyOverload)
+        {
+            var uri = new Uri("https://example.com/nodes/node");
+            var transitionTime = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+            var bootTime = transitionTime.AddMinutes(1);
+            var allocationTime = transitionTime.AddMinutes(-1);
+            var ipAddress = IPAddress.Parse("192.0.2.1");
+            var ipv6Address = IPAddress.Parse("2001:db8::1");
+            var recentTasks = new[] { ComputeBatchModelFactory.BatchTaskInfo() };
+            var startTask = new BatchStartTask("echo factory-test");
+            var startTaskInfo = ComputeBatchModelFactory.BatchStartTaskInfo();
+            var errors = new[] { ComputeBatchModelFactory.BatchNodeError() };
+            var endpointConfiguration = ComputeBatchModelFactory.BatchNodeEndpointConfiguration();
+            var nodeAgentInfo = ComputeBatchModelFactory.BatchNodeAgentInfo();
+            var virtualMachineInfo = ComputeBatchModelFactory.VirtualMachineInfo();
+            var publicIPAddress = IPAddress.Parse("198.51.100.1");
+            var publicIPv6Address = IPAddress.Parse("2001:db8::2");
+
+            BatchNode node = useLegacyOverload
+                ? ComputeBatchModelFactory.BatchNode(
+                    "node", uri, BatchNodeState.Idle, SchedulingState.Enabled, transitionTime,
+                    bootTime, allocationTime, ipAddress, ipv6Address, "affinity", "Standard_D2",
+                    7, 2, 3, 5, recentTasks, startTask, startTaskInfo, errors, true,
+                    endpointConfiguration, nodeAgentInfo, virtualMachineInfo)
+                : ComputeBatchModelFactory.BatchNode(
+                    "node", uri, BatchNodeState.Idle, SchedulingState.Enabled, transitionTime,
+                    bootTime, allocationTime, ipAddress, ipv6Address, "affinity", "Standard_D2",
+                    7, 2, 3, 5, recentTasks, startTask, startTaskInfo, errors, true,
+                    endpointConfiguration, nodeAgentInfo, virtualMachineInfo, publicIPAddress, publicIPv6Address);
+
+            Assert.AreEqual("node", node.Id);
+            Assert.AreEqual(uri, node.Uri);
+            Assert.AreEqual(BatchNodeState.Idle, node.State);
+            Assert.AreEqual(SchedulingState.Enabled, node.SchedulingState);
+            Assert.AreEqual(transitionTime, node.StateTransitionTime);
+            Assert.AreEqual(bootTime, node.LastBootTime);
+            Assert.AreEqual(allocationTime, node.AllocationTime);
+            Assert.AreEqual(ipAddress, node.IpAddress);
+            Assert.AreEqual(ipv6Address, node.Ipv6Address);
+            Assert.AreEqual("affinity", node.AffinityId);
+            Assert.AreEqual("Standard_D2", node.VmSize);
+            Assert.AreEqual(7, node.TotalTasksRun);
+            Assert.AreEqual(2, node.RunningTasksCount);
+            Assert.AreEqual(3, node.RunningTaskSlotsCount);
+            Assert.AreEqual(5, node.TotalTasksSucceeded);
+            CollectionAssert.AreEqual(recentTasks, node.RecentTasks);
+            Assert.AreSame(startTask, node.StartTask);
+            Assert.AreSame(startTaskInfo, node.StartTaskInfo);
+            CollectionAssert.AreEqual(errors, node.Errors);
+            Assert.IsTrue(node.IsDedicated);
+            Assert.AreSame(endpointConfiguration, node.EndpointConfiguration);
+            Assert.AreSame(nodeAgentInfo, node.NodeAgentInfo);
+            Assert.AreSame(virtualMachineInfo, node.VirtualMachineInfo);
+            Assert.AreEqual(useLegacyOverload ? null : publicIPAddress, node.PublicIPAddress);
+            Assert.AreEqual(useLegacyOverload ? null : publicIPv6Address, node.PublicIPv6Address);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void NodeAcceptsNullArguments(bool useLegacyOverload)
+        {
+            BatchNode node = useLegacyOverload
+                ? ComputeBatchModelFactory.BatchNode(
+                    null, null, default, null, default, default, default, null, null, null, null,
+                    0, null, null, null, null, null, null, null, null, null, null, null)
+                : ComputeBatchModelFactory.BatchNode(
+                    null, null, default, null, default, default, default, null, null, null, null,
+                    0, null, null, null, null, null, null, null, null, null, null, null, null, null);
+
+            Assert.IsEmpty(node.RecentTasks);
+            Assert.IsEmpty(node.Errors);
+            Assert.IsNull(node.StartTask);
+            Assert.IsNull(node.StartTaskInfo);
+            Assert.IsNull(node.EndpointConfiguration);
+            Assert.IsNull(node.NodeAgentInfo);
+            Assert.IsNull(node.VirtualMachineInfo);
+            Assert.IsNull(node.PublicIPAddress);
+            Assert.IsNull(node.PublicIPv6Address);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
         public void PoolUpdatePreservesAllArguments(bool useLegacyOverload)
         {
             var startTask = new BatchStartTask("echo factory-test");

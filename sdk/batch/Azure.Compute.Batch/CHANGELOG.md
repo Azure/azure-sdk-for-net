@@ -16,13 +16,14 @@
 
 - Preserved positional argument ordering in `ComputeBatchModelFactory.BatchNode`, `BatchPool`, `BatchPoolCreateOptions`, and `BatchPoolUpdateOptions` by appending new optional parameters and retaining the original binary-compatible overloads.
 - Fixed the legacy `ComputeBatchModelFactory.BatchPoolUpdateOptions` overload to preserve all supplied arguments, including the start task and pool configuration.
+- Fixed the legacy `ComputeBatchModelFactory.BatchNode` overload to preserve all supplied arguments, including node state, tasks, errors, and agent information.
 - Fixed registry server serialization to accept host names without requiring an absolute URI.
 - Fixed deserialization of `diskReadIOps` and `diskWriteIOps` to accept both JSON numbers and legacy string-encoded values.
 - Fixed shared-key authentication to include the content length when signing POST requests with an empty body.
 
 ### Other Changes
 
-- Retained the pool usage-metrics APIs, usage-statistics models, and `RetainedData` option members for compatibility with service version `2025-06-01`. These APIs are hidden from IntelliSense and are not supported by service version `2026-10-01`.
+- `2026-10-01` is now the default service version. The pool usage-metrics APIs, `BatchPoolStatistics.UsageStatistics`, and the `RetainedData` option members are hidden from IntelliSense and work only with `BatchClientOptions.ServiceVersion.V2025_06_01`; with the default version, `GetPoolUsageMetrics` and `GetPoolUsageMetricsAsync` throw `NotSupportedException`.
 
 ## 1.0.0 (2026-03-01)
 
