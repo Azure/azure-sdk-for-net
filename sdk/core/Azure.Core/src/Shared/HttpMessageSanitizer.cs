@@ -53,6 +53,12 @@ internal class HttpMessageSanitizer
 
     public string SanitizeUrl(string url)
     {
+        int indexOfFragment = url.IndexOf('#');
+        if (indexOfFragment != -1)
+        {
+            url = url.Substring(0, indexOfFragment);
+        }
+
         if (_logFullQueries)
         {
             return url;

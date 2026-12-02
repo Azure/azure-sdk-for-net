@@ -49,6 +49,35 @@ namespace Azure.Core.Tests
         }
 
         [Test]
+        public void LiteralFragmentsAreRemovedBeforeQuerySanitization()
+        {
+            var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
+            var uriBuilder = new RequestUriBuilder();
+            uriBuilder.Reset(new Uri("http://localhost/"));
+            uriBuilder.AppendPath("#access_token=secret", escape: false);
+
+            Assert.AreEqual("http://localhost/", sanitizer.SanitizeUrl(uriBuilder.ToString()));
+            Assert.AreEqual("http://localhost/#access_token=secret", uriBuilder.ToString());
+
+            uriBuilder.Reset(new Uri("http://localhost/"));
+            uriBuilder.Query = "?api-version=2020#access_token=secret";
+
+            Assert.AreEqual("http://localhost/?api-version=2020", sanitizer.SanitizeUrl(uriBuilder.ToString()));
+            Assert.AreEqual("http://localhost/?api-version=2020#access_token=secret", uriBuilder.ToString());
+        }
+
+        [Test]
+        public void LiteralFragmentsAreRemovedWhenLoggingAllQueryValues()
+        {
+            var sanitizer = new HttpMessageSanitizer(new[] { "*" }, Array.Empty<string>());
+            var uriBuilder = new RequestUriBuilder();
+            uriBuilder.Reset(new Uri("http://localhost/"));
+            uriBuilder.Query = "?api-version=2020#access_token=secret";
+
+            Assert.AreEqual("http://localhost/?api-version=2020", sanitizer.SanitizeUrl(uriBuilder.ToString()));
+        }
+
+        [Test]
         public void ApiVersionIsNotSanitizedByDefault()
         {
             HttpMessageSanitizer sanitizer = ClientDiagnostics.CreateMessageSanitizer(ClientOptions.Default.Diagnostics);
