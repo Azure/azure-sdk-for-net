@@ -1,6 +1,6 @@
 # Release History
 
-## 4.9.0 (Unreleased)
+## 4.9.0 (2026-12-02)
 
 ### Features Added
 
