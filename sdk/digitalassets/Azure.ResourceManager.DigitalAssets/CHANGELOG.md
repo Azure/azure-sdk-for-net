@@ -1,6 +1,6 @@
 # Release History
 
-## 1.0.0-beta.1 (Unreleased)
+## 1.0.0-beta.1 (2026-12-02)
 
 ### Features Added
 
@@ -8,9 +8,3 @@ This is the first preview release of the Microsoft Azure Digital Assets manageme
 
 - Added `ZkpRollupResource` and `ZkpRollupCollection` to manage ZKP rollups.
 - Added `ZkpRollupPartitionResource` and `ZkpRollupPartitionCollection` to manage rollup partitions.
-
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
