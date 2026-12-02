@@ -434,6 +434,8 @@ tools:
     toolsets: [context, repos, pull_requests, issues]
   bash: true
 timeout-minutes: 25
+# Re-reviews read every changed file, so the gh-aw default of 5,000 credits a day ran out on busy days.
+max-daily-ai-credits: 10000
 concurrency:
   # Every push fires both events; keying by event keeps the skipped twin from queuing behind the real run.
   group: pr-re-review-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
