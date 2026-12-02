@@ -25,8 +25,6 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
         private HealthcareApisWorkspaces _healthcareApisWorkspacesRestClient;
         private ClientDiagnostics _servicesClientDiagnostics;
         private Services _servicesRestClient;
-        private ClientDiagnostics _operationResultsClientDiagnostics;
-        private OperationResults _operationResultsRestClient;
 
         /// <summary> Initializes a new instance of MockableHealthcareApisSubscriptionResource for mocking. </summary>
         protected MockableHealthcareApisSubscriptionResource()
@@ -53,10 +51,6 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
             Endpoint,
             "2025-04-01-preview",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion0) ? apiVersion0 : null);
-
-        private ClientDiagnostics OperationResultsClientDiagnostics => _operationResultsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.HealthcareApis.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
-
-        private OperationResults OperationResultsRestClient => _operationResultsRestClient ??= new OperationResults(OperationResultsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-04-01-preview");
 
         /// <summary>
         /// Lists all the available workspaces under the specified subscription.
@@ -253,108 +247,6 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
                 HttpMessage message = ServicesRestClient.CreateCheckHealthcareApisNameAvailabilityRequest(Id.SubscriptionId, HealthcareApisNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<HealthcareApisNameAvailabilityResult> response = Response.FromValue(HealthcareApisNameAvailabilityResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Get the operation result for a long running operation.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.HealthcareApis/locations/{locationName}/operationresults/{operationResultId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationResultsOperationGroup_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-04-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="locationName"> The location of the operation. </param>
-        /// <param name="operationResultId"> The ID of the operation result to get. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="locationName"/> or <paramref name="operationResultId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="locationName"/> or <paramref name="operationResultId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<OperationResultsDescription>> GetAsync(string locationName, string operationResultId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(locationName, nameof(locationName));
-            Argument.AssertNotNullOrEmpty(operationResultId, nameof(operationResultId));
-
-            using DiagnosticScope scope = OperationResultsClientDiagnostics.CreateScope("MockableHealthcareApisSubscriptionResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationResultsRestClient.CreateGetRequest(Id.SubscriptionId, locationName, operationResultId, context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OperationResultsDescription> response = Response.FromValue(OperationResultsDescription.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Get the operation result for a long running operation.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.HealthcareApis/locations/{locationName}/operationresults/{operationResultId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationResultsOperationGroup_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-04-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="locationName"> The location of the operation. </param>
-        /// <param name="operationResultId"> The ID of the operation result to get. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="locationName"/> or <paramref name="operationResultId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="locationName"/> or <paramref name="operationResultId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<OperationResultsDescription> Get(string locationName, string operationResultId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(locationName, nameof(locationName));
-            Argument.AssertNotNullOrEmpty(operationResultId, nameof(operationResultId));
-
-            using DiagnosticScope scope = OperationResultsClientDiagnostics.CreateScope("MockableHealthcareApisSubscriptionResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationResultsRestClient.CreateGetRequest(Id.SubscriptionId, locationName, operationResultId, context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<OperationResultsDescription> response = Response.FromValue(OperationResultsDescription.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

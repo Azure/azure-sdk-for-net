@@ -7,13 +7,11 @@
 
 using System;
 using System.Threading;
-using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.OperationalInsights;
-using Azure.ResourceManager.OperationalInsights.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.OperationalInsights.Mocking
@@ -27,8 +25,6 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
         private Workspaces _workspacesRestClient;
         private ClientDiagnostics _queryPacksClientDiagnostics;
         private QueryPacks _queryPacksRestClient;
-        private ClientDiagnostics _operationStatusesClientDiagnostics;
-        private OperationStatuses _operationStatusesRestClient;
         private ClientDiagnostics _deletedWorkspacesClientDiagnostics;
         private DeletedWorkspaces _deletedWorkspacesRestClient;
 
@@ -67,10 +63,6 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             Endpoint,
             "2026-03-01",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion0) ? apiVersion0 : null);
-
-        private ClientDiagnostics OperationStatusesClientDiagnostics => _operationStatusesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OperationalInsights.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
-
-        private OperationStatuses OperationStatusesRestClient => _operationStatusesRestClient ??= new OperationStatuses(OperationStatusesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01");
 
         private ClientDiagnostics DeletedWorkspacesClientDiagnostics => _deletedWorkspacesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OperationalInsights.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -242,106 +234,6 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
                 CancellationToken = cancellationToken
             };
             return new PageableWrapper<LogAnalyticsQueryPackData, LogAnalyticsQueryPackResource>(new LogAnalyticsQueryPackData0CollectionResultOfT(QueryPacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetLogAnalyticsQueryPacks"), data => new LogAnalyticsQueryPackResource(Client, data));
-        }
-
-        /// <summary>
-        /// Get the status of a long running azure asynchronous operation.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.OperationalInsights/locations/{location}/operationStatuses/{asyncOperationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationStatusesOperationGroup_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="asyncOperationId"> The operation Id. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="asyncOperationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="asyncOperationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<OperationalInsightsOperationStatus>> GetAsync(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(asyncOperationId, nameof(asyncOperationId));
-
-            using DiagnosticScope scope = OperationStatusesClientDiagnostics.CreateScope("MockableOperationalInsightsSubscriptionResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationStatusesRestClient.CreateGetRequest(location, asyncOperationId, Guid.Parse(Id.SubscriptionId), context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OperationalInsightsOperationStatus> response = Response.FromValue(OperationalInsightsOperationStatus.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Get the status of a long running azure asynchronous operation.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.OperationalInsights/locations/{location}/operationStatuses/{asyncOperationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationStatusesOperationGroup_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="asyncOperationId"> The operation Id. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="asyncOperationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="asyncOperationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<OperationalInsightsOperationStatus> Get(AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(asyncOperationId, nameof(asyncOperationId));
-
-            using DiagnosticScope scope = OperationStatusesClientDiagnostics.CreateScope("MockableOperationalInsightsSubscriptionResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationStatusesRestClient.CreateGetRequest(location, asyncOperationId, Guid.Parse(Id.SubscriptionId), context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<OperationalInsightsOperationStatus> response = Response.FromValue(OperationalInsightsOperationStatus.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
         }
 
         /// <summary>

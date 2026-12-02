@@ -25,10 +25,6 @@ namespace Azure.ResourceManager.Kusto.Mocking
         private Clusters _clustersRestClient;
         private ClientDiagnostics _skusClientDiagnostics;
         private Skus _skusRestClient;
-        private ClientDiagnostics _operationsResultsClientDiagnostics;
-        private OperationsResults _operationsResultsRestClient;
-        private ClientDiagnostics _operationsResultsLocationClientDiagnostics;
-        private OperationsResultsLocation _operationsResultsLocationRestClient;
 
         /// <summary> Initializes a new instance of MockableKustoSubscriptionResource for mocking. </summary>
         protected MockableKustoSubscriptionResource()
@@ -55,14 +51,6 @@ namespace Azure.ResourceManager.Kusto.Mocking
         private ClientDiagnostics SkusClientDiagnostics => _skusClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Kusto.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
         private Skus SkusRestClient => _skusRestClient ??= new Skus(SkusClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-02-14");
-
-        private ClientDiagnostics OperationsResultsClientDiagnostics => _operationsResultsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Kusto.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
-
-        private OperationsResults OperationsResultsRestClient => _operationsResultsRestClient ??= new OperationsResults(OperationsResultsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-02-14");
-
-        private ClientDiagnostics OperationsResultsLocationClientDiagnostics => _operationsResultsLocationClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Kusto.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
-
-        private OperationsResultsLocation OperationsResultsLocationRestClient => _operationsResultsLocationRestClient ??= new OperationsResultsLocation(OperationsResultsLocationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-02-14");
 
         /// <summary>
         /// Lists all Kusto clusters within a subscription.
@@ -330,180 +318,6 @@ namespace Azure.ResourceManager.Kusto.Mocking
                 CancellationToken = cancellationToken
             };
             return new KustoSkuDescription0CollectionResultOfT(SkusRestClient, Id.SubscriptionId, location, context, "MockableKustoSubscriptionResource.GetSkus");
-        }
-
-        /// <summary>
-        /// Returns operation results.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Kusto/locations/{location}/operationResults/{operationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationsResultsOperationGroup_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-02-14. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="operationId"> The ID of an ongoing async operation. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<Response<OperationResult>> GetAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
-        {
-            using DiagnosticScope scope = OperationsResultsClientDiagnostics.CreateScope("MockableKustoSubscriptionResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationsResultsRestClient.CreateGetRequest(Id.SubscriptionId, location, operationId, context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OperationResult> response = Response.FromValue(OperationResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Returns operation results.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Kusto/locations/{location}/operationResults/{operationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationsResultsOperationGroup_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-02-14. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="operationId"> The ID of an ongoing async operation. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual Response<OperationResult> Get(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
-        {
-            using DiagnosticScope scope = OperationsResultsClientDiagnostics.CreateScope("MockableKustoSubscriptionResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationsResultsRestClient.CreateGetRequest(Id.SubscriptionId, location, operationId, context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<OperationResult> response = Response.FromValue(OperationResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Returns operation results.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Kusto/locations/{location}/operationResults/{operationId}?operationResultResponseType=Location. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationsResultsOperationGroup_GetLocation. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-02-14. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="operationId"> The ID of an ongoing async operation. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<Response> GetOperationResultLocationAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
-        {
-            using DiagnosticScope scope = OperationsResultsLocationClientDiagnostics.CreateScope("MockableKustoSubscriptionResource.GetOperationResultLocation");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationsResultsLocationRestClient.CreateGetOperationResultLocationRequest(Id.SubscriptionId, location, operationId, context);
-                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Returns operation results.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Kusto/locations/{location}/operationResults/{operationId}?operationResultResponseType=Location. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationsResultsOperationGroup_GetLocation. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-02-14. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="operationId"> The ID of an ongoing async operation. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual Response GetOperationResultLocation(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
-        {
-            using DiagnosticScope scope = OperationsResultsLocationClientDiagnostics.CreateScope("MockableKustoSubscriptionResource.GetOperationResultLocation");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationsResultsLocationRestClient.CreateGetOperationResultLocationRequest(Id.SubscriptionId, location, operationId, context);
-                Response response = Pipeline.ProcessMessage(message, context);
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
         }
     }
 }
