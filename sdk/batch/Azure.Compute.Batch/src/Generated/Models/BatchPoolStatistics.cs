@@ -32,13 +32,15 @@ namespace Azure.Compute.Batch
         /// <param name="startTime"> The start time of the time range covered by the statistics. </param>
         /// <param name="lastUpdateTime"> The time at which the statistics were last updated. All statistics are limited to the range between startTime and lastUpdateTime. </param>
         /// <param name="resourceStatistics"> Statistics related to resource consumption by Compute Nodes in the Pool. </param>
+        /// <param name="usageStatistics"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BatchPoolStatistics(Uri uri, DateTimeOffset startTime, DateTimeOffset lastUpdateTime, BatchPoolResourceStatistics resourceStatistics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BatchPoolStatistics(Uri uri, DateTimeOffset startTime, DateTimeOffset lastUpdateTime, BatchPoolResourceStatistics resourceStatistics, BatchPoolUsageStatistics usageStatistics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Uri = uri;
             StartTime = startTime;
             LastUpdateTime = lastUpdateTime;
             ResourceStatistics = resourceStatistics;
+            UsageStatistics = usageStatistics;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 

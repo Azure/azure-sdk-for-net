@@ -107,8 +107,8 @@ namespace Azure.Compute.Batch.Tests.Integration
             }
             if (feature == "hardware-profile")
             {
-                Assert.AreEqual(2, pool.VirtualMachineConfiguration.HardwareProfile.VmSizeProperties.VCPUsAvailable);
-                Assert.AreEqual(1, pool.VirtualMachineConfiguration.HardwareProfile.VmSizeProperties.VCPUsPerCore);
+                Assert.AreEqual(2, pool.VirtualMachineConfiguration.HardwareProfile.VmSizeProperties.VCpusAvailable);
+                Assert.AreEqual(1, pool.VirtualMachineConfiguration.HardwareProfile.VmSizeProperties.VCpusPerCore);
             }
         }
     }

@@ -4,6 +4,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.IO;
+using System.Net;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Azure.Compute.Batch.Tests.Infrastructure;
@@ -37,7 +38,7 @@ namespace Azure.Compute.Batch.Tests.UnitTests
             Assert.AreEqual(VirtualMachineSkuAllocationStrategy.Prioritized, restored.VmSkuProfile.AllocationStrategy);
             Assert.AreEqual(ZonePlacementPolicyType.Auto, restored.VirtualMachineConfiguration.Placement.ZonePlacementPolicy);
             Assert.AreEqual(75, restored.VirtualMachineConfiguration.ResiliencyPolicy.ZoneAllocationPolicy.MaxInstancePercentPerZonePolicy.Value);
-            Assert.AreEqual(1, restored.VirtualMachineConfiguration.HardwareProfile.VmSizeProperties.VCPUsPerCore);
+            Assert.AreEqual(1, restored.VirtualMachineConfiguration.HardwareProfile.VmSizeProperties.VCpusPerCore);
         }
 
         [Test]
@@ -50,7 +51,7 @@ namespace Azure.Compute.Batch.Tests.UnitTests
             Assert.AreEqual(2, pool.VmSkuProfile.VmSizes.Count);
             Assert.AreEqual(ZonePlacementPolicyType.Auto, pool.VirtualMachineConfiguration.Placement.ZonePlacementPolicy);
             Assert.AreEqual(2, pool.VirtualMachineConfiguration.ResiliencyPolicy.ZoneAllocationPolicy.MaxZoneCount);
-            Assert.AreEqual(2, pool.VirtualMachineConfiguration.HardwareProfile.VmSizeProperties.VCPUsAvailable);
+            Assert.AreEqual(2, pool.VirtualMachineConfiguration.HardwareProfile.VmSizeProperties.VCpusAvailable);
         }
 
         [Test]
@@ -58,8 +59,8 @@ namespace Azure.Compute.Batch.Tests.UnitTests
         {
             BatchNode node = ModelReaderWriter.Read<BatchNode>(BinaryData.FromString(
                 """{"id":"node","publicIPAddress":"192.0.2.1","publicIPv6Address":"2001:0db8::1"}"""));
-            Assert.AreEqual("192.0.2.1", node.PublicIPAddress);
-            Assert.AreEqual("2001:0db8::1", node.PublicIPv6Address);
+            Assert.AreEqual(IPAddress.Parse("192.0.2.1"), node.PublicIPAddress);
+            Assert.AreEqual(IPAddress.Parse("2001:0db8::1"), node.PublicIPv6Address);
         }
 
         [Test]
@@ -134,7 +135,7 @@ namespace Azure.Compute.Batch.Tests.UnitTests
         [Test]
         public void UnspecifiedPolicySettingsStayOmitted()
         {
-            using JsonDocument hardware = JsonDocument.Parse(ModelReaderWriter.Write(new VMSizeProperties(), new ModelReaderWriterOptions("W")));
+            using JsonDocument hardware = JsonDocument.Parse(ModelReaderWriter.Write(new VirtualMachineSizeProperties(), new ModelReaderWriterOptions("W")));
             Assert.IsFalse(hardware.RootElement.TryGetProperty("vCPUsAvailable", out _));
             Assert.IsFalse(hardware.RootElement.TryGetProperty("vCPUsPerCore", out _));
             using JsonDocument zones = JsonDocument.Parse(ModelReaderWriter.Write(new ZoneAllocationPolicy(), new ModelReaderWriterOptions("W")));

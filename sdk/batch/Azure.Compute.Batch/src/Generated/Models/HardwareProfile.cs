@@ -24,13 +24,13 @@ namespace Azure.Compute.Batch
         /// <summary> Initializes a new instance of <see cref="HardwareProfile"/>. </summary>
         /// <param name="vmSizeProperties"> Specifies the properties for customizing the size of the virtual machine. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HardwareProfile(VMSizeProperties vmSizeProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HardwareProfile(VirtualMachineSizeProperties vmSizeProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VmSizeProperties = vmSizeProperties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies the properties for customizing the size of the virtual machine. </summary>
-        public VMSizeProperties VmSizeProperties { get; set; }
+        public VirtualMachineSizeProperties VmSizeProperties { get; set; }
     }
 }

@@ -12,13 +12,35 @@ using Microsoft.TypeSpec.Generator.Customizations;
 namespace Azure.Compute.Batch
 {
     [CodeGenType("BatchModelFactory")]
-    [CodeGenSuppress("BatchNode", typeof(string), typeof(Uri), typeof(BatchNodeState), typeof(SchedulingState?), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(IPAddress), typeof(IPAddress), typeof(string), typeof(string), typeof(string), typeof(string), typeof(int), typeof(int?), typeof(int?), typeof(int?), typeof(IEnumerable<BatchTaskInfo>), typeof(BatchStartTask), typeof(BatchStartTaskInfo), typeof(IEnumerable<BatchNodeError>), typeof(bool?), typeof(BatchNodeEndpointConfiguration), typeof(BatchNodeAgentInfo), typeof(VirtualMachineInfo))]
+    [CodeGenSuppress("ContainerRegistryReference", typeof(string), typeof(string), typeof(string), typeof(BatchNodeIdentityReference))]
+    [CodeGenSuppress("BatchPoolStatistics", typeof(Uri), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(BatchPoolResourceStatistics), typeof(BatchPoolUsageStatistics))]
+    [CodeGenSuppress("BatchNode", typeof(string), typeof(Uri), typeof(BatchNodeState), typeof(SchedulingState?), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(IPAddress), typeof(IPAddress), typeof(IPAddress), typeof(IPAddress), typeof(string), typeof(string), typeof(int), typeof(int?), typeof(int?), typeof(int?), typeof(IEnumerable<BatchTaskInfo>), typeof(BatchStartTask), typeof(BatchStartTaskInfo), typeof(IEnumerable<BatchNodeError>), typeof(bool?), typeof(BatchNodeEndpointConfiguration), typeof(BatchNodeAgentInfo), typeof(VirtualMachineInfo))]
     [CodeGenSuppress("BatchPoolCreateOptions", typeof(string), typeof(string), typeof(string), typeof(VirtualMachineConfiguration), typeof(VirtualMachineSkuProfile), typeof(TimeSpan?), typeof(int?), typeof(int?), typeof(bool?), typeof(string), typeof(TimeSpan?), typeof(bool?), typeof(NetworkConfiguration), typeof(BatchStartTask), typeof(IEnumerable<BatchApplicationPackageReference>), typeof(int?), typeof(BatchTaskSchedulingPolicy), typeof(IEnumerable<UserAccount>), typeof(IEnumerable<BatchMetadataItem>), typeof(IEnumerable<MountConfiguration>), typeof(UpgradePolicy))]
     [CodeGenSuppress("BatchPool", typeof(string), typeof(string), typeof(Uri), typeof(ETag), typeof(DateTimeOffset), typeof(DateTimeOffset), typeof(BatchPoolState), typeof(DateTimeOffset), typeof(AllocationState?), typeof(DateTimeOffset?), typeof(string), typeof(VirtualMachineConfiguration), typeof(VirtualMachineSkuProfile), typeof(TimeSpan?), typeof(IEnumerable<ResizeError>), typeof(int), typeof(int), typeof(int?), typeof(int?), typeof(bool?), typeof(string), typeof(TimeSpan?), typeof(AutoScaleRun), typeof(bool?), typeof(NetworkConfiguration), typeof(BatchStartTask), typeof(IEnumerable<BatchApplicationPackageReference>), typeof(int?), typeof(BatchTaskSchedulingPolicy), typeof(IEnumerable<UserAccount>), typeof(IEnumerable<BatchMetadataItem>), typeof(BatchPoolStatistics), typeof(IEnumerable<MountConfiguration>), typeof(BatchPoolIdentity), typeof(UpgradePolicy))]
     [CodeGenSuppress("BatchPoolUpdateOptions", typeof(string), typeof(string), typeof(bool?), typeof(BatchStartTask), typeof(IEnumerable<BatchApplicationPackageReference>), typeof(IEnumerable<BatchMetadataItem>), typeof(VirtualMachineConfiguration), typeof(VirtualMachineSkuProfile), typeof(int?), typeof(BatchTaskSchedulingPolicy), typeof(NetworkConfiguration), typeof(IEnumerable<UserAccount>), typeof(IEnumerable<MountConfiguration>), typeof(UpgradePolicy))]
     [CodeGenSuppress("BatchPoolUpdateOptions", typeof(string), typeof(string), typeof(bool?), typeof(BatchStartTask), typeof(IEnumerable<BatchApplicationPackageReference>), typeof(IEnumerable<BatchMetadataItem>), typeof(VirtualMachineConfiguration), typeof(int?), typeof(BatchTaskSchedulingPolicy), typeof(NetworkConfiguration), typeof(IEnumerable<UserAccount>), typeof(IEnumerable<MountConfiguration>), typeof(UpgradePolicy))]
     public partial class ComputeBatchModelFactory
     {
+        /// <summary> Initializes a new instance of <see cref="Azure.Compute.Batch.ContainerRegistryReference"/> for mocking. </summary>
+        /// <param name="username"> The user name to log into the registry server. </param>
+        /// <param name="password"> The password to log into the registry server. </param>
+        /// <param name="registryServerUri"> The registry URL. </param>
+        /// <param name="identityReference"> The reference to the user assigned identity to use to access an Azure Container Registry. </param>
+        /// <returns> A new <see cref="Azure.Compute.Batch.ContainerRegistryReference"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ContainerRegistryReference ContainerRegistryReference(string username, string password, Uri registryServerUri, BatchNodeIdentityReference identityReference)
+            => ContainerRegistryReference(username, password, registryServerUri, identityReference, registryServer: null);
+
+        /// <summary> Initializes a registry reference for mocking. </summary>
+        /// <param name="username"> The registry user name. </param>
+        /// <param name="password"> The registry password. </param>
+        /// <param name="registryServerUri"> The registry server as a legacy URI. </param>
+        /// <param name="identityReference"> The identity used to access the registry. </param>
+        /// <param name="registryServer"> The registry host name or server address. </param>
+        /// <returns> A registry reference. </returns>
+        public static ContainerRegistryReference ContainerRegistryReference(string username = default, string password = default, Uri registryServerUri = default, BatchNodeIdentityReference identityReference = default, string registryServer = default)
+            => new ContainerRegistryReference(username, password, registryServer ?? registryServerUri?.OriginalString, identityReference, additionalBinaryDataProperties: null);
+
         /// <summary> Initializes a new instance of <see cref="Azure.Compute.Batch.BatchFileProperties"/> for mocking. </summary>
         /// <param name="isDirectory"> Whether the object represents a directory. </param>
         /// <param name="mode"> The file mode attribute in octal format. </param>
@@ -256,7 +278,7 @@ namespace Azure.Compute.Batch
         /// <param name="nodeAgentInfo"> Information about the Compute Node agent version and the time the Compute Node upgraded to a new version. </param>
         /// <param name="virtualMachineInfo"> Info about the current state of the virtual machine. </param>
         /// <returns> A new <see cref="Batch.BatchNode"/> instance for mocking. </returns>
-        public static BatchNode BatchNode(string id = default, Uri uri = default, BatchNodeState state = default, SchedulingState? schedulingState = default, DateTimeOffset stateTransitionTime = default, DateTimeOffset lastBootTime = default, DateTimeOffset allocationTime = default, IPAddress ipAddress = default, IPAddress ipv6Address = default, string affinityId = default, string vmSize = default, int totalTasksRun = default, int? runningTasksCount = default, int? runningTaskSlotsCount = default, int? totalTasksSucceeded = default, IEnumerable<BatchTaskInfo> recentTasks = default, BatchStartTask startTask = default, BatchStartTaskInfo startTaskInfo = default, IEnumerable<BatchNodeError> errors = default, bool? isDedicated = default, BatchNodeEndpointConfiguration endpointConfiguration = default, BatchNodeAgentInfo nodeAgentInfo = default, VirtualMachineInfo virtualMachineInfo = default, string publicIPAddress = default, string publicIPv6Address = default)
+        public static BatchNode BatchNode(string id = default, Uri uri = default, BatchNodeState state = default, SchedulingState? schedulingState = default, DateTimeOffset stateTransitionTime = default, DateTimeOffset lastBootTime = default, DateTimeOffset allocationTime = default, IPAddress ipAddress = default, IPAddress ipv6Address = default, string affinityId = default, string vmSize = default, int totalTasksRun = default, int? runningTasksCount = default, int? runningTaskSlotsCount = default, int? totalTasksSucceeded = default, IEnumerable<BatchTaskInfo> recentTasks = default, BatchStartTask startTask = default, BatchStartTaskInfo startTaskInfo = default, IEnumerable<BatchNodeError> errors = default, bool? isDedicated = default, BatchNodeEndpointConfiguration endpointConfiguration = default, BatchNodeAgentInfo nodeAgentInfo = default, VirtualMachineInfo virtualMachineInfo = default, IPAddress publicIPAddress = default, IPAddress publicIPv6Address = default)
         {
             recentTasks ??= new ChangeTrackingList<BatchTaskInfo>();
             errors ??= new ChangeTrackingList<BatchNodeError>();

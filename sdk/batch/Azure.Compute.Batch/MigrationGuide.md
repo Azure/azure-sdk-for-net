@@ -667,8 +667,11 @@ foreach (PoolUsageMetrics int in batchClient.PoolOperations.ListPoolUsageMetrics
 ```
 
 Pool usage metrics are no longer supported by service API version `2026-10-01`.
-`Azure.Compute.Batch` version `2.0.0` removes the pool usage-metrics methods and models;
-there is no equivalent method in this version of the SDK.
+`Azure.Compute.Batch` version `1.1.0` retains `GetPoolUsageMetrics` and
+`GetPoolUsageMetricsAsync` for compatibility. Construct the client with
+`BatchClientOptions.ServiceVersion.V2025_06_01` to use them; calling them with the
+default service version throws `NotSupportedException`. The legacy APIs are hidden
+from IntelliSense.
 
 #### Get Supported Images
 

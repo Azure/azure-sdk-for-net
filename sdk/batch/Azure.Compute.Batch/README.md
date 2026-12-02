@@ -440,7 +440,11 @@ foreach (BatchPoolNodeCounts item in batchClient.GetPoolNodeCounts())
 #### List PoolUsageMetrics
 
 Pool usage metrics are no longer supported by service API version `2026-10-01`.
-`Azure.Compute.Batch` version `2.0.0` removes the pool usage-metrics methods and models.
+`Azure.Compute.Batch` version `1.1.0` retains the usage-metrics APIs for compatibility.
+Construct the client with `BatchClientOptions.ServiceVersion.V2025_06_01` to use
+`GetPoolUsageMetrics` or `GetPoolUsageMetricsAsync`. These methods and the legacy
+usage-statistics models are hidden from IntelliSense. Calling the usage-metrics
+methods with the default service version throws `NotSupportedException`.
 
 #### Get Supported Images
 

@@ -1,6 +1,6 @@
 # Release History
 
-## 2.0.0 (Unreleased)
+## 1.1.0 (2026-12-02)
 
 ### Features Added
 
@@ -9,24 +9,20 @@
 - Added hardware customization, zone placement, and resiliency settings to `VirtualMachineConfiguration`.
 - Exposed the new placement policy model as `ZonePlacement`.
 - Added `BatchNode.PublicIPAddress` and `BatchNode.PublicIPv6Address`.
-
-### Breaking Changes
-
-- Changed `ContainerRegistryReference.RegistryServerUri` from `Uri` to `string` and `InboundEndpoint.PublicIpAddress` from `IPAddress` to `string` to match service API version `2026-10-01`. The corresponding model-factory parameters now accept strings.
-- Removed `RetainedData` from `BatchNodeDeallocateOption`, `BatchNodeDeallocationOption`, `BatchNodeRebootKind`, and `BatchNodeReimageOption` because the service no longer supports it. Use `TaskCompletion` and upload task data to Azure Storage instead.
-- Removed `BatchClient.GetPoolUsageMetrics` and `GetPoolUsageMetricsAsync`, including their typed and protocol overloads, and the `BatchPoolUsageMetrics` model and model-factory method, following their removal from the service API.
-- Removed `BatchPoolStatistics.UsageStatistics`, the `BatchPoolUsageStatistics` model, and the associated model-factory APIs, following their removal from the service API.
-- Disk I/O statistics now use JSON numbers instead of strings. Previously persisted models containing string-encoded `diskReadIOps` or `diskWriteIOps` values must be converted to numeric values before deserialization.
+- Added `ContainerRegistryReference.RegistryServer` for registry host names while retaining the legacy `RegistryServerUri` property.
+- Added `BatchClientOptions.Audience` to support Microsoft Entra authentication in Azure Government, Azure China, and custom clouds while retaining Azure Public Cloud as the default.
 
 ### Bugs Fixed
 
 - Preserved positional argument ordering in `ComputeBatchModelFactory.BatchNode`, `BatchPool`, `BatchPoolCreateOptions`, and `BatchPoolUpdateOptions` by appending new optional parameters and retaining the original binary-compatible overloads.
 - Fixed the legacy `ComputeBatchModelFactory.BatchPoolUpdateOptions` overload to preserve all supplied arguments, including the start task and pool configuration.
-- Added `BatchClientOptions.Audience` to support Microsoft Entra authentication in Azure Government, Azure China, and custom clouds while retaining Azure Public Cloud as the default.
-- Fixed deserialization of numeric `diskReadIOps` and `diskWriteIOps` values returned by the service.
+- Fixed registry server serialization to accept host names without requiring an absolute URI.
+- Fixed deserialization of `diskReadIOps` and `diskWriteIOps` to accept both JSON numbers and legacy string-encoded values.
 - Fixed shared-key authentication to include the content length when signing POST requests with an empty body.
 
 ### Other Changes
+
+- Retained the pool usage-metrics APIs, usage-statistics models, and `RetainedData` option members for compatibility with service version `2025-06-01`. These APIs are hidden from IntelliSense and are not supported by service version `2026-10-01`.
 
 ## 1.0.0 (2026-03-01)
 

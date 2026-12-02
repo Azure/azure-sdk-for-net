@@ -89,6 +89,11 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("resourceStats"u8);
                 writer.WriteObjectValue(ResourceStatistics, options);
             }
+            if (Optional.IsDefined(UsageStatistics))
+            {
+                writer.WritePropertyName("usageStats"u8);
+                writer.WriteObjectValue(UsageStatistics, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -135,6 +140,7 @@ namespace Azure.Compute.Batch
             DateTimeOffset startTime = default;
             DateTimeOffset lastUpdateTime = default;
             BatchPoolResourceStatistics resourceStatistics = default;
+            BatchPoolUsageStatistics usageStatistics = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -162,12 +168,27 @@ namespace Azure.Compute.Batch
                     resourceStatistics = BatchPoolResourceStatistics.DeserializeBatchPoolResourceStatistics(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("usageStats"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    usageStatistics = BatchPoolUsageStatistics.DeserializeBatchPoolUsageStatistics(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BatchPoolStatistics(uri, startTime, lastUpdateTime, resourceStatistics, additionalBinaryDataProperties);
+            return new BatchPoolStatistics(
+                uri,
+                startTime,
+                lastUpdateTime,
+                resourceStatistics,
+                usageStatistics,
+                additionalBinaryDataProperties);
         }
     }
 }

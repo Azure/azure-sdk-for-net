@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ComponentModel;
 using System.Reflection;
 using NUnit.Framework;
 
@@ -13,12 +14,15 @@ namespace Azure.Compute.Batch.Tests.UnitTests
         [TestCase(typeof(BatchNodeDeallocationOption))]
         [TestCase(typeof(BatchNodeRebootKind))]
         [TestCase(typeof(BatchNodeReimageOption))]
-        public void RetainedDataIsNotExposed(Type optionType)
+        public void RetainedDataIsPreservedButHidden(Type optionType)
         {
-            Assert.IsNull(optionType.GetProperty("RetainedData", BindingFlags.Public | BindingFlags.Static));
+            PropertyInfo retainedData = optionType.GetProperty("RetainedData", BindingFlags.Public | BindingFlags.Static);
+            Assert.IsNotNull(retainedData);
+            Assert.AreEqual("retaineddata", retainedData.GetValue(null).ToString());
+            Assert.AreEqual(EditorBrowsableState.Never, retainedData.GetCustomAttribute<EditorBrowsableAttribute>().State);
             Assert.IsNull(optionType.GetField("RetainedDataValue", BindingFlags.NonPublic | BindingFlags.Static));
             CollectionAssert.AreEquivalent(
-                new[] { "requeue", "terminate", "taskcompletion" },
+                new[] { "requeue", "terminate", "taskcompletion", "retaineddata" },
                 Array.ConvertAll(
                     optionType.GetProperties(BindingFlags.Public | BindingFlags.Static),
                     property => property.GetValue(null).ToString()));

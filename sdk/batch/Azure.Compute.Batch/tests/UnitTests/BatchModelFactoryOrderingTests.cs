@@ -3,6 +3,7 @@
 
 using System;
 using System.Linq;
+using System.Net;
 using System.Reflection;
 using NUnit.Framework;
 
@@ -47,9 +48,9 @@ namespace Azure.Compute.Batch.Tests.UnitTests
             Assert.AreSame(profile, ComputeBatchModelFactory.BatchPoolCreateOptions(vmSkuProfile: profile).VmSkuProfile);
             Assert.AreSame(profile, ComputeBatchModelFactory.BatchPool(vmSkuProfile: profile).VmSkuProfile);
             Assert.AreSame(profile, ComputeBatchModelFactory.BatchPoolUpdateOptions(vmSkuProfile: profile).VmSkuProfile);
-            BatchNode node = ComputeBatchModelFactory.BatchNode(publicIPAddress: "192.0.2.1", publicIPv6Address: "2001:db8::1");
-            Assert.AreEqual("192.0.2.1", node.PublicIPAddress);
-            Assert.AreEqual("2001:db8::1", node.PublicIPv6Address);
+            BatchNode node = ComputeBatchModelFactory.BatchNode(publicIPAddress: IPAddress.Parse("192.0.2.1"), publicIPv6Address: IPAddress.Parse("2001:db8::1"));
+            Assert.AreEqual(IPAddress.Parse("192.0.2.1"), node.PublicIPAddress);
+            Assert.AreEqual(IPAddress.Parse("2001:db8::1"), node.PublicIPv6Address);
         }
 
         [TestCase(false)]

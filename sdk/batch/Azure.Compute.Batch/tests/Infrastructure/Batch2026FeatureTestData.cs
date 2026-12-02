@@ -44,7 +44,7 @@ namespace Azure.Compute.Batch.Tests.Infrastructure
 
         public static HardwareProfile Hardware() => new HardwareProfile
         {
-            VmSizeProperties = new VMSizeProperties { VCPUsAvailable = 2, VCPUsPerCore = 1 }
+            VmSizeProperties = new VirtualMachineSizeProperties { VCpusAvailable = 2, VCpusPerCore = 1 }
         };
     }
 }

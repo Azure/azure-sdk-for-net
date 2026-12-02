@@ -8,6 +8,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Net;
 using System.Text.Json;
 
 namespace Azure.Compute.Batch
@@ -83,7 +84,7 @@ namespace Azure.Compute.Batch
             writer.WritePropertyName("protocol"u8);
             writer.WriteStringValue(Protocol.ToString());
             writer.WritePropertyName("publicIPAddress"u8);
-            writer.WriteStringValue(PublicIpAddress);
+            writer.WriteStringValue(PublicIpAddress.ToString());
             writer.WritePropertyName("publicFQDN"u8);
             writer.WriteStringValue(PublicFqdn);
             writer.WritePropertyName("frontendPort"u8);
@@ -134,7 +135,7 @@ namespace Azure.Compute.Batch
             }
             string name = default;
             InboundEndpointProtocol protocol = default;
-            string publicIpAddress = default;
+            IPAddress publicIpAddress = default;
             string publicFqdn = default;
             int frontendPort = default;
             int backendPort = default;
@@ -153,7 +154,7 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("publicIPAddress"u8))
                 {
-                    publicIpAddress = prop.Value.GetString();
+                    publicIpAddress = IPAddress.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("publicFQDN"u8))

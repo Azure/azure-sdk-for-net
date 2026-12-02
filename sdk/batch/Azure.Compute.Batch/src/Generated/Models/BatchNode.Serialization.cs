@@ -130,12 +130,12 @@ namespace Azure.Compute.Batch
             if (options.Format != "W" && Optional.IsDefined(PublicIPAddress))
             {
                 writer.WritePropertyName("publicIPAddress"u8);
-                writer.WriteStringValue(PublicIPAddress);
+                writer.WriteStringValue(PublicIPAddress.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(PublicIPv6Address))
             {
                 writer.WritePropertyName("publicIPv6Address"u8);
-                writer.WriteStringValue(PublicIPv6Address);
+                writer.WriteStringValue(PublicIPv6Address.ToString());
             }
             if (options.Format != "W")
             {
@@ -268,8 +268,8 @@ namespace Azure.Compute.Batch
             DateTimeOffset allocationTime = default;
             IPAddress ipAddress = default;
             IPAddress ipv6Address = default;
-            string publicIPAddress = default;
-            string publicIPv6Address = default;
+            IPAddress publicIPAddress = default;
+            IPAddress publicIPv6Address = default;
             string affinityId = default;
             string vmSize = default;
             int totalTasksRun = default;
@@ -338,12 +338,20 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("publicIPAddress"u8))
                 {
-                    publicIPAddress = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    publicIPAddress = IPAddress.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("publicIPv6Address"u8))
                 {
-                    publicIPv6Address = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    publicIPv6Address = IPAddress.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("affinityId"u8))

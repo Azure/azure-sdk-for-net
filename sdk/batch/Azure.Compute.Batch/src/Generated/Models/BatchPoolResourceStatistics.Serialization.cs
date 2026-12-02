@@ -199,12 +199,12 @@ namespace Azure.Compute.Batch
                 }
                 if (prop.NameEquals("diskReadIOps"u8))
                 {
-                    diskReadIops = prop.Value.GetInt64();
+                    DeserializeDiskIops(prop, ref diskReadIops);
                     continue;
                 }
                 if (prop.NameEquals("diskWriteIOps"u8))
                 {
-                    diskWriteIops = prop.Value.GetInt64();
+                    DeserializeDiskIops(prop, ref diskWriteIops);
                     continue;
                 }
                 if (prop.NameEquals("diskReadGiB"u8))

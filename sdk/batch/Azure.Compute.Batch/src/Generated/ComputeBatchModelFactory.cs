@@ -210,17 +210,6 @@ namespace Azure.Compute.Batch
             return new BatchContainerConfiguration(@type, containerImageNames.ToList(), containerRegistries.ToList(), additionalBinaryDataProperties: null);
         }
 
-        /// <summary> A private container registry. </summary>
-        /// <param name="username"> The user name to log into the registry server. </param>
-        /// <param name="password"> The password to log into the registry server. </param>
-        /// <param name="registryServerUri"> The registry URL. If omitted, the default is "docker.io". </param>
-        /// <param name="identityReference"> The reference to the user assigned identity to use to access an Azure Container Registry instead of username and password. </param>
-        /// <returns> A new <see cref="Batch.ContainerRegistryReference"/> instance for mocking. </returns>
-        public static ContainerRegistryReference ContainerRegistryReference(string username = default, string password = default, string registryServerUri = default, BatchNodeIdentityReference identityReference = default)
-        {
-            return new ContainerRegistryReference(username, password, registryServerUri, identityReference, additionalBinaryDataProperties: null);
-        }
-
         /// <summary>
         /// The reference to a user assigned identity associated with the Batch pool which
         /// a compute node will use.
@@ -389,18 +378,18 @@ namespace Azure.Compute.Batch
         /// <summary> Specifies the hardware settings for the Compute Nodes. </summary>
         /// <param name="vmSizeProperties"> Specifies the properties for customizing the size of the virtual machine. </param>
         /// <returns> A new <see cref="Batch.HardwareProfile"/> instance for mocking. </returns>
-        public static HardwareProfile HardwareProfile(VMSizeProperties vmSizeProperties = default)
+        public static HardwareProfile HardwareProfile(VirtualMachineSizeProperties vmSizeProperties = default)
         {
             return new HardwareProfile(vmSizeProperties, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Specifies the properties for customizing the size of the virtual machine. </summary>
-        /// <param name="vcpUsAvailable"> Specifies the number of vCPUs available for the VM. When this property is not specified in the request body the default behavior is to set it to the value of vCPUs available for that VM size. </param>
-        /// <param name="vcpUsPerCore"> Specifies the vCPU to physical core ratio. When this property is not specified in the request body the default behavior is set to the value of vCPUsPerCore for the VM Size. Setting this property to 1 also means that hyper-threading is disabled. </param>
-        /// <returns> A new <see cref="Batch.VMSizeProperties"/> instance for mocking. </returns>
-        public static VMSizeProperties VMSizeProperties(int? vcpUsAvailable = default, int? vcpUsPerCore = default)
+        /// <param name="vCpusAvailable"> Specifies the number of vCPUs available for the VM. When this property is not specified in the request body the default behavior is to set it to the value of vCPUs available for that VM size. </param>
+        /// <param name="vCpusPerCore"> Specifies the vCPU to physical core ratio. When this property is not specified in the request body the default behavior is set to the value of vCPUsPerCore for the VM Size. Setting this property to 1 also means that hyper-threading is disabled. </param>
+        /// <returns> A new <see cref="Batch.VirtualMachineSizeProperties"/> instance for mocking. </returns>
+        public static VirtualMachineSizeProperties VirtualMachineSizeProperties(int? vCpusAvailable = default, int? vCpusPerCore = default)
         {
-            return new VMSizeProperties(vcpUsAvailable, vcpUsPerCore, additionalBinaryDataProperties: null);
+            return new VirtualMachineSizeProperties(vCpusAvailable, vCpusPerCore, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The placement policy for Compute Nodes in a Pool. </summary>
@@ -896,17 +885,6 @@ namespace Azure.Compute.Batch
             values ??= new ChangeTrackingList<BatchNameValuePair>();
 
             return new AutoScaleRunError(code, message, values.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Contains utilization and resource usage statistics for the lifetime of a Pool. </summary>
-        /// <param name="uri"> The URL for the statistics. </param>
-        /// <param name="startTime"> The start time of the time range covered by the statistics. </param>
-        /// <param name="lastUpdateTime"> The time at which the statistics were last updated. All statistics are limited to the range between startTime and lastUpdateTime. </param>
-        /// <param name="resourceStatistics"> Statistics related to resource consumption by Compute Nodes in the Pool. </param>
-        /// <returns> A new <see cref="Batch.BatchPoolStatistics"/> instance for mocking. </returns>
-        public static BatchPoolStatistics BatchPoolStatistics(Uri uri = default, DateTimeOffset startTime = default, DateTimeOffset lastUpdateTime = default, BatchPoolResourceStatistics resourceStatistics = default)
-        {
-            return new BatchPoolStatistics(uri, startTime, lastUpdateTime, resourceStatistics, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Statistics related to resource consumption by Compute Nodes in a Pool. </summary>
@@ -2484,7 +2462,7 @@ namespace Azure.Compute.Batch
         /// <param name="frontendPort"> The public port number of the endpoint. </param>
         /// <param name="backendPort"> The backend port number of the endpoint. </param>
         /// <returns> A new <see cref="Batch.InboundEndpoint"/> instance for mocking. </returns>
-        public static InboundEndpoint InboundEndpoint(string name = default, InboundEndpointProtocol protocol = default, string publicIpAddress = default, string publicFqdn = default, int frontendPort = default, int backendPort = default)
+        public static InboundEndpoint InboundEndpoint(string name = default, InboundEndpointProtocol protocol = default, IPAddress publicIpAddress = default, string publicFqdn = default, int frontendPort = default, int backendPort = default)
         {
             return new InboundEndpoint(
                 name,
@@ -2819,36 +2797,7 @@ namespace Azure.Compute.Batch
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BatchNode BatchNode(string id, Uri uri, BatchNodeState state, SchedulingState? schedulingState, DateTimeOffset stateTransitionTime, DateTimeOffset lastBootTime, DateTimeOffset allocationTime, IPAddress ipAddress, IPAddress ipv6Address, string affinityId, string vmSize, int totalTasksRun, int? runningTasksCount, int? runningTaskSlotsCount, int? totalTasksSucceeded, IEnumerable<BatchTaskInfo> recentTasks, BatchStartTask startTask, BatchStartTaskInfo startTaskInfo, IEnumerable<BatchNodeError> errors, bool? isDedicated, BatchNodeEndpointConfiguration endpointConfiguration, BatchNodeAgentInfo nodeAgentInfo, VirtualMachineInfo virtualMachineInfo)
         {
-            recentTasks ??= new ChangeTrackingList<BatchTaskInfo>();
-            errors ??= new ChangeTrackingList<BatchNodeError>();
-
-            return new BatchNode(
-                id,
-                uri,
-                state,
-                schedulingState,
-                stateTransitionTime,
-                lastBootTime,
-                allocationTime,
-                ipAddress,
-                ipv6Address,
-                default,
-                default,
-                affinityId,
-                vmSize,
-                totalTasksRun,
-                runningTasksCount,
-                runningTaskSlotsCount,
-                totalTasksSucceeded,
-                recentTasks.ToList(),
-                startTask,
-                startTaskInfo,
-                errors.ToList(),
-                isDedicated,
-                endpointConfiguration,
-                nodeAgentInfo,
-                virtualMachineInfo,
-                additionalBinaryDataProperties: null);
+            return BatchNode(id: id, uri: uri, state: default, schedulingState: default, stateTransitionTime: stateTransitionTime, lastBootTime: lastBootTime, allocationTime: allocationTime, ipAddress: ipAddress, ipv6Address: ipv6Address, affinityId: affinityId, vmSize: vmSize, totalTasksRun: totalTasksRun, runningTasksCount: runningTasksCount, runningTaskSlotsCount: runningTaskSlotsCount, totalTasksSucceeded: totalTasksSucceeded, recentTasks: default, startTask: default, startTaskInfo: default, errors: default, isDedicated: isDedicated, endpointConfiguration: default, nodeAgentInfo: default, virtualMachineInfo: default, publicIPAddress: default, publicIPv6Address: default);
         }
     }
 }
