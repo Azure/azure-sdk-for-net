@@ -15,9 +15,9 @@ namespace Azure.AI.AgentServer.Core.Storage
     {
         private readonly string _value;
         /// <summary> Ascending order. </summary>
-        private const string AscValue = "asc";
+        private const string AscendingValue = "asc";
         /// <summary> Descending order. </summary>
-        private const string DescValue = "desc";
+        private const string DescendingValue = "desc";
 
         /// <summary> Initializes a new instance of <see cref="ListRequestOrder"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -30,10 +30,10 @@ namespace Azure.AI.AgentServer.Core.Storage
         }
 
         /// <summary> Ascending order. </summary>
-        public static ListRequestOrder Asc { get; } = new ListRequestOrder(AscValue);
+        public static ListRequestOrder Ascending { get; } = new ListRequestOrder(AscendingValue);
 
         /// <summary> Descending order. </summary>
-        public static ListRequestOrder Desc { get; } = new ListRequestOrder(DescValue);
+        public static ListRequestOrder Descending { get; } = new ListRequestOrder(DescendingValue);
 
         /// <summary> Determines if two <see cref="ListRequestOrder"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
