@@ -8,6 +8,7 @@
 
 ### Bugs Fixed
 
+- Fixed redirect diagnostic URLs to honor query parameter sanitization.
 - Fixed `RequestHeaders.Add` and `RequestHeaders.SetValue` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
 
 ### Other Changes
