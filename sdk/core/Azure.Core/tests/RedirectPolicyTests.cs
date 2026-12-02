@@ -152,19 +152,30 @@ namespace Azure.Core.Tests
             using var testListener = new TestEventListener();
             testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
 
+            var redirectUri = new UriBuilder("https://new.host/?api-version=2021&token=secret#access_token=redirect-secret")
+            {
+                UserName = "test-user",
+                Password = "test-password"
+            }.Uri;
             var mockTransport = new MockTransport(
-                new MockResponse(302).AddHeader("Location", "https://new.host/?api-version=2021&token=secret"),
+                new MockResponse(302).AddHeader("Location", redirectUri.ToString()),
                 new MockResponse(200));
 
+            var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
+            {
+                UserName = "test-user",
+                Password = "test-password"
+            }.Uri;
             var response = await SendRequestAsync(mockTransport, messageAction: message =>
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
-                message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&sig=secret"));
+                message.Request.Uri.Reset(requestUri);
             }, new RedirectPolicy(false));
 
             Assert.AreEqual(200, response.Status);
             Assert.AreEqual(2, mockTransport.Requests.Count);
-            Assert.AreEqual("https://new.host/?api-version=2021&token=secret", mockTransport.Requests[1].Uri.ToString());
+            Assert.AreEqual("test-user:test-password", mockTransport.Requests[1].Uri.ToUri().UserInfo);
+            Assert.AreEqual("#access_token=redirect-secret", mockTransport.Requests[1].Uri.ToUri().Fragment);
 
             var e = testListener.SingleEventById(20);
 
@@ -172,6 +183,10 @@ namespace Azure.Core.Tests
             Assert.AreEqual(mockTransport.Requests[0].ClientRequestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://example.com/?api-version=2020&sig=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
+            StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
+            StringAssert.DoesNotContain("request-secret", e.GetProperty<string>("from"));
+            StringAssert.DoesNotContain("password", e.GetProperty<string>("to"));
+            StringAssert.DoesNotContain("redirect-secret", e.GetProperty<string>("to"));
         }
 
         [Test]
@@ -181,13 +196,23 @@ namespace Azure.Core.Tests
             using var testListener = new TestEventListener();
             testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
 
+            var redirectUri = new UriBuilder("https://new.host/?api-version=2021&token=secret#access_token=redirect-secret")
+            {
+                UserName = "test-user",
+                Password = "test-password"
+            }.Uri;
             var mockTransport = new MockTransport(_ =>
-                new MockResponse(300).AddHeader("Location", "https://new.host/?api-version=2021&token=secret"));
+                new MockResponse(300).AddHeader("Location", redirectUri.ToString()));
 
+            var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
+            {
+                UserName = "test-user",
+                Password = "test-password"
+            }.Uri;
             var response = await SendRequestAsync(mockTransport, messageAction: message =>
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
-                message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&sig=secret"));
+                message.Request.Uri.Reset(requestUri);
             }, new RedirectPolicy(false));
 
             Assert.AreEqual(300, response.Status);
@@ -199,6 +224,10 @@ namespace Azure.Core.Tests
             Assert.AreEqual(mockTransport.Requests[0].ClientRequestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
+            StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
+            StringAssert.DoesNotContain("redirect-secret", e.GetProperty<string>("from"));
+            StringAssert.DoesNotContain("password", e.GetProperty<string>("to"));
+            StringAssert.DoesNotContain("redirect-secret", e.GetProperty<string>("to"));
         }
 
         [Test]
@@ -208,13 +237,23 @@ namespace Azure.Core.Tests
             using var testListener = new TestEventListener();
             testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
 
+            var redirectUri = new UriBuilder("http://new.host/?api-version=2021&token=secret#access_token=redirect-secret")
+            {
+                UserName = "test-user",
+                Password = "test-password"
+            }.Uri;
             var mockTransport = new MockTransport(_ =>
-                new MockResponse(300).AddHeader("Location", "http://new.host/?api-version=2021&token=secret"));
+                new MockResponse(300).AddHeader("Location", redirectUri.ToString()));
 
+            var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
+            {
+                UserName = "test-user",
+                Password = "test-password"
+            }.Uri;
             var response = await SendRequestAsync(mockTransport, messageAction: message =>
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
-                message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&sig=secret"));
+                message.Request.Uri.Reset(requestUri);
             }, new RedirectPolicy(false));
 
             Assert.AreEqual(300, response.Status);
@@ -226,6 +265,10 @@ namespace Azure.Core.Tests
             Assert.AreEqual(mockTransport.Requests[0].ClientRequestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://example.com/?api-version=2020&sig=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("http://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
+            StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
+            StringAssert.DoesNotContain("request-secret", e.GetProperty<string>("from"));
+            StringAssert.DoesNotContain("password", e.GetProperty<string>("to"));
+            StringAssert.DoesNotContain("redirect-secret", e.GetProperty<string>("to"));
         }
 
         [Test]
