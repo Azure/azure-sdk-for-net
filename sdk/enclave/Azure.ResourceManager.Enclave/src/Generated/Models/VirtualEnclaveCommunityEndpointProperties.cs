@@ -36,7 +36,6 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="ruleCollection"> Community Endpoint Rule Collection. </param>
         /// <param name="resourceCollection"> List of resource ids created by community endpoint. </param>
         /// <param name="provisioningState"> Provisioning State. </param>
-        /// <param name="approvalRequired"> Whether approval is needed for the connection (True or False). </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
         /// <param name="syncTo"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
         /// <param name="syncFrom"> ARM resource ID of the source Community Endpoint that manages this endpoint's rules via synchronization. This property is read-only and set by the RP on destination CEPs created by the sync process. </param>
@@ -44,12 +43,11 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="syncDestinationStatuses"> Per-destination synchronization status. Only populated on source CEPs that have syncTo configured. </param>
         /// <param name="syncPerformedBy"> Information about the principal who last configured or modified syncTo. Set by the RP and surfaced for audit transparency. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclaveCommunityEndpointProperties(IList<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection, IReadOnlyList<ResourceIdentifier> resourceCollection, VirtualEnclaveProvisioningState? provisioningState, bool? approvalRequired, VirtualEnclaveUpdateMode? updateMode, IList<ResourceIdentifier> syncTo, ResourceIdentifier syncFrom, SyncStatus? syncStatus, IReadOnlyList<SyncDestinationStatus> syncDestinationStatuses, SyncPerformedBy syncPerformedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclaveCommunityEndpointProperties(IList<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection, IReadOnlyList<ResourceIdentifier> resourceCollection, VirtualEnclaveProvisioningState? provisioningState, VirtualEnclaveUpdateMode? updateMode, IList<ResourceIdentifier> syncTo, ResourceIdentifier syncFrom, SyncStatus? syncStatus, IReadOnlyList<SyncDestinationStatus> syncDestinationStatuses, SyncPerformedBy syncPerformedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RuleCollection = ruleCollection;
             ResourceCollection = resourceCollection;
             ProvisioningState = provisioningState;
-            ApprovalRequired = approvalRequired;
             UpdateMode = updateMode;
             SyncTo = syncTo;
             SyncFrom = syncFrom;
@@ -67,9 +65,6 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Provisioning State. </summary>
         public VirtualEnclaveProvisioningState? ProvisioningState { get; }
-
-        /// <summary> Whether approval is needed for the connection (True or False). </summary>
-        public bool? ApprovalRequired { get; set; }
 
         /// <summary> Whether update mode is automatic or manual. </summary>
         public VirtualEnclaveUpdateMode? UpdateMode { get; set; }

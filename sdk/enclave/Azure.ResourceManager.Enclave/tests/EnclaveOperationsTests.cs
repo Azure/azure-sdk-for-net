@@ -190,21 +190,19 @@ namespace Azure.ResourceManager.Enclave.Tests
             Assert.That(transport.Requests[1].Uri.ToString(), Is.EqualTo(pollingUrl));
         }
 
-        [TestCase(false, false)]
-        [TestCase(true, false)]
-        [TestCase(false, true)]
-        [TestCase(true, true)]
-        public async Task ApprovalCallbackPreservesGaAndLegacyPayloads(bool isAsync, bool includeLegacyResourceId)
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task ApprovalCallbackPreservesGaPayload(bool isAsync)
         {
             var transport = new MockTransport(JsonResponse("""{"message":"done"}"""));
             var options = new ArmClientOptions { Transport = transport };
             options.SetApiVersion(VirtualEnclaveCommunityEndpointResource.ResourceType, "2026-04-01");
             var resource = new ArmClient(new MockCredential(), SubscriptionId, options)
                 .GetVirtualEnclaveCommunityEndpointResource(new ResourceIdentifier(EndpointId));
-            var content = includeLegacyResourceId
-                ? new ApprovalCallbackContent(new ResourceIdentifier(EndpointId), VirtualEnclaveApprovalCallbackResourceAction.Create, ApprovalCallbackRequestApprovalStatus.Approved)
-                : new ApprovalCallbackContent(VirtualEnclaveApprovalCallbackResourceAction.Create, ApprovalCallbackRequestApprovalStatus.Approved);
-            content.ApprovalCallbackPayload = "payload";
+            var content = new ApprovalCallbackContent(VirtualEnclaveApprovalCallbackResourceAction.Create, ApprovalCallbackRequestApprovalStatus.Approved)
+            {
+                ApprovalCallbackPayload = "payload"
+            };
 
             var operation = isAsync
                 ? await resource.HandleApprovalCreationAsync(WaitUntil.Completed, content)
@@ -219,11 +217,7 @@ namespace Azure.ResourceManager.Enclave.Tests
             Assert.That(body.GetProperty("resourceRequestAction").GetString(), Is.EqualTo("Create"));
             Assert.That(body.GetProperty("approvalStatus").GetString(), Is.EqualTo("Approved"));
             Assert.That(body.GetProperty("approvalCallbackPayload").GetString(), Is.EqualTo("payload"));
-            Assert.That(body.TryGetProperty("resourceId", out var resourceId), Is.EqualTo(includeLegacyResourceId));
-            if (includeLegacyResourceId)
-            {
-                Assert.That(resourceId.GetString(), Is.EqualTo(EndpointId));
-            }
+            Assert.That(body.TryGetProperty("resourceId", out _), Is.False);
         }
 
         [Test]

@@ -30,22 +30,17 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Initializes a new instance of <see cref="VirtualEnclaveEndpointPatchProperties"/>. </summary>
         /// <param name="ruleCollection"> Enclave Endpoint Rule Collection. </param>
-        /// <param name="approvalRequired"> Whether approval is needed for the connection (True or False). </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclaveEndpointPatchProperties(IList<EnclaveEndpointDestinationRule> ruleCollection, bool? approvalRequired, VirtualEnclaveUpdateMode? updateMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclaveEndpointPatchProperties(IList<EnclaveEndpointDestinationRule> ruleCollection, VirtualEnclaveUpdateMode? updateMode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RuleCollection = ruleCollection;
-            ApprovalRequired = approvalRequired;
             UpdateMode = updateMode;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Enclave Endpoint Rule Collection. </summary>
         public IList<EnclaveEndpointDestinationRule> RuleCollection { get; }
-
-        /// <summary> Whether approval is needed for the connection (True or False). </summary>
-        public bool? ApprovalRequired { get; set; }
 
         /// <summary> Whether update mode is automatic or manual. </summary>
         public VirtualEnclaveUpdateMode? UpdateMode { get; set; }

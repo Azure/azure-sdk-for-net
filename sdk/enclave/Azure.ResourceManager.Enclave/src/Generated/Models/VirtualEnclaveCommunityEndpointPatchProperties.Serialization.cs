@@ -87,11 +87,6 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WriteObjectValue(item, options);
             }
             writer.WriteEndArray();
-            if (Optional.IsDefined(ApprovalRequired))
-            {
-                writer.WritePropertyName("approvalRequired"u8);
-                writer.WriteBooleanValue(ApprovalRequired.Value);
-            }
             if (Optional.IsDefined(UpdateMode))
             {
                 writer.WritePropertyName("updateMode"u8);
@@ -155,7 +150,6 @@ namespace Azure.ResourceManager.Enclave.Models
                 return null;
             }
             IList<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default;
-            bool? approvalRequired = default;
             VirtualEnclaveUpdateMode? updateMode = default;
             IList<ResourceIdentifier> syncTo = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -169,15 +163,6 @@ namespace Azure.ResourceManager.Enclave.Models
                         array.Add(VirtualEnclaveCommunityEndpointDestinationRule.DeserializeVirtualEnclaveCommunityEndpointDestinationRule(item, options));
                     }
                     ruleCollection = array;
-                    continue;
-                }
-                if (prop.NameEquals("approvalRequired"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    approvalRequired = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("updateMode"u8))
@@ -215,7 +200,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VirtualEnclaveCommunityEndpointPatchProperties(ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>(), approvalRequired, updateMode, syncTo ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
+            return new VirtualEnclaveCommunityEndpointPatchProperties(ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>(), updateMode, syncTo ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary> Request to check address-space availability with either networking contract. </summary>
+    /// <summary> Request to the action call to check address space availability. </summary>
     public partial class CheckAddressSpaceAvailabilityContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="communityResourceId"> Resource Id of the Community. </param>
         /// <param name="prefixLength"> CIDR prefix length (e.g., 22, 23, 24). Determines the size of the address space to check. </param>
         /// <param name="addressSpace"> Specific CIDR address space to check availability for. If omitted, RP checks for any available space of the given prefixLength. </param>
-        /// <param name="enclaveVirtualNetwork"> Information about the enclave virtual network for the 2026-04-01 API. </param>
+        /// <param name="enclaveVirtualNetwork"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal CheckAddressSpaceAvailabilityContent(ResourceIdentifier communityResourceId, int? prefixLength, string addressSpace, EnclaveVirtualNetwork enclaveVirtualNetwork, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
@@ -51,8 +51,5 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Specific CIDR address space to check availability for. If omitted, RP checks for any available space of the given prefixLength. </summary>
         public string AddressSpace { get; set; }
-
-        /// <summary> Information about the enclave virtual network for the 2026-04-01 API. </summary>
-        public EnclaveVirtualNetwork EnclaveVirtualNetwork { get; set; }
     }
 }

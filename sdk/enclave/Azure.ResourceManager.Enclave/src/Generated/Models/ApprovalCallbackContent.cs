@@ -7,8 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
-using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
@@ -19,36 +17,26 @@ namespace Azure.ResourceManager.Enclave.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApprovalCallbackContent"/>. </summary>
-        /// <param name="resourceId"> Resource Id of the item being approved or rejected. </param>
         /// <param name="resourceRequestAction"> Resource request action indicating action which needed to be performed upon calling approval-callback post action. </param>
         /// <param name="approvalStatus"> Approval status indicating 'Approved' or 'Rejected'. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceId"/> is null. </exception>
-        public ApprovalCallbackContent(ResourceIdentifier resourceId, VirtualEnclaveApprovalCallbackResourceAction resourceRequestAction, ApprovalCallbackRequestApprovalStatus approvalStatus)
+        public ApprovalCallbackContent(VirtualEnclaveApprovalCallbackResourceAction resourceRequestAction, ApprovalCallbackRequestApprovalStatus approvalStatus)
         {
-            Argument.AssertNotNull(resourceId, nameof(resourceId));
-
-            ResourceId = resourceId;
             ResourceRequestAction = resourceRequestAction;
             ApprovalStatus = approvalStatus;
         }
 
         /// <summary> Initializes a new instance of <see cref="ApprovalCallbackContent"/>. </summary>
-        /// <param name="resourceId"> Resource Id of the item being approved or rejected. </param>
         /// <param name="resourceRequestAction"> Resource request action indicating action which needed to be performed upon calling approval-callback post action. </param>
         /// <param name="approvalStatus"> Approval status indicating 'Approved' or 'Rejected'. </param>
         /// <param name="approvalCallbackPayload"> Payload requested by client upon approval action. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApprovalCallbackContent(ResourceIdentifier resourceId, VirtualEnclaveApprovalCallbackResourceAction resourceRequestAction, ApprovalCallbackRequestApprovalStatus approvalStatus, string approvalCallbackPayload, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApprovalCallbackContent(VirtualEnclaveApprovalCallbackResourceAction resourceRequestAction, ApprovalCallbackRequestApprovalStatus approvalStatus, string approvalCallbackPayload, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ResourceId = resourceId;
             ResourceRequestAction = resourceRequestAction;
             ApprovalStatus = approvalStatus;
             ApprovalCallbackPayload = approvalCallbackPayload;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> Resource Id of the item being approved or rejected. </summary>
-        public ResourceIdentifier ResourceId { get; }
 
         /// <summary> Resource request action indicating action which needed to be performed upon calling approval-callback post action. </summary>
         public VirtualEnclaveApprovalCallbackResourceAction ResourceRequestAction { get; }

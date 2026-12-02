@@ -30,17 +30,15 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="serviceName"> Service name. </param>
         /// <param name="option"> Governance option for this service (Allow, Deny, ExceptionOnly, or NotApplicable). </param>
         /// <param name="enforcement"> Initiative enforcement (Enabled or Disabled). </param>
-        /// <param name="auditOnly"> Policies set to auditOnly (True or False). </param>
         /// <param name="policyAction"> Enforcement mode for policy. AuditOnly, Enforce, or None. </param>
         /// <param name="initiatives"> Initiatives associated with this service. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclaveGovernedService(VirtualEnclaveGovernedServiceIdentifier serviceId, string serviceName, VirtualEnclaveGovernedServiceItemOption? option, VirtualEnclaveGovernedServiceItemEnforcement? enforcement, bool? auditOnly, VirtualEnclaveGovernedServiceItemPolicyAction? policyAction, IReadOnlyList<string> initiatives, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclaveGovernedService(VirtualEnclaveGovernedServiceIdentifier serviceId, string serviceName, VirtualEnclaveGovernedServiceItemOption? option, VirtualEnclaveGovernedServiceItemEnforcement? enforcement, VirtualEnclaveGovernedServiceItemPolicyAction? policyAction, IReadOnlyList<string> initiatives, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ServiceId = serviceId;
             ServiceName = serviceName;
             Option = option;
             Enforcement = enforcement;
-            AuditOnly = auditOnly;
             PolicyAction = policyAction;
             Initiatives = initiatives;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -57,9 +55,6 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Initiative enforcement (Enabled or Disabled). </summary>
         public VirtualEnclaveGovernedServiceItemEnforcement? Enforcement { get; set; }
-
-        /// <summary> Policies set to auditOnly (True or False). </summary>
-        public bool? AuditOnly { get; set; }
 
         /// <summary> Enforcement mode for policy. AuditOnly, Enforce, or None. </summary>
         public VirtualEnclaveGovernedServiceItemPolicyAction? PolicyAction { get; set; }

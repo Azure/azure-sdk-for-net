@@ -96,11 +96,6 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WritePropertyName("enforcement"u8);
                 writer.WriteStringValue(Enforcement.Value.ToString());
             }
-            if (Optional.IsDefined(AuditOnly))
-            {
-                writer.WritePropertyName("auditOnly"u8);
-                writer.WriteBooleanValue(AuditOnly.Value);
-            }
             if (Optional.IsDefined(PolicyAction))
             {
                 writer.WritePropertyName("policyAction"u8);
@@ -167,7 +162,6 @@ namespace Azure.ResourceManager.Enclave.Models
             string serviceName = default;
             VirtualEnclaveGovernedServiceItemOption? option = default;
             VirtualEnclaveGovernedServiceItemEnforcement? enforcement = default;
-            bool? auditOnly = default;
             VirtualEnclaveGovernedServiceItemPolicyAction? policyAction = default;
             IReadOnlyList<string> initiatives = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -199,15 +193,6 @@ namespace Azure.ResourceManager.Enclave.Models
                         continue;
                     }
                     enforcement = new VirtualEnclaveGovernedServiceItemEnforcement(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("auditOnly"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    auditOnly = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("policyAction"u8))
@@ -250,7 +235,6 @@ namespace Azure.ResourceManager.Enclave.Models
                 serviceName,
                 option,
                 enforcement,
-                auditOnly,
                 policyAction,
                 initiatives ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);

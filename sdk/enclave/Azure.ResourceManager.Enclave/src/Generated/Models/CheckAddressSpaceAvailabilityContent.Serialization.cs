@@ -14,7 +14,7 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary> Request to check address-space availability with either networking contract. </summary>
+    /// <summary> Request to the action call to check address space availability. </summary>
     public partial class CheckAddressSpaceAvailabilityContent : IJsonModel<CheckAddressSpaceAvailabilityContent>
     {
         /// <summary> Initializes a new instance of <see cref="CheckAddressSpaceAvailabilityContent"/> for deserialization. </summary>

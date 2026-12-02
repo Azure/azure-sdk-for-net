@@ -94,11 +94,6 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WritePropertyName("sourceCidr"u8);
                 writer.WriteStringValue(SourceCidr);
             }
-            if (Optional.IsDefined(IPGroup))
-            {
-                writer.WritePropertyName("ipGroup"u8);
-                writer.WriteStringValue(IPGroup);
-            }
             writer.WritePropertyName("destinationEndpointId"u8);
             writer.WriteStringValue(DestinationEndpointId);
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
@@ -172,7 +167,6 @@ namespace Azure.ResourceManager.Enclave.Models
             ResourceIdentifier communityResourceId = default;
             ResourceIdentifier sourceResourceId = default;
             string sourceCidr = default;
-            ResourceIdentifier ipGroup = default;
             ResourceIdentifier destinationEndpointId = default;
             VirtualEnclaveProvisioningState? provisioningState = default;
             IReadOnlyList<ResourceIdentifier> resourceCollection = default;
@@ -202,15 +196,6 @@ namespace Azure.ResourceManager.Enclave.Models
                 if (prop.NameEquals("sourceCidr"u8))
                 {
                     sourceCidr = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("ipGroup"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    ipGroup = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("destinationEndpointId"u8))
@@ -267,7 +252,6 @@ namespace Azure.ResourceManager.Enclave.Models
                 communityResourceId,
                 sourceResourceId,
                 sourceCidr,
-                ipGroup,
                 destinationEndpointId,
                 provisioningState,
                 resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>(),

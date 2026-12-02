@@ -14,7 +14,7 @@ using Azure.ResourceManager.Enclave;
 
 namespace Azure.ResourceManager.Enclave.Models
 {
-    /// <summary> Virtual Enclave patchable properties supporting both networking contracts. </summary>
+    /// <summary> Virtual Enclave Patchable Properties. </summary>
     public partial class VirtualEnclavePatchProperties : IJsonModel<VirtualEnclavePatchProperties>
     {
         /// <param name="data"> The data to parse. </param>
