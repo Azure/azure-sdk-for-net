@@ -139,7 +139,7 @@ jobs:
     if: needs.size_gate.outputs.within_cap == 'true'
   notify_manual_review:
     needs: [size_gate, agent, validate_agent_output, safe_outputs]
-    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && (needs.size_gate.outputs.within_cap == 'false' || (needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || (needs.validate_agent_output.result == 'success' && (needs.safe_outputs.result == 'failure' || needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')))) }}
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && (needs.size_gate.outputs.within_cap == 'false' || (needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')))) }}
     runs-on: ubuntu-latest
     concurrency:
       group: pr-re-review-notification-${{ github.event.pull_request.number }}
@@ -160,7 +160,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           REVIEW_OVERSIZED: ${{ needs.size_gate.outputs.within_cap == 'false' }}
-          REVIEW_BLOCKED: ${{ needs.validate_agent_output.result == 'success' && (needs.safe_outputs.result == 'failure' || needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')) }}
+          REVIEW_BLOCKED: ${{ needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success'))) }}
           REVIEW_OUTPUT_TYPES: ${{ needs.agent.outputs.output_types }}
           REVIEW_CHARACTERS: ${{ needs.size_gate.outputs.characters }}
           REVIEW_LIMIT: ${{ needs.size_gate.outputs.max_characters }}
@@ -224,7 +224,7 @@ jobs:
               await github.rest.issues.createComment({ owner, repo, issue_number: pull_number, body });
             }
       - name: Fail incomplete publication
-        if: ${{ always() && needs.validate_agent_output.result == 'success' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')) }}
+        if: ${{ always() && needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')) }}
         run: |
           echo '::error::The automated re-review did not finish publishing its results; manual review is needed.'
           exit 1

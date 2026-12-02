@@ -166,6 +166,26 @@ Describe 'PR re-review manual-review notifications' {
         $result.comments[0].body | Should -Not -Match 'coverage'
     }
 
+    It 'notifies for a publication failure even if output validation also failed' {
+        foreach ($text in @($script:Source, $script:Lock)) {
+            $job = Get-NotificationJob 'notify_manual_review' $text
+            $job | Should -Match "\|\|\s*needs\.safe_outputs\.result == 'failure'"
+            $job | Should -Match "REVIEW_BLOCKED:[^\r\n]*needs\.safe_outputs\.result == 'failure'"
+        }
+        $result = Invoke-NotificationScript @{ reviewBlocked = $true; outputTypes = 'submit_pull_request_review' }
+        $result.comments.Count | Should -Be 1
+    }
+
+    It 'notifies for skipped or incomplete publication even if validation also failed' {
+        foreach ($text in @($script:Source, $script:Lock)) {
+            $job = Get-NotificationJob 'notify_manual_review' $text
+            $job | Should -Match "needs\.agent\.result != 'skipped' &&\s*\(\s*needs\.safe_outputs\.result == 'skipped'"
+            $job | Should -Match "REVIEW_BLOCKED:[^\r\n]*needs\.agent\.result != 'skipped'"
+        }
+        $result = Invoke-NotificationScript @{ reviewBlocked = $true; outputTypes = 'submit_pull_request_review' }
+        $result.comments.Count | Should -Be 1
+    }
+
     It 'notifies for a successful publication job with skipped outputs' {
         foreach ($text in @($script:Source, $script:Lock)) {
             $job = Get-NotificationJob 'notify_manual_review' $text
@@ -262,7 +282,7 @@ Describe 'PR re-review manual-review notifications' {
             $job | Should -Match '!cancelled\(\)'
             $job | Should -Match "needs\.size_gate\.outputs\.within_cap == 'false'"
             $job | Should -Match "needs\.validate_agent_output\.result == 'failure'"
-            $job | Should -Match "needs\.validate_agent_output\.result == 'success' &&\s*\(\s*needs\.safe_outputs\.result == 'failure'"
+            $job | Should -Match "\|\|\s*needs\.safe_outputs\.result == 'failure'"
             $job | Should -Match 'REVIEW_BLOCKED:'
             $job | Should -Match 'group: pr-re-review-notification-'
             $job | Should -Match 'queue: max'
