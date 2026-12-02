@@ -1,6 +1,6 @@
 # Release History
 
-## 1.65.0-beta.1 (Unreleased)
+## 1.66.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -8,12 +8,28 @@
 
 ### Bugs Fixed
 
+- Fixed `RequestHeaders.Add` and `RequestHeaders.SetValue` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
+
 ### Other Changes
 
 - Reduced allocations when creating diagnostic scopes, including when distributed tracing is not being collected.
 - Reduced allocations when starting and stopping activities if there are no subscribers to the `DiagnosticListener`, such as when activities are only collected with an `ActivityListener`.
 - Reduced allocations when starting and stopping activities if there are subscribers to the `DiagnosticListener`.
 - Reduced allocations when logging the headers of HTTP requests and responses.
+
+## 1.65.0 (2026-11-09)
+
+### Features Added
+
+- Added support for Azure Arc user-assigned managed identities. `ManagedIdentityCredential` supports selection by client ID, resource ID, or object ID; `DefaultAzureCredential` supports selection through its client ID and resource ID options.
+
+### Bugs Fixed
+
+- Fixed `ManagedIdentityCredential` truncating federated token files larger than 4096 characters during token exchange.
+
+### Other Changes
+
+- Updated `Microsoft.Identity.Client` and `Microsoft.Identity.Client.Extensions.Msal` dependencies to version 4.92.0.
 
 ## 1.64.0 (2026-10-26)
 

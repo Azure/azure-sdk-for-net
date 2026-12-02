@@ -18,6 +18,8 @@ pr:
       - eng/packages/http-client-csharp-provisioning
       - eng/pipelines/templates/archetype-typespec-emitter.yml
       - eng/scripts/typespec
+      # The provisioning generator consumes the shared Azure.Generator pin.
+      - eng/centralpackagemanagement/Directory.Generation.Packages.props
 
 parameters:
   - name: UseTypeSpecNext
@@ -61,6 +63,7 @@ extends:
       - /sdk/core/Azure.Core.TestFramework/src
       - /sdk/resourcemanager/Azure.ResourceManager/src/Shared
     BuildPrereleaseVersion: true
+    UploadPlaygroundBundle: false
     UseTypeSpecNext: ${{ parameters.UseTypeSpecNext }}
     ${{ if eq(variables['System.TeamProject'], 'internal') }}:
       ${{ if eq(variables['Build.Reason'], 'Manual') }}:

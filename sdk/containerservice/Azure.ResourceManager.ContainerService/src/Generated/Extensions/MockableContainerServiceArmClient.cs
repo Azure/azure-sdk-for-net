@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.ContainerService;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="ContainerServiceAgentPoolResource"/> object. </returns>
         public virtual ContainerServiceAgentPoolResource GetContainerServiceAgentPoolResource(ResourceIdentifier id)
         {
-            ContainerServiceAgentPoolResource.ValidateResourceId(id);
             return new ContainerServiceAgentPoolResource(Client, id);
         }
 
@@ -40,17 +40,38 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="ContainerServiceManagedClusterResource"/> object. </returns>
         public virtual ContainerServiceManagedClusterResource GetContainerServiceManagedClusterResource(ResourceIdentifier id)
         {
-            ContainerServiceManagedClusterResource.ValidateResourceId(id);
             return new ContainerServiceManagedClusterResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ManagedClusterUpgradeProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ManagedClusterUpgradeProfileResource"/> object. </returns>
         public virtual ManagedClusterUpgradeProfileResource GetManagedClusterUpgradeProfileResource(ResourceIdentifier id)
         {
-            ManagedClusterUpgradeProfileResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ManagedClusterUpgradeProfileResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ManagedClusterUpgradeProfileResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ContainerServiceGuardrailsAvailableVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ContainerServiceGuardrailsAvailableVersionResource"/> object. </returns>
+        public virtual ContainerServiceGuardrailsAvailableVersionResource GetContainerServiceGuardrailsAvailableVersionResource(ResourceIdentifier id)
+        {
+            return new ContainerServiceGuardrailsAvailableVersionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ContainerServiceSafeguardsAvailableVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ContainerServiceSafeguardsAvailableVersionResource"/> object. </returns>
+        public virtual ContainerServiceSafeguardsAvailableVersionResource GetContainerServiceSafeguardsAvailableVersionResource(ResourceIdentifier id)
+        {
+            return new ContainerServiceSafeguardsAvailableVersionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="MeshRevisionProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -58,7 +79,6 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="MeshRevisionProfileResource"/> object. </returns>
         public virtual MeshRevisionProfileResource GetMeshRevisionProfileResource(ResourceIdentifier id)
         {
-            MeshRevisionProfileResource.ValidateResourceId(id);
             return new MeshRevisionProfileResource(Client, id);
         }
 
@@ -67,7 +87,6 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="MeshUpgradeProfileResource"/> object. </returns>
         public virtual MeshUpgradeProfileResource GetMeshUpgradeProfileResource(ResourceIdentifier id)
         {
-            MeshUpgradeProfileResource.ValidateResourceId(id);
             return new MeshUpgradeProfileResource(Client, id);
         }
 
@@ -76,8 +95,15 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="ContainerServiceMaintenanceConfigurationResource"/> object. </returns>
         public virtual ContainerServiceMaintenanceConfigurationResource GetContainerServiceMaintenanceConfigurationResource(ResourceIdentifier id)
         {
-            ContainerServiceMaintenanceConfigurationResource.ValidateResourceId(id);
             return new ContainerServiceMaintenanceConfigurationResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ContainerServiceManagedMaintenanceWindowResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ContainerServiceManagedMaintenanceWindowResource"/> object. </returns>
+        public virtual ContainerServiceManagedMaintenanceWindowResource GetContainerServiceManagedMaintenanceWindowResource(ResourceIdentifier id)
+        {
+            return new ContainerServiceManagedMaintenanceWindowResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ManagedClusterNamespaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -85,16 +111,21 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="ManagedClusterNamespaceResource"/> object. </returns>
         public virtual ManagedClusterNamespaceResource GetManagedClusterNamespaceResource(ResourceIdentifier id)
         {
-            ManagedClusterNamespaceResource.ValidateResourceId(id);
             return new ManagedClusterNamespaceResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="AgentPoolUpgradeProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="AgentPoolUpgradeProfileResource"/> object. </returns>
         public virtual AgentPoolUpgradeProfileResource GetAgentPoolUpgradeProfileResource(ResourceIdentifier id)
         {
-            AgentPoolUpgradeProfileResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == AgentPoolUpgradeProfileResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new AgentPoolUpgradeProfileResource(Client, id);
         }
 
@@ -103,7 +134,6 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="ContainerServiceMachineResource"/> object. </returns>
         public virtual ContainerServiceMachineResource GetContainerServiceMachineResource(ResourceIdentifier id)
         {
-            ContainerServiceMachineResource.ValidateResourceId(id);
             return new ContainerServiceMachineResource(Client, id);
         }
 
@@ -112,7 +142,6 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="ContainerServicePrivateEndpointConnectionResource"/> object. </returns>
         public virtual ContainerServicePrivateEndpointConnectionResource GetContainerServicePrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            ContainerServicePrivateEndpointConnectionResource.ValidateResourceId(id);
             return new ContainerServicePrivateEndpointConnectionResource(Client, id);
         }
 
@@ -121,8 +150,15 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="AgentPoolSnapshotResource"/> object. </returns>
         public virtual AgentPoolSnapshotResource GetAgentPoolSnapshotResource(ResourceIdentifier id)
         {
-            AgentPoolSnapshotResource.ValidateResourceId(id);
             return new AgentPoolSnapshotResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ManagedClusterSnapshotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ManagedClusterSnapshotResource"/> object. </returns>
+        public virtual ManagedClusterSnapshotResource GetManagedClusterSnapshotResource(ResourceIdentifier id)
+        {
+            return new ManagedClusterSnapshotResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ContainerServiceTrustedAccessRoleBindingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -130,8 +166,15 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="ContainerServiceTrustedAccessRoleBindingResource"/> object. </returns>
         public virtual ContainerServiceTrustedAccessRoleBindingResource GetContainerServiceTrustedAccessRoleBindingResource(ResourceIdentifier id)
         {
-            ContainerServiceTrustedAccessRoleBindingResource.ValidateResourceId(id);
             return new ContainerServiceTrustedAccessRoleBindingResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ManagedClusterLoadBalancerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ManagedClusterLoadBalancerResource"/> object. </returns>
+        public virtual ManagedClusterLoadBalancerResource GetManagedClusterLoadBalancerResource(ResourceIdentifier id)
+        {
+            return new ManagedClusterLoadBalancerResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ManagedClusterIdentityBindingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -139,8 +182,47 @@ namespace Azure.ResourceManager.ContainerService.Mocking
         /// <returns> Returns a <see cref="ManagedClusterIdentityBindingResource"/> object. </returns>
         public virtual ManagedClusterIdentityBindingResource GetManagedClusterIdentityBindingResource(ResourceIdentifier id)
         {
-            ManagedClusterIdentityBindingResource.ValidateResourceId(id);
             return new ManagedClusterIdentityBindingResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ManagedClusterJwtAuthenticatorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ManagedClusterJwtAuthenticatorResource"/> object. </returns>
+        public virtual ManagedClusterJwtAuthenticatorResource GetManagedClusterJwtAuthenticatorResource(ResourceIdentifier id)
+        {
+            return new ManagedClusterJwtAuthenticatorResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ManagedClusterMeshMembershipResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ManagedClusterMeshMembershipResource"/> object. </returns>
+        public virtual ManagedClusterMeshMembershipResource GetManagedClusterMeshMembershipResource(ResourceIdentifier id)
+        {
+            return new ManagedClusterMeshMembershipResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="AgentFabricMembershipResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="AgentFabricMembershipResource"/> object. </returns>
+        public virtual AgentFabricMembershipResource GetAgentFabricMembershipResource(ResourceIdentifier id)
+        {
+            return new AgentFabricMembershipResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ContainerServiceAlertConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ContainerServiceAlertConfigurationResource"/> object. </returns>
+        public virtual ContainerServiceAlertConfigurationResource GetContainerServiceAlertConfigurationResource(ResourceIdentifier id)
+        {
+            return new ContainerServiceAlertConfigurationResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="UpgradeInsightResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="UpgradeInsightResource"/> object. </returns>
+        public virtual UpgradeInsightResource GetUpgradeInsightResource(ResourceIdentifier id)
+        {
+            return new UpgradeInsightResource(Client, id);
         }
     }
 }
