@@ -90,4 +90,24 @@ Describe "Emitter version dashboard validation" {
         { & $dashboardScript -RepoRoot $repoRoot -ValidateOnly } |
             Should -Throw "*Azure.Generator dependency version '$newer' is newer*"
     }
+
+    It "validates the management override instead of the shared generator version" {
+        $approved = "1.0.0-alpha.20260819.3"
+        $older = "1.0.0-alpha.20260818.1"
+        $repoRoot = New-VersionFixture "management-override" $approved $approved $older
+        $overrideDirectory = Join-Path $repoRoot "eng" "centralpackagemanagement" "overrides"
+        New-Item -ItemType Directory -Force $overrideDirectory | Out-Null
+        $overridePath = Join-Path $overrideDirectory "Azure.Generator.Management.Packages.props"
+        $newer = "1.0.0-alpha.20260824.2"
+        "<Project><PropertyGroup><AzureGeneratorVersion>$newer</AzureGeneratorVersion></PropertyGroup></Project>" |
+            Set-Content $overridePath
+
+        { & $dashboardScript -RepoRoot $repoRoot -ValidateOnly } |
+            Should -Throw "*Azure.Generator dependency version '$newer' is newer*"
+
+        "<Project><PropertyGroup><AzureGeneratorVersion>$approved</AzureGeneratorVersion></PropertyGroup></Project>" |
+            Set-Content $overridePath
+
+        { & $dashboardScript -RepoRoot $repoRoot -ValidateOnly } | Should -Not -Throw
+    }
 }
