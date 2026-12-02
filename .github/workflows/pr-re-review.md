@@ -477,7 +477,7 @@ The gh-aw runtime provides additional defenses including the XPIA system prompt,
 4. Never use `APPROVE` or `REQUEST_CHANGES`. A completed re-review submits exactly one review using the `COMMENT` event — even when findings are blocking-severity; an incomplete one submits none (see Step 4). Convey severity through the 🔴/🟡/ℹ️ markers from the shared rules, not through the review verdict.
 5. Do not modify PR state: do not mark ready for review, merge, close, or convert from draft.
 6. The shared rules files are the only source of review criteria. Do not invent additional rules, and do not restate or duplicate their text in your output — cite them by name/section instead.
-7. Avoid duplicate feedback. Never post a new finding that is already covered by an existing open thread or another reviewer's comment.
+7. Avoid duplicate feedback. Never post a new finding that is already covered by an existing open thread. A concern raised only in a conversation comment or a review body has no thread to track it, so Step 2 verifies it instead of treating it as covered.
 8. The run stops after 25 minutes. Work through Steps 1 to 4 in order without pausing to judge whether the pull request is too large to finish. Step 4 lists the only reasons to stop early; the size of the read set and your effort or token budget are not among them, and are not reasons to break Step 3's reading rules either. If your context fills, earlier output is summarized and the run continues.
 
 ## Step 0 - Apply the shared rules
@@ -502,11 +502,13 @@ Read GitHub data with the GitHub MCP `pull_request_read` tool. Page every list t
 - `get_review_comments`: every review thread with its resolution state and comments. Request `perPage: 100` and, while `pageInfo.hasNextPage` is true, request the next page with `after` set to the previous `pageInfo.endCursor`. Record the response's `totalCount`. If a thread's `total_count` exceeds the comments returned for it, that thread's history is incomplete.
 - `get_reviews`: all prior reviews submitted on this PR, paged with `page` and `perPage`, to see what earlier passes (the native Copilot reviewer, human reviewers, and this workflow's own earlier runs) already said.
 
+Read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, paged with `page` and `perPage` until a page returns fewer comments than `perPage`.
+
 `resolve_pull_request_review_thread` takes a thread's `id`. `reply_to_pull_request_review_comment` and `unresolve_review_thread` take the database ID of the thread's first comment, because GitHub accepts replies only to a thread's first comment. That ID is the number after `discussion_r` in the comment's `html_url`.
 
 When a response is too large to return inline, the tool saves it to a file and gives you the path; read the file from disk.
 
-## Step 2 - Verify every existing thread
+## Step 2 - Verify every existing thread and concern
 
 For each thread that is **not resolved**:
 
@@ -522,20 +524,26 @@ For each thread that **is resolved**:
   - If the concern genuinely doesn't apply or the explanation is sound, leave it resolved — no action needed.
   - If you disagree, or the justification is unsupported: post a reply via `reply_to_pull_request_review_comment` explaining why, with concrete supporting evidence (quote the specific test or code that contradicts the resolution, or cite the specific rule from the shared rules files), then call `unresolve_review_thread` with the same `comment_id`. Never call `unresolve_review_thread` without first posting (or simultaneously posting) a substantive, evidenced reply on the same thread — a bare reopen with no explanation is not acceptable.
 
+For each concern raised only outside threads, in a conversation comment or a review body, that asks for a change or questions correctness:
+
+- Check at the target head that the outcome it asked for holds. A version bump, a rename, or an edit near the code is not proof on its own.
+- If it holds, or a later reply explains with sound reasoning why no change is needed, take no action.
+- Otherwise, report it as a finding, inline on the relevant changed line or in the review body if none fits. Link the original comment and state what is still missing or could not be confirmed. This reports the state at the target head, which the original comment could not, so it is not a duplicate under the shared rules, and another reviewer having raised it is not a reason to skip it. If an earlier review from this workflow already reported it, count it as still open in the summary instead of posting it again.
+
 ## Step 3 - Fresh full review pass
 
 Independently review every changed file listed in `files.json`, one file at a time, using the shared rules, exactly as a first-pass review would, to catch anything missed by earlier passes (including commits pushed after the native reviewer's last pass). This overrides the shared skill's guidance to focus a re-review on commits since the previous review: every changed file is in scope, whether or not it changed since then.
 
 A file counts as reviewed only when you have read every file in its `readFiles` array in full, in order, as plain text with no line numbers or filtering. Read them with plain `cat`, at most four parts per command, and never pipe them through `grep`, `cut`, `tail`, or any other filter, including for generated files such as compiled `*.lock.yml` workflows. Never truncate a read (no character or line limits, slicing, or `head`) and never skip a file by name, path, or type. Large patches are split into bounded parts. If a tool saves a response to a file, reread each affected part individually so its complete text appears in a single successful tool result. If you cannot obtain the complete part in a single successful tool result, call `report_incomplete` rather than submitting a review.
 
-Before posting any new finding, confirm it is not already covered by an existing open thread (Step 2) or another reviewer's comment.
+Before posting any new finding, confirm it is not already covered by an existing open thread or by a concern you report from Step 2.
 
 ## Step 4 - Confirm coverage, then submit one review
 
 Submit a review only when the re-review is complete:
 
-- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, and every `get_reviews` page.
-- Step 2 verified every unresolved thread against current file content.
+- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, every `get_reviews` page, and every page of conversation comments.
+- Step 2 verified every unresolved thread and every concern raised outside threads against current file content.
 - Step 3 read every changed file's `readFiles` in full and reviewed it.
 
 If any of these is not true, do not call `submit_pull_request_review`, `create_pull_request_review_comment`, or `noop`; call `report_incomplete` instead. Report incomplete only because of something that happened while you worked: a page failed to load, a tool was unavailable or returned an error, or the 25-minute limit is close while you are still reviewing. An estimate that the pull request is too large to finish is not a reason; keep reviewing until the work is done or one of those happens. In `report_incomplete`, give the counts you completed, list the files you reviewed, and state the work remaining and why. The publishing job blocks any review or inline comment from an incomplete re-review, and the run fails.
@@ -550,7 +558,7 @@ Coverage: <fetched>/<total> threads fetched, <verified>/<unresolved> unresolved 
 
 The rest of the review body should summarize:
 
-- What was verified from prior review threads (addressed / still open / reopened counts, and why any were reopened)
+- What was verified from prior review threads (addressed / still open / reopened counts, and why any were reopened), and which concerns raised outside threads are still open
 - Any new findings from the fresh pass, or a clear statement that there are none
 
 Use the same 🔴/🟡/ℹ️ severity markers and comment structure as the `code-review` skill. If there is nothing new to report and no action was taken in Steps 2-3, submit a short, compact body rather than a full repeated summary; it still includes the coverage line.
