@@ -785,14 +785,13 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.Diagnostics
         [NonEvent]
         public void OneSettingsCallbackFailed(Exception ex)
         {
-            // EventSource cannot serialize Exception; avoid formatting it unless verbose logging is enabled.
-            if (IsEnabled(EventLevel.Verbose))
+            if (IsEnabled(EventLevel.Warning))
             {
                 OneSettingsCallbackFailed(ex.FlattenException().ToInvariantString());
             }
         }
 
-        [Event(86, Message = "A OneSettings configuration callback failed. This is only for internal configuration and can safely be ignored. {0}", Level = EventLevel.Verbose)]
+        [Event(86, Message = "A OneSettings configuration callback failed. Its configuration update may not have been applied. Other callbacks will still be notified. {0}", Level = EventLevel.Warning)]
         public void OneSettingsCallbackFailed(string exceptionMessage) => WriteEvent(86, exceptionMessage);
     }
 }

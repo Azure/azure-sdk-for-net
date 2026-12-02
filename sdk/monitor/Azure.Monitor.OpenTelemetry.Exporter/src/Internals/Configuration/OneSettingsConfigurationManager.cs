@@ -9,18 +9,19 @@ using Azure.Monitor.OpenTelemetry.Exporter.Internals.Diagnostics;
 
 namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.Configuration
 {
-    internal sealed class ConfigurationManager
+    internal sealed class OneSettingsConfigurationManager
     {
-        // OneSettings state is shared by all Azure Monitor exporters in the process.
-        private static readonly ConfigurationManager s_instance = new();
+        // The singleton lives for the process lifetime; exporters own and dispose their callback registrations.
+        // No polling worker is started by this scaffold.
+        private static readonly OneSettingsConfigurationManager s_instance = new();
         private CallbackRegistration[] _callbacks = Array.Empty<CallbackRegistration>();
         private int _initialized;
 
-        private ConfigurationManager()
+        internal OneSettingsConfigurationManager()
         {
         }
 
-        internal static ConfigurationManager Instance => s_instance;
+        internal static OneSettingsConfigurationManager Instance => s_instance;
 
         internal bool IsInitialized => Volatile.Read(ref _initialized) != 0;
 
@@ -103,11 +104,11 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.Configuration
 
         private sealed class CallbackRegistration : IDisposable
         {
-            private readonly ConfigurationManager _manager;
+            private readonly OneSettingsConfigurationManager _manager;
             private Func<IReadOnlyDictionary<string, string>, Task>? _callback;
 
             internal CallbackRegistration(
-                ConfigurationManager manager,
+                OneSettingsConfigurationManager manager,
                 Func<IReadOnlyDictionary<string, string>, Task> callback)
             {
                 _manager = manager;
@@ -117,11 +118,17 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals.Configuration
             internal Task InvokeAsync(IReadOnlyDictionary<string, string> settings)
             {
                 Func<IReadOnlyDictionary<string, string>, Task>? callback = Volatile.Read(ref _callback);
-                return callback?.Invoke(settings) ?? Task.CompletedTask;
+                if (callback == null)
+                {
+                    return Task.CompletedTask;
+                }
+
+                return callback(settings) ?? throw new InvalidOperationException("A OneSettings configuration callback returned a null task.");
             }
 
             public void Dispose()
             {
+                // An invocation that already captured the callback may still run after disposal.
                 if (Interlocked.Exchange(ref _callback, null) != null)
                 {
                     _manager.UnregisterCallback(this);
