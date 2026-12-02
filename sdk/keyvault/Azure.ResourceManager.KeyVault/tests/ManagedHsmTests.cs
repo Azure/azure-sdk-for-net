@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
@@ -34,6 +35,11 @@ namespace Azure.ResourceManager.KeyVault.Tests
         [RecordedTest]
         public async Task ManagedHsmFull()
         {
+            ManagedHsmProperties.NetworkRuleSet.PublicNetworkIPAddressType = ManagedHsmPublicNetworkIPAddressType.DualStack;
+            ManagedHsmProperties.NetworkRuleSet.IPRules.Add(new ManagedHsmIPRule("192.0.2.10/32"));
+            // ManagedHsmProperties.NetworkRuleSet.IPRules.Add(new ManagedHsmIPRule("2001:db8::1/128"));
+            // ManagedHsmProperties.NetworkRuleSet.IPRules.Add(new ManagedHsmIPRule("2001:db8:1234::/64"));
+
             ManagedHsmData parameters = new ManagedHsmData(Location)
             {
                 Sku = new ManagedHsmSku(ManagedHsmSkuFamily.B, ManagedHsmSkuName.StandardB1),
@@ -223,8 +229,13 @@ namespace Azure.ResourceManager.KeyVault.Tests
             Assert.AreEqual(expectedEnableSoftDelete, managedHsmData.Properties.EnableSoftDelete);
             Assert.AreEqual(expectedHsmUri, managedHsmData.Properties.HsmUri.ToString());
             Assert.AreEqual(expectedInitialAdminObjectIds, managedHsmData.Properties.InitialAdminObjectIds);
+            Assert.NotNull(managedHsmData.Properties.NetworkRuleSet);
             Assert.AreEqual(expectedNetworkAcls.Bypass, managedHsmData.Properties.NetworkRuleSet.Bypass);
             Assert.AreEqual(expectedNetworkAcls.DefaultAction, managedHsmData.Properties.NetworkRuleSet.DefaultAction);
+            Assert.AreEqual(expectedNetworkAcls.PublicNetworkIPAddressType, managedHsmData.Properties.NetworkRuleSet.PublicNetworkIPAddressType);
+            CollectionAssert.AreEquivalent(
+                expectedNetworkAcls.IPRules.Select(rule => rule.AddressRange),
+                managedHsmData.Properties.NetworkRuleSet.IPRules.Select(rule => rule.AddressRange));
             Assert.AreEqual(expectedPublicNetworkAccess, managedHsmData.Properties.PublicNetworkAccess);
             Assert.AreEqual(expectedSoftDeleteRetentionInDays, managedHsmData.Properties.SoftDeleteRetentionInDays);
             Assert.True(expectedTags.DictionaryEqual(managedHsmData.Tags));
