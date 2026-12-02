@@ -404,10 +404,7 @@ namespace Microsoft.Azure.WebJobs.ServiceBus.UnitTests.Listeners
                 await invoked.Task.TimeoutAfterDefault();
                 Assert.AreEqual(outcome == "cancel", renewalToken.IsCancellationRequested,
                     "Only non-drain shutdown should cancel renewal before the invocation finishes.");
-                if (outcome != "cancel")
-                {
-                    release.TrySetResult(true);
-                }
+                release.TrySetResult(true);
                 await stopping.TimeoutAfterDefault();
                 Assert.IsTrue(renewalToken.IsCancellationRequested);
                 receiver.Verify(r => r.CompleteMessageAsync(message, It.IsAny<CancellationToken>()),
