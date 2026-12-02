@@ -4,9 +4,9 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "DataPlaneClient": {
+        "CloudHealthClient": {
           "type": "object",
-          "description": "Configuration for DataPlaneClient.",
+          "description": "Configuration for CloudHealthClient.",
           "properties": {
             "Endpoint": {
               "type": "string",
@@ -17,7 +17,7 @@
               "$ref": "#/definitions/credential"
             },
             "Options": {
-              "$ref": "#/definitions/dataPlaneClientOptions"
+              "$ref": "#/definitions/cloudHealthClientOptions"
             }
           }
         }
@@ -29,7 +29,7 @@
     }
   },
   "definitions": {
-    "dataPlaneClientOptions": {
+    "cloudHealthClientOptions": {
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"

@@ -42,6 +42,47 @@ namespace Azure.Monitor.CloudHealth
         public static Azure.Monitor.CloudHealth.AzureMonitorCloudHealthContext Default { get { throw null; } }
         protected override bool TryGetTypeBuilderCore(System.Type type, out System.ClientModel.Primitives.ModelReaderWriterTypeBuilder builder) { throw null; }
     }
+    public partial class CloudHealthClient
+    {
+        protected CloudHealthClient() { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+        public CloudHealthClient(Azure.Monitor.CloudHealth.CloudHealthClientSettings settings) { }
+        public CloudHealthClient(System.Uri endpoint, Azure.Core.TokenCredential credential) { }
+        public CloudHealthClient(System.Uri endpoint, Azure.Core.TokenCredential credential, Azure.Monitor.CloudHealth.CloudHealthClientOptions options) { }
+        public virtual Azure.Core.Pipeline.HttpPipeline Pipeline { get { throw null; } }
+        public virtual Azure.Monitor.CloudHealth.DataAnnotations GetDataAnnotationsClient() { throw null; }
+        public virtual Azure.Monitor.CloudHealth.EntityHealthAnalysis GetEntityHealthAnalysisClient() { throw null; }
+        public virtual Azure.Monitor.CloudHealth.EntityHealthStateHistory GetEntityHealthStateHistoryClient() { throw null; }
+        public virtual Azure.Monitor.CloudHealth.EntityTransitionHistory GetEntityTransitionHistoryClient() { throw null; }
+        public virtual Azure.Monitor.CloudHealth.HealthEntity GetHealthEntityClient() { throw null; }
+        public virtual Azure.Monitor.CloudHealth.HealthModelClient GetHealthModelClient() { throw null; }
+        public virtual Azure.Monitor.CloudHealth.HealthReportIngestion GetHealthReportIngestionClient() { throw null; }
+        public virtual Azure.Monitor.CloudHealth.SignalHistory GetSignalHistoryClient() { throw null; }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+    public static partial class CloudHealthClientHostExtensions
+    {
+        public static System.ClientModel.Primitives.IClientBuilder AddCloudHealthClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddCloudHealthClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName, System.Action<Azure.Monitor.CloudHealth.CloudHealthClientSettings> configureSettings) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddKeyedCloudHealthClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddKeyedCloudHealthClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName, System.Action<Azure.Monitor.CloudHealth.CloudHealthClientSettings> configureSettings) { throw null; }
+    }
+    public partial class CloudHealthClientOptions : Azure.Core.ClientOptions
+    {
+        public CloudHealthClientOptions(Azure.Monitor.CloudHealth.CloudHealthClientOptions.ServiceVersion version = Azure.Monitor.CloudHealth.CloudHealthClientOptions.ServiceVersion.V2026_10_01_Preview) { }
+        public enum ServiceVersion
+        {
+            V2026_10_01_Preview = 1,
+        }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+    public partial class CloudHealthClientSettings : System.ClientModel.Primitives.ClientSettings
+    {
+        public CloudHealthClientSettings() { }
+        public System.Uri Endpoint { get { throw null; } set { } }
+        public Azure.Monitor.CloudHealth.CloudHealthClientOptions Options { get { throw null; } set { } }
+        protected override void BindCore(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
+    }
     public static partial class CloudHealthModelFactory
     {
         public static Azure.Monitor.CloudHealth.DataAnnotation DataAnnotation(string annotationId = null, System.DateTimeOffset createdOn = default(System.DateTimeOffset), string description = null, System.Collections.Generic.IDictionary<string, string> annotationDetails = null) { throw null; }
@@ -100,47 +141,6 @@ namespace Azure.Monitor.CloudHealth
         public virtual Azure.Pageable<Azure.Monitor.CloudHealth.DataAnnotation> GetAll(string entityName, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), int? maxPageSize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.AsyncPageable<System.BinaryData> GetAllAsync(string entityName, System.DateTimeOffset? startsOn, System.DateTimeOffset? endsOn, int? maxPageSize, Azure.RequestContext context) { throw null; }
         public virtual Azure.AsyncPageable<Azure.Monitor.CloudHealth.DataAnnotation> GetAllAsync(string entityName, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), int? maxPageSize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-    }
-    public partial class DataPlaneClient
-    {
-        protected DataPlaneClient() { }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
-        public DataPlaneClient(Azure.Monitor.CloudHealth.DataPlaneClientSettings settings) { }
-        public DataPlaneClient(System.Uri endpoint, Azure.Core.TokenCredential credential) { }
-        public DataPlaneClient(System.Uri endpoint, Azure.Core.TokenCredential credential, Azure.Monitor.CloudHealth.DataPlaneClientOptions options) { }
-        public virtual Azure.Core.Pipeline.HttpPipeline Pipeline { get { throw null; } }
-        public virtual Azure.Monitor.CloudHealth.DataAnnotations GetDataAnnotationsClient() { throw null; }
-        public virtual Azure.Monitor.CloudHealth.EntityHealthAnalysis GetEntityHealthAnalysisClient() { throw null; }
-        public virtual Azure.Monitor.CloudHealth.EntityHealthStateHistory GetEntityHealthStateHistoryClient() { throw null; }
-        public virtual Azure.Monitor.CloudHealth.EntityTransitionHistory GetEntityTransitionHistoryClient() { throw null; }
-        public virtual Azure.Monitor.CloudHealth.HealthEntity GetHealthEntityClient() { throw null; }
-        public virtual Azure.Monitor.CloudHealth.HealthModel GetHealthModelClient() { throw null; }
-        public virtual Azure.Monitor.CloudHealth.HealthReportIngestion GetHealthReportIngestionClient() { throw null; }
-        public virtual Azure.Monitor.CloudHealth.SignalHistory GetSignalHistoryClient() { throw null; }
-    }
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
-    public static partial class DataPlaneClientHostExtensions
-    {
-        public static System.ClientModel.Primitives.IClientBuilder AddDataPlaneClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName) { throw null; }
-        public static System.ClientModel.Primitives.IClientBuilder AddDataPlaneClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName, System.Action<Azure.Monitor.CloudHealth.DataPlaneClientSettings> configureSettings) { throw null; }
-        public static System.ClientModel.Primitives.IClientBuilder AddKeyedDataPlaneClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName) { throw null; }
-        public static System.ClientModel.Primitives.IClientBuilder AddKeyedDataPlaneClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName, System.Action<Azure.Monitor.CloudHealth.DataPlaneClientSettings> configureSettings) { throw null; }
-    }
-    public partial class DataPlaneClientOptions : Azure.Core.ClientOptions
-    {
-        public DataPlaneClientOptions(Azure.Monitor.CloudHealth.DataPlaneClientOptions.ServiceVersion version = Azure.Monitor.CloudHealth.DataPlaneClientOptions.ServiceVersion.V2026_10_01_Preview) { }
-        public enum ServiceVersion
-        {
-            V2026_10_01_Preview = 1,
-        }
-    }
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
-    public partial class DataPlaneClientSettings : System.ClientModel.Primitives.ClientSettings
-    {
-        public DataPlaneClientSettings() { }
-        public System.Uri Endpoint { get { throw null; } set { } }
-        public Azure.Monitor.CloudHealth.DataPlaneClientOptions Options { get { throw null; } set { } }
-        protected override void BindCore(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
     }
     public partial class EntityDiagnosisAggregationBound : System.ClientModel.Primitives.IJsonModel<Azure.Monitor.CloudHealth.EntityDiagnosisAggregationBound>, System.ClientModel.Primitives.IPersistableModel<Azure.Monitor.CloudHealth.EntityDiagnosisAggregationBound>
     {
@@ -756,9 +756,9 @@ namespace Azure.Monitor.CloudHealth
         public virtual Azure.AsyncPageable<System.BinaryData> GetDiagnosisAsync(string entityName, int? maxDepth, System.DateTimeOffset? timestamp, Azure.RequestContext context) { throw null; }
         public virtual Azure.AsyncPageable<Azure.Monitor.CloudHealth.EntityDiagnosisFragment> GetDiagnosisAsync(string entityName, int? maxDepth = default(int?), System.DateTimeOffset? timestamp = default(System.DateTimeOffset?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
-    public partial class HealthModel
+    public partial class HealthModelClient
     {
-        protected HealthModel() { }
+        protected HealthModelClient() { }
         public virtual Azure.Core.Pipeline.HttpPipeline Pipeline { get { throw null; } }
         public virtual Azure.Response Status(Azure.RequestContext context) { throw null; }
         public virtual Azure.Response<Azure.Monitor.CloudHealth.QueryEchoResult> Status(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }

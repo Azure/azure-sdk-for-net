@@ -6,11 +6,7 @@
 #nullable disable
 
 using System;
-using System.ClientModel.Primitives;
-using System.Collections.Generic;
 using Azure;
-using Azure.Core;
-using Azure.Core.Pipeline;
 
 namespace Azure.Monitor.CloudHealth
 {
@@ -41,54 +37,6 @@ namespace Azure.Monitor.CloudHealth
             _timestamp = timestamp;
             _context = context;
             _diagnosticScope = diagnosticScope;
-        }
-
-        /// <summary> Gets the pages of HealthEntityGetDiagnosisCollectionResult as an enumerable collection. </summary>
-        /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-        /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <returns> The pages of HealthEntityGetDiagnosisCollectionResult as an enumerable collection. </returns>
-        public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
-        {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
-            while (true)
-            {
-                Response response = GetNextResponse(pageSizeHint, nextPage);
-                if (response is null)
-                {
-                    yield break;
-                }
-                EntityDiagnosisResult result = (EntityDiagnosisResult)response;
-                nextPage = result.NextLink;
-                List<BinaryData> items = new List<BinaryData>();
-                foreach (var item in result.Value)
-                {
-                    items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureMonitorCloudHealthContext.Default));
-                }
-                yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                if (nextPage == null)
-                {
-                    yield break;
-                }
-            }
-        }
-
-        /// <summary> Get next page. </summary>
-        /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <param name="nextLink"> The next link to use for the next page of results. </param>
-        private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
-        {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetDiagnosisRequest(nextLink, _entityName, _maxDepth, _nextMarker, _timestamp, _context) : _client.CreateGetDiagnosisRequest(_entityName, _maxDepth, _nextMarker, _timestamp, _context);
-            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
-            scope.Start();
-            try
-            {
-                return _client.Pipeline.ProcessMessage(message, _context);
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
         }
     }
 }

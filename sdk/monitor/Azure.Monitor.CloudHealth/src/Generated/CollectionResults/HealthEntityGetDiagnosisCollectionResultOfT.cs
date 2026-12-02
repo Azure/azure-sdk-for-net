@@ -8,8 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure;
-using Azure.Core;
-using Azure.Core.Pipeline;
 
 namespace Azure.Monitor.CloudHealth
 {
@@ -63,25 +61,6 @@ namespace Azure.Monitor.CloudHealth
                 {
                     yield break;
                 }
-            }
-        }
-
-        /// <summary> Get next page. </summary>
-        /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <param name="nextLink"> The next link to use for the next page of results. </param>
-        private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
-        {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetDiagnosisRequest(nextLink, _entityName, _maxDepth, _nextMarker, _timestamp, _context) : _client.CreateGetDiagnosisRequest(_entityName, _maxDepth, _nextMarker, _timestamp, _context);
-            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
-            scope.Start();
-            try
-            {
-                return _client.Pipeline.ProcessMessage(message, _context);
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
             }
         }
     }

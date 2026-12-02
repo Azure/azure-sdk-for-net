@@ -11,7 +11,7 @@ using Azure.Core;
 namespace Azure.Monitor.CloudHealth
 {
     /// <summary></summary>
-    public partial class HealthModel
+    public partial class HealthModelClient
     {
         private static ResponseClassifier _pipelineMessageClassifier200;
 

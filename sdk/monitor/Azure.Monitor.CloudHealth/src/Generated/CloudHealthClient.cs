@@ -13,13 +13,13 @@ using Azure.Core.Pipeline;
 
 namespace Azure.Monitor.CloudHealth
 {
-    /// <summary> The DataPlaneClient. </summary>
-    public partial class DataPlaneClient
+    /// <summary> The CloudHealthClient. </summary>
+    public partial class CloudHealthClient
     {
         private readonly Uri _endpoint;
         private static readonly string[] AuthorizationScopes = new string[] { "https://data.cloudhealth.azure.com/.default" };
         private readonly string _apiVersion;
-        private HealthModel _cachedHealthModel;
+        private HealthModelClient _cachedHealthModelClient;
         private EntityTransitionHistory _cachedEntityTransitionHistory;
         private HealthEntity _cachedHealthEntity;
         private EntityHealthStateHistory _cachedEntityHealthStateHistory;
@@ -28,28 +28,28 @@ namespace Azure.Monitor.CloudHealth
         private DataAnnotations _cachedDataAnnotations;
         private HealthReportIngestion _cachedHealthReportIngestion;
 
-        /// <summary> Initializes a new instance of DataPlaneClient for mocking. </summary>
-        protected DataPlaneClient()
+        /// <summary> Initializes a new instance of CloudHealthClient for mocking. </summary>
+        protected CloudHealthClient()
         {
         }
 
-        /// <summary> Initializes a new instance of DataPlaneClient. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClient. </summary>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="credential"> A credential used to authenticate to the service. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> or <paramref name="credential"/> is null. </exception>
-        public DataPlaneClient(Uri endpoint, TokenCredential credential) : this(endpoint, credential, new DataPlaneClientOptions())
+        public CloudHealthClient(Uri endpoint, TokenCredential credential) : this(endpoint, credential, new CloudHealthClientOptions())
         {
         }
 
-        /// <summary> Initializes a new instance of DataPlaneClient. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClient. </summary>
         /// <param name="authenticationPolicy"> The authentication policy to use for pipeline creation. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="options"> The options for configuring the client. </param>
-        internal DataPlaneClient(HttpPipelinePolicy authenticationPolicy, Uri endpoint, DataPlaneClientOptions options)
+        internal CloudHealthClient(HttpPipelinePolicy authenticationPolicy, Uri endpoint, CloudHealthClientOptions options)
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
 
-            options ??= new DataPlaneClientOptions();
+            options ??= new CloudHealthClientOptions();
 
             _endpoint = endpoint;
             if (authenticationPolicy != null)
@@ -64,19 +64,19 @@ namespace Azure.Monitor.CloudHealth
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 
-        /// <summary> Initializes a new instance of DataPlaneClient. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClient. </summary>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="credential"> A credential used to authenticate to the service. </param>
         /// <param name="options"> The options for configuring the client. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> or <paramref name="credential"/> is null. </exception>
-        public DataPlaneClient(Uri endpoint, TokenCredential credential, DataPlaneClientOptions options) : this(new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes), endpoint, options)
+        public CloudHealthClient(Uri endpoint, TokenCredential credential, CloudHealthClientOptions options) : this(new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes), endpoint, options)
         {
         }
 
-        /// <summary> Initializes a new instance of DataPlaneClient from a <see cref="DataPlaneClientSettings"/>. </summary>
-        /// <param name="settings"> The settings for DataPlaneClient. </param>
+        /// <summary> Initializes a new instance of CloudHealthClient from a <see cref="CloudHealthClientSettings"/>. </summary>
+        /// <param name="settings"> The settings for CloudHealthClient. </param>
         [Experimental("SCME0002")]
-        public DataPlaneClient(DataPlaneClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
+        public CloudHealthClient(CloudHealthClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
 
@@ -86,10 +86,10 @@ namespace Azure.Monitor.CloudHealth
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        /// <summary> Initializes a new instance of HealthModel. </summary>
-        public virtual HealthModel GetHealthModelClient()
+        /// <summary> Initializes a new instance of HealthModelClient. </summary>
+        public virtual HealthModelClient GetHealthModelClient()
         {
-            return Volatile.Read(ref _cachedHealthModel) ?? Interlocked.CompareExchange(ref _cachedHealthModel, new HealthModel(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedHealthModel;
+            return Volatile.Read(ref _cachedHealthModelClient) ?? Interlocked.CompareExchange(ref _cachedHealthModelClient, new HealthModelClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedHealthModelClient;
         }
 
         /// <summary> Initializes a new instance of EntityTransitionHistory. </summary>

@@ -5,34 +5,21 @@
 
 #nullable disable
 
-using System;
 using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Microsoft.Extensions.Configuration;
 
 namespace Azure.Monitor.CloudHealth
 {
-    /// <summary> Client options for <see cref="DataPlaneClient"/>. </summary>
-    public partial class DataPlaneClientOptions : ClientOptions
+    /// <summary> Client options for <see cref="CloudHealthClient"/>. </summary>
+    public partial class CloudHealthClientOptions : ClientOptions
     {
         private const ServiceVersion LatestVersion = ServiceVersion.V2026_10_01_Preview;
 
-        /// <summary> Initializes a new instance of DataPlaneClientOptions. </summary>
-        /// <param name="version"> The service version. </param>
-        public DataPlaneClientOptions(ServiceVersion version = LatestVersion)
-        {
-            Version = version switch
-            {
-                ServiceVersion.V2026_10_01_Preview => "2026-10-01-preview",
-                _ => throw new NotSupportedException()
-            };
-            ConfigureLogging();
-        }
-
-        /// <summary> Initializes a new instance of DataPlaneClientOptions from configuration. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
         [Experimental("SCME0002")]
-        internal DataPlaneClientOptions(IConfigurationSection section) : base(section, null)
+        internal CloudHealthClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-10-01-preview";
             if (section is null || !section.Exists())

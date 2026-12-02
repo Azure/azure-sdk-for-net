@@ -14,23 +14,23 @@ using Azure.Core.Pipeline;
 
 namespace Azure.Monitor.CloudHealth
 {
-    /// <summary> The HealthModel sub-client. </summary>
-    public partial class HealthModel
+    /// <summary> The HealthModelClient sub-client. </summary>
+    public partial class HealthModelClient
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
 
-        /// <summary> Initializes a new instance of HealthModel for mocking. </summary>
-        protected HealthModel()
+        /// <summary> Initializes a new instance of HealthModelClient for mocking. </summary>
+        protected HealthModelClient()
         {
         }
 
-        /// <summary> Initializes a new instance of HealthModel. </summary>
+        /// <summary> Initializes a new instance of HealthModelClient. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal HealthModel(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
+        internal HealthModelClient(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
@@ -57,7 +57,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual Response Status(RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("HealthModel.Status");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("HealthModelClient.Status");
             scope.Start();
             try
             {
@@ -84,7 +84,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<Response> StatusAsync(RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("HealthModel.Status");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("HealthModelClient.Status");
             scope.Start();
             try
             {

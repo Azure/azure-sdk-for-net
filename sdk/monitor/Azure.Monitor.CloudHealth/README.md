@@ -1,6 +1,6 @@
-# Azure Monitor CloudHealth client library for .NET
+# Azure Monitor Health Models client library for .NET
 
-The Azure.Monitor.CloudHealth client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.
+Use the Azure Monitor Health Models data-plane client library to query model and entity health, investigate health history and diagnosis, read data annotations, and submit external health reports. This preview supports service API version `2026-10-01-preview`.
 
 ## Getting started
 
@@ -15,18 +15,73 @@ dotnet add package Azure.Monitor.CloudHealth --prerelease
 ### Prerequisites
 
 - You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).
+- An existing Azure Monitor Health Models resource. This library does not create health models or configure entities and signals; use the management API for those operations.
+- The model-specific data-plane endpoint from the resource's `properties.dataPlaneUri` property, available through management API version `2026-12-01-preview`. Use the complete URI, not an Azure Resource Manager resource ID or management endpoint.
+- A Microsoft Entra identity authorized to access the model. Read operations require `Microsoft.CloudHealth/healthmodels/read` or `Microsoft.CloudHealth/healthmodels/entities/read`, depending on the operation. The Reader role at the health-model scope grants these read permissions. Submitting reports additionally requires `Microsoft.CloudHealth/healthmodels/entities/ingestHealthReport/action`.
 
 ### Authenticate the client
 
-To authenticate with Microsoft Entra ID, pass a `TokenCredential`, such as `DefaultAzureCredential` from `Azure.Identity`, to the `DataPlaneClient` constructor.
+Use a `TokenCredential`, such as `DefaultAzureCredential` from the [Azure Identity library](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/identity/Azure.Identity), to authenticate with Microsoft Entra ID.
+
+```dotnetcli
+dotnet add package Azure.Identity
+```
+
+Set `CLOUDHEALTH_ENDPOINT` to the model's data-plane URI. `DefaultAzureCredential` supports local developer sign-in and managed identities in Azure.
+
+```C# Snippet:CloudHealth_Imports
+using System;
+using Azure;
+using Azure.Identity;
+using Azure.Monitor.CloudHealth;
+```
+
+```C# Snippet:CloudHealth_CreateClient
+var endpoint = new Uri(Environment.GetEnvironmentVariable("CLOUDHEALTH_ENDPOINT"));
+var client = new CloudHealthClient(endpoint, new DefaultAzureCredential());
+```
 
 ## Key concepts
 
+- A `CloudHealthClient` is scoped to one health model's data-plane endpoint. Reuse the client and obtain operation-specific subclients from its factory methods.
+- `HealthModelClient` reads model status. Use the returned `RootEntityName` when querying the root entity; do not derive it from the model name or endpoint.
+- History and annotation operations return `Pageable<T>` or `AsyncPageable<T>`. Enumeration follows continuation links automatically. Protocol overloads expose JSON values as `BinaryData`.
+- Health reports submit an authoritative health state for a named signal on an existing entity. They do not configure the health model.
+
 ## Examples
+
+### Read model health
+
+```C# Snippet:CloudHealth_ReadModelHealth
+Response<QueryEchoResult> response = await client.GetHealthModelClient().StatusAsync();
+
+Console.WriteLine($"Model exists: {response.Value.HealthModelExists}");
+Console.WriteLine($"Root entity: {response.Value.RootEntityName}");
+Console.WriteLine($"Health state: {response.Value.HealthModelState}");
+```
+
+### Enumerate annotations
+
+Use the root entity name returned by the model status operation.
+
+```C# Snippet:CloudHealth_ReadAnnotations
+string entityName = response.Value.RootEntityName;
+
+await foreach (DataAnnotation annotation in client.GetDataAnnotationsClient().GetAllAsync(entityName))
+{
+    Console.WriteLine($"{annotation.CreatedOn:u}: {annotation.Description}");
+}
+```
 
 ## Troubleshooting
 
+Service failures throw `RequestFailedException`, which exposes the HTTP `Status` and service `ErrorCode`. For authentication failures, check the selected Microsoft Entra identity and tenant. For authorization failures, check role assignments at the health-model or entity scope. For a missing model or entity, verify both the endpoint and the entity name.
+
+Enable [Azure SDK diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/Diagnostics.md) to investigate requests. Avoid logging tokens or sensitive health-report content.
+
 ## Next steps
+
+See the [compiled samples](tests/Samples) for executable versions of these examples and the [Azure.Core documentation](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md) for client options, retries, and response handling.
 
 ## Contributing
 

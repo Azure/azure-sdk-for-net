@@ -8,7 +8,7 @@
 namespace Azure.Monitor.CloudHealth
 {
     /// <summary></summary>
-    public partial class DataPlaneClient
+    public partial class CloudHealthClient
     {
     }
 }
