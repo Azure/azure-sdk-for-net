@@ -318,11 +318,11 @@ namespace Azure.Core.Diagnostics
         }
 
         [NonEvent]
-        public void RequestRedirect(Request request, Uri redirectUri, Response response, HttpMessageSanitizer sanitizer)
+        public void RequestRedirect(Request request, Uri redirectUri, Response response)
         {
             if (IsEnabled(EventLevel.Verbose, EventKeywords.None))
             {
-                RequestRedirect(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), sanitizer.SanitizeUrl(redirectUri.ToString()), response.Status);
+                RequestRedirect(request.ClientRequestId, response.Sanitizer.SanitizeUrl(request.Uri.ToString()), response.Sanitizer.SanitizeUrl(redirectUri.ToString()), response.Status);
             }
         }
 

@@ -13,8 +13,6 @@ namespace Azure.Core.Tests
 {
     public class RedirectPolicyTests : SyncAsyncPolicyTestBase
     {
-        private static readonly HttpMessageSanitizer s_sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
-
         public RedirectPolicyTests(bool isAsync) : base(isAsync)
         {
         }
@@ -162,7 +160,7 @@ namespace Azure.Core.Tests
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
                 message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&sig=secret"));
-            }, new RedirectPolicy(false, s_sanitizer));
+            }, new RedirectPolicy(false));
 
             Assert.AreEqual(200, response.Status);
             Assert.AreEqual(2, mockTransport.Requests.Count);
@@ -190,7 +188,7 @@ namespace Azure.Core.Tests
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
                 message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&sig=secret"));
-            }, new RedirectPolicy(false, s_sanitizer));
+            }, new RedirectPolicy(false));
 
             Assert.AreEqual(300, response.Status);
             Assert.AreEqual(51, mockTransport.Requests.Count);
@@ -217,7 +215,7 @@ namespace Azure.Core.Tests
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
                 message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&sig=secret"));
-            }, new RedirectPolicy(false, s_sanitizer));
+            }, new RedirectPolicy(false));
 
             Assert.AreEqual(300, response.Status);
             Assert.AreEqual(1, mockTransport.Requests.Count);
@@ -228,31 +226,6 @@ namespace Azure.Core.Tests
             Assert.AreEqual(mockTransport.Requests[0].ClientRequestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://example.com/?api-version=2020&sig=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("http://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
-        }
-
-        [Test]
-        [NonParallelizable]
-        public async Task SharedPolicyRedactsAllQueryParametersInEvents()
-        {
-            using var testListener = new TestEventListener();
-            testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
-
-            var mockTransport = new MockTransport(
-                new MockResponse(302).AddHeader("Location", "https://new.host/?api-version=2021&token=secret"),
-                new MockResponse(200));
-
-            var response = await SendRequestAsync(mockTransport, messageAction: message =>
-            {
-                RedirectPolicy.SetAllowAutoRedirect(message, true);
-                message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&sig=secret"));
-            }, RedirectPolicy.Shared);
-
-            Assert.AreEqual(200, response.Status);
-
-            var e = testListener.SingleEventById(20);
-
-            Assert.AreEqual("https://example.com/?api-version=REDACTED&sig=REDACTED", e.GetProperty<string>("from"));
-            Assert.AreEqual("https://new.host/?api-version=REDACTED&token=REDACTED", e.GetProperty<string>("to"));
         }
 
         [Test]

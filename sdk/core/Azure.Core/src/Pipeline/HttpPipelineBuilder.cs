@@ -163,7 +163,12 @@ namespace Azure.Core.Pipeline
                         DelayStrategy.CreateExponentialDelayStrategy(retryOptions.Delay, retryOptions.MaxDelay) :
                         DelayStrategy.CreateFixedDelayStrategy(retryOptions.Delay)));
 
-            policies.Add(new RedirectPolicy(defaultTransportOptions?.IsClientRedirectEnabled == true, sanitizer));
+            var redirectPolicy = defaultTransportOptions?.IsClientRedirectEnabled switch
+            {
+                true => new RedirectPolicy(true),
+                _ => RedirectPolicy.Shared,
+            };
+            policies.Add(redirectPolicy);
 
             AddNonNullPolicies(buildOptions.PerRetryPolicies.ToArray());
 
