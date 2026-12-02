@@ -1,0 +1,13 @@
+<Project>
+  <!-- Keep management generation aligned with its pinned npm dependencies while
+       the shared generator adopts the newer generated-code update. -->
+  <PropertyGroup>
+    <AzureGeneratorVersion>1.0.0-alpha.20261126.1</AzureGeneratorVersion>
+    <UnbrandedGeneratorVersion>1.0.0-alpha.20261120.2</UnbrandedGeneratorVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Update="Azure.Generator" Version="$(AzureGeneratorVersion)" />
+    <PackageVersion Update="Microsoft.TypeSpec.Generator.ClientModel" Version="[$(UnbrandedGeneratorVersion)]" />
+    <PackageVersion Update="Microsoft.TypeSpec.Generator.Input" Version="[$(UnbrandedGeneratorVersion)]" />
+  </ItemGroup>
+</Project>
