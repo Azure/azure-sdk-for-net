@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.DigitalAssets.Mocking
         /// <returns> Returns a <see cref="ZkpRollupResource"/> object. </returns>
         public virtual ZkpRollupResource GetZkpRollupResource(ResourceIdentifier id)
         {
-            ZkpRollupResource.ValidateResourceId(id);
             return new ZkpRollupResource(Client, id);
         }
 
@@ -40,7 +39,6 @@ namespace Azure.ResourceManager.DigitalAssets.Mocking
         /// <returns> Returns a <see cref="ZkpRollupPartitionResource"/> object. </returns>
         public virtual ZkpRollupPartitionResource GetZkpRollupPartitionResource(ResourceIdentifier id)
         {
-            ZkpRollupPartitionResource.ValidateResourceId(id);
             return new ZkpRollupPartitionResource(Client, id);
         }
     }
