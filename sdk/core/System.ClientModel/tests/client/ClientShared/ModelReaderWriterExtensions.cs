@@ -186,7 +186,9 @@ internal static class ModelReaderWriterExtensions
                 break;
             case IJsonModel<object> writeable:
                 options ??= ModelReaderWriterHelper.WireOptions;
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
                 options.ResolveProxy(writeable).Write(writer, options);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
                 break;
             case byte[] bytes:
                 writer.WriteBase64StringValue(bytes);

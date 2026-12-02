@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System.ClientModel.Internal;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 
 namespace System.ClientModel.Primitives;
@@ -15,6 +16,7 @@ namespace System.ClientModel.Primitives;
 /// This is unrelated to <see cref="PersistableModelProxyAttribute"/>, which names the type to create when reading
 /// an abstract model.
 /// </remarks>
+[Experimental("SCME0007")]
 public abstract class PersistableModelProxy
 {
     private protected PersistableModelProxy() { }
@@ -47,6 +49,7 @@ public abstract class PersistableModelProxy
 /// </para>
 /// </remarks>
 /// <typeparam name="T">The model type this proxy handles.</typeparam>
+[Experimental("SCME0007")]
 public abstract class PersistableModelProxy<T> : PersistableModelProxy, IJsonModel<T>
 {
     /// <summary>

@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
     <DefineConstants>$(DefineConstants);SOURCE_GENERATOR</DefineConstants>
+    <NoWarn>$(NoWarn);SCME0007</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

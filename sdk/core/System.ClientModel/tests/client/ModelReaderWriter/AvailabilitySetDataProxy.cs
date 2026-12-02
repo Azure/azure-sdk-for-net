@@ -10,6 +10,8 @@ using System.ClientModel.Tests.ModelReaderWriterTests;
 using System.Collections.Generic;
 using System.Text.Json;
 
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+
 namespace System.ClientModel.Tests.Client.Models.ResourceManager.Compute
 {
     public partial class AvailabilitySetDataProxy : PersistableModelProxy<AvailabilitySetData>

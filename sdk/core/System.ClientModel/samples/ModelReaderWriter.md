@@ -59,6 +59,8 @@ OutputModel? model = JsonSerializer.Deserialize<OutputModel>(json, options);
 
 In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `PersistableModelProxy<T>`, implement its JSON `Write` and `Create` methods, and add it to `ModelReaderWriterOptions.Proxies`. The proxy's other serialization methods use the JSON methods by default; override them to support another format. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off.
 
+Model proxies are experimental. Using them produces the `SCME0007` diagnostic, which you can suppress as described in [Experimental Feature Diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ExperimentalFeatures.md).
+
 For a client that uses `ClientPipelineOptions`, add a proxy to the client options' `PersistableModelProxies` **before constructing the client**. The collection becomes read-only once the client pipeline is created:
 
 ```C# Snippet:Readme_ClientOptions_PersistableModelProxies

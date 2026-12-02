@@ -3,6 +3,7 @@
 
 using System.ClientModel.Internal;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 
 namespace System.ClientModel.Primitives;
@@ -62,6 +63,7 @@ public class ModelReaderWriterOptions
     /// concurrently with serialization. The collection is read-only for the shared <see cref="Json"/> and
     /// <see cref="Xml"/> options.
     /// </remarks>
+    [Experimental("SCME0007")]
     public IList<PersistableModelProxy> Proxies
         => _proxies ??= new ModelProxyCollection(FrozenProxiesMessage, () => _index = null, frozen: _isFrozen);
 
@@ -70,7 +72,9 @@ public class ModelReaderWriterOptions
         if (_index is null && _proxies is { Count: > 0 } proxies)
         {
             var index = new Dictionary<Type, List<ProxyEntry>>();
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             foreach (PersistableModelProxy proxy in proxies)
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             {
                 ProxyEntry entry = proxy.CreateEntry();
                 if (!index.TryGetValue(entry.ModelType, out List<ProxyEntry>? entries))
@@ -95,6 +99,7 @@ public class ModelReaderWriterOptions
     /// options, so it is not affected by nested proxy calls that have completed or by concurrent operations that
     /// share these options.
     /// </remarks>
+    [Experimental("SCME0007")]
     public object? ProxiedModel => ProxyScope.GetProxiedModel(this);
 
     /// <summary>
@@ -109,6 +114,7 @@ public class ModelReaderWriterOptions
     /// <typeparam name="T">The model contract of the caller.</typeparam>
     /// <param name="model">The original model.</param>
     /// <returns>An object that writes the model through the selected proxy, or the original model.</returns>
+    [Experimental("SCME0007")]
     public IPersistableModel<T> ResolveProxy<T>(IPersistableModel<T> model)
     {
         Argument.AssertNotNull(model, nameof(model));
@@ -128,6 +134,7 @@ public class ModelReaderWriterOptions
     /// <typeparam name="T">The model contract of the caller.</typeparam>
     /// <param name="model">The original model.</param>
     /// <returns>An object that writes the model through the selected proxy, or the original model.</returns>
+    [Experimental("SCME0007")]
     public IJsonModel<T> ResolveProxy<T>(IJsonModel<T> model)
     {
         Argument.AssertNotNull(model, nameof(model));

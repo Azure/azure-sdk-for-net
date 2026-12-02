@@ -3,6 +3,8 @@
 
 using System.Text.Json;
 
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+
 namespace System.ClientModel.Primitives;
 
 internal abstract class ProxyEntry

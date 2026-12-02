@@ -237,7 +237,9 @@ public abstract class BinaryContent : IDisposable
         {
             _options = options;
             // A selected proxy is bound to this model, so deferred serialization doesn't depend on state shared with other bodies.
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             _model = options.ResolveProxy((IPersistableModel<T>)model);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             _writeAsJson = ModelReaderWriter.ShouldWriteAsJson(_model, _options);
 
             // Set MediaType to JSON if the model will be serialized as JSON

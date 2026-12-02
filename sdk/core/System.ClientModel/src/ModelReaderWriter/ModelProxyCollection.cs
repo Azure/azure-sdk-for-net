@@ -5,6 +5,8 @@ using System.ClientModel.Internal;
 using System.Collections;
 using System.Collections.Generic;
 
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+
 namespace System.ClientModel.Primitives;
 
 // Registration list exposed by options types. It becomes read-only when its owner freezes and

@@ -27,7 +27,9 @@ internal class JsonCollectionWriter : CollectionWriter
         }
         else if (model is IJsonModel<object> jsonModel)
         {
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
             options.ResolveProxy(jsonModel).Write(writer, options);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         }
         else if (model is IEnumerable enumerable)
         {
