@@ -71,7 +71,7 @@ namespace Azure.Core.Pipeline
                     // then just return the 3xx response.
                     if (AzureCoreEventSource.Singleton.IsEnabled())
                     {
-                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, response.Sanitizer.SanitizeUrl(request.Uri.ToUri()), response.Sanitizer.SanitizeUrl(redirectUri));
+                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, response.Sanitizer.SanitizeUrl(request.Uri.ToString()), response.Sanitizer.SanitizeUrl(redirectUri));
                     }
 
                     break;
@@ -106,7 +106,7 @@ namespace Azure.Core.Pipeline
             }
         }
 
-        private Uri? GetUriForRedirect(Request request, Response response)
+        private static Uri? GetUriForRedirect(Request request, Response response)
         {
             switch (response.Status)
             {
@@ -156,7 +156,7 @@ namespace Azure.Core.Pipeline
             {
                 if (AzureCoreEventSource.Singleton.IsEnabled())
                 {
-                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, response.Sanitizer.SanitizeUrl(requestUri), response.Sanitizer.SanitizeUrl(location));
+                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, response.Sanitizer.SanitizeUrl(request.Uri.ToString()), response.Sanitizer.SanitizeUrl(location));
                 }
 
                 return null;

@@ -379,6 +379,7 @@ namespace Azure.Core.Tests
             using HttpMessage message = pipeline.CreateMessage();
             message.Request.Method = RequestMethod.Get;
             message.Request.Uri.Reset(new Uri("https://example.com/?api-version=2020&custom=value&sig=secret"));
+            message.Request.Uri.AppendQuery("%61pi-version", "encoded-secret");
             if (!isClientRedirectEnabled)
             {
                 RedirectPolicy.SetAllowAutoRedirect(message, true);
@@ -392,7 +393,7 @@ namespace Azure.Core.Tests
             string requestId = message.Request.ClientRequestId;
             EventWrittenEventArgs redirectEvent = testListener.SingleEventById(20, e => e.GetProperty<string>("requestId") == requestId);
 
-            Assert.AreEqual("https://example.com/?api-version=2020&custom=value&sig=REDACTED", redirectEvent.GetProperty<string>("from"));
+            Assert.AreEqual("https://example.com/?api-version=2020&custom=value&sig=REDACTED&%61pi-version=REDACTED", redirectEvent.GetProperty<string>("from"));
             Assert.AreEqual("https://new.host/?api-version=2021&custom=value&token=REDACTED", redirectEvent.GetProperty<string>("to"));
 
             // The redirect URLs should be formatted consistently with the Request events.

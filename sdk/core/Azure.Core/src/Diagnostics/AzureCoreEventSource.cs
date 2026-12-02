@@ -322,7 +322,7 @@ namespace Azure.Core.Diagnostics
         {
             if (IsEnabled(EventLevel.Verbose, EventKeywords.None))
             {
-                RequestRedirect(request.ClientRequestId, response.Sanitizer.SanitizeUrl(request.Uri.ToUri()), response.Sanitizer.SanitizeUrl(redirectUri), response.Status);
+                RequestRedirect(request.ClientRequestId, response.Sanitizer.SanitizeUrl(request.Uri.ToString()), response.Sanitizer.SanitizeUrl(redirectUri), response.Status);
             }
         }
 
