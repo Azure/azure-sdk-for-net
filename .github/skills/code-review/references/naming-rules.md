@@ -58,9 +58,13 @@ as written; these checks are a starting point, not the full set.
 declarations, or on local variables. If an internal declaration is the *cause* of a bad public
 name, anchor the comment on the public member and reference the internal one as the cause.
 
-<a name="naming-boolean-properties-parameters" href="#naming-boolean-properties-parameters">§</a> **In management-plane libraries, Boolean properties and parameters** read affirmatively and
-start with a verb such as `Is`, `Can`, or `Has` (`IsEnabled`/`isEnabled`, not
-`IsNotDisabled`/`isNotDisabled`).
+<a name="naming-boolean-properties-parameters" href="#naming-boolean-properties-parameters">§</a> **Boolean properties and parameters start with a verb such as `Is`, `Can`, or `Has`, followed
+by at least one more word** (`IsEnabled`/`isEnabled`, not `Enabled`/`enabled` or a bare verb such as
+`force` or `overwrite`). This supersedes the Framework Design Guidelines'
+[Names of Properties](https://learn.microsoft.com/dotnet/standard/design-guidelines/names-of-type-members#names-of-properties)
+guidance, which allows the prefix "only where it adds value". Do **not** flag a name that has
+shipped in a GA release, even on a line the PR changes. Report a negated name once, under the
+[affirmative-naming rule](#fdg-naming-booleans).
 
 <a name="naming-analyzer-coverage" href="#naming-analyzer-coverage">§</a> **Naming analyzers run only on shipping client libraries, and many projects opt out.**
 `EnableClientSdkAnalyzers` defaults on only when `IsShippingClientLibrary` is true

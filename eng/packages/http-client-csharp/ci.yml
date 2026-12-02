@@ -87,6 +87,8 @@ extends:
       RegenerationJobCount: 18
       MinimumPerJob: 10
       OnlyGenerateTypespec: true
+    # The Test job runs close to the default 60 minute job timeout.
+    TestTimeoutInMinutes: 90
     TestMatrix:
       All:
         TestArguments: -UnitTests -GenerationChecks -Filter .NET
