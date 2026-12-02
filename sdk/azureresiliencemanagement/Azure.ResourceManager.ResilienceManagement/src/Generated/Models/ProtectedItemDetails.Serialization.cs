@@ -98,19 +98,14 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             if (options.Format != "W" && Optional.IsDefined(Location))
             {
                 writer.WritePropertyName("location"u8);
-                writer.WriteStringValue(Location);
+                writer.WriteStringValue(Location.Value);
             }
             if (options.Format != "W" && Optional.IsCollectionDefined(RecoveryLocations))
             {
                 writer.WritePropertyName("recoveryLocations"u8);
                 writer.WriteStartArray();
-                foreach (string item in RecoveryLocations)
+                foreach (AzureLocation item in RecoveryLocations)
                 {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
                     writer.WriteStringValue(item);
                 }
                 writer.WriteEndArray();
@@ -161,8 +156,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             ResourceIdentifier containerResourceId = default;
             ResourceIdentifier protectedItemId = default;
             ResourceProtectionState? protectionState = default;
-            string location = default;
-            IReadOnlyList<string> recoveryLocations = default;
+            AzureLocation? location = default;
+            IReadOnlyList<AzureLocation> recoveryLocations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -204,7 +199,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    location = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    location = new AzureLocation(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("recoveryLocations"u8))
@@ -213,17 +212,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<AzureLocation> array = new List<AzureLocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(new AzureLocation(item.GetString()));
                     }
                     recoveryLocations = array;
                     continue;
@@ -239,7 +231,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 protectedItemId,
                 protectionState,
                 location,
-                recoveryLocations ?? new ChangeTrackingList<string>(),
+                recoveryLocations ?? new ChangeTrackingList<AzureLocation>(),
                 additionalBinaryDataProperties);
         }
     }

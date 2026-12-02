@@ -4,9 +4,16 @@
 
 ### Features Added
 
+- Added support for API version `2026-11-30-preview`, including cyber recovery configuration profiles and regional resiliency goals.
+
 ### Breaking Changes
 
 ### Bugs Fixed
+
+- Preserved the `UnifiedResilienceItemProperties.ZonalResiliency` property from version 1.0.0.
+- Kept zonal and regional resiliency goal requirements independent.
+- Preserved the legacy drill resource model factory overload.
+- Kept omitted recovery configuration profile fields out of partial update requests.
 
 ### Other Changes
 

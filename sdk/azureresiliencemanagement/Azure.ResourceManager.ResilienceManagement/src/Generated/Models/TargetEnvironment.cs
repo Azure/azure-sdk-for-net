@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Azure.Core;
 using Azure.ResourceManager.ResilienceManagement;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
@@ -22,7 +23,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetSubscriptionIds"> The subscription identifiers available as recovery targets. </param>
         /// <param name="targetLocations"> The Azure locations available as recovery targets. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="targetSubscriptionIds"/> or <paramref name="targetLocations"/> is null. </exception>
-        public TargetEnvironment(IEnumerable<Guid> targetSubscriptionIds, IEnumerable<string> targetLocations)
+        public TargetEnvironment(IEnumerable<Guid> targetSubscriptionIds, IEnumerable<AzureLocation> targetLocations)
         {
             Argument.AssertNotNull(targetSubscriptionIds, nameof(targetSubscriptionIds));
             Argument.AssertNotNull(targetLocations, nameof(targetLocations));
@@ -35,7 +36,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetSubscriptionIds"> The subscription identifiers available as recovery targets. </param>
         /// <param name="targetLocations"> The Azure locations available as recovery targets. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TargetEnvironment(IList<Guid> targetSubscriptionIds, IList<string> targetLocations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TargetEnvironment(IList<Guid> targetSubscriptionIds, IList<AzureLocation> targetLocations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetSubscriptionIds = targetSubscriptionIds;
             TargetLocations = targetLocations;
@@ -46,6 +47,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public IList<Guid> TargetSubscriptionIds { get; }
 
         /// <summary> The Azure locations available as recovery targets. </summary>
-        public IList<string> TargetLocations { get; }
+        public IList<AzureLocation> TargetLocations { get; }
     }
 }

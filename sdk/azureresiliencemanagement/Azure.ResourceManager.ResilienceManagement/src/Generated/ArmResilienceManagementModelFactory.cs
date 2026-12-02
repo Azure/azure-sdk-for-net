@@ -40,19 +40,19 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
 
         /// <summary> Properties of a goal assignment. </summary>
         /// <param name="isZonalResiliencyRequired"> Whether zonal resiliency is required for this goal assignment. </param>
-        /// <param name="requireRegionalResiliency"> Whether regional resiliency is required for this goal assignment. </param>
+        /// <param name="isRegionalResiliencyRequired"> Whether regional resiliency is required for this goal assignment. </param>
         /// <param name="regionalObjectives"> Recovery objectives targeted for regional resiliency. </param>
         /// <param name="serviceLevelResources"> List of service level resources. </param>
         /// <param name="provisioningState"> The provisioning state of the goal assignment. </param>
         /// <param name="errorDetails"> Details of any errors encountered during the operation. </param>
         /// <returns> A new <see cref="Models.GoalAssignmentProperties"/> instance for mocking. </returns>
-        public static GoalAssignmentProperties GoalAssignmentProperties(bool isZonalResiliencyRequired = default, bool? requireRegionalResiliency = default, RegionalObjectives regionalObjectives = default, IEnumerable<ServiceLevelTarget> serviceLevelResources = default, ResilienceManagementProvisioningState? provisioningState = default, ResponseError errorDetails = default)
+        public static GoalAssignmentProperties GoalAssignmentProperties(bool isZonalResiliencyRequired = default, bool? isRegionalResiliencyRequired = default, RegionalObjectives regionalObjectives = default, IEnumerable<ServiceLevelTarget> serviceLevelResources = default, ResilienceManagementProvisioningState? provisioningState = default, ResponseError errorDetails = default)
         {
             serviceLevelResources ??= new ChangeTrackingList<ServiceLevelTarget>();
 
             return new GoalAssignmentProperties(
                 isZonalResiliencyRequired,
-                requireRegionalResiliency,
+                isRegionalResiliencyRequired,
                 regionalObjectives,
                 (serviceLevelResources ?? new ChangeTrackingList<ServiceLevelTarget>()).ToList(),
                 provisioningState,
@@ -370,12 +370,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetSubscriptionIds"> The subscription identifiers available as recovery targets. </param>
         /// <param name="targetLocations"> The Azure locations available as recovery targets. </param>
         /// <returns> A new <see cref="Models.TargetEnvironment"/> instance for mocking. </returns>
-        public static TargetEnvironment TargetEnvironment(IEnumerable<Guid> targetSubscriptionIds = default, IEnumerable<string> targetLocations = default)
+        public static TargetEnvironment TargetEnvironment(IEnumerable<Guid> targetSubscriptionIds = default, IEnumerable<AzureLocation> targetLocations = default)
         {
             targetSubscriptionIds ??= new ChangeTrackingList<Guid>();
-            targetLocations ??= new ChangeTrackingList<string>();
+            targetLocations ??= new ChangeTrackingList<AzureLocation>();
 
-            return new TargetEnvironment((targetSubscriptionIds ?? new ChangeTrackingList<Guid>()).ToList(), (targetLocations ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new TargetEnvironment((targetSubscriptionIds ?? new ChangeTrackingList<Guid>()).ToList(), (targetLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(), default);
         }
 
         /// <summary> Details of the recovery orchestration plan failover operation execution. </summary>
@@ -446,7 +446,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="subscriptionId"> The target Azure subscription identifier. </param>
         /// <param name="location"> The target Azure location. </param>
         /// <returns> A new <see cref="Models.TargetScope"/> instance for mocking. </returns>
-        public static TargetScope TargetScope(Guid subscriptionId = default, string location = default)
+        public static TargetScope TargetScope(Guid subscriptionId = default, AzureLocation location = default)
         {
             return new TargetScope(subscriptionId, location, default);
         }
@@ -543,6 +543,24 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 (backupType ?? new ChangeTrackingList<RecoveryPointBackupType>()).ToList(),
                 recoveryPointHealthStatus,
                 default);
+        }
+
+        /// <summary> The request body for updating a recovery configuration profile. </summary>
+        /// <param name="properties"> The resource-specific properties. </param>
+        /// <returns> A new <see cref="Models.RecoveryConfigProfilePatch"/> instance for mocking. </returns>
+        public static RecoveryConfigProfilePatch RecoveryConfigProfilePatch(RecoveryConfigProfileUpdateProperties properties = default)
+        {
+            return new RecoveryConfigProfilePatch(properties, default);
+        }
+
+        /// <summary> The writable recovery configuration profile properties that can be updated. </summary>
+        /// <param name="targetScope"> The subscription and location targeted by this profile. </param>
+        /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
+        /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
+        /// <returns> A new <see cref="Models.RecoveryConfigProfileUpdateProperties"/> instance for mocking. </returns>
+        public static RecoveryConfigProfileUpdateProperties RecoveryConfigProfileUpdateProperties(TargetScope targetScope = default, WorkloadConfig workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default)
+        {
+            return new RecoveryConfigProfileUpdateProperties(targetScope, workloadConfig, recoveryPointPolicy, default);
         }
 
         /// <param name="bodyError"> The error object. </param>
@@ -823,9 +841,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="location"> The location of the protected resource. </param>
         /// <param name="recoveryLocations"> The locations that support recovery of the protected item. </param>
         /// <returns> A new <see cref="Models.ProtectedItemDetails"/> instance for mocking. </returns>
-        public static ProtectedItemDetails ProtectedItemDetails(ResourceIdentifier vaultResourceId = default, ResourceIdentifier containerResourceId = default, ResourceIdentifier protectedItemId = default, ResourceProtectionState? protectionState = default, string location = default, IEnumerable<string> recoveryLocations = default)
+        public static ProtectedItemDetails ProtectedItemDetails(ResourceIdentifier vaultResourceId = default, ResourceIdentifier containerResourceId = default, ResourceIdentifier protectedItemId = default, ResourceProtectionState? protectionState = default, AzureLocation? location = default, IEnumerable<AzureLocation> recoveryLocations = default)
         {
-            recoveryLocations ??= new ChangeTrackingList<string>();
+            recoveryLocations ??= new ChangeTrackingList<AzureLocation>();
 
             return new ProtectedItemDetails(
                 vaultResourceId,
@@ -833,7 +851,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 protectedItemId,
                 protectionState,
                 location,
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
+                (recoveryLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 default);
         }
 
@@ -2317,14 +2335,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 default);
         }
 
-        /// <param name="assignmentId"> Arm id of the goal assignment. </param>
-        /// <param name="isZonalResiliencyRequired"> Whether the goal is required for the service group. </param>
-        /// <returns> A new <see cref="Models.ResilienceManagementGoalsInfo"/> instance for mocking. </returns>
-        public static ResilienceManagementGoalsInfo ResilienceManagementGoalsInfo(ResourceIdentifier assignmentId = default, bool? isZonalResiliencyRequired = default)
-        {
-            return new ResilienceManagementGoalsInfo(assignmentId, isZonalResiliencyRequired is null ? default : new UnifiedResilienceItemGoalRequirement(isZonalResiliencyRequired.GetValueOrDefault(), default), isZonalResiliencyRequired is null ? default : new UnifiedResilienceItemGoalRequirement(isZonalResiliencyRequired.GetValueOrDefault(), default), default);
-        }
-
         /// <summary> Definition of the resiliency posture computed for the unified resilience item. </summary>
         /// <param name="zonalResiliency"> The zonal resiliency section of the resiliency posture. </param>
         /// <param name="regionalResiliency"> The regional resiliency section of the resiliency posture. </param>
@@ -2678,56 +2688,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 lastRunState,
                 lastRunDuration,
                 lastRunAttestation,
-                default,
-                default);
-        }
-
-        /// <summary>
-        /// Properties of the Resiliency Drill Resource
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.RegionalDrillResourceProperties"/> and <see cref="Models.ZonalDrillResourceProperties"/>.
-        /// </summary>
-        /// <param name="resourceId"> ARM Id of the underlying resource. </param>
-        /// <param name="resourceType"> Type of the Drill resource. </param>
-        /// <param name="activeLocations"> Active location and zones of the Azure resource. </param>
-        /// <param name="recoveryLocations"> List of recovery locations and zones of the Azure resource. </param>
-        /// <param name="inclusionState"> Inclusion State of the Drill resource in Drill. </param>
-        /// <param name="recoveryPlanInclusionState"> Inclusion State of the Drill resource in Recovery Plan. </param>
-        /// <param name="recoveryPlanExclusionReason"> Exclusion reason of the Drill resource in Recovery Plan. </param>
-        /// <param name="resourceProtectionSolutionType"> Protection Solution Type of the Drill resource. </param>
-        /// <param name="readinessState"> Readiness State of the Drill resource. </param>
-        /// <param name="faultState"> Fault State of the Drill resource. </param>
-        /// <param name="faultProperties"> Fault Properties. </param>
-        /// <param name="forceInclusionState"> ForceInclusion status for this resource. Has the customer forceIncluded it?. </param>
-        /// <param name="attentionReason"> Attention reason if the Status is 'NeedsAttention'. </param>
-        /// <param name="advisorRecommendationTypeId"> Recommendation Type Id for the recommendation. </param>
-        /// <param name="rbacAssignmentError"> Last RBAC assignment error, if any. </param>
-        /// <param name="monitoringRbacAssignmentError"> Monitoring RBAC assignment error, if any. </param>
-        /// <param name="provisioningState"> Provisioning state. </param>
-        /// <param name="drillType"></param>
-        /// <returns> A new <see cref="Models.DrillResourceProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DrillResourceProperties DrillResourceProperties(ResourceIdentifier resourceId, ResourceType resourceType, IEnumerable<string> activeLocations, IEnumerable<string> recoveryLocations, DrillResourceInclusionState? inclusionState, ResourceInclusionState? recoveryPlanInclusionState, RecoveryPlanExclusionReason? recoveryPlanExclusionReason, ResourceProtectionSolutionType? resourceProtectionSolutionType, DrillResourceReadinessState? readinessState, DrillResourceFaultState? faultState, FaultProperties faultProperties, DrillResourceForceInclusionState? forceInclusionState, DrillResourceAttentionReason attentionReason, string advisorRecommendationTypeId, ResilienceManagementErrorDetail rbacAssignmentError, ResilienceManagementErrorDetail monitoringRbacAssignmentError, ResilienceManagementProvisioningState? provisioningState, string drillType)
-        {
-            return new Models.DrillResourceProperties(
-                resourceId,
-                resourceType,
-                (activeLocations ?? new ChangeTrackingList<string>()).ToList(),
-                (recoveryLocations ?? new ChangeTrackingList<string>()).ToList(),
-                inclusionState,
-                recoveryPlanInclusionState,
-                recoveryPlanExclusionReason,
-                resourceProtectionSolutionType,
-                readinessState,
-                faultState,
-                faultProperties,
-                forceInclusionState,
-                attentionReason,
-                advisorRecommendationTypeId,
-                rbacAssignmentError,
-                monitoringRbacAssignmentError,
-                provisioningState,
-                drillType is null ? default : new DrillType(drillType),
-                default,
                 default,
                 default);
         }
