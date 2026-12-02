@@ -496,6 +496,8 @@ on top of that shared foundation.
 
 Every changed file's patch is already exported to `/tmp/gh-aw/pr-review-input/`. `files.json` lists each changed file with its status, line counts, and the files under `patches/` that hold its patch; where GitHub omitted a patch, the input contains a diff computed from the merge-base and head content, the full text of an added or removed file, or a note for binary content or an unchanged rename. The local checkout contains only `.github`, so read surrounding code with `get_file_contents` at the target head commit.
 
+When the pull request changes a package version pin, `dependency-report.md` in the same directory records each newly pinned version's source commit and the dependency versions it was built against, from the package metadata on the Azure SDK dev feed. Read it in full before judging any pin, or any concern about one.
+
 Read GitHub data with the GitHub MCP `pull_request_read` tool. Page every list to its end; a first page is not the full history.
 
 - `get`: the pull request, including its `changed_files` count.

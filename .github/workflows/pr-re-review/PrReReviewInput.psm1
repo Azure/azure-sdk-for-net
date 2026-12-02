@@ -421,4 +421,274 @@ function Export-PrReReviewHistory {
     return $threads.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory
+# This repository's package source in NuGet.Config, which also proxies the nuget.org packages it uses.
+$script:PackageFeedIndex = 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-net/nuget/v3/index.json'
+# Package items as this repository writes them, one per line, with attributes in any order.
+$script:PackagePinPattern = '<\s*(?:PackageVersion|PackageReference|GlobalPackageReference)\b(?=[^>]*\s(?:Include|Update)\s*=\s*"(?<id>[^"]*)")(?=[^>]*\s(?:Version|VersionOverride)\s*=\s*"(?<version>[^"]*)")'
+
+function Get-PrReReviewFeedText {
+    param([Parameter(Mandatory)][string]$Uri)
+
+    try {
+        $response = Invoke-WebRequest -Uri $Uri -TimeoutSec 15 -MaximumRetryCount 1 -RetryIntervalSec 2
+    } catch [Microsoft.PowerShell.Commands.HttpResponseException] {
+        if ($_.Exception.Response.StatusCode -eq [Net.HttpStatusCode]::NotFound) { return $null }
+        throw
+    }
+    $content = $response.Content
+    if ($content -is [byte[]]) { $content = [Text.UTF8Encoding]::new($false, $true).GetString($content) }
+    return ([string]$content).TrimStart([char]0xFEFF)
+}
+
+function Test-PrReReviewLiteralPin {
+    param([AllowEmptyString()][string]$Id, [AllowEmptyString()][string]$Version)
+
+    return $Id.Length -le 100 -and $Id -cmatch '^[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*$' -and
+        $Version.Length -le 64 -and $Version -cmatch '^\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$'
+}
+
+function Get-PrReReviewChangedPins {
+    param([Parameter(Mandatory)][AllowEmptyString()][string]$Patch)
+
+    $added = [System.Collections.Generic.List[object]]::new()
+    $removed = [System.Collections.Generic.List[object]]::new()
+    $line = 0
+    foreach ($text in $Patch -split "`n") {
+        if ($text -cmatch '^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@') {
+            $line = [int]$Matches[1]
+            continue
+        }
+        $kind = if ($text.Length -gt 0) { $text[0] } else { ' ' }
+        if ($kind -ceq '\') { continue }
+        $match = [regex]::Match($text, $script:PackagePinPattern)
+        if ($match.Success) {
+            $pin = [pscustomobject]@{ Id = $match.Groups['id'].Value; Version = $match.Groups['version'].Value; Line = $line; Previous = $null }
+            if ($kind -ceq '+') { $added.Add($pin) } elseif ($kind -ceq '-') { $removed.Add($pin) }
+        }
+        if ($kind -cne '-') { $line++ }
+    }
+
+    # A removed pin of the same package is what an added pin replaced; the same version means it only moved.
+    foreach ($pin in $added) {
+        $same = $removed | Where-Object { $_.Id -eq $pin.Id -and $_.Version -ceq $pin.Version } | Select-Object -First 1
+        if ($same) {
+            [void]$removed.Remove($same)
+            continue
+        }
+        $previous = $removed | Where-Object { $_.Id -eq $pin.Id } | Select-Object -First 1
+        if ($previous) {
+            [void]$removed.Remove($previous)
+            $pin.Previous = $previous.Version
+        }
+        $pin
+    }
+}
+
+function ConvertTo-PrReReviewFeedVersion {
+    param([Parameter(Mandatory)][string]$Version)
+
+    $core, $prerelease = $Version.Split('+')[0] -split '-', 2
+    $parts = @($core.Split('.') | ForEach-Object { [string][long]$_ })
+    if ($parts.Count -eq 2) { $parts += '0' }
+    if ($parts.Count -eq 4 -and $parts[3] -ceq '0') { $parts = $parts[0..2] }
+    $normalized = $parts -join '.'
+    if ($prerelease) { $normalized += "-$prerelease" }
+    return $normalized.ToLowerInvariant()
+}
+
+function Get-PrReReviewCommitPlacement {
+    param([string]$Repository, [string]$Commit, [string]$HeadSha, [string]$BaseSha)
+
+    try {
+        $toHead = ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/compare/$Commit...${HeadSha}?per_page=1"))
+        $toBase = ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/compare/$Commit...${BaseSha}?per_page=1"))
+    } catch {
+        Write-Host "Could not compare $Commit with the pull request: $($_.Exception.Message)"
+        return "commit $Commit, which could not be compared with this pull request"
+    }
+    if ($toBase.status -cin 'ahead', 'identical') {
+        return "commit $Commit on the base branch, not from this pull request"
+    }
+    if ($toHead.status -ceq 'identical') {
+        return "commit $Commit, the head of this pull request"
+    }
+    if ($toHead.status -ceq 'ahead') {
+        $count = [int]$toHead.ahead_by
+        return "commit $Commit from this pull request, $count commit$(if ($count -ne 1) { 's' }) before its head"
+    }
+    return "commit $Commit, which is in neither this pull request nor its base branch"
+}
+
+function Export-PrReReviewDependencyReport {
+    param(
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Files,
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][string]$HeadSha,
+        [Parameter(Mandatory)][string]$BaseSha,
+        [Parameter(Mandatory)][string]$InputDirectory,
+        [int]$MaxLookups = 30
+    )
+
+    $pins = @(foreach ($file in $Files) {
+        if ($null -eq $file.patch -or [string]$file.filename -notmatch '\.(?:props|targets|csproj)$') { continue }
+        foreach ($pin in (Get-PrReReviewChangedPins ([string]$file.patch))) {
+            $pin | Add-Member -NotePropertyName Path -NotePropertyValue ([string]$file.filename) -PassThru
+        }
+    })
+    if ($pins.Count -eq 0) {
+        return 0
+    }
+
+    $skipped = [System.Collections.Generic.List[string]]::new()
+    $packages = [ordered]@{}
+    foreach ($pin in $pins) {
+        if (!(Test-PrReReviewLiteralPin $pin.Id $pin.Version)) {
+            $skipped.Add("- ``$($pin.Path)`` line $($pin.Line): not looked up, because its id or version is not a literal NuGet id and version")
+            continue
+        }
+        $key = "$($pin.Id.ToLowerInvariant())/$(ConvertTo-PrReReviewFeedVersion $pin.Version)"
+        if (!$packages.Contains($key)) {
+            $packages[$key] = [System.Collections.Generic.List[object]]::new()
+        }
+        $packages[$key].Add($pin)
+    }
+
+    $baseAddress = $null
+    $headPins = @{}
+    $placements = @{}
+    $lookups = 0
+    $deadline = [DateTime]::UtcNow.AddMinutes(2)
+    $sections = [System.Collections.Generic.List[string]]::new()
+    foreach ($key in $packages.Keys) {
+        $locations = $packages[$key]
+        if ($lookups -ge $MaxLookups -or [DateTime]::UtcNow -gt $deadline) {
+            foreach ($pin in $locations) {
+                $skipped.Add("- ``$($pin.Path)`` line $($pin.Line): not looked up, because the report reached its lookup limit")
+            }
+            continue
+        }
+        $lookups++
+        $first = $locations[0]
+        $lines = [System.Collections.Generic.List[string]]::new()
+        $lines.Add("## $($first.Id) $($first.Version)")
+        $lines.Add('')
+        $pinnedIn = foreach ($pin in $locations) {
+            $was = if ($null -eq $pin.Previous) { 'newly pinned' } elseif (Test-PrReReviewLiteralPin $pin.Id $pin.Previous) { "was $($pin.Previous)" } else { 'was not a literal version' }
+            "``$($pin.Path)`` line $($pin.Line) ($was)"
+        }
+        $lines.Add("- Pinned in: $($pinnedIn -join '; ')")
+
+        $nuspec = $null
+        try {
+            if (!$baseAddress) {
+                $index = ConvertFrom-Json (Get-PrReReviewFeedText $script:PackageFeedIndex)
+                $baseAddress = [string](@($index.resources | Where-Object { $_.'@type' -ceq 'PackageBaseAddress/3.0.0' })[0].'@id')
+                if ($baseAddress -cnotmatch '^https://\S+/$') { throw 'The feed index lists no package base address.' }
+            }
+            $id, $version = $key -split '/', 2
+            $text = Get-PrReReviewFeedText "$baseAddress$id/$version/$id.nuspec"
+            if ($null -eq $text) {
+                $lines.Add('- Not found on the dev feed.')
+            } else {
+                $settings = [Xml.XmlReaderSettings]::new()
+                $settings.DtdProcessing = [Xml.DtdProcessing]::Prohibit
+                $settings.XmlResolver = $null
+                $nuspec = [xml]::new()
+                $nuspec.Load([Xml.XmlReader]::Create([IO.StringReader]::new($text), $settings))
+            }
+        } catch {
+            Write-Host "Could not look up $($first.Id) $($first.Version): $($_.Exception.Message)"
+            $lines.Add('- Lookup failed.')
+            $nuspec = $null
+        }
+
+        if ($nuspec) {
+            $metadata = $nuspec.SelectSingleNode("/*[local-name()='package']/*[local-name()='metadata']")
+            $source = $metadata.SelectSingleNode("*[local-name()='repository']")
+            $url = if ($source) { [string]$source.GetAttribute('url') } else { '' }
+            $commit = if ($source) { [string]$source.GetAttribute('commit') } else { '' }
+            $builtFrom = if ($commit -cnotmatch '^[0-9a-f]{40}$') {
+                'not recorded'
+            } elseif ((($url.TrimEnd('/')) -replace '\.git$', '') -eq "https://github.com/$Repository") {
+                if (!$placements.ContainsKey($commit)) {
+                    $placements[$commit] = Get-PrReReviewCommitPlacement -Repository $Repository -Commit $commit -HeadSha $HeadSha -BaseSha $BaseSha
+                }
+                $placements[$commit]
+            } elseif ($url -cmatch '^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') {
+                "$url commit $commit"
+            } else {
+                "commit $commit of an unrecognized repository"
+            }
+            $lines.Add("- Built from: $builtFrom")
+
+            $dependencies = $metadata.SelectSingleNode("*[local-name()='dependencies']")
+            $units = [System.Collections.Generic.List[Xml.XmlElement]]::new()
+            if ($dependencies) {
+                foreach ($group in $dependencies.SelectNodes("*[local-name()='group']")) { $units.Add($group) }
+                if ($units.Count -eq 0 -and $dependencies.SelectNodes("*[local-name()='dependency']").Count -gt 0) { $units.Add($dependencies) }
+            }
+            $sets = [ordered]@{}
+            $all = [System.Collections.Generic.List[object]]::new()
+            foreach ($unit in $units) {
+                $framework = [string]$unit.GetAttribute('targetFramework')
+                if ([object]::ReferenceEquals($unit, $dependencies) -or !$framework) { $framework = 'all frameworks' }
+                elseif ($framework -cnotmatch '^[A-Za-z0-9.+_-]{1,40}$') { $framework = 'an unnamed framework' }
+                $entries = foreach ($dependency in $unit.SelectNodes("*[local-name()='dependency']")) {
+                    $dependencyId = [string]$dependency.GetAttribute('id')
+                    $dependencyVersion = [string]$dependency.GetAttribute('version')
+                    if ($dependencyId.Length -gt 100 -or $dependencyId -cnotmatch '^[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*$') { continue }
+                    if ($dependencyVersion -cnotmatch '^[\[(]?[0-9A-Za-z.+, -]{0,60}[\])]?$') { $dependencyVersion = '' }
+                    $all.Add([pscustomobject]@{ Id = $dependencyId; Version = $dependencyVersion })
+                    "$dependencyId $dependencyVersion".Trim()
+                }
+                $set = if ($entries) { $entries -join ', ' } else { 'none' }
+                if (!$sets.Contains($set)) { $sets[$set] = [System.Collections.Generic.List[string]]::new() }
+                $sets[$set].Add($framework)
+            }
+            if ($sets.Count -eq 0) {
+                $lines.Add('- Dependencies: none')
+            }
+            foreach ($set in $sets.Keys) {
+                $lines.Add("- Dependencies for $($sets[$set] -join ', '): $set")
+            }
+
+            $differences = [System.Collections.Generic.List[string]]::new()
+            foreach ($path in @($locations.Path | Select-Object -Unique)) {
+                if (!$headPins.ContainsKey($path)) {
+                    $headPins[$path] = @(try {
+                        foreach ($line in ((Get-PrReReviewHeadContent -Repository $Repository -HeadSha $HeadSha -Path $path) -split "`n")) {
+                            $match = [regex]::Match($line, $script:PackagePinPattern)
+                            if ($match.Success -and (Test-PrReReviewLiteralPin $match.Groups['id'].Value $match.Groups['version'].Value)) {
+                                [pscustomobject]@{ Id = $match.Groups['id'].Value; Version = $match.Groups['version'].Value }
+                            }
+                        }
+                    } catch {
+                        Write-Host "Could not read $path at the head commit: $($_.Exception.Message)"
+                    })
+                }
+                foreach ($dependency in ($all | Sort-Object Id, Version -Unique)) {
+                    foreach ($pinned in ($headPins[$path] | Where-Object { $_.Id -eq $dependency.Id -and $_.Version -cne $dependency.Version })) {
+                        $difference = "$($pinned.Id) $($pinned.Version) in ``$path``"
+                        if (!$differences.Contains($difference)) { $differences.Add($difference) }
+                    }
+                }
+            }
+            if ($differences.Count -gt 0) {
+                $lines.Add("- Pinned differently in the same file: $($differences -join '; ')")
+            }
+        }
+        $sections.Add($lines -join "`n")
+    }
+    if ($skipped.Count -gt 0) {
+        $sections.Add("## Not looked up`n`n$($skipped -join "`n")")
+    }
+
+    $report = "# Package versions this pull request pins`n`n" +
+        "From each package's metadata (nuspec) on the Azure SDK dev feed, which also serves the nuget.org packages this repository uses. " +
+        "A package records the commit it was built from and each dependency at the version it was built against, as a minimum version.`n`n" +
+        ($sections -join "`n`n") + "`n"
+    [IO.File]::WriteAllText((Join-Path $InputDirectory 'dependency-report.md'), $report)
+    return $pins.Count
+}
+
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Export-PrReReviewDependencyReport
