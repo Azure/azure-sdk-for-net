@@ -40,6 +40,7 @@ export async function createEmitterTestHost(): Promise<TestHost> {
 
 export interface ArmTypeSpecCompileOptions {
   providerNamespace?: string;
+  imports?: readonly string[];
 }
 
 export async function typeSpecCompile(
@@ -54,6 +55,7 @@ export async function typeSpecCompile(
     import "@azure-tools/typespec-azure-core";
     import "@azure-tools/typespec-azure-resource-manager";
     import "@azure-tools/typespec-client-generator-core";
+    ${options?.imports?.map((name) => `import ${JSON.stringify(name)};`).join("\n") ?? ""}
     using TypeSpec.Http;
     using TypeSpec.Rest;
     using TypeSpec.Versioning;
