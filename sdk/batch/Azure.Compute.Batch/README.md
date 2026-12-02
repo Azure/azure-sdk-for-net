@@ -1255,6 +1255,13 @@ and `BATCH_TENANT_ID` to the tenant containing the test accounts. This explicitl
 credential selection is unchanged. Service-principal and pipeline credentials still take precedence.
 
 Configure `batch_account_name` and `batch_account_uri` for the Batch service allocation account.
+`BatchSharedKeyIntegrationTests` also requires `batch_account_key` and an account that
+allows Shared Key authentication. The tests explicitly use `TestAuthMethods.NamedKey`
+to verify a JSON-body pool-creation POST and an empty-body `EnableJob` POST in both
+synchronous and asynchronous modes. They create zero-node pools and jobs and wait for
+cleanup to complete. The account key and authorization headers are sanitized in recordings;
+Playback verifies the recorded interactions, while Record and Live modes validate
+shared-key authentication against the service.
 For user-subscription tests, also configure `batch_usersub_account_name`,
 `batch_usersub_account_uri`, and `diskencryptionset_id`. Account endpoints must omit `https://`.
 Keep credentials out of source control.
