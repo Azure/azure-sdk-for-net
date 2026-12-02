@@ -880,6 +880,29 @@ Describe 'Compiled re-review size gate' {
             $env:GITHUB_OUTPUT = $previous
         }
     }
+
+    It 'asks the base branch tip''s ready gate, and skips a pull request marked ready when that branch predates it (<Label>)' -ForEach @(
+        @{ Label = 'gate deployed'; Deployed = $true; Output = 'review=true' }
+        @{ Label = 'gate missing'; Deployed = $false; Output = 'review=false' }
+    ) {
+        $run = (Get-YamlBlock (Get-GateStep 'Check whether a pull request marked ready needs a re-review').Lines.ToArray() 'run: |' 8) -join "`n"
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $gate = Join-Path $root '.pr-re-review-helpers' '.github' 'workflows' 'pr-re-review' 'Invoke-PrReReviewReadyGate.ps1'
+        [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($gate))
+        if ($Deployed) {
+            [IO.File]::WriteAllText($gate, 'Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value ''review=true''')
+        }
+        $previous = $env:GITHUB_OUTPUT
+        $env:GITHUB_OUTPUT = Join-Path $TestDrive "output-$([guid]::NewGuid())"
+        Push-Location $root
+        try {
+            & ([scriptblock]::Create($run))
+            Get-Content $env:GITHUB_OUTPUT | Should -Be @($Output)
+        } finally {
+            Pop-Location
+            $env:GITHUB_OUTPUT = $previous
+        }
+    }
 }
 
 Describe 'Re-review prompt' {

@@ -344,11 +344,32 @@ function Test-PrReReviewVisibleBy {
     return $times.Count -gt 0 -and ($times | Sort-Object -Descending | Select-Object -First 1) -le $Cutoff
 }
 
-function Get-PrReReviewReplayPages {
+function Get-PrReReviewPages {
     param([Parameter(Mandatory)][string]$Path)
 
     $pages = ConvertFrom-Json -DateKind String -NoEnumerate (Invoke-PrReReviewGhApi @('--paginate', '--slurp', $Path))
     return ,@(foreach ($page in $pages) { foreach ($item in $page) { $item } })
+}
+
+function Get-PrReReviewReadyGate {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][string]$HeadSha
+    )
+
+    $reviews = Get-PrReReviewPages "repos/$Repository/pulls/$Number/reviews?per_page=100"
+    $copilot = @($reviews | Where-Object { $_.user.login -ceq 'copilot-pull-request-reviewer[bot]' })
+    # Copilot reviews a pull request automatically only once, so it reviews a draft marked ready unless it already
+    # reviewed it; a re-review now would race that first pass.
+    if ($copilot.Count -eq 0) {
+        return [pscustomobject]@{ Review = $false; Reason = "Copilot has not reviewed #$Number, so its automatic review takes the first pass now that the pull request is ready." }
+    }
+    $reReviews = @($reviews | Where-Object { $_.body -cmatch '<!-- gh-aw-agentic-workflow:[^\n]*\bworkflow_id: pr-re-review(?=[,\s])' })
+    if (@($copilot + $reReviews | Where-Object { $_.commit_id -ceq $HeadSha }).Count -gt 0) {
+        return [pscustomobject]@{ Review = $false; Reason = "Copilot or an earlier re-review already reviewed head $HeadSha." }
+    }
+    return [pscustomobject]@{ Review = $true; Reason = "Copilot already reviewed #$Number, so it will not review it again automatically, and no review by Copilot or an earlier re-review covers head $HeadSha." }
 }
 
 function Export-PrReReviewHistory {
@@ -386,12 +407,12 @@ function Export-PrReReviewHistory {
         $cursor = $connection.pageInfo.endCursor
     }
 
-    $reviews = @(foreach ($review in (Get-PrReReviewReplayPages "repos/$Repository/pulls/$Number/reviews?per_page=100")) {
+    $reviews = @(foreach ($review in (Get-PrReReviewPages "repos/$Repository/pulls/$Number/reviews?per_page=100")) {
         if ($review.state -cne 'PENDING' -and (Test-PrReReviewVisibleBy @($review.submitted_at) $Cutoff)) {
             [ordered]@{ id = $review.id; user = [ordered]@{ login = $review.user.login }; state = $review.state; body = $review.body; submitted_at = $review.submitted_at; commit_id = $review.commit_id; html_url = $review.html_url }
         }
     })
-    $comments = @(foreach ($comment in (Get-PrReReviewReplayPages "repos/$Repository/issues/$Number/comments?per_page=100")) {
+    $comments = @(foreach ($comment in (Get-PrReReviewPages "repos/$Repository/issues/$Number/comments?per_page=100")) {
         if (Test-PrReReviewVisibleBy @($comment.created_at) $Cutoff) {
             [ordered]@{ id = $comment.id; user = [ordered]@{ login = $comment.user.login }; body = $comment.body; created_at = $comment.created_at; html_url = $comment.html_url }
         }
@@ -421,4 +442,4 @@ function Export-PrReReviewHistory {
     return $threads.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Get-PrReReviewReadyGate

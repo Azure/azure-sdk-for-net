@@ -548,3 +548,51 @@ Describe 'Invoke-PrReReviewSizeGate.ps1' {
         Get-Content $env:GITHUB_OUTPUT | Should -Be @("characters=$characters", "within_cap=$WithinCap")
     }
 }
+
+Describe 'Invoke-PrReReviewReadyGate.ps1' {
+    BeforeEach {
+        $script:PreviousReadyEnvironment = @{}
+        foreach ($envName in 'GITHUB_REPOSITORY', 'GITHUB_OUTPUT', 'GITHUB_STEP_SUMMARY', 'PR_NUMBER', 'PR_HEAD_SHA') {
+            $script:PreviousReadyEnvironment[$envName] = [Environment]::GetEnvironmentVariable($envName)
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "Unexpected gh api $($Arguments -join ' ')" }
+        $env:GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
+        $env:PR_NUMBER = '1'
+        $env:PR_HEAD_SHA = 'head1234'
+        $env:GITHUB_OUTPUT = Join-Path $TestDrive "output-$([guid]::NewGuid())"
+        $env:GITHUB_STEP_SUMMARY = Join-Path $TestDrive "summary-$([guid]::NewGuid())"
+    }
+
+    AfterEach {
+        foreach ($envName in $script:PreviousReadyEnvironment.Keys) {
+            [Environment]::SetEnvironmentVariable($envName, $script:PreviousReadyEnvironment[$envName])
+        }
+    }
+
+    It '<Label>' -ForEach @(
+        @{ Label = 'leaves a pull request Copilot has not reviewed to Copilot''s automatic first pass'; Review = 'false'; Reviews = @(
+            @('a-reviewer', 'old1234', 'Looks good.'),
+            @('copilot-swe-agent[bot]', 'head1234', ''))
+        }
+        @{ Label = 'skips a head Copilot already reviewed'; Review = 'false'; Reviews = @(
+            , @('copilot-pull-request-reviewer[bot]', 'head1234', '<!-- ccr-overview-v2 -->'))
+        }
+        @{ Label = 'skips a head an earlier re-review already reviewed'; Review = 'false'; Reviews = @(
+            @('copilot-pull-request-reviewer[bot]', 'old1234', '<!-- ccr-overview-v2 -->'),
+            @('github-actions[bot]', 'head1234', '<!-- gh-aw-agentic-workflow: Pull Request Re-Review, engine: copilot, workflow_id: pr-re-review, run: https://github.com/Azure/azure-sdk-for-net/actions/runs/1 -->'))
+        }
+        @{ Label = 're-reviews commits pushed after the last review by Copilot or a re-review'; Review = 'true'; Reviews = @(
+            @('copilot-pull-request-reviewer[bot]', 'old1234', '<!-- ccr-overview-v2 -->'),
+            @('copilot-swe-agent[bot]', 'head1234', ''),
+            @('github-actions[bot]', 'head1234', '<!-- gh-aw-agentic-workflow: SDK Build Repair, engine: copilot, workflow_id: sdk-build-repair, run: https://github.com/Azure/azure-sdk-for-net/actions/runs/2 -->'))
+        }
+    ) {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1/reviews?per_page=100' } {
+            # One review per page, so a review only counts if every page is read.
+            $pages = @(foreach ($review in $Reviews) { , @([ordered]@{ user = [ordered]@{ login = $review[0] }; commit_id = $review[1]; body = $review[2] }) })
+            ConvertTo-Json -Compress -Depth 5 -InputObject $pages
+        }
+        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewReadyGate.ps1')
+        Get-Content $env:GITHUB_OUTPUT | Should -Be @("review=$Review")
+    }
+}
