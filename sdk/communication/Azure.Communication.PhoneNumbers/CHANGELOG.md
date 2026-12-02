@@ -1,16 +1,10 @@
 # Release History
 
-## 1.6.0-beta.1 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 1.6.0-beta.1 (2026-12-01)
 
 ### Bugs Fixed
 
 - Validate the destination of token-authenticated requests against the configured endpoint before authentication.
-
-### Other Changes
 
 ## 1.5.0 (2025-08-28)
 
