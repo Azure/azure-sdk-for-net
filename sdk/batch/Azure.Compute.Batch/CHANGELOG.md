@@ -15,8 +15,6 @@
 ### Bugs Fixed
 
 - Preserved positional argument ordering in `ComputeBatchModelFactory.BatchNode`, `BatchPool`, `BatchPoolCreateOptions`, and `BatchPoolUpdateOptions` by appending new optional parameters and retaining the original binary-compatible overloads.
-- Fixed the legacy `ComputeBatchModelFactory.BatchPoolUpdateOptions` overload to preserve all supplied arguments, including the start task and pool configuration.
-- Fixed the legacy `ComputeBatchModelFactory.BatchNode` overload to preserve all supplied arguments, including node state, tasks, errors, and agent information.
 - Fixed registry server serialization to accept host names without requiring an absolute URI.
 - Fixed deserialization of `diskReadIOps` and `diskWriteIOps` to accept both JSON numbers and legacy string-encoded values.
 - Fixed shared-key authentication to include the content length when signing POST requests with an empty body.
