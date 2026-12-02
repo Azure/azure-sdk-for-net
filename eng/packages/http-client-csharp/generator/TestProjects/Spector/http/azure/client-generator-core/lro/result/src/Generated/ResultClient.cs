@@ -75,5 +75,53 @@ namespace Specs.Azure.ClientGenerator.Core.Lro.Result
         public virtual Operation<JobResult> CreateWithClientLroResult(WaitUntil waitUntil, string id, Job resource, CancellationToken cancellationToken = default) => throw null;
 
         public virtual Task<Operation<JobResult>> CreateWithClientLroResultAsync(WaitUntil waitUntil, string id, Job resource, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Response GetDefaultFailureJob(string id, RequestContext context) => throw null;
+
+        public virtual Task<Response> GetDefaultFailureJobAsync(string id, RequestContext context) => throw null;
+
+        public virtual Response<Job> GetDefaultFailureJob(string id, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Task<Response<Job>> GetDefaultFailureJobAsync(string id, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Response PollDefaultFailureJob(string id, RequestContext context) => throw null;
+
+        public virtual Task<Response> PollDefaultFailureJobAsync(string id, RequestContext context) => throw null;
+
+        public virtual Response<Job> PollDefaultFailureJob(string id, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Task<Response<Job>> PollDefaultFailureJobAsync(string id, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Operation<BinaryData> CreateDefaultFailure(WaitUntil waitUntil, string id, RequestContent content, RequestContext context = null) => throw null;
+
+        public virtual Task<Operation<BinaryData>> CreateDefaultFailureAsync(WaitUntil waitUntil, string id, RequestContent content, RequestContext context = null) => throw null;
+
+        public virtual Operation<Job> CreateDefaultFailure(WaitUntil waitUntil, string id, Job resource, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Task<Operation<Job>> CreateDefaultFailureAsync(WaitUntil waitUntil, string id, Job resource, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Response GetClientResultFailureJob(string id, RequestContext context) => throw null;
+
+        public virtual Task<Response> GetClientResultFailureJobAsync(string id, RequestContext context) => throw null;
+
+        public virtual Response<Job> GetClientResultFailureJob(string id, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Task<Response<Job>> GetClientResultFailureJobAsync(string id, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Response PollClientResultFailureJob(string id, RequestContext context) => throw null;
+
+        public virtual Task<Response> PollClientResultFailureJobAsync(string id, RequestContext context) => throw null;
+
+        public virtual Response<Job> PollClientResultFailureJob(string id, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Task<Response<Job>> PollClientResultFailureJobAsync(string id, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Operation<BinaryData> CreateClientResultFailure(WaitUntil waitUntil, string id, RequestContent content, RequestContext context = null) => throw null;
+
+        public virtual Task<Operation<BinaryData>> CreateClientResultFailureAsync(WaitUntil waitUntil, string id, RequestContent content, RequestContext context = null) => throw null;
+
+        public virtual Operation<JobResult> CreateClientResultFailure(WaitUntil waitUntil, string id, Job resource, CancellationToken cancellationToken = default) => throw null;
+
+        public virtual Task<Operation<JobResult>> CreateClientResultFailureAsync(WaitUntil waitUntil, string id, Job resource, CancellationToken cancellationToken = default) => throw null;
     }
 }

@@ -327,11 +327,215 @@
       "value": "application/json",
       "decorators": [],
       "isExactName": false
+    },
+    {
+      "$id": "34",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept12",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "35",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "36",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept13",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "37",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "38",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept14",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "39",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "40",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept15",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "41",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "42",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept16",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "43",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "44",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept17",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "45",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "46",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept18",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "47",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "48",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept19",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "49",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "50",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept20",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "51",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "52",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept21",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "53",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "54",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept22",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "55",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
+    },
+    {
+      "$id": "56",
+      "kind": "constant",
+      "name": "GetDefaultJobAccept23",
+      "namespace": "",
+      "usage": "None",
+      "valueType": {
+        "$id": "57",
+        "kind": "string",
+        "name": "string",
+        "crossLanguageDefinitionId": "TypeSpec.string",
+        "decorators": []
+      },
+      "value": "application/json",
+      "decorators": [],
+      "isExactName": false
     }
   ],
   "models": [
     {
-      "$id": "34",
+      "$id": "58",
       "kind": "model",
       "name": "Job",
       "apiVersions": [
@@ -349,7 +553,7 @@
       "isExactName": false,
       "properties": [
         {
-          "$id": "35",
+          "$id": "59",
           "kind": "property",
           "name": "id",
           "apiVersions": [
@@ -357,7 +561,7 @@
           ],
           "serializedName": "id",
           "type": {
-            "$id": "36",
+            "$id": "60",
             "kind": "string",
             "name": "string",
             "crossLanguageDefinitionId": "TypeSpec.string",
@@ -378,7 +582,7 @@
           "isExactName": false
         },
         {
-          "$id": "37",
+          "$id": "61",
           "kind": "property",
           "name": "status",
           "apiVersions": [
@@ -403,7 +607,7 @@
           "isExactName": false
         },
         {
-          "$id": "38",
+          "$id": "62",
           "kind": "property",
           "name": "result",
           "apiVersions": [
@@ -411,7 +615,7 @@
           ],
           "serializedName": "result",
           "type": {
-            "$id": "39",
+            "$id": "63",
             "kind": "model",
             "name": "JobResult",
             "apiVersions": [
@@ -429,7 +633,7 @@
             "isExactName": false,
             "properties": [
               {
-                "$id": "40",
+                "$id": "64",
                 "kind": "property",
                 "name": "value",
                 "apiVersions": [
@@ -437,7 +641,7 @@
                 ],
                 "serializedName": "value",
                 "type": {
-                  "$id": "41",
+                  "$id": "65",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -476,10 +680,10 @@
       ]
     },
     {
-      "$ref": "39"
+      "$ref": "63"
     },
     {
-      "$id": "42",
+      "$id": "66",
       "kind": "model",
       "name": "ErrorResponse",
       "apiVersions": [],
@@ -496,14 +700,14 @@
       "isExactName": false,
       "properties": [
         {
-          "$id": "43",
+          "$id": "67",
           "kind": "property",
           "name": "error",
           "apiVersions": [],
           "serializedName": "error",
           "doc": "The error object.",
           "type": {
-            "$id": "44",
+            "$id": "68",
             "kind": "model",
             "name": "Error",
             "apiVersions": [],
@@ -520,14 +724,14 @@
             "isExactName": false,
             "properties": [
               {
-                "$id": "45",
+                "$id": "69",
                 "kind": "property",
                 "name": "code",
                 "apiVersions": [],
                 "serializedName": "code",
                 "doc": "One of a server-defined set of error codes.",
                 "type": {
-                  "$id": "46",
+                  "$id": "70",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -548,14 +752,14 @@
                 "isExactName": false
               },
               {
-                "$id": "47",
+                "$id": "71",
                 "kind": "property",
                 "name": "message",
                 "apiVersions": [],
                 "serializedName": "message",
                 "doc": "A human-readable representation of the error.",
                 "type": {
-                  "$id": "48",
+                  "$id": "72",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -576,14 +780,14 @@
                 "isExactName": false
               },
               {
-                "$id": "49",
+                "$id": "73",
                 "kind": "property",
                 "name": "target",
                 "apiVersions": [],
                 "serializedName": "target",
                 "doc": "The target of the error.",
                 "type": {
-                  "$id": "50",
+                  "$id": "74",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -604,18 +808,18 @@
                 "isExactName": false
               },
               {
-                "$id": "51",
+                "$id": "75",
                 "kind": "property",
                 "name": "details",
                 "apiVersions": [],
                 "serializedName": "details",
                 "doc": "An array of details about specific errors that led to this reported error.",
                 "type": {
-                  "$id": "52",
+                  "$id": "76",
                   "kind": "array",
                   "name": "ArrayError",
                   "valueType": {
-                    "$ref": "44"
+                    "$ref": "68"
                   },
                   "crossLanguageDefinitionId": "TypeSpec.Array",
                   "decorators": []
@@ -635,14 +839,14 @@
                 "isExactName": false
               },
               {
-                "$id": "53",
+                "$id": "77",
                 "kind": "property",
                 "name": "innererror",
                 "apiVersions": [],
                 "serializedName": "innererror",
                 "doc": "An object containing more specific information than the current object about the error.",
                 "type": {
-                  "$id": "54",
+                  "$id": "78",
                   "kind": "model",
                   "name": "InnerError",
                   "apiVersions": [],
@@ -659,14 +863,14 @@
                   "isExactName": false,
                   "properties": [
                     {
-                      "$id": "55",
+                      "$id": "79",
                       "kind": "property",
                       "name": "code",
                       "apiVersions": [],
                       "serializedName": "code",
                       "doc": "One of a server-defined set of error codes.",
                       "type": {
-                        "$id": "56",
+                        "$id": "80",
                         "kind": "string",
                         "name": "string",
                         "crossLanguageDefinitionId": "TypeSpec.string",
@@ -687,14 +891,14 @@
                       "isExactName": false
                     },
                     {
-                      "$id": "57",
+                      "$id": "81",
                       "kind": "property",
                       "name": "innererror",
                       "apiVersions": [],
                       "serializedName": "innererror",
                       "doc": "Inner error.",
                       "type": {
-                        "$ref": "54"
+                        "$ref": "78"
                       },
                       "optional": true,
                       "readOnly": false,
@@ -743,14 +947,14 @@
           "isExactName": false
         },
         {
-          "$id": "58",
+          "$id": "82",
           "kind": "property",
           "name": "errorCode",
           "apiVersions": [],
           "serializedName": "errorCode",
           "doc": "String error code indicating what went wrong.",
           "type": {
-            "$id": "59",
+            "$id": "83",
             "kind": "string",
             "name": "string",
             "crossLanguageDefinitionId": "TypeSpec.string",
@@ -773,22 +977,22 @@
       ]
     },
     {
-      "$ref": "44"
+      "$ref": "68"
     },
     {
-      "$ref": "54"
+      "$ref": "78"
     }
   ],
   "clients": [
     {
-      "$id": "60",
+      "$id": "84",
       "kind": "client",
       "name": "ResultClient",
       "isExactName": false,
       "namespace": "_Specs_.Azure.ClientGenerator.Core.Lro.Result",
       "methods": [
         {
-          "$id": "61",
+          "$id": "85",
           "kind": "basic",
           "name": "getDefaultJob",
           "isExactName": false,
@@ -797,18 +1001,18 @@
             "2022-12-01-preview"
           ],
           "operation": {
-            "$id": "62",
+            "$id": "86",
             "name": "getDefaultJob",
             "isExactName": false,
             "accessibility": "public",
             "parameters": [
               {
-                "$id": "63",
+                "$id": "87",
                 "kind": "path",
                 "name": "id",
                 "serializedName": "id",
                 "type": {
-                  "$id": "64",
+                  "$id": "88",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -826,12 +1030,12 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultJob.id",
                 "methodParameterSegments": [
                   {
-                    "$id": "65",
+                    "$id": "89",
                     "kind": "method",
                     "name": "id",
                     "serializedName": "id",
                     "type": {
-                      "$id": "66",
+                      "$id": "90",
                       "kind": "string",
                       "name": "string",
                       "crossLanguageDefinitionId": "TypeSpec.string",
@@ -851,13 +1055,13 @@
                 "isExactName": false
               },
               {
-                "$id": "67",
+                "$id": "91",
                 "kind": "query",
                 "name": "apiVersion",
                 "serializedName": "api-version",
                 "doc": "The API version to use for this operation.",
                 "type": {
-                  "$id": "68",
+                  "$id": "92",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -867,7 +1071,7 @@
                 "explode": false,
                 "defaultValue": {
                   "type": {
-                    "$id": "69",
+                    "$id": "93",
                     "kind": "string",
                     "name": "string",
                     "crossLanguageDefinitionId": "TypeSpec.string"
@@ -881,13 +1085,13 @@
                 "readOnly": false,
                 "methodParameterSegments": [
                   {
-                    "$id": "70",
+                    "$id": "94",
                     "kind": "method",
                     "name": "apiVersion",
                     "serializedName": "apiVersion",
                     "doc": "The API version to use for this operation.",
                     "type": {
-                      "$id": "71",
+                      "$id": "95",
                       "kind": "string",
                       "name": "string",
                       "crossLanguageDefinitionId": "TypeSpec.string",
@@ -897,7 +1101,7 @@
                     "isApiVersion": true,
                     "defaultValue": {
                       "type": {
-                        "$id": "72",
+                        "$id": "96",
                         "kind": "string",
                         "name": "string",
                         "crossLanguageDefinitionId": "TypeSpec.string"
@@ -916,7 +1120,7 @@
                 "isExactName": false
               },
               {
-                "$id": "73",
+                "$id": "97",
                 "kind": "header",
                 "name": "accept",
                 "serializedName": "Accept",
@@ -932,7 +1136,7 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultJob.accept",
                 "methodParameterSegments": [
                   {
-                    "$id": "74",
+                    "$id": "98",
                     "kind": "method",
                     "name": "accept",
                     "serializedName": "Accept",
@@ -959,7 +1163,7 @@
                   200
                 ],
                 "bodyType": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "headers": [],
                 "isErrorResponse": false,
@@ -985,15 +1189,15 @@
           },
           "parameters": [
             {
-              "$ref": "65"
+              "$ref": "89"
             },
             {
-              "$ref": "74"
+              "$ref": "98"
             }
           ],
           "response": {
             "type": {
-              "$ref": "34"
+              "$ref": "58"
             }
           },
           "isOverride": false,
@@ -1002,7 +1206,7 @@
           "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultJob"
         },
         {
-          "$id": "75",
+          "$id": "99",
           "kind": "basic",
           "name": "pollDefaultJob",
           "isExactName": false,
@@ -1011,18 +1215,18 @@
             "2022-12-01-preview"
           ],
           "operation": {
-            "$id": "76",
+            "$id": "100",
             "name": "pollDefaultJob",
             "isExactName": false,
             "accessibility": "public",
             "parameters": [
               {
-                "$id": "77",
+                "$id": "101",
                 "kind": "path",
                 "name": "id",
                 "serializedName": "id",
                 "type": {
-                  "$id": "78",
+                  "$id": "102",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1040,12 +1244,12 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultJob.id",
                 "methodParameterSegments": [
                   {
-                    "$id": "79",
+                    "$id": "103",
                     "kind": "method",
                     "name": "id",
                     "serializedName": "id",
                     "type": {
-                      "$id": "80",
+                      "$id": "104",
                       "kind": "string",
                       "name": "string",
                       "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1065,13 +1269,13 @@
                 "isExactName": false
               },
               {
-                "$id": "81",
+                "$id": "105",
                 "kind": "query",
                 "name": "apiVersion",
                 "serializedName": "api-version",
                 "doc": "The API version to use for this operation.",
                 "type": {
-                  "$id": "82",
+                  "$id": "106",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1081,7 +1285,7 @@
                 "explode": false,
                 "defaultValue": {
                   "type": {
-                    "$id": "83",
+                    "$id": "107",
                     "kind": "string",
                     "name": "string",
                     "crossLanguageDefinitionId": "TypeSpec.string"
@@ -1095,13 +1299,13 @@
                 "readOnly": false,
                 "methodParameterSegments": [
                   {
-                    "$ref": "70"
+                    "$ref": "94"
                   }
                 ],
                 "isExactName": false
               },
               {
-                "$id": "84",
+                "$id": "108",
                 "kind": "header",
                 "name": "accept",
                 "serializedName": "Accept",
@@ -1117,7 +1321,7 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultJob.accept",
                 "methodParameterSegments": [
                   {
-                    "$id": "85",
+                    "$id": "109",
                     "kind": "method",
                     "name": "accept",
                     "serializedName": "Accept",
@@ -1144,7 +1348,7 @@
                   200
                 ],
                 "bodyType": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "headers": [],
                 "isErrorResponse": false,
@@ -1170,15 +1374,15 @@
           },
           "parameters": [
             {
-              "$ref": "79"
+              "$ref": "103"
             },
             {
-              "$ref": "85"
+              "$ref": "109"
             }
           ],
           "response": {
             "type": {
-              "$ref": "34"
+              "$ref": "58"
             }
           },
           "isOverride": false,
@@ -1187,7 +1391,7 @@
           "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultJob"
         },
         {
-          "$id": "86",
+          "$id": "110",
           "kind": "lro",
           "name": "createDefault",
           "isExactName": false,
@@ -1197,20 +1401,20 @@
           ],
           "doc": "Long-running resource create or replace operation template.",
           "operation": {
-            "$id": "87",
+            "$id": "111",
             "name": "createDefault",
             "isExactName": false,
             "doc": "Long-running resource create or replace operation template.",
             "accessibility": "public",
             "parameters": [
               {
-                "$id": "88",
+                "$id": "112",
                 "kind": "query",
                 "name": "apiVersion",
                 "serializedName": "api-version",
                 "doc": "The API version to use for this operation.",
                 "type": {
-                  "$id": "89",
+                  "$id": "113",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1220,7 +1424,7 @@
                 "explode": false,
                 "defaultValue": {
                   "type": {
-                    "$id": "90",
+                    "$id": "114",
                     "kind": "string",
                     "name": "string",
                     "crossLanguageDefinitionId": "TypeSpec.string"
@@ -1234,18 +1438,18 @@
                 "readOnly": false,
                 "methodParameterSegments": [
                   {
-                    "$ref": "70"
+                    "$ref": "94"
                   }
                 ],
                 "isExactName": false
               },
               {
-                "$id": "91",
+                "$id": "115",
                 "kind": "path",
                 "name": "id",
                 "serializedName": "id",
                 "type": {
-                  "$id": "92",
+                  "$id": "116",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1263,12 +1467,12 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefault.id",
                 "methodParameterSegments": [
                   {
-                    "$id": "93",
+                    "$id": "117",
                     "kind": "method",
                     "name": "id",
                     "serializedName": "id",
                     "type": {
-                      "$id": "94",
+                      "$id": "118",
                       "kind": "string",
                       "name": "string",
                       "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1288,7 +1492,7 @@
                 "isExactName": false
               },
               {
-                "$id": "95",
+                "$id": "119",
                 "kind": "header",
                 "name": "contentType",
                 "serializedName": "Content-Type",
@@ -1305,7 +1509,7 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefault.contentType",
                 "methodParameterSegments": [
                   {
-                    "$id": "96",
+                    "$id": "120",
                     "kind": "method",
                     "name": "contentType",
                     "serializedName": "Content-Type",
@@ -1327,7 +1531,7 @@
                 "isExactName": false
               },
               {
-                "$id": "97",
+                "$id": "121",
                 "kind": "header",
                 "name": "accept",
                 "serializedName": "Accept",
@@ -1343,7 +1547,7 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefault.accept",
                 "methodParameterSegments": [
                   {
-                    "$id": "98",
+                    "$id": "122",
                     "kind": "method",
                     "name": "accept",
                     "serializedName": "Accept",
@@ -1364,13 +1568,13 @@
                 "isExactName": false
               },
               {
-                "$id": "99",
+                "$id": "123",
                 "kind": "body",
                 "name": "resource",
                 "serializedName": "resource",
                 "doc": "The resource instance.",
                 "type": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "isApiVersion": false,
                 "contentTypes": [
@@ -1384,13 +1588,13 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefault.resource",
                 "methodParameterSegments": [
                   {
-                    "$id": "100",
+                    "$id": "124",
                     "kind": "method",
                     "name": "resource",
                     "serializedName": "resource",
                     "doc": "The resource instance.",
                     "type": {
-                      "$ref": "34"
+                      "$ref": "58"
                     },
                     "location": "Body",
                     "isApiVersion": false,
@@ -1417,7 +1621,7 @@
                   201
                 ],
                 "bodyType": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "headers": [
                   {
@@ -1425,12 +1629,12 @@
                     "nameInResponse": "Operation-Location",
                     "doc": "The location for monitoring the operation state.",
                     "type": {
-                      "$id": "101",
+                      "$id": "125",
                       "kind": "url",
                       "name": "ResourceLocation",
                       "crossLanguageDefinitionId": "TypeSpec.Rest.ResourceLocation",
                       "baseType": {
-                        "$id": "102",
+                        "$id": "126",
                         "kind": "url",
                         "name": "url",
                         "crossLanguageDefinitionId": "TypeSpec.url",
@@ -1455,7 +1659,7 @@
                   200
                 ],
                 "bodyType": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "headers": [
                   {
@@ -1463,12 +1667,12 @@
                     "nameInResponse": "Operation-Location",
                     "doc": "The location for monitoring the operation state.",
                     "type": {
-                      "$id": "103",
+                      "$id": "127",
                       "kind": "url",
                       "name": "ResourceLocation",
                       "crossLanguageDefinitionId": "TypeSpec.Rest.ResourceLocation",
                       "baseType": {
-                        "$id": "104",
+                        "$id": "128",
                         "kind": "url",
                         "name": "url",
                         "crossLanguageDefinitionId": "TypeSpec.url",
@@ -1504,21 +1708,21 @@
           },
           "parameters": [
             {
-              "$ref": "93"
+              "$ref": "117"
             },
             {
-              "$ref": "100"
+              "$ref": "124"
             },
             {
-              "$ref": "96"
+              "$ref": "120"
             },
             {
-              "$ref": "98"
+              "$ref": "122"
             }
           ],
           "response": {
             "type": {
-              "$ref": "34"
+              "$ref": "58"
             }
           },
           "isOverride": false,
@@ -1532,13 +1736,13 @@
                 200
               ],
               "bodyType": {
-                "$ref": "34"
+                "$ref": "58"
               }
             }
           }
         },
         {
-          "$id": "105",
+          "$id": "129",
           "kind": "basic",
           "name": "getClientResultJob",
           "isExactName": false,
@@ -1547,18 +1751,18 @@
             "2022-12-01-preview"
           ],
           "operation": {
-            "$id": "106",
+            "$id": "130",
             "name": "getClientResultJob",
             "isExactName": false,
             "accessibility": "public",
             "parameters": [
               {
-                "$id": "107",
+                "$id": "131",
                 "kind": "path",
                 "name": "id",
                 "serializedName": "id",
                 "type": {
-                  "$id": "108",
+                  "$id": "132",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1576,12 +1780,12 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultJob.id",
                 "methodParameterSegments": [
                   {
-                    "$id": "109",
+                    "$id": "133",
                     "kind": "method",
                     "name": "id",
                     "serializedName": "id",
                     "type": {
-                      "$id": "110",
+                      "$id": "134",
                       "kind": "string",
                       "name": "string",
                       "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1601,13 +1805,13 @@
                 "isExactName": false
               },
               {
-                "$id": "111",
+                "$id": "135",
                 "kind": "query",
                 "name": "apiVersion",
                 "serializedName": "api-version",
                 "doc": "The API version to use for this operation.",
                 "type": {
-                  "$id": "112",
+                  "$id": "136",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1617,7 +1821,7 @@
                 "explode": false,
                 "defaultValue": {
                   "type": {
-                    "$id": "113",
+                    "$id": "137",
                     "kind": "string",
                     "name": "string",
                     "crossLanguageDefinitionId": "TypeSpec.string"
@@ -1631,13 +1835,13 @@
                 "readOnly": false,
                 "methodParameterSegments": [
                   {
-                    "$ref": "70"
+                    "$ref": "94"
                   }
                 ],
                 "isExactName": false
               },
               {
-                "$id": "114",
+                "$id": "138",
                 "kind": "header",
                 "name": "accept",
                 "serializedName": "Accept",
@@ -1653,7 +1857,7 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultJob.accept",
                 "methodParameterSegments": [
                   {
-                    "$id": "115",
+                    "$id": "139",
                     "kind": "method",
                     "name": "accept",
                     "serializedName": "Accept",
@@ -1680,7 +1884,7 @@
                   200
                 ],
                 "bodyType": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "headers": [],
                 "isErrorResponse": false,
@@ -1706,15 +1910,15 @@
           },
           "parameters": [
             {
-              "$ref": "109"
+              "$ref": "133"
             },
             {
-              "$ref": "115"
+              "$ref": "139"
             }
           ],
           "response": {
             "type": {
-              "$ref": "34"
+              "$ref": "58"
             }
           },
           "isOverride": false,
@@ -1723,7 +1927,7 @@
           "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultJob"
         },
         {
-          "$id": "116",
+          "$id": "140",
           "kind": "basic",
           "name": "pollClientResultJob",
           "isExactName": false,
@@ -1732,18 +1936,18 @@
             "2022-12-01-preview"
           ],
           "operation": {
-            "$id": "117",
+            "$id": "141",
             "name": "pollClientResultJob",
             "isExactName": false,
             "accessibility": "public",
             "parameters": [
               {
-                "$id": "118",
+                "$id": "142",
                 "kind": "path",
                 "name": "id",
                 "serializedName": "id",
                 "type": {
-                  "$id": "119",
+                  "$id": "143",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1761,12 +1965,12 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultJob.id",
                 "methodParameterSegments": [
                   {
-                    "$id": "120",
+                    "$id": "144",
                     "kind": "method",
                     "name": "id",
                     "serializedName": "id",
                     "type": {
-                      "$id": "121",
+                      "$id": "145",
                       "kind": "string",
                       "name": "string",
                       "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1786,13 +1990,13 @@
                 "isExactName": false
               },
               {
-                "$id": "122",
+                "$id": "146",
                 "kind": "query",
                 "name": "apiVersion",
                 "serializedName": "api-version",
                 "doc": "The API version to use for this operation.",
                 "type": {
-                  "$id": "123",
+                  "$id": "147",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1802,7 +2006,7 @@
                 "explode": false,
                 "defaultValue": {
                   "type": {
-                    "$id": "124",
+                    "$id": "148",
                     "kind": "string",
                     "name": "string",
                     "crossLanguageDefinitionId": "TypeSpec.string"
@@ -1816,13 +2020,13 @@
                 "readOnly": false,
                 "methodParameterSegments": [
                   {
-                    "$ref": "70"
+                    "$ref": "94"
                   }
                 ],
                 "isExactName": false
               },
               {
-                "$id": "125",
+                "$id": "149",
                 "kind": "header",
                 "name": "accept",
                 "serializedName": "Accept",
@@ -1838,7 +2042,7 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultJob.accept",
                 "methodParameterSegments": [
                   {
-                    "$id": "126",
+                    "$id": "150",
                     "kind": "method",
                     "name": "accept",
                     "serializedName": "Accept",
@@ -1865,7 +2069,7 @@
                   200
                 ],
                 "bodyType": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "headers": [],
                 "isErrorResponse": false,
@@ -1891,15 +2095,15 @@
           },
           "parameters": [
             {
-              "$ref": "120"
+              "$ref": "144"
             },
             {
-              "$ref": "126"
+              "$ref": "150"
             }
           ],
           "response": {
             "type": {
-              "$ref": "34"
+              "$ref": "58"
             }
           },
           "isOverride": false,
@@ -1908,7 +2112,7 @@
           "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultJob"
         },
         {
-          "$id": "127",
+          "$id": "151",
           "kind": "lro",
           "name": "createWithClientLroResult",
           "isExactName": false,
@@ -1918,20 +2122,20 @@
           ],
           "doc": "Long-running resource create or replace operation template.",
           "operation": {
-            "$id": "128",
+            "$id": "152",
             "name": "createWithClientLroResult",
             "isExactName": false,
             "doc": "Long-running resource create or replace operation template.",
             "accessibility": "public",
             "parameters": [
               {
-                "$id": "129",
+                "$id": "153",
                 "kind": "query",
                 "name": "apiVersion",
                 "serializedName": "api-version",
                 "doc": "The API version to use for this operation.",
                 "type": {
-                  "$id": "130",
+                  "$id": "154",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1941,7 +2145,7 @@
                 "explode": false,
                 "defaultValue": {
                   "type": {
-                    "$id": "131",
+                    "$id": "155",
                     "kind": "string",
                     "name": "string",
                     "crossLanguageDefinitionId": "TypeSpec.string"
@@ -1955,18 +2159,18 @@
                 "readOnly": false,
                 "methodParameterSegments": [
                   {
-                    "$ref": "70"
+                    "$ref": "94"
                   }
                 ],
                 "isExactName": false
               },
               {
-                "$id": "132",
+                "$id": "156",
                 "kind": "path",
                 "name": "id",
                 "serializedName": "id",
                 "type": {
-                  "$id": "133",
+                  "$id": "157",
                   "kind": "string",
                   "name": "string",
                   "crossLanguageDefinitionId": "TypeSpec.string",
@@ -1984,12 +2188,12 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createWithClientLroResult.id",
                 "methodParameterSegments": [
                   {
-                    "$id": "134",
+                    "$id": "158",
                     "kind": "method",
                     "name": "id",
                     "serializedName": "id",
                     "type": {
-                      "$id": "135",
+                      "$id": "159",
                       "kind": "string",
                       "name": "string",
                       "crossLanguageDefinitionId": "TypeSpec.string",
@@ -2009,7 +2213,7 @@
                 "isExactName": false
               },
               {
-                "$id": "136",
+                "$id": "160",
                 "kind": "header",
                 "name": "contentType",
                 "serializedName": "Content-Type",
@@ -2026,7 +2230,7 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createWithClientLroResult.contentType",
                 "methodParameterSegments": [
                   {
-                    "$id": "137",
+                    "$id": "161",
                     "kind": "method",
                     "name": "contentType",
                     "serializedName": "Content-Type",
@@ -2048,7 +2252,7 @@
                 "isExactName": false
               },
               {
-                "$id": "138",
+                "$id": "162",
                 "kind": "header",
                 "name": "accept",
                 "serializedName": "Accept",
@@ -2064,7 +2268,7 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createWithClientLroResult.accept",
                 "methodParameterSegments": [
                   {
-                    "$id": "139",
+                    "$id": "163",
                     "kind": "method",
                     "name": "accept",
                     "serializedName": "Accept",
@@ -2085,13 +2289,13 @@
                 "isExactName": false
               },
               {
-                "$id": "140",
+                "$id": "164",
                 "kind": "body",
                 "name": "resource",
                 "serializedName": "resource",
                 "doc": "The resource instance.",
                 "type": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "isApiVersion": false,
                 "contentTypes": [
@@ -2105,13 +2309,13 @@
                 "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createWithClientLroResult.resource",
                 "methodParameterSegments": [
                   {
-                    "$id": "141",
+                    "$id": "165",
                     "kind": "method",
                     "name": "resource",
                     "serializedName": "resource",
                     "doc": "The resource instance.",
                     "type": {
-                      "$ref": "34"
+                      "$ref": "58"
                     },
                     "location": "Body",
                     "isApiVersion": false,
@@ -2138,7 +2342,7 @@
                   201
                 ],
                 "bodyType": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "headers": [
                   {
@@ -2146,12 +2350,12 @@
                     "nameInResponse": "Operation-Location",
                     "doc": "The location for monitoring the operation state.",
                     "type": {
-                      "$id": "142",
+                      "$id": "166",
                       "kind": "url",
                       "name": "ResourceLocation",
                       "crossLanguageDefinitionId": "TypeSpec.Rest.ResourceLocation",
                       "baseType": {
-                        "$id": "143",
+                        "$id": "167",
                         "kind": "url",
                         "name": "url",
                         "crossLanguageDefinitionId": "TypeSpec.url",
@@ -2176,7 +2380,7 @@
                   200
                 ],
                 "bodyType": {
-                  "$ref": "34"
+                  "$ref": "58"
                 },
                 "headers": [
                   {
@@ -2184,12 +2388,12 @@
                     "nameInResponse": "Operation-Location",
                     "doc": "The location for monitoring the operation state.",
                     "type": {
-                      "$id": "144",
+                      "$id": "168",
                       "kind": "url",
                       "name": "ResourceLocation",
                       "crossLanguageDefinitionId": "TypeSpec.Rest.ResourceLocation",
                       "baseType": {
-                        "$id": "145",
+                        "$id": "169",
                         "kind": "url",
                         "name": "url",
                         "crossLanguageDefinitionId": "TypeSpec.url",
@@ -2225,21 +2429,21 @@
           },
           "parameters": [
             {
-              "$ref": "134"
+              "$ref": "158"
             },
             {
-              "$ref": "141"
+              "$ref": "165"
             },
             {
-              "$ref": "137"
+              "$ref": "161"
             },
             {
-              "$ref": "139"
+              "$ref": "163"
             }
           ],
           "response": {
             "type": {
-              "$ref": "39"
+              "$ref": "63"
             },
             "resultSegments": [
               "result"
@@ -2256,7 +2460,1453 @@
                 200
               ],
               "bodyType": {
-                "$ref": "34"
+                "$ref": "58"
+              }
+            },
+            "resultPath": "result"
+          }
+        },
+        {
+          "$id": "170",
+          "kind": "basic",
+          "name": "getDefaultFailureJob",
+          "isExactName": false,
+          "accessibility": "public",
+          "apiVersions": [
+            "2022-12-01-preview"
+          ],
+          "operation": {
+            "$id": "171",
+            "name": "getDefaultFailureJob",
+            "isExactName": false,
+            "accessibility": "public",
+            "parameters": [
+              {
+                "$id": "172",
+                "kind": "path",
+                "name": "id",
+                "serializedName": "id",
+                "type": {
+                  "$id": "173",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": false,
+                "explode": false,
+                "style": "simple",
+                "allowReserved": false,
+                "skipUrlEncoding": false,
+                "optional": false,
+                "scope": "Method",
+                "decorators": [],
+                "readOnly": false,
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultFailureJob.id",
+                "methodParameterSegments": [
+                  {
+                    "$id": "174",
+                    "kind": "method",
+                    "name": "id",
+                    "serializedName": "id",
+                    "type": {
+                      "$id": "175",
+                      "kind": "string",
+                      "name": "string",
+                      "crossLanguageDefinitionId": "TypeSpec.string",
+                      "decorators": []
+                    },
+                    "location": "Path",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Method",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultFailureJob.id",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "176",
+                "kind": "query",
+                "name": "apiVersion",
+                "serializedName": "api-version",
+                "doc": "The API version to use for this operation.",
+                "type": {
+                  "$id": "177",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": true,
+                "explode": false,
+                "defaultValue": {
+                  "type": {
+                    "$id": "178",
+                    "kind": "string",
+                    "name": "string",
+                    "crossLanguageDefinitionId": "TypeSpec.string"
+                  },
+                  "value": "2022-12-01-preview"
+                },
+                "optional": false,
+                "scope": "Client",
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultFailureJob.apiVersion",
+                "readOnly": false,
+                "methodParameterSegments": [
+                  {
+                    "$ref": "94"
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "179",
+                "kind": "header",
+                "name": "accept",
+                "serializedName": "Accept",
+                "type": {
+                  "$ref": "34"
+                },
+                "isApiVersion": false,
+                "optional": false,
+                "isContentType": false,
+                "scope": "Constant",
+                "readOnly": false,
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultFailureJob.accept",
+                "methodParameterSegments": [
+                  {
+                    "$id": "180",
+                    "kind": "method",
+                    "name": "accept",
+                    "serializedName": "Accept",
+                    "type": {
+                      "$ref": "34"
+                    },
+                    "location": "Header",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Constant",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultFailureJob.accept",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              }
+            ],
+            "responses": [
+              {
+                "statusCodes": [
+                  200
+                ],
+                "bodyType": {
+                  "$ref": "58"
+                },
+                "headers": [],
+                "isErrorResponse": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "serializationOptions": {
+                  "json": {
+                    "name": ""
+                  }
+                }
+              }
+            ],
+            "httpMethod": "GET",
+            "uri": "{endpoint}",
+            "path": "/azure/client-generator-core/lro/result/default-failure/jobs/{id}",
+            "bufferResponse": true,
+            "generateProtocolMethod": true,
+            "generateConvenienceMethod": true,
+            "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultFailureJob",
+            "decorators": [],
+            "namespace": "_Specs_.Azure.ClientGenerator.Core.Lro.Result"
+          },
+          "parameters": [
+            {
+              "$ref": "174"
+            },
+            {
+              "$ref": "180"
+            }
+          ],
+          "response": {
+            "type": {
+              "$ref": "58"
+            }
+          },
+          "isOverride": false,
+          "generateConvenient": true,
+          "generateProtocol": true,
+          "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getDefaultFailureJob"
+        },
+        {
+          "$id": "181",
+          "kind": "basic",
+          "name": "pollDefaultFailureJob",
+          "isExactName": false,
+          "accessibility": "public",
+          "apiVersions": [
+            "2022-12-01-preview"
+          ],
+          "operation": {
+            "$id": "182",
+            "name": "pollDefaultFailureJob",
+            "isExactName": false,
+            "accessibility": "public",
+            "parameters": [
+              {
+                "$id": "183",
+                "kind": "path",
+                "name": "id",
+                "serializedName": "id",
+                "type": {
+                  "$id": "184",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": false,
+                "explode": false,
+                "style": "simple",
+                "allowReserved": false,
+                "skipUrlEncoding": false,
+                "optional": false,
+                "scope": "Method",
+                "decorators": [],
+                "readOnly": false,
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultFailureJob.id",
+                "methodParameterSegments": [
+                  {
+                    "$id": "185",
+                    "kind": "method",
+                    "name": "id",
+                    "serializedName": "id",
+                    "type": {
+                      "$id": "186",
+                      "kind": "string",
+                      "name": "string",
+                      "crossLanguageDefinitionId": "TypeSpec.string",
+                      "decorators": []
+                    },
+                    "location": "Path",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Method",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultFailureJob.id",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "187",
+                "kind": "query",
+                "name": "apiVersion",
+                "serializedName": "api-version",
+                "doc": "The API version to use for this operation.",
+                "type": {
+                  "$id": "188",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": true,
+                "explode": false,
+                "defaultValue": {
+                  "type": {
+                    "$id": "189",
+                    "kind": "string",
+                    "name": "string",
+                    "crossLanguageDefinitionId": "TypeSpec.string"
+                  },
+                  "value": "2022-12-01-preview"
+                },
+                "optional": false,
+                "scope": "Client",
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultFailureJob.apiVersion",
+                "readOnly": false,
+                "methodParameterSegments": [
+                  {
+                    "$ref": "94"
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "190",
+                "kind": "header",
+                "name": "accept",
+                "serializedName": "Accept",
+                "type": {
+                  "$ref": "36"
+                },
+                "isApiVersion": false,
+                "optional": false,
+                "isContentType": false,
+                "scope": "Constant",
+                "readOnly": false,
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultFailureJob.accept",
+                "methodParameterSegments": [
+                  {
+                    "$id": "191",
+                    "kind": "method",
+                    "name": "accept",
+                    "serializedName": "Accept",
+                    "type": {
+                      "$ref": "36"
+                    },
+                    "location": "Header",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Constant",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultFailureJob.accept",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              }
+            ],
+            "responses": [
+              {
+                "statusCodes": [
+                  200
+                ],
+                "bodyType": {
+                  "$ref": "58"
+                },
+                "headers": [],
+                "isErrorResponse": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "serializationOptions": {
+                  "json": {
+                    "name": ""
+                  }
+                }
+              }
+            ],
+            "httpMethod": "GET",
+            "uri": "{endpoint}",
+            "path": "/azure/client-generator-core/lro/result/default-failure/jobs/{id}/status",
+            "bufferResponse": true,
+            "generateProtocolMethod": true,
+            "generateConvenienceMethod": true,
+            "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultFailureJob",
+            "decorators": [],
+            "namespace": "_Specs_.Azure.ClientGenerator.Core.Lro.Result"
+          },
+          "parameters": [
+            {
+              "$ref": "185"
+            },
+            {
+              "$ref": "191"
+            }
+          ],
+          "response": {
+            "type": {
+              "$ref": "58"
+            }
+          },
+          "isOverride": false,
+          "generateConvenient": true,
+          "generateProtocol": true,
+          "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollDefaultFailureJob"
+        },
+        {
+          "$id": "192",
+          "kind": "lro",
+          "name": "createDefaultFailure",
+          "isExactName": false,
+          "accessibility": "public",
+          "apiVersions": [
+            "2022-12-01-preview"
+          ],
+          "doc": "Long-running resource create or replace operation template.",
+          "operation": {
+            "$id": "193",
+            "name": "createDefaultFailure",
+            "isExactName": false,
+            "doc": "Long-running resource create or replace operation template.",
+            "accessibility": "public",
+            "parameters": [
+              {
+                "$id": "194",
+                "kind": "query",
+                "name": "apiVersion",
+                "serializedName": "api-version",
+                "doc": "The API version to use for this operation.",
+                "type": {
+                  "$id": "195",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": true,
+                "explode": false,
+                "defaultValue": {
+                  "type": {
+                    "$id": "196",
+                    "kind": "string",
+                    "name": "string",
+                    "crossLanguageDefinitionId": "TypeSpec.string"
+                  },
+                  "value": "2022-12-01-preview"
+                },
+                "optional": false,
+                "scope": "Client",
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.apiVersion",
+                "readOnly": false,
+                "methodParameterSegments": [
+                  {
+                    "$ref": "94"
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "197",
+                "kind": "path",
+                "name": "id",
+                "serializedName": "id",
+                "type": {
+                  "$id": "198",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": false,
+                "explode": false,
+                "style": "simple",
+                "allowReserved": false,
+                "skipUrlEncoding": false,
+                "optional": false,
+                "scope": "Method",
+                "decorators": [],
+                "readOnly": false,
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.id",
+                "methodParameterSegments": [
+                  {
+                    "$id": "199",
+                    "kind": "method",
+                    "name": "id",
+                    "serializedName": "id",
+                    "type": {
+                      "$id": "200",
+                      "kind": "string",
+                      "name": "string",
+                      "crossLanguageDefinitionId": "TypeSpec.string",
+                      "decorators": []
+                    },
+                    "location": "Path",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Method",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.id",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "201",
+                "kind": "header",
+                "name": "contentType",
+                "serializedName": "Content-Type",
+                "doc": "Body parameter's content type. Known values are application/json",
+                "type": {
+                  "$ref": "38"
+                },
+                "isApiVersion": false,
+                "optional": false,
+                "isContentType": true,
+                "scope": "Constant",
+                "readOnly": false,
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.contentType",
+                "methodParameterSegments": [
+                  {
+                    "$id": "202",
+                    "kind": "method",
+                    "name": "contentType",
+                    "serializedName": "Content-Type",
+                    "doc": "Body parameter's content type. Known values are application/json",
+                    "type": {
+                      "$ref": "38"
+                    },
+                    "location": "Header",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Constant",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.contentType",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "203",
+                "kind": "header",
+                "name": "accept",
+                "serializedName": "Accept",
+                "type": {
+                  "$ref": "42"
+                },
+                "isApiVersion": false,
+                "optional": false,
+                "isContentType": false,
+                "scope": "Constant",
+                "readOnly": false,
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.accept",
+                "methodParameterSegments": [
+                  {
+                    "$id": "204",
+                    "kind": "method",
+                    "name": "accept",
+                    "serializedName": "Accept",
+                    "type": {
+                      "$ref": "44"
+                    },
+                    "location": "Header",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Constant",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.accept",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "205",
+                "kind": "body",
+                "name": "resource",
+                "serializedName": "resource",
+                "doc": "The resource instance.",
+                "type": {
+                  "$ref": "58"
+                },
+                "isApiVersion": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "defaultContentType": "application/json",
+                "optional": false,
+                "scope": "Method",
+                "decorators": [],
+                "readOnly": false,
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.resource",
+                "methodParameterSegments": [
+                  {
+                    "$id": "206",
+                    "kind": "method",
+                    "name": "resource",
+                    "serializedName": "resource",
+                    "doc": "The resource instance.",
+                    "type": {
+                      "$ref": "58"
+                    },
+                    "location": "Body",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Method",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure.resource",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false,
+                "serializationOptions": {
+                  "json": {
+                    "name": "resource"
+                  }
+                }
+              }
+            ],
+            "responses": [
+              {
+                "statusCodes": [
+                  201
+                ],
+                "bodyType": {
+                  "$ref": "58"
+                },
+                "headers": [
+                  {
+                    "name": "operationLocation",
+                    "nameInResponse": "Operation-Location",
+                    "doc": "The location for monitoring the operation state.",
+                    "type": {
+                      "$id": "207",
+                      "kind": "url",
+                      "name": "ResourceLocation",
+                      "crossLanguageDefinitionId": "TypeSpec.Rest.ResourceLocation",
+                      "baseType": {
+                        "$id": "208",
+                        "kind": "url",
+                        "name": "url",
+                        "crossLanguageDefinitionId": "TypeSpec.url",
+                        "decorators": []
+                      },
+                      "decorators": []
+                    }
+                  }
+                ],
+                "isErrorResponse": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "serializationOptions": {
+                  "json": {
+                    "name": ""
+                  }
+                }
+              },
+              {
+                "statusCodes": [
+                  200
+                ],
+                "bodyType": {
+                  "$ref": "58"
+                },
+                "headers": [
+                  {
+                    "name": "operationLocation",
+                    "nameInResponse": "Operation-Location",
+                    "doc": "The location for monitoring the operation state.",
+                    "type": {
+                      "$id": "209",
+                      "kind": "url",
+                      "name": "ResourceLocation",
+                      "crossLanguageDefinitionId": "TypeSpec.Rest.ResourceLocation",
+                      "baseType": {
+                        "$id": "210",
+                        "kind": "url",
+                        "name": "url",
+                        "crossLanguageDefinitionId": "TypeSpec.url",
+                        "decorators": []
+                      },
+                      "decorators": []
+                    }
+                  }
+                ],
+                "isErrorResponse": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "serializationOptions": {
+                  "json": {
+                    "name": ""
+                  }
+                }
+              }
+            ],
+            "httpMethod": "PUT",
+            "uri": "{endpoint}",
+            "path": "/azure/client-generator-core/lro/result/default-failure/jobs/{id}",
+            "requestMediaTypes": [
+              "application/json"
+            ],
+            "bufferResponse": true,
+            "generateProtocolMethod": true,
+            "generateConvenienceMethod": true,
+            "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure",
+            "decorators": [],
+            "namespace": "_Specs_.Azure.ClientGenerator.Core.Lro.Result"
+          },
+          "parameters": [
+            {
+              "$ref": "199"
+            },
+            {
+              "$ref": "206"
+            },
+            {
+              "$ref": "202"
+            },
+            {
+              "$ref": "204"
+            }
+          ],
+          "response": {
+            "type": {
+              "$ref": "58"
+            }
+          },
+          "isOverride": false,
+          "generateConvenient": true,
+          "generateProtocol": true,
+          "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createDefaultFailure",
+          "lroMetadata": {
+            "finalStateVia": 2,
+            "finalResponse": {
+              "statusCodes": [
+                200
+              ],
+              "bodyType": {
+                "$ref": "58"
+              }
+            }
+          }
+        },
+        {
+          "$id": "211",
+          "kind": "basic",
+          "name": "getClientResultFailureJob",
+          "isExactName": false,
+          "accessibility": "public",
+          "apiVersions": [
+            "2022-12-01-preview"
+          ],
+          "operation": {
+            "$id": "212",
+            "name": "getClientResultFailureJob",
+            "isExactName": false,
+            "accessibility": "public",
+            "parameters": [
+              {
+                "$id": "213",
+                "kind": "path",
+                "name": "id",
+                "serializedName": "id",
+                "type": {
+                  "$id": "214",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": false,
+                "explode": false,
+                "style": "simple",
+                "allowReserved": false,
+                "skipUrlEncoding": false,
+                "optional": false,
+                "scope": "Method",
+                "decorators": [],
+                "readOnly": false,
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultFailureJob.id",
+                "methodParameterSegments": [
+                  {
+                    "$id": "215",
+                    "kind": "method",
+                    "name": "id",
+                    "serializedName": "id",
+                    "type": {
+                      "$id": "216",
+                      "kind": "string",
+                      "name": "string",
+                      "crossLanguageDefinitionId": "TypeSpec.string",
+                      "decorators": []
+                    },
+                    "location": "Path",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Method",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultFailureJob.id",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "217",
+                "kind": "query",
+                "name": "apiVersion",
+                "serializedName": "api-version",
+                "doc": "The API version to use for this operation.",
+                "type": {
+                  "$id": "218",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": true,
+                "explode": false,
+                "defaultValue": {
+                  "type": {
+                    "$id": "219",
+                    "kind": "string",
+                    "name": "string",
+                    "crossLanguageDefinitionId": "TypeSpec.string"
+                  },
+                  "value": "2022-12-01-preview"
+                },
+                "optional": false,
+                "scope": "Client",
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultFailureJob.apiVersion",
+                "readOnly": false,
+                "methodParameterSegments": [
+                  {
+                    "$ref": "94"
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "220",
+                "kind": "header",
+                "name": "accept",
+                "serializedName": "Accept",
+                "type": {
+                  "$ref": "46"
+                },
+                "isApiVersion": false,
+                "optional": false,
+                "isContentType": false,
+                "scope": "Constant",
+                "readOnly": false,
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultFailureJob.accept",
+                "methodParameterSegments": [
+                  {
+                    "$id": "221",
+                    "kind": "method",
+                    "name": "accept",
+                    "serializedName": "Accept",
+                    "type": {
+                      "$ref": "46"
+                    },
+                    "location": "Header",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Constant",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultFailureJob.accept",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              }
+            ],
+            "responses": [
+              {
+                "statusCodes": [
+                  200
+                ],
+                "bodyType": {
+                  "$ref": "58"
+                },
+                "headers": [],
+                "isErrorResponse": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "serializationOptions": {
+                  "json": {
+                    "name": ""
+                  }
+                }
+              }
+            ],
+            "httpMethod": "GET",
+            "uri": "{endpoint}",
+            "path": "/azure/client-generator-core/lro/result/client-result-failure/jobs/{id}",
+            "bufferResponse": true,
+            "generateProtocolMethod": true,
+            "generateConvenienceMethod": true,
+            "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultFailureJob",
+            "decorators": [],
+            "namespace": "_Specs_.Azure.ClientGenerator.Core.Lro.Result"
+          },
+          "parameters": [
+            {
+              "$ref": "215"
+            },
+            {
+              "$ref": "221"
+            }
+          ],
+          "response": {
+            "type": {
+              "$ref": "58"
+            }
+          },
+          "isOverride": false,
+          "generateConvenient": true,
+          "generateProtocol": true,
+          "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.getClientResultFailureJob"
+        },
+        {
+          "$id": "222",
+          "kind": "basic",
+          "name": "pollClientResultFailureJob",
+          "isExactName": false,
+          "accessibility": "public",
+          "apiVersions": [
+            "2022-12-01-preview"
+          ],
+          "operation": {
+            "$id": "223",
+            "name": "pollClientResultFailureJob",
+            "isExactName": false,
+            "accessibility": "public",
+            "parameters": [
+              {
+                "$id": "224",
+                "kind": "path",
+                "name": "id",
+                "serializedName": "id",
+                "type": {
+                  "$id": "225",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": false,
+                "explode": false,
+                "style": "simple",
+                "allowReserved": false,
+                "skipUrlEncoding": false,
+                "optional": false,
+                "scope": "Method",
+                "decorators": [],
+                "readOnly": false,
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultFailureJob.id",
+                "methodParameterSegments": [
+                  {
+                    "$id": "226",
+                    "kind": "method",
+                    "name": "id",
+                    "serializedName": "id",
+                    "type": {
+                      "$id": "227",
+                      "kind": "string",
+                      "name": "string",
+                      "crossLanguageDefinitionId": "TypeSpec.string",
+                      "decorators": []
+                    },
+                    "location": "Path",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Method",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultFailureJob.id",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "228",
+                "kind": "query",
+                "name": "apiVersion",
+                "serializedName": "api-version",
+                "doc": "The API version to use for this operation.",
+                "type": {
+                  "$id": "229",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": true,
+                "explode": false,
+                "defaultValue": {
+                  "type": {
+                    "$id": "230",
+                    "kind": "string",
+                    "name": "string",
+                    "crossLanguageDefinitionId": "TypeSpec.string"
+                  },
+                  "value": "2022-12-01-preview"
+                },
+                "optional": false,
+                "scope": "Client",
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultFailureJob.apiVersion",
+                "readOnly": false,
+                "methodParameterSegments": [
+                  {
+                    "$ref": "94"
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "231",
+                "kind": "header",
+                "name": "accept",
+                "serializedName": "Accept",
+                "type": {
+                  "$ref": "48"
+                },
+                "isApiVersion": false,
+                "optional": false,
+                "isContentType": false,
+                "scope": "Constant",
+                "readOnly": false,
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultFailureJob.accept",
+                "methodParameterSegments": [
+                  {
+                    "$id": "232",
+                    "kind": "method",
+                    "name": "accept",
+                    "serializedName": "Accept",
+                    "type": {
+                      "$ref": "48"
+                    },
+                    "location": "Header",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Constant",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultFailureJob.accept",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              }
+            ],
+            "responses": [
+              {
+                "statusCodes": [
+                  200
+                ],
+                "bodyType": {
+                  "$ref": "58"
+                },
+                "headers": [],
+                "isErrorResponse": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "serializationOptions": {
+                  "json": {
+                    "name": ""
+                  }
+                }
+              }
+            ],
+            "httpMethod": "GET",
+            "uri": "{endpoint}",
+            "path": "/azure/client-generator-core/lro/result/client-result-failure/jobs/{id}/status",
+            "bufferResponse": true,
+            "generateProtocolMethod": true,
+            "generateConvenienceMethod": true,
+            "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultFailureJob",
+            "decorators": [],
+            "namespace": "_Specs_.Azure.ClientGenerator.Core.Lro.Result"
+          },
+          "parameters": [
+            {
+              "$ref": "226"
+            },
+            {
+              "$ref": "232"
+            }
+          ],
+          "response": {
+            "type": {
+              "$ref": "58"
+            }
+          },
+          "isOverride": false,
+          "generateConvenient": true,
+          "generateProtocol": true,
+          "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.pollClientResultFailureJob"
+        },
+        {
+          "$id": "233",
+          "kind": "lro",
+          "name": "createClientResultFailure",
+          "isExactName": false,
+          "accessibility": "public",
+          "apiVersions": [
+            "2022-12-01-preview"
+          ],
+          "doc": "Long-running resource create or replace operation template.",
+          "operation": {
+            "$id": "234",
+            "name": "createClientResultFailure",
+            "isExactName": false,
+            "doc": "Long-running resource create or replace operation template.",
+            "accessibility": "public",
+            "parameters": [
+              {
+                "$id": "235",
+                "kind": "query",
+                "name": "apiVersion",
+                "serializedName": "api-version",
+                "doc": "The API version to use for this operation.",
+                "type": {
+                  "$id": "236",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": true,
+                "explode": false,
+                "defaultValue": {
+                  "type": {
+                    "$id": "237",
+                    "kind": "string",
+                    "name": "string",
+                    "crossLanguageDefinitionId": "TypeSpec.string"
+                  },
+                  "value": "2022-12-01-preview"
+                },
+                "optional": false,
+                "scope": "Client",
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.apiVersion",
+                "readOnly": false,
+                "methodParameterSegments": [
+                  {
+                    "$ref": "94"
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "238",
+                "kind": "path",
+                "name": "id",
+                "serializedName": "id",
+                "type": {
+                  "$id": "239",
+                  "kind": "string",
+                  "name": "string",
+                  "crossLanguageDefinitionId": "TypeSpec.string",
+                  "decorators": []
+                },
+                "isApiVersion": false,
+                "explode": false,
+                "style": "simple",
+                "allowReserved": false,
+                "skipUrlEncoding": false,
+                "optional": false,
+                "scope": "Method",
+                "decorators": [],
+                "readOnly": false,
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.id",
+                "methodParameterSegments": [
+                  {
+                    "$id": "240",
+                    "kind": "method",
+                    "name": "id",
+                    "serializedName": "id",
+                    "type": {
+                      "$id": "241",
+                      "kind": "string",
+                      "name": "string",
+                      "crossLanguageDefinitionId": "TypeSpec.string",
+                      "decorators": []
+                    },
+                    "location": "Path",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Method",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.id",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "242",
+                "kind": "header",
+                "name": "contentType",
+                "serializedName": "Content-Type",
+                "doc": "Body parameter's content type. Known values are application/json",
+                "type": {
+                  "$ref": "50"
+                },
+                "isApiVersion": false,
+                "optional": false,
+                "isContentType": true,
+                "scope": "Constant",
+                "readOnly": false,
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.contentType",
+                "methodParameterSegments": [
+                  {
+                    "$id": "243",
+                    "kind": "method",
+                    "name": "contentType",
+                    "serializedName": "Content-Type",
+                    "doc": "Body parameter's content type. Known values are application/json",
+                    "type": {
+                      "$ref": "50"
+                    },
+                    "location": "Header",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Constant",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.contentType",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "244",
+                "kind": "header",
+                "name": "accept",
+                "serializedName": "Accept",
+                "type": {
+                  "$ref": "54"
+                },
+                "isApiVersion": false,
+                "optional": false,
+                "isContentType": false,
+                "scope": "Constant",
+                "readOnly": false,
+                "decorators": [],
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.accept",
+                "methodParameterSegments": [
+                  {
+                    "$id": "245",
+                    "kind": "method",
+                    "name": "accept",
+                    "serializedName": "Accept",
+                    "type": {
+                      "$ref": "56"
+                    },
+                    "location": "Header",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Constant",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.accept",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false
+              },
+              {
+                "$id": "246",
+                "kind": "body",
+                "name": "resource",
+                "serializedName": "resource",
+                "doc": "The resource instance.",
+                "type": {
+                  "$ref": "58"
+                },
+                "isApiVersion": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "defaultContentType": "application/json",
+                "optional": false,
+                "scope": "Method",
+                "decorators": [],
+                "readOnly": false,
+                "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.resource",
+                "methodParameterSegments": [
+                  {
+                    "$id": "247",
+                    "kind": "method",
+                    "name": "resource",
+                    "serializedName": "resource",
+                    "doc": "The resource instance.",
+                    "type": {
+                      "$ref": "58"
+                    },
+                    "location": "Body",
+                    "isApiVersion": false,
+                    "optional": false,
+                    "scope": "Method",
+                    "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure.resource",
+                    "readOnly": false,
+                    "access": "public",
+                    "decorators": [],
+                    "isExactName": false
+                  }
+                ],
+                "isExactName": false,
+                "serializationOptions": {
+                  "json": {
+                    "name": "resource"
+                  }
+                }
+              }
+            ],
+            "responses": [
+              {
+                "statusCodes": [
+                  201
+                ],
+                "bodyType": {
+                  "$ref": "58"
+                },
+                "headers": [
+                  {
+                    "name": "operationLocation",
+                    "nameInResponse": "Operation-Location",
+                    "doc": "The location for monitoring the operation state.",
+                    "type": {
+                      "$id": "248",
+                      "kind": "url",
+                      "name": "ResourceLocation",
+                      "crossLanguageDefinitionId": "TypeSpec.Rest.ResourceLocation",
+                      "baseType": {
+                        "$id": "249",
+                        "kind": "url",
+                        "name": "url",
+                        "crossLanguageDefinitionId": "TypeSpec.url",
+                        "decorators": []
+                      },
+                      "decorators": []
+                    }
+                  }
+                ],
+                "isErrorResponse": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "serializationOptions": {
+                  "json": {
+                    "name": ""
+                  }
+                }
+              },
+              {
+                "statusCodes": [
+                  200
+                ],
+                "bodyType": {
+                  "$ref": "58"
+                },
+                "headers": [
+                  {
+                    "name": "operationLocation",
+                    "nameInResponse": "Operation-Location",
+                    "doc": "The location for monitoring the operation state.",
+                    "type": {
+                      "$id": "250",
+                      "kind": "url",
+                      "name": "ResourceLocation",
+                      "crossLanguageDefinitionId": "TypeSpec.Rest.ResourceLocation",
+                      "baseType": {
+                        "$id": "251",
+                        "kind": "url",
+                        "name": "url",
+                        "crossLanguageDefinitionId": "TypeSpec.url",
+                        "decorators": []
+                      },
+                      "decorators": []
+                    }
+                  }
+                ],
+                "isErrorResponse": false,
+                "contentTypes": [
+                  "application/json"
+                ],
+                "serializationOptions": {
+                  "json": {
+                    "name": ""
+                  }
+                }
+              }
+            ],
+            "httpMethod": "PUT",
+            "uri": "{endpoint}",
+            "path": "/azure/client-generator-core/lro/result/client-result-failure/jobs/{id}",
+            "requestMediaTypes": [
+              "application/json"
+            ],
+            "bufferResponse": true,
+            "generateProtocolMethod": true,
+            "generateConvenienceMethod": true,
+            "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure",
+            "decorators": [],
+            "namespace": "_Specs_.Azure.ClientGenerator.Core.Lro.Result"
+          },
+          "parameters": [
+            {
+              "$ref": "240"
+            },
+            {
+              "$ref": "247"
+            },
+            {
+              "$ref": "243"
+            },
+            {
+              "$ref": "245"
+            }
+          ],
+          "response": {
+            "type": {
+              "$ref": "63"
+            },
+            "resultSegments": [
+              "result"
+            ]
+          },
+          "isOverride": false,
+          "generateConvenient": true,
+          "generateProtocol": true,
+          "crossLanguageDefinitionId": "_Specs_.Azure.ClientGenerator.Core.Lro.Result.createClientResultFailure",
+          "lroMetadata": {
+            "finalStateVia": 2,
+            "finalResponse": {
+              "statusCodes": [
+                200
+              ],
+              "bodyType": {
+                "$ref": "58"
               }
             },
             "resultPath": "result"
@@ -2265,13 +3915,13 @@
       ],
       "parameters": [
         {
-          "$id": "146",
+          "$id": "252",
           "kind": "endpoint",
           "name": "endpoint",
           "serializedName": "endpoint",
           "doc": "Service host",
           "type": {
-            "$id": "147",
+            "$id": "253",
             "kind": "url",
             "name": "endpoint",
             "crossLanguageDefinitionId": "TypeSpec.url"
@@ -2282,7 +3932,7 @@
           "isEndpoint": true,
           "defaultValue": {
             "type": {
-              "$id": "148",
+              "$id": "254",
               "kind": "string",
               "name": "string",
               "crossLanguageDefinitionId": "TypeSpec.string"
@@ -2296,7 +3946,7 @@
           "isExactName": false
         },
         {
-          "$ref": "70"
+          "$ref": "94"
         }
       ],
       "initializedBy": 1,

@@ -43,5 +43,39 @@ namespace TestProjects.Spector.Tests.Http.Azure.ClientGeneratorCore.Lro.Result
             Assert.IsTrue(operation.HasValue);
             Assert.AreEqual("completed", operation.Value.Value);
         });
+
+        [SpectorTest]
+        [TestCase(false)]
+        [TestCase(true)]
+        public Task CreateDefaultFailure(bool async) => Test(async (host) =>
+        {
+            var client = new ResultClient(host, null);
+            var job = new Job(JobStatus.Running);
+            RequestFailedException? exception = async
+                ? Assert.ThrowsAsync<RequestFailedException>(async () =>
+                    await client.CreateDefaultFailureAsync(WaitUntil.Completed, "default-failure", job))
+                : Assert.Throws<RequestFailedException>(() =>
+                    client.CreateDefaultFailure(WaitUntil.Completed, "default-failure", job));
+
+            Assert.IsNotNull(exception);
+            Assert.AreEqual(200, exception!.Status);
+        });
+
+        [SpectorTest]
+        [TestCase(false)]
+        [TestCase(true)]
+        public Task CreateClientResultFailure(bool async) => Test(async (host) =>
+        {
+            var client = new ResultClient(host, null);
+            var job = new Job(JobStatus.Running);
+            RequestFailedException? exception = async
+                ? Assert.ThrowsAsync<RequestFailedException>(async () =>
+                    await client.CreateClientResultFailureAsync(WaitUntil.Completed, "client-result-failure", job))
+                : Assert.Throws<RequestFailedException>(() =>
+                    client.CreateClientResultFailure(WaitUntil.Completed, "client-result-failure", job));
+
+            Assert.IsNotNull(exception);
+            Assert.AreEqual(200, exception!.Status);
+        });
     }
 }
