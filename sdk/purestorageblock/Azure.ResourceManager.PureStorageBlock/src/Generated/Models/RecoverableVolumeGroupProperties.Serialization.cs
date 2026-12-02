@@ -148,8 +148,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             DateTimeOffset? createdOn = default;
             DestroyedStateProperties softDeletion = default;
-            PureStorageBlockPerformanceParametersContent performanceParameters = default;
-            PureStorageBlockProtectionParametersContent protectionParameters = default;
+            PureStorageVolumeGroupPerformanceSettings performanceParameters = default;
+            PureStorageVolumeGroupProtectionSettings protectionParameters = default;
             PureStorageSpaceUsage space = default;
             PureStorageProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    performanceParameters = PureStorageBlockPerformanceParametersContent.DeserializePureStorageBlockPerformanceParametersContent(prop.Value, options);
+                    performanceParameters = PureStorageVolumeGroupPerformanceSettings.DeserializePureStorageVolumeGroupPerformanceSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("protectionParameters"u8))
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    protectionParameters = PureStorageBlockProtectionParametersContent.DeserializePureStorageBlockProtectionParametersContent(prop.Value, options);
+                    protectionParameters = PureStorageVolumeGroupProtectionSettings.DeserializePureStorageVolumeGroupProtectionSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("space"u8))

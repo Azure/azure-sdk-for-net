@@ -11,23 +11,23 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     /// <summary> SSH-based platform console authentication result. </summary>
-    public partial class SshPlatformConsoleAuthResult : PlatformConsoleAuthResult
+    public partial class SshPlatformConsoleAuthenticationResult : PlatformConsoleAuthenticationResult
     {
-        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthResult"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthenticationResult"/>. </summary>
         /// <param name="username"> Username that was configured for the console session. </param>
         /// <param name="role"> Role assigned to the user on the platform console. </param>
-        internal SshPlatformConsoleAuthResult(string username, PlatformConsoleRole role) : base(PlatformConsoleAuthType.Ssh)
+        internal SshPlatformConsoleAuthenticationResult(string username, PlatformConsoleRole role) : base(PlatformConsoleAuthenticationType.Ssh)
         {
             Username = username;
             Role = role;
         }
 
-        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthResult"/>. </summary>
-        /// <param name="authType"> Authentication type discriminator. </param>
+        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthenticationResult"/>. </summary>
+        /// <param name="authenticationType"> Authentication type discriminator. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="username"> Username that was configured for the console session. </param>
         /// <param name="role"> Role assigned to the user on the platform console. </param>
-        internal SshPlatformConsoleAuthResult(PlatformConsoleAuthType authType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string username, PlatformConsoleRole role) : base(authType, additionalBinaryDataProperties)
+        internal SshPlatformConsoleAuthenticationResult(PlatformConsoleAuthenticationType authenticationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string username, PlatformConsoleRole role) : base(authenticationType, additionalBinaryDataProperties)
         {
             Username = username;
             Role = role;

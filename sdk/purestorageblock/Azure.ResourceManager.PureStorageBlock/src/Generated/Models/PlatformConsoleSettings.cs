@@ -24,35 +24,35 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="PlatformConsoleSettings"/>. </summary>
-        /// <param name="enabled"> Whether platform console access is enabled for the storage pool or not.When enabled is false, all console access is disabled regardless of individual interface settings. </param>
-        /// <param name="gui"> GUI access settings. </param>
-        /// <param name="api"> API access settings. </param>
-        /// <param name="cli"> CLI access settings. </param>
+        /// <param name="isEnabled"> Whether platform console access is enabled for the storage pool or not.When enabled is false, all console access is disabled regardless of individual interface settings. </param>
+        /// <param name="isGui"> GUI access settings. </param>
+        /// <param name="isApi"> API access settings. </param>
+        /// <param name="isCli"> CLI access settings. </param>
         /// <param name="subnets"> Subnets configured for platform console access. </param>
         /// <param name="defaultUsername"> Default username for console access (system-populated). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlatformConsoleSettings(bool? enabled, PlatformConsoleAccessSettings gui, PlatformConsoleAccessSettings api, PlatformConsoleAccessSettings cli, IList<PlatformConsoleSubnet> subnets, string defaultUsername, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlatformConsoleSettings(bool? isEnabled, PlatformConsoleAccessSettings isGui, PlatformConsoleAccessSettings isApi, PlatformConsoleAccessSettings isCli, IList<PlatformConsoleSubnet> subnets, string defaultUsername, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Enabled = enabled;
-            Gui = gui;
-            Api = api;
-            Cli = cli;
+            IsEnabled = isEnabled;
+            IsGui = isGui;
+            IsApi = isApi;
+            IsCli = isCli;
             Subnets = subnets;
             DefaultUsername = defaultUsername;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Whether platform console access is enabled for the storage pool or not.When enabled is false, all console access is disabled regardless of individual interface settings. </summary>
-        public bool? Enabled { get; set; }
+        public bool? IsEnabled { get; set; }
 
         /// <summary> GUI access settings. </summary>
-        internal PlatformConsoleAccessSettings Gui { get; set; }
+        internal PlatformConsoleAccessSettings IsGui { get; set; }
 
         /// <summary> API access settings. </summary>
-        internal PlatformConsoleAccessSettings Api { get; set; }
+        internal PlatformConsoleAccessSettings IsApi { get; set; }
 
         /// <summary> CLI access settings. </summary>
-        internal PlatformConsoleAccessSettings Cli { get; set; }
+        internal PlatformConsoleAccessSettings IsCli { get; set; }
 
         /// <summary> Subnets configured for platform console access. </summary>
         public IList<PlatformConsoleSubnet> Subnets { get; }
@@ -61,41 +61,41 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public string DefaultUsername { get; }
 
         /// <summary> Whether this console interface access is enabled. </summary>
-        public bool? GuiEnabled
+        public bool? IsGuiEnabled
         {
             get
             {
-                return Gui is null ? (bool?)default : Gui.Enabled;
+                return IsGui is null ? (bool?)default : IsGui.Enabled;
             }
             set
             {
-                Gui = value.HasValue ? new PlatformConsoleAccessSettings(value.Value) : default;
+                IsGui = value.HasValue ? new PlatformConsoleAccessSettings(value.Value) : default;
             }
         }
 
         /// <summary> Whether this console interface access is enabled. </summary>
-        public bool? ApiEnabled
+        public bool? IsApiEnabled
         {
             get
             {
-                return Api is null ? (bool?)default : Api.Enabled;
+                return IsApi is null ? (bool?)default : IsApi.Enabled;
             }
             set
             {
-                Api = value.HasValue ? new PlatformConsoleAccessSettings(value.Value) : default;
+                IsApi = value.HasValue ? new PlatformConsoleAccessSettings(value.Value) : default;
             }
         }
 
         /// <summary> Whether this console interface access is enabled. </summary>
-        public bool? CliEnabled
+        public bool? IsCliEnabled
         {
             get
             {
-                return Cli is null ? (bool?)default : Cli.Enabled;
+                return IsCli is null ? (bool?)default : IsCli.Enabled;
             }
             set
             {
-                Cli = value.HasValue ? new PlatformConsoleAccessSettings(value.Value) : default;
+                IsCli = value.HasValue ? new PlatformConsoleAccessSettings(value.Value) : default;
             }
         }
     }

@@ -354,22 +354,22 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new PureStorageAvs(isAvsEnabled, clusterResourceId, default);
         }
 
-        /// <param name="enabled"> Whether platform console access is enabled for the storage pool or not.When enabled is false, all console access is disabled regardless of individual interface settings. </param>
-        /// <param name="guiEnabled"> Whether this console interface access is enabled. </param>
-        /// <param name="apiEnabled"> Whether this console interface access is enabled. </param>
-        /// <param name="cliEnabled"> Whether this console interface access is enabled. </param>
+        /// <param name="isEnabled"> Whether platform console access is enabled for the storage pool or not.When enabled is false, all console access is disabled regardless of individual interface settings. </param>
+        /// <param name="isGuiEnabled"> Whether this console interface access is enabled. </param>
+        /// <param name="isApiEnabled"> Whether this console interface access is enabled. </param>
+        /// <param name="isCliEnabled"> Whether this console interface access is enabled. </param>
         /// <param name="subnets"> Subnets configured for platform console access. </param>
         /// <param name="defaultUsername"> Default username for console access (system-populated). </param>
         /// <returns> A new <see cref="Models.PlatformConsoleSettings"/> instance for mocking. </returns>
-        public static PlatformConsoleSettings PlatformConsoleSettings(bool? enabled = default, bool? guiEnabled = default, bool? apiEnabled = default, bool? cliEnabled = default, IEnumerable<PlatformConsoleSubnet> subnets = default, string defaultUsername = default)
+        public static PlatformConsoleSettings PlatformConsoleSettings(bool? isEnabled = default, bool? isGuiEnabled = default, bool? isApiEnabled = default, bool? isCliEnabled = default, IEnumerable<PlatformConsoleSubnet> subnets = default, string defaultUsername = default)
         {
             subnets ??= new ChangeTrackingList<PlatformConsoleSubnet>();
 
             return new PlatformConsoleSettings(
-                enabled,
-                guiEnabled is null ? default : new PlatformConsoleAccessSettings(guiEnabled.GetValueOrDefault(), default),
-                apiEnabled is null ? default : new PlatformConsoleAccessSettings(apiEnabled.GetValueOrDefault(), default),
-                cliEnabled is null ? default : new PlatformConsoleAccessSettings(cliEnabled.GetValueOrDefault(), default),
+                isEnabled,
+                isGuiEnabled is null ? default : new PlatformConsoleAccessSettings(isGuiEnabled.GetValueOrDefault(), default),
+                isApiEnabled is null ? default : new PlatformConsoleAccessSettings(isApiEnabled.GetValueOrDefault(), default),
+                isCliEnabled is null ? default : new PlatformConsoleAccessSettings(isCliEnabled.GetValueOrDefault(), default),
                 (subnets ?? new ChangeTrackingList<PlatformConsoleSubnet>()).ToList(),
                 defaultUsername,
                 default);
@@ -548,43 +548,43 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary>
         /// Base model for platform console authentication configuration. Extend with a type-specific subtype for each auth mechanism.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SshPlatformConsoleAuthConfig"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SshPlatformConsoleAuthenticationConfig"/>.
         /// </summary>
-        /// <param name="authType"> Authentication type discriminator. </param>
-        /// <returns> A new <see cref="Models.PlatformConsoleAuthConfig"/> instance for mocking. </returns>
-        public static PlatformConsoleAuthConfig PlatformConsoleAuthConfig(string authType = default)
+        /// <param name="authenticationType"> Authentication type discriminator. </param>
+        /// <returns> A new <see cref="Models.PlatformConsoleAuthenticationConfig"/> instance for mocking. </returns>
+        public static PlatformConsoleAuthenticationConfig PlatformConsoleAuthenticationConfig(string authenticationType = default)
         {
-            return new UnknownPlatformConsoleAuthConfig(authType is null ? default : new PlatformConsoleAuthType(authType), default);
+            return new UnknownPlatformConsoleAuthenticationConfig(authenticationType is null ? default : new PlatformConsoleAuthenticationType(authenticationType), default);
         }
 
         /// <summary> SSH-based platform console authentication configuration. </summary>
         /// <param name="username"> Username to associate with the SSH public key. </param>
         /// <param name="publicKey"> SSH public key in OpenSSH authorized_keys format. </param>
         /// <param name="role"> Role to assign to the user on the platform console. </param>
-        /// <returns> A new <see cref="Models.SshPlatformConsoleAuthConfig"/> instance for mocking. </returns>
-        public static SshPlatformConsoleAuthConfig SshPlatformConsoleAuthConfig(string username = default, string publicKey = default, PlatformConsoleRole role = default)
+        /// <returns> A new <see cref="Models.SshPlatformConsoleAuthenticationConfig"/> instance for mocking. </returns>
+        public static SshPlatformConsoleAuthenticationConfig SshPlatformConsoleAuthenticationConfig(string username = default, string publicKey = default, PlatformConsoleRole role = default)
         {
-            return new SshPlatformConsoleAuthConfig(PlatformConsoleAuthType.Ssh, default, username, publicKey, role);
+            return new SshPlatformConsoleAuthenticationConfig(PlatformConsoleAuthenticationType.Ssh, default, username, publicKey, role);
         }
 
         /// <summary>
         /// Base model for platform console authentication result. Actual type depends on the authType used in the request.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SshPlatformConsoleAuthResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SshPlatformConsoleAuthenticationResult"/>.
         /// </summary>
-        /// <param name="authType"> Authentication type discriminator. </param>
-        /// <returns> A new <see cref="Models.PlatformConsoleAuthResult"/> instance for mocking. </returns>
-        public static PlatformConsoleAuthResult PlatformConsoleAuthResult(string authType = default)
+        /// <param name="authenticationType"> Authentication type discriminator. </param>
+        /// <returns> A new <see cref="Models.PlatformConsoleAuthenticationResult"/> instance for mocking. </returns>
+        public static PlatformConsoleAuthenticationResult PlatformConsoleAuthenticationResult(string authenticationType = default)
         {
-            return new UnknownPlatformConsoleAuthResult(authType is null ? default : new PlatformConsoleAuthType(authType), default);
+            return new UnknownPlatformConsoleAuthenticationResult(authenticationType is null ? default : new PlatformConsoleAuthenticationType(authenticationType), default);
         }
 
         /// <summary> SSH-based platform console authentication result. </summary>
         /// <param name="username"> Username that was configured for the console session. </param>
         /// <param name="role"> Role assigned to the user on the platform console. </param>
-        /// <returns> A new <see cref="Models.SshPlatformConsoleAuthResult"/> instance for mocking. </returns>
-        public static SshPlatformConsoleAuthResult SshPlatformConsoleAuthResult(string username = default, PlatformConsoleRole role = default)
+        /// <returns> A new <see cref="Models.SshPlatformConsoleAuthenticationResult"/> instance for mocking. </returns>
+        public static SshPlatformConsoleAuthenticationResult SshPlatformConsoleAuthenticationResult(string username = default, PlatformConsoleRole role = default)
         {
-            return new SshPlatformConsoleAuthResult(PlatformConsoleAuthType.Ssh, default, username, role);
+            return new SshPlatformConsoleAuthenticationResult(PlatformConsoleAuthenticationType.Ssh, default, username, role);
         }
 
         /// <summary> AVS storage container resource type, representing a VMware storage container in a storage pool, which can be associated to and mounted as a datastore. </summary>
@@ -831,7 +831,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="protectionParameters"> Protection parameters for the volume group. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <returns> A new <see cref="Models.VolumeGroupProperties"/> instance for mocking. </returns>
-        public static VolumeGroupProperties VolumeGroupProperties(string storagePoolInternalId = default, string volumeGroupInternalId = default, ResourceIdentifier sourceVolumeGroupResourceId = default, VolumeGroupSourceType? sourceType = default, ResourceIdentifier sourceSnapshotResourceId = default, ResourceIdentifier sourceRecoverableVolumeGroupResourceId = default, PureStorageBlockPerformanceParametersContent performanceParameters = default, PureStorageBlockProtectionParametersContent protectionParameters = default, PureStorageProvisioningState? provisioningState = default)
+        public static VolumeGroupProperties VolumeGroupProperties(string storagePoolInternalId = default, string volumeGroupInternalId = default, ResourceIdentifier sourceVolumeGroupResourceId = default, VolumeGroupSourceType? sourceType = default, ResourceIdentifier sourceSnapshotResourceId = default, ResourceIdentifier sourceRecoverableVolumeGroupResourceId = default, PureStorageVolumeGroupPerformanceSettings performanceParameters = default, PureStorageVolumeGroupProtectionSettings protectionParameters = default, PureStorageProvisioningState? provisioningState = default)
         {
             return new VolumeGroupProperties(
                 storagePoolInternalId,
@@ -849,19 +849,19 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Performance parameters for volume group. </summary>
         /// <param name="bandwidthLimitMbPerSec"> Bandwidth limit in MB per second. </param>
         /// <param name="iopsLimit"> IOPS limit. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockPerformanceParametersContent"/> instance for mocking. </returns>
-        public static PureStorageBlockPerformanceParametersContent PureStorageBlockPerformanceParametersContent(long? bandwidthLimitMbPerSec = default, long? iopsLimit = default)
+        /// <returns> A new <see cref="Models.PureStorageVolumeGroupPerformanceSettings"/> instance for mocking. </returns>
+        public static PureStorageVolumeGroupPerformanceSettings PureStorageVolumeGroupPerformanceSettings(long? bandwidthLimitMbPerSec = default, long? iopsLimit = default)
         {
-            return new PureStorageBlockPerformanceParametersContent(bandwidthLimitMbPerSec, iopsLimit, default);
+            return new PureStorageVolumeGroupPerformanceSettings(bandwidthLimitMbPerSec, iopsLimit, default);
         }
 
         /// <summary> Protection parameters for volume group. </summary>
         /// <param name="retention"> Retention period for snapshots in ISO 8601 duration format. </param>
         /// <param name="frequency"> Snapshot frequency in ISO 8601 duration format. </param>
-        /// <returns> A new <see cref="Models.PureStorageBlockProtectionParametersContent"/> instance for mocking. </returns>
-        public static PureStorageBlockProtectionParametersContent PureStorageBlockProtectionParametersContent(TimeSpan? retention = default, TimeSpan? frequency = default)
+        /// <returns> A new <see cref="Models.PureStorageVolumeGroupProtectionSettings"/> instance for mocking. </returns>
+        public static PureStorageVolumeGroupProtectionSettings PureStorageVolumeGroupProtectionSettings(TimeSpan? retention = default, TimeSpan? frequency = default)
         {
-            return new PureStorageBlockProtectionParametersContent(retention, frequency, default);
+            return new PureStorageVolumeGroupProtectionSettings(retention, frequency, default);
         }
 
         /// <summary> The type used for update operations of the VolumeGroup. </summary>
@@ -879,7 +879,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="performanceParameters"> Performance parameters for the volume group. </param>
         /// <param name="protectionParameters"> Protection parameters for the volume group. </param>
         /// <returns> A new <see cref="Models.VolumeGroupUpdateProperties"/> instance for mocking. </returns>
-        public static VolumeGroupUpdateProperties VolumeGroupUpdateProperties(PureStorageBlockPerformanceParametersContent performanceParameters = default, PureStorageBlockProtectionParametersContent protectionParameters = default)
+        public static VolumeGroupUpdateProperties VolumeGroupUpdateProperties(PureStorageVolumeGroupPerformanceSettings performanceParameters = default, PureStorageVolumeGroupProtectionSettings protectionParameters = default)
         {
             return new VolumeGroupUpdateProperties(performanceParameters, protectionParameters, default);
         }
@@ -1040,7 +1040,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="space"> Storage space usage of the volume group. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <returns> A new <see cref="Models.RecoverableVolumeGroupProperties"/> instance for mocking. </returns>
-        public static RecoverableVolumeGroupProperties RecoverableVolumeGroupProperties(DateTimeOffset? createdOn = default, DestroyedStateProperties softDeletion = default, PureStorageBlockPerformanceParametersContent performanceParameters = default, PureStorageBlockProtectionParametersContent protectionParameters = default, PureStorageSpaceUsage space = default, PureStorageProvisioningState? provisioningState = default)
+        public static RecoverableVolumeGroupProperties RecoverableVolumeGroupProperties(DateTimeOffset? createdOn = default, DestroyedStateProperties softDeletion = default, PureStorageVolumeGroupPerformanceSettings performanceParameters = default, PureStorageVolumeGroupProtectionSettings protectionParameters = default, PureStorageSpaceUsage space = default, PureStorageProvisioningState? provisioningState = default)
         {
             return new RecoverableVolumeGroupProperties(
                 createdOn,

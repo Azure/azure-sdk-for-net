@@ -13,57 +13,57 @@ using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> SSH-based platform console authentication configuration. </summary>
-    public partial class SshPlatformConsoleAuthConfig : PlatformConsoleAuthConfig, IJsonModel<SshPlatformConsoleAuthConfig>
+    /// <summary> SSH-based platform console authentication result. </summary>
+    public partial class SshPlatformConsoleAuthenticationResult : PlatformConsoleAuthenticationResult, IJsonModel<SshPlatformConsoleAuthenticationResult>
     {
-        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthConfig"/> for deserialization. </summary>
-        internal SshPlatformConsoleAuthConfig()
+        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthenticationResult"/> for deserialization. </summary>
+        internal SshPlatformConsoleAuthenticationResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override PlatformConsoleAuthConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override PlatformConsoleAuthenticationResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SshPlatformConsoleAuthConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SshPlatformConsoleAuthenticationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSshPlatformConsoleAuthConfig(document.RootElement, options);
+                        return DeserializeSshPlatformConsoleAuthenticationResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SshPlatformConsoleAuthConfig)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SshPlatformConsoleAuthenticationResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SshPlatformConsoleAuthConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SshPlatformConsoleAuthenticationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPureStorageBlockContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SshPlatformConsoleAuthConfig)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SshPlatformConsoleAuthenticationResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SshPlatformConsoleAuthConfig>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SshPlatformConsoleAuthenticationResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SshPlatformConsoleAuthConfig IPersistableModel<SshPlatformConsoleAuthConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => (SshPlatformConsoleAuthConfig)PersistableModelCreateCore(data, options);
+        SshPlatformConsoleAuthenticationResult IPersistableModel<SshPlatformConsoleAuthenticationResult>.Create(BinaryData data, ModelReaderWriterOptions options) => (SshPlatformConsoleAuthenticationResult)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SshPlatformConsoleAuthConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<SshPlatformConsoleAuthenticationResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SshPlatformConsoleAuthConfig>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<SshPlatformConsoleAuthenticationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,65 +74,57 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SshPlatformConsoleAuthConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SshPlatformConsoleAuthenticationResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SshPlatformConsoleAuthConfig)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(SshPlatformConsoleAuthenticationResult)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("username"u8);
             writer.WriteStringValue(Username);
-            writer.WritePropertyName("publicKey"u8);
-            writer.WriteStringValue(PublicKey);
             writer.WritePropertyName("role"u8);
             writer.WriteStringValue(Role.ToString());
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SshPlatformConsoleAuthConfig IJsonModel<SshPlatformConsoleAuthConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (SshPlatformConsoleAuthConfig)JsonModelCreateCore(ref reader, options);
+        SshPlatformConsoleAuthenticationResult IJsonModel<SshPlatformConsoleAuthenticationResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (SshPlatformConsoleAuthenticationResult)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override PlatformConsoleAuthConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override PlatformConsoleAuthenticationResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SshPlatformConsoleAuthConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SshPlatformConsoleAuthenticationResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SshPlatformConsoleAuthConfig)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(SshPlatformConsoleAuthenticationResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSshPlatformConsoleAuthConfig(document.RootElement, options);
+            return DeserializeSshPlatformConsoleAuthenticationResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SshPlatformConsoleAuthConfig DeserializeSshPlatformConsoleAuthConfig(JsonElement element, ModelReaderWriterOptions options)
+        internal static SshPlatformConsoleAuthenticationResult DeserializeSshPlatformConsoleAuthenticationResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            PlatformConsoleAuthType authType = default;
+            PlatformConsoleAuthenticationType authenticationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string username = default;
-            string publicKey = default;
             PlatformConsoleRole role = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("authType"u8))
                 {
-                    authType = new PlatformConsoleAuthType(prop.Value.GetString());
+                    authenticationType = new PlatformConsoleAuthenticationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("username"u8))
                 {
                     username = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("publicKey"u8))
-                {
-                    publicKey = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("role"u8))
@@ -145,7 +137,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SshPlatformConsoleAuthConfig(authType, additionalBinaryDataProperties, username, publicKey, role);
+            return new SshPlatformConsoleAuthenticationResult(authenticationType, additionalBinaryDataProperties, username, role);
         }
     }
 }

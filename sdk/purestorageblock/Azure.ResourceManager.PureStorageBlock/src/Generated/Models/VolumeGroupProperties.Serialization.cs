@@ -168,8 +168,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             VolumeGroupSourceType? sourceType = default;
             ResourceIdentifier sourceSnapshotResourceId = default;
             ResourceIdentifier sourceRecoverableVolumeGroupResourceId = default;
-            PureStorageBlockPerformanceParametersContent performanceParameters = default;
-            PureStorageBlockProtectionParametersContent protectionParameters = default;
+            PureStorageVolumeGroupPerformanceSettings performanceParameters = default;
+            PureStorageVolumeGroupProtectionSettings protectionParameters = default;
             PureStorageProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    performanceParameters = PureStorageBlockPerformanceParametersContent.DeserializePureStorageBlockPerformanceParametersContent(prop.Value, options);
+                    performanceParameters = PureStorageVolumeGroupPerformanceSettings.DeserializePureStorageVolumeGroupPerformanceSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("protectionParameters"u8))
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    protectionParameters = PureStorageBlockProtectionParametersContent.DeserializePureStorageBlockProtectionParametersContent(prop.Value, options);
+                    protectionParameters = PureStorageVolumeGroupProtectionSettings.DeserializePureStorageVolumeGroupProtectionSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))

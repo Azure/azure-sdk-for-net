@@ -15,66 +15,66 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     /// <summary>
     /// Base model for platform console authentication result. Actual type depends on the authType used in the request.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SshPlatformConsoleAuthResult"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SshPlatformConsoleAuthenticationResult"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownPlatformConsoleAuthResult))]
-    public abstract partial class PlatformConsoleAuthResult : IJsonModel<PlatformConsoleAuthResult>
+    [PersistableModelProxy(typeof(UnknownPlatformConsoleAuthenticationResult))]
+    public abstract partial class PlatformConsoleAuthenticationResult : IJsonModel<PlatformConsoleAuthenticationResult>
     {
-        /// <summary> Initializes a new instance of <see cref="PlatformConsoleAuthResult"/> for deserialization. </summary>
-        internal PlatformConsoleAuthResult()
+        /// <summary> Initializes a new instance of <see cref="PlatformConsoleAuthenticationResult"/> for deserialization. </summary>
+        internal PlatformConsoleAuthenticationResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PlatformConsoleAuthResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PlatformConsoleAuthenticationResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PlatformConsoleAuthResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlatformConsoleAuthenticationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePlatformConsoleAuthResult(document.RootElement, options);
+                        return DeserializePlatformConsoleAuthenticationResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PlatformConsoleAuthResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlatformConsoleAuthenticationResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PlatformConsoleAuthResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlatformConsoleAuthenticationResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPureStorageBlockContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PlatformConsoleAuthResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PlatformConsoleAuthenticationResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PlatformConsoleAuthResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PlatformConsoleAuthenticationResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PlatformConsoleAuthResult IPersistableModel<PlatformConsoleAuthResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PlatformConsoleAuthenticationResult IPersistableModel<PlatformConsoleAuthenticationResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PlatformConsoleAuthResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PlatformConsoleAuthenticationResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PlatformConsoleAuthResult"/> from. </param>
-        internal static PlatformConsoleAuthResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PlatformConsoleAuthenticationResult"/> from. </param>
+        internal static PlatformConsoleAuthenticationResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePlatformConsoleAuthResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePlatformConsoleAuthenticationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PlatformConsoleAuthResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PlatformConsoleAuthenticationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -85,13 +85,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PlatformConsoleAuthResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlatformConsoleAuthenticationResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PlatformConsoleAuthResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PlatformConsoleAuthenticationResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("authType"u8);
-            writer.WriteStringValue(AuthType.ToString());
+            writer.WriteStringValue(AuthenticationType.ToString());
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -111,24 +111,24 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PlatformConsoleAuthResult IJsonModel<PlatformConsoleAuthResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PlatformConsoleAuthenticationResult IJsonModel<PlatformConsoleAuthenticationResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PlatformConsoleAuthResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PlatformConsoleAuthenticationResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PlatformConsoleAuthResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PlatformConsoleAuthenticationResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PlatformConsoleAuthResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PlatformConsoleAuthenticationResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePlatformConsoleAuthResult(document.RootElement, options);
+            return DeserializePlatformConsoleAuthenticationResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PlatformConsoleAuthResult DeserializePlatformConsoleAuthResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static PlatformConsoleAuthenticationResult DeserializePlatformConsoleAuthenticationResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -139,10 +139,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 switch (discriminator.GetString())
                 {
                     case "ssh":
-                        return SshPlatformConsoleAuthResult.DeserializeSshPlatformConsoleAuthResult(element, options);
+                        return SshPlatformConsoleAuthenticationResult.DeserializeSshPlatformConsoleAuthenticationResult(element, options);
                 }
             }
-            return UnknownPlatformConsoleAuthResult.DeserializeUnknownPlatformConsoleAuthResult(element, options);
+            return UnknownPlatformConsoleAuthenticationResult.DeserializeUnknownPlatformConsoleAuthenticationResult(element, options);
         }
     }
 }

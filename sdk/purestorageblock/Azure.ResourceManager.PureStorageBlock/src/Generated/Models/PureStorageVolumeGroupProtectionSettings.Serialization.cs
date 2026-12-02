@@ -13,52 +13,52 @@ using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> Performance parameters for volume group. </summary>
-    public partial class PureStorageBlockPerformanceParametersContent : IJsonModel<PureStorageBlockPerformanceParametersContent>
+    /// <summary> Protection parameters for volume group. </summary>
+    public partial class PureStorageVolumeGroupProtectionSettings : IJsonModel<PureStorageVolumeGroupProtectionSettings>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PureStorageBlockPerformanceParametersContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PureStorageVolumeGroupProtectionSettings PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PureStorageBlockPerformanceParametersContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PureStorageVolumeGroupProtectionSettings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePureStorageBlockPerformanceParametersContent(document.RootElement, options);
+                        return DeserializePureStorageVolumeGroupProtectionSettings(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PureStorageBlockPerformanceParametersContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PureStorageVolumeGroupProtectionSettings)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PureStorageBlockPerformanceParametersContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PureStorageVolumeGroupProtectionSettings>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPureStorageBlockContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PureStorageBlockPerformanceParametersContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PureStorageVolumeGroupProtectionSettings)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PureStorageBlockPerformanceParametersContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PureStorageVolumeGroupProtectionSettings>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PureStorageBlockPerformanceParametersContent IPersistableModel<PureStorageBlockPerformanceParametersContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PureStorageVolumeGroupProtectionSettings IPersistableModel<PureStorageVolumeGroupProtectionSettings>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PureStorageBlockPerformanceParametersContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PureStorageVolumeGroupProtectionSettings>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PureStorageBlockPerformanceParametersContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PureStorageVolumeGroupProtectionSettings>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,20 +69,20 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PureStorageBlockPerformanceParametersContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PureStorageVolumeGroupProtectionSettings>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PureStorageBlockPerformanceParametersContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PureStorageVolumeGroupProtectionSettings)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(BandwidthLimitMbPerSec))
+            if (Optional.IsDefined(Retention))
             {
-                writer.WritePropertyName("bandwidthLimitMbPerSec"u8);
-                writer.WriteNumberValue(BandwidthLimitMbPerSec.Value);
+                writer.WritePropertyName("retention"u8);
+                writer.WriteStringValue(Retention.Value, "P");
             }
-            if (Optional.IsDefined(IopsLimit))
+            if (Optional.IsDefined(Frequency))
             {
-                writer.WritePropertyName("iopsLimit"u8);
-                writer.WriteNumberValue(IopsLimit.Value);
+                writer.WritePropertyName("frequency"u8);
+                writer.WriteStringValue(Frequency.Value, "P");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -103,50 +103,50 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PureStorageBlockPerformanceParametersContent IJsonModel<PureStorageBlockPerformanceParametersContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PureStorageVolumeGroupProtectionSettings IJsonModel<PureStorageVolumeGroupProtectionSettings>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PureStorageBlockPerformanceParametersContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PureStorageVolumeGroupProtectionSettings JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PureStorageBlockPerformanceParametersContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PureStorageVolumeGroupProtectionSettings>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PureStorageBlockPerformanceParametersContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PureStorageVolumeGroupProtectionSettings)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePureStorageBlockPerformanceParametersContent(document.RootElement, options);
+            return DeserializePureStorageVolumeGroupProtectionSettings(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PureStorageBlockPerformanceParametersContent DeserializePureStorageBlockPerformanceParametersContent(JsonElement element, ModelReaderWriterOptions options)
+        internal static PureStorageVolumeGroupProtectionSettings DeserializePureStorageVolumeGroupProtectionSettings(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            long? bandwidthLimitMbPerSec = default;
-            long? iopsLimit = default;
+            TimeSpan? retention = default;
+            TimeSpan? frequency = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("bandwidthLimitMbPerSec"u8))
+                if (prop.NameEquals("retention"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    bandwidthLimitMbPerSec = prop.Value.GetInt64();
+                    retention = prop.Value.GetTimeSpan("P");
                     continue;
                 }
-                if (prop.NameEquals("iopsLimit"u8))
+                if (prop.NameEquals("frequency"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    iopsLimit = prop.Value.GetInt64();
+                    frequency = prop.Value.GetTimeSpan("P");
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PureStorageBlockPerformanceParametersContent(bandwidthLimitMbPerSec, iopsLimit, additionalBinaryDataProperties);
+            return new PureStorageVolumeGroupProtectionSettings(retention, frequency, additionalBinaryDataProperties);
         }
     }
 }
