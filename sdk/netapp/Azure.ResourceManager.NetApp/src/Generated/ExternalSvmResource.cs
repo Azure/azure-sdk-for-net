@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.NetApp
     /// <summary>
     /// A class representing a ExternalSvm along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ExternalSvmResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ExternalClusterResource"/> using the GetExternalSvms method.
+    /// Otherwise you can get one from its parent resource <see cref="NetAppExternalClusterResource"/> using the GetExternalSvms method.
     /// </summary>
     public partial class ExternalSvmResource : ArmResource
     {
@@ -679,11 +679,11 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
-        /// <summary> Gets a collection of ExternalCaches in the <see cref="ExternalSvmResource"/>. </summary>
-        /// <returns> An object representing collection of ExternalCaches and their operations over a ExternalCacheResource. </returns>
-        public virtual ExternalCacheCollection GetExternalCaches()
+        /// <summary> Gets a collection of NetAppExternalCaches in the <see cref="ExternalSvmResource"/>. </summary>
+        /// <returns> An object representing collection of NetAppExternalCaches and their operations over a NetAppExternalCacheResource. </returns>
+        public virtual NetAppExternalCacheCollection GetNetAppExternalCaches()
         {
-            return GetCachedClient(client => new ExternalCacheCollection(client, Id));
+            return GetCachedClient(client => new NetAppExternalCacheCollection(client, Id));
         }
 
         /// <summary> Get the External Cache. </summary>
@@ -692,11 +692,11 @@ namespace Azure.ResourceManager.NetApp
         /// <exception cref="ArgumentNullException"> <paramref name="externalCacheResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCacheResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ExternalCacheResource>> GetExternalCacheAsync(string externalCacheResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NetAppExternalCacheResource>> GetNetAppExternalCacheAsync(string externalCacheResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCacheResourceName, nameof(externalCacheResourceName));
 
-            return await GetExternalCaches().GetAsync(externalCacheResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetNetAppExternalCaches().GetAsync(externalCacheResourceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get the External Cache. </summary>
@@ -705,11 +705,11 @@ namespace Azure.ResourceManager.NetApp
         /// <exception cref="ArgumentNullException"> <paramref name="externalCacheResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCacheResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ExternalCacheResource> GetExternalCache(string externalCacheResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<NetAppExternalCacheResource> GetNetAppExternalCache(string externalCacheResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCacheResourceName, nameof(externalCacheResourceName));
 
-            return GetExternalCaches().Get(externalCacheResourceName, cancellationToken);
+            return GetNetAppExternalCaches().Get(externalCacheResourceName, cancellationToken);
         }
     }
 }

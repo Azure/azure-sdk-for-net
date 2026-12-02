@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 return null;
             }
             IList<IPAddress> interclusterLifsIPAddresses = default;
-            KeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default;
+            NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    clusterPeerPassphraseKeyVault = KeyVaultClusterPeerPassphrasePatchProperties.DeserializeKeyVaultClusterPeerPassphrasePatchProperties(prop.Value, options);
+                    clusterPeerPassphraseKeyVault = NetAppKeyVaultClusterPeerPassphrasePatchProperties.DeserializeNetAppKeyVaultClusterPeerPassphrasePatchProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NetApp
     /// <summary>
     /// A class representing a SvmPeer along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="SvmPeerResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ClusterPeerResource"/> using the GetSvmPeers method.
+    /// Otherwise you can get one from its parent resource <see cref="NetAppClusterPeerResource"/> using the GetSvmPeers method.
     /// </summary>
     public partial class SvmPeerResource : ArmResource
     {

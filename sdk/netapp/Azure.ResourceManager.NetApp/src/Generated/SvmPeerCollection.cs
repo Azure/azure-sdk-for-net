@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.NetApp
 {
     /// <summary>
     /// A class representing a collection of <see cref="SvmPeerResource"/> and their operations.
-    /// Each <see cref="SvmPeerResource"/> in the collection will belong to the same instance of <see cref="ClusterPeerResource"/>.
-    /// To get a <see cref="SvmPeerCollection"/> instance call the GetSvmPeers method from an instance of <see cref="ClusterPeerResource"/>.
+    /// Each <see cref="SvmPeerResource"/> in the collection will belong to the same instance of <see cref="NetAppClusterPeerResource"/>.
+    /// To get a <see cref="SvmPeerCollection"/> instance call the GetSvmPeers method from an instance of <see cref="NetAppClusterPeerResource"/>.
     /// </summary>
     public partial class SvmPeerCollection : ArmCollection, IEnumerable<SvmPeerResource>, IAsyncEnumerable<SvmPeerResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.NetApp
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != ClusterPeerResource.ResourceType)
+            if (id.ResourceType != NetAppClusterPeerResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ClusterPeerResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, NetAppClusterPeerResource.ResourceType), nameof(id));
             }
         }
 

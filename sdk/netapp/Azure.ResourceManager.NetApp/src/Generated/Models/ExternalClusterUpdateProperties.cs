@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
         /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExternalClusterUpdateProperties(IList<IPAddress> interclusterLifsIPAddresses, KeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExternalClusterUpdateProperties(IList<IPAddress> interclusterLifsIPAddresses, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             InterclusterLifsIPAddresses = interclusterLifsIPAddresses;
             ClusterPeerPassphraseKeyVault = clusterPeerPassphraseKeyVault;
@@ -39,6 +39,6 @@ namespace Azure.ResourceManager.NetApp.Models
         public IList<IPAddress> InterclusterLifsIPAddresses { get; }
 
         /// <summary> Key Vault authentication configuration for cluster peering passphrase. </summary>
-        public KeyVaultClusterPeerPassphrasePatchProperties ClusterPeerPassphraseKeyVault { get; set; }
+        public NetAppKeyVaultClusterPeerPassphrasePatchProperties ClusterPeerPassphraseKeyVault { get; set; }
     }
 }

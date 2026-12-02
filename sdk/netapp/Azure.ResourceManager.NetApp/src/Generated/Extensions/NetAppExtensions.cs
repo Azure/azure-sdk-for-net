@@ -255,39 +255,39 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ExternalClusterResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="NetAppExternalClusterResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppArmClient.GetExternalClusterResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppArmClient.GetNetAppExternalClusterResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ExternalClusterResource"/> object. </returns>
-        public static ExternalClusterResource GetExternalClusterResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NetAppExternalClusterResource"/> object. </returns>
+        public static NetAppExternalClusterResource GetNetAppExternalClusterResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableNetAppArmClient(client).GetExternalClusterResource(id);
+            return GetMockableNetAppArmClient(client).GetNetAppExternalClusterResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ClusterPeerResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="NetAppClusterPeerResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppArmClient.GetClusterPeerResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppArmClient.GetNetAppClusterPeerResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ClusterPeerResource"/> object. </returns>
-        public static ClusterPeerResource GetClusterPeerResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NetAppClusterPeerResource"/> object. </returns>
+        public static NetAppClusterPeerResource GetNetAppClusterPeerResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableNetAppArmClient(client).GetClusterPeerResource(id);
+            return GetMockableNetAppArmClient(client).GetNetAppClusterPeerResource(id);
         }
 
         /// <summary>
@@ -327,39 +327,39 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ExternalCacheResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="NetAppExternalCacheResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppArmClient.GetExternalCacheResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppArmClient.GetNetAppExternalCacheResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ExternalCacheResource"/> object. </returns>
-        public static ExternalCacheResource GetExternalCacheResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NetAppExternalCacheResource"/> object. </returns>
+        public static NetAppExternalCacheResource GetNetAppExternalCacheResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableNetAppArmClient(client).GetExternalCacheResource(id);
+            return GetMockableNetAppArmClient(client).GetNetAppExternalCacheResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ExternalCacheConnectionResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="NetAppExternalCacheConnectionResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppArmClient.GetExternalCacheConnectionResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppArmClient.GetNetAppExternalCacheConnectionResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ExternalCacheConnectionResource"/> object. </returns>
-        public static ExternalCacheConnectionResource GetExternalCacheConnectionResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NetAppExternalCacheConnectionResource"/> object. </returns>
+        public static NetAppExternalCacheConnectionResource GetNetAppExternalCacheConnectionResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableNetAppArmClient(client).GetExternalCacheConnectionResource(id);
+            return GetMockableNetAppArmClient(client).GetNetAppExternalCacheConnectionResource(id);
         }
 
         /// <summary>
@@ -435,27 +435,27 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary>
-        /// Gets a collection of ExternalClusters in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of NetAppExternalClusters in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetExternalClusters()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetNetAppExternalClusters()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of ExternalClusters and their operations over a ExternalClusterResource. </returns>
-        public static ExternalClusterCollection GetExternalClusters(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of NetAppExternalClusters and their operations over a NetAppExternalClusterResource. </returns>
+        public static NetAppExternalClusterCollection GetNetAppExternalClusters(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableNetAppResourceGroupResource(resourceGroupResource).GetExternalClusters();
+            return GetMockableNetAppResourceGroupResource(resourceGroupResource).GetNetAppExternalClusters();
         }
 
         /// <summary>
         /// Get the External Cluster
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetExternalClusterAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetNetAppExternalClusterAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -463,18 +463,18 @@ namespace Azure.ResourceManager.NetApp
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ExternalClusterResource>> GetExternalClusterAsync(this ResourceGroupResource resourceGroupResource, string externalClusterName, CancellationToken cancellationToken = default)
+        public static async Task<Response<NetAppExternalClusterResource>> GetNetAppExternalClusterAsync(this ResourceGroupResource resourceGroupResource, string externalClusterName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableNetAppResourceGroupResource(resourceGroupResource).GetExternalClusterAsync(externalClusterName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableNetAppResourceGroupResource(resourceGroupResource).GetNetAppExternalClusterAsync(externalClusterName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get the External Cluster
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetExternalCluster(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetNetAppExternalCluster(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -482,35 +482,35 @@ namespace Azure.ResourceManager.NetApp
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ExternalClusterResource> GetExternalCluster(this ResourceGroupResource resourceGroupResource, string externalClusterName, CancellationToken cancellationToken = default)
+        public static Response<NetAppExternalClusterResource> GetNetAppExternalCluster(this ResourceGroupResource resourceGroupResource, string externalClusterName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableNetAppResourceGroupResource(resourceGroupResource).GetExternalCluster(externalClusterName, cancellationToken);
+            return GetMockableNetAppResourceGroupResource(resourceGroupResource).GetNetAppExternalCluster(externalClusterName, cancellationToken);
         }
 
         /// <summary>
-        /// Gets a collection of ExternalCacheConnections in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of NetAppExternalCacheConnections in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetExternalCacheConnections()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetNetAppExternalCacheConnections()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of ExternalCacheConnections and their operations over a ExternalCacheConnectionResource. </returns>
-        public static ExternalCacheConnectionCollection GetExternalCacheConnections(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of NetAppExternalCacheConnections and their operations over a NetAppExternalCacheConnectionResource. </returns>
+        public static NetAppExternalCacheConnectionCollection GetNetAppExternalCacheConnections(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableNetAppResourceGroupResource(resourceGroupResource).GetExternalCacheConnections();
+            return GetMockableNetAppResourceGroupResource(resourceGroupResource).GetNetAppExternalCacheConnections();
         }
 
         /// <summary>
         /// Get the External Cache Connection
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetExternalCacheConnectionAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetNetAppExternalCacheConnectionAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -518,18 +518,18 @@ namespace Azure.ResourceManager.NetApp
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ExternalCacheConnectionResource>> GetExternalCacheConnectionAsync(this ResourceGroupResource resourceGroupResource, string externalCacheConnectionName, CancellationToken cancellationToken = default)
+        public static async Task<Response<NetAppExternalCacheConnectionResource>> GetNetAppExternalCacheConnectionAsync(this ResourceGroupResource resourceGroupResource, string externalCacheConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableNetAppResourceGroupResource(resourceGroupResource).GetExternalCacheConnectionAsync(externalCacheConnectionName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableNetAppResourceGroupResource(resourceGroupResource).GetNetAppExternalCacheConnectionAsync(externalCacheConnectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get the External Cache Connection
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetExternalCacheConnection(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppResourceGroupResource.GetNetAppExternalCacheConnection(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -537,11 +537,11 @@ namespace Azure.ResourceManager.NetApp
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ExternalCacheConnectionResource> GetExternalCacheConnection(this ResourceGroupResource resourceGroupResource, string externalCacheConnectionName, CancellationToken cancellationToken = default)
+        public static Response<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnection(this ResourceGroupResource resourceGroupResource, string externalCacheConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableNetAppResourceGroupResource(resourceGroupResource).GetExternalCacheConnection(externalCacheConnectionName, cancellationToken);
+            return GetMockableNetAppResourceGroupResource(resourceGroupResource).GetNetAppExternalCacheConnection(externalCacheConnectionName, cancellationToken);
         }
 
         /// <summary>
@@ -678,72 +678,72 @@ namespace Azure.ResourceManager.NetApp
         /// List all External Clusters in the subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetExternalClustersAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetNetAppExternalClustersAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<ExternalClusterResource> GetExternalClustersAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<NetAppExternalClusterResource> GetNetAppExternalClustersAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetExternalClustersAsync(cancellationToken);
+            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetNetAppExternalClustersAsync(cancellationToken);
         }
 
         /// <summary>
         /// List all External Clusters in the subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetExternalClusters(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetNetAppExternalClusters(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<ExternalClusterResource> GetExternalClusters(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<NetAppExternalClusterResource> GetNetAppExternalClusters(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetExternalClusters(cancellationToken);
+            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetNetAppExternalClusters(cancellationToken);
         }
 
         /// <summary>
         /// List all External Cache Connections in the subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetExternalCacheConnectionsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnectionsAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<ExternalCacheConnectionResource> GetExternalCacheConnectionsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnectionsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetExternalCacheConnectionsAsync(cancellationToken);
+            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetNetAppExternalCacheConnectionsAsync(cancellationToken);
         }
 
         /// <summary>
         /// List all External Cache Connections in the subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetExternalCacheConnections(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<ExternalCacheConnectionResource> GetExternalCacheConnections(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnections(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetExternalCacheConnections(cancellationToken);
+            return GetMockableNetAppSubscriptionResource(subscriptionResource).GetNetAppExternalCacheConnections(cancellationToken);
         }
 
         /// <summary>

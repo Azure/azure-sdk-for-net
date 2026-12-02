@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.NetApp
 {
     /// <summary>
     /// A class representing a collection of <see cref="ExternalSvmResource"/> and their operations.
-    /// Each <see cref="ExternalSvmResource"/> in the collection will belong to the same instance of <see cref="ExternalClusterResource"/>.
-    /// To get a <see cref="ExternalSvmCollection"/> instance call the GetExternalSvms method from an instance of <see cref="ExternalClusterResource"/>.
+    /// Each <see cref="ExternalSvmResource"/> in the collection will belong to the same instance of <see cref="NetAppExternalClusterResource"/>.
+    /// To get a <see cref="ExternalSvmCollection"/> instance call the GetExternalSvms method from an instance of <see cref="NetAppExternalClusterResource"/>.
     /// </summary>
     public partial class ExternalSvmCollection : ArmCollection, IEnumerable<ExternalSvmResource>, IAsyncEnumerable<ExternalSvmResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.NetApp
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != ExternalClusterResource.ResourceType)
+            if (id.ResourceType != NetAppExternalClusterResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ExternalClusterResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, NetAppExternalClusterResource.ResourceType), nameof(id));
             }
         }
 

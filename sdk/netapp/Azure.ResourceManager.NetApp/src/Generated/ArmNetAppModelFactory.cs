@@ -1348,12 +1348,12 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="NetApp.ExternalClusterData"/> instance for mocking. </returns>
-        public static ExternalClusterData ExternalClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ExternalClusterProperties properties = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="NetApp.NetAppExternalClusterData"/> instance for mocking. </returns>
+        public static NetAppExternalClusterData NetAppExternalClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetAppExternalClusterProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ExternalClusterData(
+            return new NetAppExternalClusterData(
                 id,
                 name,
                 resourceType,
@@ -1369,41 +1369,41 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="provisioningState"> Azure lifecycle management. </param>
         /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
         /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
-        /// <returns> A new <see cref="Models.ExternalClusterProperties"/> instance for mocking. </returns>
-        public static ExternalClusterProperties ExternalClusterProperties(NetAppProvisioningState? provisioningState = default, IEnumerable<IPAddress> interclusterLifsIPAddresses = default, KeyVaultClusterPeerPassphraseProperties clusterPeerPassphraseKeyVault = default)
+        /// <returns> A new <see cref="Models.NetAppExternalClusterProperties"/> instance for mocking. </returns>
+        public static NetAppExternalClusterProperties NetAppExternalClusterProperties(NetAppProvisioningState? provisioningState = default, IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphraseProperties clusterPeerPassphraseKeyVault = default)
         {
             interclusterLifsIPAddresses ??= new ChangeTrackingList<IPAddress>();
 
-            return new ExternalClusterProperties(provisioningState, (interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
+            return new NetAppExternalClusterProperties(provisioningState, (interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
         }
 
         /// <summary> Key Vault authentication properties. </summary>
         /// <param name="keyVaultUri"> The Azure Key Vault URI where the passphrase for cluster peering handshake is stored. </param>
         /// <param name="secretName"> The name of the secret in Azure Key Vault. Passphrase for cluster peering handshake is stored in this secret. </param>
         /// <param name="userAssignedIdentityResourceId"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </param>
-        /// <returns> A new <see cref="Models.KeyVaultClusterPeerPassphraseProperties"/> instance for mocking. </returns>
-        public static KeyVaultClusterPeerPassphraseProperties KeyVaultClusterPeerPassphraseProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
+        /// <returns> A new <see cref="Models.NetAppKeyVaultClusterPeerPassphraseProperties"/> instance for mocking. </returns>
+        public static NetAppKeyVaultClusterPeerPassphraseProperties NetAppKeyVaultClusterPeerPassphraseProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
         {
-            return new KeyVaultClusterPeerPassphraseProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
+            return new NetAppKeyVaultClusterPeerPassphraseProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
         }
 
         /// <summary> The type used for update operations of the ExternalCluster. </summary>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.ExternalClusterPatch"/> instance for mocking. </returns>
-        public static ExternalClusterPatch ExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, ExternalClusterUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.NetAppExternalClusterPatch"/> instance for mocking. </returns>
+        public static NetAppExternalClusterPatch NetAppExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, ExternalClusterUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ExternalClusterPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new NetAppExternalClusterPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <summary> The updatable properties of the ExternalCluster. </summary>
         /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
         /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
         /// <returns> A new <see cref="Models.ExternalClusterUpdateProperties"/> instance for mocking. </returns>
-        public static ExternalClusterUpdateProperties ExternalClusterUpdateProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, KeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
+        public static ExternalClusterUpdateProperties ExternalClusterUpdateProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
         {
             interclusterLifsIPAddresses ??= new ChangeTrackingList<IPAddress>();
 
@@ -1414,10 +1414,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="keyVaultUri"> The Azure Key Vault URI where the passphrase for cluster peering handshake is stored. </param>
         /// <param name="secretName"> The name of the secret in Azure Key Vault. Passphrase for cluster peering handshake is stored in this secret. </param>
         /// <param name="userAssignedIdentityResourceId"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </param>
-        /// <returns> A new <see cref="Models.KeyVaultClusterPeerPassphrasePatchProperties"/> instance for mocking. </returns>
-        public static KeyVaultClusterPeerPassphrasePatchProperties KeyVaultClusterPeerPassphrasePatchProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
+        /// <returns> A new <see cref="Models.NetAppKeyVaultClusterPeerPassphrasePatchProperties"/> instance for mocking. </returns>
+        public static NetAppKeyVaultClusterPeerPassphrasePatchProperties NetAppKeyVaultClusterPeerPassphrasePatchProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
         {
-            return new KeyVaultClusterPeerPassphrasePatchProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
+            return new NetAppKeyVaultClusterPeerPassphrasePatchProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
         }
 
         /// <summary> Cluster Peer resource, represents a peer relationship between an external cluster and an Azure NetApp Files cluster. </summary>
@@ -1426,10 +1426,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="NetApp.ClusterPeerData"/> instance for mocking. </returns>
-        public static ClusterPeerData ClusterPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ClusterPeerProperties properties = default)
+        /// <returns> A new <see cref="NetApp.NetAppClusterPeerData"/> instance for mocking. </returns>
+        public static NetAppClusterPeerData NetAppClusterPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetAppClusterPeerProperties properties = default)
         {
-            return new ClusterPeerData(
+            return new NetAppClusterPeerData(
                 id,
                 name,
                 resourceType,
@@ -1449,14 +1449,14 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="command"> Command to execute to create the peer relationship. </param>
         /// <param name="networkInterfaces"> Network interfaces created that allow communications between the clusters. </param>
         /// <param name="clusterPeerSubnetResourceId"> Cluster Peer Subnet Resource ID. </param>
-        /// <returns> A new <see cref="Models.ClusterPeerProperties"/> instance for mocking. </returns>
-        public static ClusterPeerProperties ClusterPeerProperties(NetAppProvisioningState? provisioningState = default, string anfClusterName = default, string ontapClusterName = default, string ontapVersion = default, ClusterPeerStatus? status = default, IEnumerable<ResourceIdentifier> hybridReplicationResourceIds = default, IEnumerable<ResourceIdentifier> externalCacheConnectionResourceIds = default, string command = default, IEnumerable<ExternalResourceNetworkInterfaces> networkInterfaces = default, ResourceIdentifier clusterPeerSubnetResourceId = default)
+        /// <returns> A new <see cref="Models.NetAppClusterPeerProperties"/> instance for mocking. </returns>
+        public static NetAppClusterPeerProperties NetAppClusterPeerProperties(NetAppProvisioningState? provisioningState = default, string anfClusterName = default, string ontapClusterName = default, string ontapVersion = default, NetAppClusterPeerStatus? status = default, IEnumerable<ResourceIdentifier> hybridReplicationResourceIds = default, IEnumerable<ResourceIdentifier> externalCacheConnectionResourceIds = default, string command = default, IEnumerable<NetAppExternalNetworkInterface> networkInterfaces = default, ResourceIdentifier clusterPeerSubnetResourceId = default)
         {
             hybridReplicationResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
             externalCacheConnectionResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
-            networkInterfaces ??= new ChangeTrackingList<ExternalResourceNetworkInterfaces>();
+            networkInterfaces ??= new ChangeTrackingList<NetAppExternalNetworkInterface>();
 
-            return new ClusterPeerProperties(
+            return new NetAppClusterPeerProperties(
                 provisioningState,
                 anfClusterName,
                 ontapClusterName,
@@ -1465,7 +1465,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 (hybridReplicationResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 (externalCacheConnectionResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 command,
-                (networkInterfaces ?? new ChangeTrackingList<ExternalResourceNetworkInterfaces>()).ToList(),
+                (networkInterfaces ?? new ChangeTrackingList<NetAppExternalNetworkInterface>()).ToList(),
                 clusterPeerSubnetResourceId,
                 default);
         }
@@ -1473,10 +1473,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <summary> External Resource Network Interfaces. </summary>
         /// <param name="networkInterfaceResourceId"> Network Interface Resource ID. </param>
         /// <param name="peerIPAddress"> Peer IP address used for peering. </param>
-        /// <returns> A new <see cref="Models.ExternalResourceNetworkInterfaces"/> instance for mocking. </returns>
-        public static ExternalResourceNetworkInterfaces ExternalResourceNetworkInterfaces(ResourceIdentifier networkInterfaceResourceId = default, IPAddress peerIPAddress = default)
+        /// <returns> A new <see cref="Models.NetAppExternalNetworkInterface"/> instance for mocking. </returns>
+        public static NetAppExternalNetworkInterface NetAppExternalNetworkInterface(ResourceIdentifier networkInterfaceResourceId = default, IPAddress peerIPAddress = default)
         {
-            return new ExternalResourceNetworkInterfaces(networkInterfaceResourceId, peerIPAddress, default);
+            return new NetAppExternalNetworkInterface(networkInterfaceResourceId, peerIPAddress, default);
         }
 
         /// <summary> External SVM (Storage Virtual Machine, Vserver) resource, representing an SVM on an external NetApp ONTAP system. </summary>
@@ -1577,10 +1577,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="NetApp.ExternalCacheData"/> instance for mocking. </returns>
-        public static ExternalCacheData ExternalCacheData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExternalCacheProperties properties = default)
+        /// <returns> A new <see cref="NetApp.NetAppExternalCacheData"/> instance for mocking. </returns>
+        public static NetAppExternalCacheData NetAppExternalCacheData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetAppExternalCacheProperties properties = default)
         {
-            return new ExternalCacheData(
+            return new NetAppExternalCacheData(
                 id,
                 name,
                 resourceType,
@@ -1599,10 +1599,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="state"> State of the remote cache volume. </param>
         /// <param name="createCommand"> The ONTAP CLI command to create this cache. </param>
         /// <param name="connectionStatus"> Connection status of the external cache. </param>
-        /// <returns> A new <see cref="Models.ExternalCacheProperties"/> instance for mocking. </returns>
-        public static ExternalCacheProperties ExternalCacheProperties(NetAppProvisioningState? provisioningState = default, string externalCacheName = default, ResourceIdentifier originVolumeResourceId = default, string originVolumeName = default, string originSvmName = default, long? sizeInBytes = default, ExternalCacheState? state = default, string createCommand = default, ExternalCacheConnectionStatus? connectionStatus = default)
+        /// <returns> A new <see cref="Models.NetAppExternalCacheProperties"/> instance for mocking. </returns>
+        public static NetAppExternalCacheProperties NetAppExternalCacheProperties(NetAppProvisioningState? provisioningState = default, string externalCacheName = default, ResourceIdentifier originVolumeResourceId = default, string originVolumeName = default, string originSvmName = default, long? sizeInBytes = default, NetAppExternalCacheState? state = default, string createCommand = default, NetAppExternalCacheConnectionStatus? connectionStatus = default)
         {
-            return new ExternalCacheProperties(
+            return new NetAppExternalCacheProperties(
                 provisioningState,
                 externalCacheName,
                 originVolumeResourceId,
@@ -1623,12 +1623,12 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="NetApp.ExternalCacheConnectionData"/> instance for mocking. </returns>
-        public static ExternalCacheConnectionData ExternalCacheConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ExternalCacheConnectionProperties properties = default)
+        /// <returns> A new <see cref="NetApp.NetAppExternalCacheConnectionData"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionData NetAppExternalCacheConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetAppExternalCacheConnectionProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ExternalCacheConnectionData(
+            return new NetAppExternalCacheConnectionData(
                 id,
                 name,
                 resourceType,
@@ -1648,10 +1648,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="clusterPeerResourceId"> Resource ID of the cluster peer. </param>
         /// <param name="svmPeerResourceId"> Resource ID of the SVM peer. </param>
         /// <param name="setupInformation"> Setup information for the external cache connection. </param>
-        /// <returns> A new <see cref="Models.ExternalCacheConnectionProperties"/> instance for mocking. </returns>
-        public static ExternalCacheConnectionProperties ExternalCacheConnectionProperties(NetAppProvisioningState? provisioningState = default, ResourceIdentifier originVolumeResourceId = default, string externalCacheName = default, ResourceIdentifier externalSvmResourceId = default, ResourceIdentifier clusterPeerSubnetResourceId = default, ResourceIdentifier clusterPeerResourceId = default, ResourceIdentifier svmPeerResourceId = default, SetupInformation setupInformation = default)
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionProperties"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionProperties NetAppExternalCacheConnectionProperties(NetAppProvisioningState? provisioningState = default, ResourceIdentifier originVolumeResourceId = default, string externalCacheName = default, ResourceIdentifier externalSvmResourceId = default, ResourceIdentifier clusterPeerSubnetResourceId = default, ResourceIdentifier clusterPeerResourceId = default, ResourceIdentifier svmPeerResourceId = default, NetAppExternalCacheConnectionSetupInfo setupInformation = default)
         {
-            return new ExternalCacheConnectionProperties(
+            return new NetAppExternalCacheConnectionProperties(
                 provisioningState,
                 originVolumeResourceId,
                 externalCacheName,
@@ -1667,20 +1667,20 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="setupStatus"> Setup status indicating the current step in the setup process. </param>
         /// <param name="statusInformation"> Additional status information. </param>
         /// <param name="command"> Command to execute. </param>
-        /// <returns> A new <see cref="Models.SetupInformation"/> instance for mocking. </returns>
-        public static SetupInformation SetupInformation(ExternalConnectionSetupState? setupStatus = default, string statusInformation = default, string command = default)
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionSetupInfo"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionSetupInfo NetAppExternalCacheConnectionSetupInfo(NetAppExternalCacheConnectionSetupState? setupStatus = default, string statusInformation = default, string command = default)
         {
-            return new SetupInformation(setupStatus, statusInformation, command, default);
+            return new NetAppExternalCacheConnectionSetupInfo(setupStatus, statusInformation, command, default);
         }
 
         /// <summary> The type used for updating tags in ExternalCacheConnection resources. </summary>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.ExternalCacheConnectionPatch"/> instance for mocking. </returns>
-        public static ExternalCacheConnectionPatch ExternalCacheConnectionPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionPatch"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionPatch NetAppExternalCacheConnectionPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ExternalCacheConnectionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new NetAppExternalCacheConnectionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>

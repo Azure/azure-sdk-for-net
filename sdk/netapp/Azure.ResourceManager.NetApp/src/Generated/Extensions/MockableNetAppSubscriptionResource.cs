@@ -189,14 +189,14 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ExternalClusterResource> GetExternalClustersAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<NetAppExternalClusterResource> GetNetAppExternalClustersAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExternalClusterData, ExternalClusterResource>(new ExternalClusterDataAsync0CollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetExternalClusters"), data => new ExternalClusterResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new NetAppExternalClusterDataAsync0CollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalClusters"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -217,14 +217,14 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ExternalClusterResource> GetExternalClusters(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<NetAppExternalClusterResource> GetNetAppExternalClusters(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExternalClusterData, ExternalClusterResource>(new ExternalClusterData0CollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetExternalClusters"), data => new ExternalClusterResource(Client, data));
+            return new PageableWrapper<NetAppExternalClusterData, NetAppExternalClusterResource>(new NetAppExternalClusterData0CollectionResultOfT(ExternalClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalClusters"), data => new NetAppExternalClusterResource(Client, data));
         }
 
         /// <summary>
@@ -245,14 +245,14 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ExternalCacheConnectionResource> GetExternalCacheConnectionsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnectionsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExternalCacheConnectionData, ExternalCacheConnectionResource>(new ExternalCacheConnectionDataAsync0CollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetExternalCacheConnections"), data => new ExternalCacheConnectionResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new NetAppExternalCacheConnectionDataAsync0CollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections"), data => new NetAppExternalCacheConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -273,14 +273,14 @@ namespace Azure.ResourceManager.NetApp.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ExternalCacheConnectionResource> GetExternalCacheConnections(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetAppExternalCacheConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<NetAppExternalCacheConnectionResource> GetNetAppExternalCacheConnections(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExternalCacheConnectionData, ExternalCacheConnectionResource>(new ExternalCacheConnectionData0CollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetExternalCacheConnections"), data => new ExternalCacheConnectionResource(Client, data));
+            return new PageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new NetAppExternalCacheConnectionData0CollectionResultOfT(ExternalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableNetAppSubscriptionResource.GetNetAppExternalCacheConnections"), data => new NetAppExternalCacheConnectionResource(Client, data));
         }
 
         /// <summary>
