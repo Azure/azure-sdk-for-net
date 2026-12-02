@@ -8,7 +8,7 @@
           "type": "object",
           "description": "Configuration for ShareClient.",
           "properties": {
-            "Url": {
+            "ShareUri": {
               "type": "string",
               "format": "uri",
               "description": "Gets or sets the Url."
