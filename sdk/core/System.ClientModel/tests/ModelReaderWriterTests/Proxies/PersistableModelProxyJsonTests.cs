@@ -54,6 +54,27 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 proxy.ReaderTokenTypes);
         }
 
+        [Test]
+        public void JsonProxy_JsonWritesUseTheJsonWriterDirectly()
+        {
+            var proxy = new WriteCountingProxy();
+            ModelReaderWriterOptions json = CreateOptions("J", proxy);
+            ModelReaderWriterOptions wire = CreateOptions("W", proxy);
+            var model = new PlainTextModel { Value = "hello" };
+
+            ModelReaderWriter.Write(model, json);
+            ModelReaderWriter.Write(model, wire);
+            WriteBinaryContent(model, wire);
+            ModelReaderWriter.Write(new ParentModel { Child = model }, json);
+            ModelReaderWriter.Write(new List<PlainTextModel> { model }, json);
+            JsonSerializer.Serialize(model, CreateConverterOptions(json));
+
+            // Every JSON write calls the proxy's IJsonModel<T>.Write with the caller's writer; none takes the
+            // slower path through IPersistableModel<T>.Write and a BinaryData copy.
+            Assert.AreEqual(6, proxy.JsonWriteCount);
+            Assert.AreEqual(0, proxy.PersistableWriteCount);
+        }
+
         [TestCase("X", "J", TestName = "DefaultSerialization_NonJsonFormat_ThrowsFormatException")]
         [TestCase("W", "X", TestName = "DefaultSerialization_NonJsonWireFormat_ThrowsFormatException")]
         public void DefaultSerialization_UnsupportedFormat_ThrowsFormatException(string format, string wireFormat)
@@ -78,9 +99,11 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         private class JsonOnlyProxy : PersistableModelProxy<PlainTextModel>
         {
             internal List<JsonTokenType> ReaderTokenTypes { get; } = [];
+            internal int JsonWriteCount { get; private set; }
 
             public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
+                JsonWriteCount++;
                 writer.WriteStartObject();
                 writer.WriteString("value"u8, $"proxied: {((PlainTextModel)options.ProxiedModel!).Value}");
                 writer.WriteEndObject();
@@ -91,6 +114,17 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 ReaderTokenTypes.Add(reader.TokenType);
                 using JsonDocument document = JsonDocument.ParseValue(ref reader);
                 return new PlainTextModel { Value = $"proxied: {document.RootElement.GetProperty("value").GetString()}" };
+            }
+        }
+
+        private sealed class WriteCountingProxy : JsonOnlyProxy
+        {
+            internal int PersistableWriteCount { get; private set; }
+
+            public override BinaryData Write(ModelReaderWriterOptions options)
+            {
+                PersistableWriteCount++;
+                return base.Write(options);
             }
         }
 
