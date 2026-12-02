@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup>
+    <!--
+      Remove once Microsoft.AspNetCore.WebUtilities >= 2.3.14 is guaranteed upstream by Microsoft.AspNetCore.Http:
+      https://github.com/Azure/azure-sdk-for-net/issues/64941
+    -->
+    <PackageVersion Update="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
+  </ItemGroup>
+</Project>
