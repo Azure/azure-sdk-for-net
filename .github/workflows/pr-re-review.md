@@ -138,15 +138,18 @@ jobs:
     needs: [size_gate]
     if: needs.size_gate.outputs.within_cap == 'true'
   notify_manual_review:
-    needs: [size_gate, agent, validate_agent_output]
-    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && (needs.size_gate.outputs.within_cap == 'false' || (needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure')) }}
+    needs: [size_gate, agent, validate_agent_output, safe_outputs]
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && (needs.size_gate.outputs.within_cap == 'false' || (needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || (needs.validate_agent_output.result == 'success' && (needs.safe_outputs.result == 'failure' || needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')))) }}
     runs-on: ubuntu-latest
+    concurrency:
+      group: pr-re-review-notification-${{ github.event.pull_request.number }}
+      queue: max
     permissions:
       actions: read
       pull-requests: write
     steps:
       - name: Download terminal agent output
-        if: needs.size_gate.outputs.within_cap != 'false' && needs.agent.outputs.output_types == ''
+        if: needs.size_gate.outputs.within_cap != 'false' && needs.validate_agent_output.result == 'failure' && needs.agent.outputs.output_types == ''
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -157,6 +160,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           REVIEW_OVERSIZED: ${{ needs.size_gate.outputs.within_cap == 'false' }}
+          REVIEW_BLOCKED: ${{ needs.validate_agent_output.result == 'success' && (needs.safe_outputs.result == 'failure' || needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')) }}
           REVIEW_OUTPUT_TYPES: ${{ needs.agent.outputs.output_types }}
           REVIEW_CHARACTERS: ${{ needs.size_gate.outputs.characters }}
           REVIEW_LIMIT: ${{ needs.size_gate.outputs.max_characters }}
@@ -173,6 +177,8 @@ jobs:
                 throw new Error('Missing read-set size or limit for the size-gate notification');
               }
               reason = `The automated re-review was skipped because its read set is ${Number(characters).toLocaleString('en-US')} characters (limit: ${Number(limit).toLocaleString('en-US')}).`;
+            } else if (process.env.REVIEW_BLOCKED === 'true') {
+              reason = 'The automated re-review did not finish publishing its results.';
             } else {
               let types = process.env.REVIEW_OUTPUT_TYPES.split(',').filter(Boolean);
               if (types.length === 0) {
@@ -189,14 +195,24 @@ jobs:
             if (!eventPr?.number || !eventPr.head?.sha || !eventPr.base?.sha) throw new Error('Missing pull request number or analyzed head/base SHA');
             const { owner, repo } = context.repo;
             const pull_number = eventPr.number;
+            const attemptNumber = Number(process.env.GITHUB_RUN_ATTEMPT);
+            if (!Number.isInteger(attemptNumber) || attemptNumber < 1) throw new Error('Missing workflow attempt number');
+            if (attemptNumber > 1) {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id: Number(process.env.GITHUB_RUN_ID), attempt_number: attemptNumber, per_page: 100 });
+              const sourceJob = oversized ? 'size_gate' : 'agent';
+              if (!jobs.some(job => job.name === sourceJob && job.run_attempt === attemptNumber && job.conclusion !== 'skipped')) {
+                throw new Error(`The ${sourceJob} evidence is from an earlier attempt; rerun all jobs before notifying.`);
+              }
+            }
             const pr = await github.rest.pulls.get({ owner, repo, pull_number });
             if (pr.data.state !== 'open' || pr.data.draft || pr.data.head.sha !== eventPr.head.sha) {
               core.info('The pull request is closed, draft, or has a different head; no notification to post.');
               return;
             }
-            const marker = `<!-- pr-re-review-manual-review:${process.env.GITHUB_RUN_ID} -->`;
+            const marker = `<!-- pr-re-review-manual-review:pr-${pull_number} -->`;
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pull_number, per_page: 100 });
-            const previous = comments.find(comment => comment.user?.login === 'github-actions[bot]' && comment.body?.includes(marker));
+            // Recognize older run-keyed notifications too, but never reactivate a completed one.
+            const previous = comments.find(comment => comment.user?.login === 'github-actions[bot]' && /^<!-- pr-re-review-manual-review:(?:\d+|pr-\d+) -->/.test(comment.body || '') && comment.body.includes('Please request a manual review'));
             const url = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
             const baseNote = pr.data.base.sha !== eventPr.base.sha ? ' The base has changed since this run.' : '';
             // Construct the link at runtime so the Markdown link checker does not treat the template URL as a file.
@@ -207,6 +223,11 @@ jobs:
             } else {
               await github.rest.issues.createComment({ owner, repo, issue_number: pull_number, body });
             }
+      - name: Fail incomplete publication
+        if: ${{ always() && needs.validate_agent_output.result == 'success' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')) }}
+        run: |
+          echo '::error::The automated re-review did not finish publishing its results; manual review is needed.'
+          exit 1
       - name: Fail oversized re-review
         if: ${{ always() && needs.size_gate.outputs.within_cap == 'false' }}
         run: |
@@ -216,6 +237,9 @@ jobs:
     needs: [agent, detection, validate_agent_output, safe_outputs, unresolve_review_thread]
     if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result == 'success' && needs.detection.outputs.detection_conclusion == 'success' && needs.validate_agent_output.result == 'success' && needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status == 'success' && needs.unresolve_review_thread.result == 'skipped' && !contains(needs.agent.outputs.output_types, 'unresolve_review_thread') }}
     runs-on: ubuntu-latest
+    concurrency:
+      group: pr-re-review-notification-${{ github.event.pull_request.number }}
+      queue: max
     permissions:
       actions: read
       pull-requests: write
@@ -233,7 +257,16 @@ jobs:
               core.info('The pull request is closed, draft, or has a different head or base; no notification to update.');
               return;
             }
-            const attempt = await github.rest.actions.getWorkflowRunAttempt({ owner, repo, run_id: Number(process.env.GITHUB_RUN_ID), attempt_number: Number(process.env.GITHUB_RUN_ATTEMPT) });
+            const attemptNumber = Number(process.env.GITHUB_RUN_ATTEMPT);
+            if (!Number.isInteger(attemptNumber) || attemptNumber < 1) throw new Error('Missing workflow attempt number');
+            if (attemptNumber > 1) {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id: Number(process.env.GITHUB_RUN_ID), attempt_number: attemptNumber, per_page: 100 });
+              if (!['agent', 'safe_outputs'].every(name => jobs.some(job => job.name === name && job.run_attempt === attemptNumber && job.conclusion === 'success'))) {
+                core.info('The review or publication was not rerun in this attempt; leaving earlier notifications unchanged.');
+                return;
+              }
+            }
+            const attempt = await github.rest.actions.getWorkflowRunAttempt({ owner, repo, run_id: Number(process.env.GITHUB_RUN_ID), attempt_number: attemptNumber });
             const startedAt = Date.parse(attempt.data.run_started_at);
             if (!Number.isFinite(startedAt)) throw new Error('Missing workflow attempt start time');
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pull_number, per_page: 100 });
@@ -241,9 +274,9 @@ jobs:
             // Construct the link at runtime so the Markdown link checker does not treat the template URL as a file.
             const runLink = '[View workflow run]' + `(${url})`;
             for (const comment of comments) {
-              const marker = /^<!-- pr-re-review-manual-review:\d+ -->/.exec(comment.body || '')?.[0];
+              const marker = /^<!-- pr-re-review-manual-review:(?:\d+|pr-\d+) -->/.exec(comment.body || '')?.[0];
               const updatedAt = Date.parse(comment.updated_at);
-              if (comment.user?.login !== 'github-actions[bot]' || !marker || !comment.body.includes('Please request a manual review') || !Number.isFinite(updatedAt) || updatedAt >= startedAt) continue;
+              if (comment.user?.login !== 'github-actions[bot]' || !marker || !comment.body.includes('Please request a manual review') || !Number.isFinite(updatedAt) || updatedAt > startedAt) continue;
               const body = `${marker}\nThe automated re-review of commit \`${eventPr.head.sha}\` completed in a later run or attempt. ${runLink}.\n\n&#45; by copilot`;
               await github.rest.issues.updateComment({ owner, repo, comment_id: comment.id, body });
             }

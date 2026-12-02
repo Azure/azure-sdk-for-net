@@ -36,9 +36,9 @@ const fs = require('fs');
 const vm = require('vm');
 const { script, options } = JSON.parse(fs.readFileSync(0, 'utf8'));
 const head = 'a'.repeat(40), base = 'b'.repeat(40);
-const { oversized = false, output = { items: [{ type: 'report_incomplete' }], errors: [] }, outputTypes = 'report_incomplete', artifactFails = false, pr = { state: 'open', draft: false, head: { sha: head }, base: { sha: base } }, previous = [], failComment = false } = options;
+const { oversized = false, reviewBlocked = false, output = { items: [{ type: 'report_incomplete' }], errors: [] }, outputTypes = 'report_incomplete', artifactFails = false, pr = { state: 'open', draft: false, head: { sha: head }, base: { sha: base } }, previous = [], failComment = false, attemptJobs = [{ name: 'agent', run_attempt: 2, conclusion: 'success' }, { name: 'size_gate', run_attempt: 2, conclusion: 'success' }, { name: 'safe_outputs', run_attempt: 2, conclusion: 'success' }] } = options;
 const comments = [], updates = [], infos = [];
-const env = { REVIEW_OVERSIZED: String(oversized), REVIEW_OUTPUT_TYPES: outputTypes, REVIEW_CHARACTERS: '700001', REVIEW_LIMIT: '700000', RUNNER_TEMP: '/tmp', GITHUB_SERVER_URL: 'https://github.com', GITHUB_REPOSITORY: 'Azure/azure-sdk-for-net', GITHUB_RUN_ID: '123', GITHUB_RUN_ATTEMPT: '2' };
+const env = { REVIEW_OVERSIZED: String(oversized), REVIEW_BLOCKED: String(reviewBlocked), REVIEW_OUTPUT_TYPES: outputTypes, REVIEW_CHARACTERS: '700001', REVIEW_LIMIT: '700000', RUNNER_TEMP: '/tmp', GITHUB_SERVER_URL: 'https://github.com', GITHUB_REPOSITORY: 'Azure/azure-sdk-for-net', GITHUB_RUN_ID: '123', GITHUB_RUN_ATTEMPT: '2' };
 const sandbox = {
   process: { env },
   require: name => name === 'fs' ? { readFileSync: () => { if (artifactFails) throw new Error('artifact unavailable'); return JSON.stringify(output); } } : require(name),
@@ -47,10 +47,10 @@ const sandbox = {
   github: {
     rest: {
       pulls: { get: async () => ({ data: pr }) },
-      actions: { getWorkflowRunAttempt: async () => ({ data: { run_started_at: '2026-01-02T00:00:00Z' } }) },
+      actions: { getWorkflowRunAttempt: async () => ({ data: { run_started_at: '2026-01-02T00:00:00Z' } }), listJobsForWorkflowRunAttempt: () => {} },
       issues: { listComments: () => {}, createComment: async args => { if (failComment) throw new Error('comment API failed'); comments.push(args); }, updateComment: async args => updates.push(args) },
     },
-    paginate: async () => previous,
+    paginate: async endpoint => endpoint === sandbox.github.rest.actions.listJobsForWorkflowRunAttempt ? attemptJobs : previous,
   },
 };
 vm.createContext(sandbox);
@@ -63,7 +63,7 @@ vm.createContext(sandbox);
         $result = $inputJson | & node -e $runner
         if ($LASTEXITCODE -ne 0) { throw "Notification script runner failed with exit code $LASTEXITCODE." }
         $parsed = ConvertFrom-Json -InputObject $result -AsHashtable
-        if ($parsed.error -and !$Options.failComment) { throw $parsed.error }
+        if ($parsed.error -and !$Options.failComment -and !$Options.expectError) { throw $parsed.error }
         return $parsed
     }
 
@@ -137,6 +137,56 @@ Describe 'PR re-review manual-review notifications' {
         $result.comments[0].body | Should -Match 'manual review'
     }
 
+    It 'updates an open notification from an earlier oversized run' {
+        $result = Invoke-NotificationScript @{ oversized = $true; previous = @((New-TestComment -Id 21 -RunId '122')) }
+        $result.comments.Count | Should -Be 0
+        $result.updates.Count | Should -Be 1
+        $result.updates[0].comment_id | Should -Be 21
+        $result.updates[0].body | Should -Match '700,001'
+        $result.updates[0].body | Should -Match '/runs/123'
+    }
+
+    It 'reuses a PR-keyed open notification and ignores other users comments' {
+        $previous = @(
+            (New-TestComment -Id 20 -RunId 'pr-42' -User 'someone-else')
+            (New-TestComment -Id 21 -RunId 'pr-42')
+        )
+        $result = Invoke-NotificationScript @{ previous = $previous }
+        $result.comments.Count | Should -Be 0
+        $result.updates.Count | Should -Be 1
+        $result.updates[0].comment_id | Should -Be 21
+        $result.updates[0].body | Should -Match 'pr-re-review-manual-review:pr-42'
+    }
+
+    It 'notifies for a publication failure even with complete agent output' {
+        $result = Invoke-NotificationScript @{ reviewBlocked = $true; outputTypes = 'submit_pull_request_review'; artifactFails = $true }
+        $result.comments.Count | Should -Be 1
+        $result.comments[0].body | Should -Match 'manual review'
+        $result.comments[0].body | Should -Match 'publish'
+        $result.comments[0].body | Should -Not -Match 'coverage'
+    }
+
+    It 'notifies for a successful publication job with skipped outputs' {
+        foreach ($text in @($script:Source, $script:Lock)) {
+            $job = Get-NotificationJob 'notify_manual_review' $text
+            $job | Should -Match "needs\.safe_outputs\.result == 'success' &&\s+needs\.safe_outputs\.outputs\.process_safe_outputs_status != 'success'"
+            $job | Should -Match "REVIEW_BLOCKED:[^\r\n]*(?:\r?\n\s*)?.*process_safe_outputs_status"
+        }
+        $result = Invoke-NotificationScript @{ reviewBlocked = $true; outputTypes = 'submit_pull_request_review' }
+        $result.comments.Count | Should -Be 1
+        $result.comments[0].body | Should -Match 'did not finish publishing'
+    }
+
+    It 'notifies when publication is skipped after output validation' {
+        foreach ($text in @($script:Source, $script:Lock)) {
+            $job = Get-NotificationJob 'notify_manual_review' $text
+            $job | Should -Match "needs\.safe_outputs\.result == 'skipped'"
+            $job | Should -Match 'Fail incomplete publication[\s\S]*exit 1'
+        }
+        $result = Invoke-NotificationScript @{ reviewBlocked = $true; outputTypes = 'submit_pull_request_review' }
+        $result.comments.Count | Should -Be 1
+    }
+
     It 'does not duplicate a comment from this run' {
         $result = Invoke-NotificationScript @{ previous = @((New-TestComment -Id 22 -RunId '123')) }
         $result.comments.Count | Should -Be 0
@@ -169,11 +219,34 @@ Describe 'PR re-review manual-review notifications' {
         $result.updates[0].body | Should -Match 'completed'
     }
 
-    It 'reactivates a previously updated notification after a later incomplete attempt' {
-        $result = Invoke-NotificationScript @{ previous = @((New-TestComment -Id 22 -RunId '123' -Body 'The automated re-review completed.')) }
-        $result.comments.Count | Should -Be 0
+    It 'marks a PR-keyed warning complete after a later successful review' {
+        $result = Invoke-NotificationScript @{ completed = $true; previous = @((New-TestComment -Id 22 -RunId 'pr-42')) }
         $result.updates.Count | Should -Be 1
-        $result.updates[0].body | Should -Match 'please request a manual review'
+        $result.updates[0].comment_id | Should -Be 22
+        $result.updates[0].body | Should -Match 'completed'
+    }
+
+    It 'does not clear a newer warning when only the update job is rerun' {
+        $result = Invoke-NotificationScript @{ completed = $true; attemptJobs = @(); previous = @((New-TestComment -Id 22 -RunId 'pr-42')) }
+        $result.updates.Count | Should -Be 0
+    }
+
+    It 'fails rather than notify from a stale size measurement on a partial rerun' {
+        $result = Invoke-NotificationScript @{ oversized = $true; attemptJobs = @(); expectError = $true }
+        $result.comments.Count | Should -Be 0
+        $result.error | Should -Match 'rerun all jobs'
+    }
+
+    It 'clears an older warning with an equal-second timestamp' {
+        $result = Invoke-NotificationScript @{ completed = $true; previous = @((New-TestComment -Id 22 -RunId 'pr-42' -UpdatedAt '2026-01-02T00:00:00Z')) }
+        $result.updates.Count | Should -Be 1
+    }
+
+    It 'creates a new notification after the earlier notification was completed' {
+        $result = Invoke-NotificationScript @{ previous = @((New-TestComment -Id 22 -RunId '123' -Body 'The automated re-review completed.')) }
+        $result.comments.Count | Should -Be 1
+        $result.updates.Count | Should -Be 0
+        $result.comments[0].body | Should -Match 'please request a manual review'
     }
 
     It 'does not hide comment API failures' {
@@ -189,13 +262,20 @@ Describe 'PR re-review manual-review notifications' {
             $job | Should -Match '!cancelled\(\)'
             $job | Should -Match "needs\.size_gate\.outputs\.within_cap == 'false'"
             $job | Should -Match "needs\.validate_agent_output\.result == 'failure'"
+            $job | Should -Match "needs\.validate_agent_output\.result == 'success' &&\s*\(\s*needs\.safe_outputs\.result == 'failure'"
+            $job | Should -Match 'REVIEW_BLOCKED:'
+            $job | Should -Match 'group: pr-re-review-notification-'
+            $job | Should -Match 'queue: max'
             $job | Should -Not -Match 'issues: write'
             $job | Should -Match 'actions: read'
             $job | Should -Match 'pull-requests: write'
+            $job | Should -Match 'Fail incomplete publication[\s\S]*always\(\)[\s\S]*exit 1'
             $job | Should -Match 'Fail oversized re-review[\s\S]*always\(\)[\s\S]*exit 1'
             $job | Should -Match "Download terminal agent output[\s\S]*needs\.size_gate\.outputs\.within_cap != 'false'"
 
             $update = Get-NotificationJob 'update_manual_review' $text
+            $update | Should -Match 'group: pr-re-review-notification-'
+            $update | Should -Match 'queue: max'
             $update | Should -Not -Match 'issues: write'
             $update | Should -Match 'pull-requests: write'
             $update | Should -Match "github\.event_name != 'workflow_dispatch'"
