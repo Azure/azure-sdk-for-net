@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Fixed tenant discovery to request CAE-enabled tokens when an authentication challenge requires it.
+
 ### Other Changes
 
 ## 12.30.0-beta.2 (2026-11-19)
