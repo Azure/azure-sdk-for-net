@@ -148,10 +148,8 @@ namespace Azure.ResourceManager.HealthcareApis
     {
         public static Azure.Response<Azure.ResourceManager.HealthcareApis.Models.HealthcareApisNameAvailabilityResult> CheckHealthcareApisNameAvailability(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, Azure.ResourceManager.HealthcareApis.Models.HealthcareApisNameAvailabilityContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.HealthcareApis.Models.HealthcareApisNameAvailabilityResult>> CheckHealthcareApisNameAvailabilityAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, Azure.ResourceManager.HealthcareApis.Models.HealthcareApisNameAvailabilityContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.Response<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription> Get(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string locationName, string operationResultId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.Pageable<Azure.ResourceManager.HealthcareApis.Models.OperationDetail> GetAll(this Azure.ResourceManager.Resources.TenantResource tenantResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.AsyncPageable<Azure.ResourceManager.HealthcareApis.Models.OperationDetail> GetAllAsync(this Azure.ResourceManager.Resources.TenantResource tenantResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>> GetAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string locationName, string operationResultId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.HealthcareApis.DicomServiceResource GetDicomServiceResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.HealthcareApis.FhirServiceResource GetFhirServiceResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.HealthcareApis.HealthcareApisIotConnectorResource GetHealthcareApisIotConnectorResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
@@ -625,8 +623,6 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
         protected MockableHealthcareApisSubscriptionResource() { }
         public virtual Azure.Response<Azure.ResourceManager.HealthcareApis.Models.HealthcareApisNameAvailabilityResult> CheckHealthcareApisNameAvailability(Azure.ResourceManager.HealthcareApis.Models.HealthcareApisNameAvailabilityContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.HealthcareApis.Models.HealthcareApisNameAvailabilityResult>> CheckHealthcareApisNameAvailabilityAsync(Azure.ResourceManager.HealthcareApis.Models.HealthcareApisNameAvailabilityContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription> Get(string locationName, string operationResultId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>> GetAsync(string locationName, string operationResultId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Pageable<Azure.ResourceManager.HealthcareApis.HealthcareApisServiceResource> GetHealthcareApisServices(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.AsyncPageable<Azure.ResourceManager.HealthcareApis.HealthcareApisServiceResource> GetHealthcareApisServicesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Pageable<Azure.ResourceManager.HealthcareApis.HealthcareApisWorkspaceResource> GetHealthcareApisWorkspaces(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -692,7 +688,6 @@ namespace Azure.ResourceManager.HealthcareApis.Models
         public static Azure.ResourceManager.HealthcareApis.Models.MetricSpecification MetricSpecification(string name = null, string displayName = null, string displayDescription = null, string unit = null, string category = null, string aggregationType = null, System.Collections.Generic.IEnumerable<string> supportedAggregationTypes = null, System.Collections.Generic.IEnumerable<string> supportedTimeGrainTypes = null, bool? isFillGapWithZero = default(bool?), string metricFilterPattern = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.HealthcareApis.Models.MetricDimension> dimensions = null, bool? isInternal = default(bool?), string sourceMdmAccount = null, string sourceMdmNamespace = null, bool? enableRegionalMdmAccount = default(bool?), string resourceIdDimensionNameOverride = null) { throw null; }
         public static Azure.ResourceManager.HealthcareApis.Models.OperationDetail OperationDetail(string name = null, bool? isDataAction = default(bool?), Azure.ResourceManager.HealthcareApis.Models.OperationDisplay display = null, string origin = null, Azure.ResourceManager.HealthcareApis.Models.OperationActionType? actionType = default(Azure.ResourceManager.HealthcareApis.Models.OperationActionType?), Azure.ResourceManager.HealthcareApis.Models.ServiceSpecification operationServiceSpecification = null) { throw null; }
         public static Azure.ResourceManager.HealthcareApis.Models.OperationDisplay OperationDisplay(string provider = null, string resource = null, string operation = null, string description = null) { throw null; }
-        public static Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription OperationResultsDescription(string id = null, string name = null, Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus? status = default(Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus?), string startTime = null, string endTime = null, System.BinaryData properties = null) { throw null; }
         public static Azure.ResourceManager.HealthcareApis.Models.ServiceSpecification ServiceSpecification(System.Collections.Generic.IEnumerable<Azure.ResourceManager.HealthcareApis.Models.LogSpecification> logSpecifications = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.HealthcareApis.Models.MetricSpecification> metricSpecifications = null) { throw null; }
         public static Azure.ResourceManager.HealthcareApis.Models.SmartIdentityProviderApplication SmartIdentityProviderApplication(string clientId = null, string audience = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.HealthcareApis.Models.SmartDataAction> allowedDataActions = null) { throw null; }
         public static Azure.ResourceManager.HealthcareApis.Models.SmartIdentityProviderConfiguration SmartIdentityProviderConfiguration(string authority = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.HealthcareApis.Models.SmartIdentityProviderApplication> applications = null) { throw null; }
@@ -1424,45 +1419,6 @@ namespace Azure.ResourceManager.HealthcareApis.Models
         Azure.ResourceManager.HealthcareApis.Models.OperationDisplay System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HealthcareApis.Models.OperationDisplay>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HealthcareApis.Models.OperationDisplay>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HealthcareApis.Models.OperationDisplay>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class OperationResultsDescription : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>
-    {
-        internal OperationResultsDescription() { }
-        public string EndTime { get { throw null; } }
-        public string Id { get { throw null; } }
-        public string Name { get { throw null; } }
-        public System.BinaryData Properties { get { throw null; } }
-        public string StartTime { get { throw null; } }
-        public Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus? Status { get { throw null; } }
-        protected virtual Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HealthcareApis.Models.OperationResultsDescription>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct OperationResultStatus : System.IEquatable<Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public OperationResultStatus(string value) { throw null; }
-        public static Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus Canceled { get { throw null; } }
-        public static Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus Failed { get { throw null; } }
-        public static Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus Requested { get { throw null; } }
-        public static Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus Running { get { throw null; } }
-        public static Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus Succeeded { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus left, Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus right) { throw null; }
-        public static implicit operator Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus left, Azure.ResourceManager.HealthcareApis.Models.OperationResultStatus right) { throw null; }
-        public override string ToString() { throw null; }
     }
     public partial class ServiceSpecification : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.HealthcareApis.Models.ServiceSpecification>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HealthcareApis.Models.ServiceSpecification>
     {

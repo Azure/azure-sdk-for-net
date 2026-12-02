@@ -2,13 +2,16 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.Core.TestFramework;
+using Azure.ResourceManager.Models;
 using Azure.ResourceManager.NetworkSecurity.Models;
 using Azure.ResourceManager.Resources;
 using NUnit.Framework;
@@ -141,16 +144,25 @@ namespace Azure.ResourceManager.NetworkSecurity.Tests
 
         [TestCase(false)]
         [TestCase(true)]
-        public async Task GetNeuroShieldOperationStatusUsesSubscriptionAndLocationScope(bool isAsync)
+        public async Task OperationStatusRequestUsesSubscriptionAndLocationScope(bool isAsync)
         {
             var transport = new MockTransport(new MockResponse(200).SetContent("""{"status":"Succeeded"}"""));
-            var subscription = CreateClient(transport).GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(SubscriptionId));
+            var options = new ArmClientOptions { Transport = transport };
+            var pipeline = HttpPipelineBuilder.Build(options);
+            var operation = new NeuroShieldOperationStatuses(new ClientDiagnostics(options), pipeline, null, new Uri("https://management.azure.com"), ApiVersion);
+            using HttpMessage message = operation.CreateGetNeuroShieldOperationStatusRequest(Guid.Parse(SubscriptionId), AzureLocation.EastUS, "test-operation", new RequestContext());
 
-            var response = isAsync
-                ? await subscription.GetNeuroShieldOperationStatusAsync(AzureLocation.EastUS, "test-operation")
-                : subscription.GetNeuroShieldOperationStatus(AzureLocation.EastUS, "test-operation");
+            if (isAsync)
+            {
+                await pipeline.SendAsync(message, CancellationToken.None);
+            }
+            else
+            {
+                pipeline.Send(message, CancellationToken.None);
+            }
 
-            Assert.That(response.Value.Status, Is.EqualTo("Succeeded"));
+            var status = ModelReaderWriter.Read<OperationStatusResult>(message.Response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerContext.Default);
+            Assert.That(status.Status, Is.EqualTo("Succeeded"));
             Assert.That(transport.SingleRequest.Method, Is.EqualTo(RequestMethod.Get));
             Assert.That(transport.SingleRequest.Uri.ToString(), Is.EqualTo(
                 $"https://management.azure.com/subscriptions/{SubscriptionId}/providers/Microsoft.NetworkSecurity/locations/eastus/neuroShieldOperationStatuses/test-operation?api-version={ApiVersion}"));
