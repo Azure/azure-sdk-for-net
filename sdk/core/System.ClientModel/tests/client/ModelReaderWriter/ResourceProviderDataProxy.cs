@@ -13,7 +13,7 @@ namespace System.ClientModel.Tests.Client
     /// Overrides the default serialization of <see cref="ResourceProviderData"/>.
     /// Only change is we omit the "id" property from the serialization.
     /// </summary>
-    public class ResourceProviderDataProxy : PersistableModelProxy<ResourceProviderData>, IJsonModel<ResourceProviderData>
+    public class ResourceProviderDataProxy : PersistableModelProxy<ResourceProviderData>
     {
         private void Write(ResourceProviderData model, Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
@@ -109,7 +109,7 @@ namespace System.ClientModel.Tests.Client
             return new ResourceProviderData(id.Value, @namespace.Value, registrationState.Value, registrationPolicy.Value, OptionalProperty.ToList(resourceTypes), OptionalProperty.ToNullable(providerAuthorizationConsentState));
         }
 
-        ResourceProviderData IJsonModel<ResourceProviderData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        public override ResourceProviderData Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             using var doc = JsonDocument.ParseValue(ref reader);
             return DeserializeResourceProviderData(doc.RootElement, options);
@@ -123,7 +123,7 @@ namespace System.ClientModel.Tests.Client
 
         public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        void IJsonModel<ResourceProviderData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => Write((ResourceProviderData)options.ProxiedModel!, writer, options);
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => Write((ResourceProviderData)options.ProxiedModel!, writer, options);
 
         public override BinaryData Write(ModelReaderWriterOptions options)
         {

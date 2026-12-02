@@ -168,7 +168,7 @@ namespace System.ClientModel.SourceGeneration.Tests
             Assert.IsNull(options.ProxiedModel);
         }
 
-        private sealed class ExtendedBaseModelProxy : PersistableModelProxy<BaseModel>, IJsonModel<BaseModel>
+        private sealed class ExtendedBaseModelProxy : PersistableModelProxy<BaseModel>
         {
             private readonly bool _modelYOnly;
 
@@ -196,7 +196,7 @@ namespace System.ClientModel.SourceGeneration.Tests
                 return doc.RootElement.TryGetProperty("kind", out JsonElement kind) && kind.GetString() == "extension";
             }
 
-            BaseModel IJsonModel<BaseModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override BaseModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 using JsonDocument doc = JsonDocument.ParseValue(ref reader);
                 return new ModelY { Name = "from-proxy" };
@@ -204,7 +204,7 @@ namespace System.ClientModel.SourceGeneration.Tests
 
             public override BaseModel Create(BinaryData data, ModelReaderWriterOptions options) => new ModelY { Name = "from-proxy" };
 
-            void IJsonModel<BaseModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 writer.WriteStartObject();
                 writer.WriteString("kind", "Y");
@@ -220,7 +220,7 @@ namespace System.ClientModel.SourceGeneration.Tests
         /// A conditional proxy over the generated-context model <see cref="JsonModel"/> that records the
         /// options passed to <c>CanHandle</c> so the AOT-safe entrypoints can be verified independently.
         /// </summary>
-        private class TrackingJsonModelProxy : PersistableModelProxy<JsonModel>, IJsonModel<JsonModel>
+        private class TrackingJsonModelProxy : PersistableModelProxy<JsonModel>
         {
             public bool CanHandleCalled { get; private set; }
             public ModelReaderWriterOptions? LastOptions { get; private set; }
@@ -247,7 +247,7 @@ namespace System.ClientModel.SourceGeneration.Tests
                 return true;
             }
 
-            JsonModel IJsonModel<JsonModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override JsonModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 CreateCalled = true;
                 using var doc = JsonDocument.ParseValue(ref reader);
@@ -262,7 +262,7 @@ namespace System.ClientModel.SourceGeneration.Tests
 
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-            void IJsonModel<JsonModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 writer.WriteStartObject();
                 writer.WriteEndObject();

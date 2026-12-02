@@ -7,7 +7,7 @@ using System.Text.Json;
 
 namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
 {
-    internal class TrackingModel : PersistableModelProxy<SimpleModel>, IJsonModel<SimpleModel>
+    internal class TrackingModel : PersistableModelProxy<SimpleModel>
     {
         public bool CreateWasCalled { get; private set; }
         public bool WriteWasCalled { get; private set; }
@@ -36,7 +36,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
             return new SimpleModel();
         }
 
-        SimpleModel IJsonModel<SimpleModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        public override SimpleModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             CreateWasCalled = true;
             CapturedProxiedModelOnReaderCreate = options.ProxiedModel;
@@ -46,7 +46,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
             return new SimpleModel();
         }
 
-        void IJsonModel<SimpleModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             WriteWasCalled = true;
             CapturedProxiedModelOnWrite = options.ProxiedModel;

@@ -108,88 +108,43 @@ internal class ModelReaderWriterSamples
     }
 
     #region Snippet:Readme_Read_Proxy_ClassStub
-    public class OutputModelProxy : PersistableModelProxy<OutputModel>, IJsonModel<OutputModel>
+    public class OutputModelProxy : PersistableModelProxy<OutputModel>
     #endregion
     {
-        void IJsonModel<OutputModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             throw new NotImplementedException();
         }
 
-        OutputModel IJsonModel<OutputModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override OutputModel Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override BinaryData Write(ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options)
+        public override OutputModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             throw new NotImplementedException();
         }
     }
 
-    public class OutputModelProxyOverride : PersistableModelProxy<OutputModel>, IJsonModel<OutputModel>
+    public class OutputModelProxyOverride : PersistableModelProxy<OutputModel>
     {
-        void IJsonModel<OutputModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             throw new NotImplementedException();
         }
 
-        OutputModel IJsonModel<OutputModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override OutputModel Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override BinaryData Write(ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options)
+        public override OutputModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             throw new NotImplementedException();
         }
     }
 
     #region Snippet:Readme_Write_Proxy_ClassStub
-    public class InputModelProxy : PersistableModelProxy<InputModel>, IJsonModel<InputModel>
+    public class InputModelProxy : PersistableModelProxy<InputModel>
     #endregion
     {
-        void IJsonModel<InputModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             throw new NotImplementedException();
         }
 
-        InputModel IJsonModel<InputModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override InputModel Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override BinaryData Write(ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options)
+        public override InputModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             throw new NotImplementedException();
         }
@@ -314,7 +269,7 @@ internal class ModelReaderWriterSamples
     }
 
     #region Snippet:Readme_Conditional_Proxy
-    public class DerivedModelProxy : PersistableModelProxy<BaseModel>, IJsonModel<BaseModel>
+    public class DerivedModelProxy : PersistableModelProxy<BaseModel>
     {
         // Only handle if the JSON contains "kind": "derived"
         public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
@@ -333,28 +288,19 @@ internal class ModelReaderWriterSamples
 
         public override bool CanHandle(BaseModel model, ModelReaderWriterOptions options) => model is DerivedModel;
 
-        public override BaseModel Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            using var doc = JsonDocument.Parse(data);
-            return new DerivedModel();
-        }
-
-        BaseModel IJsonModel<BaseModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        public override BaseModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             using var doc = JsonDocument.ParseValue(ref reader);
             return new DerivedModel();
         }
 
-        void IJsonModel<BaseModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             // options.ProxiedModel is the original DerivedModel being written.
             writer.WriteStartObject();
             writer.WriteString("kind", "derived");
             writer.WriteEndObject();
         }
-
-        public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("{\"kind\":\"derived\"}");
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
     }
     #endregion
 
@@ -390,10 +336,10 @@ internal class ModelReaderWriterSamples
         }
     }
 
-    public class NodeProxy : PersistableModelProxy<Node>, IJsonModel<Node>
+    public class NodeProxy : PersistableModelProxy<Node>
     {
         #region Snippet:Readme_Nested_Proxy_Write
-        void IJsonModel<Node>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             Node parent = (Node)options.ProxiedModel!;
 
@@ -413,22 +359,7 @@ internal class ModelReaderWriterSamples
         }
         #endregion
 
-        Node IJsonModel<Node>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override Node Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override BinaryData Write(ModelReaderWriterOptions options)
+        public override Node Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             throw new NotImplementedException();
         }

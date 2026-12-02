@@ -6,9 +6,9 @@ using System.Text.Json;
 
 namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
 {
-    internal class JsonModelProxy : PersistableModelProxy<JsonModel>, IJsonModel<JsonModel>
+    internal class JsonModelProxy : PersistableModelProxy<JsonModel>
     {
-        JsonModel IJsonModel<JsonModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        public override JsonModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             PassThroughOptionsTracker.AssertOptions(this, options);
             using var doc = JsonDocument.ParseValue(ref reader);
@@ -26,7 +26,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
             return "J";
         }
 
-        void IJsonModel<JsonModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             PassThroughOptionsTracker.AssertOptions(this, options);
             writer.WriteStartObject();

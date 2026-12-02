@@ -12,9 +12,9 @@ using System.Text.Json;
 
 namespace System.ClientModel.Tests.Client.Models.ResourceManager.Compute
 {
-    public partial class AvailabilitySetDataProxy : PersistableModelProxy<AvailabilitySetData>, IJsonModel<AvailabilitySetData>
+    public partial class AvailabilitySetDataProxy : PersistableModelProxy<AvailabilitySetData>
     {
-        void IJsonModel<AvailabilitySetData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             ModelReaderWriterHelper.ValidateFormat(this, options.Format);
 
@@ -243,7 +243,7 @@ namespace System.ClientModel.Tests.Client.Models.ResourceManager.Compute
             return DeserializeAvailabilitySetData(doc.RootElement, options);
         }
 
-        AvailabilitySetData IJsonModel<AvailabilitySetData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        public override AvailabilitySetData Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             ModelReaderWriterHelper.ValidateFormat(this, options.Format);
 

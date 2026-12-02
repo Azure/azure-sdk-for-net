@@ -118,15 +118,15 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
         // Forwards the received options to two BinaryContent instances and only
         // serializes them after both exist.
-        private sealed class DeferredBodiesParentProxy : PersistableModelProxy<SimpleModel>, IJsonModel<SimpleModel>
+        private sealed class DeferredBodiesParentProxy : PersistableModelProxy<SimpleModel>
         {
-            SimpleModel IJsonModel<SimpleModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override SimpleModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
             public override SimpleModel Create(BinaryData data, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
-            void IJsonModel<SimpleModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 using BinaryContent first = BinaryContent.Create(new PlainTextModel { Value = "first" }, options);
                 using BinaryContent second = BinaryContent.Create(new PlainTextModel { Value = "second" }, options);
@@ -145,15 +145,15 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
-        private sealed class ProxiedValueProxy : PersistableModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
+        private sealed class ProxiedValueProxy : PersistableModelProxy<PlainTextModel>
         {
-            PlainTextModel IJsonModel<PlainTextModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override PlainTextModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
             public override PlainTextModel Create(BinaryData data, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
-            void IJsonModel<PlainTextModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 writer.WriteStartObject();
                 writer.WriteString("proxied"u8, ((PlainTextModel)options.ProxiedModel!).Value);
@@ -166,20 +166,20 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
-        private sealed class ConcurrentWriteProxy : PersistableModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
+        private sealed class ConcurrentWriteProxy : PersistableModelProxy<PlainTextModel>
         {
             private readonly Barrier _barrier;
             internal ConcurrentBag<ModelReaderWriterOptions> Observed { get; } = new();
 
             internal ConcurrentWriteProxy(Barrier barrier) => _barrier = barrier;
 
-            PlainTextModel IJsonModel<PlainTextModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override PlainTextModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => new PlainTextModel();
 
             public override PlainTextModel Create(BinaryData data, ModelReaderWriterOptions options)
                 => new PlainTextModel();
 
-            void IJsonModel<PlainTextModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 if (!_barrier.SignalAndWait(TimeSpan.FromSeconds(10)))
                 {
@@ -216,10 +216,11 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 return new SimpleModel();
             }
 
-            public override BinaryData Write(ModelReaderWriterOptions options)
-                => BinaryData.FromString("{}");
+            public override SimpleModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+                => throw new NotSupportedException();
 
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+                => throw new NotSupportedException();
         }
     }
 }

@@ -255,15 +255,15 @@ public class ProxyResolutionBenchmark
         }
     }
 
-    private class JsonProxy : PersistableModelProxy<BenchmarkModel>, IJsonModel<BenchmarkModel>
+    private class JsonProxy : PersistableModelProxy<BenchmarkModel>
     {
         public override BenchmarkModel Create(BinaryData data, ModelReaderWriterOptions options) => BenchmarkModel.Deserialize(data);
-        public BenchmarkModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        public override BenchmarkModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return BenchmarkModel.Deserialize(document.RootElement);
         }
-        public virtual void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             => ((BenchmarkModel)options.ProxiedModel).Serialize(writer);
         public override BinaryData Write(ModelReaderWriterOptions options) => throw new InvalidOperationException("Expected the JSON writer path.");
         public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -288,9 +288,8 @@ public class ProxyResolutionBenchmark
     private sealed class UnrelatedModel<T> : PersistableModelProxy<UnrelatedModel<T>>
     {
         public static readonly UnrelatedModel<T> Instance = new();
-        public override UnrelatedModel<T> Create(BinaryData data, ModelReaderWriterOptions options) => throw new InvalidOperationException("An unrelated proxy must not run.");
-        public override BinaryData Write(ModelReaderWriterOptions options) => throw new InvalidOperationException("An unrelated proxy must not run.");
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        public override UnrelatedModel<T> Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => throw new InvalidOperationException("An unrelated proxy must not run.");
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw new InvalidOperationException("An unrelated proxy must not run.");
     }
 
     public class BenchmarkModel : IJsonModel<BenchmarkModel>

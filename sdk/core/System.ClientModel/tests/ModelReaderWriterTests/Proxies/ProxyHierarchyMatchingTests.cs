@@ -268,15 +268,14 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 _second = second;
             }
 
-            public override BaseNode Create(BinaryData data, ModelReaderWriterOptions options) => throw new NotSupportedException();
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-            public override BinaryData Write(ModelReaderWriterOptions options)
-                => ModelReaderWriter.Write(ReferenceEquals(options.ProxiedModel, _first) ? _second : _first, options);
+            public override BaseNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => throw new NotSupportedException();
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+                => writer.WriteRawValue(ModelReaderWriter.Write(ReferenceEquals(options.ProxiedModel, _first) ? _second : _first, options).ToMemory().Span);
         }
 
-        private sealed class HandleAllNodeProxy : PersistableModelProxy<BaseNode>, IJsonModel<BaseNode>
+        private sealed class HandleAllNodeProxy : PersistableModelProxy<BaseNode>
         {
-            public BaseNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override BaseNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 using var document = JsonDocument.ParseValue(ref reader);
                 return new BaseNode();
@@ -285,7 +284,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override BaseNode Create(BinaryData data, ModelReaderWriterOptions options) => new BaseNode();
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
             public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("{\"handleAll\":true}");
-            public void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 writer.WriteStartObject();
                 writer.WriteBoolean("handleAll", true);
@@ -293,9 +292,9 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             }
         }
 
-        private sealed class DerivedOnlyProxy : PersistableModelProxy<DerivedNode>, IJsonModel<DerivedNode>
+        private sealed class DerivedOnlyProxy : PersistableModelProxy<DerivedNode>
         {
-            public DerivedNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override DerivedNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 using var document = JsonDocument.ParseValue(ref reader);
                 return new DerivedNode { Extra = "derived" };
@@ -304,7 +303,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override DerivedNode Create(BinaryData data, ModelReaderWriterOptions options) => new DerivedNode { Extra = "derived" };
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
             public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("{\"selected\":\"derived\"}");
-            public void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 writer.WriteStartObject();
                 writer.WriteString("selected", "derived");
@@ -312,7 +311,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             }
         }
 
-        private sealed class DecliningDerivedProxy : PersistableModelProxy<DerivedNode>, IJsonModel<DerivedNode>
+        private sealed class DecliningDerivedProxy : PersistableModelProxy<DerivedNode>
         {
             public int Checks { get; private set; }
 
@@ -325,11 +324,11 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override DerivedNode Create(BinaryData data, ModelReaderWriterOptions options) => throw new NotSupportedException();
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
             public override BinaryData Write(ModelReaderWriterOptions options) => throw new NotSupportedException();
-            DerivedNode IJsonModel<DerivedNode>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => throw new NotSupportedException();
-            void IJsonModel<DerivedNode>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw new NotSupportedException();
+            public override DerivedNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => throw new NotSupportedException();
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw new NotSupportedException();
         }
 
-        private class NodeProxy : PersistableModelProxy<BaseNode>, IJsonModel<BaseNode>
+        private class NodeProxy : PersistableModelProxy<BaseNode>
         {
             private readonly string _selected;
             private readonly bool _createOther;
@@ -363,13 +362,13 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 return BinaryData.FromBytes(stream.ToArray());
             }
 
-            BaseNode IJsonModel<BaseNode>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override BaseNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 using var document = JsonDocument.ParseValue(ref reader);
                 return Create(BinaryData.FromString(document.RootElement.GetRawText()), options);
             }
 
-            void IJsonModel<BaseNode>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 var node = (BaseNode)options.ProxiedModel!;
                 writer.WriteStartObject();

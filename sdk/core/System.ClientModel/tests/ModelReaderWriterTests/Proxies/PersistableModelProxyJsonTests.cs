@@ -1,0 +1,130 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System.ClientModel.Primitives;
+using System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support;
+using System.Collections.Generic;
+using System.Text.Json;
+using NUnit.Framework;
+using static System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support.BinaryContentHelper;
+
+namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
+{
+    // The proxies in these tests implement only the JSON members of PersistableModelProxy<T>; the base class
+    // supplies the IPersistableModel<T> members.
+    public class PersistableModelProxyJsonTests
+    {
+        private const string Proxied = "{\"value\":\"proxied: hello\"}";
+        private const string Payload = "{\"value\":\"payload\"}";
+
+        [Test]
+        public void JsonProxy_WritesOnEveryPath()
+        {
+            ModelReaderWriterOptions json = CreateOptions("J", new JsonOnlyProxy());
+            ModelReaderWriterOptions wire = CreateOptions("W", new JsonOnlyProxy());
+            var model = new PlainTextModel { Value = "hello" };
+
+            Assert.AreEqual(Proxied, ModelReaderWriter.Write(model, json).ToString(), "ModelReaderWriter, J");
+            Assert.AreEqual(Proxied, ModelReaderWriter.Write(model, wire).ToString(), "ModelReaderWriter, W");
+            using (BinaryContent content = BinaryContent.Create(model, wire))
+            {
+                Assert.AreEqual("application/json", content.MediaType);
+                Assert.AreEqual(Proxied, WriteToBinaryData(content).ToString(), "BinaryContent");
+            }
+            Assert.AreEqual($"{{\"child\":{Proxied}}}", ModelReaderWriter.Write(new ParentModel { Child = model }, json).ToString(), "Nested model");
+            Assert.AreEqual($"[{Proxied}]", ModelReaderWriter.Write(new List<PlainTextModel> { model }, json).ToString(), "Collection");
+            Assert.AreEqual(Proxied, JsonSerializer.Serialize(model, CreateConverterOptions(json)), "JsonModelConverter");
+            Assert.AreEqual(Proxied, json.ResolveProxy((IPersistableModel<PlainTextModel>)model).Write(json).ToString(), "IPersistableModel<T>.Write");
+            Assert.IsNull(json.ProxiedModel);
+        }
+
+        [Test]
+        public void JsonProxy_ReadsOnEveryPath_WithReaderAtStartOfValue()
+        {
+            var proxy = new JsonOnlyProxy();
+            ModelReaderWriterOptions json = CreateOptions("J", proxy);
+            ModelReaderWriterOptions wire = CreateOptions("W", proxy);
+
+            Assert.AreEqual("proxied: payload", ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString(Payload), json)!.Value, "ModelReaderWriter, J");
+            Assert.AreEqual("proxied: payload", ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString(Payload), wire)!.Value, "ModelReaderWriter, W");
+            Assert.AreEqual("proxied: payload", ModelReaderWriter.Read<List<PlainTextModel>>(BinaryData.FromString($"[{Payload}]"), json)![0].Value, "Collection");
+            Assert.AreEqual("proxied: payload", JsonSerializer.Deserialize<PlainTextModel>(Payload, CreateConverterOptions(json))!.Value, "JsonModelConverter");
+            CollectionAssert.AreEqual(
+                new[] { JsonTokenType.StartObject, JsonTokenType.StartObject, JsonTokenType.StartObject, JsonTokenType.StartObject },
+                proxy.ReaderTokenTypes);
+        }
+
+        [TestCase("X", "J", TestName = "DefaultSerialization_NonJsonFormat_ThrowsFormatException")]
+        [TestCase("W", "X", TestName = "DefaultSerialization_NonJsonWireFormat_ThrowsFormatException")]
+        public void DefaultSerialization_UnsupportedFormat_ThrowsFormatException(string format, string wireFormat)
+        {
+            ModelReaderWriterOptions options = CreateOptions(format, new WireFormatJsonProxy(wireFormat));
+
+            Assert.Throws<FormatException>(() => ModelReaderWriter.Write(new PlainTextModel(), options));
+            Assert.Throws<FormatException>(() => ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString(Payload), options));
+            Assert.IsNull(options.ProxiedModel);
+        }
+
+        private static ModelReaderWriterOptions CreateOptions(string format, PersistableModelProxy proxy)
+        {
+            var options = new ModelReaderWriterOptions(format);
+            options.Proxies.Add(proxy);
+            return options;
+        }
+
+        private static JsonSerializerOptions CreateConverterOptions(ModelReaderWriterOptions options)
+            => new() { Converters = { new JsonModelConverter(options) } };
+
+        private class JsonOnlyProxy : PersistableModelProxy<PlainTextModel>
+        {
+            internal List<JsonTokenType> ReaderTokenTypes { get; } = [];
+
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            {
+                writer.WriteStartObject();
+                writer.WriteString("value"u8, $"proxied: {((PlainTextModel)options.ProxiedModel!).Value}");
+                writer.WriteEndObject();
+            }
+
+            public override PlainTextModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            {
+                ReaderTokenTypes.Add(reader.TokenType);
+                using JsonDocument document = JsonDocument.ParseValue(ref reader);
+                return new PlainTextModel { Value = $"proxied: {document.RootElement.GetProperty("value").GetString()}" };
+            }
+        }
+
+        private sealed class WireFormatJsonProxy : JsonOnlyProxy
+        {
+            private readonly string _wireFormat;
+
+            internal WireFormatJsonProxy(string wireFormat) => _wireFormat = wireFormat;
+
+            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => _wireFormat;
+        }
+
+        // Writes its child the way generated serializers write nested models.
+        private sealed class ParentModel : IJsonModel<ParentModel>
+        {
+            public PlainTextModel Child { get; set; } = new();
+
+            void IJsonModel<ParentModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            {
+                writer.WriteStartObject();
+                writer.WritePropertyName("child"u8);
+                options.ResolveProxy((IJsonModel<PlainTextModel>)Child).Write(writer, options);
+                writer.WriteEndObject();
+            }
+
+            ParentModel IJsonModel<ParentModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+                => throw new NotSupportedException();
+
+            BinaryData IPersistableModel<ParentModel>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write(this, options);
+
+            ParentModel IPersistableModel<ParentModel>.Create(BinaryData data, ModelReaderWriterOptions options)
+                => throw new NotSupportedException();
+
+            string IPersistableModel<ParentModel>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        }
+    }
+}

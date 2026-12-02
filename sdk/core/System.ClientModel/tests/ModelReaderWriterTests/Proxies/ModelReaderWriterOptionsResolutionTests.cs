@@ -87,15 +87,13 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         [Test]
-        public void ResolveProxy_JsonModelOfObject_SkipsProxyWithoutJsonModel()
+        public void ResolveProxy_JsonModelOfObject_UsesProxyForRuntimeType()
         {
             var options = new ModelReaderWriterOptions("J");
-            // The first proxy handles the model but is persistable-only (not IJsonModel),
-            // so the JSON write path must skip it instead of throwing.
-            var persistableOnly = new PersistableOnlyProxy();
-            var jsonProxy = new ChainProxy(handleRead: true);
-            options.Proxies.Add(persistableOnly);
-            options.Proxies.Add(jsonProxy);
+            // Serializers that only know the object contract, such as collection writers, still select the proxy
+            // registered for the model's runtime type.
+            var proxy = new ChainProxy(handleRead: true);
+            options.Proxies.Add(proxy);
 
             var model = new SimpleModel();
             var resolved = options.ResolveProxy((IJsonModel<object>)(object)model);
@@ -106,19 +104,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 resolved.Write(writer, options);
             }
             Assert.AreEqual("{}", BinaryData.FromBytes(stream.ToArray()).ToString());
-            Assert.IsTrue(jsonProxy.WriteWasCalled,
-                "ResolveProxy for IJsonModel<object> should skip the persistable-only proxy and write through the JSON proxy.");
-            Assert.AreSame(model, jsonProxy.CapturedProxiedModelOnWrite);
-        }
-
-        /// <summary>
-        /// A proxy that only supports the persistable (non-JSON) path.
-        /// </summary>
-        private class PersistableOnlyProxy : PersistableModelProxy<SimpleModel>
-        {
-            public override SimpleModel Create(BinaryData data, ModelReaderWriterOptions options) => new SimpleModel();
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-            public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("{}");
+            Assert.IsTrue(proxy.WriteWasCalled);
+            Assert.AreSame(model, proxy.CapturedProxiedModelOnWrite);
         }
     }
 }

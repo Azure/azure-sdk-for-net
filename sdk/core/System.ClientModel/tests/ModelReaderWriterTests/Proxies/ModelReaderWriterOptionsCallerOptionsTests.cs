@@ -250,12 +250,11 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             internal NestedWriteParentProxy(SimpleModel child) => _child = child;
 
-            public override BinaryData Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write(_child, options);
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+                => writer.WriteRawValue(ModelReaderWriter.Write(_child, options).ToMemory().Span);
 
-            public override PlainTextModel Create(BinaryData data, ModelReaderWriterOptions options)
+            public override PlainTextModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
         /// <summary>

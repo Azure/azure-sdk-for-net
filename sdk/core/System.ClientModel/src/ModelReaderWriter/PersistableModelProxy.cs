@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.ClientModel.Internal;
 using System.Text.Json;
 
 namespace System.ClientModel.Primitives;
@@ -26,6 +27,12 @@ public abstract class PersistableModelProxy
 /// models' own serialization.
 /// </summary>
 /// <remarks>
+/// Implement <see cref="Write(Utf8JsonWriter, ModelReaderWriterOptions)"/> and
+/// <see cref="Create(ref Utf8JsonReader, ModelReaderWriterOptions)"/> to write and read JSON. They are used on every
+/// path, including nested models, collections, and <see cref="JsonModelConverter"/>, and by default
+/// <see cref="Write(ModelReaderWriterOptions)"/> and <see cref="Create(BinaryData, ModelReaderWriterOptions)"/> use
+/// them too. To support another format, override those methods and <see cref="GetFormatFromOptions"/>.
+/// <para>
 /// A proxy is considered for <typeparamref name="T"/> and every type derived from it. By default it handles
 /// every such model and payload; override the <c>CanHandle</c> methods to select the models and payloads it
 /// handles. Proxy implementations must not retain per-operation state. While a proxy reads or writes,
@@ -33,13 +40,14 @@ public abstract class PersistableModelProxy
 /// own serialization, call the model's methods directly: passing the model or payload a proxy is handling back
 /// to <see cref="ModelReaderWriter"/> with the same options throws <see cref="InvalidOperationException"/>,
 /// because it would select the same proxy again.
+/// </para>
 /// <para>
 /// Every method receives the options supplied by the caller, so derived options types and custom flags are
 /// preserved.
 /// </para>
 /// </remarks>
 /// <typeparam name="T">The model type this proxy handles.</typeparam>
-public abstract class PersistableModelProxy<T> : PersistableModelProxy, IPersistableModel<T>
+public abstract class PersistableModelProxy<T> : PersistableModelProxy, IJsonModel<T>
 {
     /// <summary>
     /// Initializes a new instance of <see cref="PersistableModelProxy{T}"/>.
@@ -47,26 +55,64 @@ public abstract class PersistableModelProxy<T> : PersistableModelProxy, IPersist
     protected PersistableModelProxy() { }
 
     /// <summary>
+    /// Writes the original model supplied through <see cref="ModelReaderWriterOptions.ProxiedModel"/> as JSON.
+    /// </summary>
+    /// <param name="writer">The writer to write the JSON to.</param>
+    /// <param name="options">The options for the operation.</param>
+    public abstract void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options);
+
+    /// <summary>
+    /// Creates a model from the JSON value at the current position of the reader.
+    /// </summary>
+    /// <param name="reader">The reader, positioned at the start of the value.</param>
+    /// <param name="options">The options for the operation.</param>
+    /// <returns>The deserialized model.</returns>
+    public abstract T Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options);
+
+    /// <summary>
     /// Writes the original model supplied through <see cref="ModelReaderWriterOptions.ProxiedModel"/>.
     /// </summary>
+    /// <remarks>
+    /// The default implementation writes JSON with <see cref="Write(Utf8JsonWriter, ModelReaderWriterOptions)"/> and
+    /// throws <see cref="FormatException"/> for other formats.
+    /// </remarks>
     /// <param name="options">The options for the operation.</param>
     /// <returns>The serialized model.</returns>
-    public abstract BinaryData Write(ModelReaderWriterOptions options);
+    public virtual BinaryData Write(ModelReaderWriterOptions options)
+    {
+        ValidateJsonFormat(options, "writing");
+        using UnsafeBufferSequence.Reader reader = new ModelWriter<T>(this, options).ExtractReader();
+        return reader.ToBinaryData();
+    }
 
     /// <summary>
     /// Creates a model from the supplied data.
     /// </summary>
+    /// <remarks>
+    /// The default implementation reads JSON with <see cref="Create(ref Utf8JsonReader, ModelReaderWriterOptions)"/>,
+    /// passing a reader positioned at the start of the value, and throws <see cref="FormatException"/> for other formats.
+    /// </remarks>
     /// <param name="data">The serialized model.</param>
     /// <param name="options">The options for the operation.</param>
     /// <returns>The deserialized model.</returns>
-    public abstract T Create(BinaryData data, ModelReaderWriterOptions options);
+    public virtual T Create(BinaryData data, ModelReaderWriterOptions options)
+    {
+        ValidateJsonFormat(options, "reading");
+        Utf8JsonReader reader = new(data.ToMemory().Span);
+        reader.Read();
+        // Calls through the interface, as the JSON paths do, so a proxy that reimplements IJsonModel<T> reads the same way on every path.
+        return ((IJsonModel<T>)this).Create(ref reader, options)!;
+    }
 
     /// <summary>
     /// Gets the format used by the proxy for the supplied options.
     /// </summary>
+    /// <remarks>
+    /// The default implementation returns <c>"J"</c>, the JSON format.
+    /// </remarks>
     /// <param name="options">The options for the operation.</param>
     /// <returns>The serialization format.</returns>
-    public abstract string GetFormatFromOptions(ModelReaderWriterOptions options);
+    public virtual string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
     /// <summary>
     /// Determines whether this proxy handles the specified model instance on the write path.
@@ -104,4 +150,15 @@ public abstract class PersistableModelProxy<T> : PersistableModelProxy, IPersist
     public virtual bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options) => true;
 
     internal override ProxyEntry CreateEntry() => new ModelProxyEntry<T>(this);
+
+    // Resolves the wire format through the interface, as ModelReaderWriter does, so "W" is supported when
+    // GetFormatFromOptions returns "J".
+    private void ValidateJsonFormat(ModelReaderWriterOptions options, string operation)
+    {
+        string format = options.Format == "W" ? ((IPersistableModel<T>)this).GetFormatFromOptions(options) : options.Format;
+        if (format != "J")
+        {
+            throw new FormatException($"The proxy for {typeof(T).Name} does not support {operation} '{options.Format}' format.");
+        }
+    }
 }

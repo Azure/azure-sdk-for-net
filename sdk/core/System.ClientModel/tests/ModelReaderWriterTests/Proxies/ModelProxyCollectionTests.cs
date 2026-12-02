@@ -216,7 +216,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
         // Handles every Animal (no CanHandle overrides). Writes its label and resolves nested children through
         // the received options; reads produce an Animal named after the label.
-        private sealed class LabelProxy : PersistableModelProxy<Animal>, IJsonModel<Animal>
+        private sealed class LabelProxy : PersistableModelProxy<Animal>
         {
             private readonly string _label;
 
@@ -226,7 +226,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public int CreateCount { get; private set; }
 
-            void IJsonModel<Animal>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 WriteCount++;
                 var animal = (Animal)options.ProxiedModel!;
@@ -240,7 +240,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 writer.WriteEndObject();
             }
 
-            Animal IJsonModel<Animal>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override Animal Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 using JsonDocument document = JsonDocument.ParseValue(ref reader);
                 CreateCount++;

@@ -57,7 +57,7 @@ OutputModel? model = JsonSerializer.Deserialize<OutputModel>(json, options);
 
 ## Using a Proxy
 
-In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `PersistableModelProxy<T>`, implement the serialization methods on it (JSON proxies also implement `IJsonModel<T>`), and add it to `ModelReaderWriterOptions.Proxies`. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off.
+In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `PersistableModelProxy<T>`, implement its JSON `Write` and `Create` methods, and add it to `ModelReaderWriterOptions.Proxies`. The proxy's other serialization methods use the JSON methods by default; override them to support another format. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off.
 
 For a client that uses `ClientPipelineOptions`, add a proxy to the client options' `PersistableModelProxies` **before constructing the client**. The collection becomes read-only once the client pipeline is created:
 
@@ -87,7 +87,7 @@ A proxy that doesn't override `CanHandle` handles every model and payload of the
 Using a proxy with the following definition
 
 ```C# Snippet:Readme_Read_Proxy_ClassStub
-public class OutputModelProxy : PersistableModelProxy<OutputModel>, IJsonModel<OutputModel>
+public class OutputModelProxy : PersistableModelProxy<OutputModel>
 ```
 
 The example below shows how to read JSON to create a strongly-typed model instance using a proxy.
@@ -108,7 +108,7 @@ OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(j
 Using a proxy with the following definition
 
 ```C# Snippet:Readme_Write_Proxy_ClassStub
-public class InputModelProxy : PersistableModelProxy<InputModel>, IJsonModel<InputModel>
+public class InputModelProxy : PersistableModelProxy<InputModel>
 ```
 
 The example below shows how to write a model to `BinaryData` using a proxy. `ModelReaderWriter.Write` writes the model through the first registered proxy that handles it, or with the model's own serialization if none does.
@@ -124,10 +124,10 @@ BinaryData data = ModelReaderWriter.Write(model, options);
 
 ### Conditional proxy
 
-A conditional proxy inspects the data or model before deciding whether to handle it. Override the `CanHandle` methods of `PersistableModelProxy<T>`; each returns `true` by default, so override every one whose payloads or models the proxy should decline. JSON proxies also implement `IJsonModel<T>`. On writes, `options.ProxiedModel` is the original model being serialized, not the proxy.
+A conditional proxy inspects the data or model before deciding whether to handle it. Override the `CanHandle` methods of `PersistableModelProxy<T>`; each returns `true` by default, so override every one whose payloads or models the proxy should decline. On writes, `options.ProxiedModel` is the original model being serialized, not the proxy.
 
 ```C# Snippet:Readme_Conditional_Proxy
-public class DerivedModelProxy : PersistableModelProxy<BaseModel>, IJsonModel<BaseModel>
+public class DerivedModelProxy : PersistableModelProxy<BaseModel>
 {
     // Only handle if the JSON contains "kind": "derived"
     public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
@@ -146,28 +146,19 @@ public class DerivedModelProxy : PersistableModelProxy<BaseModel>, IJsonModel<Ba
 
     public override bool CanHandle(BaseModel model, ModelReaderWriterOptions options) => model is DerivedModel;
 
-    public override BaseModel Create(BinaryData data, ModelReaderWriterOptions options)
-    {
-        using var doc = JsonDocument.Parse(data);
-        return new DerivedModel();
-    }
-
-    BaseModel IJsonModel<BaseModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+    public override BaseModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
     {
         using var doc = JsonDocument.ParseValue(ref reader);
         return new DerivedModel();
     }
 
-    void IJsonModel<BaseModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+    public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
     {
         // options.ProxiedModel is the original DerivedModel being written.
         writer.WriteStartObject();
         writer.WriteString("kind", "derived");
         writer.WriteEndObject();
     }
-
-    public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("{\"kind\":\"derived\"}");
-    public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 }
 ```
 
@@ -236,7 +227,7 @@ For example, suppose `Node` implements `IJsonModel<Node>` and has `Name` and
 `Node? Child` properties. The following method belongs to a proxy for `Node`:
 
 ```C# Snippet:Readme_Nested_Proxy_Write
-void IJsonModel<Node>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
 {
     Node parent = (Node)options.ProxiedModel!;
 

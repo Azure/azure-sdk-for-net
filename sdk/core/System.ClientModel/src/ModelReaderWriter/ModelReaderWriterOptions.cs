@@ -112,13 +112,13 @@ public class ModelReaderWriterOptions
     public IPersistableModel<T> ResolveProxy<T>(IPersistableModel<T> model)
     {
         Argument.AssertNotNull(model, nameof(model));
-        ProxyEntry? entry = FindWriteProxy(model, jsonOnly: false);
+        ProxyEntry? entry = FindWriteProxy(model);
         return entry is null ? model : entry.Bind<T>(model);
     }
 
     /// <summary>
-    /// Resolves the JSON writer for a model: an object that writes it through the first JSON proxy that handles it,
-    /// or the model itself if every compatible candidate declines.
+    /// Resolves the JSON writer for a model: an object that writes it through the first proxy that handles it,
+    /// or the model itself if every candidate declines.
     /// </summary>
     /// <remarks>
     /// Serializers call this method to apply proxies to nested models. Forward the received options to the
@@ -127,15 +127,15 @@ public class ModelReaderWriterOptions
     /// </remarks>
     /// <typeparam name="T">The model contract of the caller.</typeparam>
     /// <param name="model">The original model.</param>
-    /// <returns>An object that writes the model through the selected JSON proxy, or the original model.</returns>
+    /// <returns>An object that writes the model through the selected proxy, or the original model.</returns>
     public IJsonModel<T> ResolveProxy<T>(IJsonModel<T> model)
     {
         Argument.AssertNotNull(model, nameof(model));
-        ProxyEntry? entry = FindWriteProxy(model, jsonOnly: true);
-        return entry is null ? model : (IJsonModel<T>)entry.Bind<T>(model);
+        ProxyEntry? entry = FindWriteProxy(model);
+        return entry is null ? model : entry.Bind<T>(model);
     }
 
-    private ProxyEntry? FindWriteProxy(object model, bool jsonOnly)
+    private ProxyEntry? FindWriteProxy(object model)
     {
         if (!HasProxies)
         {
@@ -144,7 +144,7 @@ public class ModelReaderWriterOptions
 
         foreach (ProxyEntry entry in GetCandidates(model.GetType()))
         {
-            if ((!jsonOnly || entry.HasJsonModel) && entry.CanHandleModel(model, this))
+            if (entry.CanHandleModel(model, this))
             {
                 return entry;
             }
@@ -162,7 +162,7 @@ public class ModelReaderWriterOptions
     {
         foreach (ProxyEntry entry in GetCandidates(modelType))
         {
-            if (entry.HasJsonModel && entry.CanHandleReader(reader, this))
+            if (entry.CanHandleReader(reader, this))
             {
                 using ProxyScope scope = ProxyScope.Enter(this, entry, model);
                 return ValidateResult(entry.Create(ref reader, this), modelType);

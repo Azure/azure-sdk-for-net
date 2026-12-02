@@ -150,7 +150,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 => throw new NotSupportedException();
         }
 
-        private sealed class NestedNodeProxy : PersistableModelProxy<NestedNode>, IJsonModel<NestedNode>
+        private sealed class NestedNodeProxy : PersistableModelProxy<NestedNode>
         {
             private readonly string _name;
             private readonly NestedChildWrite _childWrite;
@@ -178,7 +178,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 return true;
             }
 
-            void IJsonModel<NestedNode>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 WriteCount++;
                 WriteOptions = options;
@@ -218,7 +218,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-            NestedNode IJsonModel<NestedNode>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override NestedNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
             public override NestedNode Create(BinaryData data, ModelReaderWriterOptions options)
@@ -230,18 +230,17 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             internal object? BeforeNestedRead { get; private set; }
             internal object? AfterNestedRead { get; private set; }
 
-            public override PlainTextModel Create(BinaryData data, ModelReaderWriterOptions options)
+            public override PlainTextModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 BeforeNestedRead = options.ProxiedModel;
                 ModelReaderWriter.Read<SimpleModel>(BinaryData.FromString("{}"), options);
                 AfterNestedRead = options.ProxiedModel;
+                reader.Skip();
                 return new PlainTextModel { Value = "outer" };
             }
 
-            public override BinaryData Write(ModelReaderWriterOptions options)
-                => BinaryData.FromString("{}");
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+                => throw new NotSupportedException();
         }
 
         /// <summary>
@@ -283,10 +282,11 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 }
             }
 
-            public override BinaryData Write(ModelReaderWriterOptions options)
+            public override PlainTextModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+                => throw new NotSupportedException();
         }
 
         /// <summary>
@@ -294,25 +294,25 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// </summary>
         private sealed class FormatQueryingProxy : PersistableModelProxy<PlainTextModel>
         {
-            public override BinaryData Write(ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 var model = (PlainTextModel)options.ProxiedModel!;
                 string format = options.ResolveProxy((IPersistableModel<PlainTextModel>)model).GetFormatFromOptions(options);
-                return BinaryData.FromString($"{{\"format\":\"{format}\"}}");
+                writer.WriteStartObject();
+                writer.WriteString("format"u8, format);
+                writer.WriteEndObject();
             }
 
-            public override PlainTextModel Create(BinaryData data, ModelReaderWriterOptions options)
+            public override PlainTextModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
-        private sealed class NestedWriteProxy : PersistableModelProxy<PlainTextModel>, IJsonModel<PlainTextModel>
+        private sealed class NestedWriteProxy : PersistableModelProxy<PlainTextModel>
         {
-            PlainTextModel IJsonModel<PlainTextModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override PlainTextModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => new PlainTextModel();
 
-            void IJsonModel<PlainTextModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 ModelReaderWriter.Write(new SimpleModel(), options);
                 writer.WriteStartObject();
