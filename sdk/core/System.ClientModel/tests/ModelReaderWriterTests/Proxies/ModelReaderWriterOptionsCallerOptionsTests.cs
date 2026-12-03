@@ -42,7 +42,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new OptionsTrackingProxy();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
             var model = new SimpleModel();
             var serializerOptions = new JsonSerializerOptions
             {
@@ -95,7 +95,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                         break;
                     }
                 case EntryPoint.NestedWrite:
-                    options.Proxies.Add(new NestedWriteParentProxy(model));
+                    options.AddProxy(new NestedWriteParentProxy(model));
                     Assert.AreEqual("{}", ModelReaderWriter.Write(new PlainTextModel(), options).ToString());
                     Assert.AreSame(model, proxy.CapturedProxiedModelOnWrite);
                     break;
@@ -113,50 +113,15 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             // options type is preserved.
             var enabled = new FlaggedOptions(useProxy: true);
             var proxyEnabled = new OptionsAwareProxy();
-            enabled.Proxies.Add(proxyEnabled);
+            enabled.AddProxy(proxyEnabled);
             Assert.IsNotNull(ModelReaderWriter.Read<SimpleModel>(BinaryData.FromString("{}"), enabled));
             Assert.IsTrue(proxyEnabled.CreateWasCalled, "Proxy should handle when the options flag is on.");
 
             var disabled = new FlaggedOptions(useProxy: false);
             var proxyDisabled = new OptionsAwareProxy();
-            disabled.Proxies.Add(proxyDisabled);
+            disabled.AddProxy(proxyDisabled);
             Assert.IsNotNull(ModelReaderWriter.Read<SimpleModel>(BinaryData.FromString("{}"), disabled));
             Assert.IsFalse(proxyDisabled.CreateWasCalled, "Proxy should decline when the options flag is off.");
-        }
-
-        [Test]
-        public void CopiedRegistrations_AreIndependent()
-        {
-            var original = new ModelReaderWriterOptions("J");
-            var proxy = new OptionsTrackingProxy();
-            original.Proxies.Add(proxy);
-            var copy = new FlaggedOptions(useProxy: true, format: "W");
-            foreach (PersistableModelProxy registered in original.Proxies)
-            {
-                copy.Proxies.Add(registered);
-            }
-            var inserted = new OptionsTrackingProxy();
-            original.Proxies.Insert(0, inserted);
-
-            Assert.AreNotSame(original.Proxies, copy.Proxies);
-            Assert.That(copy.Proxies, Is.EqualTo(new PersistableModelProxy[] { proxy }));
-            Assert.That(original.Proxies, Is.EqualTo(new PersistableModelProxy[] { inserted, proxy }));
-
-            Assert.IsNotNull(ModelReaderWriter.Read<SimpleModel>(BinaryData.FromString("{}"), copy));
-            Assert.IsTrue(proxy.CreateWasCalled);
-            Assert.IsFalse(inserted.CreateWasCalled);
-            Assert.AreSame(copy, proxy.LastOptions);
-            Assert.AreEqual("W", proxy.LastOptions!.Format);
-
-            Assert.IsNotNull(ModelReaderWriter.Read<SimpleModel>(BinaryData.FromString("{}"), original));
-            Assert.IsTrue(inserted.CreateWasCalled);
-
-            var model = new SimpleModel();
-            ModelReaderWriter.Write(model, copy);
-            Assert.AreSame(model, proxy.CapturedProxiedModelOnWrite);
-            Assert.IsFalse(inserted.WriteWasCalled);
-            Assert.IsNull(copy.ProxiedModel);
-            Assert.IsNull(original.ProxiedModel);
         }
 
         public enum SerializerEntryPoint
@@ -181,7 +146,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             // Registering a proxy for another model type must not change the options a model's own serializer receives.
             var options = new FlaggedOptions(useProxy: true);
-            options.Proxies.Add(new TrackingModel());
+            options.AddProxy(new TrackingModel());
             var model = new OptionsRecordingModel();
             var serializerOptions = new JsonSerializerOptions
             {

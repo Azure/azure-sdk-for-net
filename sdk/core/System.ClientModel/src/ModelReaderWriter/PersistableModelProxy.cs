@@ -8,23 +8,6 @@ using System.Text.Json;
 namespace System.ClientModel.Primitives;
 
 /// <summary>
-/// Represents a proxy that reads and writes models in place of the models' own serialization.
-/// </summary>
-/// <remarks>
-/// Derive from <see cref="PersistableModelProxy{T}"/> to implement a proxy, then register it in
-/// <see cref="ModelReaderWriterOptions.Proxies"/> or <see cref="ClientPipelineOptions.PersistableModelProxies"/>.
-/// This is unrelated to <see cref="PersistableModelProxyAttribute"/>, which names the type to create when reading
-/// an abstract model.
-/// </remarks>
-[Experimental("SCME0007")]
-public abstract class PersistableModelProxy
-{
-    private protected PersistableModelProxy() { }
-
-    internal abstract ProxyEntry CreateEntry();
-}
-
-/// <summary>
 /// A proxy that reads and writes <typeparamref name="T"/> and the types derived from it in place of the
 /// models' own serialization.
 /// </summary>
@@ -35,7 +18,9 @@ public abstract class PersistableModelProxy
 /// <see cref="Write(ModelReaderWriterOptions)"/> and <see cref="Create(BinaryData, ModelReaderWriterOptions)"/> use
 /// them too. To support another format, override those methods and <see cref="GetFormatFromOptions"/>.
 /// <para>
-/// A proxy is considered for <typeparamref name="T"/> and every type derived from it. By default it handles
+/// Add a proxy with <see cref="ModelReaderWriterOptions.AddProxy{T}(PersistableModelProxy{T})"/>, or with
+/// <see cref="ClientPipelineOptions.AddProxy{T}(PersistableModelProxy{T})"/> for clients constructed with those
+/// options. A proxy is considered for <typeparamref name="T"/> and every type derived from it. By default it handles
 /// every such model and payload; override the <c>CanHandle</c> methods to select the models and payloads it
 /// handles. Proxy implementations must not retain per-operation state. While a proxy reads or writes,
 /// <see cref="ModelReaderWriterOptions.ProxiedModel"/> returns the model it is handling. To fall back to a model's
@@ -47,10 +32,14 @@ public abstract class PersistableModelProxy
 /// Every method receives the options supplied by the caller, so derived options types and custom flags are
 /// preserved.
 /// </para>
+/// <para>
+/// This class is unrelated to <see cref="PersistableModelProxyAttribute"/>, which names the type to create when
+/// reading an abstract model.
+/// </para>
 /// </remarks>
 /// <typeparam name="T">The model type this proxy handles.</typeparam>
 [Experimental("SCME0007")]
-public abstract class PersistableModelProxy<T> : PersistableModelProxy, IJsonModel<T>
+public abstract class PersistableModelProxy<T> : IJsonModel<T>
 {
     /// <summary>
     /// Initializes a new instance of <see cref="PersistableModelProxy{T}"/>.
@@ -151,8 +140,6 @@ public abstract class PersistableModelProxy<T> : PersistableModelProxy, IJsonMod
     /// <param name="options">The <see cref="ModelReaderWriterOptions"/> in effect for the current operation.</param>
     /// <returns>True if this proxy handles the data; otherwise, false.</returns>
     public virtual bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options) => true;
-
-    internal override ProxyEntry CreateEntry() => new ModelProxyEntry<T>(this);
 
     // Resolves the wire format through the interface, as ModelReaderWriter does, so "W" is supported when
     // GetFormatFromOptions returns "J".

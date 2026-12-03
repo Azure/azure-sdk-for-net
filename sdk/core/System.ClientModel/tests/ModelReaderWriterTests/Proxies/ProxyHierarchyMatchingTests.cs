@@ -17,7 +17,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void SameInstanceWritesIdenticallyThroughBaseAndDerivedContracts(bool multipleProxyContracts)
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(multipleProxyContracts ? new DualContractProxy() : new NodeProxy());
+            options.AddProxy(multipleProxyContracts ? new DualContractProxy() : new NodeProxy());
             var node = new DerivedNode { Name = "docs", Extra = "retained" };
 
             byte[] expected = ModelReaderWriter.Write(node, options).ToArray();
@@ -39,7 +39,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void DecliningProxyLeavesSiblingTypesUntouched()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NodeProxy());
+            options.AddProxy(new NodeProxy());
             var sibling = new OtherNode { Name = "sibling" };
 
             byte[] expected = ModelReaderWriter.Write<BaseNode>(sibling, ModelReaderWriterOptions.Json).ToArray();
@@ -53,7 +53,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var proxy = new HandleAllNodeProxy();
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             // Without CanHandle overrides a proxy handles every model and payload.
             var reader = new Utf8JsonReader("{}"u8);
@@ -74,7 +74,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void InterfaceBoundIsExpressedThroughCanHandle()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NodeProxy(handles: model => model is IMarkedNode));
+            options.AddProxy(new NodeProxy(handles: model => model is IMarkedNode));
             var marked = new MarkedNode { Name = "marked" };
 
             using var document = JsonDocument.Parse(ModelReaderWriter.Write<BaseNode>(marked, options).ToMemory());
@@ -92,8 +92,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void MostDerivedRegistrationIsConsultedFirst()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NodeProxy("base"));
-            options.Proxies.Add(new DerivedOnlyProxy());
+            options.AddProxy(new NodeProxy("base"));
+            options.AddProxy(new DerivedOnlyProxy());
 
             using var document = JsonDocument.Parse(ModelReaderWriter.Write<BaseNode>(new DerivedNode(), options).ToMemory());
             Assert.AreEqual("derived", document.RootElement.GetProperty("selected").GetString());
@@ -105,8 +105,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var declining = new DecliningDerivedProxy();
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NodeProxy("base"));
-            options.Proxies.Add(declining);
+            options.AddProxy(new NodeProxy("base"));
+            options.AddProxy(declining);
 
             using var document = JsonDocument.Parse(ModelReaderWriter.Write(new DerivedNode(), options).ToMemory());
             Assert.AreEqual("base", document.RootElement.GetProperty("selected").GetString());
@@ -117,9 +117,9 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void RegistrationsForTheSameTypeFollowRegistrationOrder()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NodeProxy("first", handles: _ => false));
-            options.Proxies.Add(new NodeProxy("second"));
-            options.Proxies.Add(new NodeProxy("third"));
+            options.AddProxy(new NodeProxy("first", handles: _ => false));
+            options.AddProxy(new NodeProxy("second"));
+            options.AddProxy(new NodeProxy("third"));
 
             using var document = JsonDocument.Parse(ModelReaderWriter.Write(new DerivedNode(), options).ToMemory());
             Assert.AreEqual("second", document.RootElement.GetProperty("selected").GetString());
@@ -129,7 +129,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void ReadsThroughBaseOrDerivedContractUseTheBaseRegistration()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NodeProxy());
+            options.AddProxy(new NodeProxy());
 
             DerivedNode? derived = ModelReaderWriter.Read<DerivedNode>(BinaryData.FromString("{}"), options);
             BaseNode? asBase = ModelReaderWriter.Read<BaseNode>(BinaryData.FromString("{}"), options);
@@ -149,7 +149,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void IncompatibleDerivedReadFailsExplicitly()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NodeProxy(createOther: true));
+            options.AddProxy(new NodeProxy(createOther: true));
 
             var exception = Assert.Throws<InvalidOperationException>(
                 () => ModelReaderWriter.Read<DerivedNode>(BinaryData.FromString("{}"), options));
@@ -158,29 +158,14 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         [Test]
-        public void NonGenericRegistrationUsesTheProxyModelType()
-        {
-            var options = new ModelReaderWriterOptions("J");
-            PersistableModelProxy proxy = new NodeProxy();
-            options.Proxies.Add(proxy);
-
-            using var other = JsonDocument.Parse(ModelReaderWriter.Write<object>(new OtherNode { Name = "original" }, options).ToMemory());
-            Assert.AreEqual("original", other.RootElement.GetProperty("name").GetString());
-            Assert.IsFalse(other.RootElement.TryGetProperty("proxy", out _));
-            using var derived = JsonDocument.Parse(ModelReaderWriter.Write<object>(new DerivedNode(), options).ToMemory());
-            Assert.IsTrue(derived.RootElement.GetProperty("proxy").GetBoolean());
-        }
-
-        [Test]
         public void DuplicateRegistrationIsCheckedForEachEntry()
         {
             var proxy = new NodeProxy(handles: _ => false);
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(proxy);
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
+            options.AddProxy(proxy);
 
             ModelReaderWriter.Write<BaseNode>(new OtherNode(), options);
-            Assert.AreEqual(2, options.Proxies.Count);
             Assert.AreEqual(2, proxy.Checks);
         }
 
@@ -188,7 +173,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void CollectionsResolveEachElementByItsRuntimeType()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NodeProxy());
+            options.AddProxy(new NodeProxy());
             var nodes = new List<BaseNode> { new DerivedNode { Name = "docs" }, new OtherNode { Name = "other" } };
 
             using var document = JsonDocument.Parse(ModelReaderWriter.Write(nodes, options).ToMemory());
@@ -203,7 +188,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var first = new BaseNode();
             var second = mutual ? new BaseNode() : first;
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new RecursiveProxy(first, second));
+            options.AddProxy(new RecursiveProxy(first, second));
             var exception = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Write(first, options));
             StringAssert.Contains("reenter", exception!.Message);
             Assert.IsNull(options.ProxiedModel);

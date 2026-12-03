@@ -57,34 +57,25 @@ OutputModel? model = JsonSerializer.Deserialize<OutputModel>(json, options);
 
 ## Using a Proxy
 
-In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `PersistableModelProxy<T>`, implement its JSON `Write` and `Create` methods, and add it to `ModelReaderWriterOptions.Proxies`. The proxy's other serialization methods use the JSON methods by default; override them to support another format. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off.
+In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `PersistableModelProxy<T>`, implement its JSON `Write` and `Create` methods, and add it with `ModelReaderWriterOptions.AddProxy`. The proxy's other serialization methods use the JSON methods by default; override them to support another format. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off.
 
 Model proxies are experimental. Using them produces the `SCME0007` diagnostic, which you can suppress as described in [Experimental Feature Diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ExperimentalFeatures.md).
 
-For a client that uses `ClientPipelineOptions`, add a proxy to the client options' `PersistableModelProxies` **before constructing the client**. The collection becomes read-only once the client pipeline is created:
+For a client that uses `ClientPipelineOptions`, add a proxy with the client options' `AddProxy` method **before constructing the client**. Proxies can't be added once the client pipeline is created:
 
-```C# Snippet:Readme_ClientOptions_PersistableModelProxies
+```C# Snippet:Readme_ClientOptions_AddProxy
 var clientOptions = new ClientPipelineOptions();
-clientOptions.PersistableModelProxies.Add(new OutputModelProxy());
+clientOptions.AddProxy(new OutputModelProxy());
 // Pass clientOptions to the generated client constructor.
 ```
 
-This works when the client adds the proxies from `PersistableModelProxies` to the `ModelReaderWriterOptions` it uses during serialization and deserialization, including for request bodies; support in published generated clients requires the separate generator change. An Azure client that installs its own proxy internally needs no additional customer registration.
-
-```C# Snippet:Readme_Options_Copy_For_Body
-var options = new ModelReaderWriterOptions("J");
-foreach (PersistableModelProxy proxy in clientOptions.PersistableModelProxies)
-{
-    options.Proxies.Add(proxy);
-}
-using BinaryContent content = BinaryContent.Create(model, options);
-```
+This works when the client applies the proxies added to its client options to the `ModelReaderWriterOptions` it uses during serialization and deserialization, including for request bodies; support in published generated clients requires the separate generator change. An Azure client that installs its own proxy internally needs no additional customer registration.
 
 The direct `ModelReaderWriterOptions` examples below are for standalone model serialization rather than client construction.
 
 ### Unconditional Proxy
 
-A proxy that doesn't override `CanHandle` handles every model and payload of the type it's registered for, including derived types. Derive from `PersistableModelProxy<T>` and add it to `Proxies`.
+A proxy that doesn't override `CanHandle` handles every model and payload of the type it's registered for, including derived types. Derive from `PersistableModelProxy<T>` and add it with `AddProxy`.
 
 Using a proxy with the following definition
 
@@ -102,7 +93,7 @@ string json = @"{
     }";
 
 ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
-options.Proxies.Add(new OutputModelProxy());
+options.AddProxy(new OutputModelProxy());
 
 OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(json), options);
 ```
@@ -119,7 +110,7 @@ The example below shows how to write a model to `BinaryData` using a proxy. `Mod
 InputModel model = new InputModel();
 
 ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
-options.Proxies.Add(new InputModelProxy());
+options.AddProxy(new InputModelProxy());
 
 BinaryData data = ModelReaderWriter.Write(model, options);
 ```
@@ -168,13 +159,13 @@ Proxies work with a library's generated `ModelReaderWriterContext`; pass it to `
 
 ```C# Snippet:Readme_Proxy_Explicit_Context
 var options = new ModelReaderWriterOptions("J");
-options.Proxies.Add(new DerivedModelProxy());
+options.AddProxy(new DerivedModelProxy());
 BinaryData data = ModelReaderWriter.Write(model, options, MyProjectContext.Default);
 ```
 
 #### Multiple proxies and the chain of responsibility
 
-Multiple proxies can be added for the same model type to form a chain of responsibility. Proxies for the same type are used in the order they appear in `Proxies`. A proxy that doesn't override `CanHandle` always matches, so proxies after it for the same type are not consulted.
+Multiple proxies can be added for the same model type to form a chain of responsibility. Proxies for the same type are used in the order they were added. A proxy that doesn't override `CanHandle` always matches, so proxies after it for the same type are not consulted.
 
 For each candidate proxy:
 - Its `CanHandle` method is called; if it returns `true` then this proxy is used or returned.
@@ -189,10 +180,10 @@ string json = @"{
 ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
 
 // Higher-priority proxy added first — consulted first in the chain
-options.Proxies.Add(new OutputModelProxyOverride());
+options.AddProxy(new OutputModelProxyOverride());
 
 // Base library adds a fallback proxy
-options.Proxies.Add(new OutputModelProxy());
+options.AddProxy(new OutputModelProxy());
 
 OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(json), options);
 ```

@@ -63,7 +63,7 @@ namespace System.ClientModel.SourceGeneration.Tests
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new TrackingJsonModelProxy();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             var result = ModelReaderWriter.Read<JsonModel>(BinaryData.FromString("{}"), options, BasicContext.Default);
 
@@ -78,7 +78,7 @@ namespace System.ClientModel.SourceGeneration.Tests
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new TrackingJsonModelProxy();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             var data = ModelReaderWriter.Write(new JsonModel(), options, BasicContext.Default);
 
@@ -94,7 +94,7 @@ namespace System.ClientModel.SourceGeneration.Tests
             const string payload = "{\"kind\":\"extension\"}";
             var options = new ModelReaderWriterOptions("J");
             var proxy = new ExtendedBaseModelProxy();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             BaseModel? single = ModelReaderWriter.Read<BaseModel>(BinaryData.FromString(payload), options, BasicContext.Default);
             List<BaseModel>? collection = ModelReaderWriter.Read<List<BaseModel>>(
@@ -125,7 +125,7 @@ namespace System.ClientModel.SourceGeneration.Tests
             const string payload = "{\"kind\":\"extension\",\"name\":\"ignored\"}";
             var options = new ModelReaderWriterOptions("J");
             var proxy = new ExtendedBaseModelProxy(modelYOnly: true);
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             ModelY? result = ModelReaderWriter.Read<ModelY>(BinaryData.FromString(payload), options, BasicContext.Default);
             BaseModel? registeredBase = ModelReaderWriter.Read<BaseModel>(BinaryData.FromString(payload), options, BasicContext.Default);

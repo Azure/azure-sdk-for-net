@@ -19,8 +19,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new TrackingModel();
             var proxy2 = new TrackingModel();
 
-            options.Proxies.Add(proxy1);
-            options.Proxies.Add(proxy2);
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
 
             var model = new SimpleModel();
             IPersistableModel<SimpleModel> resolved = json
@@ -45,8 +45,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new SelectiveWriteProxy(canWrite: false);
             var proxy2 = new SelectiveWriteProxy(canWrite: true);
 
-            options.Proxies.Add(proxy1);
-            options.Proxies.Add(proxy2);
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
 
             var model = new SimpleModel();
             IPersistableModel<SimpleModel> resolved = json
@@ -66,8 +66,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new SelectiveWriteProxy(canWrite: false);
             var proxy2 = new SelectiveWriteProxy(canWrite: false);
 
-            options.Proxies.Add(proxy1);
-            options.Proxies.Add(proxy2);
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
 
             var model = new SimpleModel();
             var resolved = options.ResolveProxy<SimpleModel>((IPersistableModel<SimpleModel>)model);
@@ -93,7 +93,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             // Serializers that only know the object contract, such as collection writers, still select the proxy
             // registered for the model's runtime type.
             var proxy = new ChainProxy(handleRead: true);
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             var model = new SimpleModel();
             var resolved = options.ResolveProxy((IJsonModel<object>)(object)model);

@@ -21,7 +21,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void Read_StructModel_Proxy(bool handle, int input, int expected)
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new StructModelProxy(handle));
+            options.AddProxy(new StructModelProxy(handle));
 
             StructModel? result = ModelReaderWriter.Read<StructModel>(BinaryData.FromString($"{{\"number\":{input}}}"), options);
 
@@ -33,7 +33,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void Write_StructModel_Proxy_Handles()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new StructModelProxy(handle: true));
+            options.AddProxy(new StructModelProxy(handle: true));
 
             var model = new StructModel { Number = 1 };
             var data = ModelReaderWriter.Write(model, options);
@@ -46,7 +46,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void StructModel_ReentrantProxy_Throws(bool read)
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new ReentrantStructModelProxy());
+            options.AddProxy(new ReentrantStructModelProxy());
 
             var exception = Assert.Throws<InvalidOperationException>(() =>
             {
@@ -69,7 +69,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             // A proxy can take over for a caller-defined, non-JSON format. When the "PT" (plain text)
             // format is chosen, the proxy writes a plain-text representation instead of JSON.
             var options = new ModelReaderWriterOptions("PT");
-            options.Proxies.Add(new PlainTextFormatProxy());
+            options.AddProxy(new PlainTextFormatProxy());
 
             BinaryData data = ModelReaderWriter.Write(new PlainTextModel { Value = "world" }, options);
             PlainTextModel? read = ModelReaderWriter.Read<PlainTextModel>(data, options);
@@ -84,7 +84,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             // The same proxy declines when the format is not "PT", so the base model writes JSON.
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new PlainTextFormatProxy());
+            options.AddProxy(new PlainTextFormatProxy());
 
             BinaryData data = ModelReaderWriter.Write(new PlainTextModel { Value = "hello" }, options);
 
@@ -97,7 +97,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions(format);
             var proxy = new WireFormatProxy("J");
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
             var model = new PlainTextModel { Value = "hello" };
             const string expected = "{\"value\":\"proxied: hello\"}";
 
@@ -114,7 +114,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("W");
             var proxy = new WireFormatProxy("PT");
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
             var model = new PlainTextModel { Value = "hello" };
 
             Assert.AreEqual("proxied: hello", ModelReaderWriter.Write(model, options).ToString());
@@ -130,7 +130,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void Proxy_ReimplementingJsonModelInterface_IsCalledThroughTheInterface()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new ReimplementingProxy());
+            options.AddProxy(new ReimplementingProxy());
             var model = new PlainTextModel { Value = "hello" };
             const string expected = "{\"value\":\"interface\"}";
 
@@ -146,8 +146,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var json = new ModelReaderWriterOptions("J");
             var wire = new ModelReaderWriterOptions("W");
-            json.Proxies.Add(new PartiallyReimplementingProxy());
-            wire.Proxies.Add(new PartiallyReimplementingProxy());
+            json.AddProxy(new PartiallyReimplementingProxy());
+            wire.AddProxy(new PartiallyReimplementingProxy());
             var model = new PlainTextModel { Value = "hello" };
 
             Assert.AreEqual("interface", ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString("{}"), json)!.Value);

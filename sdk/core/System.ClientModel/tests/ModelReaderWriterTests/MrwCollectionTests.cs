@@ -57,7 +57,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests
             var options = new ModelReaderWriterOptions(format);
             if (Proxy is not null)
             {
-                options.Proxies.Add(Proxy);
+                options.AddProxy(Proxy);
             }
 
             Assert.AreEqual(typeof(TCollection), Instance!.GetType());

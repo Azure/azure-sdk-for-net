@@ -14,7 +14,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void NestedWrite_PreservesOuterProxiedModel()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new NestedWriteProxy());
+            options.AddProxy(new NestedWriteProxy());
 
             BinaryData result = ModelReaderWriter.Write(new PlainTextModel { Value = "outer" }, options);
 
@@ -31,8 +31,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var context = new NestedWriteContext();
             var outerProxy = new NestedNodeProxy("outer", childWrite, context);
             var innerProxy = new NestedNodeProxy("inner", childWrite, context);
-            options.Proxies.Add(outerProxy);
-            options.Proxies.Add(innerProxy);
+            options.AddProxy(outerProxy);
+            options.AddProxy(innerProxy);
             var model = new NestedNode { Name = "outer", Child = new NestedNode { Name = "inner" } };
 
             BinaryData result = ModelReaderWriter.Write(model, options, context);
@@ -65,7 +65,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new NestedReadProxy();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             PlainTextModel? result = ModelReaderWriter.Read<PlainTextModel>(
                 BinaryData.FromString("{\"value\":\"outer\"}"), options);
@@ -79,7 +79,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void NestedRead_SameProxyReadsChildPayload()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new ChildReadProxy(reenter: false));
+            options.AddProxy(new ChildReadProxy(reenter: false));
 
             PlainTextModel? result = ModelReaderWriter.Read<PlainTextModel>(
                 BinaryData.FromString("{\"value\":\"outer\",\"child\":{\"value\":\"inner\"}}"), options);
@@ -91,7 +91,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void NestedRead_ReenteringWithSamePayload_Throws()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new ChildReadProxy(reenter: true));
+            options.AddProxy(new ChildReadProxy(reenter: true));
 
             var exception = Assert.Throws<InvalidOperationException>(() => ModelReaderWriter.Read<PlainTextModel>(
                 BinaryData.FromString("{\"value\":\"outer\"}"), options));
@@ -103,7 +103,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void NestedWrite_FormatQueryForSameModel_DoesNotThrow()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new FormatQueryingProxy());
+            options.AddProxy(new FormatQueryingProxy());
 
             Assert.AreEqual("{\"format\":\"J\"}", ModelReaderWriter.Write(new PlainTextModel(), options).ToString());
         }

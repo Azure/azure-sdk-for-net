@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System.ClientModel.Internal;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
+using System.Threading;
 
 namespace System.ClientModel.Primitives;
 
@@ -14,11 +14,10 @@ namespace System.ClientModel.Primitives;
 public class ModelReaderWriterOptions
 {
     private const string FrozenProxiesMessage =
-        "Proxies cannot be changed on the shared ModelReaderWriterOptions.Json or ModelReaderWriterOptions.Xml instances. Create a new options instance to add proxies.";
+        "Proxies cannot be added to the shared ModelReaderWriterOptions.Json or ModelReaderWriterOptions.Xml instances. Create a new options instance to add proxies.";
 
-    private ModelProxyCollection? _proxies;
-    // Lookup built from _proxies on first use and discarded when the collection changes.
-    private Dictionary<Type, List<ProxyEntry>>? _index;
+    // Replaced rather than changed when a proxy is added, so each operation reads one consistent snapshot without locking.
+    private ProxyRegistry _proxies = ProxyRegistry.Empty;
     private bool _isFrozen;
 
     private static ModelReaderWriterOptions? s_jsonOptions;
@@ -42,7 +41,7 @@ public class ModelReaderWriterOptions
         Format = format;
     }
 
-    internal bool HasProxies => GetProxyIndex()?.Count > 0;
+    internal bool HasProxies => !GetProxies().IsEmpty;
 
     /// <summary>
     /// Gets the format to read and write the model.
@@ -50,44 +49,49 @@ public class ModelReaderWriterOptions
     public string Format { get; }
 
     /// <summary>
-    /// Gets the proxies used to read and write models with these options.
+    /// Adds a proxy that reads and writes models of type <typeparamref name="T"/>, and the types derived from it,
+    /// with these options.
     /// </summary>
     /// <remarks>
-    /// A proxy derived from <see cref="PersistableModelProxy{T}"/> is considered for any model whose type is <c>T</c> or derives
-    /// from it, regardless of the static type used to read or write it. Proxies for the most derived type are
-    /// consulted first, then each base class in turn; proxies for the same type are consulted in collection order.
-    /// A proxy declines models and payloads it does not handle through its <c>CanHandle</c> methods. Interfaces
-    /// implemented by a model are not consulted. Serializers must resolve nested model proxies and forward the
-    /// received options. Add proxies before using the options: a change applies to models resolved afterward,
-    /// including the nested models of request bodies that have not been written yet. Don't change the collection
-    /// concurrently with serialization. The collection is read-only for the shared <see cref="Json"/> and
-    /// <see cref="Xml"/> options.
+    /// A proxy is considered for any model whose type is <typeparamref name="T"/> or derives from it, regardless of the
+    /// static type used to read or write it. Proxies for the most derived type are consulted first, then each base
+    /// class in turn; proxies for the same type are consulted in the order they were added. A proxy declines models
+    /// and payloads it does not handle through its <c>CanHandle</c> methods. Interfaces implemented by a model are
+    /// not consulted. Serializers must resolve nested model proxies and forward the received options.
+    /// <para>
+    /// A proxy can be added while other threads use these options. It applies to models resolved afterward, including
+    /// the nested models of request bodies that have not been written yet.
+    /// </para>
     /// </remarks>
+    /// <typeparam name="T">The model type the proxy handles.</typeparam>
+    /// <param name="proxy">The proxy to add.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="proxy"/> is null.</exception>
+    /// <exception cref="InvalidOperationException">These options are the shared <see cref="Json"/> or
+    /// <see cref="Xml"/> instance.</exception>
     [Experimental("SCME0007")]
-    public IList<PersistableModelProxy> Proxies
-        => _proxies ??= new ModelProxyCollection(FrozenProxiesMessage, () => _index = null, frozen: _isFrozen);
-
-    private Dictionary<Type, List<ProxyEntry>>? GetProxyIndex()
+    public void AddProxy<T>(PersistableModelProxy<T> proxy)
     {
-        if (_index is null && _proxies is { Count: > 0 } proxies)
-        {
-            var index = new Dictionary<Type, List<ProxyEntry>>();
-#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-            foreach (PersistableModelProxy proxy in proxies)
-#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-            {
-                ProxyEntry entry = proxy.CreateEntry();
-                if (!index.TryGetValue(entry.ModelType, out List<ProxyEntry>? entries))
-                {
-                    entries = [];
-                    index.Add(entry.ModelType, entries);
-                }
-                entries.Add(entry);
-            }
-            _index = index;
-        }
-        return _index;
+        Argument.AssertNotNull(proxy, nameof(proxy));
+        AddProxies(ProxyRegistry.Empty.Add(new ModelProxyEntry<T>(proxy)));
     }
+
+    // Adds registrations collected elsewhere, such as the proxies added to client options, keeping their order.
+    internal void AddProxies(ProxyRegistry proxies)
+    {
+        if (_isFrozen)
+        {
+            throw new InvalidOperationException(FrozenProxiesMessage);
+        }
+
+        ProxyRegistry current;
+        do
+        {
+            current = GetProxies();
+        }
+        while (Interlocked.CompareExchange(ref _proxies, current.AddRange(proxies), current) != current);
+    }
+
+    private ProxyRegistry GetProxies() => Volatile.Read(ref _proxies);
 
     /// <summary>
     /// Gets the model that a proxy is reading or writing with these options on the current thread, or null when
@@ -144,12 +148,13 @@ public class ModelReaderWriterOptions
 
     private ProxyEntry? FindWriteProxy(object model)
     {
-        if (!HasProxies)
+        ProxyRegistry proxies = GetProxies();
+        if (proxies.IsEmpty)
         {
             return null;
         }
 
-        foreach (ProxyEntry entry in GetCandidates(model.GetType()))
+        foreach (ProxyEntry entry in proxies.GetCandidates(model.GetType()))
         {
             if (entry.CanHandleModel(model, this))
             {
@@ -167,7 +172,7 @@ public class ModelReaderWriterOptions
 
     internal object? ReadWithChain(Type modelType, IJsonModel<object> model, ref Utf8JsonReader reader)
     {
-        foreach (ProxyEntry entry in GetCandidates(modelType))
+        foreach (ProxyEntry entry in GetProxies().GetCandidates(modelType))
         {
             if (entry.CanHandleReader(reader, this))
             {
@@ -183,7 +188,7 @@ public class ModelReaderWriterOptions
     private bool TryReadWithProxy(Type requestedType, object model, BinaryData data, out object? result)
     {
         ReadOnlyMemory<byte> memory = data.ToMemory();
-        foreach (ProxyEntry entry in GetCandidates(requestedType))
+        foreach (ProxyEntry entry in GetProxies().GetCandidates(requestedType))
         {
             if (entry.CanHandleData(memory, this))
             {
@@ -203,49 +208,5 @@ public class ModelReaderWriterOptions
             throw new InvalidOperationException($"The proxy returned a model that is not assignable to {requestedType.Name}.");
         }
         return result;
-    }
-
-    // Walks the model type and then each base class, so a registration for a base type applies to
-    // derived models without reflection-based type discovery. Type.BaseType is preserved under trimming and NativeAOT.
-    private ProxyCandidates GetCandidates(Type type) => new(GetProxyIndex(), type);
-
-    private struct ProxyCandidates
-    {
-        private readonly Dictionary<Type, List<ProxyEntry>>? _proxies;
-        private Type? _next;
-        private List<ProxyEntry>? _entries;
-        private int _index;
-
-        internal ProxyCandidates(Dictionary<Type, List<ProxyEntry>>? proxies, Type type)
-        {
-            _proxies = proxies;
-            _next = proxies is null ? null : type;
-            _entries = null;
-            _index = 0;
-            Current = null!;
-        }
-
-        public readonly ProxyCandidates GetEnumerator() => this;
-
-        public ProxyEntry Current { get; private set; }
-
-        public bool MoveNext()
-        {
-            while (true)
-            {
-                if (_entries is not null && _index < _entries.Count)
-                {
-                    Current = _entries[_index++];
-                    return true;
-                }
-                if (_next is null)
-                {
-                    return false;
-                }
-                _proxies!.TryGetValue(_next, out _entries);
-                _index = 0;
-                _next = _next.BaseType;
-            }
-        }
     }
 }

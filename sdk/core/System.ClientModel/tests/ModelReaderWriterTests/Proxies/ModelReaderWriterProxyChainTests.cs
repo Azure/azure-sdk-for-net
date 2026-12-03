@@ -18,7 +18,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new ChainProxy(handleRead: true);
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
@@ -36,7 +36,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             for (int i = 0; i < proxyCount; i++)
             {
                 proxies[i] = new ChainProxy(handleRead: false); // CanHandle returns false = decline
-                options.Proxies.Add(proxies[i]);
+                options.AddProxy(proxies[i]);
             }
 
             var model = new SimpleModel();
@@ -56,8 +56,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new ChainProxy(handleRead: false);  // will decline (tried first, FIFO)
             var proxy2 = new ChainProxy(handleRead: true);   // will handle
 
-            options.Proxies.Add(proxy1);
-            options.Proxies.Add(proxy2);
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
@@ -90,8 +90,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             // Default proxy handles everything — registered second (fallback)
             var defaultProxy = new ChainProxy(handleRead: true);
 
-            options.Proxies.Add(discriminatorProxy);
-            options.Proxies.Add(defaultProxy);
+            options.AddProxy(discriminatorProxy);
+            options.AddProxy(defaultProxy);
 
             var model = new SimpleModel();
 
@@ -125,8 +125,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new ChainProxy(handleRead: false);  // declines via CanHandle
             var proxy2 = new ChainProxy(handleRead: true);   // handles
 
-            mrwOptions.Proxies.Add(proxy1);
-            mrwOptions.Proxies.Add(proxy2);
+            mrwOptions.AddProxy(proxy1);
+            mrwOptions.AddProxy(proxy2);
 
             var stjOptions = new JsonSerializerOptions();
             stjOptions.Converters.Add(new JsonModelConverter(mrwOptions));
@@ -147,8 +147,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new ChainProxy(handleRead: false);
             var proxy2 = new ChainProxy(handleRead: false);
 
-            mrwOptions.Proxies.Add(proxy1);
-            mrwOptions.Proxies.Add(proxy2);
+            mrwOptions.AddProxy(proxy1);
+            mrwOptions.AddProxy(proxy2);
 
             var stjOptions = new JsonSerializerOptions();
             stjOptions.Converters.Add(new JsonModelConverter(mrwOptions));
@@ -167,8 +167,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var discriminatorProxy = new DiscriminatorProxy("special");
             var defaultProxy = new ChainProxy(handleRead: true);
 
-            mrwOptions.Proxies.Add(discriminatorProxy);
-            mrwOptions.Proxies.Add(defaultProxy);
+            mrwOptions.AddProxy(discriminatorProxy);
+            mrwOptions.AddProxy(defaultProxy);
 
             var stjOptions = new JsonSerializerOptions();
             stjOptions.Converters.Add(new JsonModelConverter(mrwOptions));
@@ -196,8 +196,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new SelectiveWriteProxy(canWrite: false); // declines
             var proxy2 = new SelectiveWriteProxy(canWrite: true);  // handles
 
-            mrwOptions.Proxies.Add(proxy1);
-            mrwOptions.Proxies.Add(proxy2);
+            mrwOptions.AddProxy(proxy1);
+            mrwOptions.AddProxy(proxy2);
 
             var stjOptions = new JsonSerializerOptions();
             stjOptions.Converters.Add(new JsonModelConverter(mrwOptions));
@@ -222,8 +222,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new ChainProxy(handleRead: false);
             var proxy2 = new ChainProxy(handleRead: true);
 
-            options.Proxies.Add(proxy1);
-            options.Proxies.Add(proxy2);
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
 
             var model = new SimpleModel();
             var jsonBytes = Text.Encoding.UTF8.GetBytes("{}");
@@ -244,8 +244,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new ChainProxy(handleRead: false);
             var proxy2 = new ChainProxy(handleRead: false);
 
-            options.Proxies.Add(proxy1);
-            options.Proxies.Add(proxy2);
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
 
             var model = new SimpleModel();
             var jsonBytes = Text.Encoding.UTF8.GetBytes("{}");
@@ -270,8 +270,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var discriminatorProxy = new DiscriminatorProxy("special");
             var defaultProxy = new ChainProxy(handleRead: true);
 
-            options.Proxies.Add(discriminatorProxy);
-            options.Proxies.Add(defaultProxy);
+            options.AddProxy(discriminatorProxy);
+            options.AddProxy(defaultProxy);
 
             // Read a list where elements differ — the chain should route per-element
             var json = "[{\"type\":\"special\"},{\"type\":\"other\"},{\"type\":\"special\"}]";

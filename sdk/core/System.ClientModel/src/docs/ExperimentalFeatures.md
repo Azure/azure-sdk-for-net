@@ -190,14 +190,13 @@ Or in your project file:
 
 ### Description
 
-Model proxies are an experimental feature for reading and writing a model in place of the model's own serialization. Derive a proxy from `PersistableModelProxy<T>` and add it to `ModelReaderWriterOptions.Proxies`, or to `ClientPipelineOptions.PersistableModelProxies` for clients constructed with those options. These APIs are subject to change or removal in future updates as we gather feedback and refine the implementation.
+Model proxies are an experimental feature for reading and writing a model in place of the model's own serialization. Derive a proxy from `PersistableModelProxy<T>` and add it with `ModelReaderWriterOptions.AddProxy`, or with `ClientPipelineOptions.AddProxy` for clients constructed with those options. These APIs are subject to change or removal in future updates as we gather feedback and refine the implementation.
 
 ### Affected APIs
 
-- `System.ClientModel.Primitives.PersistableModelProxy`
 - `System.ClientModel.Primitives.PersistableModelProxy<T>`
-- `System.ClientModel.Primitives.ClientPipelineOptions.PersistableModelProxies`
-- `System.ClientModel.Primitives.ModelReaderWriterOptions.Proxies`
+- `System.ClientModel.Primitives.ClientPipelineOptions.AddProxy<T>` method
+- `System.ClientModel.Primitives.ModelReaderWriterOptions.AddProxy<T>` method
 - `System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel`
 - `System.ClientModel.Primitives.ModelReaderWriterOptions.ResolveProxy<T>` methods
 

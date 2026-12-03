@@ -31,7 +31,7 @@ public class ClientPipelineOptions
     private TimeSpan? _timeout;
     private ClientLoggingOptions? _loggingOptions;
     private bool? _enabledDistributedTracing;
-    private ModelProxyCollection? _modelProxies;
+    private ProxyRegistry _modelProxies = ProxyRegistry.Empty;
 
     /// <summary>
     /// Initializes a new instance of <see cref="ClientPipelineOptions"/>.
@@ -129,16 +129,28 @@ public class ClientPipelineOptions
     }
 
     /// <summary>
-    /// Gets the model proxies used to read and write models for clients constructed with these options.
+    /// Adds a proxy that reads and writes models of type <typeparamref name="T"/>, and the types derived from it,
+    /// for clients constructed with these options.
     /// </summary>
     /// <remarks>
-    /// A client adds these proxies to the <see cref="ModelReaderWriterOptions.Proxies"/> of the
-    /// <see cref="ModelReaderWriterOptions"/> it uses to read and write models. See
-    /// <see cref="ModelReaderWriterOptions.Proxies"/> for how proxies are matched to models.
-    /// The collection becomes read-only when these options are frozen.
+    /// A client applies these proxies to the <see cref="ModelReaderWriterOptions"/> it uses to read and write models.
+    /// See <see cref="ModelReaderWriterOptions.AddProxy{T}(PersistableModelProxy{T})"/> for how proxies are matched to
+    /// models. Proxies can't be added once these options are frozen.
     /// </remarks>
+    /// <typeparam name="T">The model type the proxy handles.</typeparam>
+    /// <param name="proxy">The proxy to add.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="proxy"/> is null.</exception>
+    /// <exception cref="InvalidOperationException">These options are frozen.</exception>
     [Experimental("SCME0007")]
-    public IList<PersistableModelProxy> PersistableModelProxies => _modelProxies ??= new ModelProxyCollection(FrozenMessage, frozen: IsReadOnly);
+    public void AddProxy<T>(PersistableModelProxy<T> proxy)
+    {
+        Argument.AssertNotNull(proxy, nameof(proxy));
+        AssertNotFrozen();
+
+        _modelProxies = _modelProxies.Add(new ModelProxyEntry<T>(proxy));
+    }
+
+    internal ProxyRegistry ModelProxies => _modelProxies;
 
     #endregion
 
@@ -296,9 +308,7 @@ public class ClientPipelineOptions
         clone._timeout = _timeout;
         clone._enabledDistributedTracing = _enabledDistributedTracing;
         clone._loggingOptions = _loggingOptions?.Clone();
-        clone._modelProxies = _modelProxies is { Count: > 0 } proxies
-            ? new ModelProxyCollection(FrozenMessage, items: proxies)
-            : null;
+        clone._modelProxies = _modelProxies;
         clone.PerCallPolicies = PerCallPolicies is not null
             ? (PipelinePolicy[])PerCallPolicies.Clone()
             : null;
@@ -321,7 +331,6 @@ public class ClientPipelineOptions
     {
         _frozen = true;
         _loggingOptions?.Freeze();
-        _modelProxies?.Freeze();
     }
 
     /// <summary>

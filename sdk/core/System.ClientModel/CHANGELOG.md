@@ -4,7 +4,7 @@
 
 ### Features Added
 
-- Added model proxy support to `ModelReaderWriter`: derive from `PersistableModelProxy<T>` and implement its JSON `Write` and `Create` methods to read and write `T` and the types derived from it in place of the models' own serialization, and add proxies to `ModelReaderWriterOptions.Proxies`. A proxy handles every such model by default; override its `CanHandle` methods to select models and payloads. `ResolveProxy` and `ProxiedModel` let serializers apply proxies to nested models. `ClientPipelineOptions.PersistableModelProxies` holds proxies for clients constructed with the options and becomes read-only when the options are frozen. These APIs are marked experimental (`SCME0007`) and are subject to change or removal in future updates.
+- Added model proxy support to `ModelReaderWriter`: derive from `PersistableModelProxy<T>` and implement its JSON `Write` and `Create` methods to read and write `T` and the types derived from it in place of the models' own serialization, and add proxies with `ModelReaderWriterOptions.AddProxy`. A proxy handles every such model by default; override its `CanHandle` methods to select models and payloads. `ResolveProxy` and `ProxiedModel` let serializers apply proxies to nested models. `ClientPipelineOptions.AddProxy` adds proxies for clients constructed with the options until the options are frozen. These APIs are marked experimental (`SCME0007`) and are subject to change or removal in future updates.
 
 ### Breaking Changes
 

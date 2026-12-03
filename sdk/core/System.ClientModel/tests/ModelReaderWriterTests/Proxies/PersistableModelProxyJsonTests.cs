@@ -86,10 +86,10 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.IsNull(options.ProxiedModel);
         }
 
-        private static ModelReaderWriterOptions CreateOptions(string format, PersistableModelProxy proxy)
+        private static ModelReaderWriterOptions CreateOptions<T>(string format, PersistableModelProxy<T> proxy)
         {
             var options = new ModelReaderWriterOptions(format);
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
             return options;
         }
 

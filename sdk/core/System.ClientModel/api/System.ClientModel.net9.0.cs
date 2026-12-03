@@ -267,11 +267,11 @@ namespace System.ClientModel.Primitives
         public bool IsReadOnly { get { throw null; } }
         public System.ClientModel.Primitives.PipelinePolicy? MessageLoggingPolicy { get { throw null; } set { } }
         public System.TimeSpan? NetworkTimeout { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
-        public System.Collections.Generic.IList<System.ClientModel.Primitives.PersistableModelProxy> PersistableModelProxies { get { throw null; } }
         public System.ClientModel.Primitives.PipelinePolicy? RetryPolicy { get { throw null; } set { } }
         public System.ClientModel.Primitives.PipelineTransport? Transport { get { throw null; } set { } }
         public void AddPolicy(System.ClientModel.Primitives.PipelinePolicy policy, System.ClientModel.Primitives.PipelinePosition position) { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public void AddProxy<T>(System.ClientModel.Primitives.PersistableModelProxy<T> proxy) { }
         protected void AssertNotFrozen() { }
         public virtual System.ClientModel.Primitives.ClientPipelineOptions Clone() { throw null; }
         public virtual void Freeze() { }
@@ -562,9 +562,9 @@ namespace System.ClientModel.Primitives
         public static System.ClientModel.Primitives.ModelReaderWriterOptions Json { get { throw null; } }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
         public object? ProxiedModel { get { throw null; } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
-        public System.Collections.Generic.IList<System.ClientModel.Primitives.PersistableModelProxy> Proxies { get { throw null; } }
         public static System.ClientModel.Primitives.ModelReaderWriterOptions Xml { get { throw null; } }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public void AddProxy<T>(System.ClientModel.Primitives.PersistableModelProxy<T> proxy) { }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
         public System.ClientModel.Primitives.IJsonModel<T> ResolveProxy<T>(System.ClientModel.Primitives.IJsonModel<T> model) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
@@ -593,11 +593,6 @@ namespace System.ClientModel.Primitives
         public virtual void WaitForCompletion(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { }
         public virtual System.Threading.Tasks.ValueTask WaitForCompletionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
-    public abstract partial class PersistableModelProxy
-    {
-        internal PersistableModelProxy() { }
-    }
     [System.AttributeUsageAttribute(System.AttributeTargets.Class)]
     public sealed partial class PersistableModelProxyAttribute : System.Attribute
     {
@@ -606,7 +601,7 @@ namespace System.ClientModel.Primitives
         public System.Type ProxyType { get { throw null; } }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
-    public abstract partial class PersistableModelProxy<T> : System.ClientModel.Primitives.PersistableModelProxy, System.ClientModel.Primitives.IJsonModel<T>, System.ClientModel.Primitives.IPersistableModel<T>
+    public abstract partial class PersistableModelProxy<T> : System.ClientModel.Primitives.IJsonModel<T>, System.ClientModel.Primitives.IPersistableModel<T>
     {
         protected PersistableModelProxy() { }
         public virtual bool CanHandle(System.ReadOnlyMemory<byte> data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }

@@ -20,7 +20,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             using var barrier = new Barrier(2);
             var proxy = new ConcurrentReadProxy(barrier);
             var wireOptions = new ModelReaderWriterOptions("W");
-            wireOptions.Proxies.Add(proxy);
+            wireOptions.AddProxy(proxy);
 
             Task first = Task.Factory.StartNew(
                 () => ModelReaderWriter.Read<SimpleModel>(BinaryData.FromString("{}"), wireOptions),
@@ -46,7 +46,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             using var barrier = new Barrier(2);
             var proxy = new ConcurrentWriteProxy(barrier);
             var wireOptions = new ModelReaderWriterOptions("W");
-            wireOptions.Proxies.Add(proxy);
+            wireOptions.AddProxy(proxy);
 
             Task<string> first = Task.Factory.StartNew(
                 () => ModelReaderWriter.Write(new PlainTextModel { Value = "first" }, wireOptions).ToString(),
@@ -71,7 +71,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             using var barrier = new Barrier(1);
             var proxy = new ConcurrentWriteProxy(barrier);
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             Assert.AreEqual("{\"value\":\"original\"}",
                 WriteBinaryContent(new PlainTextModel { Value = "original" }, options).ToString());
@@ -85,7 +85,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             using var barrier = new Barrier(2);
             var proxy = new ConcurrentWriteProxy(barrier);
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             Task<string> first = Task.Factory.StartNew(
                 () => WriteBinaryContent(new PlainTextModel { Value = "first" }, options).ToString(),
@@ -108,8 +108,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void BinaryContent_NestedDeferredBodiesDoNotShareProxyState()
         {
             var options = new ModelReaderWriterOptions("J");
-            options.Proxies.Add(new DeferredBodiesParentProxy());
-            options.Proxies.Add(new ProxiedValueProxy());
+            options.AddProxy(new DeferredBodiesParentProxy());
+            options.AddProxy(new ProxiedValueProxy());
 
             string json = ModelReaderWriter.Write(new SimpleModel(), options).ToString();
 

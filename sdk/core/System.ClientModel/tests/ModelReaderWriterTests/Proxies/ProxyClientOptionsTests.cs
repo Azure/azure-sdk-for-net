@@ -2,14 +2,13 @@
 // Licensed under the MIT License.
 
 using System.ClientModel.Primitives;
-using System.Collections.Generic;
 using ClientModel.Tests.Mocks;
 using NUnit.Framework;
 
 namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 {
     /// <summary>
-    /// Behavior of proxy registration on <see cref="ClientPipelineOptions"/>.
+    /// Behavior of <see cref="ClientPipelineOptions.AddProxy{T}(PersistableModelProxy{T})"/>.
     /// </summary>
     public class ProxyClientOptionsTests
     {
@@ -19,55 +18,44 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         private static TestTool Read(string json, ModelReaderWriterOptions? options)
             => ModelReaderWriter.Read<TestTool>(BinaryData.FromString(json), options)!;
 
-        // Builds the options a client uses to read and write models from the proxies on its client options.
+        // Builds the options a client uses to read and write models from the proxies added to its client options.
         private static ModelReaderWriterOptions CreateModelReaderWriterOptions(ClientPipelineOptions clientOptions)
         {
             var options = new ModelReaderWriterOptions("J");
-            foreach (PersistableModelProxy proxy in clientOptions.PersistableModelProxies)
-            {
-                options.Proxies.Add(proxy);
-            }
+            options.AddProxies(clientOptions.ModelProxies);
             return options;
         }
 
         [Test]
-        public void ClientOptions_PersistableModelProxiesRejectNull()
+        public void ClientOptions_AddProxy_RejectsNull()
         {
             var options = new ClientPipelineOptions();
 
-            Assert.Throws<ArgumentNullException>(() => options.PersistableModelProxies.Add(null!));
-            Assert.Throws<ArgumentNullException>(() => options.PersistableModelProxies.Insert(0, null!));
-            Assert.That(options.PersistableModelProxies, Is.Empty);
+            Assert.Throws<ArgumentNullException>(() => options.AddProxy<TestTool>(null!));
+            Assert.IsTrue(options.ModelProxies.IsEmpty);
         }
 
         [Test]
-        public void ClientOptions_PersistableModelProxiesCreateModelReaderWriterOptionsThatUseTheProxy()
+        public void ClientOptions_AddProxy_AppliesToModelReaderWriterOptionsBuiltFromTheOptions()
         {
             var options = new ClientPipelineOptions();
-            Assert.That(options.PersistableModelProxies, Is.Empty);
-            Assert.IsFalse(options.PersistableModelProxies.IsReadOnly);
+            options.AddProxy(new DerivedTestToolProxy("special"));
 
-            var proxy = new DerivedTestToolProxy("special");
-            options.PersistableModelProxies.Add(proxy);
-
-            Assert.That(options.PersistableModelProxies, Is.EqualTo(new PersistableModelProxy[] { proxy }));
-            ModelReaderWriterOptions registrations = CreateModelReaderWriterOptions(options);
-            Assert.That(Read(SpecialToolJson, registrations), Is.InstanceOf<DerivedTestTool>());
-            Assert.That(Read(OtherToolJson, registrations).GetType(), Is.EqualTo(typeof(TestTool)));
+            ModelReaderWriterOptions modelOptions = CreateModelReaderWriterOptions(options);
+            Assert.That(Read(SpecialToolJson, modelOptions), Is.InstanceOf<DerivedTestTool>());
+            Assert.That(Read(OtherToolJson, modelOptions).GetType(), Is.EqualTo(typeof(TestTool)));
         }
 
-        // Creating a pipeline freezes the client options, so both entry points must freeze the registrations.
-        [TestCase(false, TestName = "ClientOptions_FreezeFreezesRegisteredProxies")]
-        [TestCase(true, TestName = "ClientOptions_CreatingAPipelineFreezesRegisteredProxies")]
-        public void ClientOptions_FreezeFreezesRegisteredProxies(bool createPipeline)
+        // Creating a pipeline freezes the client options, so both entry points must reject new proxies.
+        [TestCase(false, TestName = "ClientOptions_AddProxy_AfterFreeze_Throws")]
+        [TestCase(true, TestName = "ClientOptions_AddProxy_AfterCreatingAPipeline_Throws")]
+        public void ClientOptions_AddProxy_AfterFreeze_Throws(bool createPipeline)
         {
             var options = new ClientPipelineOptions
             {
                 Transport = new MockPipelineTransport("transport", 200)
             };
-            options.PersistableModelProxies.Add(new DerivedTestToolProxy("special"));
-            IList<PersistableModelProxy> registrations = options.PersistableModelProxies;
-            Assert.IsFalse(registrations.IsReadOnly);
+            options.AddProxy(new DerivedTestToolProxy("special"));
 
             if (createPipeline)
             {
@@ -78,15 +66,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 options.Freeze();
             }
 
-            Assert.IsTrue(registrations.IsReadOnly);
-            Assert.AreSame(registrations, options.PersistableModelProxies);
-            Assert.Throws<InvalidOperationException>(() => registrations.Add(new DerivedTestToolProxy("other")));
-            Assert.Throws<InvalidOperationException>(() => registrations.Insert(0, new DerivedTestToolProxy("other")));
-            Assert.Throws<InvalidOperationException>(() => registrations[0] = new DerivedTestToolProxy("other"));
-            Assert.Throws<InvalidOperationException>(() => registrations.Remove(registrations[0]));
-            Assert.Throws<InvalidOperationException>(() => registrations.RemoveAt(0));
-            Assert.Throws<InvalidOperationException>(() => registrations.Clear());
-            Assert.AreEqual(1, registrations.Count);
+            Assert.Throws<InvalidOperationException>(() => options.AddProxy(new DerivedTestToolProxy("other")));
 
             ModelReaderWriterOptions modelOptions = CreateModelReaderWriterOptions(options);
             Assert.That(Read(SpecialToolJson, modelOptions), Is.InstanceOf<DerivedTestTool>());
@@ -94,37 +74,19 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         [Test]
-        public void ClientOptions_PersistableModelProxiesFirstAccessedAfterCreatingAPipelineAreReadOnly()
-        {
-            var options = new ClientPipelineOptions
-            {
-                Transport = new MockPipelineTransport("transport", 200)
-            };
-
-            ClientPipeline.Create(options);
-
-            Assert.IsTrue(options.PersistableModelProxies.IsReadOnly);
-            Assert.That(options.PersistableModelProxies, Is.Empty);
-            Assert.Throws<InvalidOperationException>(
-                () => options.PersistableModelProxies.Add(new DerivedTestToolProxy("other")));
-        }
-
-        [Test]
         public void ClientOptionsClone_OfFrozenOptionsAcceptsNewProxies()
         {
             var options = new ClientPipelineOptions();
-            var special = new DerivedTestToolProxy("special");
-            options.PersistableModelProxies.Add(special);
+            options.AddProxy(new DerivedTestToolProxy("special"));
             options.Freeze();
 
             ClientPipelineOptions clone = options.Clone();
-            Assert.IsFalse(clone.PersistableModelProxies.IsReadOnly);
-            Assert.That(clone.PersistableModelProxies, Is.EqualTo(new PersistableModelProxy[] { special }));
-            clone.PersistableModelProxies.Add(new DerivedTestToolProxy("other"));
+            clone.AddProxy(new DerivedTestToolProxy("other"));
 
-            Assert.That(Read(OtherToolJson, CreateModelReaderWriterOptions(clone)), Is.InstanceOf<DerivedTestTool>());
+            ModelReaderWriterOptions cloneOptions = CreateModelReaderWriterOptions(clone);
+            Assert.That(Read(SpecialToolJson, cloneOptions), Is.InstanceOf<DerivedTestTool>());
+            Assert.That(Read(OtherToolJson, cloneOptions), Is.InstanceOf<DerivedTestTool>());
             Assert.That(Read(OtherToolJson, CreateModelReaderWriterOptions(options)).GetType(), Is.EqualTo(typeof(TestTool)));
-            Assert.That(options.PersistableModelProxies, Is.EqualTo(new PersistableModelProxy[] { special }));
         }
     }
 }

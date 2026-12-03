@@ -16,7 +16,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new TrackingModel();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             var model = new SimpleModel();
             ModelReaderWriter.Write(model, options);
@@ -31,7 +31,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new TrackingModel();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
@@ -47,7 +47,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new TrackingModel();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             SimpleModel? result = JsonSerializer.Deserialize<SimpleModel>("{}", CreateSerializerOptions(options));
 
@@ -78,7 +78,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new TrackingModel();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
@@ -96,8 +96,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new ChainProxy(handleRead: true);
             var proxy2 = new ChainProxy(handleRead: false);
 
-            options.Proxies.Add(proxy1);
-            options.Proxies.Add(proxy2);
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
@@ -117,8 +117,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var proxy1 = new ChainProxy(handleRead: true);
             var proxy2 = new ChainProxy(handleRead: false);
 
-            options.Proxies.Add(proxy1);
-            options.Proxies.Add(proxy2);
+            options.AddProxy(proxy1);
+            options.AddProxy(proxy2);
 
             JsonSerializer.Deserialize<SimpleModel>("{}", CreateSerializerOptions(options));
 
@@ -134,7 +134,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new TrackingModel();
-            options.Proxies.Add(proxy);
+            options.AddProxy(proxy);
 
             List<SimpleModel>? models = ModelReaderWriter.Read<List<SimpleModel>>(BinaryData.FromString("[{},{},{}]"), options);
 

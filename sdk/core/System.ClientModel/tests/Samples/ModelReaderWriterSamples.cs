@@ -65,7 +65,7 @@ internal class ModelReaderWriterSamples
         InputModel model = new InputModel();
 
         ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
-        options.Proxies.Add(new InputModelProxy());
+        options.AddProxy(new InputModelProxy());
 
         BinaryData data = ModelReaderWriter.Write(model, options);
         #endregion
@@ -81,7 +81,7 @@ internal class ModelReaderWriterSamples
             }";
 
         ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
-        options.Proxies.Add(new OutputModelProxy());
+        options.AddProxy(new OutputModelProxy());
 
         OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(json), options);
         #endregion
@@ -98,10 +98,10 @@ internal class ModelReaderWriterSamples
         ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
 
         // Higher-priority proxy added first — consulted first in the chain
-        options.Proxies.Add(new OutputModelProxyOverride());
+        options.AddProxy(new OutputModelProxyOverride());
 
         // Base library adds a fallback proxy
-        options.Proxies.Add(new OutputModelProxy());
+        options.AddProxy(new OutputModelProxy());
 
         OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(json), options);
         #endregion
@@ -211,11 +211,11 @@ internal class ModelReaderWriterSamples
         }
     }
 
-    public void ClientOptions_PersistableModelProxies()
+    public void ClientOptions_AddProxy()
     {
-        #region Snippet:Readme_ClientOptions_PersistableModelProxies
+        #region Snippet:Readme_ClientOptions_AddProxy
         var clientOptions = new ClientPipelineOptions();
-        clientOptions.PersistableModelProxies.Add(new OutputModelProxy());
+        clientOptions.AddProxy(new OutputModelProxy());
         // Pass clientOptions to the generated client constructor.
         #endregion
     }
@@ -225,24 +225,8 @@ internal class ModelReaderWriterSamples
         BaseModel model = new DerivedModel();
         #region Snippet:Readme_Proxy_Explicit_Context
         var options = new ModelReaderWriterOptions("J");
-        options.Proxies.Add(new DerivedModelProxy());
+        options.AddProxy(new DerivedModelProxy());
         BinaryData data = ModelReaderWriter.Write(model, options, MyProjectContext.Default);
-        #endregion
-    }
-
-    public void Conditional_Proxy_CopyForRequestBody()
-    {
-        var clientOptions = new ClientPipelineOptions();
-        clientOptions.PersistableModelProxies.Add(new DerivedModelProxy());
-        BaseModel model = new DerivedModel();
-
-        #region Snippet:Readme_Options_Copy_For_Body
-        var options = new ModelReaderWriterOptions("J");
-        foreach (PersistableModelProxy proxy in clientOptions.PersistableModelProxies)
-        {
-            options.Proxies.Add(proxy);
-        }
-        using BinaryContent content = BinaryContent.Create(model, options);
         #endregion
     }
 
