@@ -1,6 +1,6 @@
-# Azure.ResourceManager.Windows365.ServiceConnector management client library for .NET
+# Microsoft Azure Windows 365 Service Connector management client library for .NET
 
-This library supports managing Microsoft Azure resources.
+This library supports managing Microsoft Azure Windows 365 Service Connector resources.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 
