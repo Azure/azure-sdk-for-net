@@ -43,7 +43,6 @@ namespace Azure.ResourceManager.NetApp
 
         internal NetAppActiveDirectoryConfigResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            // Generated field references removed.
             ValidateResourceId(id);
         }
 

@@ -14,7 +14,6 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> Volume properties. </summary>
     internal partial class VolumeProperties : IJsonModel<VolumeProperties>
     {
         /// <summary> Initializes a new instance of <see cref="VolumeProperties"/> for deserialization. </summary>
@@ -233,6 +232,11 @@ namespace Azure.ResourceManager.NetApp.Models
                 writer.WritePropertyName("smbContinuouslyAvailable"u8);
                 writer.WriteBooleanValue(IsSmbContinuouslyAvailable.Value);
             }
+            if (Optional.IsDefined(SmbOplocks))
+            {
+                writer.WritePropertyName("smbOplocks"u8);
+                writer.WriteStringValue(SmbOplocks.Value.ToString());
+            }
             if (Optional.IsDefined(ThroughputMibps, _throughputMibpsIsDefined))
             {
                 if (ThroughputMibps != null)
@@ -264,6 +268,11 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 writer.WritePropertyName("ldapEnabled"u8);
                 writer.WriteBooleanValue(IsLdapEnabled.Value);
+            }
+            if (Optional.IsDefined(LdapServerType))
+            {
+                writer.WritePropertyName("ldapServerType"u8);
+                writer.WriteStringValue(LdapServerType.Value.ToString());
             }
             if (Optional.IsDefined(IsCoolAccessEnabled))
             {
@@ -394,11 +403,6 @@ namespace Azure.ResourceManager.NetApp.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(EnableSubvolumes))
-            {
-                writer.WritePropertyName("enableSubvolumes"u8);
-                writer.WriteStringValue(EnableSubvolumes.Value.ToString());
-            }
             if (options.Format != "W" && Optional.IsDefined(ProvisionedAvailabilityZone, _provisionedAvailabilityZoneIsDefined))
             {
                 if (ProvisionedAvailabilityZone != null)
@@ -437,6 +441,11 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 writer.WritePropertyName("breakthroughMode"u8);
                 writer.WriteStringValue(BreakthroughMode.Value.ToString());
+            }
+            if (Optional.IsDefined(EnableSubvolumes))
+            {
+                writer.WritePropertyName("enableSubvolumes"u8);
+                WriteEnableSubvolumes(writer, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -509,12 +518,14 @@ namespace Azure.ResourceManager.NetApp.Models
             SmbAccessBasedEnumeration? smbAccessBasedEnumeration = default;
             SmbNonBrowsable? smbNonBrowsable = default;
             bool? isSmbContinuouslyAvailable = default;
+            SmbOplocks? smbOplocks = default;
             bool throughputMibpsIsDefined = false;
             float? throughputMibps = default;
             float? actualThroughputMibps = default;
             NetAppEncryptionKeySource? encryptionKeySource = default;
             ResourceIdentifier keyVaultPrivateEndpointResourceId = default;
             bool? isLdapEnabled = default;
+            NetAppLdapServerType? ldapServerType = default;
             bool? isCoolAccessEnabled = default;
             int? coolnessPeriod = default;
             CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy = default;
@@ -537,7 +548,6 @@ namespace Azure.ResourceManager.NetApp.Models
             string volumeSpecName = default;
             bool? isEncrypted = default;
             IList<NetAppVolumePlacementRule> placementRules = default;
-            EnableNetAppSubvolume? enableSubvolumes = default;
             bool provisionedAvailabilityZoneIsDefined = false;
             string provisionedAvailabilityZone = default;
             bool? isLargeVolume = default;
@@ -545,6 +555,7 @@ namespace Azure.ResourceManager.NetApp.Models
             bool inheritedSizeInBytesIsDefined = false;
             long? inheritedSizeInBytes = default;
             BreakthroughMode? breakthroughMode = default;
+            SubvolumeEnablement? enableSubvolumes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -787,6 +798,15 @@ namespace Azure.ResourceManager.NetApp.Models
                     isSmbContinuouslyAvailable = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("smbOplocks"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    smbOplocks = new SmbOplocks(prop.Value.GetString());
+                    continue;
+                }
                 if (prop.NameEquals("throughputMibps"u8))
                 {
                     throughputMibpsIsDefined = true;
@@ -832,6 +852,15 @@ namespace Azure.ResourceManager.NetApp.Models
                         continue;
                     }
                     isLdapEnabled = prop.Value.GetBoolean();
+                    continue;
+                }
+                if (prop.NameEquals("ldapServerType"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    ldapServerType = new NetAppLdapServerType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("coolAccess"u8))
@@ -1023,15 +1052,6 @@ namespace Azure.ResourceManager.NetApp.Models
                     placementRules = array;
                     continue;
                 }
-                if (prop.NameEquals("enableSubvolumes"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    enableSubvolumes = new EnableNetAppSubvolume(prop.Value.GetString());
-                    continue;
-                }
                 if (prop.NameEquals("provisionedAvailabilityZone"u8))
                 {
                     provisionedAvailabilityZoneIsDefined = true;
@@ -1081,6 +1101,11 @@ namespace Azure.ResourceManager.NetApp.Models
                     breakthroughMode = new BreakthroughMode(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("enableSubvolumes"u8))
+                {
+                    ReadEnableSubvolumes(prop, ref enableSubvolumes);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -1115,11 +1140,13 @@ namespace Azure.ResourceManager.NetApp.Models
                 smbAccessBasedEnumeration,
                 smbNonBrowsable,
                 isSmbContinuouslyAvailable,
+                smbOplocks,
                 throughputMibps,
                 actualThroughputMibps,
                 encryptionKeySource,
                 keyVaultPrivateEndpointResourceId,
                 isLdapEnabled,
+                ldapServerType,
                 isCoolAccessEnabled,
                 coolnessPeriod,
                 coolAccessRetrievalPolicy,
@@ -1140,12 +1167,12 @@ namespace Azure.ResourceManager.NetApp.Models
                 volumeSpecName,
                 isEncrypted,
                 placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>(),
-                enableSubvolumes,
                 provisionedAvailabilityZone,
                 isLargeVolume,
                 originatingResourceId,
                 inheritedSizeInBytes,
                 breakthroughMode,
+                enableSubvolumes,
                 additionalBinaryDataProperties)
             {
                 _smbAccessBasedEnumerationIsDefined = smbAccessBasedEnumerationIsDefined,

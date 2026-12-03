@@ -71,7 +71,9 @@ namespace Azure.Core.Amqp.Tests
             byte[] bytes = { (byte)'a', (byte)'b' };
             var message = CreateMessage(AmqpUtf8String.FromBytes(bytes));
             bytes[0] = 0xFF;
-            Assert.Throws<DecoderFallbackException>(() => message.ToBytes());
+            var exception = Assert.Throws<InvalidOperationException>(() => message.ToBytes());
+            StringAssert.Contains(nameof(AmqpUtf8String), exception.Message);
+            Assert.IsInstanceOf<DecoderFallbackException>(exception.InnerException);
         }
 
         [Test]

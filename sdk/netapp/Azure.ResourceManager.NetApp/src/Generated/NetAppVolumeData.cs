@@ -452,6 +452,23 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
+        /// <summary> Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol volume. </summary>
+        public SmbOplocks? SmbOplocks
+        {
+            get
+            {
+                return Properties is null ? default : Properties.SmbOplocks;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new VolumeProperties();
+                }
+                Properties.SmbOplocks = value;
+            }
+        }
+
         /// <summary> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </summary>
         public float? ThroughputMibps
         {
@@ -815,26 +832,6 @@ namespace Azure.ResourceManager.NetApp
                     Properties = new VolumeProperties();
                 }
                 return Properties.PlacementRules;
-            }
-        }
-
-        /// <summary>
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </summary>
-        public EnableNetAppSubvolume? EnableSubvolumes
-        {
-            get
-            {
-                return Properties is null ? default : Properties.EnableSubvolumes;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new VolumeProperties();
-                }
-                Properties.EnableSubvolumes = value;
             }
         }
 

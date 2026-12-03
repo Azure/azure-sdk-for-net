@@ -13,9 +13,18 @@ namespace Azure.Core.Amqp
     /// Represents borrowed UTF-8 bytes that are encoded as an AMQP string.
     /// </summary>
     /// <remarks>
-    /// The bytes are not copied. Keep them valid and unchanged until the operation
-    /// using the value completes. When adding the value to a message batch, keep
-    /// the bytes valid and unchanged until the batch is disposed.
+    /// The bytes are not copied. When using <see cref="AmqpAnnotatedMessage.ToBytes"/>,
+    /// keep them valid and unchanged through every serialization that uses this
+    /// value. For sends, completion includes retries; when adding the value to a
+    /// message batch, keep the bytes valid and unchanged until the batch is disposed.
+    /// <para>
+    /// Serialization throws <see cref="InvalidOperationException"/> if the borrowed
+    /// bytes have become invalid UTF-8 since creation.
+    /// </para>
+    /// <para>
+    /// Each client library must explicitly adopt this type and document its memory
+    /// lifetime for sends, retries, buffering, and batches.
+    /// </para>
     /// </remarks>
     public class AmqpUtf8String
     {
@@ -29,12 +38,27 @@ namespace Azure.Core.Amqp
         /// <summary>Gets the borrowed UTF-8 bytes.</summary>
         public ReadOnlyMemory<byte> Bytes { get; }
 
+        /// <summary>Returns the string represented by the borrowed UTF-8 bytes.</summary>
+        /// <returns>The decoded string, with replacement characters for invalid UTF-8.</returns>
+        public override unsafe string ToString()
+        {
+            if (Bytes.IsEmpty)
+            {
+                return string.Empty;
+            }
+
+            fixed (byte* buffer = Bytes.Span)
+            {
+                return Encoding.UTF8.GetString(buffer, Bytes.Length);
+            }
+        }
+
         /// <summary>
         /// Creates an AMQP string from UTF-8 bytes without copying or decoding them
         /// into a managed string.
         /// </summary>
         /// <param name="bytes">The UTF-8 bytes to borrow.</param>
-        /// <returns>A validated descriptor containing the borrowed UTF-8 bytes.</returns>
+        /// <returns>A validated AMQP string value containing the borrowed UTF-8 bytes.</returns>
         /// <exception cref="ArgumentException">The bytes are not valid UTF-8.</exception>
         public static AmqpUtf8String FromBytes(ReadOnlyMemory<byte> bytes)
         {
@@ -73,7 +97,17 @@ namespace Azure.Core.Amqp
 
             public void Encode(ByteBuffer buffer)
             {
-                ValidateUtf8(Bytes);
+                try
+                {
+                    ValidateUtf8(Bytes);
+                }
+                catch (DecoderFallbackException exception)
+                {
+                    throw new InvalidOperationException(
+                        "The borrowed UTF-8 bytes in AmqpUtf8String have changed since creation and are no longer valid UTF-8.",
+                        exception);
+                }
+
                 AmqpBitConverter.WriteUByte(buffer, Bytes.Length <= byte.MaxValue ? (byte)0xA1 : (byte)0xB1);
                 if (Bytes.Length <= byte.MaxValue)
                 {
