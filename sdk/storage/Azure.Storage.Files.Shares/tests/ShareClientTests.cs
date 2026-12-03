@@ -798,6 +798,7 @@ namespace Azure.Storage.Files.Shares.Tests
         }
 
         [RecordedTest]
+        [PlaybackOnly("Recorded using preprod account")]
         [TestCase(true)]
         [TestCase(false)]
         public async Task CreateAsync_ScaleMode(bool scale)
