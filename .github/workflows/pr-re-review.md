@@ -137,9 +137,107 @@ jobs:
   agent:
     needs: [size_gate]
     if: needs.size_gate.outputs.within_cap == 'true'
+  assess_publication:
+    needs: [agent, safe_outputs]
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result != 'skipped' && needs.safe_outputs.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      published: ${{ steps.verdict.outputs.published }}
+    steps:
+      - name: Select current publication evidence
+        id: evidence
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PUBLICATION_STATUS: ${{ needs.safe_outputs.outputs.process_safe_outputs_status }}
+        with:
+          script: |
+            const status = process.env.PUBLICATION_STATUS;
+            if (status === 'success') {
+              core.setOutput('complete', 'true');
+              return;
+            }
+            if (!['completed_with_skips', 'completed_with_warnings'].includes(status)) return;
+            const { owner, repo } = context.repo;
+            const run_id = Number(process.env.GITHUB_RUN_ID);
+            const attempt_number = Number(process.env.GITHUB_RUN_ATTEMPT);
+            if (!Number.isInteger(attempt_number) || attempt_number < 1) return;
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id, attempt_number, per_page: 100 });
+            if (!['agent', 'safe_outputs'].every(name => jobs.some(job => job.name === name && job.run_attempt === attempt_number && job.conclusion === 'success'))) return;
+            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, { owner, repo, run_id, per_page: 100 });
+            // Reject prior-attempt or ambiguous artifacts, including equal-second timestamps.
+            function currentArtifact(jobName, artifactName) {
+              const job = jobs.find(job => job.name === jobName && job.run_attempt === attempt_number);
+              const started = Date.parse(job.started_at);
+              const completed = Date.parse(job.completed_at);
+              if (!Number.isFinite(started) || !Number.isFinite(completed)) return null;
+              const matches = artifacts.filter(a => a.name === artifactName && !a.expired && Date.parse(a.created_at) > started && Date.parse(a.created_at) <= completed);
+              return matches.length === 1 ? matches[0].id : null;
+            }
+            const publication = currentArtifact('safe_outputs', 'safe-outputs-items');
+            const agent = currentArtifact('agent', 'agent-output-fallback');
+            if (publication && agent) {
+              core.setOutput('artifact_id', String(publication));
+              core.setOutput('agent_artifact_id', String(agent));
+            }
+      - name: Download publication evidence
+        if: steps.evidence.outputs.artifact_id != ''
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ steps.evidence.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/publication-evidence
+      - name: Download current agent output
+        if: steps.evidence.outputs.agent_artifact_id != ''
+        id: agent_download
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ steps.evidence.outputs.agent_artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/publication-agent
+      - name: Assess publication evidence
+        id: verdict
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          COMPLETE: ${{ steps.evidence.outputs.complete }}
+          DOWNLOADED: ${{ steps.download.outcome == 'success' && steps.agent_download.outcome == 'success' }}
+        with:
+          script: |
+            if (process.env.COMPLETE === 'true') {
+              core.setOutput('published', 'true');
+              return;
+            }
+            if (process.env.DOWNLOADED !== 'true') return;
+            try {
+              const fs = require('fs');
+              const path = require('path');
+              const content = fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'publication-evidence', 'safe-output-items.jsonl'), 'utf8');
+              const items = content.split(/\r?\n/).filter(line => line.trim()).map(line => JSON.parse(line));
+              const output = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'publication-agent', 'agent_output.json'), 'utf8'));
+              if (!Array.isArray(output.items) || !Array.isArray(output.errors) || output.errors.length !== 0 || output.items.some(item => !item || typeof item.type !== 'string')) return;
+              const reviews = items.filter(item => item.type === 'submit_pull_request_review');
+              const review = reviews[0];
+              const expectedRepo = `${context.repo.owner}/${context.repo.repo}`;
+              // Thread-resolution skips are tolerated, but not a missing inline finding or reply.
+              const keys = (entries, type, field) => entries.filter(item => item.type === type).map(field).sort();
+              const same = (left, right) => left.every(value => value && typeof value === 'string') && JSON.stringify(left) === JSON.stringify(right);
+              const expectedComments = keys(output.items, 'create_pull_request_review_comment', item => item.path);
+              const actualComments = keys(items, 'create_pull_request_review_comment', item => item.metadata?.path);
+              const expectedReplies = keys(output.items, 'reply_to_pull_request_review_comment', item => String(item.comment_id || ''));
+              const actualReplies = keys(items, 'reply_to_pull_request_review_comment', item => String(item.id || ''));
+              if (reviews.length === 1 && output.items.filter(item => item.type === 'submit_pull_request_review').length === 1 && same(expectedComments, actualComments) && same(expectedReplies, actualReplies) && review.provider === 'github' && review.repo === expectedRepo && review.number === context.payload.pull_request?.number && Number.isSafeInteger(review.id) && review.id > 0 && review.metadata?.review_id === review.id && review.metadata?.review_state === 'COMMENTED') {
+                core.setOutput('published', 'true');
+              }
+            } catch (error) {
+              core.warning(`Unable to verify review publication: ${error.message}`);
+            }
   notify_manual_review:
-    needs: [size_gate, agent, validate_agent_output, safe_outputs]
-    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && (needs.size_gate.outputs.within_cap == 'false' || (needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')))) }}
+    needs: [size_gate, agent, validate_agent_output, safe_outputs, assess_publication]
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && (needs.size_gate.outputs.within_cap == 'false' || (needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true')))) }}
     runs-on: ubuntu-latest
     concurrency:
       group: pr-re-review-notification-${{ github.event.pull_request.number }}
@@ -160,7 +258,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           REVIEW_OVERSIZED: ${{ needs.size_gate.outputs.within_cap == 'false' }}
-          REVIEW_BLOCKED: ${{ needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success'))) }}
+          REVIEW_BLOCKED: ${{ needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true'))) }}
           REVIEW_OUTPUT_TYPES: ${{ needs.agent.outputs.output_types }}
           REVIEW_CHARACTERS: ${{ needs.size_gate.outputs.characters }}
           REVIEW_LIMIT: ${{ needs.size_gate.outputs.max_characters }}
@@ -224,7 +322,7 @@ jobs:
               await github.rest.issues.createComment({ owner, repo, issue_number: pull_number, body });
             }
       - name: Fail incomplete publication
-        if: ${{ always() && needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status != 'success')) }}
+        if: ${{ always() && needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true')) }}
         run: |
           echo '::error::The automated re-review did not finish publishing its results; manual review is needed.'
           exit 1
@@ -234,8 +332,8 @@ jobs:
           echo '::error::The automated re-review was skipped because the read set exceeds the size limit; manual review is needed.'
           exit 1
   update_manual_review:
-    needs: [agent, detection, validate_agent_output, safe_outputs, unresolve_review_thread]
-    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result == 'success' && needs.detection.outputs.detection_conclusion == 'success' && needs.validate_agent_output.result == 'success' && needs.safe_outputs.result == 'success' && needs.safe_outputs.outputs.process_safe_outputs_status == 'success' && needs.unresolve_review_thread.result == 'skipped' && !contains(needs.agent.outputs.output_types, 'unresolve_review_thread') }}
+    needs: [agent, detection, validate_agent_output, safe_outputs, assess_publication, unresolve_review_thread]
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result == 'success' && needs.detection.outputs.detection_conclusion == 'success' && needs.validate_agent_output.result == 'success' && needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published == 'true' && needs.unresolve_review_thread.result == 'skipped' && !contains(needs.agent.outputs.output_types, 'unresolve_review_thread') }}
     runs-on: ubuntu-latest
     concurrency:
       group: pr-re-review-notification-${{ github.event.pull_request.number }}

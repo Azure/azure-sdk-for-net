@@ -67,6 +67,35 @@ vm.createContext(sandbox);
         return $parsed
     }
 
+    function Invoke-PublicationAssessment {
+        param([hashtable]$Options = @{})
+        $job = Get-NotificationJob 'assess_publication'
+        $scripts = [regex]::Matches($job, '(?m)^ {10}script: \|\r?\n((?: {12}.*\r?\n|\r?\n)+)')
+        if ($scripts.Count -ne 2) { throw 'Expected two publication assessment scripts.' }
+        $extract = { param($match) (($match.Groups[1].Value -split '\r?\n' | ForEach-Object { if ($_.StartsWith('            ')) { $_.Substring(12) } else { $_ } }) -join "`n").TrimEnd() }
+        $inputJson = ConvertTo-Json -Depth 30 -Compress -InputObject @{ select = (& $extract $scripts[0]); verdict = (& $extract $scripts[1]); options = $Options }
+        $runner = @'
+const fs = require('fs'), vm = require('vm');
+const { select, verdict, options } = JSON.parse(fs.readFileSync(0, 'utf8'));
+const receipt = { type: 'submit_pull_request_review', provider: 'github', repo: 'Azure/azure-sdk-for-net', number: 42, id: 123, metadata: { review_id: 123, review_state: 'COMMENTED' } };
+const jobs = options.jobs ?? [{ name: 'agent', run_attempt: 2, conclusion: 'success', started_at: '2026-01-01T23:59:00Z', completed_at: '2026-01-01T23:59:30Z' }, { name: 'safe_outputs', run_attempt: 2, conclusion: 'success', started_at: '2026-01-02T00:00:00Z', completed_at: '2026-01-02T00:01:00Z' }];
+const artifacts = options.artifacts ?? [{ name: 'agent-output-fallback', id: 34, expired: false, created_at: '2026-01-01T23:59:20Z' }, { name: 'safe-outputs-items', id: 33, expired: false, created_at: '2026-01-02T00:00:10Z' }];
+const outputs = {}, env = { PUBLICATION_STATUS: options.status ?? 'completed_with_skips', GITHUB_RUN_ID: '123', GITHUB_RUN_ATTEMPT: '2', RUNNER_TEMP: '/tmp' };
+const sandbox = { process: { env }, context: { repo: { owner: 'Azure', repo: 'azure-sdk-for-net' }, payload: { pull_request: { number: 42 } } }, core: { setOutput: (k,v) => { outputs[k] = v; }, warning: () => {} }, require: name => name === 'fs' ? { readFileSync: path => { if (options.readFails) throw new Error('missing'); return path.endsWith('agent_output.json') ? JSON.stringify(options.agentOutput ?? { items: [{ type: 'submit_pull_request_review' }], errors: [] }) : (options.content ?? JSON.stringify(receipt)); } } : require(name), github: { rest: { actions: { listJobsForWorkflowRunAttempt: () => {}, listWorkflowRunArtifacts: () => {} } }, paginate: async endpoint => endpoint === sandbox.github.rest.actions.listJobsForWorkflowRunAttempt ? jobs : artifacts } };
+vm.createContext(sandbox);
+(async () => {
+  await vm.runInContext(`(async () => {\n${select}\n})()`, sandbox);
+  env.COMPLETE = outputs.complete ?? '';
+  env.DOWNLOADED = String(!!outputs.artifact_id && !!outputs.agent_artifact_id && !options.downloadFails);
+  await vm.runInContext(`(async () => {\n${verdict}\n})()`, sandbox);
+  process.stdout.write(JSON.stringify(outputs));
+})().catch(error => { console.error(error); process.exitCode = 1; });
+'@
+        $result = $inputJson | & node -e $runner
+        if ($LASTEXITCODE -ne 0) { throw 'Publication assessment failed.' }
+        return ConvertFrom-Json -InputObject $result -AsHashtable
+    }
+
     function New-TestPullRequest {
         param([string]$State = 'open', [bool]$Draft = $false, [string]$HeadSha = $script:Head, [string]$BaseSha = $script:Base)
         return @{ state = $State; draft = $Draft; head = @{ sha = $HeadSha }; base = @{ sha = $BaseSha } }
@@ -79,6 +108,16 @@ vm.createContext(sandbox);
 }
 
 Describe 'PR re-review manual-review notifications' {
+    It 'uses publication evidence rather than treating a published review with skipped thread resolutions as incomplete' {
+        $assessment = Get-NotificationJob 'assess_publication'
+        $assessment | Should -Match 'completed_with_skips'
+        $assessment | Should -Match 'submit_pull_request_review'
+        $notify = Get-NotificationJob 'notify_manual_review'
+        $notify | Should -Match 'needs\.assess_publication\.outputs\.published'
+        $update = Get-NotificationJob 'update_manual_review'
+        $update | Should -Match 'needs\.assess_publication\.outputs\.published'
+    }
+
     It 'notifies for <Type> without publishing a review' -ForEach @(
         @{ Type = 'report_incomplete' }
         @{ Type = 'missing_tool' }
@@ -186,15 +225,84 @@ Describe 'PR re-review manual-review notifications' {
         $result.comments.Count | Should -Be 1
     }
 
-    It 'notifies for a successful publication job with skipped outputs' {
+    It 'notifies when a successful publication job lacks proof of a review' {
         foreach ($text in @($script:Source, $script:Lock)) {
             $job = Get-NotificationJob 'notify_manual_review' $text
-            $job | Should -Match "needs\.safe_outputs\.result == 'success' &&\s+needs\.safe_outputs\.outputs\.process_safe_outputs_status != 'success'"
-            $job | Should -Match "REVIEW_BLOCKED:[^\r\n]*(?:\r?\n\s*)?.*process_safe_outputs_status"
+            $job | Should -Match "needs\.safe_outputs\.result == 'success' &&\s+needs\.assess_publication\.outputs\.published != 'true'"
+            $job | Should -Match "REVIEW_BLOCKED:[^\r\n]*assess_publication\.outputs\.published"
         }
         $result = Invoke-NotificationScript @{ reviewBlocked = $true; outputTypes = 'submit_pull_request_review' }
         $result.comments.Count | Should -Be 1
         $result.comments[0].body | Should -Match 'did not finish publishing'
+    }
+
+    It 'accepts a published review with <Status>' -ForEach @(
+        @{ Status = 'completed_with_skips' }
+        @{ Status = 'completed_with_warnings' }
+    ) {
+        (Invoke-PublicationAssessment @{ status = $Status }).published | Should -Be 'true'
+    }
+
+    It 'preserves normal successful publication' {
+        (Invoke-PublicationAssessment @{ status = 'success'; artifacts = @() }).published | Should -Be 'true'
+    }
+
+    It 'rejects incomplete or unrecognized publication statuses' -ForEach @(
+        @{ Status = 'partial_success' }
+        @{ Status = 'failure' }
+        @{ Status = 'deferred' }
+        @{ Status = 'cancelled' }
+        @{ Status = '' }
+    ) {
+        (Invoke-PublicationAssessment @{ status = $Status }).published | Should -BeNullOrEmpty
+    }
+
+    It 'rejects missing, invalid, ambiguous, or wrong-target publication receipts' -ForEach @(
+        @{ Content = '' }
+        @{ Content = '{invalid' }
+        @{ Content = '{"type":"resolve_pull_request_review_thread"}' }
+        @{ Content = '{"type":"submit_pull_request_review","repo":"other/repo","number":42,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"COMMENTED"}}' }
+        @{ Content = '{"type":"submit_pull_request_review","repo":"Azure/azure-sdk-for-net","number":43,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"COMMENTED"}}' }
+        @{ Content = '{"type":"submit_pull_request_review","repo":"Azure/azure-sdk-for-net","number":42,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"PENDING"}}' }
+    ) {
+        (Invoke-PublicationAssessment @{ content = $Content }).published | Should -BeNullOrEmpty
+    }
+
+    It 'does not accept a published review with a missing inline finding or reply' {
+        foreach ($item in @(
+            @{ type = 'create_pull_request_review_comment'; path = 'CHANGELOG.md' }
+            @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1234 }
+        )) {
+            $output = @{ items = @(@{ type = 'submit_pull_request_review' }, $item); errors = @() }
+            (Invoke-PublicationAssessment @{ agentOutput = $output }).published | Should -BeNullOrEmpty
+        }
+    }
+
+    It 'accepts published findings and replies alongside skipped thread resolutions' {
+        $output = @{ items = @(
+            @{ type = 'submit_pull_request_review' }
+            @{ type = 'create_pull_request_review_comment'; path = 'CHANGELOG.md' }
+            @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1234 }
+            @{ type = 'resolve_pull_request_review_thread' }
+        ); errors = @() }
+        $content = @(
+            '{"type":"submit_pull_request_review","provider":"github","repo":"Azure/azure-sdk-for-net","number":42,"id":123,"metadata":{"review_id":123,"review_state":"COMMENTED"}}'
+            '{"type":"create_pull_request_review_comment","metadata":{"path":"CHANGELOG.md"}}'
+            '{"type":"reply_to_pull_request_review_comment","id":1234}'
+        ) -join "`n"
+        (Invoke-PublicationAssessment @{ agentOutput = $output; content = $content }).published | Should -Be 'true'
+    }
+
+    It 'rejects stale, ambiguous, unavailable, or incomplete attempt evidence' {
+        $artifact = @{ name = 'safe-outputs-items'; id = 33; expired = $false; created_at = '2026-01-02T00:00:10Z' }
+        foreach ($options in @(
+            @{ jobs = @() }
+            @{ artifacts = @() }
+            @{ artifacts = @(@{ name = 'safe-outputs-items'; id = 1; expired = $false; created_at = '2026-01-01T00:00:00Z' }) }
+            @{ artifacts = @($artifact, $artifact) }
+            @{ downloadFails = $true }
+            @{ readFails = $true }
+        )) { (Invoke-PublicationAssessment $options).published | Should -BeNullOrEmpty }
     }
 
     It 'notifies when publication is skipped after output validation' {
@@ -305,7 +413,7 @@ Describe 'PR re-review manual-review notifications' {
             $update | Should -Not -Match "needs\.unresolve_review_thread\.result == 'success'"
             $update | Should -Match "needs\.detection\.outputs\.detection_conclusion == 'success'"
             $update | Should -Match "needs\.safe_outputs\.result == 'success'"
-            $update | Should -Match "needs\.safe_outputs\.outputs\.process_safe_outputs_status == 'success'"
+            $update | Should -Match "needs\.assess_publication\.outputs\.published == 'true'"
         }
         (Get-NotificationScript 'notify_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'notify_manual_review' $script:Source)
         (Get-NotificationScript 'update_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'update_manual_review' $script:Source)
