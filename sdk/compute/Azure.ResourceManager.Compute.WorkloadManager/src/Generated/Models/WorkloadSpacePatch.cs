@@ -24,13 +24,18 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="WorkloadSpacePatch"/>. </summary>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WorkloadSpacePatch(IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WorkloadSpacePatch(SystemAssignedServiceIdentity identity, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            Identity = identity;
             Tags = tags;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> The managed service identities assigned to this resource. </summary>
+        public SystemAssignedServiceIdentity Identity { get; set; }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
