@@ -159,9 +159,16 @@ namespace Azure.ResourceManager.Monitor.Mocking
 
         /// <summary> Gets an object representing a <see cref="ServiceDiagnosticSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ServiceDiagnosticSettingResource"/> object. </returns>
         public virtual ServiceDiagnosticSettingResource GetServiceDiagnosticSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ServiceDiagnosticSettingResource.ResourceType && !string.Equals(id.Name, "service", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "service"), nameof(id));
+            }
             return new ServiceDiagnosticSettingResource(Client, id);
         }
 
@@ -223,9 +230,16 @@ namespace Azure.ResourceManager.Monitor.Mocking
 
         /// <summary> Gets an object representing a <see cref="VmInsightsOnboardingStatusResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="VmInsightsOnboardingStatusResource"/> object. </returns>
         public virtual VmInsightsOnboardingStatusResource GetVmInsightsOnboardingStatusResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == VmInsightsOnboardingStatusResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new VmInsightsOnboardingStatusResource(Client, id);
         }
 

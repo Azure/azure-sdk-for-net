@@ -28,8 +28,9 @@ the matching section and check against it. Fetch a page's Markdown source, not i
 `https://azure.github.io/azure-sdk/<lang>_<page>.html` is
 `https://raw.githubusercontent.com/Azure/azure-sdk/main/docs/<lang>/<page>.md`. Find a section by
 its heading `{#id}` or requirement `id="…"`, and cite it as the page link plus `#<id>`.
-When the guidelines and this file disagree, the published guidelines win unless this file names the
-requirement it supersedes. Report any other discrepancy so this file can be corrected.
+When the guidelines and a rule in this file or `naming-rules.md` disagree, the published guidelines
+win unless that rule names the requirement it supersedes. Report any other discrepancy so the rule
+can be corrected.
 
 <a name="guidelines-precedence" href="#guidelines-precedence">§</a> Precedence within the guidelines themselves: **more specific beats more general**. Where the
 .NET SDK guidelines explicitly address a point, they win over both the general Azure SDK
