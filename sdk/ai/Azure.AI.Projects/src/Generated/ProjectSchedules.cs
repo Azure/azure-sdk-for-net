@@ -242,7 +242,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new ProjectSchedulesGetAllCollectionResult(this, @type, enabled, options);
+                return new GetAllCollectionResult(this, @type, enabled, options);
             }
             catch (Exception e)
             {
@@ -270,7 +270,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new ProjectSchedulesGetAllAsyncCollectionResult(this, @type, enabled, options);
+                return new GetAllAsyncCollectionResult(this, @type, enabled, options);
             }
             catch (Exception e)
             {
@@ -286,7 +286,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<ProjectsSchedule> GetAll(ScheduleTaskType? @type = default, bool? enabled = default, CancellationToken cancellationToken = default)
         {
-            return new ProjectSchedulesGetAllCollectionResultOfT(this, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
+            return new GetAllCollectionResultOfT(this, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns schedules that match the supplied type and enabled filters. </summary>
@@ -296,7 +296,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<ProjectsSchedule> GetAllAsync(ScheduleTaskType? @type = default, bool? enabled = default, CancellationToken cancellationToken = default)
         {
-            return new ProjectSchedulesGetAllAsyncCollectionResultOfT(this, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
+            return new GetAllAsyncCollectionResultOfT(this, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -523,7 +523,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                return new ProjectSchedulesGetRunsCollectionResult(this, id, @type, enabled, options);
+                return new GetRunsCollectionResult(this, id, @type, enabled, options);
             }
             catch (Exception e)
             {
@@ -556,7 +556,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                return new ProjectSchedulesGetRunsAsyncCollectionResult(this, id, @type, enabled, options);
+                return new GetRunsAsyncCollectionResult(this, id, @type, enabled, options);
             }
             catch (Exception e)
             {
@@ -577,7 +577,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            return new ProjectSchedulesGetRunsCollectionResultOfT(this, id, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
+            return new GetRunsCollectionResultOfT(this, id, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns schedule runs that match the supplied filters. </summary>
@@ -592,7 +592,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            return new ProjectSchedulesGetRunsAsyncCollectionResultOfT(this, id, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
+            return new GetRunsAsyncCollectionResultOfT(this, id, @type?.ToString(), enabled, cancellationToken.ToRequestOptions());
         }
     }
 }

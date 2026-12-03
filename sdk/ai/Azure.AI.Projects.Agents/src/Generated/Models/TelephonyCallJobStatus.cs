@@ -88,7 +88,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallJobStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallJobStatus?(string value) => value == null ? null : new TelephonyCallJobStatus(value);
+        public static implicit operator TelephonyCallJobStatus?(string value) => value == null ? (TelephonyCallJobStatus?)null : new TelephonyCallJobStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

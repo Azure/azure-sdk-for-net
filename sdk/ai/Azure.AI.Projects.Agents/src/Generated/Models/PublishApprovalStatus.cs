@@ -63,7 +63,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="PublishApprovalStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PublishApprovalStatus?(string value) => value == null ? null : new PublishApprovalStatus(value);
+        public static implicit operator PublishApprovalStatus?(string value) => value == null ? (PublishApprovalStatus?)null : new PublishApprovalStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
