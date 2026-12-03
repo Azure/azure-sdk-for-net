@@ -44,21 +44,8 @@ internal class HttpMessageSanitizer
         return _redactedPlaceholder;
     }
 
-    public string SanitizeUrl(Uri uri)
-    {
-        var uriBuilder = new RequestUriBuilder();
-        uriBuilder.Reset(uri);
-        return SanitizeUrl(uriBuilder.ToString());
-    }
-
     public string SanitizeUrl(string url)
     {
-        int indexOfFragment = url.IndexOf('#');
-        if (indexOfFragment != -1)
-        {
-            url = url.Substring(0, indexOfFragment);
-        }
-
         if (_logFullQueries)
         {
             return url;

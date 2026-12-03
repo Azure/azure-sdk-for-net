@@ -152,21 +152,12 @@ namespace Azure.Core.Tests
             using var testListener = new TestEventListener();
             testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
 
-            var redirectUri = new UriBuilder("https://new.host/?api-version=2021&token=secret#access_token=redirect-secret")
-            {
-                UserName = "test-user",
-                Password = "test-password"
-            }.Uri;
-            var redirectResponse = new MockResponse(302).AddHeader("Location", redirectUri.ToString());
+            var redirectResponse = new MockResponse(302).AddHeader("Location", "https://new.host/?api-version=2021&token=secret");
             var otherClientSanitizer = new HttpMessageSanitizer(new[] { "api-version", "token", "sig" }, Array.Empty<string>());
             redirectResponse.Sanitizer = otherClientSanitizer;
             var mockTransport = new MockTransport(new MockResponse(200));
 
-            var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
-            {
-                UserName = "test-user",
-                Password = "test-password"
-            }.Uri;
+            var requestUri = new Uri("https://example.com/?api-version=2020&sig=secret");
             var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
             var pipeline = new HttpPipeline(
                 mockTransport,
@@ -185,8 +176,6 @@ namespace Azure.Core.Tests
 
             Assert.AreEqual(200, response.Status);
             Assert.AreEqual(1, mockTransport.Requests.Count);
-            Assert.AreEqual("test-user:test-password", mockTransport.Requests[0].Uri.ToUri().UserInfo);
-            Assert.AreEqual("#access_token=redirect-secret", mockTransport.Requests[0].Uri.ToUri().Fragment);
 
             var e = testListener.SingleEventById(20);
 
@@ -194,10 +183,6 @@ namespace Azure.Core.Tests
             Assert.AreEqual(requestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://example.com/?api-version=2020&sig=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
-            StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
-            StringAssert.DoesNotContain("request-secret", e.GetProperty<string>("from"));
-            StringAssert.DoesNotContain("password", e.GetProperty<string>("to"));
-            StringAssert.DoesNotContain("redirect-secret", e.GetProperty<string>("to"));
         }
 
         [Test]
@@ -207,20 +192,11 @@ namespace Azure.Core.Tests
             using var testListener = new TestEventListener();
             testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
 
-            var redirectUri = new UriBuilder("https://new.host/?api-version=2021&token=secret#access_token=redirect-secret")
-            {
-                UserName = "test-user",
-                Password = "test-password"
-            }.Uri;
             var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
             var otherClientSanitizer = new HttpMessageSanitizer(new[] { "api-version", "token", "sig" }, Array.Empty<string>());
             var mockTransport = new MockTransport(new MockResponse(200));
 
-            var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
-            {
-                UserName = "test-user",
-                Password = "test-password"
-            }.Uri;
+            var requestUri = new Uri("https://example.com/?api-version=2020&sig=secret");
             var pipeline = new HttpPipeline(
                 mockTransport,
                 new HttpPipelinePolicy[]
@@ -228,7 +204,7 @@ namespace Azure.Core.Tests
                     new RedirectPolicy(false, sanitizer),
                     new CachedResponsePolicy(51, () =>
                     {
-                        var cachedResponse = new MockResponse(300).AddHeader("Location", redirectUri.ToString());
+                        var cachedResponse = new MockResponse(300).AddHeader("Location", "https://new.host/?api-version=2021&token=secret");
                         cachedResponse.Sanitizer = otherClientSanitizer;
                         return cachedResponse;
                     })
@@ -250,10 +226,6 @@ namespace Azure.Core.Tests
             Assert.AreEqual(requestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("https://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
-            StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
-            StringAssert.DoesNotContain("redirect-secret", e.GetProperty<string>("from"));
-            StringAssert.DoesNotContain("password", e.GetProperty<string>("to"));
-            StringAssert.DoesNotContain("redirect-secret", e.GetProperty<string>("to"));
         }
 
         [Test]
@@ -263,22 +235,13 @@ namespace Azure.Core.Tests
             using var testListener = new TestEventListener();
             testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
 
-            var redirectUri = new UriBuilder("http://new.host/?api-version=2021&token=secret#access_token=redirect-secret")
-            {
-                UserName = "test-user",
-                Password = "test-password"
-            }.Uri;
             var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
             var otherClientSanitizer = new HttpMessageSanitizer(new[] { "api-version", "token", "sig" }, Array.Empty<string>());
-            var cachedResponse = new MockResponse(300).AddHeader("Location", redirectUri.ToString());
+            var cachedResponse = new MockResponse(300).AddHeader("Location", "http://new.host/?api-version=2021&token=secret");
             cachedResponse.Sanitizer = otherClientSanitizer;
             var mockTransport = new MockTransport(new MockResponse(200));
 
-            var requestUri = new UriBuilder("https://example.com/?api-version=2020&sig=secret#access_token=request-secret")
-            {
-                UserName = "test-user",
-                Password = "test-password"
-            }.Uri;
+            var requestUri = new Uri("https://example.com/?api-version=2020&sig=secret");
             var pipeline = new HttpPipeline(
                 mockTransport,
                 new HttpPipelinePolicy[]
@@ -303,10 +266,6 @@ namespace Azure.Core.Tests
             Assert.AreEqual(requestId, e.GetProperty<string>("requestId"));
             Assert.AreEqual("https://example.com/?api-version=2020&sig=REDACTED", e.GetProperty<string>("from"));
             Assert.AreEqual("http://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
-            StringAssert.DoesNotContain("password", e.GetProperty<string>("from"));
-            StringAssert.DoesNotContain("request-secret", e.GetProperty<string>("from"));
-            StringAssert.DoesNotContain("password", e.GetProperty<string>("to"));
-            StringAssert.DoesNotContain("redirect-secret", e.GetProperty<string>("to"));
         }
 
         [Test]
