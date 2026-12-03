@@ -1,6 +1,8 @@
-# Azure Monitor Health Models client library for .NET
+# Azure Monitor Health Models data-plane client library for .NET
 
-The Azure Monitor Cloud Health client library lets .NET applications query health models, inspect entity health, and submit health reports.
+The Azure Monitor Health Models data-plane client library lets .NET applications query health models, inspect entity health, and submit health reports.
+
+For control-plane operations, such as creating and managing health model resources, use the separate [`Azure.ResourceManager.CloudHealth`](https://www.nuget.org/packages/Azure.ResourceManager.CloudHealth/1.0.0) package.
 
 ## Getting started
 
