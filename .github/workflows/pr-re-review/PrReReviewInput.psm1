@@ -351,6 +351,19 @@ function Get-PrReReviewPages {
     return ,@(foreach ($page in $pages) { foreach ($item in $page) { $item } })
 }
 
+$script:ReviewRequestsQuery = @'
+query($owner: String!, $repo: String!, $number: Int!) {
+  repository(owner: $owner, name: $repo) {
+    pullRequest(number: $number) {
+      reviewRequests(first: 100) {
+        pageInfo { hasNextPage }
+        nodes { requestedReviewer { __typename ... on Bot { login } } }
+      }
+    }
+  }
+}
+'@
+
 function Get-PrReReviewReadyGate {
     param(
         [Parameter(Mandatory)][string]$Repository,
@@ -358,20 +371,24 @@ function Get-PrReReviewReadyGate {
         [Parameter(Mandatory)][string]$HeadSha
     )
 
+    $owner, $name = $Repository -split '/', 2
+    $requests = (ConvertFrom-Json (Invoke-PrReReviewGhApi @('graphql', '-f', "query=$script:ReviewRequestsQuery", '-F', "owner=$owner", '-F', "repo=$name", '-F', "number=$Number"))).data.repository.pullRequest.reviewRequests
+    if ($null -eq $requests) { throw "Pull request #$Number was not found in $Repository." }
+    if ($requests.pageInfo.hasNextPage) { throw "Pull request #$Number has more review requests than the gate reads." }
+    # A running Copilot review is a pending review request, which REST requested_reviewers omits. GitHub requests
+    # Copilot's automatic review within seconds of the event, before this gate runs.
+    if (@($requests.nodes | Where-Object { $_.requestedReviewer.__typename -ceq 'Bot' -and $_.requestedReviewer.login -ceq 'copilot-pull-request-reviewer' }).Count -gt 0) {
+        return [pscustomobject]@{ Review = $false; Reason = "Copilot is reviewing #$Number, so a re-review now would race it." }
+    }
     $reviews = Get-PrReReviewPages "repos/$Repository/pulls/$Number/reviews?per_page=100"
     $copilot = @($reviews | Where-Object { $_.user.login -ceq 'copilot-pull-request-reviewer[bot]' })
-    # Copilot reviews a pull request automatically only once, so it reviews a draft marked ready unless it already
-    # reviewed it; a re-review now would race that first pass.
-    if ($copilot.Count -eq 0) {
-        return [pscustomobject]@{ Review = $false; Reason = "Copilot has not reviewed #$Number, so its automatic review takes the first pass now that the pull request is ready." }
-    }
     # Anyone can copy the marker into a review, but only this repository's workflows publish as github-actions[bot].
     # Re-reviews published with GH_AW_GITHUB_TOKEN would go unrecognized, costing a redundant re-review, not a skipped one.
     $reReviews = @($reviews | Where-Object { $_.user.login -ceq 'github-actions[bot]' -and $_.body -cmatch '<!-- gh-aw-agentic-workflow:[^\n]*\bworkflow_id: pr-re-review(?=[,\s])' })
     if (@($copilot + $reReviews | Where-Object { $_.commit_id -ceq $HeadSha }).Count -gt 0) {
         return [pscustomobject]@{ Review = $false; Reason = "Copilot or an earlier re-review already reviewed head $HeadSha." }
     }
-    return [pscustomobject]@{ Review = $true; Reason = "Copilot already reviewed #$Number, so it will not review it again automatically, and no review by Copilot or an earlier re-review covers head $HeadSha." }
+    return [pscustomobject]@{ Review = $true; Reason = "Copilot is not reviewing #$Number, and no review by Copilot or an earlier re-review covers head $HeadSha." }
 }
 
 function Export-PrReReviewHistory {
