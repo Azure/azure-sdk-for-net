@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>The Azure.Monitor.CloudHealth client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.</Description>
-    <AssemblyTitle>SDK Code Generation Azure.Monitor.CloudHealth</AssemblyTitle>
+    <Description>The Azure.Monitor.CloudHealth client library provides access to Azure Monitor Cloud Health APIs for querying health models, diagnosing entities, and ingesting health reports.</Description>
+    <AssemblyTitle>Azure Monitor Cloud Health client library</AssemblyTitle>
     <Version>1.0.0-beta.1</Version>
     <PackageTags>Azure.Monitor.CloudHealth</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
