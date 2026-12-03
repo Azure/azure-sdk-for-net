@@ -1,6 +1,8 @@
-# Sample for use of an Agent with Computer Use tool in Azure.AI.Extensions.OpenAI.
+# Sample for use of an Agent with the preview Computer Use tool in Azure.AI.Extensions.OpenAI.
 
-To enable your Agent to Computer Use tool, you need to use `ComputerTool` while creating `DeclarativeAgentDefinition`.
+This sample uses the preview `computer_use_preview` tool and a `computer-use-preview` deployment, configured through `COMPUTER_USE_DEPLOYMENT_NAME`. For the GA `computer` tool, see the [separate GA sample](Sample45_ComputerUseGA.md).
+
+To enable your Agent to use the preview Computer Use tool, use `ResponseTool.CreateComputerTool` while creating `DeclarativeAgentDefinition`.
 1. First, we need to create clients and read the environment variables, which will be used in the next steps.
 
 ```C# Snippet:Sample_CreateAgentClient_ComputerUse
@@ -52,7 +54,7 @@ Dictionary<string, string> screenshots = new() {
 };
 ```
 
-4. Create a `DeclarativeAgentDefinition` with `ComputerTool`.
+4. Create a `DeclarativeAgentDefinition` with `ResponseTool.CreateComputerTool`.
 
 Synchronous sample:
 ```C# Snippet:Sample_CreateAgent_ComputerUse_Sync
@@ -61,7 +63,11 @@ DeclarativeAgentDefinition agentDefinition = new(model: modelDeploymentName)
     Instructions = "You are a computer automation assistant.\n\n" +
                    "Be direct and efficient. When you reach the search results page, read and describe the actual search result titles and descriptions you can see.",
     Tools = {
-        new ComputerTool(),
+        ResponseTool.CreateComputerTool(
+            environment: new ComputerToolEnvironment("windows"),
+            displayWidth: 1026,
+            displayHeight: 769
+        ),
     }
 };
 ProjectsAgentVersion agentVersion = projectClient.AgentAdministrationClient.CreateAgentVersion(
@@ -77,7 +83,11 @@ DeclarativeAgentDefinition agentDefinition = new(model: modelDeploymentName)
     Instructions = "You are a computer automation assistant.\n\n" +
                    "Be direct and efficient. When you reach the search results page, read and describe the actual search result titles and descriptions you can see.",
     Tools = {
-        new ComputerTool(),
+        ResponseTool.CreateComputerTool(
+            environment: new ComputerToolEnvironment("windows"),
+            displayWidth: 1026,
+            displayHeight: 769
+        ),
     }
 };
 ProjectsAgentVersion agentVersion = await projectClient.AgentAdministrationClient.CreateAgentVersionAsync(
@@ -86,67 +96,66 @@ ProjectsAgentVersion agentVersion = await projectClient.AgentAdministrationClien
 );
 ```
 
-4. Create a helper method to parse the ComputerTool outputs and to respond to Agents queries with new screenshots. Please note that throughout this sample we set the media type for image. Agents support `image/jpeg`, `image/png`, `image/gif` and `image/webp` media types.
+4. Create a helper method to process the preview tool's singular `Action` and respond to Agents queries with new screenshots. Agents support `image/jpeg`, `image/png`, `image/gif` and `image/webp` media types.
 
 ```C# Snippet:Sample_ProcessComputerUseCall_ComputerUse
 private static string ProcessComputerUseCall(ComputerCallResponseItem item, string oldScreenshot)
 {
-    string currentScreenshot = oldScreenshot;
-    foreach (ComputerCallAction action in item.Actions)
+    string currentScreenshot = "browser_search";
+    switch (item.Action.Kind)
     {
-        switch (action.Kind)
-        {
-            case ComputerCallActionKind.Type:
-                Console.WriteLine($"  Typing text \"{action.TypeText}\" - Simulating keyboard input");
-                currentScreenshot = "search_typed";
-                break;
-            case ComputerCallActionKind.KeyPress:
-                HashSet<string> codes = [.. action.KeyPressKeyCodes];
-                if (codes.Contains("Return") || codes.Contains("ENTER"))
+        case ComputerCallActionKind.Type:
+            Console.WriteLine($"  Typing text \"{item.Action.TypeText}\" - Simulating keyboard input");
+            currentScreenshot = "search_typed";
+            break;
+        case ComputerCallActionKind.KeyPress:
+            HashSet<string> codes = [.. item.Action.KeyPressKeyCodes];
+            if (codes.Contains("Return") || codes.Contains("ENTER"))
+            {
+                // If we have typed the value to the search field, go to search results.
+                if (string.Equals(oldScreenshot, "search_typed"))
                 {
-                    // If we have typed the value to the search field, go to search results.
-                    if (string.Equals(currentScreenshot, "search_typed"))
-                    {
-                        Console.WriteLine("  -> Detected ENTER key press, when search field was populated, displaying results.");
-                        currentScreenshot = "search_results";
-                    }
-                    else
-                    {
-                        Console.WriteLine("  -> Detected ENTER key press, on results or unpopulated search, do nothing.");
-                    }
-                }
-                else
-                {
-                    Console.WriteLine($"  Key press: {action.KeyPressKeyCodes.Aggregate("", (agg, next) => agg + "+" + next)} - Simulating key combination");
-                }
-                break;
-            case ComputerCallActionKind.Click:
-                Console.WriteLine($"  Click at ({action.ClickCoordinates.Value.X}, {action.ClickCoordinates.Value.Y}) - Simulating click on UI element");
-                if (string.Equals(currentScreenshot, "search_typed"))
-                {
-                    Console.WriteLine("  -> Assuming click on Search button when search field was populated, displaying results.");
+                    Console.WriteLine("  -> Detected ENTER key press, when search field was populated, displaying results.");
                     currentScreenshot = "search_results";
                 }
                 else
                 {
-                    Console.WriteLine("  -> Assuming click on Search on results or when search was not populated, do nothing.");
+                    Console.WriteLine("  -> Detected ENTER key press, on results or unpopulated search, do nothing.");
+                    currentScreenshot = oldScreenshot;
                 }
-                break;
-            case ComputerCallActionKind.Drag:
-                string pathStr = action.DragPath.ToArray().Select(p => $"{p.X}, {p.Y}").Aggregate("", (agg, next) => $"{agg} -> {next}");
-                Console.WriteLine($"  Drag path: {pathStr} - Simulating drag operation");
-                break;
-            case ComputerCallActionKind.Scroll:
-                Console.WriteLine($"  Scroll at ({action.ScrollCoordinates.Value.X}, {action.ScrollCoordinates.Value.Y}) - Simulating scroll action");
-                break;
-            case ComputerCallActionKind.Screenshot:
-                Console.WriteLine("  Taking screenshot - Capturing current screen state");
-                break;
-            default:
-                break;
-        }
-        Console.WriteLine($"  -> Action processed: {action.Kind}");
+            }
+            else
+            {
+                Console.WriteLine($"  Key press: {item.Action.KeyPressKeyCodes.Aggregate("", (agg, next) => agg + "+" + next)} - Simulating key combination");
+            }
+            break;
+        case ComputerCallActionKind.Click:
+            Console.WriteLine($"  Click at ({item.Action.ClickCoordinates.Value.X}, {item.Action.ClickCoordinates.Value.Y}) - Simulating click on UI element");
+            if (string.Equals(oldScreenshot, "search_typed"))
+            {
+                Console.WriteLine("  -> Assuming click on Search button when search field was populated, displaying results.");
+                currentScreenshot = "search_results";
+            }
+            else
+            {
+                Console.WriteLine("  -> Assuming click on Search on results or when search was not populated, do nothing.");
+                currentScreenshot = oldScreenshot;
+            }
+            break;
+        case ComputerCallActionKind.Drag:
+            string pathStr = item.Action.DragPath.ToArray().Select(p => $"{p.X}, {p.Y}").Aggregate("", (agg, next) => $"{agg} -> {next}");
+            Console.WriteLine($"  Drag path: {pathStr} - Simulating drag operation");
+            break;
+        case ComputerCallActionKind.Scroll:
+            Console.WriteLine($"  Scroll at ({item.Action.ScrollCoordinates.Value.X}, {item.Action.ScrollCoordinates.Value.Y}) - Simulating scroll action");
+            break;
+        case ComputerCallActionKind.Screenshot:
+            Console.WriteLine("  Taking screenshot - Capturing current screen state");
+            break;
+        default:
+            break;
     }
+    Console.WriteLine($"  -> Action processed: {item.Action.Kind}");
 
     return currentScreenshot;
 }
