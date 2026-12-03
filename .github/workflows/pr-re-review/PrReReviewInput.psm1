@@ -353,11 +353,51 @@ function Test-PrReReviewVisibleBy {
     return $times.Count -gt 0 -and ($times | Sort-Object -Descending | Select-Object -First 1) -le $Cutoff
 }
 
-function Get-PrReReviewReplayPages {
+function Get-PrReReviewPages {
     param([Parameter(Mandatory)][string]$Path)
 
     $pages = ConvertFrom-Json -DateKind String -NoEnumerate (Invoke-PrReReviewGhApi @('--paginate', '--slurp', $Path))
     return ,@(foreach ($page in $pages) { foreach ($item in $page) { $item } })
+}
+
+$script:ReviewRequestsQuery = @'
+query($owner: String!, $repo: String!, $number: Int!) {
+  repository(owner: $owner, name: $repo) {
+    pullRequest(number: $number) {
+      reviewRequests(first: 100) {
+        pageInfo { hasNextPage }
+        nodes { requestedReviewer { __typename ... on Bot { login } } }
+      }
+    }
+  }
+}
+'@
+
+function Get-PrReReviewReadyGate {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][string]$HeadSha
+    )
+
+    $owner, $name = $Repository -split '/', 2
+    $requests = (ConvertFrom-Json (Invoke-PrReReviewGhApi @('graphql', '-f', "query=$script:ReviewRequestsQuery", '-F', "owner=$owner", '-F', "repo=$name", '-F', "number=$Number"))).data.repository.pullRequest.reviewRequests
+    if ($null -eq $requests) { throw "Pull request #$Number was not found in $Repository." }
+    if ($requests.pageInfo.hasNextPage) { throw "Pull request #$Number has more review requests than the gate reads." }
+    # A running Copilot review is a pending review request, which REST requested_reviewers omits. GitHub requests
+    # Copilot's automatic review within seconds of the event, before this gate runs.
+    if (@($requests.nodes | Where-Object { $_.requestedReviewer.__typename -ceq 'Bot' -and $_.requestedReviewer.login -ceq 'copilot-pull-request-reviewer' }).Count -gt 0) {
+        return [pscustomobject]@{ Review = $false; Reason = "Copilot is reviewing #$Number, so a re-review now would race it." }
+    }
+    $reviews = Get-PrReReviewPages "repos/$Repository/pulls/$Number/reviews?per_page=100"
+    $copilot = @($reviews | Where-Object { $_.user.login -ceq 'copilot-pull-request-reviewer[bot]' })
+    # Anyone can copy the marker into a review, but only this repository's workflows publish as github-actions[bot].
+    # Re-reviews published with GH_AW_GITHUB_TOKEN would go unrecognized, costing a redundant re-review, not a skipped one.
+    $reReviews = @($reviews | Where-Object { $_.user.login -ceq 'github-actions[bot]' -and $_.body -cmatch '<!-- gh-aw-agentic-workflow:[^\n]*\bworkflow_id: pr-re-review(?=[,\s])' })
+    if (@($copilot + $reReviews | Where-Object { $_.commit_id -ceq $HeadSha }).Count -gt 0) {
+        return [pscustomobject]@{ Review = $false; Reason = "Copilot or an earlier re-review already reviewed head $HeadSha." }
+    }
+    return [pscustomobject]@{ Review = $true; Reason = "Copilot is not reviewing #$Number, and no review by Copilot or an earlier re-review covers head $HeadSha." }
 }
 
 function Export-PrReReviewHistory {
@@ -395,12 +435,12 @@ function Export-PrReReviewHistory {
         $cursor = $connection.pageInfo.endCursor
     }
 
-    $reviews = @(foreach ($review in (Get-PrReReviewReplayPages "repos/$Repository/pulls/$Number/reviews?per_page=100")) {
+    $reviews = @(foreach ($review in (Get-PrReReviewPages "repos/$Repository/pulls/$Number/reviews?per_page=100")) {
         if ($review.state -cne 'PENDING' -and (Test-PrReReviewVisibleBy @($review.submitted_at) $Cutoff)) {
             [ordered]@{ id = $review.id; user = [ordered]@{ login = $review.user.login }; state = $review.state; body = $review.body; submitted_at = $review.submitted_at; commit_id = $review.commit_id; html_url = $review.html_url }
         }
     })
-    $comments = @(foreach ($comment in (Get-PrReReviewReplayPages "repos/$Repository/issues/$Number/comments?per_page=100")) {
+    $comments = @(foreach ($comment in (Get-PrReReviewPages "repos/$Repository/issues/$Number/comments?per_page=100")) {
         if (Test-PrReReviewVisibleBy @($comment.created_at) $Cutoff) {
             [ordered]@{ id = $comment.id; user = [ordered]@{ login = $comment.user.login }; body = $comment.body; created_at = $comment.created_at; html_url = $comment.html_url }
         }
@@ -806,4 +846,4 @@ function Export-PrReReviewDependencyReport {
     return $pins.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Export-PrReReviewDependencyReport
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport

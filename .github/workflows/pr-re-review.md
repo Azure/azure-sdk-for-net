@@ -1,14 +1,15 @@
 ---
 run-name: "${{ inputs.pull_request && 'Replay' || 'Re-review' }} PR #${{ github.event.pull_request.number || inputs.pull_request }} at ${{ github.event.pull_request.head.sha || inputs.head_sha }}"
 on:
+  # The `if:` skips pushes to a draft, so ready_for_review re-reviews them unless size_gate finds another review covers them.
   pull_request:
-    types: [synchronize]
+    types: [synchronize, ready_for_review]
   # Fork PRs get a read-only token under pull_request, so `if:` routes them through
   # pull_request_target instead; same-repo PRs stay on pull_request. Safe here because this
   # agent never builds or runs PR code (unlike sdk-build-repair), and gh-aw restores .github/
   # and AGENTS.md from the base branch after checking out the PR head.
   pull_request_target:
-    types: [synchronize]
+    types: [synchronize, ready_for_review]
     acknowledge-risk: true
   # GitHub Apps aren't repo collaborators, so they report permission "none" and fail the
   # default [admin, maintainer, write] role check even though they're trusted automation —
@@ -92,7 +93,8 @@ pre-agent-steps:
   # Each marker should reach the agent only by reading its patch, never all at once from this file.
   - name: Remove exported-patch markers from the runner
     run: rm -rf "${RUNNER_TEMP}/pr-re-review-input"
-# Skips the agent, before it spends any AI credits, when the read set is too large for one run; see pr-re-review/README.md.
+# Skips the agent, before it spends any AI credits, when another review covers a pull request marked ready for review,
+# or when the read set is too large for one run; see pr-re-review/README.md.
 jobs:
   size_gate:
     needs: pre_activation
@@ -112,8 +114,26 @@ jobs:
           path: .pr-re-review-helpers
           persist-credentials: false
           sparse-checkout: .github/workflows/pr-re-review
+      # Unlike the size gate, this fails closed: without it, a re-review could race Copilot's automatic first pass.
+      - name: Check whether a pull request marked ready needs a re-review
+        id: ready
+        if: github.event.action == 'ready_for_review'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          $gate = './.pr-re-review-helpers/.github/workflows/pr-re-review/Invoke-PrReReviewReadyGate.ps1'
+          if (Test-Path -PathType Leaf $gate) {
+            & $gate
+          } else {
+            Write-Host '::notice::The base branch predates the ready-for-review gate, so the re-review skips a pull request marked ready for review.'
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'review=false'
+          }
       - name: Measure the re-review read set
         id: measure
+        if: github.event.action != 'ready_for_review' || steps.ready.outputs.review == 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
