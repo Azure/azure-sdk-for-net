@@ -17,18 +17,30 @@ dotnet add package Azure.Identity
 
 - An Azure subscription and a Cloud Health health model provisioned in the Azure portal.
 - A [TokenCredential](https://learn.microsoft.com/dotnet/api/azure.core.tokencredential?view=azure-dotnet) implementation, such as `DefaultAzureCredential` from the [Azure.Identity](https://www.nuget.org/packages/Azure.Identity) package.
-- The endpoint for your health model and Microsoft Entra authorization to access its data plane. Obtain the endpoint from the health model's configuration in the Azure portal.
+- The data-plane URL for your health model and Microsoft Entra authorization to access its data plane. Retrieve the URL as described in [Get the data-plane endpoint](#get-the-data-plane-endpoint).
+
+### Get the data-plane endpoint
+
+Before using this SDK, call the Azure Monitor Health Models control-plane [Health Models - Get](https://learn.microsoft.com/rest/api/health-models/health-models/get?view=rest-health-models-2026-11-01) operation to retrieve your health model resource:
+
+```http
+GET https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CloudHealth/healthmodels/{healthModelName}?api-version=2026-11-01
+```
+
+Use the data-plane URL returned in the health model response as the `endpoint` when constructing `CloudHealthClient`. The `management.azure.com` URL above is the control-plane URL, not the endpoint to pass to this SDK.
+
+The SDK's `GetHealthModelClient().StatusAsync()` method is a data-plane status query; it does not discover the data-plane URL.
 
 ### Authenticate the client
 
-Create a `CloudHealthClient` with your health model endpoint and a `TokenCredential`. The following example uses `DefaultAzureCredential`:
+Create a `CloudHealthClient` with the data-plane URL returned by the control-plane GET operation and a `TokenCredential`. The following example uses `DefaultAzureCredential`:
 
 ```csharp
 using System;
 using Azure.Identity;
 using Azure.Monitor.CloudHealth;
 
-var endpoint = new Uri("https://<health-model>.<region>.data.cloudhealth.azure.com");
+var endpoint = new Uri("<data-plane-url-returned-by-health-model-get>");
 var client = new CloudHealthClient(endpoint, new DefaultAzureCredential());
 ```
 
