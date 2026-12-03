@@ -12,9 +12,9 @@ using System.Text;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Windows365._ServiceConnector;
+using Azure.ResourceManager.Windows365.ServiceConnector;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
+namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> The ServiceConnector resource properties that can be updated. </summary>
     public partial class ServiceConnectorPatch : IJsonModel<ServiceConnectorPatch>
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(ServiceConnectorPatch)} does not support writing '{options.Format}' format.");
             }
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
                     {
                         continue;
                     }
-                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))

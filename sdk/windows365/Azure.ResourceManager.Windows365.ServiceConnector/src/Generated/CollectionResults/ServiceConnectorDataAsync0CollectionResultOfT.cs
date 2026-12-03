@@ -13,23 +13,23 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
-using Azure.ResourceManager.Windows365._ServiceConnector.Models;
+using Azure.ResourceManager.Windows365.ServiceConnector.Models;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     internal partial class ServiceConnectorDataAsync0CollectionResultOfT : AsyncPageable<ServiceConnectorData>
     {
-        private readonly ServiceConnector _client;
+        private readonly ServiceConnectors _client;
         private readonly Guid _subscriptionId;
         private readonly RequestContext _context;
         private readonly string _diagnosticScope;
 
         /// <summary> Initializes a new instance of ServiceConnectorDataAsync0CollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-        /// <param name="client"> The ServiceConnector client used to send requests. </param>
+        /// <param name="client"> The ServiceConnectors client used to send requests. </param>
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public ServiceConnectorDataAsync0CollectionResultOfT(ServiceConnector client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+        public ServiceConnectorDataAsync0CollectionResultOfT(ServiceConnectors client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
         {
             _client = client;
             _subscriptionId = subscriptionId;

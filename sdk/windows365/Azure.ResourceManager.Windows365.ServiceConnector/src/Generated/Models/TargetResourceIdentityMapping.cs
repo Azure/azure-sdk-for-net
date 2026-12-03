@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
-using Azure.ResourceManager.Windows365._ServiceConnector;
+using Azure.ResourceManager.Windows365.ServiceConnector;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
+namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> Maps a target resource to a managed identity assigned to the service connector. </summary>
     public partial class TargetResourceIdentityMapping
@@ -25,11 +25,10 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
         /// An existing user-assigned identity can be assigned in the same PUT request as its mapping.
         /// The service validates that this principal ID belongs to the connector's system-assigned identity or one of its user-assigned identities.
         /// </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="targetResourceId"/> or <paramref name="principalId"/> is null. </exception>
-        public TargetResourceIdentityMapping(ResourceIdentifier targetResourceId, string principalId)
+        /// <exception cref="ArgumentNullException"> <paramref name="targetResourceId"/> is null. </exception>
+        public TargetResourceIdentityMapping(ResourceIdentifier targetResourceId, Guid principalId)
         {
             Argument.AssertNotNull(targetResourceId, nameof(targetResourceId));
-            Argument.AssertNotNull(principalId, nameof(principalId));
 
             TargetResourceId = targetResourceId;
             PrincipalId = principalId;
@@ -43,7 +42,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
         /// The service validates that this principal ID belongs to the connector's system-assigned identity or one of its user-assigned identities.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TargetResourceIdentityMapping(ResourceIdentifier targetResourceId, string principalId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TargetResourceIdentityMapping(ResourceIdentifier targetResourceId, Guid principalId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetResourceId = targetResourceId;
             PrincipalId = principalId;
@@ -58,6 +57,6 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
         /// An existing user-assigned identity can be assigned in the same PUT request as its mapping.
         /// The service validates that this principal ID belongs to the connector's system-assigned identity or one of its user-assigned identities.
         /// </summary>
-        public string PrincipalId { get; set; }
+        public Guid PrincipalId { get; set; }
     }
 }

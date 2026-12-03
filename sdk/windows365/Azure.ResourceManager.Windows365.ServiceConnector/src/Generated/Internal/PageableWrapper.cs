@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     internal partial class PageableWrapper<T, U> : Pageable<U>
     {

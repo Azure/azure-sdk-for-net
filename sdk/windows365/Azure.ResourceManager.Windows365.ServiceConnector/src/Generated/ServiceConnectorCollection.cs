@@ -17,7 +17,7 @@ using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     /// <summary>
     /// A class representing a collection of <see cref="ServiceConnectorResource"/> and their operations.
@@ -26,8 +26,8 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
     /// </summary>
     public partial class ServiceConnectorCollection : ArmCollection, IEnumerable<ServiceConnectorResource>, IAsyncEnumerable<ServiceConnectorResource>
     {
-        private readonly ClientDiagnostics _serviceConnectorClientDiagnostics;
-        private readonly ServiceConnector _serviceConnectorRestClient;
+        private readonly ClientDiagnostics _serviceConnectorsClientDiagnostics;
+        private readonly ServiceConnectors _serviceConnectorsRestClient;
 
         /// <summary> Initializes a new instance of ServiceConnectorCollection for mocking. </summary>
         protected ServiceConnectorCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal ServiceConnectorCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _serviceConnectorClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Windows365._ServiceConnector", ServiceConnectorResource.ResourceType.Namespace, Diagnostics);
-            _serviceConnectorRestClient = new ServiceConnector(_serviceConnectorClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Windows365/serviceConnectors", out string serviceConnectorApiVersionOverride) ? serviceConnectorApiVersionOverride : "2026-11-01-preview");
+            _serviceConnectorsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Windows365.ServiceConnector", ServiceConnectorResource.ResourceType.Namespace, Diagnostics);
+            _serviceConnectorsRestClient = new ServiceConnectors(_serviceConnectorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Windows365/serviceConnectors", out string serviceConnectorsApiVersionOverride) ? serviceConnectorsApiVersionOverride : "2026-11-01-preview");
             ValidateResourceId(id);
         }
 
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _serviceConnectorClientDiagnostics.CreateScope("ServiceConnectorCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _serviceConnectorsClientDiagnostics.CreateScope("ServiceConnectorCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceConnectorRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, ServiceConnectorData.ToRequestContent(data), context);
+                HttpMessage message = _serviceConnectorsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, ServiceConnectorData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ServiceConnectorData> response = Response.FromValue(ServiceConnectorData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _serviceConnectorClientDiagnostics.CreateScope("ServiceConnectorCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _serviceConnectorsClientDiagnostics.CreateScope("ServiceConnectorCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceConnectorRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, ServiceConnectorData.ToRequestContent(data), context);
+                HttpMessage message = _serviceConnectorsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, ServiceConnectorData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ServiceConnectorData> response = Response.FromValue(ServiceConnectorData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
         {
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
 
-            using DiagnosticScope scope = _serviceConnectorClientDiagnostics.CreateScope("ServiceConnectorCollection.Get");
+            using DiagnosticScope scope = _serviceConnectorsClientDiagnostics.CreateScope("ServiceConnectorCollection.Get");
             scope.Start();
             try
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceConnectorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
+                HttpMessage message = _serviceConnectorsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ServiceConnectorData> response = Response.FromValue(ServiceConnectorData.FromResponse(result), result);
                 if (response.Value == null)
@@ -238,7 +238,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
         {
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
 
-            using DiagnosticScope scope = _serviceConnectorClientDiagnostics.CreateScope("ServiceConnectorCollection.Get");
+            using DiagnosticScope scope = _serviceConnectorsClientDiagnostics.CreateScope("ServiceConnectorCollection.Get");
             scope.Start();
             try
             {
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceConnectorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
+                HttpMessage message = _serviceConnectorsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ServiceConnectorData> response = Response.FromValue(ServiceConnectorData.FromResponse(result), result);
                 if (response.Value == null)
@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorDataAsyncCollectionResultOfT(_serviceConnectorRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ServiceConnectorCollection.GetAll"), data => new ServiceConnectorResource(Client, data));
+            return new AsyncPageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorDataAsyncCollectionResultOfT(_serviceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ServiceConnectorCollection.GetAll"), data => new ServiceConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorDataCollectionResultOfT(_serviceConnectorRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ServiceConnectorCollection.GetAll"), data => new ServiceConnectorResource(Client, data));
+            return new PageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorDataCollectionResultOfT(_serviceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ServiceConnectorCollection.GetAll"), data => new ServiceConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
         {
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
 
-            using DiagnosticScope scope = _serviceConnectorClientDiagnostics.CreateScope("ServiceConnectorCollection.Exists");
+            using DiagnosticScope scope = _serviceConnectorsClientDiagnostics.CreateScope("ServiceConnectorCollection.Exists");
             scope.Start();
             try
             {
@@ -351,7 +351,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceConnectorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
+                HttpMessage message = _serviceConnectorsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<ServiceConnectorData> response = default;
@@ -400,7 +400,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
         {
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
 
-            using DiagnosticScope scope = _serviceConnectorClientDiagnostics.CreateScope("ServiceConnectorCollection.Exists");
+            using DiagnosticScope scope = _serviceConnectorsClientDiagnostics.CreateScope("ServiceConnectorCollection.Exists");
             scope.Start();
             try
             {
@@ -408,7 +408,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceConnectorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
+                HttpMessage message = _serviceConnectorsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<ServiceConnectorData> response = default;
@@ -457,7 +457,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
         {
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
 
-            using DiagnosticScope scope = _serviceConnectorClientDiagnostics.CreateScope("ServiceConnectorCollection.GetIfExists");
+            using DiagnosticScope scope = _serviceConnectorsClientDiagnostics.CreateScope("ServiceConnectorCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -465,7 +465,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceConnectorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
+                HttpMessage message = _serviceConnectorsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<ServiceConnectorData> response = default;
@@ -518,7 +518,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
         {
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
 
-            using DiagnosticScope scope = _serviceConnectorClientDiagnostics.CreateScope("ServiceConnectorCollection.GetIfExists");
+            using DiagnosticScope scope = _serviceConnectorsClientDiagnostics.CreateScope("ServiceConnectorCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -526,7 +526,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _serviceConnectorRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
+                HttpMessage message = _serviceConnectorsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, serviceConnectorName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<ServiceConnectorData> response = default;

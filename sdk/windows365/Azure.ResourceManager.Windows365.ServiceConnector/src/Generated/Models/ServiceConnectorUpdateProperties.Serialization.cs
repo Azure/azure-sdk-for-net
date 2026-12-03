@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Windows365._ServiceConnector;
+using Azure.ResourceManager.Windows365.ServiceConnector;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
+namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> The service connector configuration that can be updated. </summary>
     internal partial class ServiceConnectorUpdateProperties : IJsonModel<ServiceConnectorUpdateProperties>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(ServiceConnectorUpdateProperties)} does not support writing '{options.Format}' format.");
             }

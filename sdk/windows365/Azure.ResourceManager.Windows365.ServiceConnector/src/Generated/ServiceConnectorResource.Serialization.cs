@@ -9,7 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     /// <summary></summary>
     public partial class ServiceConnectorResource : IJsonModel<ServiceConnectorData>
@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
         ServiceConnectorData IJsonModel<ServiceConnectorData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ServiceConnectorData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ServiceConnectorData>(Data, options, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+        BinaryData IPersistableModel<ServiceConnectorData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ServiceConnectorData>(Data, options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceConnectorData IPersistableModel<ServiceConnectorData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ServiceConnectorData>(data, options, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+        ServiceConnectorData IPersistableModel<ServiceConnectorData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ServiceConnectorData>(data, options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ServiceConnectorData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);

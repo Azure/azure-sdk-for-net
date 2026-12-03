@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Windows365._ServiceConnector;
+using Azure.ResourceManager.Windows365.ServiceConnector;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
+namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> Properties of a Windows 365 service connector. </summary>
     public partial class ServiceConnectorProperties

@@ -10,9 +10,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Windows365._ServiceConnector;
+using Azure.ResourceManager.Windows365.ServiceConnector;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
+namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmWindows365ServiceConnectorModelFactory
@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="_ServiceConnector.ServiceConnectorData"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="ServiceConnector.ServiceConnectorData"/> instance for mocking. </returns>
         public static ServiceConnectorData ServiceConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ServiceConnectorProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
         /// The service validates that this principal ID belongs to the connector's system-assigned identity or one of its user-assigned identities.
         /// </param>
         /// <returns> A new <see cref="Models.TargetResourceIdentityMapping"/> instance for mocking. </returns>
-        public static TargetResourceIdentityMapping TargetResourceIdentityMapping(ResourceIdentifier targetResourceId = default, string principalId = default)
+        public static TargetResourceIdentityMapping TargetResourceIdentityMapping(ResourceIdentifier targetResourceId = default, Guid principalId = default)
         {
             return new TargetResourceIdentityMapping(targetResourceId, principalId, default);
         }

@@ -12,7 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     internal partial class AsyncPageableWrapper<T, U> : AsyncPageable<U>
     {

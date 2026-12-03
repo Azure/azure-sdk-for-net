@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     internal partial class ErrorResult<T> : Response<T>
     {

@@ -9,9 +9,9 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Windows365._ServiceConnector.Models;
+using Azure.ResourceManager.Windows365.ServiceConnector.Models;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     /// <summary> A Windows 365 service connector resource. </summary>
     public partial class ServiceConnectorData : TrackedResourceData

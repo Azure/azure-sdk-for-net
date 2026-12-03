@@ -13,9 +13,9 @@ using System.Text.Json;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Windows365._ServiceConnector.Models;
+using Azure.ResourceManager.Windows365.ServiceConnector.Models;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     /// <summary> A Windows 365 service connector resource. </summary>
     public partial class ServiceConnectorData : TrackedResourceData, IJsonModel<ServiceConnectorData>
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(ServiceConnectorData)} does not support writing '{options.Format}' format.");
             }
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                     {
                         continue;
                     }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
                     {
                         continue;
                     }
-                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                     continue;
                 }
                 if (options.Format != "W")

@@ -7,9 +7,9 @@
 
 using System.ClientModel.Primitives;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Windows365._ServiceConnector.Models;
+using Azure.ResourceManager.Windows365.ServiceConnector.Models;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     /// <summary>
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TargetResourceIdentityMapping))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
-    public partial class AzureResourceManagerWindows365_ServiceConnectorContext : ModelReaderWriterContext
+    public partial class AzureResourceManagerWindows365ServiceConnectorContext : ModelReaderWriterContext
     {
     }
 }

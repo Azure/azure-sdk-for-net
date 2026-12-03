@@ -12,15 +12,15 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
-using Azure.ResourceManager.Windows365._ServiceConnector;
+using Azure.ResourceManager.Windows365.ServiceConnector;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector.Mocking
+namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableWindows365ServiceConnectorSubscriptionResource : ArmResource
     {
-        private ClientDiagnostics _serviceConnectorClientDiagnostics;
-        private ServiceConnector _serviceConnectorRestClient;
+        private ClientDiagnostics _serviceConnectorsClientDiagnostics;
+        private ServiceConnectors _serviceConnectorsRestClient;
 
         /// <summary> Initializes a new instance of MockableWindows365ServiceConnectorSubscriptionResource for mocking. </summary>
         protected MockableWindows365ServiceConnectorSubscriptionResource()
@@ -34,9 +34,9 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Mocking
         {
         }
 
-        private ClientDiagnostics ServiceConnectorClientDiagnostics => _serviceConnectorClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Windows365._ServiceConnector.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics ServiceConnectorsClientDiagnostics => _serviceConnectorsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Windows365.ServiceConnector.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ServiceConnector ServiceConnectorRestClient => _serviceConnectorRestClient ??= new ServiceConnector(ServiceConnectorClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Windows365/serviceConnectors", out string apiVersion) ? apiVersion : "2026-11-01-preview");
+        private ServiceConnectors ServiceConnectorsRestClient => _serviceConnectorsRestClient ??= new ServiceConnectors(ServiceConnectorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Windows365/serviceConnectors", out string apiVersion) ? apiVersion : "2026-11-01-preview");
 
         /// <summary>
         /// List service connector resources by subscription.
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorDataAsync0CollectionResultOfT(ServiceConnectorRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetServiceConnectors"), data => new ServiceConnectorResource(Client, data));
+            return new AsyncPageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorDataAsync0CollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetServiceConnectors"), data => new ServiceConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorData0CollectionResultOfT(ServiceConnectorRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetServiceConnectors"), data => new ServiceConnectorResource(Client, data));
+            return new PageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorData0CollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetServiceConnectors"), data => new ServiceConnectorResource(Client, data));
         }
     }
 }

@@ -12,11 +12,11 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
-using Azure.ResourceManager.Windows365._ServiceConnector.Mocking;
+using Azure.ResourceManager.Windows365.ServiceConnector.Mocking;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector
+namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.Windows365._ServiceConnector. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager.Windows365.ServiceConnector. </summary>
     public static partial class Windows365ServiceConnectorExtensions
     {
         /// <param name="client"></param>

@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.Windows365._ServiceConnector;
+using Azure.ResourceManager.Windows365.ServiceConnector;
 
-namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
+namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> Maps a target resource to a managed identity assigned to the service connector. </summary>
     public partial class TargetResourceIdentityMapping : IJsonModel<TargetResourceIdentityMapping>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365_ServiceConnectorContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(TargetResourceIdentityMapping)} does not support writing '{options.Format}' format.");
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
                 return null;
             }
             ResourceIdentifier targetResourceId = default;
-            string principalId = default;
+            Guid principalId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.Windows365._ServiceConnector.Models
                 }
                 if (prop.NameEquals("principalId"u8))
                 {
-                    principalId = prop.Value.GetString();
+                    principalId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
