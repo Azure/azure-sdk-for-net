@@ -1,4 +1,4 @@
-# Azure.Monitor.CloudHealth client library for .NET
+# Azure Monitor Health Models client library for .NET
 
 The Azure Monitor Cloud Health client library lets .NET applications query health models, inspect entity health, and submit health reports.
 
