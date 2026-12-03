@@ -91,12 +91,12 @@ $dependencies = @(foreach ($name in $dependencyNames) {
 
 New-Item -ItemType Directory -Force -Path $output | Out-Null
 $apiPath = Join-Path $output 'api.cs'
-$dependenciesPath = Join-Path $output 'api.dependencies.md'
+$metadataMarkdownPath = Join-Path $output 'metadata.md'
 Copy-Item -LiteralPath $listing.Path -Destination $apiPath -Force
-[IO.File]::WriteAllText($dependenciesPath, ((@('Dependencies:', '') + $dependencies) -join "`n") + "`n")
+[IO.File]::WriteAllText($metadataMarkdownPath, ((@('Dependencies:', '') + $dependencies) -join "`n") + "`n")
 
 # Hash a fixed-order manifest so the two file boundaries and their names are unambiguous.
-$manifest = foreach ($file in $apiPath, $dependenciesPath) {
+$manifest = foreach ($file in $apiPath, $metadataMarkdownPath) {
     $fileHash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
     "$(Split-Path -Leaf $file): $fileHash"
 }
