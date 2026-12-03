@@ -16,6 +16,8 @@ extends:
     ServiceDirectory: marketplace
     LimitForPullRequest: true
     Artifacts:
+    - name: Azure.ResourceManager.Marketplace.Saas
+      safeName: AzureResourceManagerMarketplaceSaas
     - name: Azure.ResourceManager.Marketplace.Reviews
       safeName: AzureResourceManagerMarketplaceReviews
     - name: Azure.ResourceManager.Marketplace
