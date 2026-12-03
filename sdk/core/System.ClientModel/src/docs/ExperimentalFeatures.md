@@ -45,9 +45,10 @@ The credential resolver APIs, which plug custom credential sources into the conf
 - `System.ClientModel.ConfigurationExtensions.GetClientSettings<T>` overloads that accept a `CredentialResolver` chain
 - `System.ClientModel.ConfigurationExtensions.GetCredentialSettings` methods
 - `System.ClientModel.Primitives.IClientBuilder.ConfigureCredential` method
-- `System.ClientModel.Primitives.IClientBuilder.PostConfigure` method
 - `System.ClientModel.Primitives.ClientSettings.PostConfigure` method
 - `System.ClientModel.Primitives.ClientSettings.CredentialProvider` property
+- `System.ClientModel.Primitives.CredentialSettings.TokenProvider` property
+- `System.ClientModel.Primitives.CredentialSettings.AdditionalProperties` property
 
 ### Example Usage
 

@@ -7,7 +7,7 @@ features in `System.ClientModel`.
 > For each of the examples using environment variable configuration the name is derived from the convention defined [here](https://learn.microsoft.com/dotnet/core/extensions/configuration-providers#environment-variable-configuration-provider).
 
 > [!NOTE]
-> The configuration and dependency injection APIs used in the configuration, dependency injection, and keyed services examples are generally available. `ConfigureCredential`, `CredentialResolver`, `GetCredentialSettings`, and the APIs that accept or register a credential resolver chain remain experimental and produce the `SCME0002` diagnostic. See [ExperimentalFeatures.md](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ExperimentalFeatures.md#scme0002---microsoftextensionsconfiguration-integration-experimental-api) for details.
+> The configuration and dependency injection APIs used in the configuration, dependency injection, and keyed services examples are generally available. `ConfigureCredential`, `CredentialResolver`, `GetCredentialSettings`, `CredentialSettings.TokenProvider`, `CredentialSettings.AdditionalProperties`, and the APIs that accept or register a credential resolver chain remain experimental and produce the `SCME0002` diagnostic. See [ExperimentalFeatures.md](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ExperimentalFeatures.md#scme0002---microsoftextensionsconfiguration-integration-experimental-api) for details.
 
 ## Table of Contents
 
@@ -183,7 +183,7 @@ MyClient client = provider.GetRequiredService<MyClient>();
 ## Custom Credential Resolver Example
 
 > [!NOTE]
-> `CredentialResolver` and the `GetCredentialSettings` overloads that accept a resolver chain are experimental and produce the `SCME0002` diagnostic.
+> `CredentialResolver` and all `GetCredentialSettings` overloads are experimental and produce the `SCME0002` diagnostic.
 
 `CredentialResolver` is the extensibility point for plugging new credential
 sources into the configuration pipeline. A resolver inspects a credential

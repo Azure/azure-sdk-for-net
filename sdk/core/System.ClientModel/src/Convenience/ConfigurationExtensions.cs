@@ -294,8 +294,6 @@ public static class ConfigurationExtensions
     {
         TSettings settings = builder.ConfigurationSection.GetClientSettings<TSettings>();
         configureSettings?.Invoke(settings);
-        // TODO (Phase 5a removal): Remove this line when PostConfigure is removed.
-        builder.PostConfigureAction?.Invoke(settings);
 
 #pragma warning disable SCME0002 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         if (settings.CredentialProvider is null)

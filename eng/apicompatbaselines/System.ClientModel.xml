@@ -22,6 +22,10 @@
     <Target>M:System.ClientModel.ConfigurationExtensions.GetCredential(Microsoft.Extensions.Configuration.IConfiguration,System.String)</Target>
   </Suppression>
   <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:System.ClientModel.Primitives.IClientBuilder.PostConfigure(System.Action{System.ClientModel.Primitives.ClientSettings})</Target>
+  </Suppression>
+  <Suppression>
     <DiagnosticId>CP0012</DiagnosticId>
     <Target>M:System.ClientModel.Primitives.CredentialResolver.TryResolve(Microsoft.Extensions.Configuration.IConfigurationSection,System.Func{Microsoft.Extensions.Configuration.IConfigurationSection,System.ClientModel.AuthenticationTokenProvider},System.ClientModel.AuthenticationTokenProvider)</Target>
   </Suppression>

@@ -330,10 +330,12 @@ namespace System.ClientModel.Primitives
     public sealed partial class CredentialSettings
     {
         public CredentialSettings(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
         public Microsoft.Extensions.Configuration.IConfigurationSection? AdditionalProperties { get { throw null; } set { } }
         public string? CredentialSource { get { throw null; } set { } }
         public string? this[string key] { get { throw null; } }
         public string? Key { get { throw null; } set { } }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
         public System.ClientModel.AuthenticationTokenProvider? TokenProvider { get { throw null; } set { } }
     }
     public partial class GetTokenOptions
@@ -363,8 +365,6 @@ namespace System.ClientModel.Primitives
     {
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
         System.ClientModel.Primitives.IClientBuilder ConfigureCredential(System.Action<Microsoft.Extensions.Configuration.IConfigurationSection> configureOverrides);
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
-        System.ClientModel.Primitives.IClientBuilder PostConfigure(System.Action<System.ClientModel.Primitives.ClientSettings> configure);
     }
     public partial interface IJsonModel<out T> : System.ClientModel.Primitives.IPersistableModel<T>
     {

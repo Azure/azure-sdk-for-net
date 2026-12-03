@@ -31,8 +31,8 @@ public class ConfigurationApiExperimentalTests
     }
 
     [TestCase(typeof(ClientSettings), new[] { nameof(ClientSettings.CredentialProvider), nameof(ClientSettings.PostConfigure) })]
-    [TestCase(typeof(CredentialSettings), new string[0])]
-    [TestCase(typeof(IClientBuilder), new[] { nameof(IClientBuilder.ConfigureCredential), nameof(IClientBuilder.PostConfigure) })]
+    [TestCase(typeof(CredentialSettings), new[] { nameof(CredentialSettings.AdditionalProperties), nameof(CredentialSettings.TokenProvider) })]
+    [TestCase(typeof(IClientBuilder), new[] { nameof(IClientBuilder.ConfigureCredential) })]
     public void OnlyExpectedMembersAreExperimental(Type type, string[] experimentalMemberNames)
     {
         foreach (MemberInfo member in GetVisibleMembers(type))

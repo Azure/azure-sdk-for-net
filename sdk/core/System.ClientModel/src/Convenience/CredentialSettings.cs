@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.Configuration;
 
 namespace System.ClientModel.Primitives;
@@ -26,7 +27,9 @@ public sealed class CredentialSettings
         _section = section;
         CredentialSource = section["CredentialSource"];
         Key = section["Key"];
+#pragma warning disable SCME0002 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         AdditionalProperties = section.GetSection("AdditionalProperties");
+#pragma warning restore SCME0002
     }
 
     /// <summary>
@@ -70,10 +73,12 @@ public sealed class CredentialSettings
     /// <summary>
     /// Gets or sets additional properties for the credential.
     /// </summary>
+    [Experimental("SCME0002")]
     public IConfigurationSection? AdditionalProperties { get; set; }
 
     /// <summary>
     /// Gets or sets the <see cref="AuthenticationTokenProvider"/> for this credential.
     /// </summary>
+    [Experimental("SCME0002")]
     public AuthenticationTokenProvider? TokenProvider { get; set; }
 }
