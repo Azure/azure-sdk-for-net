@@ -1,0 +1,6 @@
+directory: specification/cloudhealth/data-plane/CloudHealth
+commit: f3929a840939a7e6ff62fa40f0ce60379bdbf3a9
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json
