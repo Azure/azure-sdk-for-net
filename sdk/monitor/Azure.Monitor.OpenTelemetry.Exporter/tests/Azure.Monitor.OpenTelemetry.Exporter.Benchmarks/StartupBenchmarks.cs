@@ -4,12 +4,9 @@
 using System;
 using System.Diagnostics;
 using System.IO;
-
+using Azure.Monitor.OpenTelemetry.Exporter.Internals;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Engines;
-
-using Azure.Monitor.OpenTelemetry.Exporter.Internals;
-
 using OpenTelemetry;
 using OpenTelemetry.Trace;
 
