@@ -587,6 +587,7 @@ function Export-PrReReviewDependencyReport {
 
     $baseAddress = $null
     $headPins = @{}
+    $unreadPaths = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $placements = @{}
     $lookups = 0
     $timedOut = $false
@@ -694,11 +695,14 @@ function Export-PrReReviewDependencyReport {
                 }
 
                 $differences = [System.Collections.Generic.List[string]]::new()
+                $notCompared = [System.Collections.Generic.List[string]]::new()
                 foreach ($path in @($locations.Path | Select-Object -Unique)) {
                     if (!$headPins.ContainsKey($path)) {
                         $null = Get-PrReReviewTimeLeft $deadline
                         $headPins[$path] = @(try {
-                            foreach ($line in ((Get-PrReReviewHeadContent -Repository $Repository -HeadSha $HeadSha -Path $path) -split "`n")) {
+                            $fileText = Get-PrReReviewHeadContent -Repository $Repository -HeadSha $HeadSha -Path $path
+                            if ($null -eq $fileText) { throw 'The file has no text content at the head commit.' }
+                            foreach ($line in ($fileText -split "`n")) {
                                 $match = [regex]::Match($line, $script:PackagePinPattern)
                                 if ($match.Success -and (Test-PrReReviewLiteralPin $match.Groups['id'].Value $match.Groups['version'].Value)) {
                                     [pscustomobject]@{ Id = $match.Groups['id'].Value; Version = $match.Groups['version'].Value }
@@ -706,7 +710,12 @@ function Export-PrReReviewDependencyReport {
                             }
                         } catch {
                             Write-Host "Could not read $path at the head commit: $($_.Exception.Message)"
+                            [void]$unreadPaths.Add($path)
                         })
+                    }
+                    if ($unreadPaths.Contains($path)) {
+                        $notCompared.Add("``$path``")
+                        continue
                     }
                     foreach ($dependency in ($all | Sort-Object Id, Version -Unique)) {
                         foreach ($pinned in ($headPins[$path] | Where-Object { $_.Id -eq $dependency.Id -and $_.Version -cne $dependency.Version })) {
@@ -717,6 +726,9 @@ function Export-PrReReviewDependencyReport {
                 }
                 if ($differences.Count -gt 0) {
                     $lines.Add("- Pinned differently in the same file: $($differences -join '; ')")
+                }
+                if ($notCompared.Count -gt 0 -and $all.Count -gt 0) {
+                    $lines.Add("- Not compared with the other pins in $($notCompared -join ', '), which could not be read at the head commit.")
                 }
             }
             $sections.Add($lines -join "`n")

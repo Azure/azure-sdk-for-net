@@ -593,6 +593,20 @@ Describe 'Export-PrReReviewDependencyReport' {
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly
         Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 0 -Exactly
     }
+
+    It 'says which files it could not compare a package''s dependencies with when <Label>' -ForEach @(
+        @{ Label = 'the read fails'; HeadContent = { throw 'HTTP 502: Bad Gateway' } }
+        @{ Label = 'the file has no text at the head commit'; HeadContent = { $null } }
+    ) {
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent $HeadContent
+
+        $report = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+
+        $note = '- Not compared with the other pins in `eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props`, which could not be read at the head commit.'
+        [regex]::Matches($report, [regex]::Escape($note)).Count | Should -Be 2
+        $report | Should -Not -Match 'Pinned differently'
+        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1 -Exactly
+    }
 }
 
 Describe 'Invoke-PrReReviewInputExport.ps1' {
