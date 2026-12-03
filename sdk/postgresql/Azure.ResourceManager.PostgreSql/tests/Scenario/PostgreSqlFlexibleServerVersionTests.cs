@@ -147,6 +147,20 @@ namespace Azure.ResourceManager.PostgreSql.Tests
             Assert.That(json.RootElement.GetProperty("properties").GetProperty("cluster").GetProperty("clusterSize").GetInt32(), Is.EqualTo(2));
         }
 
+        [TestCase(null)]
+        [TestCase("Enabled")]
+        [TestCase("future-mode")]
+        public void NullableModesPreserveStringValues(string value)
+        {
+            PostgreSqlFlexibleServerFipsMode? fipsMode = value;
+            PostgreSqlFlexibleServerImmutableBackupMode? immutableBackupMode = value;
+
+            Assert.That(fipsMode.HasValue, Is.EqualTo(value != null));
+            Assert.That(fipsMode?.ToString(), Is.EqualTo(value));
+            Assert.That(immutableBackupMode.HasValue, Is.EqualTo(value != null));
+            Assert.That(immutableBackupMode?.ToString(), Is.EqualTo(value));
+        }
+
         [TestCase("Enabled")]
         [TestCase("future-mode")]
         public void NewSettingsRoundTripOnCreateAndPatch(string value)

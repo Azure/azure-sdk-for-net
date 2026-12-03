@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 
         /// <summary> Converts a string to a <see cref="PostgreSqlFlexibleServerImmutableBackupMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PostgreSqlFlexibleServerImmutableBackupMode?(string value) => value == null ? null : new PostgreSqlFlexibleServerImmutableBackupMode(value);
+        public static implicit operator PostgreSqlFlexibleServerImmutableBackupMode?(string value) => value == null ? (PostgreSqlFlexibleServerImmutableBackupMode?)null : new PostgreSqlFlexibleServerImmutableBackupMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

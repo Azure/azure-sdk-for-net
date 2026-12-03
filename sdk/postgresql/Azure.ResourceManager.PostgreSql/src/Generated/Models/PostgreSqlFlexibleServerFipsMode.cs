@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 
         /// <summary> Converts a string to a <see cref="PostgreSqlFlexibleServerFipsMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PostgreSqlFlexibleServerFipsMode?(string value) => value == null ? null : new PostgreSqlFlexibleServerFipsMode(value);
+        public static implicit operator PostgreSqlFlexibleServerFipsMode?(string value) => value == null ? (PostgreSqlFlexibleServerFipsMode?)null : new PostgreSqlFlexibleServerFipsMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

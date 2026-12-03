@@ -13,6 +13,7 @@
 
 - Preserved PostgreSQL version types and JSON string serialization when upgrading the service API.
 - Restored optional arguments on the server data model factory for compatibility with existing mocking code.
+- Fixed an `ArgumentNullException` when converting null strings to nullable FIPS and immutable backup modes.
 
 ### Other Changes
 
