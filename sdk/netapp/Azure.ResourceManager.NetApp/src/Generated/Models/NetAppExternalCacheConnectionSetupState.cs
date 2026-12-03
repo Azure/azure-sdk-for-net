@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <summary> Converts a string to a <see cref="NetAppExternalCacheConnectionSetupState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator NetAppExternalCacheConnectionSetupState?(string value) => value == null ? null : new NetAppExternalCacheConnectionSetupState(value);
+        public static implicit operator NetAppExternalCacheConnectionSetupState?(string value) => value == null ? (NetAppExternalCacheConnectionSetupState?)null : new NetAppExternalCacheConnectionSetupState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

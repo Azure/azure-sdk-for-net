@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <summary> Converts a string to a <see cref="NetAppVolumeWorkloadApplicationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator NetAppVolumeWorkloadApplicationType?(string value) => value == null ? null : new NetAppVolumeWorkloadApplicationType(value);
+        public static implicit operator NetAppVolumeWorkloadApplicationType?(string value) => value == null ? (NetAppVolumeWorkloadApplicationType?)null : new NetAppVolumeWorkloadApplicationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

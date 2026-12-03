@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.NetApp.Models
 
         /// <summary> Converts a string to a <see cref="NetAppClusterPeerStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator NetAppClusterPeerStatus?(string value) => value == null ? null : new NetAppClusterPeerStatus(value);
+        public static implicit operator NetAppClusterPeerStatus?(string value) => value == null ? (NetAppClusterPeerStatus?)null : new NetAppClusterPeerStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
