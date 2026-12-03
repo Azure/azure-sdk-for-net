@@ -462,11 +462,13 @@ Describe 'Get-PrReReviewPullRequestInput' {
 Describe 'Export-PrReReviewDependencyReport' {
     BeforeAll {
         function Invoke-DependencyReport {
-            param([object[]]$Files, [int]$MaxLookups = 30)
+            param([object[]]$Files, [int]$MaxLookups = 30, [TimeSpan]$TimeLimit)
 
             $directory = Join-Path $TestDrive ([guid]::NewGuid())
             [void][IO.Directory]::CreateDirectory($directory)
-            $null = Export-PrReReviewDependencyReport -Files $Files -Repository 'Azure/azure-sdk-for-net' -HeadSha ('a' * 40) -BaseSha ('b' * 40) -InputDirectory $directory -MaxLookups $MaxLookups
+            $limits = @{ MaxLookups = $MaxLookups }
+            if ($PSBoundParameters.ContainsKey('TimeLimit')) { $limits.TimeLimit = $TimeLimit }
+            $null = Export-PrReReviewDependencyReport -Files $Files -Repository 'Azure/azure-sdk-for-net' -HeadSha ('a' * 40) -BaseSha ('b' * 40) -InputDirectory $directory @limits
             $path = Join-Path $directory 'dependency-report.md'
             if (Test-Path -LiteralPath $path) { return [IO.File]::ReadAllText($path) }
             return $null
@@ -567,6 +569,29 @@ Describe 'Export-PrReReviewDependencyReport' {
         $report | Should -Match ([regex]::Escape('`sdk/ai/Azure.AI.Projects/src/Azure.AI.Projects.csproj` line 5: not looked up, because the report reached its lookup limit'))
         $report | Should -Not -Match 'Bad/Id'
         Assert-MockCalled Get-PrReReviewFeedText -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Uri -match 'azure\.core|azure\.identity|bad' }
+    }
+
+    It 'looks nothing up once its time limit has passed, and lists every pin as not looked up' {
+        $report = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch)) -TimeLimit ([TimeSpan]::Zero)
+
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 3: not looked up, because the report reached its time limit'))
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 4: not looked up, because the report reached its time limit'))
+        Assert-MockCalled Get-PrReReviewFeedText -ModuleName PrReReviewInput -Times 0 -Exactly
+    }
+
+    It 'makes no further request once its time limit passes partway through a package' {
+        Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText -ParameterFilter { $Uri -like '*.nuspec' } {
+            Start-Sleep -Milliseconds 1500
+            Get-TestNuspec 'Azure.AI.Extensions.OpenAI' '3.0.0-alpha.20261110.1' 'https://github.com/Azure/azure-sdk-for-net' ('c' * 40) '<group targetFramework="net8.0"><dependency id="OpenAI" version="2.14.0" /></group>'
+        }
+
+        $report = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch)) -TimeLimit ([TimeSpan]::FromSeconds(1))
+
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 3: not looked up, because the report reached its time limit'))
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 4: not looked up, because the report reached its time limit'))
+        Assert-MockCalled Get-PrReReviewFeedText -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Uri -like '*.nuspec' }
+        Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly
+        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 0 -Exactly
     }
 }
 

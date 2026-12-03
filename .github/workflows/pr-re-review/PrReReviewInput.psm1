@@ -436,10 +436,13 @@ $script:PackageFeedIndex = 'https://pkgs.dev.azure.com/azure-sdk/public/_packagi
 $script:PackagePinPattern = '<\s*(?:PackageVersion|PackageReference|GlobalPackageReference)\b(?=[^>]*\s(?:Include|Update)\s*=\s*"(?<id>[^"]*)")(?=[^>]*\s(?:Version|VersionOverride)\s*=\s*"(?<version>[^"]*)")'
 
 function Get-PrReReviewFeedText {
-    param([Parameter(Mandatory)][string]$Uri)
+    param([Parameter(Mandatory)][string]$Uri, [double]$TimeLimitSec = 32)
 
+    # Two 15-second attempts 2 seconds apart when there's time for both, otherwise one attempt that fits.
+    $retry = $TimeLimitSec -ge 32
+    $timeout = if ($retry) { 15 } else { [Math]::Clamp([int][Math]::Floor($TimeLimitSec), 1, 15) }
     try {
-        $response = Invoke-WebRequest -Uri $Uri -TimeoutSec 15 -MaximumRetryCount 1 -RetryIntervalSec 2
+        $response = Invoke-WebRequest -Uri $Uri -TimeoutSec $timeout -MaximumRetryCount ([int]$retry) -RetryIntervalSec 2
     } catch [Microsoft.PowerShell.Commands.HttpResponseException] {
         if ($_.Exception.Response.StatusCode -eq [Net.HttpStatusCode]::NotFound) { return $null }
         throw
@@ -447,6 +450,14 @@ function Get-PrReReviewFeedText {
     $content = $response.Content
     if ($content -is [byte[]]) { $content = [Text.UTF8Encoding]::new($false, $true).GetString($content) }
     return ([string]$content).TrimStart([char]0xFEFF)
+}
+
+function Get-PrReReviewTimeLeft {
+    param([Parameter(Mandatory)][DateTime]$Deadline)
+
+    $left = ($Deadline - [DateTime]::UtcNow).TotalSeconds
+    if ($left -le 0) { throw [TimeoutException]::new('The dependency report reached its time limit.') }
+    return $left
 }
 
 function Test-PrReReviewLiteralPin {
@@ -537,7 +548,8 @@ function Export-PrReReviewDependencyReport {
         [Parameter(Mandatory)][string]$InputDirectory,
         # The patches Export-PrReReviewInput recovered for files GitHub listed without one, keyed by path.
         [hashtable]$RecoveredPatches = @{},
-        [int]$MaxLookups = 30
+        [int]$MaxLookups = 30,
+        [TimeSpan]$TimeLimit = [TimeSpan]::FromMinutes(2)
     )
 
     $skipped = [System.Collections.Generic.List[string]]::new()
@@ -577,127 +589,144 @@ function Export-PrReReviewDependencyReport {
     $headPins = @{}
     $placements = @{}
     $lookups = 0
-    $deadline = [DateTime]::UtcNow.AddMinutes(2)
+    $timedOut = $false
+    $deadline = [DateTime]::UtcNow + $TimeLimit
     $sections = [System.Collections.Generic.List[string]]::new()
     foreach ($key in $packages.Keys) {
         $locations = $packages[$key]
-        if ($lookups -ge $MaxLookups -or [DateTime]::UtcNow -gt $deadline) {
+        $timedOut = $timedOut -or ([DateTime]::UtcNow -ge $deadline)
+        if ($timedOut -or $lookups -ge $MaxLookups) {
+            $limit = if ($timedOut) { 'time limit' } else { 'lookup limit' }
             foreach ($pin in $locations) {
-                $skipped.Add("- ``$($pin.Path)`` line $($pin.Line): not looked up, because the report reached its lookup limit")
+                $skipped.Add("- ``$($pin.Path)`` line $($pin.Line): not looked up, because the report reached its $limit")
             }
             continue
         }
         $lookups++
-        $first = $locations[0]
-        $lines = [System.Collections.Generic.List[string]]::new()
-        $lines.Add("## $($first.Id) $($first.Version)")
-        $lines.Add('')
-        $pinnedIn = foreach ($pin in $locations) {
-            $was = if ($null -eq $pin.Previous) { 'newly pinned' } elseif (Test-PrReReviewLiteralPin $pin.Id $pin.Previous) { "was $($pin.Previous)" } else { 'was not a literal version' }
-            "``$($pin.Path)`` line $($pin.Line) ($was)"
-        }
-        $lines.Add("- Pinned in: $($pinnedIn -join '; ')")
-
-        $nuspec = $null
+        # A package is reported whole or not at all, so one that runs out of time is listed as not looked up.
         try {
-            if (!$baseAddress) {
-                $index = ConvertFrom-Json (Get-PrReReviewFeedText $script:PackageFeedIndex)
-                $baseAddress = [string](@($index.resources | Where-Object { $_.'@type' -ceq 'PackageBaseAddress/3.0.0' })[0].'@id')
-                if ($baseAddress -cnotmatch '^https://\S+/$') { throw 'The feed index lists no package base address.' }
+            $first = $locations[0]
+            $lines = [System.Collections.Generic.List[string]]::new()
+            $lines.Add("## $($first.Id) $($first.Version)")
+            $lines.Add('')
+            $pinnedIn = foreach ($pin in $locations) {
+                $was = if ($null -eq $pin.Previous) { 'newly pinned' } elseif (Test-PrReReviewLiteralPin $pin.Id $pin.Previous) { "was $($pin.Previous)" } else { 'was not a literal version' }
+                "``$($pin.Path)`` line $($pin.Line) ($was)"
             }
-            $id, $version = $key -split '/', 2
-            $text = Get-PrReReviewFeedText "$baseAddress$id/$version/$id.nuspec"
-            if ($null -eq $text) {
-                $lines.Add('- Not found on the dev feed.')
-            } else {
-                $settings = [Xml.XmlReaderSettings]::new()
-                $settings.DtdProcessing = [Xml.DtdProcessing]::Prohibit
-                $settings.XmlResolver = $null
-                $nuspec = [xml]::new()
-                $nuspec.Load([Xml.XmlReader]::Create([IO.StringReader]::new($text), $settings))
-            }
-        } catch {
-            Write-Host "Could not look up $($first.Id) $($first.Version): $($_.Exception.Message)"
-            $lines.Add('- Lookup failed.')
+            $lines.Add("- Pinned in: $($pinnedIn -join '; ')")
+
             $nuspec = $null
-        }
-
-        if ($nuspec) {
-            $metadata = $nuspec.SelectSingleNode("/*[local-name()='package']/*[local-name()='metadata']")
-            $source = $metadata.SelectSingleNode("*[local-name()='repository']")
-            $url = if ($source) { [string]$source.GetAttribute('url') } else { '' }
-            $commit = if ($source) { [string]$source.GetAttribute('commit') } else { '' }
-            $builtFrom = if ($commit -cnotmatch '^[0-9a-f]{40}$') {
-                'not recorded'
-            } elseif ((($url.TrimEnd('/')) -replace '\.git$', '') -eq "https://github.com/$Repository") {
-                if (!$placements.ContainsKey($commit)) {
-                    $placements[$commit] = Get-PrReReviewCommitPlacement -Repository $Repository -Commit $commit -HeadSha $HeadSha -BaseSha $BaseSha
+            try {
+                if (!$baseAddress) {
+                    $left = Get-PrReReviewTimeLeft $deadline
+                    $index = ConvertFrom-Json (Get-PrReReviewFeedText $script:PackageFeedIndex -TimeLimitSec $left)
+                    $baseAddress = [string](@($index.resources | Where-Object { $_.'@type' -ceq 'PackageBaseAddress/3.0.0' })[0].'@id')
+                    if ($baseAddress -cnotmatch '^https://\S+/$') { throw 'The feed index lists no package base address.' }
                 }
-                $placements[$commit]
-            } elseif ($url -cmatch '^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') {
-                "$url commit $commit"
-            } else {
-                "commit $commit of an unrecognized repository"
-            }
-            $lines.Add("- Built from: $builtFrom")
-
-            $dependencies = $metadata.SelectSingleNode("*[local-name()='dependencies']")
-            $units = [System.Collections.Generic.List[Xml.XmlElement]]::new()
-            if ($dependencies) {
-                foreach ($group in $dependencies.SelectNodes("*[local-name()='group']")) { $units.Add($group) }
-                if ($units.Count -eq 0 -and $dependencies.SelectNodes("*[local-name()='dependency']").Count -gt 0) { $units.Add($dependencies) }
-            }
-            $sets = [ordered]@{}
-            $all = [System.Collections.Generic.List[object]]::new()
-            foreach ($unit in $units) {
-                $framework = [string]$unit.GetAttribute('targetFramework')
-                if ([object]::ReferenceEquals($unit, $dependencies) -or !$framework) { $framework = 'all frameworks' }
-                elseif ($framework -cnotmatch '^[A-Za-z0-9.+_-]{1,40}$') { $framework = 'an unnamed framework' }
-                $entries = foreach ($dependency in $unit.SelectNodes("*[local-name()='dependency']")) {
-                    $dependencyId = [string]$dependency.GetAttribute('id')
-                    $dependencyVersion = [string]$dependency.GetAttribute('version')
-                    if ($dependencyId.Length -gt 100 -or $dependencyId -cnotmatch '^[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*$') { continue }
-                    if ($dependencyVersion -cnotmatch '^[\[(]?[0-9A-Za-z.+, -]{0,60}[\])]?$') { $dependencyVersion = '' }
-                    $all.Add([pscustomobject]@{ Id = $dependencyId; Version = $dependencyVersion })
-                    "$dependencyId $dependencyVersion".Trim()
+                $id, $version = $key -split '/', 2
+                $left = Get-PrReReviewTimeLeft $deadline
+                $text = Get-PrReReviewFeedText "$baseAddress$id/$version/$id.nuspec" -TimeLimitSec $left
+                if ($null -eq $text) {
+                    $lines.Add('- Not found on the dev feed.')
+                } else {
+                    $settings = [Xml.XmlReaderSettings]::new()
+                    $settings.DtdProcessing = [Xml.DtdProcessing]::Prohibit
+                    $settings.XmlResolver = $null
+                    $nuspec = [xml]::new()
+                    $nuspec.Load([Xml.XmlReader]::Create([IO.StringReader]::new($text), $settings))
                 }
-                $set = if ($entries) { $entries -join ', ' } else { 'none' }
-                if (!$sets.Contains($set)) { $sets[$set] = [System.Collections.Generic.List[string]]::new() }
-                $sets[$set].Add($framework)
-            }
-            if ($sets.Count -eq 0) {
-                $lines.Add('- Dependencies: none')
-            }
-            foreach ($set in $sets.Keys) {
-                $lines.Add("- Dependencies for $($sets[$set] -join ', '): $set")
+            } catch {
+                if ($_.Exception -is [TimeoutException] -and [DateTime]::UtcNow -ge $deadline) { throw }
+                Write-Host "Could not look up $($first.Id) $($first.Version): $($_.Exception.Message)"
+                $lines.Add('- Lookup failed.')
+                $nuspec = $null
             }
 
-            $differences = [System.Collections.Generic.List[string]]::new()
-            foreach ($path in @($locations.Path | Select-Object -Unique)) {
-                if (!$headPins.ContainsKey($path)) {
-                    $headPins[$path] = @(try {
-                        foreach ($line in ((Get-PrReReviewHeadContent -Repository $Repository -HeadSha $HeadSha -Path $path) -split "`n")) {
-                            $match = [regex]::Match($line, $script:PackagePinPattern)
-                            if ($match.Success -and (Test-PrReReviewLiteralPin $match.Groups['id'].Value $match.Groups['version'].Value)) {
-                                [pscustomobject]@{ Id = $match.Groups['id'].Value; Version = $match.Groups['version'].Value }
+            if ($nuspec) {
+                $metadata = $nuspec.SelectSingleNode("/*[local-name()='package']/*[local-name()='metadata']")
+                $source = $metadata.SelectSingleNode("*[local-name()='repository']")
+                $url = if ($source) { [string]$source.GetAttribute('url') } else { '' }
+                $commit = if ($source) { [string]$source.GetAttribute('commit') } else { '' }
+                $builtFrom = if ($commit -cnotmatch '^[0-9a-f]{40}$') {
+                    'not recorded'
+                } elseif ((($url.TrimEnd('/')) -replace '\.git$', '') -eq "https://github.com/$Repository") {
+                    if (!$placements.ContainsKey($commit)) {
+                        $null = Get-PrReReviewTimeLeft $deadline
+                        $placements[$commit] = Get-PrReReviewCommitPlacement -Repository $Repository -Commit $commit -HeadSha $HeadSha -BaseSha $BaseSha
+                    }
+                    $placements[$commit]
+                } elseif ($url -cmatch '^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') {
+                    "$url commit $commit"
+                } else {
+                    "commit $commit of an unrecognized repository"
+                }
+                $lines.Add("- Built from: $builtFrom")
+
+                $dependencies = $metadata.SelectSingleNode("*[local-name()='dependencies']")
+                $units = [System.Collections.Generic.List[Xml.XmlElement]]::new()
+                if ($dependencies) {
+                    foreach ($group in $dependencies.SelectNodes("*[local-name()='group']")) { $units.Add($group) }
+                    if ($units.Count -eq 0 -and $dependencies.SelectNodes("*[local-name()='dependency']").Count -gt 0) { $units.Add($dependencies) }
+                }
+                $sets = [ordered]@{}
+                $all = [System.Collections.Generic.List[object]]::new()
+                foreach ($unit in $units) {
+                    $framework = [string]$unit.GetAttribute('targetFramework')
+                    if ([object]::ReferenceEquals($unit, $dependencies) -or !$framework) { $framework = 'all frameworks' }
+                    elseif ($framework -cnotmatch '^[A-Za-z0-9.+_-]{1,40}$') { $framework = 'an unnamed framework' }
+                    $entries = foreach ($dependency in $unit.SelectNodes("*[local-name()='dependency']")) {
+                        $dependencyId = [string]$dependency.GetAttribute('id')
+                        $dependencyVersion = [string]$dependency.GetAttribute('version')
+                        if ($dependencyId.Length -gt 100 -or $dependencyId -cnotmatch '^[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*$') { continue }
+                        if ($dependencyVersion -cnotmatch '^[\[(]?[0-9A-Za-z.+, -]{0,60}[\])]?$') { $dependencyVersion = '' }
+                        $all.Add([pscustomobject]@{ Id = $dependencyId; Version = $dependencyVersion })
+                        "$dependencyId $dependencyVersion".Trim()
+                    }
+                    $set = if ($entries) { $entries -join ', ' } else { 'none' }
+                    if (!$sets.Contains($set)) { $sets[$set] = [System.Collections.Generic.List[string]]::new() }
+                    $sets[$set].Add($framework)
+                }
+                if ($sets.Count -eq 0) {
+                    $lines.Add('- Dependencies: none')
+                }
+                foreach ($set in $sets.Keys) {
+                    $lines.Add("- Dependencies for $($sets[$set] -join ', '): $set")
+                }
+
+                $differences = [System.Collections.Generic.List[string]]::new()
+                foreach ($path in @($locations.Path | Select-Object -Unique)) {
+                    if (!$headPins.ContainsKey($path)) {
+                        $null = Get-PrReReviewTimeLeft $deadline
+                        $headPins[$path] = @(try {
+                            foreach ($line in ((Get-PrReReviewHeadContent -Repository $Repository -HeadSha $HeadSha -Path $path) -split "`n")) {
+                                $match = [regex]::Match($line, $script:PackagePinPattern)
+                                if ($match.Success -and (Test-PrReReviewLiteralPin $match.Groups['id'].Value $match.Groups['version'].Value)) {
+                                    [pscustomobject]@{ Id = $match.Groups['id'].Value; Version = $match.Groups['version'].Value }
+                                }
                             }
+                        } catch {
+                            Write-Host "Could not read $path at the head commit: $($_.Exception.Message)"
+                        })
+                    }
+                    foreach ($dependency in ($all | Sort-Object Id, Version -Unique)) {
+                        foreach ($pinned in ($headPins[$path] | Where-Object { $_.Id -eq $dependency.Id -and $_.Version -cne $dependency.Version })) {
+                            $difference = "$($pinned.Id) $($pinned.Version) in ``$path``"
+                            if (!$differences.Contains($difference)) { $differences.Add($difference) }
                         }
-                    } catch {
-                        Write-Host "Could not read $path at the head commit: $($_.Exception.Message)"
-                    })
-                }
-                foreach ($dependency in ($all | Sort-Object Id, Version -Unique)) {
-                    foreach ($pinned in ($headPins[$path] | Where-Object { $_.Id -eq $dependency.Id -and $_.Version -cne $dependency.Version })) {
-                        $difference = "$($pinned.Id) $($pinned.Version) in ``$path``"
-                        if (!$differences.Contains($difference)) { $differences.Add($difference) }
                     }
                 }
+                if ($differences.Count -gt 0) {
+                    $lines.Add("- Pinned differently in the same file: $($differences -join '; ')")
+                }
             }
-            if ($differences.Count -gt 0) {
-                $lines.Add("- Pinned differently in the same file: $($differences -join '; ')")
+            $sections.Add($lines -join "`n")
+        } catch [TimeoutException] {
+            Write-Host "The dependency report reached its time limit at $($locations[0].Id) $($locations[0].Version)."
+            $timedOut = $true
+            foreach ($pin in $locations) {
+                $skipped.Add("- ``$($pin.Path)`` line $($pin.Line): not looked up, because the report reached its time limit")
             }
         }
-        $sections.Add($lines -join "`n")
     }
     if ($skipped.Count -gt 0) {
         $sections.Add("## Not looked up`n`n$($skipped -join "`n")")
