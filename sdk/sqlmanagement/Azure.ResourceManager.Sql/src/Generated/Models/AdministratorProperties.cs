@@ -35,14 +35,16 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="sid"> SID (object ID) of the server administrator. </param>
         /// <param name="tenantId"> Tenant ID of the administrator. </param>
         /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <param name="status"> The status of the external administrator. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AdministratorProperties(SqlAdministratorType? administratorType, string login, Guid sid, Guid? tenantId, bool? isAzureADOnlyAuthenticationEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AdministratorProperties(SqlAdministratorType? administratorType, string login, Guid sid, Guid? tenantId, bool? isAzureADOnlyAuthenticationEnabled, ExternalAdminStatus? status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AdministratorType = administratorType;
             Login = login;
             Sid = sid;
             TenantId = tenantId;
             IsAzureADOnlyAuthenticationEnabled = isAzureADOnlyAuthenticationEnabled;
+            Status = status;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -65,5 +67,9 @@ namespace Azure.ResourceManager.Sql.Models
         /// <summary> Azure Active Directory only Authentication enabled. </summary>
         [WirePath("azureADOnlyAuthentication")]
         public bool? IsAzureADOnlyAuthenticationEnabled { get; }
+
+        /// <summary> The status of the external administrator. </summary>
+        [WirePath("status")]
+        public ExternalAdminStatus? Status { get; }
     }
 }

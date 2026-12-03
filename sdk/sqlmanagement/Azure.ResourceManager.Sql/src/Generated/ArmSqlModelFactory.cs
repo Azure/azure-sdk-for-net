@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Net;
+using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Sql;
@@ -595,6 +596,53 @@ namespace Azure.ResourceManager.Sql.Models
             return new SqlResourceMoveDefinition(id, default);
         }
 
+        /// <summary> A query execution statistics. </summary>
+        /// <param name="intervalType"> Interval type (length). </param>
+        /// <param name="intervalStartsOn"> The start time for the metric (ISO-8601 format). </param>
+        /// <param name="executionCount"> Execution count of a query in this interval. </param>
+        /// <param name="metrics"> List of metric objects for one interval. </param>
+        /// <returns> A new <see cref="Models.QueryStatisticsDatabase"/> instance for mocking. </returns>
+        public static QueryStatisticsDatabase QueryStatisticsDatabase(QueryTimeGrainType? intervalType = default, DateTimeOffset? intervalStartsOn = default, int? executionCount = default, IEnumerable<MetricQuery> metrics = default)
+        {
+            metrics ??= new ChangeTrackingList<MetricQuery>();
+
+            return new QueryStatisticsDatabase(intervalType, intervalStartsOn, executionCount, (metrics ?? new ChangeTrackingList<MetricQuery>()).ToList(), default);
+        }
+
+        /// <summary> A query metric. </summary>
+        /// <param name="name"> The name information for the metric. </param>
+        /// <param name="displayName"> The UI appropriate name for the metric. </param>
+        /// <param name="unit"> The unit of the metric. </param>
+        /// <param name="min"> Metric value when min() aggregate function is used over the interval. </param>
+        /// <param name="max"> Metric value when max() aggregate function is used over the interval. </param>
+        /// <param name="avg"> Metric value when avg() aggregate function is used over the interval. </param>
+        /// <param name="sum"> Metric value when sum() aggregate function is used over the interval. </param>
+        /// <param name="stdev"> Metric value when stdev aggregate function is used over the interval. </param>
+        /// <returns> A new <see cref="Models.MetricQuery"/> instance for mocking. </returns>
+        public static MetricQuery MetricQuery(string name = default, string displayName = default, QueryMetricUnitType? unit = default, double? min = default, double? max = default, double? avg = default, double? sum = default, double? stdev = default)
+        {
+            return new MetricQuery(
+                name,
+                displayName,
+                unit,
+                min,
+                max,
+                avg,
+                sum,
+                stdev,
+                default);
+        }
+
+        /// <summary> Text of a requested database query. </summary>
+        /// <param name="type"> The type of the query text result: Microsoft.Sql/servers/databases/topQueries/queryText. </param>
+        /// <param name="name"> The name of the query text result. Always "current". </param>
+        /// <param name="queryText"> The SQL text of the query. Omitted when query text is not included. </param>
+        /// <returns> A new <see cref="Models.QueryTextDatabase"/> instance for mocking. </returns>
+        public static QueryTextDatabase QueryTextDatabase(string @type = default, string name = default, string queryText = default)
+        {
+            return new QueryTextDatabase(@type, name, queryText, default);
+        }
+
         /// <param name="id"> Resource ID. </param>
         /// <param name="name"> Resource name. </param>
         /// <param name="resourceType"> Resource type. </param>
@@ -785,8 +833,9 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="sid"> SID (object ID) of the server administrator. </param>
         /// <param name="tenantId"> Tenant ID of the administrator. </param>
         /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <param name="status"> The status of the external administrator. </param>
         /// <returns> A new <see cref="Models.ServerExternalAdministrator"/> instance for mocking. </returns>
-        public static ServerExternalAdministrator ServerExternalAdministrator(SqlAdministratorType? administratorType = default, SqlServerPrincipalType? principalType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default)
+        public static ServerExternalAdministrator ServerExternalAdministrator(SqlAdministratorType? administratorType = default, SqlServerPrincipalType? principalType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default, ExternalAdminStatus? status = default)
         {
             return new ServerExternalAdministrator(
                 administratorType,
@@ -795,6 +844,7 @@ namespace Azure.ResourceManager.Sql.Models
                 sid,
                 tenantId,
                 isAzureADOnlyAuthenticationEnabled,
+                status,
                 default);
         }
 
@@ -2169,11 +2219,11 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="restorePointInTime"> Conditional. If createMode is PointInTimeRestore, this value is required. Specifies the point in time (ISO8601 format) of the source database that will be restored to create the new database. </param>
         /// <param name="defaultSecondaryLocation"> Geo paired region. </param>
         /// <param name="catalogCollation"> Collation of the metadata catalog. </param>
-        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup of an existing database. SourceDatabaseName, SourceManagedInstanceName and PointInTime must be specified. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
+        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup. Specify sourceDatabaseId for an existing database or restorableDroppedDatabaseId for a dropped database, and specify restorePointInTime. The dropped database can be on an existing or dropped managed instance. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
         /// <param name="storageContainerUri"> Conditional. If createMode is RestoreExternalBackup, this value is required. Specifies the uri of the storage container where backups for this restore are stored. </param>
         /// <param name="sourceDatabaseId"> The resource identifier of the source database associated with create operation of this database. </param>
         /// <param name="crossSubscriptionSourceDatabaseId"> The resource identifier of the cross-subscription source database associated with create operation of this database. </param>
-        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. </param>
+        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. This may identify a database on a dropped managed instance. </param>
         /// <param name="crossSubscriptionRestorableDroppedDatabaseId"> The restorable cross-subscription dropped database resource id to restore when creating this database. </param>
         /// <param name="storageContainerIdentity"> Conditional. If createMode is RestoreExternalBackup, this value is used. Specifies the identity used for storage container authentication. Can be 'SharedAccessSignature' or 'ManagedIdentity'; if not specified 'SharedAccessSignature' is assumed. </param>
         /// <param name="storageContainerSasToken"> Conditional. If createMode is RestoreExternalBackup and storageContainerIdentity is not ManagedIdentity, this value is required. Specifies the storage container sas token. </param>
@@ -2243,11 +2293,11 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="restorePointInTime"> Conditional. If createMode is PointInTimeRestore, this value is required. Specifies the point in time (ISO8601 format) of the source database that will be restored to create the new database. </param>
         /// <param name="defaultSecondaryLocation"> Geo paired region. </param>
         /// <param name="catalogCollation"> Collation of the metadata catalog. </param>
-        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup of an existing database. SourceDatabaseName, SourceManagedInstanceName and PointInTime must be specified. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
+        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup. Specify sourceDatabaseId for an existing database or restorableDroppedDatabaseId for a dropped database, and specify restorePointInTime. The dropped database can be on an existing or dropped managed instance. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
         /// <param name="storageContainerUri"> Conditional. If createMode is RestoreExternalBackup, this value is required. Specifies the uri of the storage container where backups for this restore are stored. </param>
         /// <param name="sourceDatabaseId"> The resource identifier of the source database associated with create operation of this database. </param>
         /// <param name="crossSubscriptionSourceDatabaseId"> The resource identifier of the cross-subscription source database associated with create operation of this database. </param>
-        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. </param>
+        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. This may identify a database on a dropped managed instance. </param>
         /// <param name="crossSubscriptionRestorableDroppedDatabaseId"> The restorable cross-subscription dropped database resource id to restore when creating this database. </param>
         /// <param name="storageContainerIdentity"> Conditional. If createMode is RestoreExternalBackup, this value is used. Specifies the identity used for storage container authentication. Can be 'SharedAccessSignature' or 'ManagedIdentity'; if not specified 'SharedAccessSignature' is assumed. </param>
         /// <param name="storageContainerSasToken"> Conditional. If createMode is RestoreExternalBackup and storageContainerIdentity is not ManagedIdentity, this value is required. Specifies the storage container sas token. </param>
@@ -2356,7 +2406,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// Restore: Creates an instance by restoring a set of backups to specific point in time. RestorePointInTime and SourceManagedInstanceId must be specified.
         /// </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of the managed instance. </param>
-        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. </param>
+        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </param>
         /// <param name="administratorLogin"> Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). </param>
         /// <param name="administratorLoginPassword"> The administrator login password (required for managed instance creation). </param>
         /// <param name="subnetId"> Subnet resource ID for the managed instance. </param>
@@ -2533,7 +2583,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// Restore: Creates an instance by restoring a set of backups to specific point in time. RestorePointInTime and SourceManagedInstanceId must be specified.
         /// </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of the managed instance. </param>
-        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. </param>
+        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </param>
         /// <param name="administratorLogin"> Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). </param>
         /// <param name="administratorLoginPassword"> The administrator login password (required for managed instance creation). </param>
         /// <param name="subnetId"> Subnet resource ID for the managed instance. </param>
@@ -2779,6 +2829,46 @@ namespace Azure.ResourceManager.Sql.Models
         public static ManagedInstanceValidateAzureKeyVaultEncryptionKeyContent ManagedInstanceValidateAzureKeyVaultEncryptionKeyContent(Uri tdeKeyUri = default)
         {
             return new ManagedInstanceValidateAzureKeyVaultEncryptionKeyContent(tdeKeyUri, default);
+        }
+
+        /// <summary> An operation on a database in a distributed availability group. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="Sql.DistributedAvailabilityGroupDatabaseOperationData"/> instance for mocking. </returns>
+        public static DistributedAvailabilityGroupDatabaseOperationData DistributedAvailabilityGroupDatabaseOperationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DistributedAvailabilityGroupDatabaseOperationProperties properties = default)
+        {
+            return new DistributedAvailabilityGroupDatabaseOperationData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> The properties of a database operation in a distributed availability group. </summary>
+        /// <param name="parentOperationId"> The ID of the link operation that started this database operation. </param>
+        /// <param name="databaseName"> The name of the database the operation is performed on. </param>
+        /// <param name="operationType"> The type of the operation. </param>
+        /// <param name="status"> The operation status. </param>
+        /// <param name="startsOn"> The operation start time (UTC). </param>
+        /// <param name="lastModifiedOn"> The time of the last operation status change (UTC). </param>
+        /// <param name="error"> The error details. Set only when the operation fails. </param>
+        /// <returns> A new <see cref="Models.DistributedAvailabilityGroupDatabaseOperationProperties"/> instance for mocking. </returns>
+        public static DistributedAvailabilityGroupDatabaseOperationProperties DistributedAvailabilityGroupDatabaseOperationProperties(Guid? parentOperationId = default, string databaseName = default, DatabaseOperationType? operationType = default, ManagementOperationState? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? lastModifiedOn = default, ResponseError error = default)
+        {
+            return new DistributedAvailabilityGroupDatabaseOperationProperties(
+                parentOperationId,
+                databaseName,
+                operationType,
+                status,
+                startsOn,
+                lastModifiedOn,
+                error,
+                default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3028,6 +3118,50 @@ namespace Azure.ResourceManager.Sql.Models
                 (partnerServers ?? new ChangeTrackingList<PartnerServerInfo>()).ToList(),
                 secondaryType,
                 default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="provisioningState"> Provisioning state of the reader endpoint. </param>
+        /// <param name="readerEndpointPrimaryInfo"> Primary database and server of the reader endpoint. </param>
+        /// <param name="databases"> List of databases in the reader endpoint. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> Resource location inherited from the parent server. </param>
+        /// <returns> A new <see cref="Sql.ReaderEndpointData"/> instance for mocking. </returns>
+        public static ReaderEndpointData ReaderEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReaderEndpointProvisioningState? provisioningState = default, ReaderEndpointPrimaryInfo readerEndpointPrimaryInfo = default, IEnumerable<ResourceIdentifier> databases = default, IDictionary<string, string> tags = default, string location = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ReaderEndpointData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                provisioningState is null && readerEndpointPrimaryInfo is null && databases is null ? default : new ReaderEndpointProperties(provisioningState, readerEndpointPrimaryInfo, (databases ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default),
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                default);
+        }
+
+        /// <summary> Primary server and database of the reader endpoint. </summary>
+        /// <param name="primaryDatabaseId"> Resource ID of the reader endpoint's primary database. </param>
+        /// <param name="primaryServerId"> Resource ID of the reader endpoint's primary server. </param>
+        /// <returns> A new <see cref="Models.ReaderEndpointPrimaryInfo"/> instance for mocking. </returns>
+        public static ReaderEndpointPrimaryInfo ReaderEndpointPrimaryInfo(ResourceIdentifier primaryDatabaseId = default, ResourceIdentifier primaryServerId = default)
+        {
+            return new ReaderEndpointPrimaryInfo(primaryDatabaseId, primaryServerId, default);
+        }
+
+        /// <param name="databases"> List of databases in the reader endpoint. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.ReaderEndpointPatch"/> instance for mocking. </returns>
+        public static ReaderEndpointPatch ReaderEndpointPatch(IEnumerable<ResourceIdentifier> databases = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ReaderEndpointPatch(databases is null ? default : new ReaderEndpointUpdateProperties((databases ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3709,6 +3843,127 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
+        /// <summary> A restorable database under a dropped managed instance. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="Sql.RestorableDroppedManagedDatabaseFromDroppedManagedInstanceData"/> instance for mocking. </returns>
+        public static RestorableDroppedManagedDatabaseFromDroppedManagedInstanceData RestorableDroppedManagedDatabaseFromDroppedManagedInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RestorableDroppedManagedDatabaseProperties properties = default)
+        {
+            return new RestorableDroppedManagedDatabaseFromDroppedManagedInstanceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> The restorable dropped managed database's properties. </summary>
+        /// <param name="databaseName"> The name of the database. </param>
+        /// <param name="createdOn"> The creation date of the database (ISO8601 format). </param>
+        /// <param name="deletedOn"> The deletion date of the database (ISO8601 format). </param>
+        /// <param name="earliestRestoreOn"> The earliest restore date of the database (ISO8601 format). </param>
+        /// <param name="resourceGroupName"> The name of the resource group that contained the source managed instance. </param>
+        /// <returns> A new <see cref="Models.RestorableDroppedManagedDatabaseProperties"/> instance for mocking. </returns>
+        public static RestorableDroppedManagedDatabaseProperties RestorableDroppedManagedDatabaseProperties(string databaseName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, DateTimeOffset? earliestRestoreOn = default, string resourceGroupName = default)
+        {
+            return new RestorableDroppedManagedDatabaseProperties(
+                databaseName,
+                createdOn,
+                deletedOn,
+                earliestRestoreOn,
+                resourceGroupName,
+                default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="databaseName"> The name of the database. </param>
+        /// <param name="createdOn"> The creation date of the database (ISO8601 format). </param>
+        /// <param name="deletedOn"> The deletion date of the database (ISO8601 format). </param>
+        /// <param name="earliestRestoreOn"> The earliest restore date of the database (ISO8601 format). </param>
+        /// <param name="resourceGroupName"> The name of the resource group that contained the source managed instance. </param>
+        /// <returns> A new <see cref="Sql.RestorableDroppedManagedDatabaseData"/> instance for mocking. </returns>
+        public static RestorableDroppedManagedDatabaseData RestorableDroppedManagedDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string databaseName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, DateTimeOffset? earliestRestoreOn = default, string resourceGroupName = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new RestorableDroppedManagedDatabaseData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                databaseName is null && createdOn is null && deletedOn is null && earliestRestoreOn is null && resourceGroupName is null ? default : new RestorableDroppedManagedDatabaseProperties(
+                    databaseName,
+                    createdOn,
+                    deletedOn,
+                    earliestRestoreOn,
+                    resourceGroupName,
+                    default),
+                default);
+        }
+
+        /// <summary> A restorable dropped managed instance in a location. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> Resource properties. </param>
+        /// <returns> A new <see cref="Sql.RestorableDroppedManagedInstanceByLocationData"/> instance for mocking. </returns>
+        public static RestorableDroppedManagedInstanceByLocationData RestorableDroppedManagedInstanceByLocationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RestorableDroppedManagedInstanceProperties properties = default)
+        {
+            return new RestorableDroppedManagedInstanceByLocationData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Metadata retained for a dropped managed instance. </summary>
+        /// <param name="managedInstanceName"> The name of the managed instance. </param>
+        /// <param name="createdOn"> The creation time of the managed instance (ISO8601 format). </param>
+        /// <param name="deletedOn"> The deletion time of the managed instance (ISO8601 format). </param>
+        /// <param name="serviceLevelObjective"> The SLO of the managed instance. </param>
+        /// <param name="reservedStorageSizeGb"> The reserved storage size of the managed instance in gigabytes. </param>
+        /// <param name="resourceGroupName"> The name of the resource group that contained the managed instance. </param>
+        /// <param name="edition"> The edition of the managed instance. </param>
+        /// <param name="vCores"> The number of virtual cores provisioned for the managed instance. </param>
+        /// <param name="dnsZone"> The DNS zone of the managed instance. </param>
+        /// <param name="zoneRedundant"> Whether the managed instance used zone redundancy. </param>
+        /// <param name="backupStorageAccountType"> The backup storage redundancy used by the managed instance. </param>
+        /// <param name="versionEdition"> The SQL engine version edition of the managed instance. </param>
+        /// <param name="state"> The customer-visible state of the dropped managed instance. </param>
+        /// <returns> A new <see cref="Models.RestorableDroppedManagedInstanceProperties"/> instance for mocking. </returns>
+        public static RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, string serviceLevelObjective = default, int? reservedStorageSizeGb = default, string resourceGroupName = default, string edition = default, int? vCores = default, string dnsZone = default, bool? zoneRedundant = default, string backupStorageAccountType = default, string versionEdition = default, string state = default)
+        {
+            return new RestorableDroppedManagedInstanceProperties(
+                managedInstanceName,
+                createdOn,
+                deletedOn,
+                serviceLevelObjective,
+                reservedStorageSizeGb,
+                resourceGroupName,
+                edition,
+                vCores,
+                dnsZone,
+                zoneRedundant,
+                backupStorageAccountType,
+                versionEdition,
+                state,
+                default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -4047,6 +4302,26 @@ namespace Azure.ResourceManager.Sql.Models
                 resourceType,
                 systemData,
                 privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new ManagedInstancePrivateEndpointConnectionProperties(privateEndpointId is null ? default : new ManagedInstancePrivateEndpointProperty(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default),
+                default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="serverProtectionBlockDropWhenImmutablePitrBackupInRetention">
+        /// Block server deletion while any live or dropped user database has immutable
+        /// point-in-time restore backups within retention.
+        /// </param>
+        /// <returns> A new <see cref="Sql.ManagedInstanceServerProtectionSettingsData"/> instance for mocking. </returns>
+        public static ManagedInstanceServerProtectionSettingsData ManagedInstanceServerProtectionSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention = default)
+        {
+            return new ManagedInstanceServerProtectionSettingsData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                new ServerProtectionSettingsProperties(serverProtectionBlockDropWhenImmutablePitrBackupInRetention, default),
                 default);
         }
 
@@ -4425,51 +4700,27 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="databaseName"> The name of the database. </param>
-        /// <param name="createdOn"> The creation date of the database (ISO8601 format). </param>
-        /// <param name="deletedOn"> The deletion date of the database (ISO8601 format). </param>
-        /// <param name="earliestRestoreOn"> The earliest restore date of the database (ISO8601 format). </param>
-        /// <returns> A new <see cref="Sql.RestorableDroppedManagedDatabaseData"/> instance for mocking. </returns>
-        public static RestorableDroppedManagedDatabaseData RestorableDroppedManagedDatabaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string databaseName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, DateTimeOffset? earliestRestoreOn = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RestorableDroppedManagedDatabaseData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                databaseName is null && createdOn is null && deletedOn is null && earliestRestoreOn is null ? default : new RestorableDroppedManagedDatabaseProperties(databaseName, createdOn, deletedOn, earliestRestoreOn, default),
-                default);
-        }
-
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="administratorType"> Type of the sever administrator. </param>
         /// <param name="login"> Login name of the server administrator. </param>
         /// <param name="sid"> SID (object ID) of the server administrator. </param>
         /// <param name="tenantId"> Tenant ID of the administrator. </param>
         /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <param name="status"> The status of the external administrator. </param>
         /// <returns> A new <see cref="Sql.SqlServerAzureADAdministratorData"/> instance for mocking. </returns>
-        public static SqlServerAzureADAdministratorData SqlServerAzureADAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlAdministratorType? administratorType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default)
+        public static SqlServerAzureADAdministratorData SqlServerAzureADAdministratorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SqlAdministratorType? administratorType = default, string login = default, Guid? sid = default, Guid? tenantId = default, bool? isAzureADOnlyAuthenticationEnabled = default, ExternalAdminStatus? status = default)
         {
             return new SqlServerAzureADAdministratorData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                administratorType is null && login is null && sid is null && tenantId is null && isAzureADOnlyAuthenticationEnabled is null ? default : new AdministratorProperties(
+                administratorType is null && login is null && sid is null && tenantId is null && isAzureADOnlyAuthenticationEnabled is null && status is null ? default : new AdministratorProperties(
                     administratorType,
                     login,
                     sid.GetValueOrDefault(),
                     tenantId,
                     isAzureADOnlyAuthenticationEnabled,
+                    status,
                     default),
                 default);
         }
@@ -4630,6 +4881,26 @@ namespace Azure.ResourceManager.Sql.Models
                     default),
                 kind,
                 location,
+                default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="serverProtectionBlockDropWhenImmutablePitrBackupInRetention">
+        /// Block server deletion while any live or dropped user database has immutable
+        /// point-in-time restore backups within retention.
+        /// </param>
+        /// <returns> A new <see cref="Sql.ServerProtectionSettingsData"/> instance for mocking. </returns>
+        public static ServerProtectionSettingsData ServerProtectionSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BlockDropWhenImmutablePitrBackupInRetention serverProtectionBlockDropWhenImmutablePitrBackupInRetention = default)
+        {
+            return new ServerProtectionSettingsData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                new ServerProtectionSettingsProperties(serverProtectionBlockDropWhenImmutablePitrBackupInRetention, default),
                 default);
         }
 
@@ -5306,6 +5577,68 @@ namespace Azure.ResourceManager.Sql.Models
         public static SqlSynapseLinkWorkspaceInfo SqlSynapseLinkWorkspaceInfo(ResourceIdentifier workspaceId = default, string linkConnectionName = default)
         {
             return new SqlSynapseLinkWorkspaceInfo(workspaceId, linkConnectionName, default);
+        }
+
+        /// <summary> Top resource consuming queries on database. </summary>
+        /// <param name="type"> The Azure resource type reported for the top queries results. </param>
+        /// <param name="numberOfTopQueries"> Requested number of top queries. </param>
+        /// <param name="aggregationFunction"> Aggregation function used to calculate query metrics. </param>
+        /// <param name="executionType"> Requested execution type of top queries. </param>
+        /// <param name="observedMetric"> Metric used to rank queries. </param>
+        /// <param name="intervalType"> Interval type (length). </param>
+        /// <param name="observationStartsOn"> The start time for the metric. </param>
+        /// <param name="observationEndsOn"> The end time for the metric. </param>
+        /// <param name="queries"> List of top resource consuming queries with appropriate metric data. </param>
+        /// <returns> A new <see cref="Models.TopQueriesDatabase"/> instance for mocking. </returns>
+        public static TopQueriesDatabase TopQueriesDatabase(string @type = default, int? numberOfTopQueries = default, AggregationFunctionType? aggregationFunction = default, ExecutionType? executionType = default, SqlMetricType? observedMetric = default, QueryTimeGrainType? intervalType = default, DateTimeOffset? observationStartsOn = default, DateTimeOffset? observationEndsOn = default, IEnumerable<QueryMetrics> queries = default)
+        {
+            queries ??= new ChangeTrackingList<QueryMetrics>();
+
+            return new TopQueriesDatabase(
+                @type,
+                numberOfTopQueries,
+                aggregationFunction,
+                executionType,
+                observedMetric,
+                intervalType,
+                observationStartsOn,
+                observationEndsOn,
+                (queries ?? new ChangeTrackingList<QueryMetrics>()).ToList(),
+                default);
+        }
+
+        /// <summary> Metrics of a query execution. </summary>
+        /// <param name="queryId"> Unique query id. </param>
+        /// <param name="intervals"> List of intervals with appropriate metric data. </param>
+        /// <returns> A new <see cref="Models.QueryMetrics"/> instance for mocking. </returns>
+        public static QueryMetrics QueryMetrics(long? queryId = default, IEnumerable<QueryMetricIntervalDetails> intervals = default)
+        {
+            intervals ??= new ChangeTrackingList<QueryMetricIntervalDetails>();
+
+            return new QueryMetrics(queryId, (intervals ?? new ChangeTrackingList<QueryMetricIntervalDetails>()).ToList(), default);
+        }
+
+        /// <summary> Properties of a query metrics interval. </summary>
+        /// <param name="intervalStartsOn"> The start time for the metric interval. </param>
+        /// <param name="executionCount"> Execution count of a query in this interval. </param>
+        /// <param name="metrics"> List of metric objects for this interval. </param>
+        /// <returns> A new <see cref="Models.QueryMetricIntervalDetails"/> instance for mocking. </returns>
+        public static QueryMetricIntervalDetails QueryMetricIntervalDetails(DateTimeOffset? intervalStartsOn = default, int? executionCount = default, IEnumerable<QueryMetric> metrics = default)
+        {
+            metrics ??= new ChangeTrackingList<QueryMetric>();
+
+            return new QueryMetricIntervalDetails(intervalStartsOn, executionCount, (metrics ?? new ChangeTrackingList<QueryMetric>()).ToList(), default);
+        }
+
+        /// <summary> Properties of a topquery metric in one interval. </summary>
+        /// <param name="name"> The name information for the metric. </param>
+        /// <param name="displayName"> The UI appropriate name for the metric. </param>
+        /// <param name="unit"> The unit of the metric. </param>
+        /// <param name="value"> The value of the metric. </param>
+        /// <returns> A new <see cref="Models.QueryMetric"/> instance for mocking. </returns>
+        public static QueryMetric QueryMetric(string name = default, string displayName = default, QueryMetricUnitType? unit = default, double? value = default)
+        {
+            return new QueryMetric(name, displayName, unit, value, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -8216,11 +8549,11 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="restorePointInTime"> Conditional. If createMode is PointInTimeRestore, this value is required. Specifies the point in time (ISO8601 format) of the source database that will be restored to create the new database. </param>
         /// <param name="defaultSecondaryLocation"> Geo paired region. </param>
         /// <param name="catalogCollation"> Collation of the metadata catalog. </param>
-        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup of an existing database. SourceDatabaseName, SourceManagedInstanceName and PointInTime must be specified. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
+        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup. Specify sourceDatabaseId for an existing database or restorableDroppedDatabaseId for a dropped database, and specify restorePointInTime. The dropped database can be on an existing or dropped managed instance. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
         /// <param name="storageContainerUri"> Conditional. If createMode is RestoreExternalBackup, this value is required. Specifies the uri of the storage container where backups for this restore are stored. </param>
         /// <param name="sourceDatabaseId"> The resource identifier of the source database associated with create operation of this database. </param>
         /// <param name="crossSubscriptionSourceDatabaseId"> The resource identifier of the cross-subscription source database associated with create operation of this database. </param>
-        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. </param>
+        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. This may identify a database on a dropped managed instance. </param>
         /// <param name="crossSubscriptionRestorableDroppedDatabaseId"> The restorable cross-subscription dropped database resource id to restore when creating this database. </param>
         /// <param name="storageContainerIdentity"> Conditional. If createMode is RestoreExternalBackup, this value is used. Specifies the identity used for storage container authentication. Can be 'SharedAccessSignature' or 'ManagedIdentity'; if not specified 'SharedAccessSignature' is assumed. </param>
         /// <param name="storageContainerSasToken"> Conditional. If createMode is RestoreExternalBackup and storageContainerIdentity is not ManagedIdentity, this value is required. Specifies the storage container sas token. </param>
@@ -8543,7 +8876,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// Restore: Creates an instance by restoring a set of backups to specific point in time. RestorePointInTime and SourceManagedInstanceId must be specified.
         /// </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of the managed instance. </param>
-        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. </param>
+        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </param>
         /// <param name="administratorLogin"> Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). </param>
         /// <param name="administratorLoginPassword"> The administrator login password (required for managed instance creation). </param>
         /// <param name="subnetId"> Subnet resource ID for the managed instance. </param>
@@ -8660,7 +8993,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// Restore: Creates an instance by restoring a set of backups to specific point in time. RestorePointInTime and SourceManagedInstanceId must be specified.
         /// </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of the managed instance. </param>
-        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. </param>
+        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </param>
         /// <param name="administratorLogin"> Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). </param>
         /// <param name="administratorLoginPassword"> The administrator login password (required for managed instance creation). </param>
         /// <param name="subnetId"> Subnet resource ID for the managed instance. </param>
@@ -8817,6 +9150,38 @@ namespace Azure.ResourceManager.Sql.Models
                 default);
         }
 
+        /// <summary> A restorable dropped managed database resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="databaseName"> The name of the database. </param>
+        /// <param name="createdOn"> The creation date of the database (ISO8601 format). </param>
+        /// <param name="deletedOn"> The deletion date of the database (ISO8601 format). </param>
+        /// <param name="earliestRestoreOn"> The earliest restore date of the database (ISO8601 format). </param>
+        /// <returns> A new <see cref="Sql.RestorableDroppedManagedDatabaseData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RestorableDroppedManagedDatabaseData RestorableDroppedManagedDatabaseData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string databaseName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, DateTimeOffset? earliestRestoreOn)
+        {
+            return new RestorableDroppedManagedDatabaseData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                databaseName is null && createdOn is null && deletedOn is null && earliestRestoreOn is null ? default : new RestorableDroppedManagedDatabaseProperties(
+                    databaseName,
+                    createdOn,
+                    deletedOn,
+                    earliestRestoreOn,
+                    default,
+                    default),
+                default);
+        }
+
         /// <summary> Database restore points. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -8838,6 +9203,36 @@ namespace Azure.ResourceManager.Sql.Models
                 systemData,
                 restorePointType is null && earliestRestoreOn is null && restorePointCreatedOn is null && restorePointLabel is null ? default : new RestorePointProperties(restorePointType, earliestRestoreOn, restorePointCreatedOn, restorePointLabel, default),
                 location,
+                default);
+        }
+
+        /// <summary> Azure Active Directory administrator. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="administratorType"> Type of the sever administrator. </param>
+        /// <param name="login"> Login name of the server administrator. </param>
+        /// <param name="sid"> SID (object ID) of the server administrator. </param>
+        /// <param name="tenantId"> Tenant ID of the administrator. </param>
+        /// <param name="isAzureADOnlyAuthenticationEnabled"> Azure Active Directory only Authentication enabled. </param>
+        /// <returns> A new <see cref="Sql.SqlServerAzureADAdministratorData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SqlServerAzureADAdministratorData SqlServerAzureADAdministratorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SqlAdministratorType? administratorType, string login, Guid? sid, Guid? tenantId, bool? isAzureADOnlyAuthenticationEnabled)
+        {
+            return new SqlServerAzureADAdministratorData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                administratorType is null && login is null && sid is null && tenantId is null && isAzureADOnlyAuthenticationEnabled is null ? default : new AdministratorProperties(
+                    administratorType,
+                    login,
+                    sid.GetValueOrDefault(),
+                    tenantId,
+                    isAzureADOnlyAuthenticationEnabled,
+                    default,
+                    default),
                 default);
         }
 
@@ -9306,11 +9701,11 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="restorePointInTime"> Conditional. If createMode is PointInTimeRestore, this value is required. Specifies the point in time (ISO8601 format) of the source database that will be restored to create the new database. </param>
         /// <param name="defaultSecondaryLocation"> Geo paired region. </param>
         /// <param name="catalogCollation"> Collation of the metadata catalog. </param>
-        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup of an existing database. SourceDatabaseName, SourceManagedInstanceName and PointInTime must be specified. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
+        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup. Specify sourceDatabaseId for an existing database or restorableDroppedDatabaseId for a dropped database, and specify restorePointInTime. The dropped database can be on an existing or dropped managed instance. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
         /// <param name="storageContainerUri"> Conditional. If createMode is RestoreExternalBackup, this value is required. Specifies the uri of the storage container where backups for this restore are stored. </param>
         /// <param name="sourceDatabaseId"> The resource identifier of the source database associated with create operation of this database. </param>
         /// <param name="crossSubscriptionSourceDatabaseId"> The resource identifier of the cross-subscription source database associated with create operation of this database. </param>
-        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. </param>
+        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. This may identify a database on a dropped managed instance. </param>
         /// <param name="crossSubscriptionRestorableDroppedDatabaseId"> The restorable cross-subscription dropped database resource id to restore when creating this database. </param>
         /// <param name="storageContainerIdentity"> Conditional. If createMode is RestoreExternalBackup, this value is used. Specifies the identity used for storage container authentication. Can be 'SharedAccessSignature' or 'ManagedIdentity'; if not specified 'SharedAccessSignature' is assumed. </param>
         /// <param name="storageContainerSasToken"> Conditional. If createMode is RestoreExternalBackup and storageContainerIdentity is not ManagedIdentity, this value is required. Specifies the storage container sas token. </param>
@@ -9369,11 +9764,11 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="restorePointInTime"> Conditional. If createMode is PointInTimeRestore, this value is required. Specifies the point in time (ISO8601 format) of the source database that will be restored to create the new database. </param>
         /// <param name="defaultSecondaryLocation"> Geo paired region. </param>
         /// <param name="catalogCollation"> Collation of the metadata catalog. </param>
-        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup of an existing database. SourceDatabaseName, SourceManagedInstanceName and PointInTime must be specified. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
+        /// <param name="createMode"> Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup. Specify sourceDatabaseId for an existing database or restorableDroppedDatabaseId for a dropped database, and specify restorePointInTime. The dropped database can be on an existing or dropped managed instance. RestoreExternalBackup: Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId required). </param>
         /// <param name="storageContainerUri"> Conditional. If createMode is RestoreExternalBackup, this value is required. Specifies the uri of the storage container where backups for this restore are stored. </param>
         /// <param name="sourceDatabaseId"> The resource identifier of the source database associated with create operation of this database. </param>
         /// <param name="crossSubscriptionSourceDatabaseId"> The resource identifier of the cross-subscription source database associated with create operation of this database. </param>
-        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. </param>
+        /// <param name="restorableDroppedDatabaseId"> The restorable dropped database resource id to restore when creating this database. This may identify a database on a dropped managed instance. </param>
         /// <param name="crossSubscriptionRestorableDroppedDatabaseId"> The restorable cross-subscription dropped database resource id to restore when creating this database. </param>
         /// <param name="storageContainerIdentity"> Conditional. If createMode is RestoreExternalBackup, this value is used. Specifies the identity used for storage container authentication. Can be 'SharedAccessSignature' or 'ManagedIdentity'; if not specified 'SharedAccessSignature' is assumed. </param>
         /// <param name="storageContainerSasToken"> Conditional. If createMode is RestoreExternalBackup and storageContainerIdentity is not ManagedIdentity, this value is required. Specifies the storage container sas token. </param>
@@ -9431,7 +9826,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// Restore: Creates an instance by restoring a set of backups to specific point in time. RestorePointInTime and SourceManagedInstanceId must be specified.
         /// </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of the managed instance. </param>
-        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. </param>
+        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </param>
         /// <param name="administratorLogin"> Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). </param>
         /// <param name="administratorLoginPassword"> The administrator login password (required for managed instance creation). </param>
         /// <param name="subnetId"> Subnet resource ID for the managed instance. </param>
@@ -9546,7 +9941,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// Restore: Creates an instance by restoring a set of backups to specific point in time. RestorePointInTime and SourceManagedInstanceId must be specified.
         /// </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of the managed instance. </param>
-        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. </param>
+        /// <param name="isGeneralPurposeV2"> Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot be used to create a GPv1 instance or change an existing instance to GPv1. </param>
         /// <param name="administratorLogin"> Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). </param>
         /// <param name="administratorLoginPassword"> The administrator login password (required for managed instance creation). </param>
         /// <param name="subnetId"> Subnet resource ID for the managed instance. </param>

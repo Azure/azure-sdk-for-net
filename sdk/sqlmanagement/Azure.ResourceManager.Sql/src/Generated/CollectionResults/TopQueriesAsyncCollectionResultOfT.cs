@@ -17,7 +17,7 @@ using Azure.ResourceManager.Sql.Models;
 
 namespace Azure.ResourceManager.Sql
 {
-    internal partial class TopQueriesAsyncCollectionResultOfT : AsyncPageable<TopQueries>
+    internal partial class TopQueriesAsyncCollectionResultOfT : AsyncPageable<Models.TopQueries>
     {
         private readonly ManagedInstances _client;
         private readonly Guid _subscriptionId;
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.Sql
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of TopQueriesAsyncCollectionResultOfT as an enumerable collection. </returns>
-        public override IAsyncEnumerable<Page<TopQueries>> AsPages(string continuationToken, int? pageSizeHint)
+        public override IAsyncEnumerable<Page<Models.TopQueries>> AsPages(string continuationToken, int? pageSizeHint)
         {
             return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
         }
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Sql
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        private async IAsyncEnumerable<Page<TopQueries>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+        private async IAsyncEnumerable<Page<Models.TopQueries>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.Sql
                 }
                 TopQueriesListResult result = TopQueriesListResult.FromResponse(response);
                 nextPage = result.NextLink;
-                yield return Page<TopQueries>.FromValues((IReadOnlyList<TopQueries>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<Models.TopQueries>.FromValues((IReadOnlyList<Models.TopQueries>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 if (nextPage == null)
                 {
                     yield break;
