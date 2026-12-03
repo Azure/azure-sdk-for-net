@@ -50,7 +50,7 @@ BeforeAll {
         $root = Join-Path $TestDrive ([guid]::NewGuid())
         $inputDirectory = Join-Path $root 'pr-review-input'
         $markersPath = Join-Path $root 'pr-re-review-input' 'markers.json'
-        Export-PrReReviewInput -Files $Files -Repository 'Azure/azure-sdk-for-net' -HeadSha 'abc1234' -MergeBaseSha 'base1234' -InputDirectory $inputDirectory -MarkersPath $markersPath
+        $null = Export-PrReReviewInput -Files $Files -Repository 'Azure/azure-sdk-for-net' -HeadSha 'abc1234' -MergeBaseSha 'base1234' -InputDirectory $inputDirectory -MarkersPath $markersPath
         $list = Get-Content (Join-Path $inputDirectory 'files.json') -Raw | ConvertFrom-Json
         return [pscustomobject]@{
             ListText = Get-Content (Join-Path $inputDirectory 'files.json') -Raw
@@ -677,6 +677,55 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         Get-Content (Join-Path $env:REVIEW_INPUT_DIR 'dependency-report.md') -Raw | Should -Match "Built from: commit $('c' * 40), which is in neither"
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Arguments -contains "repos/Azure/azure-sdk-for-net/compare/$('c' * 40)...abc1234?per_page=1" }
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Arguments -contains "repos/Azure/azure-sdk-for-net/compare/$('c' * 40)...base?per_page=1" }
+    }
+
+    It 'reports the pins in files GitHub listed without a patch, and names a file whose changes it could not recover' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "Unexpected gh api $($Arguments -join ' ')" }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/files*' } {
+            '[[{"filename":"eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props","status":"modified","additions":2,"deletions":2},' +
+            '{"filename":"sdk/widgets/Azure.Widgets/src/Azure.Widgets.csproj","status":"added","additions":5,"deletions":0},' +
+            '{"filename":"eng/Widgets.targets","status":"modified","additions":1,"deletions":1}]]'
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' } {
+            '{"changed_files":3,"head":{"sha":"abc1234"},"base":{"sha":"base"}}'
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/compare/*' } {
+            '{"merge_base_commit":{"sha":"0123456789012345678901234567890123456789"}}'
+        }
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent {
+            $atHead = $HeadSha -ceq 'abc1234'
+            switch -CaseSensitive ($Path) {
+                'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' {
+                    if ($atHead) { Get-AgentsPinsHead } else { (Get-AgentsPinsHead).Replace('2.15.0', '2.14.0').Replace('3.0.0-alpha.20261110.1', '3.0.0-alpha.20261027.4') }
+                }
+                'sdk/widgets/Azure.Widgets/src/Azure.Widgets.csproj' {
+                    "<Project Sdk=`"Microsoft.NET.Sdk`">`n  <ItemGroup>`n    <PackageReference Include=`"Azure.Core`" VersionOverride=`"1.64.0`" />`n  </ItemGroup>`n</Project>`n"
+                }
+                'eng/Widgets.targets' {
+                    if ($atHead) { $null } else { "<Project>`n  <ItemGroup>`n    <PackageVersion Include=`"Azure.Identity`" Version=`"1.0.0`" />`n  </ItemGroup>`n</Project>`n" }
+                }
+            }
+        }
+        Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText -ParameterFilter { $Uri -like '*/index.json' } {
+            '{"resources":[{"@id":"https://feed.test/v3/flat2/","@type":"PackageBaseAddress/3.0.0"}]}'
+        }
+        Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText -ParameterFilter { $Uri -like '*.nuspec' } { $null }
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $env:GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
+        $env:PR_NUMBER = '1'
+        $env:PR_HEAD_SHA = 'abc1234'
+        $env:PR_BASE_SHA = 'base'
+        $env:REVIEW_INPUT_DIR = Join-Path $root 'input'
+        $env:REVIEW_INPUT_MARKERS = Join-Path $root 'private' 'markers.json'
+
+        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
+
+        $reportPath = Join-Path $env:REVIEW_INPUT_DIR 'dependency-report.md'
+        $reportPath | Should -Exist
+        $report = Get-Content $reportPath -Raw
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 4 (was 3.0.0-alpha.20261027.4)'))
+        $report | Should -Match ([regex]::Escape('`sdk/widgets/Azure.Widgets/src/Azure.Widgets.csproj` line 3 (newly pinned)'))
+        $report | Should -Match ([regex]::Escape('`eng/Widgets.targets`: not looked up, because GitHub returned no patch for it and its changes could not be recovered'))
     }
 }
 

@@ -153,6 +153,8 @@ function Export-PrReReviewInput {
     [void][IO.Directory]::CreateDirectory((Join-Path $InputDirectory 'patches'))
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($markersFullPath))
 
+    # Returned so the dependency report reads the same changes as the agent for files GitHub listed without a patch.
+    $recovered = [hashtable]::new([StringComparer]::Ordinal)
     $total = $Files.Count
     $width = [Math]::Max(4, "$total".Length)
     $list = [System.Collections.Generic.List[object]]::new()
@@ -187,6 +189,7 @@ function Export-PrReReviewInput {
                 "GitHub returned no patch; this is the removed file's full content at the merge base.`n$previous"
             }
         } elseif ($unchangedRename) {
+            $recovered[[string]$file.filename] = ''
             'GitHub returned no patch; the renamed file has identical content at the merge base and head commit.'
         } else {
             $content = Get-PrReReviewHeadContent -Repository $Repository -HeadSha $HeadSha -Path $file.filename
@@ -196,6 +199,10 @@ function Export-PrReReviewInput {
                 "GitHub returned no patch; this is the file's full content at the head commit.`n$content"
             }
             if ($file.status -ceq 'added') {
+                if ($null -ne $content) {
+                    $lines = $(if ($content.EndsWith("`n")) { $content.Substring(0, $content.Length - 1) } else { $content }).Split("`n")
+                    $recovered[[string]$file.filename] = "@@ -0,0 +1,$($lines.Length) @@`n+" + [string]::Join("`n+", $lines)
+                }
                 $headText
             } else {
                 if (!$MergeBaseSha) { throw "GitHub returned no patch for '$($file.filename)', and the merge base is unavailable." }
@@ -208,6 +215,7 @@ function Export-PrReReviewInput {
                 # workflow locks, so diff the text locally instead of exporting both full copies.
                 if ($null -ne $previous -and $null -ne $content) {
                     $diff = Get-PrReReviewLocalDiff -Old $previous -New $content
+                    $recovered[[string]$file.filename] = $diff
                     if ($diff) {
                         "GitHub returned no patch; this diff from the merge base ($previousPath) to the head commit was computed locally.`n$diff"
                     } else {
@@ -270,6 +278,7 @@ function Export-PrReReviewInput {
     $readSet = [ordered]@{ changedFiles = $total; readFiles = $readCount; characters = $characters }
     [IO.File]::WriteAllText((Join-Path $InputDirectory 'files.json'), (ConvertTo-Json -InputObject ([ordered]@{ headSha = $HeadSha; readSet = $readSet; files = $list.ToArray() }) -Depth 5))
     [IO.File]::WriteAllText($markersFullPath, (ConvertTo-Json -InputObject ([ordered]@{ headSha = $HeadSha; files = $markers.ToArray() }) -Depth 10))
+    return $recovered
 }
 
 $script:ReplayThreadsQuery = @'
@@ -526,20 +535,31 @@ function Export-PrReReviewDependencyReport {
         [Parameter(Mandatory)][string]$HeadSha,
         [Parameter(Mandatory)][string]$BaseSha,
         [Parameter(Mandatory)][string]$InputDirectory,
+        # The patches Export-PrReReviewInput recovered for files GitHub listed without one, keyed by path.
+        [hashtable]$RecoveredPatches = @{},
         [int]$MaxLookups = 30
     )
 
+    $skipped = [System.Collections.Generic.List[string]]::new()
     $pins = @(foreach ($file in $Files) {
-        if ($null -eq $file.patch -or [string]$file.filename -notmatch '\.(?:props|targets|csproj)$') { continue }
-        foreach ($pin in (Get-PrReReviewChangedPins ([string]$file.patch))) {
-            $pin | Add-Member -NotePropertyName Path -NotePropertyValue ([string]$file.filename) -PassThru
+        $path = [string]$file.filename
+        if ($path -notmatch '\.(?:props|targets|csproj)$') { continue }
+        $patch = if ($null -ne $file.patch) { [string]$file.patch } elseif ($RecoveredPatches.ContainsKey($path)) { [string]$RecoveredPatches[$path] }
+        if ($null -eq $patch) {
+            # A removed file pins nothing new.
+            if ($file.status -cne 'removed') {
+                $skipped.Add("- ``$path``: not looked up, because GitHub returned no patch for it and its changes could not be recovered")
+            }
+            continue
+        }
+        foreach ($pin in (Get-PrReReviewChangedPins $patch)) {
+            $pin | Add-Member -NotePropertyName Path -NotePropertyValue $path -PassThru
         }
     })
-    if ($pins.Count -eq 0) {
+    if ($pins.Count -eq 0 -and $skipped.Count -eq 0) {
         return 0
     }
 
-    $skipped = [System.Collections.Generic.List[string]]::new()
     $packages = [ordered]@{}
     foreach ($pin in $pins) {
         if (!(Test-PrReReviewLiteralPin $pin.Id $pin.Version)) {
