@@ -51,7 +51,7 @@ Describe 'Generate-ApiReviewArtifact' -Tag 'UnitTest' {
         $metadata[0] | Should -Match '^apiHash: [a-f0-9]{64}$'
         $metadata[1] | Should -BeExactly "packageVersion: '1.2.0-beta.1'"
         $metadata[2] | Should -BeExactly "packageRelativePath: 'sdk/example/Azure.Example'"
-        (Get-Item -LiteralPath (Join-Path $output 'api.md') -ErrorAction Stop).Length | Should -Be 0
+        Test-Path (Join-Path $output 'api.md') | Should -BeFalse
     }
 
     It 'keeps the hash stable for the same bundle and changes it when either file changes' {

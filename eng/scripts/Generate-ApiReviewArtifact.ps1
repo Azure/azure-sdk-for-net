@@ -90,8 +90,6 @@ $dependencies = @(foreach ($name in $dependencyNames) {
 })
 
 New-Item -ItemType Directory -Force -Path $output | Out-Null
-# The shared pipeline requires api.md to exist for this native C# prototype.
-[IO.File]::WriteAllText((Join-Path $output 'api.md'), '')
 $apiPath = Join-Path $output 'api.cs'
 $dependenciesPath = Join-Path $output 'api.dependencies.md'
 Copy-Item -LiteralPath $listing.Path -Destination $apiPath -Force
