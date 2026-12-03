@@ -1,6 +1,6 @@
 # Azure.Monitor.CloudHealth client library for .NET
 
-The Azure.Monitor.CloudHealth client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.
+The Azure Monitor Cloud Health client library lets .NET applications query health models, inspect entity health, and submit health reports.
 
 ## Getting started
 
@@ -14,11 +14,34 @@ dotnet add package Azure.Monitor.CloudHealth --prerelease
 
 ### Prerequisites
 
-- You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).
+- An Azure subscription and a Cloud Health health model provisioned in the Azure portal.
+- A [TokenCredential](https://learn.microsoft.com/dotnet/api/azure.core.tokencredential?view=azure-dotnet) implementation, such as `DefaultAzureCredential` from the [Azure.Identity](https://www.nuget.org/packages/Azure.Identity) package.
+- The endpoint for your health model and Microsoft Entra authorization to access its data plane. Obtain the endpoint from the health model's configuration in the Azure portal.
+
+### Authenticate the client
+
+Create a `CloudHealthClient` with your health model endpoint and a `TokenCredential`. The following example uses `DefaultAzureCredential`:
+
+```csharp
+using Azure.Identity;
+using Azure.Monitor.CloudHealth;
+
+var endpoint = new Uri("https://<health-model>.<region>.data.cloudhealth.azure.com");
+var client = new CloudHealthClient(endpoint, new DefaultAzureCredential());
+```
 
 ## Key concepts
 
+The Cloud Health data plane provides health-model status, entity health and diagnosis queries, historical health data, and health-report ingestion. A health model and its entities are configured through the Cloud Health management plane before they can be queried.
+
 ## Examples
+
+### Check health model status
+
+```csharp
+var response = await client.GetHealthModelClient().StatusAsync();
+Console.WriteLine($"Health model exists: {response.Value.HasHealthModel}");
+```
 
 ## Troubleshooting
 

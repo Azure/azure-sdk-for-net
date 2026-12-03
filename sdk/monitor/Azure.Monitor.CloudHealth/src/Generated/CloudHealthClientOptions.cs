@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System;
 using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Microsoft.Extensions.Configuration;
@@ -16,18 +15,6 @@ namespace Azure.Monitor.CloudHealth
     public partial class CloudHealthClientOptions : ClientOptions
     {
         private const ServiceVersion LatestVersion = ServiceVersion.V2026_10_01_Preview;
-
-        /// <summary> Initializes a new instance of CloudHealthClientOptions. </summary>
-        /// <param name="version"> The service version. </param>
-        public CloudHealthClientOptions(ServiceVersion version = LatestVersion)
-        {
-            Version = version switch
-            {
-                ServiceVersion.V2026_10_01_Preview => "2026-10-01-preview",
-                _ => throw new NotSupportedException()
-            };
-            ConfigureLogging();
-        }
 
         /// <summary> Initializes a new instance of CloudHealthClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
