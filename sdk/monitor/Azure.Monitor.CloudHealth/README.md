@@ -10,6 +10,7 @@ Install the client library for .NET with [NuGet](https://www.nuget.org/):
 
 ```dotnetcli
 dotnet add package Azure.Monitor.CloudHealth --prerelease
+dotnet add package Azure.Identity
 ```
 
 ### Prerequisites
@@ -23,6 +24,7 @@ dotnet add package Azure.Monitor.CloudHealth --prerelease
 Create a `CloudHealthClient` with your health model endpoint and a `TokenCredential`. The following example uses `DefaultAzureCredential`:
 
 ```csharp
+using System;
 using Azure.Identity;
 using Azure.Monitor.CloudHealth;
 
@@ -36,12 +38,155 @@ The Cloud Health data plane provides health-model status, entity health and diag
 
 ## Examples
 
-### Check health model status
+The examples below cover every data-plane operation and use the `client` created in [Authenticate the client](#authenticate-the-client). They use asynchronous methods; synchronous counterparts are also available without the `Async` suffix. For synchronous collection queries, use `foreach` instead of `await foreach`.
+
+For entity and history queries, replace the placeholders with an entity and signal in your health model. The history examples query the last hour:
 
 ```csharp
-var response = await client.GetHealthModelClient().StatusAsync();
-Console.WriteLine($"Health model exists: {response.Value.HasHealthModel}");
+string entityName = "<entity-name>";
+string signalName = "<signal-name>";
+DateTimeOffset endsOn = DateTimeOffset.UtcNow;
+DateTimeOffset startsOn = endsOn.AddHours(-1);
 ```
+
+Collection queries return `AsyncPageable<T>`. Iterating with `await foreach` automatically retrieves subsequent pages. The optional `maxPageSize` parameter is a page-size hint, not a limit on the total number of results.
+
+### Check health model status
+
+Use `HealthModel.StatusAsync` (or `Status`) to check whether the health model exists and identify its root entity.
+
+```csharp
+var statusResponse = await client.GetHealthModelClient().StatusAsync();
+Console.WriteLine($"Health model exists: {statusResponse.Value.HasHealthModel}");
+Console.WriteLine($"Root entity: {statusResponse.Value.RootEntityName}");
+```
+
+### Get an entity's diagnostic snapshot
+
+Use `HealthEntity.GetAsync` (or `Get`) to retrieve the entity's health state, impact, and contributing inputs. Omit `timestamp` for the latest snapshot, or supply it to retrieve the entity at a point in time.
+
+```csharp
+var snapshotResponse = await client.GetHealthEntityClient().GetAsync(entityName);
+EntityDiagnosticSnapshot snapshot = snapshotResponse.Value;
+
+Console.WriteLine($"{snapshot.EntityName}: {snapshot.HealthState}");
+Console.WriteLine($"Impact: {snapshot.Impact}");
+Console.WriteLine($"Signal inputs: {snapshot.SignalInputs.Count}");
+Console.WriteLine($"Dependency inputs: {snapshot.DependencyInputs.Count}");
+```
+
+### Diagnose an entity and its dependencies
+
+Use `HealthEntity.GetDiagnosisAsync` (or `GetDiagnosis`) to inspect the evidence explaining an entity's health. `maxDepth` bounds dependency traversal across the entire diagnosis, not each page, and accepts values from 0 through 10.
+
+```csharp
+await foreach (EntityDiagnosisFragment fragment in client.GetHealthEntityClient()
+    .GetDiagnosisAsync(entityName, maxDepth: 3))
+{
+    Console.WriteLine($"{fragment.EntityName}: {fragment.Evidence.HealthState}");
+    Console.WriteLine($"Diagnosis outcome: {fragment.Evidence.Outcome}");
+}
+```
+
+### List health state transitions
+
+Use `EntityTransitionHistory.GetAllAsync` (or `GetAll`) to retrieve changes from one health state to another within a time range.
+
+```csharp
+await foreach (HealthStateTransition transition in client.GetEntityTransitionHistoryClient()
+    .GetAllAsync(entityName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
+{
+    Console.WriteLine(
+        $"{transition.OccurredOn:O}: {transition.PreviousState} -> {transition.NewState}");
+    Console.WriteLine($"Reason: {transition.Reason}");
+}
+```
+
+### List health state periods
+
+Use `EntityHealthStateHistory.GetAllAsync` (or `GetAll`) to retrieve the periods during which an entity remained in a particular health state.
+
+```csharp
+await foreach (EntityHealthStatePeriod period in client.GetEntityHealthStateHistoryClient()
+    .GetAllAsync(entityName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
+{
+    Console.WriteLine($"{period.StartsOn:O} - {period.EndsOn:O}: {period.HealthState}");
+}
+```
+
+### Analyze health over lookback windows
+
+Use `EntityHealthAnalysis.GetHealthAnalysisAsync` (or `GetHealthAnalysis`) to calculate time spent in each health state and evaluate the entity's configured Health Objective. Lookbacks must be unique, positive fixed ISO 8601 durations whose windows start within the last 30 days. This example requests one-hour and one-day windows ending at `endsOn`.
+
+```csharp
+var analysisResponse = await client.GetEntityHealthAnalysisClient().GetHealthAnalysisAsync(
+    entityName,
+    lookbacks: new[] { "PT1H", "P1D" },
+    endsOn: endsOn);
+
+foreach (EntityHealthAnalysisResult window in analysisResponse.Value.Value)
+{
+    Console.WriteLine($"Lookback: {window.Lookback}");
+    Console.WriteLine($"Healthy: {window.StateDurations.Healthy}");
+    Console.WriteLine($"Degraded: {window.StateDurations.Degraded}");
+    Console.WriteLine($"Unhealthy: {window.StateDurations.Unhealthy}");
+    Console.WriteLine($"Unknown: {window.StateDurations.Unknown}");
+    Console.WriteLine($"Objective evaluation: {window.Objective.EvaluationStatus}");
+
+    if (window.Objective.IsMet is bool isMet)
+    {
+        Console.WriteLine($"Objective met: {isMet}");
+    }
+}
+```
+
+`IsMet` is absent when the objective evaluation is not conclusive. Check `EvaluationStatus` rather than treating an absent result as success or failure.
+
+### List signal history
+
+Use `SignalHistory.GetAllAsync` (or `GetAll`) to retrieve the recorded values and health states for a signal on an entity.
+
+```csharp
+await foreach (SignalHistoryDataPoint point in client.GetSignalHistoryClient()
+    .GetAllAsync(entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
+{
+    Console.WriteLine($"{point.OccurredOn:O}: {point.HealthState}, value: {point.Value}");
+    Console.WriteLine($"Context: {point.AdditionalContext}");
+}
+```
+
+### List data annotations
+
+Use `DataAnnotations.GetAllAsync` (or `GetAll`) to retrieve annotations recorded for an entity during a time range.
+
+```csharp
+await foreach (DataAnnotation annotation in client.GetDataAnnotationsClient()
+    .GetAllAsync(entityName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
+{
+    Console.WriteLine($"{annotation.CreatedOn:O}: {annotation.AnnotationId}");
+    Console.WriteLine($"Description: {annotation.Description}");
+}
+```
+
+### Submit a health report
+
+Use `HealthReportIngestion.IngestHealthReportAsync` (or `IngestHealthReport`) to submit a health observation for an entity's signal. Unlike the preceding query examples, this operation writes data. An unknown signal name creates an external signal instance.
+
+```csharp
+var report = new HealthReportPayload(signalName, HealthState.Healthy)
+{
+    DisplayName = "Availability check",
+    Value = 1.0,
+    ExpiresInMinutes = 5,
+    AdditionalContext = "The external availability check succeeded."
+};
+
+var ingestionResponse = await client.GetHealthReportIngestionClient()
+    .IngestHealthReportAsync(entityName, report);
+Console.WriteLine($"Report accepted: {ingestionResponse.Value.IsAccepted}");
+```
+
+The submitted `HealthState` is authoritative; the service does not recalculate it from `Value`. Acceptance means the report is durably queued for asynchronous processing, not that health evaluation has finished. Query the signal history or entity snapshot later to observe the result.
 
 ## Troubleshooting
 
