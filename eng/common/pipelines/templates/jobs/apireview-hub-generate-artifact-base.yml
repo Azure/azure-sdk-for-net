@@ -49,6 +49,10 @@ jobs:
       - name: ArtifactOutputDirectory
         value: $(Build.ArtifactStagingDirectory)/${{ parameters.kind }}
     steps:
+      - pwsh: Write-Host 'ARH_WORK_START'
+        name: ARH_WORK_START
+        displayName: ARH_WORK_START
+
       - checkout: none
 
       - bash: |
@@ -211,3 +215,8 @@ jobs:
           ARTIFACT_NAME: ${{ parameters.kind }}-$(System.JobAttempt)
           BUILD_ID: $(Build.BuildId)
           PROJECT: $(System.TeamProject)
+
+      - pwsh: Write-Host 'ARH_WORK_END'
+        name: ARH_WORK_END
+        displayName: ARH_WORK_END
+        condition: always()
