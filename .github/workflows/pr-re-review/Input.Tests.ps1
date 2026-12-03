@@ -674,6 +674,67 @@ Describe 'Export-PrReReviewDependencyReport' {
         $report | Should -Match ([regex]::Escape("Microsoft.AspNetCore.DataProtection 10.0.13 in ``$path``"))
         $report | Should -Match ([regex]::Escape("Microsoft.AspNetCore.DataProtection 8.0.32 in ``$path``"))
     }
+
+    It 'treats a pin as conditional when its item group''s condition spans lines' {
+        $path = 'eng/centralpackagemanagement/Directory.Packages.props'
+        $headText = @(
+            '<Project>'
+            '  <ItemGroup>'
+            '    <PackageVersion Include="Azure.Widgets" Version="1.0.0" />'
+            '  </ItemGroup>'
+            '  <ItemGroup Condition="''$(IsClientLibrary)'' == ''true'''
+            '      or ''$(IsTestProject)'' == ''true''">'
+            '    <PackageVersion Include="System.ClientModel" Version="1.17.0" />'
+            '  </ItemGroup>'
+            '</Project>') -join "`n"
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $headText }
+        Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText -ParameterFilter { $Uri -like '*.nuspec' } {
+            Get-TestNuspec 'Azure.Widgets' '1.0.0' 'https://github.com/example/widgets' ('e' * 40) '<group targetFramework="net8.0"><dependency id="System.ClientModel" version="1.16.0" /></group>'
+        }
+
+        $report = Invoke-DependencyReport @(New-ChangedFile $path -Patch "@@ -1,3 +1,4 @@`n <Project>`n   <ItemGroup>`n+    <PackageVersion Include=`"Azure.Widgets`" Version=`"1.0.0`" />")
+
+        $report | Should -Not -Match 'Pinned differently in the same file'
+        $report | Should -Match ([regex]::Escape("- Pinned differently under an MSBuild condition, which this report doesn't evaluate: System.ClientModel 1.17.0 in ``$path``"))
+    }
+
+    It 'keeps track of which pins are conditional after a condition that spans lines inside a choose block' {
+        $path = 'eng/centralpackagemanagement/Directory.Packages.props'
+        $headText = @(
+            '<Project>'
+            '  <ItemGroup>'
+            '    <PackageVersion Include="Azure.Widgets" Version="1.0.0" />'
+            '  </ItemGroup>'
+            '  <Choose>'
+            '    <When Condition="''$(TargetFramework)'' == ''net8.0''">'
+            '      <ItemGroup Condition="''$(IsClientLibrary)'' == ''true'''
+            '          or ''$(IsTestProject)'' == ''true''">'
+            '        <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />'
+            '      </ItemGroup>'
+            '      <ItemGroup>'
+            '        <PackageVersion Include="System.Memory.Data" Version="8.0.1" />'
+            '      </ItemGroup>'
+            '    </When>'
+            '  </Choose>'
+            '  <ItemGroup>'
+            '    <PackageVersion Include="System.ClientModel" Version="1.17.0" />'
+            '  </ItemGroup>'
+            '</Project>') -join "`n"
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $headText }
+        Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText -ParameterFilter { $Uri -like '*.nuspec' } {
+            Get-TestNuspec 'Azure.Widgets' '1.0.0' 'https://github.com/example/widgets' ('e' * 40) (
+                '<group targetFramework="net8.0"><dependency id="Microsoft.Bcl.AsyncInterfaces" version="10.0.10" />' +
+                '<dependency id="System.ClientModel" version="1.16.0" /><dependency id="System.Memory.Data" version="10.0.10" /></group>')
+        }
+
+        $report = Invoke-DependencyReport @(New-ChangedFile $path -Patch "@@ -1,3 +1,4 @@`n <Project>`n   <ItemGroup>`n+    <PackageVersion Include=`"Azure.Widgets`" Version=`"1.0.0`" />")
+
+        $unconditional = ($report -split "`n" | Where-Object { $_.StartsWith('- Pinned differently in the same file:') }) -join "`n"
+        $conditional = ($report -split "`n" | Where-Object { $_.StartsWith('- Pinned differently under an MSBuild condition') }) -join "`n"
+        $unconditional | Should -Be "- Pinned differently in the same file: System.ClientModel 1.17.0 in ``$path``"
+        $conditional | Should -Match ([regex]::Escape("Microsoft.Bcl.AsyncInterfaces 8.0.0 in ``$path``"))
+        $conditional | Should -Match ([regex]::Escape("System.Memory.Data 8.0.1 in ``$path``"))
+    }
 }
 
 Describe 'Invoke-PrReReviewInputExport.ps1' {

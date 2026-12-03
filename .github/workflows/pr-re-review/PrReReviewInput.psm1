@@ -509,28 +509,33 @@ function Get-PrReReviewChangedPins {
 function Get-PrReReviewFilePins {
     param([Parameter(Mandatory)][AllowEmptyString()][string]$Text)
 
-    # MSBuild conditions aren't evaluated, so a pin under one is only marked as conditional.
-    $scopes = [System.Collections.Generic.Stack[bool]]::new()
-    $pins = @(foreach ($line in ($Text -split "`n")) {
-        foreach ($open in [regex]::Matches($line, '<\s*(ItemGroup|When|Otherwise)\b([^>]*?)(/?)>')) {
-            if (!$open.Groups[3].Value) {
-                $scopes.Push($open.Groups[1].Value -cne 'ItemGroup' -or $open.Groups[2].Value -match '\sCondition\s*=')
+    # MSBuild conditions aren't evaluated, so a pin under one is only marked as conditional. Tags can span lines, so the
+    # whole text is scanned in order, skipping comments.
+    $pattern = '<!--.*?-->|<\s*(?<open>ItemGroup|When|Otherwise)\b(?<attributes>[^>]*?)(?<self>/?)>|<\s*/\s*(?<close>ItemGroup|When|Otherwise)\s*>|' +
+        $script:PackagePinPattern + '[^>]*>'
+    $scopes = [System.Collections.Generic.List[object]]::new()
+    $pins = @(foreach ($token in [regex]::Matches($Text, $pattern, [Text.RegularExpressions.RegexOptions]::Singleline)) {
+        if ($token.Groups['open'].Success) {
+            if (!$token.Groups['self'].Value) {
+                $scopes.Add([pscustomobject]@{
+                    Kind = $token.Groups['open'].Value
+                    Conditional = $token.Groups['open'].Value -cne 'ItemGroup' -or $token.Groups['attributes'].Value -match '\sCondition\s*='
+                })
             }
-        }
-        $match = [regex]::Match($line, $script:PackagePinPattern)
-        if ($match.Success -and (Test-PrReReviewLiteralPin $match.Groups['id'].Value $match.Groups['version'].Value)) {
-            $tag = $line.Substring($match.Index).Split('>')[0]
+        } elseif ($token.Groups['close'].Success) {
+            # Only a scope's own closing tag ends it, so a misread tag can't end an enclosing condition early.
+            if ($scopes.Count -gt 0 -and $scopes[$scopes.Count - 1].Kind -ceq $token.Groups['close'].Value) {
+                $scopes.RemoveAt($scopes.Count - 1)
+            }
+        } elseif ($token.Groups['id'].Success -and (Test-PrReReviewLiteralPin $token.Groups['id'].Value $token.Groups['version'].Value)) {
             [pscustomobject]@{
-                Id = $match.Groups['id'].Value
-                Version = $match.Groups['version'].Value
-                Conditional = $scopes.Contains($true) -or $tag -match '\sCondition\s*='
+                Id = $token.Groups['id'].Value
+                Version = $token.Groups['version'].Value
+                Conditional = @($scopes | Where-Object Conditional).Count -gt 0 -or $token.Value -match '\sCondition\s*='
             }
-        }
-        foreach ($close in [regex]::Matches($line, '<\s*/\s*(?:ItemGroup|When|Otherwise)\s*>')) {
-            if ($scopes.Count -gt 0) { [void]$scopes.Pop() }
         }
     })
-    # A package pinned twice in one file needs conditions, even ones split across lines where this can't see them.
+    # A package pinned twice in one file, by two conditional Includes or by an Include and a later Update, isn't evaluated either.
     $repeated = @($pins | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object Name)
     foreach ($pin in $pins) {
         if ($repeated -contains $pin.Id) { $pin.Conditional = $true }
