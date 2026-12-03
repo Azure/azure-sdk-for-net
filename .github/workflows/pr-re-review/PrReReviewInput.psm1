@@ -460,11 +460,13 @@ function Get-PrReReviewTimeLeft {
     return $left
 }
 
+$script:LiteralVersionPattern = '^\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$'
+
 function Test-PrReReviewLiteralPin {
     param([AllowEmptyString()][string]$Id, [AllowEmptyString()][string]$Version)
 
     return $Id.Length -le 100 -and $Id -cmatch '^[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*$' -and
-        $Version.Length -le 64 -and $Version -cmatch '^\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$'
+        $Version.Length -le 64 -and $Version -cmatch $script:LiteralVersionPattern
 }
 
 function Get-PrReReviewChangedPins {
@@ -514,6 +516,17 @@ function ConvertTo-PrReReviewFeedVersion {
     $normalized = $parts -join '.'
     if ($prerelease) { $normalized += "-$prerelease" }
     return $normalized.ToLowerInvariant()
+}
+
+function Get-PrReReviewDependencyFloor {
+    param([AllowEmptyString()][string]$Version)
+
+    # A nuspec dependency is a minimum version or a range, and only an inclusive lower bound says what the package was built against.
+    $floor = if ($Version -cmatch '^\[\s*([^,\]\s]+)\s*[\],]') { $Matches[1] } elseif ($Version -cnotmatch '[\[\](),]') { $Version.Trim() }
+    if ($floor -and $floor.Length -le 64 -and $floor -cmatch $script:LiteralVersionPattern) {
+        return ConvertTo-PrReReviewFeedVersion $floor
+    }
+    return $null
 }
 
 function Get-PrReReviewCommitPlacement {
@@ -680,7 +693,7 @@ function Export-PrReReviewDependencyReport {
                         $dependencyVersion = [string]$dependency.GetAttribute('version')
                         if ($dependencyId.Length -gt 100 -or $dependencyId -cnotmatch '^[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*$') { continue }
                         if ($dependencyVersion -cnotmatch '^[\[(]?[0-9A-Za-z.+, -]{0,60}[\])]?$') { $dependencyVersion = '' }
-                        $all.Add([pscustomobject]@{ Id = $dependencyId; Version = $dependencyVersion })
+                        $all.Add([pscustomobject]@{ Id = $dependencyId; Version = $dependencyVersion; Floor = (Get-PrReReviewDependencyFloor $dependencyVersion) })
                         "$dependencyId $dependencyVersion".Trim()
                     }
                     $set = if ($entries) { $entries -join ', ' } else { 'none' }
@@ -718,7 +731,8 @@ function Export-PrReReviewDependencyReport {
                         continue
                     }
                     foreach ($dependency in ($all | Sort-Object Id, Version -Unique)) {
-                        foreach ($pinned in ($headPins[$path] | Where-Object { $_.Id -eq $dependency.Id -and $_.Version -cne $dependency.Version })) {
+                        if ($null -eq $dependency.Floor) { continue }
+                        foreach ($pinned in ($headPins[$path] | Where-Object { $_.Id -eq $dependency.Id -and (ConvertTo-PrReReviewFeedVersion $_.Version) -cne $dependency.Floor })) {
                             $difference = "$($pinned.Id) $($pinned.Version) in ``$path``"
                             if (!$differences.Contains($difference)) { $differences.Add($difference) }
                         }

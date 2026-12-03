@@ -607,6 +607,22 @@ Describe 'Export-PrReReviewDependencyReport' {
         $report | Should -Not -Match 'Pinned differently'
         Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1 -Exactly
     }
+
+    It 'compares a same-file pin with the version a dependency was built against, not its range text (<Dependency>)' -ForEach @(
+        @{ Dependency = '[2.15.0]' }
+        @{ Dependency = '2.15' }
+        @{ Dependency = '[2.15.0, 3.0.0)' }
+        @{ Dependency = '(2.14.0, )' }
+    ) {
+        Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText -ParameterFilter { $Uri -ceq 'https://feed.test/v3/flat2/azure.ai.extensions.openai/3.0.0-alpha.20261110.1/azure.ai.extensions.openai.nuspec' } {
+            Get-TestNuspec 'Azure.AI.Extensions.OpenAI' '3.0.0-alpha.20261110.1' 'https://github.com/Azure/azure-sdk-for-net' ('c' * 40) "<group targetFramework=`"net8.0`"><dependency id=`"OpenAI`" version=`"$Dependency`" /></group>"
+        }
+
+        $report = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+
+        $report | Should -Match ([regex]::Escape("Dependencies for net8.0: OpenAI $Dependency"))
+        $report | Should -Not -Match 'Pinned differently'
+    }
 }
 
 Describe 'Invoke-PrReReviewInputExport.ps1' {
