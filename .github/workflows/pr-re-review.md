@@ -47,14 +47,16 @@ imports:
 checkout:
   sparse-checkout: |
     .github
-# gh-aw restores .github from github.event.pull_request.base.sha, which GitHub does not move on later
-# pushes, so the helpers come from the base branch's current tip instead. A pull request cannot change them.
-# A replay has no pull request, so the empty ref checks out the dispatched commit.
+# A pull request must not be able to change these helpers. pull_request_target always runs the default branch's
+# workflow, so a fork PR takes the helpers from that commit, github.sha, rather than from its base branch, which may
+# predate them. Under pull_request, github.sha is the merge commit, which includes the PR's changes, so a same-repo
+# PR takes its base branch's tip, not the base.sha that gh-aw restores .github from, which GitHub does not move on
+# later pushes. A replay has no pull request, so the empty ref checks out the dispatched commit.
 pre-agent-steps:
   - name: Checkout trusted re-review helpers
     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     with:
-      ref: ${{ github.event.pull_request.base.ref }}
+      ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
       path: .pr-re-review-helpers
       persist-credentials: false
       sparse-checkout: .github/workflows/pr-re-review
@@ -108,7 +110,7 @@ jobs:
       - name: Checkout trusted re-review helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
           path: .pr-re-review-helpers
           persist-credentials: false
           sparse-checkout: .github/workflows/pr-re-review
@@ -199,7 +201,7 @@ safe-outputs:
     - name: Checkout trusted re-review publication guard
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        ref: ${{ github.event.pull_request.base.ref }}
+        ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
         persist-credentials: false
         sparse-checkout: .github/workflows/pr-re-review
     - name: Verify re-review helpers match the export
