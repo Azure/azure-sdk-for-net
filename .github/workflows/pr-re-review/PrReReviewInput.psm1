@@ -432,8 +432,9 @@ function Export-PrReReviewHistory {
 
 # This repository's package source in NuGet.Config, which also proxies the nuget.org packages it uses.
 $script:PackageFeedIndex = 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-net/nuget/v3/index.json'
-# Package items as this repository writes them, one per line, with attributes in any order.
-$script:PackagePinPattern = '<\s*(?:PackageVersion|PackageReference|GlobalPackageReference)\b(?=[^>]*\s(?:Include|Update)\s*=\s*"(?<id>[^"]*)")(?=[^>]*\s(?:Version|VersionOverride)\s*=\s*"(?<version>[^"]*)")'
+# Package items as this repository writes them, with attributes in any order. A scan stops at the next '<', which XML doesn't
+# allow in an attribute value, so the time it takes grows only linearly with the text.
+$script:PackagePinPattern = '<\s*(?:PackageVersion|PackageReference|GlobalPackageReference)\b(?=[^<>]*\s(?:Include|Update)\s*=\s*"(?<id>[^"]*)")(?=[^<>]*\s(?:Version|VersionOverride)\s*=\s*"(?<version>[^"]*)")'
 
 function Get-PrReReviewFeedText {
     param([Parameter(Mandatory)][string]$Uri, [double]$TimeLimitSec = 32)
@@ -482,8 +483,7 @@ function Get-PrReReviewChangedPins {
         }
         $kind = if ($text.Length -gt 0) { $text[0] } else { ' ' }
         if ($kind -ceq '\') { continue }
-        $match = [regex]::Match($text, $script:PackagePinPattern)
-        if ($match.Success) {
+        foreach ($match in [regex]::Matches($text, $script:PackagePinPattern)) {
             $pin = [pscustomobject]@{ Id = $match.Groups['id'].Value; Version = $match.Groups['version'].Value; Line = $line; Previous = $null }
             if ($kind -ceq '+') { $added.Add($pin) } elseif ($kind -ceq '-') { $removed.Add($pin) }
         }
@@ -510,11 +510,13 @@ function Get-PrReReviewFilePins {
     param([Parameter(Mandatory)][AllowEmptyString()][string]$Text)
 
     # MSBuild conditions aren't evaluated, so a pin under one is only marked as conditional. Tags can span lines, so the
-    # whole text is scanned in order, skipping comments.
-    $pattern = '<!--.*?-->|<\s*(?<open>ItemGroup|When|Otherwise)\b(?<attributes>[^>]*?)(?<self>/?)>|<\s*/\s*(?<close>ItemGroup|When|Otherwise)\s*>|' +
-        $script:PackagePinPattern + '[^>]*>'
+    # whole text is scanned in order once comments are removed. NonBacktracking keeps the removal linear when a '<!--'
+    # is never closed.
+    $uncommented = [regex]::Replace($Text, '<!--.*?-->', ' ', [Text.RegularExpressions.RegexOptions]'Singleline, NonBacktracking')
+    $pattern = '<\s*(?<open>ItemGroup|When|Otherwise)\b(?<attributes>[^<>]*?)(?<self>/?)>|<\s*/\s*(?<close>ItemGroup|When|Otherwise)\s*>|' +
+        $script:PackagePinPattern + '[^<>]*>'
     $scopes = [System.Collections.Generic.List[object]]::new()
-    $pins = @(foreach ($token in [regex]::Matches($Text, $pattern, [Text.RegularExpressions.RegexOptions]::Singleline)) {
+    $pins = @(foreach ($token in [regex]::Matches($uncommented, $pattern, [Text.RegularExpressions.RegexOptions]::Singleline)) {
         if ($token.Groups['open'].Success) {
             if (!$token.Groups['self'].Value) {
                 $scopes.Add([pscustomobject]@{
