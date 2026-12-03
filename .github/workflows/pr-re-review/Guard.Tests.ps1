@@ -803,6 +803,34 @@ Describe 'Compiled re-review input export' {
         Get-StepProperty (Get-AgentStep 'Remove exported-patch markers from the runner') 'run' | Should -BeExactly 'rm -rf "${RUNNER_TEMP}/pr-re-review-input"'
     }
 
+    It 'enforces the size gate limit on the exported read set (<Limit>, <Characters> characters)' -ForEach @(
+        @{ Limit = '800000'; Characters = 700001; Throws = $false }
+        @{ Limit = '800000'; Characters = 800001; Throws = $true }
+        @{ Limit = '25'; Characters = 26; Throws = $true }
+        @{ Limit = 'unlimited'; Characters = 800001; Throws = $false }
+        @{ Limit = ''; Characters = 1; Throws = $true }
+        @{ Limit = 'invalid'; Characters = 1; Throws = $true }
+    ) {
+        $export = Get-AgentStep 'Export changed-file patches for the re-review'
+        $environment = Get-StepMapping $export 'env'
+        $environment['REVIEW_MAX_CHARACTERS'] | Should -BeExactly '${{ needs.size_gate.outputs.max_characters }}'
+        $run = ($export.Lines -join "`n")
+        $check = [regex]::Match($run, '(?ms)^\s*\$readSet = .*?(?=^\s*\$tree = )').Value
+        $check | Should -Not -BeNullOrEmpty
+        $previousInput = $env:REVIEW_INPUT_DIR
+        $previousMax = $env:REVIEW_MAX_CHARACTERS
+        try {
+            $env:REVIEW_INPUT_DIR = $TestDrive
+            $env:REVIEW_MAX_CHARACTERS = $Limit
+            [IO.File]::WriteAllText((Join-Path $TestDrive 'files.json'), "{`"readSet`":{`"characters`":$Characters}}")
+            if ($Throws) { { & ([scriptblock]::Create($check)) } | Should -Throw }
+            else { { & ([scriptblock]::Create($check)) } | Should -Not -Throw }
+        } finally {
+            $env:REVIEW_INPUT_DIR = $previousInput
+            $env:REVIEW_MAX_CHARACTERS = $previousMax
+        }
+    }
+
     It 'exports the patches inside the agent sandbox mounts and keeps the markers outside them' {
         $execute = (Get-AgentStep 'Execute GitHub Copilot CLI').Lines -join "`n"
         $mounts = @([regex]::Matches($execute, '--mount "?([^":\s]+):([^":\s]+):r[ow]') | ForEach-Object { $_.Groups[2].Value.TrimEnd('/') + '/' })
@@ -870,6 +898,11 @@ Describe 'Compiled re-review size gate' {
         @($permissions | Where-Object { $_ -match ': write$' }) | Should -BeNullOrEmpty
     }
 
+    It 'passes the gate limit, or the measured size for an older gate, to the agent' {
+        $outputs = Get-YamlBlock (Get-CompiledJob 'size_gate') 'outputs:' 4
+        $outputs | Should -Contain '      max_characters: ${{ steps.measure.outputs.max_characters || steps.measure.outputs.characters }}'
+    }
+
     It 'lets the re-review run without a limit when the base branch predates the size gate' {
         $run = (Get-YamlBlock (Get-GateStep 'Measure the re-review read set').Lines.ToArray() 'run: |' 8) -join "`n"
         $previous = $env:GITHUB_OUTPUT
@@ -877,7 +910,7 @@ Describe 'Compiled re-review size gate' {
         Push-Location $TestDrive
         try {
             & ([scriptblock]::Create($run))
-            Get-Content $env:GITHUB_OUTPUT | Should -Be @('within_cap=true')
+            Get-Content $env:GITHUB_OUTPUT | Should -Be @('within_cap=true', 'max_characters=unlimited')
         } finally {
             Pop-Location
             $env:GITHUB_OUTPUT = $previous

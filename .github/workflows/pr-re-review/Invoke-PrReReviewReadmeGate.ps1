@@ -3,7 +3,7 @@
 # Copyright (c) Microsoft Corporation. All rights reserved.
 # Licensed under the MIT License.
 
-# Any inability to prove the baseline or the full intervening history means review, never skip.
+# Any inability to prove the baseline or the full intervening history means a full review.
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'PrReReviewReadmeGate.psm1') -Force
 
@@ -46,7 +46,6 @@ function Get-WorkflowBlob([string]$RepositoryPath, [string]$Revision) {
     return $value
 }
 
-$eligible = 'true'
 $baseline = ''
 try {
     foreach ($name in 'GITHUB_REPOSITORY', 'GITHUB_SERVER_URL', 'GITHUB_EVENT_NAME', 'GITHUB_RUN_ATTEMPT', 'PR_NUMBER', 'PR_HEAD_SHA', 'PR_BASE_SHA', 'PR_BASE_REF', 'GH_TOKEN', 'GITHUB_OUTPUT', 'RUNNER_TEMP', 'REVIEW_HEAD_REPOSITORY', 'REVIEW_HELPERS_REPOSITORY') {
@@ -112,7 +111,6 @@ try {
         } catch { Write-Host "Could not verify candidate baseline $runText; continuing conservatively." }
     }
 } catch { Write-Host "Could not prove a README-only scope; running a full review. $_" }
-[IO.File]::AppendAllText($env:GITHUB_OUTPUT, "eligible=$eligible`n")
 if ($baseline) { [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "baseline=$baseline`nbaseline_tip=$trustedCommit`n") }
 # The Actions pwsh wrapper propagates LASTEXITCODE even when the error was handled.
 $global:LASTEXITCODE = 0

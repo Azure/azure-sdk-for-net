@@ -77,6 +77,7 @@ if ($fixture[$key] -ceq '__archive__') {
         $env:PR_BASE_REF = 'main'
         $env:GH_TOKEN = 'fixture'
         $env:GITHUB_OUTPUT = Join-Path $root 'output'
+        [IO.File]::WriteAllText($env:GITHUB_OUTPUT, '')
         $env:RUNNER_TEMP = $root
         $env:REVIEW_HEAD_REPOSITORY = $repository
         $env:REVIEW_HELPERS_REPOSITORY = $repository
@@ -109,7 +110,7 @@ if ($fixture[$key] -ceq '__archive__') {
     It 'selects a verified baseline without skipping the review' {
         & $gateScript
         [IO.File]::ReadAllText($env:GITHUB_OUTPUT) | Should -Match "baseline=$baseline"
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT) | Should -Not -Match 'eligible=false'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "baseline=$baseline`nbaseline_tip=$head"
     }
 
     It 'finds the full baseline behind more than twenty receiptless scoped reviews' {
@@ -131,7 +132,7 @@ if ($fixture[$key] -ceq '__archive__') {
         git clone --quiet --bare $repository $bare
         $env:REVIEW_HEAD_REPOSITORY = $bare
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "eligible=true`nbaseline=$baseline`nbaseline_tip=$head"
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "baseline=$baseline`nbaseline_tip=$head"
     }
 
     It 'accepts a review published by a configured publisher' {
@@ -140,7 +141,7 @@ if ($fixture[$key] -ceq '__archive__') {
         Save-Fixture
         Save-Archive
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "eligible=true`nbaseline=$baseline`nbaseline_tip=$head"
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "baseline=$baseline`nbaseline_tip=$head"
     }
 
     It 'accepts a trusted base-executed fork review even if its head has an older workflow' {
@@ -164,7 +165,7 @@ if ($fixture[$key] -ceq '__archive__') {
         Save-Fixture
         Save-Archive
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "eligible=true`nbaseline=$baseline`nbaseline_tip=$tip"
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly "baseline=$baseline`nbaseline_tip=$tip"
     }
 
     It 'exits successfully under the Actions wrapper after a GitHub API failure' {
@@ -173,13 +174,13 @@ if ($fixture[$key] -ceq '__archive__') {
         $command = "& '$gateScript'; if (Test-Path -LiteralPath variable:\LASTEXITCODE) { exit `$LASTEXITCODE }"
         & pwsh -NoLogo -NoProfile -Command $command
         $LASTEXITCODE | Should -Be 0
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=true'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly ''
     }
 
     It 'runs on a retry of the current event' {
         $env:GITHUB_RUN_ATTEMPT = '2'
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=true'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly ''
     }
 
     It 'runs when an artifact is missing or the base tip moved' -ForEach @('artifact', 'base') {
@@ -187,7 +188,7 @@ if ($fixture[$key] -ceq '__archive__') {
         else { $fixture["$prefix/commits/main"].sha = 'f' * 40 }
         Save-Fixture
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=true'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly ''
     }
 
     It 'runs when the receipt or the actual upload step cannot be verified' -ForEach @('receipt', 'upload', 'run') {
@@ -198,7 +199,7 @@ if ($fixture[$key] -ceq '__archive__') {
         }
         Save-Fixture
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=true'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly ''
     }
 
     It 'runs when the intervening range contains code' {
@@ -213,7 +214,7 @@ if ($fixture[$key] -ceq '__archive__') {
         Save-Fixture
         Save-Archive
         & $gateScript
-        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly 'eligible=true'
+        [IO.File]::ReadAllText($env:GITHUB_OUTPUT).Trim() | Should -BeExactly ''
     }
 
     It 'records a matching published review and live PR state' {

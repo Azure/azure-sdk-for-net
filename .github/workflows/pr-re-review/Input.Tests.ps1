@@ -545,6 +545,6 @@ Describe 'Invoke-PrReReviewSizeGate.ps1' {
         $patch = (1..400 | ForEach-Object { "+    public string Property$_ { get; set; }" }) -join "`n"
         $characters = ((Invoke-Export @(New-ChangedFile 'src/Long.cs' -Patch $patch)).ListText | ConvertFrom-Json).readSet.characters
         & (Join-Path $PSScriptRoot 'Invoke-PrReReviewSizeGate.ps1') -MaxCharacters ($characters + $Margin)
-        Get-Content $env:GITHUB_OUTPUT | Should -Be @("characters=$characters", "within_cap=$WithinCap")
+        Get-Content $env:GITHUB_OUTPUT | Should -Be @("characters=$characters", "max_characters=$($characters + $Margin)", "within_cap=$WithinCap")
     }
 }

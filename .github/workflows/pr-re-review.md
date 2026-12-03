@@ -67,7 +67,6 @@ on:
           & $gate
         } catch {
           Write-Warning "README gate failed; running the review: $_"
-          [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "eligible=true`n")
         }
         $global:LASTEXITCODE = 0
   # Replays an earlier re-review against the commits and review history it saw, to measure a change
@@ -195,6 +194,8 @@ jobs:
       pull-requests: read
     outputs:
       within_cap: ${{ steps.measure.outputs.within_cap }}
+      # Older helpers report the measured size but not the limit; conservatively use that size.
+      max_characters: ${{ steps.measure.outputs.max_characters || steps.measure.outputs.characters }}
     steps:
       - name: Checkout trusted re-review helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -224,7 +225,7 @@ jobs:
             & $gate
           } else {
             Write-Host '::notice::The base branch predates the re-review size gate, so the re-review runs without a size limit.'
-            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'within_cap=true'
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'within_cap=true', 'max_characters=unlimited'
           }
 imports:
   - shared/copilot-cli-version-probe-guard.md
@@ -259,6 +260,7 @@ pre-agent-steps:
       PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
       REVIEW_INPUT_DIR: /tmp/gh-aw/pr-review-input
       REVIEW_INPUT_MARKERS: ${{ runner.temp }}/pr-re-review-input/markers.json
+      REVIEW_MAX_CHARACTERS: ${{ needs.size_gate.outputs.max_characters }}
       REPLAY_PULL_REQUEST: ${{ inputs.pull_request }}
       REPLAY_HEAD_SHA: ${{ inputs.head_sha }}
       REPLAY_BASE_SHA: ${{ inputs.base_sha }}
@@ -270,7 +272,13 @@ pre-agent-steps:
       }
       & $exporter
       $readSet = (ConvertFrom-Json ([IO.File]::ReadAllText("$env:REVIEW_INPUT_DIR/files.json"))).readSet
-      if ([long]$readSet.characters -gt 700000) { throw 'The exported read set exceeds the size gate.' }
+      if ($env:REVIEW_MAX_CHARACTERS -cne 'unlimited') {
+        $maxCharacters = 0L
+        if (![long]::TryParse($env:REVIEW_MAX_CHARACTERS, [ref]$maxCharacters) -or $maxCharacters -lt 0) {
+          throw 'The size gate did not provide a valid limit.'
+        }
+        if ([long]$readSet.characters -gt $maxCharacters) { throw 'The exported read set exceeds the size gate.' }
+      }
       $tree = git -C .pr-re-review-helpers rev-parse HEAD:.github/workflows/pr-re-review
       if ($LASTEXITCODE -ne 0) {
         throw 'Could not resolve the re-review helpers tree.'

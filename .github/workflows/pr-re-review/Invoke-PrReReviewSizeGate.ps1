@@ -31,7 +31,7 @@ if ($null -eq $readSet.characters) {
 
 $characters = [long]$readSet.characters
 $withinCap = $characters -le $MaxCharacters
-Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "characters=$characters", "within_cap=$("$withinCap".ToLowerInvariant())"
+Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value "characters=$characters", "max_characters=$MaxCharacters", "within_cap=$("$withinCap".ToLowerInvariant())"
 $size = [string]::Format([cultureinfo]::InvariantCulture, '{0:N0} characters, against a limit of {1:N0}', $characters, $MaxCharacters)
 if ($withinCap) {
     Write-Host "The re-review's read set is $size."
