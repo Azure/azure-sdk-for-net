@@ -4,7 +4,10 @@
 # Licensed under the MIT License.
 
 [CmdletBinding()]
-param()
+param(
+    # The size gate measures only the read set, which does not include the dependency report.
+    [switch]$SkipDependencyReport
+)
 
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'PrReReviewInput.psm1')
@@ -43,8 +46,19 @@ if ($replay) {
 } else {
     $pullRequest = Get-PrReReviewPullRequestInput -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:PR_NUMBER) -ExpectedHeadSha $env:PR_HEAD_SHA -ExpectedBaseSha $env:PR_BASE_SHA
 }
-Export-PrReReviewInput -Files $pullRequest.Files -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -MergeBaseSha "$($pullRequest.MergeBaseSha)" -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS
+$recoveredPatches = Export-PrReReviewInput -Files $pullRequest.Files -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -MergeBaseSha "$($pullRequest.MergeBaseSha)" -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS
 Write-Host "Exported $($pullRequest.Files.Count) changed files at $($pullRequest.HeadSha) to $env:REVIEW_INPUT_DIR."
+
+if (!$SkipDependencyReport) {
+    $baseSha = if ($replay) { $env:REPLAY_BASE_SHA } else { $env:PR_BASE_SHA }
+    try {
+        $reported = Export-PrReReviewDependencyReport -Files $pullRequest.Files -RecoveredPatches $recoveredPatches -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -BaseSha $baseSha -InputDirectory $env:REVIEW_INPUT_DIR
+        if ($reported) { Write-Host "Reported $reported changed package pins in dependency-report.md." }
+    } catch {
+        # The report is supporting evidence, so a review without it is still worth running.
+        Write-Host "::warning::Could not write the dependency report: $($_.Exception.Message)"
+    }
+}
 
 if ($replay) {
     $threads = Export-PrReReviewHistory -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:REPLAY_PULL_REQUEST) -HeadSha $env:REPLAY_HEAD_SHA -BaseSha $env:REPLAY_BASE_SHA -Files $pullRequest.Files -Cutoff $cutoff -InputDirectory $env:REVIEW_INPUT_DIR
