@@ -1,6 +1,6 @@
 # Release History
 
-## 12.4.0 (2025-12-03)
+## 12.4.0 (2026-12-03)
 
 ### Features Added
 - Added support for snapshot transfers as the source. This includes the ability to copy a snapshot to a new blob, download a snapshot, and pause/resume snapshot transfers.
