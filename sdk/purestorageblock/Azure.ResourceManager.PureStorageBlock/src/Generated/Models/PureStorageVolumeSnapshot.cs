@@ -11,23 +11,23 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     /// <summary> Information about an individual volume snapshot within a volume group snapshot. </summary>
-    public partial class VolumeSnapshotInfo
+    public partial class PureStorageVolumeSnapshot
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="VolumeSnapshotInfo"/>. </summary>
-        internal VolumeSnapshotInfo()
+        /// <summary> Initializes a new instance of <see cref="PureStorageVolumeSnapshot"/>. </summary>
+        internal PureStorageVolumeSnapshot()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="VolumeSnapshotInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PureStorageVolumeSnapshot"/>. </summary>
         /// <param name="name"> Name of the volume snapshot. </param>
         /// <param name="space"> Storage space usage of the volume snapshot. </param>
         /// <param name="provisionedSize"> Provisioned size of the volume, in bytes. </param>
         /// <param name="serialNumber"> Serial number of the volume. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VolumeSnapshotInfo(string name, PureStorageSpaceUsage space, long? provisionedSize, string serialNumber, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageVolumeSnapshot(string name, PureStorageSpaceUsage space, long? provisionedSize, string serialNumber, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Space = space;

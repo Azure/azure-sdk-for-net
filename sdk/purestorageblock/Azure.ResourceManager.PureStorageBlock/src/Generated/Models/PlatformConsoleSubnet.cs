@@ -26,19 +26,19 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             Argument.AssertNotNull(id, nameof(id));
 
             Id = id;
-            ServiceBackendIps = new ChangeTrackingList<string>();
+            ServiceBackendIPs = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PlatformConsoleSubnet"/>. </summary>
         /// <param name="id"> Azure resource ID of the subnet. </param>
         /// <param name="managementIPAddress"> Management IP address assigned to the subnet (system-populated). </param>
-        /// <param name="serviceBackendIps"> Service backend IP addresses assigned to the subnet (system-populated). </param>
+        /// <param name="serviceBackendIPs"> Service backend IP addresses assigned to the subnet (system-populated). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlatformConsoleSubnet(ResourceIdentifier id, string managementIPAddress, IReadOnlyList<string> serviceBackendIps, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlatformConsoleSubnet(ResourceIdentifier id, string managementIPAddress, IReadOnlyList<string> serviceBackendIPs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             ManagementIPAddress = managementIPAddress;
-            ServiceBackendIps = serviceBackendIps;
+            ServiceBackendIPs = serviceBackendIPs;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -49,6 +49,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public string ManagementIPAddress { get; }
 
         /// <summary> Service backend IP addresses assigned to the subnet (system-populated). </summary>
-        public IReadOnlyList<string> ServiceBackendIps { get; }
+        public IReadOnlyList<string> ServiceBackendIPs { get; }
     }
 }

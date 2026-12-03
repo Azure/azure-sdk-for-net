@@ -12,14 +12,14 @@ using Azure.ResourceManager.PureStorageBlock;
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     /// <summary> SSH-based platform console authentication configuration. </summary>
-    public partial class SshPlatformConsoleAuthenticationConfig : PlatformConsoleAuthenticationConfig
+    public partial class SshPlatformConsoleAuthenticationConfiguration : PlatformConsoleAuthenticationConfiguration
     {
-        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthenticationConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthenticationConfiguration"/>. </summary>
         /// <param name="username"> Username to associate with the SSH public key. </param>
         /// <param name="publicKey"> SSH public key in OpenSSH authorized_keys format. </param>
         /// <param name="role"> Role to assign to the user on the platform console. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="username"/> or <paramref name="publicKey"/> is null. </exception>
-        public SshPlatformConsoleAuthenticationConfig(string username, string publicKey, PlatformConsoleRole role) : base(PlatformConsoleAuthenticationType.Ssh)
+        public SshPlatformConsoleAuthenticationConfiguration(string username, string publicKey, PlatformConsoleRole role) : base(PlatformConsoleAuthenticationType.Ssh)
         {
             Argument.AssertNotNull(username, nameof(username));
             Argument.AssertNotNull(publicKey, nameof(publicKey));
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             Role = role;
         }
 
-        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthenticationConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="SshPlatformConsoleAuthenticationConfiguration"/>. </summary>
         /// <param name="authenticationType"> Authentication type discriminator. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="username"> Username to associate with the SSH public key. </param>
         /// <param name="publicKey"> SSH public key in OpenSSH authorized_keys format. </param>
         /// <param name="role"> Role to assign to the user on the platform console. </param>
-        internal SshPlatformConsoleAuthenticationConfig(PlatformConsoleAuthenticationType authenticationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string username, string publicKey, PlatformConsoleRole role) : base(authenticationType, additionalBinaryDataProperties)
+        internal SshPlatformConsoleAuthenticationConfiguration(PlatformConsoleAuthenticationType authenticationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string username, string publicKey, PlatformConsoleRole role) : base(authenticationType, additionalBinaryDataProperties)
         {
             Username = username;
             PublicKey = publicKey;

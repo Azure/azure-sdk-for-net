@@ -426,12 +426,12 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="config"> Platform console authentication configuration. </param>
+        /// <param name="configuration"> Platform console authentication configuration. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="config"/> is null. </exception>
-        public virtual async Task<Response<PlatformConsoleAuthenticationResult>> ConfigurePlatformConsoleAuthenticationAsync(PlatformConsoleAuthenticationConfig config, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="configuration"/> is null. </exception>
+        public virtual async Task<Response<PlatformConsoleAuthenticationResult>> ConfigurePlatformConsoleAuthenticationAsync(PlatformConsoleAuthenticationConfiguration configuration, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(config, nameof(config));
+            Argument.AssertNotNull(configuration, nameof(configuration));
 
             using DiagnosticScope scope = _storagePoolsClientDiagnostics.CreateScope("PureStoragePoolResource.ConfigurePlatformConsoleAuthentication");
             scope.Start();
@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _storagePoolsRestClient.CreateConfigurePlatformConsoleAuthenticationRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PlatformConsoleAuthenticationConfig.ToRequestContent(config), context);
+                HttpMessage message = _storagePoolsRestClient.CreateConfigurePlatformConsoleAuthenticationRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PlatformConsoleAuthenticationConfiguration.ToRequestContent(configuration), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<PlatformConsoleAuthenticationResult> response = Response.FromValue(PlatformConsoleAuthenticationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -478,12 +478,12 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="config"> Platform console authentication configuration. </param>
+        /// <param name="configuration"> Platform console authentication configuration. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="config"/> is null. </exception>
-        public virtual Response<PlatformConsoleAuthenticationResult> ConfigurePlatformConsoleAuthentication(PlatformConsoleAuthenticationConfig config, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="configuration"/> is null. </exception>
+        public virtual Response<PlatformConsoleAuthenticationResult> ConfigurePlatformConsoleAuthentication(PlatformConsoleAuthenticationConfiguration configuration, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(config, nameof(config));
+            Argument.AssertNotNull(configuration, nameof(configuration));
 
             using DiagnosticScope scope = _storagePoolsClientDiagnostics.CreateScope("PureStoragePoolResource.ConfigurePlatformConsoleAuthentication");
             scope.Start();
@@ -493,7 +493,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _storagePoolsRestClient.CreateConfigurePlatformConsoleAuthenticationRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PlatformConsoleAuthenticationConfig.ToRequestContent(config), context);
+                HttpMessage message = _storagePoolsRestClient.CreateConfigurePlatformConsoleAuthenticationRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PlatformConsoleAuthenticationConfiguration.ToRequestContent(configuration), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<PlatformConsoleAuthenticationResult> response = Response.FromValue(PlatformConsoleAuthenticationResult.FromResponse(result), result);
                 if (response.Value == null)

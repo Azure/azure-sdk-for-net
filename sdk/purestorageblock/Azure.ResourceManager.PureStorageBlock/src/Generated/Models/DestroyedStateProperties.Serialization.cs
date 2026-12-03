@@ -89,10 +89,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 writer.WritePropertyName("previousName"u8);
                 writer.WriteStringValue(PreviousName);
             }
-            if (options.Format != "W" && Optional.IsDefined(EradicationOn))
+            if (options.Format != "W" && Optional.IsDefined(EradicatedOn))
             {
                 writer.WritePropertyName("eradicationTimestamp"u8);
-                writer.WriteStringValue(EradicationOn.Value, "O");
+                writer.WriteStringValue(EradicatedOn.Value, "O");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             bool isDestroyed = default;
             DateTimeOffset? destroyedOn = default;
             string previousName = default;
-            DateTimeOffset? eradicationOn = default;
+            DateTimeOffset? eradicatedOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    eradicationOn = prop.Value.GetDateTimeOffset("O");
+                    eradicatedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DestroyedStateProperties(isDestroyed, destroyedOn, previousName, eradicationOn, additionalBinaryDataProperties);
+            return new DestroyedStateProperties(isDestroyed, destroyedOn, previousName, eradicatedOn, additionalBinaryDataProperties);
         }
     }
 }

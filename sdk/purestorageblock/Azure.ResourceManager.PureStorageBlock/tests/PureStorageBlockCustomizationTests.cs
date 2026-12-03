@@ -46,5 +46,18 @@ namespace Azure.ResourceManager.PureStorageBlock.Tests
             using JsonDocument doc = JsonDocument.Parse(serialized);
             Assert.AreEqual(4096, doc.RootElement.GetProperty("properties").GetProperty("provisionedSize").GetInt64());
         }
+
+        [Test]
+        public void ArmPureStorageBlockModelFactory_PureStorageVolumePatch_UsesProvisionedSizeParameter()
+        {
+            PureStorageVolumePatch defaultPatch = ArmPureStorageBlockModelFactory.PureStorageVolumePatch();
+            Assert.IsNull(defaultPatch.ProvisionedSize);
+
+            PureStorageVolumePatch nullPatch = ArmPureStorageBlockModelFactory.PureStorageVolumePatch(provisionedSize: null);
+            Assert.IsNull(nullPatch.ProvisionedSize);
+
+            PureStorageVolumePatch sizedPatch = ArmPureStorageBlockModelFactory.PureStorageVolumePatch(provisionedSize: 8192);
+            Assert.AreEqual(8192, sizedPatch.ProvisionedSize);
+        }
     }
 }

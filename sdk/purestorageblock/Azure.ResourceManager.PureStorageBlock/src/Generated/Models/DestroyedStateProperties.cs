@@ -25,14 +25,14 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="isDestroyed"> If false, the resource is active; if true, the resource has been destroyed. </param>
         /// <param name="destroyedOn"> Date and time at which the resource was destroyed, as an RFC 3339 timestamp. </param>
         /// <param name="previousName"> Name of the resource before it was destroyed. </param>
-        /// <param name="eradicationOn"> Date at which the resource will be eradicated and impossible to recover, as an RFC 3339 timestamp. </param>
+        /// <param name="eradicatedOn"> Date at which the resource will be eradicated and impossible to recover, as an RFC 3339 timestamp. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DestroyedStateProperties(bool isDestroyed, DateTimeOffset? destroyedOn, string previousName, DateTimeOffset? eradicationOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DestroyedStateProperties(bool isDestroyed, DateTimeOffset? destroyedOn, string previousName, DateTimeOffset? eradicatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsDestroyed = isDestroyed;
             DestroyedOn = destroyedOn;
             PreviousName = previousName;
-            EradicationOn = eradicationOn;
+            EradicatedOn = eradicatedOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public string PreviousName { get; }
 
         /// <summary> Date at which the resource will be eradicated and impossible to recover, as an RFC 3339 timestamp. </summary>
-        public DateTimeOffset? EradicationOn { get; }
+        public DateTimeOffset? EradicatedOn { get; }
     }
 }

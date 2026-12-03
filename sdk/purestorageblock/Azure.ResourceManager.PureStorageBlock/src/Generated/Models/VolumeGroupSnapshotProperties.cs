@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Initializes a new instance of <see cref="VolumeGroupSnapshotProperties"/>. </summary>
         public VolumeGroupSnapshotProperties()
         {
-            VolumeSnapshots = new ChangeTrackingList<VolumeSnapshotInfo>();
+            VolumeSnapshots = new ChangeTrackingList<PureStorageVolumeSnapshot>();
         }
 
         /// <summary> Initializes a new instance of <see cref="VolumeGroupSnapshotProperties"/>. </summary>
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="volumeSnapshots"> List of individual volume snapshots included in this volume group snapshot; populated on single-get, empty or omitted on list for performance. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VolumeGroupSnapshotProperties(ResourceIdentifier sourceSnapshotResourceId, DateTimeOffset? createdOn, bool? isCreatedByPolicy, DestroyedStateProperties softDeletion, PureStorageSpaceUsage space, IReadOnlyList<VolumeSnapshotInfo> volumeSnapshots, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VolumeGroupSnapshotProperties(ResourceIdentifier sourceSnapshotResourceId, DateTimeOffset? createdOn, bool? isCreatedByPolicy, DestroyedStateProperties softDeletion, PureStorageSpaceUsage space, IReadOnlyList<PureStorageVolumeSnapshot> volumeSnapshots, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceSnapshotResourceId = sourceSnapshotResourceId;
             CreatedOn = createdOn;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public PureStorageSpaceUsage Space { get; }
 
         /// <summary> List of individual volume snapshots included in this volume group snapshot; populated on single-get, empty or omitted on list for performance. </summary>
-        public IReadOnlyList<VolumeSnapshotInfo> VolumeSnapshots { get; }
+        public IReadOnlyList<PureStorageVolumeSnapshot> VolumeSnapshots { get; }
 
         /// <summary> Provisioning state of the resource. </summary>
         public PureStorageProvisioningState? ProvisioningState { get; }

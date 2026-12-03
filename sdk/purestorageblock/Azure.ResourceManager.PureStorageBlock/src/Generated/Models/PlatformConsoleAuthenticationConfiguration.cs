@@ -12,24 +12,24 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     /// <summary>
     /// Base model for platform console authentication configuration. Extend with a type-specific subtype for each auth mechanism.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SshPlatformConsoleAuthenticationConfig"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SshPlatformConsoleAuthenticationConfiguration"/>.
     /// </summary>
-    public abstract partial class PlatformConsoleAuthenticationConfig
+    public abstract partial class PlatformConsoleAuthenticationConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PlatformConsoleAuthenticationConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlatformConsoleAuthenticationConfiguration"/>. </summary>
         /// <param name="authenticationType"> Authentication type discriminator. </param>
-        private protected PlatformConsoleAuthenticationConfig(PlatformConsoleAuthenticationType authenticationType)
+        private protected PlatformConsoleAuthenticationConfiguration(PlatformConsoleAuthenticationType authenticationType)
         {
             AuthenticationType = authenticationType;
         }
 
-        /// <summary> Initializes a new instance of <see cref="PlatformConsoleAuthenticationConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PlatformConsoleAuthenticationConfiguration"/>. </summary>
         /// <param name="authenticationType"> Authentication type discriminator. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlatformConsoleAuthenticationConfig(PlatformConsoleAuthenticationType authenticationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlatformConsoleAuthenticationConfiguration(PlatformConsoleAuthenticationType authenticationType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AuthenticationType = authenticationType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

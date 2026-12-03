@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Initializes a new instance of <see cref="PureStorageBlockLinkSaaSContent"/>. </summary>
         /// <param name="saaSResourceId"> SaaS resource id. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="saaSResourceId"/> is null. </exception>
-        public PureStorageBlockLinkSaaSContent(string saaSResourceId)
+        public PureStorageBlockLinkSaaSContent(ResourceIdentifier saaSResourceId)
         {
             Argument.AssertNotNull(saaSResourceId, nameof(saaSResourceId));
 
@@ -30,13 +31,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Initializes a new instance of <see cref="PureStorageBlockLinkSaaSContent"/>. </summary>
         /// <param name="saaSResourceId"> SaaS resource id. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageBlockLinkSaaSContent(string saaSResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageBlockLinkSaaSContent(ResourceIdentifier saaSResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SaaSResourceId = saaSResourceId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> SaaS resource id. </summary>
-        public string SaaSResourceId { get; }
+        public ResourceIdentifier SaaSResourceId { get; }
     }
 }

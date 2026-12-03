@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            AzureVolumeProperties properties = default;
+            PureStorageBlockVolumeProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.PureStorageBlock
                     {
                         continue;
                     }
-                    properties = AzureVolumeProperties.DeserializeAzureVolumeProperties(prop.Value, options);
+                    properties = PureStorageBlockVolumeProperties.DeserializePureStorageBlockVolumeProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

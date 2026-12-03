@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 writer.WritePropertyName("volumeSnapshots"u8);
                 writer.WriteStartArray();
-                foreach (VolumeSnapshotInfo item in VolumeSnapshots)
+                foreach (PureStorageVolumeSnapshot item in VolumeSnapshots)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             bool? isCreatedByPolicy = default;
             DestroyedStateProperties softDeletion = default;
             PureStorageSpaceUsage space = default;
-            IReadOnlyList<VolumeSnapshotInfo> volumeSnapshots = default;
+            IReadOnlyList<PureStorageVolumeSnapshot> volumeSnapshots = default;
             PureStorageProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -218,10 +218,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    List<VolumeSnapshotInfo> array = new List<VolumeSnapshotInfo>();
+                    List<PureStorageVolumeSnapshot> array = new List<PureStorageVolumeSnapshot>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VolumeSnapshotInfo.DeserializeVolumeSnapshotInfo(item, options));
+                        array.Add(PureStorageVolumeSnapshot.DeserializePureStorageVolumeSnapshot(item, options));
                     }
                     volumeSnapshots = array;
                     continue;
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 isCreatedByPolicy,
                 softDeletion,
                 space,
-                volumeSnapshots ?? new ChangeTrackingList<VolumeSnapshotInfo>(),
+                volumeSnapshots ?? new ChangeTrackingList<PureStorageVolumeSnapshot>(),
                 provisioningState,
                 additionalBinaryDataProperties);
         }

@@ -12,17 +12,17 @@ using Azure.Core;
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     /// <summary> Properties of an Azure volume. </summary>
-    public partial class AzureVolumeProperties
+    public partial class PureStorageBlockVolumeProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AzureVolumeProperties"/>. </summary>
-        public AzureVolumeProperties()
+        /// <summary> Initializes a new instance of <see cref="PureStorageBlockVolumeProperties"/>. </summary>
+        public PureStorageBlockVolumeProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AzureVolumeProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="PureStorageBlockVolumeProperties"/>. </summary>
         /// <param name="space"> Storage space usage for the volume. </param>
         /// <param name="provisionedSize"> Currently provisioned size of the volume, in bytes. </param>
         /// <param name="serialNumber"> Serial number of the volume. </param>
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="softDeletion"> Soft-deletion state of the volume. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AzureVolumeProperties(PureStorageSpaceUsage space, long? provisionedSize, string serialNumber, DateTimeOffset? createdOn, ResourceIdentifier sourceVolumeResourceId, ResourceIdentifier sourceVolumeGroupResourceId, VolumeSourceType? sourceType, VolumeSnapshotSource sourceVolumeSnapshot, string sourceSerialNumber, ResourceIdentifier sourceRecoverableVolumeResourceId, DestroyedStateProperties softDeletion, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageBlockVolumeProperties(PureStorageSpaceUsage space, long? provisionedSize, string serialNumber, DateTimeOffset? createdOn, ResourceIdentifier sourceVolumeResourceId, ResourceIdentifier sourceVolumeGroupResourceId, VolumeSourceType? sourceType, VolumeSnapshotSource sourceVolumeSnapshot, string sourceSerialNumber, ResourceIdentifier sourceRecoverableVolumeResourceId, DestroyedStateProperties softDeletion, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Space = space;
             ProvisionedSize = provisionedSize;
