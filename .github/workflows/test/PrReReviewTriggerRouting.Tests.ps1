@@ -120,7 +120,7 @@ BeforeAll {
         return $value
     }
 
-    function Test-WorkflowCondition {
+    function Resolve-WorkflowExpression {
         param([string]$Expression, [System.Collections.IDictionary]$Context)
 
         $state = @{ Tokens = (ConvertTo-ExpressionToken $Expression); Position = 0 }
@@ -196,7 +196,13 @@ BeforeAll {
 
         $result = Read-OrExpression
         if ($state.Position -ne $state.Tokens.Count) { throw "Unexpected trailing tokens in: $Expression" }
-        return Test-ExpressionTruthy $result
+        return $result
+    }
+
+    function Test-WorkflowCondition {
+        param([string]$Expression, [System.Collections.IDictionary]$Context)
+
+        return Test-ExpressionTruthy (Resolve-WorkflowExpression $Expression $Context)
     }
 
     function New-PushContext {
@@ -306,5 +312,26 @@ Describe 'pr-re-review trigger routing' {
         $step = for ($i = $restore + 1; $i -lt $agent.Count -and $agent[$i] -cmatch '^ {8}'; $i++) { $agent[$i] }
         $step -join "`n" | Should -Match 'GH_AW_AGENT_FOLDERS: ".*\.github.*"'
         $step -join "`n" | Should -Match 'GH_AW_AGENT_FILES: ".*AGENTS\.md.*"'
+    }
+
+    # pull_request_target always runs the default branch's workflow, so a fork PR's base branch may predate its helpers.
+    It 'loads the trusted helpers for <Name> from <Source>' -ForEach @(
+        @{ Name = 'a fork PR'; Source = 'the default-branch commit its workflow came from'; EventName = 'pull_request_target'; Sha = 'd' * 40; Expected = 'd' * 40 }
+        @{ Name = 'a same-repo PR'; Source = 'its base branch tip, not the merge commit'; EventName = 'pull_request'; Sha = 'm' * 40; Expected = 'feature/storage/stg106base' }
+        @{ Name = 'a replay'; Source = 'the dispatched commit, through an empty ref'; EventName = 'workflow_dispatch'; Sha = 'c' * 40; Expected = $null }
+    ) {
+        $pullRequest = if ($EventName -cne 'workflow_dispatch') { @{ base = @{ ref = 'feature/storage/stg106base'; sha = 'b' * 40 } } }
+        $context = @{ github = @{ event_name = $EventName; sha = $Sha; event = @{ pull_request = $pullRequest } } }
+        $refs = @(for ($i = 0; $i -lt $LockLines.Count; $i++) {
+            if ($LockLines[$i] -cmatch '^ +- name: Checkout trusted re-review ') {
+                for ($j = $i + 1; $j -lt $LockLines.Count -and $LockLines[$j] -cnotmatch '^ +- '; $j++) {
+                    if ($LockLines[$j] -cmatch '^ +ref: \$\{\{ (?<expr>.+) \}\}$') { $Matches['expr'] }
+                }
+            }
+        })
+        $refs | Should -HaveCount 3 -Because 'the agent, the size gate, and the publication guard each check out the helpers'
+        foreach ($ref in $refs) {
+            Should -ActualValue (Resolve-WorkflowExpression $ref $context) -BeExactly $Expected
+        }
     }
 }
