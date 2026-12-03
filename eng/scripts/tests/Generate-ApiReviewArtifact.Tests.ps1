@@ -46,7 +46,7 @@ Describe 'Generate-ApiReviewArtifact' -Tag 'UnitTest' {
         (Get-FileHash (Join-Path $output 'api.cs')).Hash |
             Should -Be (Get-FileHash (Join-Path $api.FullName "$package.net10.0.cs")).Hash
         (Get-Content (Join-Path $output 'metadata.md') -Raw) |
-            Should -BeExactly "Dependencies:`n`n- Azure.Core-1.65.0`n- System.ClientModel-1.17.0`n"
+            Should -BeExactly "# Azure.Example`n`n## Dependencies`n`n- Azure.Core-1.65.0`n- System.ClientModel-1.17.0`n"
         $metadata = Get-Content (Join-Path $output 'api.metadata.yml')
         $metadata[0] | Should -Match '^apiHash: [a-f0-9]{64}$'
         $metadata[1] | Should -BeExactly "packageVersion: '1.2.0-beta.1'"
