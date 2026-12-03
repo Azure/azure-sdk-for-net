@@ -29,7 +29,7 @@ namespace Samples
         /// <returns> The response returned from the service. </returns>
         public virtual global::Azure.Pageable<global::System.BinaryData> GetItems(string filter, global::Azure.RequestContext context)
         {
-            return new global::Samples.TestClientGetItemsCollectionResult(this, default, filter, context);
+            return new global::Samples.TestClient.GetItemsCollectionResult(this, default, filter, context);
         }
 
         /// <summary>
@@ -46,7 +46,7 @@ namespace Samples
         /// <returns> The response returned from the service. </returns>
         public virtual global::Azure.AsyncPageable<global::System.BinaryData> GetItemsAsync(string filter, global::Azure.RequestContext context)
         {
-            return new global::Samples.TestClientGetItemsAsyncCollectionResult(this, default, filter, context);
+            return new global::Samples.TestClient.GetItemsAsyncCollectionResult(this, default, filter, context);
         }
 
         /// <summary> GetItems description. </summary>
@@ -55,7 +55,7 @@ namespace Samples
         /// <exception cref="global::Azure.RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual global::Azure.Pageable<global::Samples.Models.Item> GetItems(string filter = default, global::System.Threading.CancellationToken cancellationToken = default)
         {
-            return new global::Samples.TestClientGetItemsCollectionResultOfT(this, default, filter, cancellationToken.ToRequestContext());
+            return new global::Samples.TestClient.GetItemsCollectionResultOfT(this, default, filter, cancellationToken.ToRequestContext());
         }
 
         /// <summary> GetItems description. </summary>
@@ -64,7 +64,7 @@ namespace Samples
         /// <exception cref="global::Azure.RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual global::Azure.AsyncPageable<global::Samples.Models.Item> GetItemsAsync(string filter = default, global::System.Threading.CancellationToken cancellationToken = default)
         {
-            return new global::Samples.TestClientGetItemsAsyncCollectionResultOfT(this, default, filter, cancellationToken.ToRequestContext());
+            return new global::Samples.TestClient.GetItemsAsyncCollectionResultOfT(this, default, filter, cancellationToken.ToRequestContext());
         }
     }
 }

@@ -256,7 +256,7 @@ await store.SetItemAsync(
 
 ## Listing keys
 
-`ListKeysAsync` returns a keys-only page within the bound store. Filter with `tags` (AND-matched), size the page with `limit` (1–100, default 20), page with the `after`/`before` cursors, and choose `ListRequestOrder.Desc` (default) or `ListRequestOrder.Asc`.
+`ListKeysAsync` returns a keys-only page within the bound store. Filter with `tags` (AND-matched), size the page with `limit` (1–100, default 20), page with the `after`/`before` cursors, and choose `ListRequestOrder.Descending` (default) or `ListRequestOrder.Ascending`.
 
 ```C# Snippet:Core_Sample3_ListKeys
 var filter = new Dictionary<string, string> { ["kind"] = "checkpoint" };
@@ -264,7 +264,7 @@ var filter = new Dictionary<string, string> { ["kind"] = "checkpoint" };
 StateStoreItemKeyPage page = await store.ListKeysAsync(
     tags: filter,
     limit: 50,
-    order: ListRequestOrder.Asc);
+    order: ListRequestOrder.Ascending);
 
 foreach (StateStoreItemKey key in page.Keys)
 {
@@ -278,7 +278,7 @@ while (page.HasMore && page.LastId is not null)
         tags: filter,
         after: page.LastId,
         limit: 50,
-        order: ListRequestOrder.Asc);
+        order: ListRequestOrder.Ascending);
 }
 ```
 
@@ -357,7 +357,7 @@ Items do not have individual TTL settings. Each item inherits the store's
 | Parameter | Constraints |
 |---|---|
 | `limit` | 1–100. Defaults to 20. |
-| `order` | `ListRequestOrder.Asc` or `ListRequestOrder.Desc`. Defaults to `Desc`. |
+| `order` | `ListRequestOrder.Ascending`, `ListRequestOrder.Descending`, or another service-supported value (for example, `new ListRequestOrder("...")`). `null` (the default) uses `Descending`. The local fallback supports only `Ascending` and `Descending`. |
 | `after` / `before` | Opaque cursors that are mutually exclusive. |
 
 ## Best practices
