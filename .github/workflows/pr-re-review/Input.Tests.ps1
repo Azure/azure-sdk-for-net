@@ -623,6 +623,57 @@ Describe 'Export-PrReReviewDependencyReport' {
         $report | Should -Match ([regex]::Escape("Dependencies for net8.0: OpenAI $Dependency"))
         $report | Should -Not -Match 'Pinned differently'
     }
+
+    It 'does not call a pin different when an MSBuild condition it does not evaluate sets it (<Label>)' -ForEach @(
+        @{ Label = 'element conditions'; Pins = @(
+            '  <ItemGroup>'
+            '    <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="10.0.13" Condition="''$(TargetFramework)'' != ''net8.0''" />'
+            '    <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="8.0.32" Condition="''$(TargetFramework)'' == ''net8.0''" />'
+            '  </ItemGroup>') }
+        @{ Label = 'item group conditions'; Pins = @(
+            '  <ItemGroup Condition="''$(TargetFramework)'' != ''net8.0''">'
+            '    <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="10.0.13" />'
+            '  </ItemGroup>'
+            '  <ItemGroup Condition="''$(TargetFramework)'' == ''net8.0''">'
+            '    <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="8.0.32" />'
+            '  </ItemGroup>') }
+        @{ Label = 'a choose block'; Pins = @(
+            '  <Choose>'
+            '    <When Condition="''$(TargetFramework)'' == ''net8.0''">'
+            '      <ItemGroup>'
+            '        <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="8.0.32" />'
+            '      </ItemGroup>'
+            '    </When>'
+            '    <Otherwise>'
+            '      <ItemGroup>'
+            '        <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="10.0.13" />'
+            '      </ItemGroup>'
+            '    </Otherwise>'
+            '  </Choose>') }
+        @{ Label = 'conditions on the next line'; Pins = @(
+            '  <ItemGroup>'
+            '    <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="10.0.13"'
+            '                    Condition="''$(TargetFramework)'' != ''net8.0''" />'
+            '    <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="8.0.32"'
+            '                    Condition="''$(TargetFramework)'' == ''net8.0''" />'
+            '  </ItemGroup>') }
+    ) {
+        $path = 'eng/centralpackagemanagement/Directory.Extensions.Packages.props'
+        $headText = (@('<Project>', '  <ItemGroup>', '    <PackageVersion Include="Azure.Widgets" Version="1.0.0" />', '  </ItemGroup>') + $Pins + '</Project>') -join "`n"
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $headText }
+        Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText -ParameterFilter { $Uri -like '*.nuspec' } {
+            Get-TestNuspec 'Azure.Widgets' '1.0.0' 'https://github.com/example/widgets' ('e' * 40) (
+                '<group targetFramework="net8.0"><dependency id="Microsoft.AspNetCore.DataProtection" version="8.0.32" /></group>' +
+                '<group targetFramework="net10.0"><dependency id="Microsoft.AspNetCore.DataProtection" version="10.0.13" /></group>')
+        }
+
+        $report = Invoke-DependencyReport @(New-ChangedFile $path -Patch "@@ -1,3 +1,4 @@`n <Project>`n   <ItemGroup>`n+    <PackageVersion Include=`"Azure.Widgets`" Version=`"1.0.0`" />")
+
+        $report | Should -Not -Match 'Pinned differently in the same file'
+        $report | Should -Match ([regex]::Escape("- Pinned differently under an MSBuild condition, which this report doesn't evaluate:"))
+        $report | Should -Match ([regex]::Escape("Microsoft.AspNetCore.DataProtection 10.0.13 in ``$path``"))
+        $report | Should -Match ([regex]::Escape("Microsoft.AspNetCore.DataProtection 8.0.32 in ``$path``"))
+    }
 }
 
 Describe 'Invoke-PrReReviewInputExport.ps1' {

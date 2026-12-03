@@ -506,6 +506,38 @@ function Get-PrReReviewChangedPins {
     }
 }
 
+function Get-PrReReviewFilePins {
+    param([Parameter(Mandatory)][AllowEmptyString()][string]$Text)
+
+    # MSBuild conditions aren't evaluated, so a pin under one is only marked as conditional.
+    $scopes = [System.Collections.Generic.Stack[bool]]::new()
+    $pins = @(foreach ($line in ($Text -split "`n")) {
+        foreach ($open in [regex]::Matches($line, '<\s*(ItemGroup|When|Otherwise)\b([^>]*?)(/?)>')) {
+            if (!$open.Groups[3].Value) {
+                $scopes.Push($open.Groups[1].Value -cne 'ItemGroup' -or $open.Groups[2].Value -match '\sCondition\s*=')
+            }
+        }
+        $match = [regex]::Match($line, $script:PackagePinPattern)
+        if ($match.Success -and (Test-PrReReviewLiteralPin $match.Groups['id'].Value $match.Groups['version'].Value)) {
+            $tag = $line.Substring($match.Index).Split('>')[0]
+            [pscustomobject]@{
+                Id = $match.Groups['id'].Value
+                Version = $match.Groups['version'].Value
+                Conditional = $scopes.Contains($true) -or $tag -match '\sCondition\s*='
+            }
+        }
+        foreach ($close in [regex]::Matches($line, '<\s*/\s*(?:ItemGroup|When|Otherwise)\s*>')) {
+            if ($scopes.Count -gt 0) { [void]$scopes.Pop() }
+        }
+    })
+    # A package pinned twice in one file needs conditions, even ones split across lines where this can't see them.
+    $repeated = @($pins | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object Name)
+    foreach ($pin in $pins) {
+        if ($repeated -contains $pin.Id) { $pin.Conditional = $true }
+    }
+    $pins
+}
+
 function ConvertTo-PrReReviewFeedVersion {
     param([Parameter(Mandatory)][string]$Version)
 
@@ -708,6 +740,7 @@ function Export-PrReReviewDependencyReport {
                 }
 
                 $differences = [System.Collections.Generic.List[string]]::new()
+                $conditionalDifferences = [System.Collections.Generic.List[string]]::new()
                 $notCompared = [System.Collections.Generic.List[string]]::new()
                 foreach ($path in @($locations.Path | Select-Object -Unique)) {
                     if (!$headPins.ContainsKey($path)) {
@@ -715,12 +748,7 @@ function Export-PrReReviewDependencyReport {
                         $headPins[$path] = @(try {
                             $fileText = Get-PrReReviewHeadContent -Repository $Repository -HeadSha $HeadSha -Path $path
                             if ($null -eq $fileText) { throw 'The file has no text content at the head commit.' }
-                            foreach ($line in ($fileText -split "`n")) {
-                                $match = [regex]::Match($line, $script:PackagePinPattern)
-                                if ($match.Success -and (Test-PrReReviewLiteralPin $match.Groups['id'].Value $match.Groups['version'].Value)) {
-                                    [pscustomobject]@{ Id = $match.Groups['id'].Value; Version = $match.Groups['version'].Value }
-                                }
-                            }
+                            Get-PrReReviewFilePins $fileText
                         } catch {
                             Write-Host "Could not read $path at the head commit: $($_.Exception.Message)"
                             [void]$unreadPaths.Add($path)
@@ -734,12 +762,19 @@ function Export-PrReReviewDependencyReport {
                         if ($null -eq $dependency.Floor) { continue }
                         foreach ($pinned in ($headPins[$path] | Where-Object { $_.Id -eq $dependency.Id -and (ConvertTo-PrReReviewFeedVersion $_.Version) -cne $dependency.Floor })) {
                             $difference = "$($pinned.Id) $($pinned.Version) in ``$path``"
-                            if (!$differences.Contains($difference)) { $differences.Add($difference) }
+                            if ($pinned.Conditional) {
+                                if (!$conditionalDifferences.Contains($difference)) { $conditionalDifferences.Add($difference) }
+                            } elseif (!$differences.Contains($difference)) {
+                                $differences.Add($difference)
+                            }
                         }
                     }
                 }
                 if ($differences.Count -gt 0) {
                     $lines.Add("- Pinned differently in the same file: $($differences -join '; ')")
+                }
+                if ($conditionalDifferences.Count -gt 0) {
+                    $lines.Add("- Pinned differently under an MSBuild condition, which this report doesn't evaluate: $($conditionalDifferences -join '; ')")
                 }
                 if ($notCompared.Count -gt 0 -and $all.Count -gt 0) {
                     $lines.Add("- Not compared with the other pins in $($notCompared -join ', '), which could not be read at the head commit.")
