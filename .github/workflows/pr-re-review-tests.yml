@@ -22,6 +22,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: .github
 
+      # The unresolve-thread Pester tests execute the workflow's JavaScript using Node on the runner.
       - name: Run PR re-review guard and routing tests
         shell: pwsh
         run: |
@@ -32,6 +33,3 @@ jobs:
           }
           # GitHub's wrapper otherwise propagates the last native test command's exit code.
           exit 0
-
-      - name: Run unresolve-review-thread job tests
-        run: node --test .github/workflows/test/pr-re-review/pr-re-review-unresolve-thread.test.cjs
