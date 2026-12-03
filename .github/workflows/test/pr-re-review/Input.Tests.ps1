@@ -5,8 +5,8 @@
 # Licensed under the MIT License.
 
 BeforeAll {
-    Import-Module (Join-Path $PSScriptRoot 'PrReReviewInput.psm1') -Force
-    Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+    Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewInput.psm1') -Force
+    Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewGuard.psm1') -Force
 
     function New-ChangedFile {
         param([string]$Path, [string]$Status = 'modified', [AllowNull()]$Patch = "@@ -1 +1 @@`n-old`n+new")
@@ -452,7 +452,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         $env:PR_BASE_SHA = 'base'
         $env:REVIEW_INPUT_DIR = Join-Path $TestDrive 'input'
         foreach ($envName in 'PR_HEAD_SHA', 'REVIEW_INPUT_MARKERS') { [Environment]::SetEnvironmentVariable($envName, $null) }
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1') } | Should -Throw -ExpectedMessage 'Missing PR_HEAD_SHA, REVIEW_INPUT_MARKERS.'
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewInputExport.ps1') } | Should -Throw -ExpectedMessage 'Missing PR_HEAD_SHA, REVIEW_INPUT_MARKERS.'
     }
 
     It 'exports the old text when a binary modification has no patch or line counts' {
@@ -474,7 +474,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         $env:PR_BASE_SHA = 'base'
         $env:REVIEW_INPUT_DIR = Join-Path $root 'input'
         $env:REVIEW_INPUT_MARKERS = Join-Path $root 'private' 'markers.json'
-        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
+        & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewInputExport.ps1')
         $files = (Get-Content (Join-Path $env:REVIEW_INPUT_DIR 'files.json') -Raw | ConvertFrom-Json).files
         $text = Get-Content (Join-Path $env:REVIEW_INPUT_DIR $files[0].readFiles[0]) -Raw
         $text | Should -Match '// deleted declaration'
@@ -501,7 +501,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         $env:PR_BASE_SHA = 'base'
         $env:REVIEW_INPUT_DIR = Join-Path $root 'input'
         $env:REVIEW_INPUT_MARKERS = Join-Path $root 'private' 'markers.json'
-        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
+        & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewInputExport.ps1')
         $files = (Get-Content (Join-Path $env:REVIEW_INPUT_DIR 'files.json') -Raw | ConvertFrom-Json).files
         $text = Get-Content (Join-Path $env:REVIEW_INPUT_DIR $files[0].readFiles[0]) -Raw
         $text | Should -Match '// deleted declaration'
@@ -544,7 +544,7 @@ Describe 'Invoke-PrReReviewSizeGate.ps1' {
     ) {
         $patch = (1..400 | ForEach-Object { "+    public string Property$_ { get; set; }" }) -join "`n"
         $characters = ((Invoke-Export @(New-ChangedFile 'src/Long.cs' -Patch $patch)).ListText | ConvertFrom-Json).readSet.characters
-        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewSizeGate.ps1') -MaxCharacters ($characters + $Margin)
+        & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewSizeGate.ps1') -MaxCharacters ($characters + $Margin)
         Get-Content $env:GITHUB_OUTPUT | Should -Be @("characters=$characters", "max_characters=$($characters + $Margin)", "within_cap=$WithinCap")
     }
 }

@@ -4,8 +4,8 @@
 # Licensed under the MIT License.
 
 BeforeAll {
-    $script:gateScript = Join-Path $PSScriptRoot 'Invoke-PrReReviewReadmeGate.ps1'
-    $script:receiptScript = Join-Path $PSScriptRoot 'Invoke-PrReReviewReceipt.ps1'
+    $script:gateScript = Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewReadmeGate.ps1'
+    $script:receiptScript = Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewReceipt.ps1'
     $script:savedEnvironment = @{}
     foreach ($name in @('PATH', 'GITHUB_REPOSITORY', 'GITHUB_SERVER_URL', 'GITHUB_EVENT_NAME', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'PR_NUMBER', 'PR_HEAD_SHA', 'PR_BASE_SHA', 'PR_BASE_REF', 'GH_TOKEN', 'GITHUB_OUTPUT', 'RUNNER_TEMP', 'REVIEW_HEAD_REPOSITORY', 'REVIEW_HELPERS_REPOSITORY', 'REVIEW_ITEMS', 'RECEIPT_PATH', 'WORKFLOW_SHA', 'PR_GATE_FIXTURE', 'PR_GATE_ARCHIVE')) {
         $script:savedEnvironment[$name] = [Environment]::GetEnvironmentVariable($name)
@@ -234,7 +234,7 @@ if ($fixture[$key] -ceq '__archive__') {
         $trusted = Join-Path $root 'receipt-helpers'
         $helperDir = Join-Path $trusted '.github/workflows/pr-re-review'
         New-Item -ItemType Directory -Path $helperDir -Force | Out-Null
-        Copy-Item $receiptScript, (Join-Path $PSScriptRoot 'PrReReviewReadmeGate.psm1') -Destination $helperDir
+        Copy-Item $receiptScript, (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewReadmeGate.psm1') -Destination $helperDir
         git -C $trusted init -q
         git -C $trusted config user.name test
         git -C $trusted config user.email test@example.com
@@ -253,7 +253,7 @@ if ($fixture[$key] -ceq '__archive__') {
         [IO.File]::WriteAllText($env:REVIEW_ITEMS, (ConvertTo-Json -InputObject $item -Depth 10 -Compress))
 
         # Execute the actual compiled run block with the Actions-style pwsh exit wrapper.
-        $lines = [IO.File]::ReadAllLines((Join-Path $PSScriptRoot '..' 'pr-re-review.lock.yml'))
+        $lines = [IO.File]::ReadAllLines((Join-Path $PSScriptRoot '..' '..' 'pr-re-review.lock.yml'))
         $start = [Array]::IndexOf($lines, '      - name: Verify published review and prepare baseline')
         $run = $start + [Array]::IndexOf($lines[($start + 1)..($lines.Length - 1)], '        run: |') + 2
         $block = for ($i = $run; $i -lt $lines.Length -and $lines[$i].StartsWith('          '); $i++) { $lines[$i].Substring(10) }

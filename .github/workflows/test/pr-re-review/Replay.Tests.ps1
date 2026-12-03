@@ -5,8 +5,8 @@
 # Licensed under the MIT License.
 
 BeforeAll {
-    Import-Module (Join-Path $PSScriptRoot 'PrReReviewInput.psm1') -Force
-    Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+    Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewInput.psm1') -Force
+    Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewGuard.psm1') -Force
     $script:HeadSha = 'a' * 40
     $script:BaseSha = 'b' * 40
     $script:MergeBaseSha = 'c' * 40
@@ -153,7 +153,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
             ConvertTo-Json -Compress -InputObject @{ title = 'Title'; body = 'Body'; state = 'closed'; merged = $true; user = @{ login = 'author' }; base = @{ ref = 'main'; sha = 'f' * 40 }; head = @{ ref = 'feature'; sha = 'e' * 40 } }
         }
 
-        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
+        & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewInputExport.ps1')
 
         $list = Get-Content (Join-Path $env:REVIEW_INPUT_DIR 'files.json') -Raw | ConvertFrom-Json
         $list.headSha | Should -BeExactly $script:HeadSha
@@ -185,7 +185,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         @{ Setting = 'REPLAY_HISTORY_CUTOFF'; Value = '2026-11-10 19:43'; Message = '*ISO 8601*' }
     ) {
         [Environment]::SetEnvironmentVariable($Setting, $Value)
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1') } | Should -Throw -ExpectedMessage $Message
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewInputExport.ps1') } | Should -Throw -ExpectedMessage $Message
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly
     }
 
@@ -194,7 +194,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         $env:REPLAY_HEAD_SHA = 'main'
         $env:REPLAY_BASE_SHA = 'abc1234'
         $env:REPLAY_HISTORY_CUTOFF = '2026-11-10 19:43'
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1') } |
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewInputExport.ps1') } |
             Should -Throw -ExpectedMessage '*not a pull request number*REPLAY_HEAD_SHA*40-character*REPLAY_BASE_SHA*40-character*ISO 8601*'
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly
     }
@@ -202,7 +202,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
     It 'aggregates an invalid calendar date with other invalid replay inputs' {
         $env:REPLAY_HEAD_SHA = 'main'
         $env:REPLAY_HISTORY_CUTOFF = '2026-02-31T12:00:00Z'
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1') } |
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewInputExport.ps1') } |
             Should -Throw -ExpectedMessage '*REPLAY_HEAD_SHA*40-character*ISO 8601*'
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly
     }
@@ -211,7 +211,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/compare/*' } {
             ConvertTo-Json -Depth 5 -Compress -InputObject @{ merge_base_commit = @{ sha = 'c' * 40 }; files = @(1..300 | ForEach-Object { @{ filename = "f$_.cs"; status = 'added'; patch = '+x' } }) }
         }
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1') } | Should -Throw -ExpectedMessage '*300*'
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewInputExport.ps1') } | Should -Throw -ExpectedMessage '*300*'
     }
 }
 
@@ -292,7 +292,7 @@ Describe 'Invoke-PrReReviewReplayGuard.ps1' {
         @{ Label = 'differ from'; Threads = 3; Outcome = 'blocked' }
     ) {
         Write-AgentOutput "Coverage: $Threads/$Threads threads fetched, 1/1 unresolved threads verified, 1/1 changed files reviewed"
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Not -Throw
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Not -Throw
         $result = Get-Content $env:REVIEW_REPLAY_RESULT -Raw | ConvertFrom-Json
         $result.outcome | Should -BeExactly $Outcome
         $result.coverage.passed | Should -Be ($Outcome -eq 'would-publish')
@@ -307,7 +307,7 @@ Describe 'Invoke-PrReReviewReplayGuard.ps1' {
     It 'records a run that read the current pull request as contaminated' {
         Write-AgentOutput 'Coverage: 2/2 threads fetched, 1/1 unresolved threads verified, 1/1 changed files reviewed'
         $env:AGENT_SESSION_LOG = New-SessionLog @((New-ToolCall 'github-pull_request_read' @{ method = 'get_reviews'; pullNumber = 1 }), $script:PatchRead)
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Not -Throw
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Not -Throw
         $result = Get-Content $env:REVIEW_REPLAY_RESULT -Raw | ConvertFrom-Json
         $result.contaminated | Should -BeTrue
         @($result.contamination) | Should -HaveCount 1
@@ -315,7 +315,7 @@ Describe 'Invoke-PrReReviewReplayGuard.ps1' {
 
     It 'still records a result when the agent produced no output' {
         $env:AGENT_OUTPUT = ''
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Not -Throw
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Not -Throw
         $result = Get-Content $env:REVIEW_REPLAY_RESULT -Raw | ConvertFrom-Json -AsHashtable
         $result.outcome | Should -BeExactly 'no-review'
         $result.items -is [array] | Should -BeTrue
@@ -329,7 +329,7 @@ Describe 'Invoke-PrReReviewReplayGuard.ps1' {
     ) {
         $env:REVIEW_WORKFLOW_LOCK = & $Lock
         Write-AgentOutput 'Coverage: 2/2 threads fetched, 1/1 unresolved threads verified, 1/1 changed files reviewed'
-        { & (Join-Path $PSScriptRoot 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Throw -ExpectedMessage '*could publish*'
+        { & (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewReplayGuard.ps1') } | Should -Throw -ExpectedMessage '*could publish*'
         (Get-Content $env:REVIEW_REPLAY_RESULT -Raw | ConvertFrom-Json).outcome | Should -BeExactly 'would-publish'
     }
 }

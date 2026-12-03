@@ -7,8 +7,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const workflowPath = path.resolve(__dirname, "../pr-re-review.md");
-const lockPath = path.resolve(__dirname, "../pr-re-review.lock.yml");
+const workflowPath = path.resolve(__dirname, "../../pr-re-review.md");
+const lockPath = path.resolve(__dirname, "../../pr-re-review.lock.yml");
 
 // GH_AW_SAFE_OUTPUTS_CONFIG is a JSON object embedded as a single-line YAML double-quoted
 // scalar in the compiled lock file. Wrapping the captured text in real quotes and running it

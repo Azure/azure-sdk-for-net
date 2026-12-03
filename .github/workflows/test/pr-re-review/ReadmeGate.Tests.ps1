@@ -4,7 +4,7 @@
 # Licensed under the MIT License.
 
 BeforeAll {
-    Import-Module (Join-Path $PSScriptRoot 'PrReReviewReadmeGate.psm1') -Force
+    Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewReadmeGate.psm1') -Force
 
     function Save-Commit([string]$Message) {
         git -C $repository add -A

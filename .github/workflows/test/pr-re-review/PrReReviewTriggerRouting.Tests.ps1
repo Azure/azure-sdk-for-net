@@ -22,7 +22,7 @@ BeforeDiscovery {
 }
 
 BeforeAll {
-    $script:LockLines = [IO.File]::ReadAllLines((Join-Path $PSScriptRoot '..' 'pr-re-review.lock.yml'))
+    $script:LockLines = [IO.File]::ReadAllLines((Join-Path $PSScriptRoot '..' '..' 'pr-re-review.lock.yml'))
 
     function Get-YamlSection {
         param([string[]]$Lines, [string]$Key, [int]$Indent)

@@ -5,9 +5,9 @@
 # Licensed under the MIT License.
 
 BeforeAll {
-    Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
-    Import-Module (Join-Path $PSScriptRoot 'PrReReviewInput.psm1') -Force
-    $script:guard = Join-Path $PSScriptRoot 'Invoke-PrReReviewGuard.ps1'
+    Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewGuard.psm1') -Force
+    Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewInput.psm1') -Force
+    $script:guard = Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'Invoke-PrReReviewGuard.ps1'
     $script:saved = @{}
     foreach ($name in 'AGENT_OUTPUT', 'GITHUB_REPOSITORY', 'PR_NUMBER', 'PR_HEAD_SHA', 'PR_BASE_SHA', 'PR_BASE_REF', 'PR_UPDATED_AT', 'GH_TOKEN', 'REVIEW_INPUT_MARKERS', 'TEST_SCOPE_FILES') {
         $script:saved[$name] = [Environment]::GetEnvironmentVariable($name)
