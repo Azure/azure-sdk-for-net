@@ -123,6 +123,54 @@ namespace Azure.ResourceManager.NetApp.Mocking
             return new NetAppCacheResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="NetAppExternalClusterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NetAppExternalClusterResource"/> object. </returns>
+        public virtual NetAppExternalClusterResource GetNetAppExternalClusterResource(ResourceIdentifier id)
+        {
+            return new NetAppExternalClusterResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="NetAppClusterPeerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NetAppClusterPeerResource"/> object. </returns>
+        public virtual NetAppClusterPeerResource GetNetAppClusterPeerResource(ResourceIdentifier id)
+        {
+            return new NetAppClusterPeerResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ExternalSvmResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ExternalSvmResource"/> object. </returns>
+        public virtual ExternalSvmResource GetExternalSvmResource(ResourceIdentifier id)
+        {
+            return new ExternalSvmResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="SvmPeerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="SvmPeerResource"/> object. </returns>
+        public virtual SvmPeerResource GetSvmPeerResource(ResourceIdentifier id)
+        {
+            return new SvmPeerResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="NetAppExternalCacheResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NetAppExternalCacheResource"/> object. </returns>
+        public virtual NetAppExternalCacheResource GetNetAppExternalCacheResource(ResourceIdentifier id)
+        {
+            return new NetAppExternalCacheResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="NetAppExternalCacheConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NetAppExternalCacheConnectionResource"/> object. </returns>
+        public virtual NetAppExternalCacheConnectionResource GetNetAppExternalCacheConnectionResource(ResourceIdentifier id)
+        {
+            return new NetAppExternalCacheConnectionResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="NetAppSubscriptionQuotaItemResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="NetAppSubscriptionQuotaItemResource"/> object. </returns>
