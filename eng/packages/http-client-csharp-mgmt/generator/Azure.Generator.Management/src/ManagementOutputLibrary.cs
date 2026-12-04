@@ -53,49 +53,8 @@ namespace Azure.Generator.Management
         private ExtensionProvider? _extensionProvider;
 
         private IReadOnlyDictionary<CSharpType, OperationSourceProvider>? _operationSourceDict;
-        private readonly Dictionary<ClientProvider, HashSet<string>> _clientCollectionResultNames = new();
 
         internal IReadOnlyDictionary<CSharpType, OperationSourceProvider> OperationSourceDict => _operationSourceDict ??= BuildOperationSources();
-
-        // Keep nested array-response collection-result names unique within their owning REST client,
-        // avoiding collisions with client members, regular paging helpers, and sibling array helpers.
-        internal string GetUniqueCollectionResultName(ClientProvider client, string baseName)
-        {
-            if (!_clientCollectionResultNames.TryGetValue(client, out var reservedNames))
-            {
-                reservedNames = BuildReservedCollectionResultNames(client);
-                _clientCollectionResultNames.Add(client, reservedNames);
-            }
-
-            var candidate = baseName;
-            var suffix = 2;
-            while (!reservedNames.Add(candidate))
-            {
-                candidate = $"{baseName}{suffix++}";
-            }
-
-            return candidate;
-        }
-
-        private static HashSet<string> BuildReservedCollectionResultNames(ClientProvider client)
-        {
-            var reservedNames = client.RestClient.Methods
-                .Select(m => m.Signature.Name)
-                .Concat(client.Fields.Select(f => f.Name))
-                .Concat(client.Properties.Select(p => p.Name))
-                .Concat(client.CollectionResultProviders.NestedTypes.Select(t => t.Name))
-                .ToHashSet(StringComparer.Ordinal);
-            reservedNames.Add(client.Name);
-
-            if (client.CustomCodeView is { } customCodeView)
-            {
-                var customType = ManagementClientGenerator.Instance.SourceInputModel.Customization?
-                    .GetTypeByMetadataName(customCodeView.Type.FullyQualifiedName.TrimStart('.'));
-                reservedNames.UnionWith(customType?.GetMembers().Select(m => m.Name) ?? []);
-            }
-
-            return reservedNames;
-        }
 
         internal OperationSourceProvider GetOperationSource(ResourceClientProvider resource)
         {

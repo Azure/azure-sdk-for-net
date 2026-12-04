@@ -73,7 +73,7 @@ namespace Azure.Generator.Management.Providers
             _constructorParameters = constructorParameters;
             _backCompatProvider = backCompatProvider;
             var baseName = $"{_serviceMethod.Operation.Name.ToIdentifierName()}{(_isAsync ? "Async" : "")}CollectionResultOfT";
-            _name = ManagementClientGenerator.Instance.OutputLibrary.GetUniqueCollectionResultName(_restClient, baseName);
+            _name = ((ManagementClientProvider)_restClient).AllocateNestedCollectionResultName(baseName);
 
             _clientField = new FieldProvider(
                 FieldModifiers.Private | FieldModifiers.ReadOnly,
