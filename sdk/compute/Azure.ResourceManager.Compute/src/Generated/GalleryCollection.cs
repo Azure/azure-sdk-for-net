@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GalleryData, GalleryResource>(new GalleryDataAsyncCollectionResultOfT(_galleriesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "GalleryCollection.GetAll"), data => new GalleryResource(Client, data));
+            return new AsyncPageableWrapper<GalleryData, GalleryResource>(new Galleries.GetByResourceGroupAsyncCollectionResultOfT(_galleriesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "GalleryCollection.GetAll"), data => new GalleryResource(Client, data));
         }
 
         /// <summary>
@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GalleryData, GalleryResource>(new GalleryDataCollectionResultOfT(_galleriesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "GalleryCollection.GetAll"), data => new GalleryResource(Client, data));
+            return new PageableWrapper<GalleryData, GalleryResource>(new Galleries.GetByResourceGroupCollectionResultOfT(_galleriesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "GalleryCollection.GetAll"), data => new GalleryResource(Client, data));
         }
 
         /// <summary>

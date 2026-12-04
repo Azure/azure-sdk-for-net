@@ -956,7 +956,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeBulkOperationResultAsync1CollectionResultOfT(
+            return new VirtualMachineBulkOperations.BulkListOperationErrorsAsyncCollectionResultOfT(
                 VirtualMachineBulkOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -993,7 +993,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeBulkOperationResult1CollectionResultOfT(
+            return new VirtualMachineBulkOperations.BulkListOperationErrorsCollectionResultOfT(
                 VirtualMachineBulkOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
