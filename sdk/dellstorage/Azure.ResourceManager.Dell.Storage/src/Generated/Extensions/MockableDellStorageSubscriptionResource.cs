@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Dell.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DellFileSystemData, DellFileSystemResource>(new DellFileSystemDataAsync0CollectionResultOfT(FileSystemsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDellStorageSubscriptionResource.GetDellFileSystems"), data => new DellFileSystemResource(Client, data));
+            return new AsyncPageableWrapper<DellFileSystemData, DellFileSystemResource>(new FileSystems.GetBySubscriptionAsyncCollectionResultOfT(FileSystemsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDellStorageSubscriptionResource.GetDellFileSystems"), data => new DellFileSystemResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.Dell.Storage.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DellFileSystemData, DellFileSystemResource>(new DellFileSystemData0CollectionResultOfT(FileSystemsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDellStorageSubscriptionResource.GetDellFileSystems"), data => new DellFileSystemResource(Client, data));
+            return new PageableWrapper<DellFileSystemData, DellFileSystemResource>(new FileSystems.GetBySubscriptionCollectionResultOfT(FileSystemsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDellStorageSubscriptionResource.GetDellFileSystems"), data => new DellFileSystemResource(Client, data));
         }
     }
 }
