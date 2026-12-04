@@ -9,9 +9,9 @@ using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.MongoCluster
 {
-    // The pinned generator omits the internal failover wrapper type from the generated context,
-    // so it is registered here manually to enable context-based serialization.
     [ModelReaderWriterBuildable(typeof(SubResource))]
+    // The generator excludes new internal models; opt this wrapper into context-based reads.
+    // Tracking: https://github.com/microsoft/typespec/issues/12737
     [ModelReaderWriterBuildable(typeof(ServiceManagedFailoverProperties))]
     public partial class AzureResourceManagerMongoClusterContext : ModelReaderWriterContext
     {
