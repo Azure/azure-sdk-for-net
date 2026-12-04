@@ -425,6 +425,9 @@ safe-outputs:
   report-failure-as-issue: false
   # A replay previews its safe outputs instead of publishing them.
   staged: ${{ github.event_name == 'workflow_dispatch' }}
+  # The .NET SDK owners a second re-raise asks to weigh in, as in PrReReviewInput.psm1; gh-aw escapes other mentions.
+  mentions:
+    allowed: [m-nash, ArthurMa1978]
   create-pull-request-review-comment:
     max: 100
   reply-to-pull-request-review-comment:

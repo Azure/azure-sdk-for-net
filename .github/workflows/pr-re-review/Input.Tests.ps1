@@ -460,19 +460,10 @@ Describe 'Get-PrReReviewPullRequestInput' {
 }
 
 Describe 'Get-PrReReviewSdkOwners' {
-    It 'takes the individual owners on the last /sdk/ line, without teams or the pull request''s author' {
-        $codeOwners = @(
-            '/*                    @JonathanGiles @Azure/azure-sdk-write-net-core @ArthurMa1978'
-            '/sdk/                 @FormerOwner @Azure/azure-sdk-write-net-core'
-            '# ServiceOwners: @m-nash'
-            '/sdk/                 @JonathanGiles @Azure/azure-sdk-write-net-core @ArthurMa1978 @m-nash   # .NET SDK team'
-            '/sdk/core/            @m-nash @Azure/azure-sdk-write-net-core'
-        ) -join "`n"
-        (Get-PrReReviewSdkOwners -CodeOwners $codeOwners -Author 'M-Nash') -join ',' | Should -BeExactly 'JonathanGiles,ArthurMa1978'
-    }
-
-    It 'names no owners when CODEOWNERS has no /sdk/ line' {
-        @(Get-PrReReviewSdkOwners -CodeOwners "/*  @JonathanGiles`n/sdk/core/  @m-nash" -Author 'someone') | Should -HaveCount 0
+    It 'names the .NET SDK owners, without the pull request''s author' {
+        $owners = @(Get-PrReReviewSdkOwners)
+        $owners.Count | Should -BeGreaterThan 1
+        @(Get-PrReReviewSdkOwners -Author $owners[0].ToUpperInvariant()) | Should -Be @($owners | Select-Object -Skip 1)
     }
 }
 
@@ -812,9 +803,6 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' } {
             '{"changed_files":1,"head":{"sha":"abc1234"},"base":{"sha":"base"},"user":{"login":"m-nash"}}'
         }
-        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/contents/.github/CODEOWNERS?ref=base' } {
-            "/sdk/  @JonathanGiles @Azure/azure-sdk-write-net-core @ArthurMa1978 @m-nash`n"
-        }
         $root = Join-Path $TestDrive ([guid]::NewGuid())
         $env:GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
         $env:PR_NUMBER = '1'
@@ -826,7 +814,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
 
         foreach ($path in (Join-Path $env:REVIEW_INPUT_DIR 'sdk-owners.json'), (Join-Path $root 'private' 'sdk-owners.json')) {
-            (ConvertFrom-Json ([IO.File]::ReadAllText($path))) -join ',' | Should -BeExactly 'JonathanGiles,ArthurMa1978'
+            (ConvertFrom-Json ([IO.File]::ReadAllText($path))) -join ',' | Should -BeExactly ((Get-PrReReviewSdkOwners -Author 'm-nash') -join ',')
         }
     }
 

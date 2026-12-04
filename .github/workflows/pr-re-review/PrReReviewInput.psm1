@@ -474,43 +474,26 @@ function Export-PrReReviewHistory {
     return $firstComments.ToArray()
 }
 
-# The .NET SDK owners a re-review asks to weigh in on a concern that was dismissed twice.
-function Get-PrReReviewSdkOwners {
-    param([Parameter(Mandatory)][AllowEmptyString()][string]$CodeOwners, [AllowEmptyString()][string]$Author)
+# The .NET SDK owners a re-review asks to weigh in on a concern that was dismissed twice. gh-aw escapes @mentions of anyone
+# but the pull request's author and assignees, so safe-outputs.mentions.allowed in pr-re-review.md must list the same logins.
+$script:SdkOwners = @('m-nash', 'ArthurMa1978')
 
-    $owners = @()
-    foreach ($line in $CodeOwners -split '\r?\n') {
-        $fields = @(($line -replace '#.*$', '').Trim() -split '\s+' | Where-Object { $_ })
-        # CODEOWNERS applies the last matching line, and /sdk/ names the .NET SDK team's default library owners.
-        if ($fields.Count -gt 0 -and $fields[0] -ceq '/sdk/') {
-            $owners = @($fields | Select-Object -Skip 1)
-        }
-    }
-    $logins = [System.Collections.Generic.List[string]]::new()
-    foreach ($owner in $owners) {
-        # Team handles contain a slash; the re-review asks people.
-        if ($owner -cmatch '^@(?<login>[A-Za-z0-9][A-Za-z0-9-]{0,38})$') {
-            $login = $Matches['login']
-            if ($login -ine $Author -and !@($logins | Where-Object { $_ -ieq $login })) {
-                $logins.Add($login)
-            }
-        }
-    }
-    return $logins.ToArray()
+function Get-PrReReviewSdkOwners {
+    param([AllowEmptyString()][string]$Author)
+
+    return [string[]]@($script:SdkOwners | Where-Object { $_ -ine $Author })
 }
 
 function Export-PrReReviewSdkOwners {
     param(
         [Parameter(Mandatory)][string]$Repository,
         [Parameter(Mandatory)][int]$Number,
-        [Parameter(Mandatory)][string]$BaseSha,
         [Parameter(Mandatory)][string]$InputDirectory,
         [Parameter(Mandatory)][string]$MarkersPath
     )
 
     $author = (ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/pulls/$Number"))).user.login
-    $codeOwners = Invoke-PrReReviewGhApi -Raw -Arguments @('-H', 'Accept: application/vnd.github.raw+json', "repos/$Repository/contents/.github/CODEOWNERS?ref=$BaseSha")
-    $owners = @(Get-PrReReviewSdkOwners -CodeOwners ([string]$codeOwners) -Author ([string]$author))
+    $owners = @(Get-PrReReviewSdkOwners -Author ([string]$author))
     $json = ConvertTo-Json -InputObject $owners -Compress
     # The agent reads one copy; the publication guard reads the other from the exported-patch markers artifact.
     foreach ($directory in $InputDirectory, [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($MarkersPath))) {

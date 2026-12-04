@@ -61,7 +61,7 @@ if (!$ReadSetOnly) {
     }
     $number = if ($replay) { [int]$env:REPLAY_PULL_REQUEST } else { [int]$env:PR_NUMBER }
     try {
-        $owners = @(Export-PrReReviewSdkOwners -Repository $env:GITHUB_REPOSITORY -Number $number -BaseSha $baseSha -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS)
+        $owners = @(Export-PrReReviewSdkOwners -Repository $env:GITHUB_REPOSITORY -Number $number -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS)
         Write-Host ".NET SDK owners to ask about a concern dismissed twice: $(if ($owners.Count) { $owners -join ', ' } else { 'none' })."
     } catch {
         # Without the file, a second re-raise asks no one.

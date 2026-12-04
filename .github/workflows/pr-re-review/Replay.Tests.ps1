@@ -153,9 +153,6 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' } {
             ConvertTo-Json -Compress -InputObject @{ title = 'Title'; body = 'Body'; state = 'closed'; merged = $true; user = @{ login = 'author' }; base = @{ ref = 'main'; sha = 'f' * 40 }; head = @{ ref = 'feature'; sha = 'e' * 40 } }
         }
-        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains "repos/Azure/azure-sdk-for-net/contents/.github/CODEOWNERS?ref=$('b' * 40)" } {
-            "/sdk/  @JonathanGiles @ArthurMa1978`n"
-        }
 
         & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
 
@@ -182,7 +179,7 @@ Describe 'Invoke-PrReReviewInputExport.ps1 replay' {
         $replay.repository | Should -BeExactly 'Azure/azure-sdk-for-net'
         @($replay.threadComments.id) | Should -Be @(100)
         @($replay.threadComments.body) | Should -Be @('comment 100')
-        @($replay.sdkOwners) | Should -Be @('JonathanGiles', 'ArthurMa1978')
+        @($replay.sdkOwners) | Should -Be @(Get-PrReReviewSdkOwners -Author 'author')
         Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Arguments -like '*/pulls/1/files*' }
     }
 

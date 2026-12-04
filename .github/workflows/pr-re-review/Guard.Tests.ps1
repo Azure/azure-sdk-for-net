@@ -397,7 +397,7 @@ Describe 'Assert-PrReReviewReRaises' {
             Should -Match '1 re-raise'
     }
 
-    It 'accepts a re-raise of a re-raise without mentions when CODEOWNERS names no owners' {
+    It 'accepts a re-raise of a re-raise without mentions when no .NET SDK owners are known' {
         Test-ReRaises -Threads $script:Original, $script:FirstReRaise -Bodies "Re-raising $($script:Discussion)201`n🟡 Still missing." -SdkOwners @() |
             Should -Match '1 re-raise'
     }
@@ -754,6 +754,12 @@ Describe 'Compiled re-review publication guard' {
         Get-StepProperty $guard 'continue-on-error' | Should -BeNullOrEmpty
         (Get-StepMapping (Get-Step 'Process Safe Outputs') 'env')['GH_AW_SAFE_OUTPUTS_STAGED'] | Should -BeExactly "`${{ github.event_name == 'workflow_dispatch' }}"
         Test-PrReReviewReplayStaged (Join-Path $script:RepoRoot '.github' 'workflows' 'pr-re-review.lock.yml') | Should -BeTrue
+    }
+
+    It 'lets Process Safe Outputs mention the .NET SDK owners, whom gh-aw would otherwise escape' {
+        Import-Module (Join-Path $PSScriptRoot 'PrReReviewInput.psm1') -Force
+        $config = ConvertFrom-Json (ConvertFrom-Json (Get-StepMapping (Get-Step 'Process Safe Outputs') 'env')['GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG'])
+        @($config.mentions.allowed) | Should -Be @(Get-PrReReviewSdkOwners)
     }
 
     It 'evaluates a replay only on workflow_dispatch, before the live guard and anything is published' {
