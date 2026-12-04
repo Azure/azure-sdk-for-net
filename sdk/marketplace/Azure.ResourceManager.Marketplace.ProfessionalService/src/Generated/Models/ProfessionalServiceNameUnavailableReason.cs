@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Marketplace.ProfessionalService.Models
 
         /// <summary> Converts a string to a <see cref="ProfessionalServiceNameUnavailableReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProfessionalServiceNameUnavailableReason?(string value) => value == null ? null : new ProfessionalServiceNameUnavailableReason(value);
+        public static implicit operator ProfessionalServiceNameUnavailableReason?(string value) => value == null ? (ProfessionalServiceNameUnavailableReason?)null : new ProfessionalServiceNameUnavailableReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

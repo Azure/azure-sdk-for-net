@@ -10,13 +10,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.TestFramework;
-using Azure.ResourceManager.ProfessionalService.Models;
+using Azure.ResourceManager.Marketplace.ProfessionalService.Models;
 using Azure.ResourceManager.Resources;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using Assert = NUnit.Framework.Legacy.ClassicAssert;
 
-namespace Azure.ResourceManager.ProfessionalService.Tests
+namespace Azure.ResourceManager.Marketplace.ProfessionalService.Tests
 {
     [TestFixture(false)]
     [TestFixture(true)]

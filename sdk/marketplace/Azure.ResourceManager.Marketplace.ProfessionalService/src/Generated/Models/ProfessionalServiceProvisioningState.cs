@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Marketplace.ProfessionalService.Models
 
         /// <summary> Converts a string to a <see cref="ProfessionalServiceProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProfessionalServiceProvisioningState?(string value) => value == null ? null : new ProfessionalServiceProvisioningState(value);
+        public static implicit operator ProfessionalServiceProvisioningState?(string value) => value == null ? (ProfessionalServiceProvisioningState?)null : new ProfessionalServiceProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

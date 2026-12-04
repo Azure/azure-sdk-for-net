@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.Marketplace.ProfessionalService.Mocking
         /// <returns> Returns a <see cref="ProfessionalServiceResource"/> object. </returns>
         public virtual ProfessionalServiceResource GetProfessionalServiceResource(ResourceIdentifier id)
         {
-            ProfessionalServiceResource.ValidateResourceId(id);
             return new ProfessionalServiceResource(Client, id);
         }
     }

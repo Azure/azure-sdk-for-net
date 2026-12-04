@@ -63,16 +63,16 @@ namespace Azure.ResourceManager.Marketplace.ProfessionalService.Models
         /// <param name="storefront"> The storefront. </param>
         /// <param name="purchaserEmail">
         /// The purchaser email. Server-derived from authenticated identity. Read-only.
-        /// Customer data (PII): NEVER returned in `List` (`listByResourceGroup`,
-        /// `listByAzureSubscription`), `PUT`, `PATCH`, or default point `GET` responses, so
-        /// Azure Resource Graph and control-plane caches never receive or store PII. Returned
-        /// exclusively on single-resource point `GET` when the caller explicitly passes
-        /// `$expandCustomerData=true` (per `ARG002`). Present as an optional property on the
-        /// shared resource model because `RPC-Get-V1-10` requires collection `GET` `value[]`
-        /// to use the same resource schema as point `GET`. Callers requesting customer data
-        /// must have appropriate authorization and handle the value per GDPR requirements.
-        /// `@secret` is applied so SDK generators emit `format: password`, ensuring the value
-        /// is redacted in logs, CLI output, and diagnostic traces.
+        /// Customer data (PII) is never returned in list, PUT, PATCH, or default point GET
+        /// responses. It is returned exclusively on single-resource point GET when the
+        /// caller explicitly passes `$expandCustomerData=true` (per `ARG002`). Callers must
+        /// have appropriate authorization and handle the value per GDPR requirements.
+        /// This optional property is on the shared resource model because `RPC-Get-V1-10`
+        /// requires collection GET `value[]` to use the same schema as point GET.
+        /// The `@secret` annotation provides SDK secret metadata, but does not redact raw
+        /// HTTP response bodies in .NET diagnostic content logs. Keep
+        /// `ArmClientOptions.Diagnostics.IsLoggingContentEnabled` disabled when requesting
+        /// customer data.
         /// </param>
         /// <param name="quoteId"> The quote identifier associated with the purchase. </param>
         /// <param name="privateOfferId"> The private offer identifier. </param>
@@ -224,16 +224,16 @@ namespace Azure.ResourceManager.Marketplace.ProfessionalService.Models
         /// <param name="storefront"> The storefront. </param>
         /// <param name="purchaserEmail">
         /// The purchaser email. Server-derived from authenticated identity. Read-only.
-        /// Customer data (PII): NEVER returned in `List` (`listByResourceGroup`,
-        /// `listByAzureSubscription`), `PUT`, `PATCH`, or default point `GET` responses, so
-        /// Azure Resource Graph and control-plane caches never receive or store PII. Returned
-        /// exclusively on single-resource point `GET` when the caller explicitly passes
-        /// `$expandCustomerData=true` (per `ARG002`). Present as an optional property on the
-        /// shared resource model because `RPC-Get-V1-10` requires collection `GET` `value[]`
-        /// to use the same resource schema as point `GET`. Callers requesting customer data
-        /// must have appropriate authorization and handle the value per GDPR requirements.
-        /// `@secret` is applied so SDK generators emit `format: password`, ensuring the value
-        /// is redacted in logs, CLI output, and diagnostic traces.
+        /// Customer data (PII) is never returned in list, PUT, PATCH, or default point GET
+        /// responses. It is returned exclusively on single-resource point GET when the
+        /// caller explicitly passes `$expandCustomerData=true` (per `ARG002`). Callers must
+        /// have appropriate authorization and handle the value per GDPR requirements.
+        /// This optional property is on the shared resource model because `RPC-Get-V1-10`
+        /// requires collection GET `value[]` to use the same schema as point GET.
+        /// The `@secret` annotation provides SDK secret metadata, but does not redact raw
+        /// HTTP response bodies in .NET diagnostic content logs. Keep
+        /// `ArmClientOptions.Diagnostics.IsLoggingContentEnabled` disabled when requesting
+        /// customer data.
         /// </param>
         /// <param name="quoteId"> The quote identifier associated with the purchase. </param>
         /// <param name="privateOfferId"> The private offer identifier. </param>

@@ -1,6 +1,0 @@
-directory: specification/professionalservice/resource-manager/Microsoft.ProfessionalService/ProfessionalService
-commit: e3150c8e9b60c0d2fcd8c58281bb5d05f97f172e
-repo: Azure/azure-rest-api-specs
-additionalDirectories: 
-
-emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

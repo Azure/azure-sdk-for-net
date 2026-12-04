@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Marketplace.ProfessionalService.Models
 
         /// <summary> Converts a string to a <see cref="ProfessionalServiceSubscriptionStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProfessionalServiceSubscriptionStatus?(string value) => value == null ? null : new ProfessionalServiceSubscriptionStatus(value);
+        public static implicit operator ProfessionalServiceSubscriptionStatus?(string value) => value == null ? (ProfessionalServiceSubscriptionStatus?)null : new ProfessionalServiceSubscriptionStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
