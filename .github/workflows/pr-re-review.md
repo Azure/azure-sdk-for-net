@@ -305,7 +305,7 @@ jobs:
                 const output = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'agent-result', 'agent_output.json'), 'utf8'));
                 types = Array.isArray(output?.items) ? output.items.map(item => item?.type) : [];
               }
-              if (!types.some(type => ['report_incomplete', 'missing_tool', 'missing_data'].includes(type))) {
+              if (!types.some(type => ['report_incomplete', 'missing_tool', 'missing_data', 'report_missing_tool', 'report_missing_data'].includes(type))) {
                 core.info('No explicit incomplete agent output; no manual-review notification to post.');
                 return;
               }
@@ -496,7 +496,7 @@ safe-outputs:
     unresolve-review-thread:
       description: "Reopen a review thread the agent concluded was resolved without adequate justification"
       runs-on: ubuntu-latest
-      needs: safe_outputs
+      needs: [safe_outputs]
       # This job's script does not check staged mode, so a replay must never reach it.
       if: github.event_name != 'workflow_dispatch' && needs.agent.result == 'success' && needs.safe_outputs.result == 'success'
       # Matches resolve-pull-request-review-thread's max below; without this, gh-aw's
@@ -558,7 +558,7 @@ safe-outputs:
                 core.warning('Agent output contains an invalid item; skipping unresolve request(s) to avoid acting on an unvalidated result.');
                 return;
               }
-              if (output.items.some(item => ['report_incomplete', 'missing_tool', 'missing_data'].includes(item.type))) {
+              if (output.items.some(item => ['report_incomplete', 'missing_tool', 'missing_data', 'report_missing_tool', 'report_missing_data'].includes(item.type))) {
                 core.warning('Agent reported incomplete work or unavailable tools/data; skipping unresolve request(s) because the review that produced them did not fully complete.');
                 return;
               }
@@ -712,7 +712,7 @@ concurrency:
 
 # Pull Request Re-Review
 
-<!-- After editing this file, run 'gh aw compile pr-re-review' to regenerate the lock file. -->
+<!-- After editing this file, use gh-aw v0.93.2 to run 'gh aw compile pr-re-review' and regenerate the lock file. -->
 
 You are the automated re-review follow-up for `${{ github.repository }}`, running after every new commit pushed to a pull request. GitHub's native Copilot code review (configured via `.github/skills/code-review/SKILL.md`) already performs the first-pass review on this PR. Your job is different: verify what happened since the last review and catch anything that was missed. Do not treat this as a generic from-scratch review — it is a follow-up pass layered on top of the existing review history.
 

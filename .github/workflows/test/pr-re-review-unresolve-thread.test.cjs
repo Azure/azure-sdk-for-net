@@ -37,11 +37,11 @@ function extractUnresolveScript(markdownSource) {
 
 // Runs the extracted actions/github-script body in a fresh vm context that mocks just
 // enough of the actions/github-script runtime (core, context, github, require) to reach
-// the detection-conclusion guard. The agent-output fixture always reports zero items, so
+// the detection-conclusion guard. The default agent-output fixture reports zero items, so
 // a run that gets past the guard stops at the very next check instead of needing a full
 // GraphQL/PR mock -- github.rest.pulls.get and github.graphql are wired to throw if the
 // guard ever lets a run reach them.
-function run(script, { conclusion, reason }) {
+function run(script, { conclusion, reason, output = { items: [], errors: [] } }) {
   const warnings = [];
   const infos = [];
   let readFileCalled = false;
@@ -67,7 +67,7 @@ function run(script, { conclusion, reason }) {
     },
     require: (name) => {
       if (name === "fs") {
-        return { readFileSync: () => { readFileCalled = true; return JSON.stringify({ items: [], errors: [] }); } };
+        return { readFileSync: () => { readFileCalled = true; return JSON.stringify(output); } };
       }
       return require(name);
     },
@@ -78,6 +78,36 @@ function run(script, { conclusion, reason }) {
 }
 
 const guardMessage = /did not conclude "success"/;
+
+test("blocks reopening alongside renamed missing-tool and missing-data diagnostics", async () => {
+  const script = extractUnresolveScript(fs.readFileSync(workflowPath, "utf8"));
+  for (const type of ["report_missing_tool", "report_missing_data"]) {
+    const { warnings } = await run(script, {
+      conclusion: "success",
+      reason: "",
+      output: {
+        items: [{ type }, { type: "unresolve_review_thread", comment_id: 1 }],
+        errors: [],
+      },
+    });
+    assert.ok(warnings.some((message) => /reported incomplete work/.test(message)), type);
+  }
+});
+
+test("terminal validation rejects renamed missing-tool and missing-data diagnostics", () => {
+  const source = fs.readFileSync(path.resolve(__dirname, "../shared/agent-output-validation.md"), "utf8");
+  const match = /^ {10}script: \|\r?\n((?: {12}[^\r\n]*\r?\n|\r?\n)*)/m.exec(source);
+  assert.ok(match, "could not find the terminal validation script");
+  const script = match[1].replace(/^ {12}/gm, "");
+  for (const type of ["report_missing_tool", "report_missing_data"]) {
+    assert.throws(() => vm.runInNewContext(script, {
+      process: { env: { RUNNER_TEMP: "/tmp" } },
+      require: (name) => name === "fs"
+        ? { readFileSync: () => JSON.stringify({ items: [{ type }], errors: [] }) }
+        : require(name),
+    }), /reported incomplete work/, type);
+  }
+});
 
 test("blocks the reopen when threat detection did not cleanly conclude success", async () => {
   const script = extractUnresolveScript(fs.readFileSync(workflowPath, "utf8"));

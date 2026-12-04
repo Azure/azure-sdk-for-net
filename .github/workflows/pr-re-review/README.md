@@ -35,6 +35,20 @@ The `pr-re-review-replay` artifact holds `replay-result.json`, and the job summa
 
 The `agent` artifact's `aw_info.json` records the model the run used. Compare only replays that ran on the same model.
 
+## MCP integrity filtering
+
+Compile this workflow with gh-aw v0.93.2, which pins MCP gateway v0.4.37 to correctly
+classify wrapped `issue_read` responses, including conversation comments, without
+lowering the public-repository `approved` integrity requirement. Earlier gateways
+can classify the response envelope as `issue:<owner>/<repo>#unknown` and reject it
+before examining the comments. Keep strict mode enabled; it does not permit a
+workflow-level override of the gateway version.
+
+An approving pull request review is not the guard's `approved` integrity level.
+Moving a branch out of a fork does not fix response-envelope classification either.
+After deploying a workflow runtime fix to the default branch, trigger a new run:
+rerunning an existing run uses its original workflow revision.
+
 ## Limits
 
 - Thread resolution and outdated states, and the text of the pull request, comments, and reviews, are as they are now, not as they were at the cutoff. GitHub keeps no history for them.
