@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutomationCredentialData, AutomationCredentialResource>(new AutomationCredentialDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AutomationCredentialData, AutomationCredentialResource>(new Credential.GetByAutomationAccountAsyncCollectionResultOfT(
                 _credentialRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutomationCredentialData, AutomationCredentialResource>(new AutomationCredentialDataCollectionResultOfT(
+            return new PageableWrapper<AutomationCredentialData, AutomationCredentialResource>(new Credential.GetByAutomationAccountCollectionResultOfT(
                 _credentialRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
