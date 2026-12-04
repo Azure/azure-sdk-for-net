@@ -53,26 +53,48 @@ namespace Azure.Generator.Management
         private ExtensionProvider? _extensionProvider;
 
         private IReadOnlyDictionary<CSharpType, OperationSourceProvider>? _operationSourceDict;
-        private readonly HashSet<string> _collectionResultNames = new(StringComparer.Ordinal);
+        private readonly Dictionary<ClientProvider, HashSet<string>> _clientCollectionResultNames = new();
 
         internal IReadOnlyDictionary<CSharpType, OperationSourceProvider> OperationSourceDict => _operationSourceDict ??= BuildOperationSources();
 
-        // Keep array-response collection-result names unique, adding a numeric suffix only when
-        // two methods would otherwise produce the same helper type name.
-        internal string GetUniqueCollectionResultName(string baseName)
+        // Keep nested array-response collection-result names unique within their owning REST client,
+        // avoiding collisions with client members, regular paging helpers, and sibling array helpers.
+        internal string GetUniqueCollectionResultName(ClientProvider client, string baseName)
         {
-            if (_collectionResultNames.Add(baseName))
+            if (!_clientCollectionResultNames.TryGetValue(client, out var reservedNames))
             {
-                return baseName;
+                reservedNames = BuildReservedCollectionResultNames(client);
+                _clientCollectionResultNames.Add(client, reservedNames);
             }
 
-            var suffix = 0;
-            while (!_collectionResultNames.Add($"{baseName}{suffix}"))
+            var candidate = baseName;
+            var suffix = 2;
+            while (!reservedNames.Add(candidate))
             {
-                suffix++;
+                candidate = $"{baseName}{suffix++}";
             }
 
-            return $"{baseName}{suffix}";
+            return candidate;
+        }
+
+        private static HashSet<string> BuildReservedCollectionResultNames(ClientProvider client)
+        {
+            var reservedNames = client.RestClient.Methods
+                .Select(m => m.Signature.Name)
+                .Concat(client.Fields.Select(f => f.Name))
+                .Concat(client.Properties.Select(p => p.Name))
+                .Concat(client.CollectionResultProviders.NestedTypes.Select(t => t.Name))
+                .ToHashSet(StringComparer.Ordinal);
+            reservedNames.Add(client.Name);
+
+            if (client.CustomCodeView is { } customCodeView)
+            {
+                var customType = ManagementClientGenerator.Instance.SourceInputModel.Customization?
+                    .GetTypeByMetadataName(customCodeView.Type.FullyQualifiedName.TrimStart('.'));
+                reservedNames.UnionWith(customType?.GetMembers().Select(m => m.Name) ?? []);
+            }
+
+            return reservedNames;
         }
 
         internal OperationSourceProvider GetOperationSource(ResourceClientProvider resource)
@@ -353,9 +375,22 @@ namespace Azure.Generator.Management
 
             // Extract array response collection results from all methods
             var arrayResponseCollectionResults = ExtractArrayResponseCollectionResults();
+            var baseTypes = base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider).ToList();
+            var baseTypeSet = new HashSet<TypeProvider>(baseTypes);
+            var additionalCollectionProviders = new List<TypeProvider>();
+
+            foreach (var group in arrayResponseCollectionResults.GroupBy(r => r.RestClient))
+            {
+                var collectionsProvider = group.Key.CollectionResultProviders;
+                collectionsProvider.Update(nestedTypes: [.. collectionsProvider.NestedTypes.Concat(group).Distinct()]);
+                if (baseTypeSet.Add(collectionsProvider))
+                {
+                    additionalCollectionProviders.Add(collectionsProvider);
+                }
+            }
 
             return [
-                .. base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider),
+                .. baseTypes,
                 WirePathAttributeDefinition,
                 ArmOperation,
                 ArmOperationOfT,
@@ -367,7 +402,7 @@ namespace Azure.Generator.Management
                 ExtensionProvider,
                 PageableWrapper,
                 AsyncPageableWrapper,
-                .. arrayResponseCollectionResults,
+                .. additionalCollectionProviders,
                 .. ResourceProviders.SelectMany(r => r.SerializationProviders)];
         }
 

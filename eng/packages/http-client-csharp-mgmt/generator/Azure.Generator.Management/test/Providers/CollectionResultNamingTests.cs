@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Generator.Management.Providers;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
@@ -27,15 +28,33 @@ namespace Azure.Generator.Management.Tests.Providers
 
         [TestCase(false)]
         [TestCase(true)]
-        public void ArrayCollectionResultNamesAppendNumericSuffixOnCollision(bool isAsync)
+        public void ArrayCollectionResultHelperUsesNestedNamingAndPerClientCollisionTracking(bool isAsync)
         {
-            var library = ManagementMockHelpers.LoadMockPlugin().Object.OutputLibrary;
+            var (plugin, client, methods, itemType) = CreateScenario();
             var suffix = isAsync ? "Async" : "";
-            var baseName = $"OwnerGetAll{suffix}";
+            var otherClient = plugin.TypeFactory.CreateClient(InputFactory.Client("OtherChildResources", methods: methods))!;
 
-            Assert.That(library.GetUniqueCollectionResultName(baseName), Is.EqualTo(baseName));
-            Assert.That(library.GetUniqueCollectionResultName(baseName), Is.EqualTo($"{baseName}0"));
-            Assert.That(library.GetUniqueCollectionResultName(baseName), Is.EqualTo($"{baseName}1"));
+            // Colliding with an existing regular paging helper on the same client appends suffix 2, 3, ...
+            var pagingBaseName = $"GetByManagementGroup{suffix}CollectionResultOfT";
+            Assert.That(plugin.OutputLibrary.GetUniqueCollectionResultName(client, pagingBaseName), Is.EqualTo($"{pagingBaseName}2"));
+            Assert.That(plugin.OutputLibrary.GetUniqueCollectionResultName(client, pagingBaseName), Is.EqualTo($"{pagingBaseName}3"));
+
+            // Another client tracks collisions independently.
+            var arrayBaseName = $"GetDependencies{suffix}CollectionResultOfT";
+            Assert.That(plugin.OutputLibrary.GetUniqueCollectionResultName(client, arrayBaseName), Is.EqualTo(arrayBaseName));
+            Assert.That(plugin.OutputLibrary.GetUniqueCollectionResultName(otherClient, arrayBaseName), Is.EqualTo(arrayBaseName));
+
+            var arrayOperation = InputFactory.Operation(
+                "listDependencies",
+                responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(InputFactory.Model("Dependency", usage: InputModelTypeUsage.Output)))]);
+            var arrayMethod = InputFactory.BasicServiceMethod("listDependencies", arrayOperation);
+            var helper = new ArrayResponseCollectionResultDefinition(client, arrayMethod, itemType, isAsync, [], client);
+
+            Assert.That(helper.Name, Is.EqualTo($"ListDependencies{suffix}CollectionResultOfT"));
+            Assert.That(helper.DeclaringTypeProvider, Is.SameAs(client));
+            Assert.That(helper.Type.Namespace, Is.EqualTo(client.Type.Namespace));
+            Assert.That(helper.RelativeFilePath, Is.EqualTo(Path.Combine("src", "Generated", $"{client.Name}.Collections.cs")));
+            Assert.That(helper.Constructors.Single().Signature.Type.Name, Is.EqualTo($"ListDependencies{suffix}CollectionResultOfT"));
         }
 
         private static (ManagementClientGenerator Plugin, ClientProvider Client, InputPagingServiceMethod[] Methods, CSharpType ItemType) CreateScenario()
