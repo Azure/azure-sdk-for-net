@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MaintenanceEventData, MaintenanceEventResource>(new MaintenanceEventDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MaintenanceEventData, MaintenanceEventResource>(new MaintenanceEvents.GetAllAsyncCollectionResultOfT(
                 _maintenanceEventsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MaintenanceEventData, MaintenanceEventResource>(new MaintenanceEventDataCollectionResultOfT(
+            return new PageableWrapper<MaintenanceEventData, MaintenanceEventResource>(new MaintenanceEvents.GetAllCollectionResultOfT(
                 _maintenanceEventsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
