@@ -10,6 +10,7 @@ BeforeAll {
     $script:Complete = 'Coverage: 64/64 threads fetched, 14/14 unresolved threads verified, 32/32 changed files reviewed'
     $script:HeadSha = 'a' * 40
     $script:BaseSha = 'b' * 40
+    $script:TrustedHelpersRef = '${{ github.event_name == ''pull_request_target'' && github.sha || github.event.pull_request.base.ref }}'
     $script:GuardEnvironment = @{
         GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
         PR_NUMBER = '63126'
@@ -568,16 +569,16 @@ Describe 'Compiled re-review publication guard' {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { "{""head"":{""sha"":""$('a' * 40)""},""base"":{""sha"":""$('b' * 40)""}}" }
     }
 
-    It 'checks out the publication guard from the base branch tip, not a ref read from the artifact' {
+    It 'checks out the publication guard from the export''s trusted ref, not a ref read from the artifact' {
         $checkout = Get-Step 'Checkout trusted re-review publication guard'
-        (Get-StepMapping $checkout 'with')['ref'] | Should -BeExactly '${{ github.event.pull_request.base.ref }}'
+        (Get-StepMapping $checkout 'with')['ref'] | Should -BeExactly $script:TrustedHelpersRef
     }
 
     It 'checks out the guard without persisting credentials' {
         $checkout = Get-Step 'Checkout trusted re-review publication guard'
         Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
         $with = Get-StepMapping $checkout 'with'
-        $with['ref'] | Should -BeExactly '${{ github.event.pull_request.base.ref }}'
+        $with['ref'] | Should -BeExactly $script:TrustedHelpersRef
         $with['persist-credentials'] | Should -BeExactly 'false'
         $with['sparse-checkout'] | Should -BeExactly '.github/workflows/pr-re-review'
     }
@@ -748,7 +749,7 @@ Describe 'Compiled re-review input export' {
         }
     }
 
-    It 'exports with the base branch tip''s helpers, then hides the markers before the agent starts' {
+    It 'exports with the trusted helpers, then hides the markers before the agent starts' {
         $order = @(
             'Restore agent config folders from base branch'
             'Checkout trusted re-review helpers'
@@ -762,11 +763,11 @@ Describe 'Compiled re-review input export' {
         for ($i = 1; $i -lt $order.Count; $i++) { $order[$i] | Should -BeGreaterThan $order[$i - 1] }
     }
 
-    It 'checks out the helpers from the base branch tip, not the stale base.sha snapshot' {
+    It 'checks out the helpers from a ref the pull request cannot change, not the stale base.sha snapshot' {
         $checkout = Get-AgentStep 'Checkout trusted re-review helpers'
         Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
         $with = Get-StepMapping $checkout 'with'
-        $with['ref'] | Should -BeExactly '${{ github.event.pull_request.base.ref }}'
+        $with['ref'] | Should -BeExactly $script:TrustedHelpersRef
         $with['path'] | Should -BeExactly '.pr-re-review-helpers'
         $with['persist-credentials'] | Should -BeExactly 'false'
         $with['sparse-checkout'] | Should -BeExactly '.github/workflows/pr-re-review'
@@ -842,11 +843,11 @@ Describe 'Compiled re-review size gate' {
         $needs | Should -Contain '      - size_gate'
     }
 
-    It 'measures the pull request the agent job exports, with the base branch tip''s helpers and read-only access' {
+    It 'measures the pull request the agent job exports, with the trusted helpers and read-only access' {
         $checkout = Get-GateStep 'Checkout trusted re-review helpers'
         Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
         $with = Get-StepMapping $checkout 'with'
-        $with['ref'] | Should -BeExactly '${{ github.event.pull_request.base.ref }}'
+        $with['ref'] | Should -BeExactly $script:TrustedHelpersRef
         $with['path'] | Should -BeExactly '.pr-re-review-helpers'
         $with['persist-credentials'] | Should -BeExactly 'false'
         $with['sparse-checkout'] | Should -BeExactly '.github/workflows/pr-re-review'
@@ -875,6 +876,29 @@ Describe 'Compiled re-review size gate' {
         try {
             & ([scriptblock]::Create($run))
             Get-Content $env:GITHUB_OUTPUT | Should -Be @('within_cap=true')
+        } finally {
+            Pop-Location
+            $env:GITHUB_OUTPUT = $previous
+        }
+    }
+
+    It 'asks the trusted helpers'' ready gate, and skips a pull request marked ready when they predate it (<Label>)' -ForEach @(
+        @{ Label = 'gate deployed'; Deployed = $true; Output = 'review=true' }
+        @{ Label = 'gate missing'; Deployed = $false; Output = 'review=false' }
+    ) {
+        $run = (Get-YamlBlock (Get-GateStep 'Check whether a pull request marked ready needs a re-review').Lines.ToArray() 'run: |' 8) -join "`n"
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $gate = Join-Path $root '.pr-re-review-helpers' '.github' 'workflows' 'pr-re-review' 'Invoke-PrReReviewReadyGate.ps1'
+        [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($gate))
+        if ($Deployed) {
+            [IO.File]::WriteAllText($gate, 'Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value ''review=true''')
+        }
+        $previous = $env:GITHUB_OUTPUT
+        $env:GITHUB_OUTPUT = Join-Path $TestDrive "output-$([guid]::NewGuid())"
+        Push-Location $root
+        try {
+            & ([scriptblock]::Create($run))
+            Get-Content $env:GITHUB_OUTPUT | Should -Be @($Output)
         } finally {
             Pop-Location
             $env:GITHUB_OUTPUT = $previous
