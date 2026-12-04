@@ -32,7 +32,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var options = new ClientPipelineOptions();
 
             Assert.Throws<ArgumentNullException>(() => options.AddProxy<TestTool>(null!));
-            Assert.IsTrue(options.ModelProxies.IsEmpty);
+            Assert.IsNull(options.ModelProxies);
         }
 
         [Test]

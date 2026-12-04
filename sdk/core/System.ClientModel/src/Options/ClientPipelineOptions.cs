@@ -31,7 +31,7 @@ public class ClientPipelineOptions
     private TimeSpan? _timeout;
     private ClientLoggingOptions? _loggingOptions;
     private bool? _enabledDistributedTracing;
-    private ProxyRegistry _modelProxies = ProxyRegistry.Empty;
+    private List<ProxyEntry>? _modelProxies;
 
     /// <summary>
     /// Initializes a new instance of <see cref="ClientPipelineOptions"/>.
@@ -147,10 +147,10 @@ public class ClientPipelineOptions
         Argument.AssertNotNull(proxy, nameof(proxy));
         AssertNotFrozen();
 
-        _modelProxies = _modelProxies.Add(new ModelProxyEntry<T>(proxy));
+        (_modelProxies ??= []).Add(new ModelProxyEntry<T>(proxy));
     }
 
-    internal ProxyRegistry ModelProxies => _modelProxies;
+    internal IReadOnlyList<ProxyEntry>? ModelProxies => _modelProxies;
 
     #endregion
 
@@ -308,7 +308,7 @@ public class ClientPipelineOptions
         clone._timeout = _timeout;
         clone._enabledDistributedTracing = _enabledDistributedTracing;
         clone._loggingOptions = _loggingOptions?.Clone();
-        clone._modelProxies = _modelProxies;
+        clone._modelProxies = _modelProxies is null ? null : new List<ProxyEntry>(_modelProxies);
         clone.PerCallPolicies = PerCallPolicies is not null
             ? (PipelinePolicy[])PerCallPolicies.Clone()
             : null;

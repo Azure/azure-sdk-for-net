@@ -57,7 +57,7 @@ OutputModel? model = JsonSerializer.Deserialize<OutputModel>(json, options);
 
 ## Using a Proxy
 
-In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `PersistableModelProxy<T>`, implement its JSON `Write` and `Create` methods, and add it with `ModelReaderWriterOptions.AddProxy`. The proxy's other serialization methods use the JSON methods by default; override them to support another format. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off.
+In more advanced scenarios a library user might want to override the behavior of how a model is read or written. In this case you can derive a proxy from `PersistableModelProxy<T>`, implement its JSON `Write` and `Create` methods, and add it with `ModelReaderWriterOptions.AddProxy`. The proxy's other serialization methods use the JSON methods by default; override them to support another format. The proxy only applies to the `ModelReaderWriterOptions` instance it's added to, giving you more flexibility to turn it on or off. Add proxies before using the options: once the options have been used to read or write a model, `AddProxy` throws.
 
 Model proxies are experimental. Using them produces the `SCME0007` diagnostic, which you can suppress as described in [Experimental Feature Diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ExperimentalFeatures.md).
 
