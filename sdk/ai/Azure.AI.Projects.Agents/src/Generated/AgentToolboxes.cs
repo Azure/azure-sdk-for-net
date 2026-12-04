@@ -126,16 +126,14 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(tools, nameof(tools));
 
-            CreateToolboxVersionRequest spreadModel = new CreateToolboxVersionRequest(
+            CreateToolboxVersionContent spreadModel = new CreateToolboxVersionContent(
                 description,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 tools?.ToList() as IList<ToolboxTool> ?? new ChangeTrackingList<ToolboxTool>(),
                 skills?.ToList() as IList<ToolboxSkill> ?? new ChangeTrackingList<ToolboxSkill>(),
                 policies,
                 default);
-            using Utf8JsonBinaryContent content = new Utf8JsonBinaryContent();
-            content.JsonWriter.WriteObjectValue(spreadModel, new LifecycleModelReaderWriterOptions(LifecycleVisibility.Create, "W"));
-            ClientResult result = CreateVersion(name, content, cancellationToken.ToRequestOptions());
+            ClientResult result = CreateVersion(name, spreadModel, cancellationToken.ToRequestOptions());
             return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
         }
 
@@ -155,16 +153,14 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(tools, nameof(tools));
 
-            CreateToolboxVersionRequest spreadModel = new CreateToolboxVersionRequest(
+            CreateToolboxVersionContent spreadModel = new CreateToolboxVersionContent(
                 description,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 tools?.ToList() as IList<ToolboxTool> ?? new ChangeTrackingList<ToolboxTool>(),
                 skills?.ToList() as IList<ToolboxSkill> ?? new ChangeTrackingList<ToolboxSkill>(),
                 policies,
                 default);
-            using Utf8JsonBinaryContent content = new Utf8JsonBinaryContent();
-            content.JsonWriter.WriteObjectValue(spreadModel, new LifecycleModelReaderWriterOptions(LifecycleVisibility.Create, "W"));
-            ClientResult result = await CreateVersionAsync(name, content, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            ClientResult result = await CreateVersionAsync(name, spreadModel, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return ClientResult.FromValue((ToolboxVersion)result, result.GetRawResponse());
         }
 
@@ -295,7 +291,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                return new AgentToolboxesGetAllCollectionResult(
+                return new GetAllCollectionResult(
                     this,
                     limit,
                     order,
@@ -345,7 +341,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                return new AgentToolboxesGetAllAsyncCollectionResult(
+                return new GetAllAsyncCollectionResult(
                     this,
                     limit,
                     order,
@@ -400,7 +396,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AgentToolboxesGetVersionsCollectionResult(
+                return new GetVersionsCollectionResult(
                     this,
                     name,
                     limit,
@@ -456,7 +452,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AgentToolboxesGetVersionsAsyncCollectionResult(
+                return new GetVersionsAsyncCollectionResult(
                     this,
                     name,
                     limit,

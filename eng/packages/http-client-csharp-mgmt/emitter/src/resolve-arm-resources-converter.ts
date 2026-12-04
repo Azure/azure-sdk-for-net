@@ -37,6 +37,7 @@ import {
   ResourceType,
   ArmServiceVersionSelection,
   ResolveArmResourcesOptions,
+  isArmProviderNamespace,
   resolveArmResources as resolveArmResourcesFromLibrary
 } from "@azure-tools/typespec-azure-resource-manager";
 import { getVersions } from "@typespec/versioning";
@@ -58,6 +59,8 @@ import {
   resolveResourceApiVersions,
   extractRbacRoles,
   extractNameConstraintOverrides,
+  extractResourceNameOverride,
+  detectDynamicTypeSegments,
   isResourceIdPatternPrefixMatch
 } from "./resource-metadata.js";
 import type { CSharpEmitterContext } from "./code-model-types.js";
@@ -81,57 +84,31 @@ import {
 } from "./resource-detection.js";
 import { $lib } from "./lib/lib.js";
 
-interface ServiceVersionMap {
-  [namespace: string]: string | ServiceVersionMap;
-}
-
 function resolveServiceVersions(
   program: Program,
-  versions: ServiceVersionMap
-): ArmServiceVersionSelection[] | undefined {
+  sdkContext: CSharpEmitterContext
+): ArmServiceVersionSelection[] {
+  const apiVersions = sdkContext.sdkPackage.metadata.apiVersions;
+  if (!apiVersions || apiVersions.size === 0) {
+    return [];
+  }
   const selections: ArmServiceVersionSelection[] = [];
-  function visit(entries: ServiceVersionMap, prefix: string): boolean {
-    for (const [name, value] of Object.entries(entries)) {
-      const namespaceName = prefix ? `${prefix}.${name}` : name;
-      if (typeof value !== "string") {
-        if (!visit(value, namespaceName)) {
-          return false;
-        }
-        continue;
-      }
-      const [namespace] = program.resolveTypeReference(namespaceName);
-      if (namespace?.kind !== "Namespace") {
-        $lib.reportDiagnostic(program, {
-          code: "invalid-arm-service-version",
-          format: {
-            namespace: namespaceName,
-            version: value,
-            reason: "The service namespace could not be resolved."
-          },
-          target: NoTarget
-        });
-        return false;
-      }
-      const version = getVersions(program, namespace)[1]
-        ?.getVersions()
-        .find((candidate) => candidate.value === value);
-      if (version === undefined) {
-        $lib.reportDiagnostic(program, {
-          code: "invalid-arm-service-version",
-          format: {
-            namespace: namespaceName,
-            version: value,
-            reason: "The version is not declared for this service."
-          },
-          target: namespace
-        });
-        return false;
-      }
+  for (const [namespaceName, versionValue] of apiVersions) {
+    const [namespace] = program.resolveTypeReference(namespaceName);
+    if (
+      namespace?.kind !== "Namespace" ||
+      !isArmProviderNamespace(program, namespace)
+    ) {
+      continue;
+    }
+    const version = getVersions(program, namespace)[1]
+      ?.getVersions()
+      .find((candidate) => candidate.value === versionValue);
+    if (version !== undefined) {
       selections.push({ namespace, version });
     }
-    return true;
   }
-  return visit(versions, "") ? selections : undefined;
+  return selections;
 }
 
 /**
@@ -149,32 +126,14 @@ export function resolveArmResources(
   program: Program,
   sdkContext: CSharpEmitterContext
 ): ArmProviderSchema {
-  // Pass through TCGC's selected version rather than selecting one from its
-  // package-version list. Strings go to TARM's `version`; dictionaries go to
-  // `serviceVersions` after resolving the namespace and exact Version objects.
-  // TCGC accepts both dotted namespace keys and nested namespace dictionaries,
-  // so flatten nested keys before looking up the corresponding TypeSpec types.
-  // TODO: Have TCGC expose the exact selected date-like version for each service,
-  // including when the emitter option is omitted or uses `latest` / `all`.
-  // Do not resolve those configuration values to a version in this converter.
-  // Strings remain unchanged, so TARM currently diagnoses
-  // `latest` / `all` if they are not declared service versions.
-  let versionOptions: ResolveArmResourcesOptions;
-  if (
-    sdkContext.apiVersion !== undefined &&
-    typeof sdkContext.apiVersion !== "string"
-  ) {
-    const serviceVersions = resolveServiceVersions(
-      program,
-      sdkContext.apiVersion
-    );
-    if (serviceVersions === undefined) {
-      return { resources: [], nonResourceMethods: [] };
-    }
-    versionOptions = { serviceVersions };
-  } else {
-    versionOptions = { version: sdkContext.apiVersion };
-  }
+  // Forward TCGC's resolved per-service API versions from
+  // sdkPackage.metadata.apiVersions so TARM resolves the exact same service
+  // versions TCGC projected (including partial/empty maps, flat-vs-nested key
+  // precedence, and multi-service defaults). `latest` is already resolved by
+  // TCGC; `all` is DPG-only and management should never receive it.
+  const serviceVersions = resolveServiceVersions(program, sdkContext);
+  const versionOptions: ResolveArmResourcesOptions =
+    serviceVersions.length > 0 ? { serviceVersions } : {};
   const provider = resolveArmResourcesFromLibrary(program, {
     ...versionOptions,
     nameResolver: ({ kind, type }) =>
@@ -185,6 +144,7 @@ export function resolveArmResources(
 
   // Convert resources
   const resources: ArmResourceSchema[] = [];
+  const resourceNameOverrides = new Map<string, Map<string, string>>();
   const processedResources = new Set<string>();
   const schemaToResolvedResource = new Map<
     ArmResourceSchema,
@@ -250,7 +210,8 @@ export function resolveArmResources(
         sdkContext,
         resolvedResource,
         methodMap,
-        resourceModelIds
+        resourceModelIds,
+        resourceNameOverrides
       );
 
       const resource = {
@@ -292,7 +253,9 @@ export function resolveArmResources(
     resources,
     {
       serviceMethods: methodMap,
-      diagnosticReporter: reportWarning
+      diagnosticReporter: reportWarning,
+      resourceNameOverrides:
+        resourceNameOverrides.size > 0 ? resourceNameOverrides : undefined
     }
   );
 
@@ -407,10 +370,12 @@ function convertResolvedResourceToMetadata(
   sdkContext: CSharpEmitterContext,
   resolvedResource: ResolvedResource,
   methodMap: Map<string, SdkMethod<SdkHttpOperation>>,
-  resourceModelIds?: Set<string>
+  resourceModelIds?: Set<string>,
+  resourceNameOverrides?: Map<string, Map<string, string>>
 ): ResourceMetadata {
   const methods: ResourceMethod[] = [];
   let resourceIdPattern = "";
+  let readMethodId: string | undefined;
 
   // Convert lifecycle operations
   if (resolvedResource.operations.lifecycle) {
@@ -434,6 +399,7 @@ function convertResolvedResourceToMetadata(
           // Use the first read operation's path as the resource ID pattern
           if (!resourceIdPattern) {
             resourceIdPattern = readOp.path;
+            readMethodId = methodId;
           }
         }
       }
@@ -539,10 +505,39 @@ function convertResolvedResourceToMetadata(
   // Build resource type string
   const resourceType = formatResourceType(resolvedResource.resourceType);
 
-  const resourceNameIsExplicit =
+  let resourceName = resolvedResource.resourceName;
+  let resourceNameIsExplicit =
     getClientNameOverride(sdkContext, resolvedResource.type, "csharp") !==
       undefined ||
     getExplicitResourceNameFromOperations(resolvedResource) !== undefined;
+  const clientOptionOverride = extractResourceNameOverride(
+    readMethodId ? methodMap.get(readMethodId) : undefined,
+    program
+  );
+  if (clientOptionOverride !== undefined && resourceIdPattern) {
+    const path = new RequestPath(resourceIdPattern);
+    const isExpandable = detectDynamicTypeSegments(path).length > 0;
+    if (typeof clientOptionOverride === "string") {
+      if (isExpandable) {
+        $lib.reportDiagnostic(program, {
+          code: "resource-name-string-on-expandable",
+          format: { value: clientOptionOverride, path: path.path },
+          target: NoTarget
+        });
+      } else {
+        resourceName = clientOptionOverride;
+        resourceNameIsExplicit = true;
+      }
+    } else if (isExpandable) {
+      resourceNameOverrides?.set(path.path, clientOptionOverride);
+    } else {
+      $lib.reportDiagnostic(program, {
+        code: "resource-name-map-on-non-expandable",
+        format: { path: path.path },
+        target: NoTarget
+      });
+    }
+  }
 
   // Extract name constraints from the resource model's "name" property
   const nameProperty = resolvedResource.type.properties.get("name");
@@ -597,7 +592,7 @@ function convertResolvedResourceToMetadata(
     singletonResourceName: new RequestPath(
       resolvedResource.resourceInstancePath
     ).singletonName,
-    resourceName: resolvedResource.resourceName,
+    resourceName,
     resourceNameIsExplicit,
     nameConstraints: finalNameConstraints,
     apiVersions,

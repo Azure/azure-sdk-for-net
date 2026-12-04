@@ -201,21 +201,30 @@ ${decorators.replaceAll("@@clientOption", '#suppress "@azure-tools/typespec-clie
     );
     const [root] = createModel(sdkContext);
     const schema = buildArmProviderSchema(sdkContext, root);
-    expect(schema.resources).toHaveLength(1);
-    const metadata = schema.resources[0].metadata;
-    expect(metadata.resourceName).toBe(name);
-    expect(metadata.resourceNameIsExplicit).toBe(explicit);
-    expect(convertResourceMetadataToArguments(metadata)).toMatchObject({
-      resourceName: name,
-      resourceNameIsExplicit: explicit
-    });
-    expect(
-      convertArmProviderSchemaToArguments(schema).resources[0]
-    ).toMatchObject({
-      resourceName: name,
-      resourceNameIsExplicit: explicit
-    });
-    expectResolvedNamesMatchLibrary(program, sdkContext);
+    const hasCSharpResourceNameOption =
+      decorators.includes('"resource-name"') && !decorators.includes('"java"');
+    const schemas = hasCSharpResourceNameOption
+      ? [schema, resolveArmResources(program, sdkContext)]
+      : [schema];
+    for (const candidate of schemas) {
+      expect(candidate.resources).toHaveLength(1);
+      const metadata = candidate.resources[0].metadata;
+      expect(metadata.resourceName).toBe(name);
+      expect(metadata.resourceNameIsExplicit).toBe(explicit);
+      expect(convertResourceMetadataToArguments(metadata)).toMatchObject({
+        resourceName: name,
+        resourceNameIsExplicit: explicit
+      });
+      expect(
+        convertArmProviderSchemaToArguments(candidate).resources[0]
+      ).toMatchObject({
+        resourceName: name,
+        resourceNameIsExplicit: explicit
+      });
+    }
+    if (!hasCSharpResourceNameOption) {
+      expectResolvedNamesMatchLibrary(program, sdkContext);
+    }
   });
 
   it.each([
@@ -331,10 +340,72 @@ ${decorator}
         schema.resources.find((r) => r.metadata.scope.kind === "Subscription")!
           .metadata.resourceNameIsExplicit
       ).toBe(false);
-      const resolved = expectResolvedNamesMatchLibrary(program, sdkContext);
-      expect(
-        resolved.resources.map((r) => r.metadata.resourceName).sort()
-      ).toEqual(["ResourceGroupCustomWidget", "SubscriptionCustomWidget"]);
+      if (decorator.includes('"resource-name"')) {
+        const resolved = resolveArmResources(program, sdkContext);
+        expect(resolved.resources).toHaveLength(2);
+        expect(
+          resolved.resources.map((r) => r.metadata.resourceName).sort()
+        ).toEqual(["NamedWidget", "SubscriptionCustomWidget"]);
+        expect(
+          resolved.resources.find(
+            (r) => r.metadata.scope.kind === "ResourceGroup"
+          )!.metadata
+        ).toMatchObject({
+          resourceName: "NamedWidget",
+          resourceNameIsExplicit: true
+        });
+        expect(
+          resolved.resources.find(
+            (r) => r.metadata.scope.kind === "Subscription"
+          )!.metadata.resourceName
+        ).toBe("SubscriptionCustomWidget");
+      } else {
+        const resolved = expectResolvedNamesMatchLibrary(program, sdkContext);
+        expect(
+          resolved.resources.map((r) => r.metadata.resourceName).sort()
+        ).toEqual(["ResourceGroupCustomWidget", "SubscriptionCustomWidget"]);
+      }
     }
   );
+
+  it("reports resource-name-map-on-non-expandable diagnostic in resolveArmResources", async () => {
+    const host = await createEmitterTestHost();
+    const program = await typeSpecCompile(
+      `
+model Widget is TrackedResource<{}> {
+  ...ResourceNameParameter<Widget>;
+}
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
+}
+
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Testing map on non-expandable"
+@@clientOption(Widgets.get, "resource-name", #{ one: "OneWidget" }, "csharp");
+`,
+      host
+    );
+    expect(program.diagnostics.filter((d) => d.severity === "error")).toEqual(
+      []
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    createModel(sdkContext);
+    const resolved = resolveArmResources(program, sdkContext);
+    expect(
+      resolved.resources.find(
+        (r) =>
+          r.metadata.resourceType === "Microsoft.ContosoProviderHub/widgets"
+      )?.metadata.resourceName
+    ).toBe("Widget");
+    expect(
+      program.diagnostics.some(
+        (d) =>
+          d.code ===
+          "@azure-typespec/http-client-csharp-mgmt/resource-name-map-on-non-expandable"
+      )
+    ).toBe(true);
+  });
 });
