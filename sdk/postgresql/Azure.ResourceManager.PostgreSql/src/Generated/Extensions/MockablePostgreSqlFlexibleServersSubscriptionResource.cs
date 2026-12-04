@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PostgreSqlFlexibleServerData, PostgreSqlFlexibleServerResource>(new PostgreSqlFlexibleServerDataAsync0CollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePostgreSqlFlexibleServersSubscriptionResource.GetPostgreSqlFlexibleServers"), data => new PostgreSqlFlexibleServerResource(Client, data));
+            return new AsyncPageableWrapper<PostgreSqlFlexibleServerData, PostgreSqlFlexibleServerResource>(new Servers.GetBySubscriptionAsyncCollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePostgreSqlFlexibleServersSubscriptionResource.GetPostgreSqlFlexibleServers"), data => new PostgreSqlFlexibleServerResource(Client, data));
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PostgreSqlFlexibleServerData, PostgreSqlFlexibleServerResource>(new PostgreSqlFlexibleServerData0CollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePostgreSqlFlexibleServersSubscriptionResource.GetPostgreSqlFlexibleServers"), data => new PostgreSqlFlexibleServerResource(Client, data));
+            return new PageableWrapper<PostgreSqlFlexibleServerData, PostgreSqlFlexibleServerResource>(new Servers.GetBySubscriptionCollectionResultOfT(ServersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockablePostgreSqlFlexibleServersSubscriptionResource.GetPostgreSqlFlexibleServers"), data => new PostgreSqlFlexibleServerResource(Client, data));
         }
 
         /// <summary>
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PostgreSqlFlexibleServerCapabilityPropertiesAsync0CollectionResultOfT(CapabilitiesByLocationRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockablePostgreSqlFlexibleServersSubscriptionResource.ExecuteLocationBasedCapabilities");
+            return new CapabilitiesByLocation.ExecuteLocationBasedCapabilitiesAsyncCollectionResultOfT(CapabilitiesByLocationRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockablePostgreSqlFlexibleServersSubscriptionResource.ExecuteLocationBasedCapabilities");
         }
 
         /// <summary>
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PostgreSqlFlexibleServerCapabilityProperties0CollectionResultOfT(CapabilitiesByLocationRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockablePostgreSqlFlexibleServersSubscriptionResource.ExecuteLocationBasedCapabilities");
+            return new CapabilitiesByLocation.ExecuteLocationBasedCapabilitiesCollectionResultOfT(CapabilitiesByLocationRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockablePostgreSqlFlexibleServersSubscriptionResource.ExecuteLocationBasedCapabilities");
         }
 
         /// <summary>
@@ -398,7 +398,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PostgreSqlFlexibleServerQuotaUsageAsyncCollectionResultOfT(QuotaUsagesRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockablePostgreSqlFlexibleServersSubscriptionResource.GetQuotaUsages");
+            return new QuotaUsages.GetQuotaUsagesAsyncCollectionResultOfT(QuotaUsagesRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockablePostgreSqlFlexibleServersSubscriptionResource.GetQuotaUsages");
         }
 
         /// <summary>
@@ -427,7 +427,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PostgreSqlFlexibleServerQuotaUsageCollectionResultOfT(QuotaUsagesRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockablePostgreSqlFlexibleServersSubscriptionResource.GetQuotaUsages");
+            return new QuotaUsages.GetQuotaUsagesCollectionResultOfT(QuotaUsagesRestClient, Guid.Parse(Id.SubscriptionId), locationName, context, "MockablePostgreSqlFlexibleServersSubscriptionResource.GetQuotaUsages");
         }
 
         /// <summary>
