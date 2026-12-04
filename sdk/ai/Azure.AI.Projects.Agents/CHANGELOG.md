@@ -5,6 +5,45 @@
 ### Features Added
 
 ### Breaking Changes
+- Renamed the following `DateTimeOffset` properties from the `On` suffix to the `At` suffix, along with their corresponding `ProjectsAgentsModelFactory` parameters where present (for example, `createdOn` is now `createdAt`):
+
+  | Type | Previous | Replacement |
+  | --- | --- | --- |
+  | `AgentsSkill` | `CreatedOn` | `CreatedAt` |
+  | `SkillVersion` | `CreatedOn` | `CreatedAt` |
+  | `TelephonyCallJob` | `CreatedOn` | `CreatedAt` |
+  | `TelephonyCallJob` | `NextAttemptOn` | `NextAttemptAt` |
+  | `TelephonyCallJob` | `UpdatedOn` | `UpdatedAt` |
+  | `TelephonyCallJobCancellation` | `RequestedOn` | `RequestedAt` |
+  | `TelephonyCallJobSchedule` | `ExpiresOn` | `ExpiresAt` |
+  | `TelephonyCallLifecycleEvent` | `ObservedOn` | `ObservedAt` |
+  | `TelephonyCallLifecycleEvent` | `OccurredOn` | `OccurredAt` |
+  | `TelephonyCallRecord` | `AgentSessionReadyOn` | `AgentSessionReadyAt` |
+  | `TelephonyCallRecord` | `AnsweredOn` | `AnsweredAt` |
+  | `TelephonyCallRecord` | `EndedOn` | `EndedAt` |
+  | `TelephonyCallRecord` | `MediaConnectedOn` | `MediaConnectedAt` |
+  | `TelephonyCallRecord` | `StartedOn` | `StartedAt` |
+  | `TelephonyCallSummary` | `AgentSessionReadyOn` | `AgentSessionReadyAt` |
+  | `TelephonyCallSummary` | `AnsweredOn` | `AnsweredAt` |
+  | `TelephonyCallSummary` | `EndedOn` | `EndedAt` |
+  | `TelephonyCallSummary` | `MediaConnectedOn` | `MediaConnectedAt` |
+  | `TelephonyCallSummary` | `StartedOn` | `StartedAt` |
+  | `TelephonyCallTiming` | `AdmittedOn` | `AdmittedAt` |
+  | `TelephonyCallTiming` | `AgentSessionReadyOn` | `AgentSessionReadyAt` |
+  | `TelephonyCallTiming` | `AnswerRequestedOn` | `AnswerRequestedAt` |
+  | `TelephonyCallTiming` | `AnsweredOn` | `AnsweredAt` |
+  | `TelephonyCallTiming` | `EndedOn` | `EndedAt` |
+  | `TelephonyCallTiming` | `FirstAgentAudioOn` | `FirstAgentAudioAt` |
+  | `TelephonyCallTiming` | `FirstCallerAudioOn` | `FirstCallerAudioAt` |
+  | `TelephonyCallTiming` | `MediaConnectedOn` | `MediaConnectedAt` |
+  | `TelephonyCallTiming` | `ReceivedOn` | `ReceivedAt` |
+  | `TelephonyCallTiming` | `ValidatedOn` | `ValidatedAt` |
+  | `VoiceConversation` | `CompletedOn` | `CompletedAt` |
+  | `VoiceConversation` | `CreatedOn` | `CreatedAt` |
+  | `VoiceResult` | `CompletedOn` | `CompletedAt` |
+  | `VoiceResult` | `CreatedOn` | `CreatedAt` |
+ - Removed the `Obsolete` attribute from experimental `BrowserAutomationPreviewToolboxTool`. The legacy tool remains deprecated; use `BrowserAutomationToolboxTool` instead. 
+ - Removed the `Obsolete` attribute from experimental `WorkflowAgentDefinition`, but it still remains deprecated.
 
 ### Bugs Fixed
 
