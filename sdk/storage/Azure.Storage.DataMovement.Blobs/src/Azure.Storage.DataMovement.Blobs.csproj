@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>
     <GenerateAPIListing>true</GenerateAPIListing>
@@ -21,9 +21,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Azure.Core" />
-    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Azure.Storage.Blobs\src\Azure.Storage.Blobs.csproj" />
-    <!-- The PackageReference is commented out because Azure.Storage.Blobs is now included via ProjectReference above. -->
+    <!-- The ProjectReference is commented out because Azure.Storage.Blobs is included via PackageReference below. -->
     <!-- It is retained here for reference in case the dependency needs to be switched back to a PackageReference in the future. -->
+    <!-- <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Azure.Storage.Blobs\src\Azure.Storage.Blobs.csproj" /> -->
     <PackageReference Include="Azure.Storage.Blobs" />
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Azure.Storage.DataMovement\src\Azure.Storage.DataMovement.csproj" />
     <PackageReference Include="System.Threading.Channels" />
@@ -56,7 +56,6 @@
     <Compile Include="$(AzureStorageDataMovementSharedSources)DataMovementUserAgentPolicy.cs" LinkBase="Shared\DataMovement" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="$(AzureStorageBlobsSharedSources)BlobErrors.cs" LinkBase="Shared\Blobs" />
     <Compile Include="$(AzureStorageBlobsSharedSources)BlobHelpers.cs" LinkBase="Shared\Blobs" />
   </ItemGroup>
 </Project>
