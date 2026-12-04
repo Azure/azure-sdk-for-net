@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         internal MicrosoftEntraAuthenticationPropertiesForPatchUpdate Properties { get; set; }
 
         /// <summary> The target Microsoft Entra authentication state. Omission preserves the current state. </summary>
-        public HorizonDBAuthenticationState? State
+        public HorizonDBAuthenticationState? MicrosoftEntraAuthenticationPropertiesForPatchUpdateState
         {
             get
             {
@@ -42,19 +42,11 @@ namespace Azure.ResourceManager.HorizonDB.Models
             }
             set
             {
-                if (value is null && Properties is null)
-                {
-                    return;
-                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftEntraAuthenticationPropertiesForPatchUpdate();
                 }
                 Properties.State = value;
-                if (Properties.IsMicrosoftEntraAuthenticationPropertiesForPatchUpdateEmptyForFlattening())
-                {
-                    Properties = null;
-                }
             }
         }
     }

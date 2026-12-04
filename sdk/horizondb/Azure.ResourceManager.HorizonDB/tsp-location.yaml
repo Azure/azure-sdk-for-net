@@ -1,5 +1,5 @@
 directory: specification/horizondb/resource-manager/Microsoft.HorizonDb/HorizonDb
-commit: f1e2153b6a4a18c9448cde0020c99363fd3b9d9f
+commit: a3e9ecc87d407a820af239b21d21a7e066b5da87
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         internal ChangeDataCaptureDestinationPropertiesForPatchUpdate Properties { get; set; }
 
         /// <summary> The requested destination state. </summary>
-        public ChangeDataCaptureDesiredState? DesiredState
+        public ChangeDataCaptureDesiredState? ChangeDataCaptureDestinationPropertiesForPatchUpdateDesiredState
         {
             get
             {
@@ -42,19 +42,11 @@ namespace Azure.ResourceManager.HorizonDB.Models
             }
             set
             {
-                if (value is null && Properties is null)
-                {
-                    return;
-                }
                 if (Properties is null)
                 {
                     Properties = new ChangeDataCaptureDestinationPropertiesForPatchUpdate();
                 }
                 Properties.DesiredState = value;
-                if (Properties.IsChangeDataCaptureDestinationPropertiesForPatchUpdateEmptyForFlattening())
-                {
-                    Properties = null;
-                }
             }
         }
     }
