@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServerTrustCertificateData, ManagedInstanceServerTrustCertificateResource>(new ServerTrustCertificateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServerTrustCertificateData, ManagedInstanceServerTrustCertificateResource>(new ServerTrustCertificates.GetByInstanceAsyncCollectionResultOfT(
                 _serverTrustCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServerTrustCertificateData, ManagedInstanceServerTrustCertificateResource>(new ServerTrustCertificateDataCollectionResultOfT(
+            return new PageableWrapper<ServerTrustCertificateData, ManagedInstanceServerTrustCertificateResource>(new ServerTrustCertificates.GetByInstanceCollectionResultOfT(
                 _serverTrustCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

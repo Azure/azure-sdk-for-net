@@ -330,7 +330,6 @@ namespace Azure.ResourceManager.Sql
     [ModelReaderWriterBuildable(typeof(SecurityEventCollection))]
     [ModelReaderWriterBuildable(typeof(SecurityEventSqlInjectionAdditionalProperties))]
     [ModelReaderWriterBuildable(typeof(SensitivityLabelData))]
-    [ModelReaderWriterBuildable(typeof(SensitivityLabelListResult))]
     [ModelReaderWriterBuildable(typeof(SensitivityLabelUpdate))]
     [ModelReaderWriterBuildable(typeof(SensitivityLabelUpdateList))]
     [ModelReaderWriterBuildable(typeof(ServerAdvancedThreatProtectionData))]
