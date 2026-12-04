@@ -8,9 +8,9 @@
 
 ### Breaking Changes
 
-### Bugs Fixed
+- Some positional-prefix calls to `ArmResourceHealthModelFactory.ResourceHealthEventData` from version `1.1.0` require named arguments because `advisorRecommendations` now precedes `eventSource`.
 
-- Preserved event descriptions, impact start times, and positional calls when using the model factory overloads from version `1.1.0`.
+### Bugs Fixed
 
 ### Other Changes
 
