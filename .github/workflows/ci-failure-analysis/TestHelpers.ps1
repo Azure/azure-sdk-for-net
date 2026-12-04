@@ -49,6 +49,8 @@ function New-CiFixture {
         failureOperation = ''
         failureMessage = 'GitHub unavailable'
     }
+    # Azure Pipelines leaves a queued check run, which never completes, before each build's real one.
+    $state.ciRuns.Add(@{ id = 122; name = 'net - pullrequest'; status = 'queued'; conclusion = $null; head_sha = $check.head_sha; completed_at = $null })
     $state.ciRuns.Add($check)
     $state.prs.Add($pr)
     return @{
@@ -151,9 +153,11 @@ function Invoke-FakeCiRequest {
             if (!$data) { throw "Unexpected check ID $id" }
         }
         'checks.listForRef' {
-            # With filter=latest, GitHub lists only the newest CI check run, such as one a rerun created.
+            # GitHub's filter=latest lists only the newest CI check run by creation, even one that never completed.
             $name = if ($url.Query -cmatch '[?&]check_name=([^&]*)') { [uri]::UnescapeDataString($Matches[1]) }
-            $runs = @(if ($name -ceq 'net - pullrequest') { $State.ciRuns[$State.ciRuns.Count - 1] } else { $State.claims.ToArray() })
+            $runs = @(if ($name -cne 'net - pullrequest') { $State.claims.ToArray() }
+                elseif ($url.Query -cmatch '[?&]filter=all(&|$)') { $State.ciRuns.ToArray() }
+                else { $State.ciRuns | Sort-Object { $_.id } | Select-Object -Last 1 })
             $data = @{ check_runs = $runs }
         }
         'checks.create' {
