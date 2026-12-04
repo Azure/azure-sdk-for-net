@@ -427,6 +427,13 @@ Describe 'Assert-PrReReviewReRaises' {
     ) {
         Test-ReRaises -Threads $script:Original -Bodies $Body | Should -Match '0 re-raises'
     }
+
+    It 'lets through a follow-up on a concern raised in <Label>, even one that starts with Re-raising' -ForEach @(
+        @{ Label = 'a conversation comment'; Link = 'https://github.com/Azure/azure-sdk-for-net/pull/63126#issuecomment-123' }
+        @{ Label = 'a review body'; Link = 'https://github.com/Azure/azure-sdk-for-net/pull/63126#pullrequestreview-456' }
+    ) {
+        Test-ReRaises -Threads $script:Original -Bodies "Re-raising $Link`n🟡 The changelog entry is still missing." | Should -Match '0 re-raises'
+    }
 }
 
 Describe 'Assert-PrReReviewReadCoverage' {
