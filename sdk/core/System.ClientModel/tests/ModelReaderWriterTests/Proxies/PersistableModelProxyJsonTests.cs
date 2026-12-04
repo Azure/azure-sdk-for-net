@@ -86,6 +86,16 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.IsNull(options.ProxiedModel);
         }
 
+        [Test]
+        public void DefaultSerialization_NullArgument_ThrowsArgumentNullException()
+        {
+            var proxy = new JsonOnlyProxy();
+
+            Assert.AreEqual("options", Assert.Throws<ArgumentNullException>(() => proxy.Write(null!))!.ParamName);
+            Assert.AreEqual("data", Assert.Throws<ArgumentNullException>(() => proxy.Create(null!, ModelReaderWriterOptions.Json))!.ParamName);
+            Assert.AreEqual("options", Assert.Throws<ArgumentNullException>(() => proxy.Create(BinaryData.FromString(Payload), null!))!.ParamName);
+        }
+
         private static ModelReaderWriterOptions CreateOptions<T>(string format, PersistableModelProxy<T> proxy)
         {
             var options = new ModelReaderWriterOptions(format);

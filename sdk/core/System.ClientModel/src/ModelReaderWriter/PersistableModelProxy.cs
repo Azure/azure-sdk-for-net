@@ -70,8 +70,11 @@ public abstract class PersistableModelProxy<T> : IJsonModel<T>
     /// </remarks>
     /// <param name="options">The options for the operation.</param>
     /// <returns>The serialized model.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="options"/> is null.</exception>
+    /// <exception cref="FormatException">The proxy does not support the requested <see cref="ModelReaderWriterOptions.Format"/>.</exception>
     public virtual BinaryData Write(ModelReaderWriterOptions options)
     {
+        Argument.AssertNotNull(options, nameof(options));
         ValidateJsonFormat(options, "writing");
         using UnsafeBufferSequence.Reader reader = new ModelWriter<T>(this, options).ExtractReader();
         return reader.ToBinaryData();
@@ -87,8 +90,12 @@ public abstract class PersistableModelProxy<T> : IJsonModel<T>
     /// <param name="data">The serialized model.</param>
     /// <param name="options">The options for the operation.</param>
     /// <returns>The deserialized model.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="data"/> or <paramref name="options"/> is null.</exception>
+    /// <exception cref="FormatException">The proxy does not support the requested <see cref="ModelReaderWriterOptions.Format"/>.</exception>
     public virtual T Create(BinaryData data, ModelReaderWriterOptions options)
     {
+        Argument.AssertNotNull(data, nameof(data));
+        Argument.AssertNotNull(options, nameof(options));
         ValidateJsonFormat(options, "reading");
         Utf8JsonReader reader = new(data.ToMemory().Span);
         reader.Read();

@@ -157,6 +157,7 @@ public class ModelReaderWriterOptions
     /// <typeparam name="T">The model contract of the caller.</typeparam>
     /// <param name="model">The original model.</param>
     /// <returns>An object that writes the model through the selected proxy, or the original model.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="model"/> is null.</exception>
     [Experimental("SCME0007")]
     public IPersistableModel<T> ResolveProxy<T>(IPersistableModel<T> model)
     {
@@ -177,6 +178,7 @@ public class ModelReaderWriterOptions
     /// <typeparam name="T">The model contract of the caller.</typeparam>
     /// <param name="model">The original model.</param>
     /// <returns>An object that writes the model through the selected proxy, or the original model.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="model"/> is null.</exception>
     [Experimental("SCME0007")]
     public IJsonModel<T> ResolveProxy<T>(IJsonModel<T> model)
     {
