@@ -439,7 +439,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             {
                 CancellationToken = cancellationToken
             };
-            return new HealthDataAIServicesPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new PrivateLinks.GetPrivateLinksAsyncCollectionResultOfT(
                 _privateLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             {
                 CancellationToken = cancellationToken
             };
-            return new HealthDataAIServicesPrivateLinkResourceDataCollectionResultOfT(
+            return new PrivateLinks.GetPrivateLinksCollectionResultOfT(
                 _privateLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
