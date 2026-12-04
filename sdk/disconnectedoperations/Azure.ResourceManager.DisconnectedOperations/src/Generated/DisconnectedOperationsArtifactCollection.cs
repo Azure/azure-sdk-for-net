@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DisconnectedOperationsArtifactData, DisconnectedOperationsArtifactResource>(new DisconnectedOperationsArtifactDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DisconnectedOperationsArtifactData, DisconnectedOperationsArtifactResource>(new Artifacts.GetByParentAsyncCollectionResultOfT(
                 _artifactsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DisconnectedOperationsArtifactData, DisconnectedOperationsArtifactResource>(new DisconnectedOperationsArtifactDataCollectionResultOfT(
+            return new PageableWrapper<DisconnectedOperationsArtifactData, DisconnectedOperationsArtifactResource>(new Artifacts.GetByParentCollectionResultOfT(
                 _artifactsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
