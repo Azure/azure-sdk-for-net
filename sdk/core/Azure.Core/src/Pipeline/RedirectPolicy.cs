@@ -55,6 +55,7 @@ namespace Azure.Core.Pipeline
 
             uint redirectCount = 0;
             Uri? redirectUri;
+            string? locationString;
 
             Request request = message.Request;
             Response response = message.Response;
@@ -64,7 +65,7 @@ namespace Azure.Core.Pipeline
                 return;
             }
 
-            while ((redirectUri = GetUriForRedirect(request, message.Response, _sanitizer)) != null)
+            while ((redirectUri = GetUriForRedirect(request, message.Response, _sanitizer, out locationString)) != null)
             {
                 redirectCount++;
 
@@ -74,7 +75,7 @@ namespace Azure.Core.Pipeline
                     // then just return the 3xx response.
                     if (AzureCoreEventSource.Singleton.IsEnabled())
                     {
-                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, _sanitizer.SanitizeUrl(request.Uri.ToString()), _sanitizer.SanitizeUrl(redirectUri.ToString()));
+                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, _sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, redirectUri, locationString!, _sanitizer));
                     }
 
                     break;
@@ -85,7 +86,7 @@ namespace Azure.Core.Pipeline
                 // Clear the authorization header.
                 request.Headers.Remove(HttpHeader.Names.Authorization);
 
-                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response, _sanitizer);
+                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response, _sanitizer, locationString!);
 
                 // Set up for the redirect
                 request.Uri.Reset(redirectUri);
@@ -109,8 +110,9 @@ namespace Azure.Core.Pipeline
             }
         }
 
-        private static Uri? GetUriForRedirect(Request request, Response response, HttpMessageSanitizer sanitizer)
+        private static Uri? GetUriForRedirect(Request request, Response response, HttpMessageSanitizer sanitizer, out string? locationString)
         {
+            locationString = null;
             switch (response.Status)
             {
                 case 301:
@@ -125,7 +127,7 @@ namespace Azure.Core.Pipeline
                     return null;
             }
 
-            if (!response.Headers.TryGetValue("Location", out string? locationString))
+            if (!response.Headers.TryGetValue("Location", out locationString))
             {
                 return null;
             }
@@ -159,13 +161,41 @@ namespace Azure.Core.Pipeline
             {
                 if (AzureCoreEventSource.Singleton.IsEnabled())
                 {
-                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), sanitizer.SanitizeUrl(location.ToString()));
+                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, location, locationString!, sanitizer));
                 }
 
                 return null;
             }
 
             return location;
+        }
+
+        internal static string SanitizeRedirectUrl(Request request, Uri redirectUri, string location, HttpMessageSanitizer sanitizer)
+        {
+            string target = redirectUri.ToString();
+            // Uri resolution can normalize escaped query names before the allowlist is applied.
+            location = location.Trim();
+            int queryStart = location.IndexOf('?');
+            int fragmentStart = location.IndexOf('#');
+            string? originalQuery = null;
+            if (queryStart >= 0 && (fragmentStart < 0 || queryStart < fragmentStart))
+            {
+                originalQuery = location.Substring(queryStart, (fragmentStart < 0 ? location.Length : fragmentStart) - queryStart);
+            }
+            else if (fragmentStart == 0)
+            {
+                originalQuery = request.Uri.Query;
+            }
+
+            int targetQueryStart = target.IndexOf('?');
+            int targetFragmentStart = target.IndexOf('#');
+            if (originalQuery != null && targetQueryStart >= 0 && (targetFragmentStart < 0 || targetQueryStart < targetFragmentStart))
+            {
+                target = target.Substring(0, targetQueryStart) + originalQuery +
+                    (targetFragmentStart < 0 ? string.Empty : target.Substring(targetFragmentStart));
+            }
+
+            return sanitizer.SanitizeUrl(target);
         }
 
         private static bool RequestRequiresForceGet(int statusCode, RequestMethod requestMethod)
