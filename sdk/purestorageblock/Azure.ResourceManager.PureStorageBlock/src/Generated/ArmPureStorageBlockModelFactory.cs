@@ -827,11 +827,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="sourceType"> Indicates the source type for volume group creation. </param>
         /// <param name="sourceSnapshotResourceId"> Azure resource ID of the volume group snapshot to restore from. </param>
         /// <param name="sourceRecoverableVolumeGroupResourceId"> Azure resource ID of the soft-deleted volume group to recover. </param>
-        /// <param name="performanceParameters"> Performance parameters for the volume group. </param>
-        /// <param name="protectionParameters"> Protection parameters for the volume group. </param>
+        /// <param name="performanceSettings"> Performance parameters for the volume group. </param>
+        /// <param name="protectionSettings"> Protection parameters for the volume group. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <returns> A new <see cref="Models.VolumeGroupProperties"/> instance for mocking. </returns>
-        public static VolumeGroupProperties VolumeGroupProperties(string storagePoolInternalId = default, string volumeGroupInternalId = default, ResourceIdentifier sourceVolumeGroupResourceId = default, VolumeGroupSourceType? sourceType = default, ResourceIdentifier sourceSnapshotResourceId = default, ResourceIdentifier sourceRecoverableVolumeGroupResourceId = default, PureStorageVolumeGroupPerformanceSettings performanceParameters = default, PureStorageVolumeGroupProtectionSettings protectionParameters = default, PureStorageProvisioningState? provisioningState = default)
+        public static VolumeGroupProperties VolumeGroupProperties(string storagePoolInternalId = default, string volumeGroupInternalId = default, ResourceIdentifier sourceVolumeGroupResourceId = default, VolumeGroupSourceType? sourceType = default, ResourceIdentifier sourceSnapshotResourceId = default, ResourceIdentifier sourceRecoverableVolumeGroupResourceId = default, PureStorageVolumeGroupPerformanceSettings performanceSettings = default, PureStorageVolumeGroupProtectionSettings protectionSettings = default, PureStorageProvisioningState? provisioningState = default)
         {
             return new VolumeGroupProperties(
                 storagePoolInternalId,
@@ -840,8 +840,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 sourceType,
                 sourceSnapshotResourceId,
                 sourceRecoverableVolumeGroupResourceId,
-                performanceParameters,
-                protectionParameters,
+                performanceSettings,
+                protectionSettings,
                 provisioningState,
                 default);
         }
@@ -876,12 +876,12 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> The updatable properties of the VolumeGroup. </summary>
-        /// <param name="performanceParameters"> Performance parameters for the volume group. </param>
-        /// <param name="protectionParameters"> Protection parameters for the volume group. </param>
+        /// <param name="performanceSettings"> Performance parameters for the volume group. </param>
+        /// <param name="protectionSettings"> Protection parameters for the volume group. </param>
         /// <returns> A new <see cref="Models.VolumeGroupUpdateProperties"/> instance for mocking. </returns>
-        public static VolumeGroupUpdateProperties VolumeGroupUpdateProperties(PureStorageVolumeGroupPerformanceSettings performanceParameters = default, PureStorageVolumeGroupProtectionSettings protectionParameters = default)
+        public static VolumeGroupUpdateProperties VolumeGroupUpdateProperties(PureStorageVolumeGroupPerformanceSettings performanceSettings = default, PureStorageVolumeGroupProtectionSettings protectionSettings = default)
         {
-            return new VolumeGroupUpdateProperties(performanceParameters, protectionParameters, default);
+            return new VolumeGroupUpdateProperties(performanceSettings, protectionSettings, default);
         }
 
         /// <param name="iscsiEndpoints"> List of ISCSI endpoints for connection. </param>
@@ -1028,18 +1028,18 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Properties of a recoverable volume group. </summary>
         /// <param name="createdOn"> Date and time at which the volume group was created, as an RFC 3339 timestamp. </param>
         /// <param name="softDeletion"> Soft-deletion state of the recoverable volume group. </param>
-        /// <param name="performanceParameters"> Performance parameters of the volume group. </param>
-        /// <param name="protectionParameters"> Protection parameters of the volume group. </param>
+        /// <param name="performanceSettings"> Performance parameters of the volume group. </param>
+        /// <param name="protectionSettings"> Protection parameters of the volume group. </param>
         /// <param name="space"> Storage space usage of the volume group. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <returns> A new <see cref="Models.RecoverableVolumeGroupProperties"/> instance for mocking. </returns>
-        public static RecoverableVolumeGroupProperties RecoverableVolumeGroupProperties(DateTimeOffset? createdOn = default, DestroyedStateProperties softDeletion = default, PureStorageVolumeGroupPerformanceSettings performanceParameters = default, PureStorageVolumeGroupProtectionSettings protectionParameters = default, PureStorageSpaceUsage space = default, PureStorageProvisioningState? provisioningState = default)
+        public static RecoverableVolumeGroupProperties RecoverableVolumeGroupProperties(DateTimeOffset? createdOn = default, DestroyedStateProperties softDeletion = default, PureStorageVolumeGroupPerformanceSettings performanceSettings = default, PureStorageVolumeGroupProtectionSettings protectionSettings = default, PureStorageSpaceUsage space = default, PureStorageProvisioningState? provisioningState = default)
         {
             return new RecoverableVolumeGroupProperties(
                 createdOn,
                 softDeletion,
-                performanceParameters,
-                protectionParameters,
+                performanceSettings,
+                protectionSettings,
                 space,
                 provisioningState,
                 default);

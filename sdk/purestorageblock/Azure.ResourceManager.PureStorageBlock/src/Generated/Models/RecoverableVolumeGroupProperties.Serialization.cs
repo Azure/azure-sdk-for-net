@@ -84,15 +84,15 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 writer.WritePropertyName("softDeletion"u8);
                 writer.WriteObjectValue(SoftDeletion, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(PerformanceParameters))
+            if (options.Format != "W" && Optional.IsDefined(PerformanceSettings))
             {
                 writer.WritePropertyName("performanceParameters"u8);
-                writer.WriteObjectValue(PerformanceParameters, options);
+                writer.WriteObjectValue(PerformanceSettings, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(ProtectionParameters))
+            if (options.Format != "W" && Optional.IsDefined(ProtectionSettings))
             {
                 writer.WritePropertyName("protectionParameters"u8);
-                writer.WriteObjectValue(ProtectionParameters, options);
+                writer.WriteObjectValue(ProtectionSettings, options);
             }
             if (options.Format != "W" && Optional.IsDefined(Space))
             {
@@ -148,8 +148,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             DateTimeOffset? createdOn = default;
             DestroyedStateProperties softDeletion = default;
-            PureStorageVolumeGroupPerformanceSettings performanceParameters = default;
-            PureStorageVolumeGroupProtectionSettings protectionParameters = default;
+            PureStorageVolumeGroupPerformanceSettings performanceSettings = default;
+            PureStorageVolumeGroupProtectionSettings protectionSettings = default;
             PureStorageSpaceUsage space = default;
             PureStorageProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    performanceParameters = PureStorageVolumeGroupPerformanceSettings.DeserializePureStorageVolumeGroupPerformanceSettings(prop.Value, options);
+                    performanceSettings = PureStorageVolumeGroupPerformanceSettings.DeserializePureStorageVolumeGroupPerformanceSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("protectionParameters"u8))
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    protectionParameters = PureStorageVolumeGroupProtectionSettings.DeserializePureStorageVolumeGroupProtectionSettings(prop.Value, options);
+                    protectionSettings = PureStorageVolumeGroupProtectionSettings.DeserializePureStorageVolumeGroupProtectionSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("space"u8))
@@ -217,8 +217,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             return new RecoverableVolumeGroupProperties(
                 createdOn,
                 softDeletion,
-                performanceParameters,
-                protectionParameters,
+                performanceSettings,
+                protectionSettings,
                 space,
                 provisioningState,
                 additionalBinaryDataProperties);

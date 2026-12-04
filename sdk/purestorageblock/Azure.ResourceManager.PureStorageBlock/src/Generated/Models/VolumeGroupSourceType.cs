@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Converts a string to a <see cref="VolumeGroupSourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VolumeGroupSourceType?(string value) => value == null ? null : new VolumeGroupSourceType(value);
+        public static implicit operator VolumeGroupSourceType?(string value) => value == null ? (VolumeGroupSourceType?)null : new VolumeGroupSourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

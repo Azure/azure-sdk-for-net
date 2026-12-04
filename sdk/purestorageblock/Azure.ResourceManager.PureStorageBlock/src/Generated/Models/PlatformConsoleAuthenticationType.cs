@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Converts a string to a <see cref="PlatformConsoleAuthenticationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PlatformConsoleAuthenticationType?(string value) => value == null ? null : new PlatformConsoleAuthenticationType(value);
+        public static implicit operator PlatformConsoleAuthenticationType?(string value) => value == null ? (PlatformConsoleAuthenticationType?)null : new PlatformConsoleAuthenticationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

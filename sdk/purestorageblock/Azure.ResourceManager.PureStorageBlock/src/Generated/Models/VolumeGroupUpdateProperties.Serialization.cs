@@ -74,15 +74,15 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 throw new FormatException($"The model {nameof(VolumeGroupUpdateProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(PerformanceParameters))
+            if (Optional.IsDefined(PerformanceSettings))
             {
                 writer.WritePropertyName("performanceParameters"u8);
-                writer.WriteObjectValue(PerformanceParameters, options);
+                writer.WriteObjectValue(PerformanceSettings, options);
             }
-            if (Optional.IsDefined(ProtectionParameters))
+            if (Optional.IsDefined(ProtectionSettings))
             {
                 writer.WritePropertyName("protectionParameters"u8);
-                writer.WriteObjectValue(ProtectionParameters, options);
+                writer.WriteObjectValue(ProtectionSettings, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            PureStorageVolumeGroupPerformanceSettings performanceParameters = default;
-            PureStorageVolumeGroupProtectionSettings protectionParameters = default;
+            PureStorageVolumeGroupPerformanceSettings performanceSettings = default;
+            PureStorageVolumeGroupProtectionSettings protectionSettings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    performanceParameters = PureStorageVolumeGroupPerformanceSettings.DeserializePureStorageVolumeGroupPerformanceSettings(prop.Value, options);
+                    performanceSettings = PureStorageVolumeGroupPerformanceSettings.DeserializePureStorageVolumeGroupPerformanceSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("protectionParameters"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    protectionParameters = PureStorageVolumeGroupProtectionSettings.DeserializePureStorageVolumeGroupProtectionSettings(prop.Value, options);
+                    protectionSettings = PureStorageVolumeGroupProtectionSettings.DeserializePureStorageVolumeGroupProtectionSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VolumeGroupUpdateProperties(performanceParameters, protectionParameters, additionalBinaryDataProperties);
+            return new VolumeGroupUpdateProperties(performanceSettings, protectionSettings, additionalBinaryDataProperties);
         }
     }
 }

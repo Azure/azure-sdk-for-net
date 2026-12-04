@@ -105,15 +105,15 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 writer.WritePropertyName("sourceRecoverableVolumeGroupResourceId"u8);
                 writer.WriteStringValue(SourceRecoverableVolumeGroupResourceId);
             }
-            if (Optional.IsDefined(PerformanceParameters))
+            if (Optional.IsDefined(PerformanceSettings))
             {
                 writer.WritePropertyName("performanceParameters"u8);
-                writer.WriteObjectValue(PerformanceParameters, options);
+                writer.WriteObjectValue(PerformanceSettings, options);
             }
-            if (Optional.IsDefined(ProtectionParameters))
+            if (Optional.IsDefined(ProtectionSettings))
             {
                 writer.WritePropertyName("protectionParameters"u8);
-                writer.WriteObjectValue(ProtectionParameters, options);
+                writer.WriteObjectValue(ProtectionSettings, options);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -168,8 +168,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             VolumeGroupSourceType? sourceType = default;
             ResourceIdentifier sourceSnapshotResourceId = default;
             ResourceIdentifier sourceRecoverableVolumeGroupResourceId = default;
-            PureStorageVolumeGroupPerformanceSettings performanceParameters = default;
-            PureStorageVolumeGroupProtectionSettings protectionParameters = default;
+            PureStorageVolumeGroupPerformanceSettings performanceSettings = default;
+            PureStorageVolumeGroupProtectionSettings protectionSettings = default;
             PureStorageProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    performanceParameters = PureStorageVolumeGroupPerformanceSettings.DeserializePureStorageVolumeGroupPerformanceSettings(prop.Value, options);
+                    performanceSettings = PureStorageVolumeGroupPerformanceSettings.DeserializePureStorageVolumeGroupPerformanceSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("protectionParameters"u8))
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    protectionParameters = PureStorageVolumeGroupProtectionSettings.DeserializePureStorageVolumeGroupProtectionSettings(prop.Value, options);
+                    protectionSettings = PureStorageVolumeGroupProtectionSettings.DeserializePureStorageVolumeGroupProtectionSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -259,8 +259,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 sourceType,
                 sourceSnapshotResourceId,
                 sourceRecoverableVolumeGroupResourceId,
-                performanceParameters,
-                protectionParameters,
+                performanceSettings,
+                protectionSettings,
                 provisioningState,
                 additionalBinaryDataProperties);
         }

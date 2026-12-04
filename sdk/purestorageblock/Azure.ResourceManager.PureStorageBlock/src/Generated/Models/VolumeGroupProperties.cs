@@ -29,11 +29,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="sourceType"> Indicates the source type for volume group creation. </param>
         /// <param name="sourceSnapshotResourceId"> Azure resource ID of the volume group snapshot to restore from. </param>
         /// <param name="sourceRecoverableVolumeGroupResourceId"> Azure resource ID of the soft-deleted volume group to recover. </param>
-        /// <param name="performanceParameters"> Performance parameters for the volume group. </param>
-        /// <param name="protectionParameters"> Protection parameters for the volume group. </param>
+        /// <param name="performanceSettings"> Performance parameters for the volume group. </param>
+        /// <param name="protectionSettings"> Protection parameters for the volume group. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VolumeGroupProperties(string storagePoolInternalId, string volumeGroupInternalId, ResourceIdentifier sourceVolumeGroupResourceId, VolumeGroupSourceType? sourceType, ResourceIdentifier sourceSnapshotResourceId, ResourceIdentifier sourceRecoverableVolumeGroupResourceId, PureStorageVolumeGroupPerformanceSettings performanceParameters, PureStorageVolumeGroupProtectionSettings protectionParameters, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VolumeGroupProperties(string storagePoolInternalId, string volumeGroupInternalId, ResourceIdentifier sourceVolumeGroupResourceId, VolumeGroupSourceType? sourceType, ResourceIdentifier sourceSnapshotResourceId, ResourceIdentifier sourceRecoverableVolumeGroupResourceId, PureStorageVolumeGroupPerformanceSettings performanceSettings, PureStorageVolumeGroupProtectionSettings protectionSettings, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             StoragePoolInternalId = storagePoolInternalId;
             VolumeGroupInternalId = volumeGroupInternalId;
@@ -41,8 +41,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             SourceType = sourceType;
             SourceSnapshotResourceId = sourceSnapshotResourceId;
             SourceRecoverableVolumeGroupResourceId = sourceRecoverableVolumeGroupResourceId;
-            PerformanceParameters = performanceParameters;
-            ProtectionParameters = protectionParameters;
+            PerformanceSettings = performanceSettings;
+            ProtectionSettings = protectionSettings;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -66,10 +66,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public ResourceIdentifier SourceRecoverableVolumeGroupResourceId { get; set; }
 
         /// <summary> Performance parameters for the volume group. </summary>
-        public PureStorageVolumeGroupPerformanceSettings PerformanceParameters { get; set; }
+        public PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get; set; }
 
         /// <summary> Protection parameters for the volume group. </summary>
-        public PureStorageVolumeGroupProtectionSettings ProtectionParameters { get; set; }
+        public PureStorageVolumeGroupProtectionSettings ProtectionSettings { get; set; }
 
         /// <summary> Provisioning state of the resource. </summary>
         public PureStorageProvisioningState? ProvisioningState { get; }

@@ -22,20 +22,20 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="VolumeGroupUpdateProperties"/>. </summary>
-        /// <param name="performanceParameters"> Performance parameters for the volume group. </param>
-        /// <param name="protectionParameters"> Protection parameters for the volume group. </param>
+        /// <param name="performanceSettings"> Performance parameters for the volume group. </param>
+        /// <param name="protectionSettings"> Protection parameters for the volume group. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VolumeGroupUpdateProperties(PureStorageVolumeGroupPerformanceSettings performanceParameters, PureStorageVolumeGroupProtectionSettings protectionParameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VolumeGroupUpdateProperties(PureStorageVolumeGroupPerformanceSettings performanceSettings, PureStorageVolumeGroupProtectionSettings protectionSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            PerformanceParameters = performanceParameters;
-            ProtectionParameters = protectionParameters;
+            PerformanceSettings = performanceSettings;
+            ProtectionSettings = protectionSettings;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Performance parameters for the volume group. </summary>
-        public PureStorageVolumeGroupPerformanceSettings PerformanceParameters { get; set; }
+        public PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get; set; }
 
         /// <summary> Protection parameters for the volume group. </summary>
-        public PureStorageVolumeGroupProtectionSettings ProtectionParameters { get; set; }
+        public PureStorageVolumeGroupProtectionSettings ProtectionSettings { get; set; }
     }
 }

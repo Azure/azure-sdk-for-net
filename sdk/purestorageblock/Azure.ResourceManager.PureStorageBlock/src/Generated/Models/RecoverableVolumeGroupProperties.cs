@@ -24,17 +24,17 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Initializes a new instance of <see cref="RecoverableVolumeGroupProperties"/>. </summary>
         /// <param name="createdOn"> Date and time at which the volume group was created, as an RFC 3339 timestamp. </param>
         /// <param name="softDeletion"> Soft-deletion state of the recoverable volume group. </param>
-        /// <param name="performanceParameters"> Performance parameters of the volume group. </param>
-        /// <param name="protectionParameters"> Protection parameters of the volume group. </param>
+        /// <param name="performanceSettings"> Performance parameters of the volume group. </param>
+        /// <param name="protectionSettings"> Protection parameters of the volume group. </param>
         /// <param name="space"> Storage space usage of the volume group. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoverableVolumeGroupProperties(DateTimeOffset? createdOn, DestroyedStateProperties softDeletion, PureStorageVolumeGroupPerformanceSettings performanceParameters, PureStorageVolumeGroupProtectionSettings protectionParameters, PureStorageSpaceUsage space, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoverableVolumeGroupProperties(DateTimeOffset? createdOn, DestroyedStateProperties softDeletion, PureStorageVolumeGroupPerformanceSettings performanceSettings, PureStorageVolumeGroupProtectionSettings protectionSettings, PureStorageSpaceUsage space, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CreatedOn = createdOn;
             SoftDeletion = softDeletion;
-            PerformanceParameters = performanceParameters;
-            ProtectionParameters = protectionParameters;
+            PerformanceSettings = performanceSettings;
+            ProtectionSettings = protectionSettings;
             Space = space;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -47,10 +47,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public DestroyedStateProperties SoftDeletion { get; }
 
         /// <summary> Performance parameters of the volume group. </summary>
-        public PureStorageVolumeGroupPerformanceSettings PerformanceParameters { get; }
+        public PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get; }
 
         /// <summary> Protection parameters of the volume group. </summary>
-        public PureStorageVolumeGroupProtectionSettings ProtectionParameters { get; }
+        public PureStorageVolumeGroupProtectionSettings ProtectionSettings { get; }
 
         /// <summary> Storage space usage of the volume group. </summary>
         public PureStorageSpaceUsage Space { get; }

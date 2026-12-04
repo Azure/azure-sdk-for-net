@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Converts a string to a <see cref="PlatformConsoleRole"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PlatformConsoleRole?(string value) => value == null ? null : new PlatformConsoleRole(value);
+        public static implicit operator PlatformConsoleRole?(string value) => value == null ? (PlatformConsoleRole?)null : new PlatformConsoleRole(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
