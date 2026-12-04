@@ -52,6 +52,14 @@ customization (plain rename or expandable `{parentType}` map). Interface-derived
 resource names remain specific to legacy resource detection; they are not
 applied after ARM resource resolution.
 
+Only operations present in the selected TCGC SDK package participate in the
+converted schema. Because the ARM resolver returns language-neutral metadata,
+the converter checks each operation's cross-language definition ID against the
+SDK method map before including it. This respects C# scope exclusions without
+duplicating TCGC's inclusion rules. A resource whose `Read` is excluded does not
+become an SDK resource; any remaining SDK operations follow the normal
+non-resource assignment rules.
+
 ### Step 2: Add Feature Flag (✅ Complete)
 
 - Added a configuration option `use-legacy-resource-detection` as a feature flag to control resource detection behavior

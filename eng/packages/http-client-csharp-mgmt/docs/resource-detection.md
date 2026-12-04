@@ -1,5 +1,11 @@
 # Resource Detection — Design
 
+> **Note:** This document describes the **legacy** resource detection path
+> (`use-legacy-resource-detection: true`, implemented in `resource-detection.ts`).
+> For the `resolveArmResources`-based resource resolution pipeline
+> (`use-legacy-resource-detection: false`), see
+> [resolveArmResources API Integration](./resolve-arm-resources-integration.md).
+
 This document defines, at a design level, the rules for turning a TypeSpec
 ARM specification into a resource graph: which TypeSpec models are ARM
 resources, how each operation is classified, which resource an operation
@@ -33,14 +39,6 @@ it is decorated.
 ---
 
 ## Detection algorithm
-
-Only operations present in the selected TCGC SDK package participate in resource
-detection. The ARM resolver returns language-neutral metadata, so its converter
-checks each operation's cross-language definition ID against the SDK method map
-before including it. This respects C# scope exclusions without duplicating
-TCGC's inclusion rules. A resource whose `Read` is excluded does not become an SDK
-resource; any remaining SDK operations follow the normal non-resource assignment
-rules.
 
 Detection runs in four stages:
 
