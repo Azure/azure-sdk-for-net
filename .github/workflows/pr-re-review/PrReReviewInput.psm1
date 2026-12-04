@@ -492,8 +492,14 @@ function Export-PrReReviewSdkOwners {
         [Parameter(Mandatory)][string]$MarkersPath
     )
 
-    $author = (ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/pulls/$Number"))).user.login
-    $owners = @(Get-PrReReviewSdkOwners -Author ([string]$author))
+    try {
+        $author = [string](ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/pulls/$Number"))).user.login
+    } catch {
+        # Asking no one would let the next dismissal be final without the owners ever seeing it.
+        Write-Host "::warning::Could not look up the author of #$Number, so a second re-raise asks every .NET SDK owner: $($_.Exception.Message)"
+        $author = ''
+    }
+    $owners = @(Get-PrReReviewSdkOwners -Author $author)
     $json = ConvertTo-Json -InputObject $owners -Compress
     # The agent reads one copy; the publication guard reads the other from the exported-patch markers artifact.
     foreach ($directory in $InputDirectory, [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($MarkersPath))) {

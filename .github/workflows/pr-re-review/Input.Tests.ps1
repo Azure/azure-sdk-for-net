@@ -467,6 +467,16 @@ Describe 'Get-PrReReviewSdkOwners' {
     }
 }
 
+Describe 'Export-PrReReviewSdkOwners' {
+    It 'asks every .NET SDK owner when it cannot look up the pull request''s author' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw 'gh api repos/Azure/azure-sdk-for-net/pulls/1 failed with exit code 1.' }
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $owners = Export-PrReReviewSdkOwners -Repository 'Azure/azure-sdk-for-net' -Number 1 -InputDirectory (Join-Path $root 'input') -MarkersPath (Join-Path $root 'private' 'markers.json') 6>$null
+        @($owners) | Should -Be @(Get-PrReReviewSdkOwners)
+        (ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $root 'private' 'sdk-owners.json')))) -join ',' | Should -BeExactly ((Get-PrReReviewSdkOwners) -join ',')
+    }
+}
+
 Describe 'Export-PrReReviewDependencyReport' {
     BeforeAll {
         function Invoke-DependencyReport {
