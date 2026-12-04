@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MongoClusterData, MongoClusterResource>(new MongoClusterDataAsyncCollectionResultOfT(_mongoClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MongoClusterCollection.GetAll"), data => new MongoClusterResource(Client, data));
+            return new AsyncPageableWrapper<MongoClusterData, MongoClusterResource>(new MongoClusters.GetByResourceGroupAsyncCollectionResultOfT(_mongoClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MongoClusterCollection.GetAll"), data => new MongoClusterResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MongoClusterData, MongoClusterResource>(new MongoClusterDataCollectionResultOfT(_mongoClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MongoClusterCollection.GetAll"), data => new MongoClusterResource(Client, data));
+            return new PageableWrapper<MongoClusterData, MongoClusterResource>(new MongoClusters.GetByResourceGroupCollectionResultOfT(_mongoClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MongoClusterCollection.GetAll"), data => new MongoClusterResource(Client, data));
         }
 
         /// <summary>
