@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.RedisEnterprise
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RedisEnterpriseDatabaseData, RedisEnterpriseDatabaseResource>(new RedisEnterpriseDatabaseDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RedisEnterpriseDatabaseData, RedisEnterpriseDatabaseResource>(new Databases.GetByClusterAsyncCollectionResultOfT(
                 _databasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.RedisEnterprise
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RedisEnterpriseDatabaseData, RedisEnterpriseDatabaseResource>(new RedisEnterpriseDatabaseDataCollectionResultOfT(
+            return new PageableWrapper<RedisEnterpriseDatabaseData, RedisEnterpriseDatabaseResource>(new Databases.GetByClusterCollectionResultOfT(
                 _databasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
