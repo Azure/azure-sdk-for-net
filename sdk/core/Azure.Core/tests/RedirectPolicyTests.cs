@@ -275,7 +275,7 @@ namespace Azure.Core.Tests
         [TestCase(22, "https://new.host/?%61pi-version=encoded-secret&api-version=2021", "https://new.host/")]
         [TestCase(22, "/next?%61pi-version=encoded-secret&api-version=2021", "https://example.com/next")]
         [NonParallelizable]
-        public async Task RedirectEventsPreserveEncodedTargetQueryNames(int eventId, string location, string expectedTarget)
+        public async Task RedirectEventsSanitizeEncodedTargetQueryNames(int eventId, string location, string expectedTarget)
         {
             using var testListener = new TestEventListener();
             testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
@@ -301,12 +301,12 @@ namespace Azure.Core.Tests
             }
 
             var e = testListener.SingleEventById(eventId);
-            Assert.AreEqual(expectedTarget + "?%61pi-version=REDACTED&api-version=2021#original", e.GetProperty<string>("to"));
+            Assert.AreEqual(expectedTarget + "?api-version=REDACTED&api-version=2021#original", e.GetProperty<string>("to"));
         }
 
         [Test]
         [NonParallelizable]
-        public async Task RedirectEventPreservesInheritedEncodedQueryName()
+        public async Task RedirectEventSanitizesInheritedEncodedQueryName()
         {
             using var testListener = new TestEventListener();
             testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
@@ -323,7 +323,7 @@ namespace Azure.Core.Tests
             }, new RedirectPolicy(true, sanitizer));
 
             var e = testListener.SingleEventById(20);
-            Assert.AreEqual("https://example.com/start?%61pi-version=REDACTED", e.GetProperty<string>("to"));
+            Assert.AreEqual("https://example.com/start?api-version=REDACTED#redirect", e.GetProperty<string>("to"));
         }
 
         [Test]

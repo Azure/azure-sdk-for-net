@@ -172,30 +172,14 @@ namespace Azure.Core.Pipeline
 
         internal static string SanitizeRedirectUrl(Request request, Uri redirectUri, string location, HttpMessageSanitizer sanitizer)
         {
-            string target = redirectUri.ToString();
-            // Uri resolution can normalize escaped query names before the allowlist is applied.
-            location = location.Trim();
-            int queryStart = location.IndexOf('?');
-            int fragmentStart = location.IndexOf('#');
-            string? originalQuery = null;
-            if (queryStart >= 0 && (fragmentStart < 0 || queryStart < fragmentStart))
+            // Sanitize before URI resolution normalizes escaped query names.
+            Uri sanitizedRequestUri = new Uri(sanitizer.SanitizeUrl(request.Uri.ToString()));
+            if (!TryParseValue(sanitizer.SanitizeUrl(location), out Uri? sanitizedLocation))
             {
-                originalQuery = location.Substring(queryStart, (fragmentStart < 0 ? location.Length : fragmentStart) - queryStart);
+                return HttpMessageSanitizer.Default.SanitizeUrl(redirectUri.ToString());
             }
-            else if (fragmentStart == 0)
-            {
-                originalQuery = request.Uri.Query;
-            }
-
-            int targetQueryStart = target.IndexOf('?');
-            int targetFragmentStart = target.IndexOf('#');
-            if (originalQuery != null && targetQueryStart >= 0 && (targetFragmentStart < 0 || targetQueryStart < targetFragmentStart))
-            {
-                target = target.Substring(0, targetQueryStart) + originalQuery +
-                    (targetFragmentStart < 0 ? string.Empty : target.Substring(targetFragmentStart));
-            }
-
-            return sanitizer.SanitizeUrl(target);
+            Uri sanitizedRedirectUri = sanitizedLocation.IsAbsoluteUri ? sanitizedLocation : new Uri(sanitizedRequestUri, sanitizedLocation);
+            return new UriBuilder(redirectUri) { Query = sanitizedRedirectUri.Query }.Uri.ToString();
         }
 
         private static bool RequestRequiresForceGet(int statusCode, RequestMethod requestMethod)
