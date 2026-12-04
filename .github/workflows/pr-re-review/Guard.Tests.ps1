@@ -216,6 +216,8 @@ Describe 'Assert-PrReReviewOutput' {
         @{ Type = 'report_incomplete' }
         @{ Type = 'missing_tool' }
         @{ Type = 'missing_data' }
+        @{ Type = 'report_missing_tool' }
+        @{ Type = 'report_missing_data' }
     ) {
         $output = New-AgentOutput @((New-Review "Done.`n$script:Complete"), @{ type = $Type; reason = 'Thread page 2 failed.' })
         { Assert-PrReReviewOutput $output } | Should -Throw -ExpectedMessage '*reported incomplete work*'
@@ -225,6 +227,8 @@ Describe 'Assert-PrReReviewOutput' {
         @{ Type = 'report_incomplete' }
         @{ Type = 'missing_tool' }
         @{ Type = 'missing_data' }
+        @{ Type = 'report_missing_tool' }
+        @{ Type = 'report_missing_data' }
     ) {
         $output = New-AgentOutput @(
             @{ type = 'create_pull_request_review_comment'; path = 'src/Client.cs'; line = 10; body = 'Finding.' }
@@ -237,6 +241,8 @@ Describe 'Assert-PrReReviewOutput' {
         @{ Type = 'report_incomplete' }
         @{ Type = 'missing_tool' }
         @{ Type = 'missing_data' }
+        @{ Type = 'report_missing_tool' }
+        @{ Type = 'report_missing_data' }
     ) {
         $output = New-AgentOutput @(
             @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1; body = 'Fixed in abc1234.' }

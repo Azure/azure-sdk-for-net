@@ -29,7 +29,7 @@ BeforeAll {
     function Invoke-NotificationScript {
         param([hashtable]$Options = @{})
 
-        $job = if ($Options.completed) { 'update_manual_review' } else { 'notify_manual_review' }
+        $job = if ($Options.completed) { 'update_manual_review' } elseif ($Options.ContainsKey('oversized') -and $Options.oversized) { 'notify_oversized_review' } else { 'notify_manual_review' }
         $inputJson = ConvertTo-Json -Depth 30 -Compress -InputObject @{ script = (Get-NotificationScript $job); options = $Options }
         $runner = @'
 const fs = require('fs');
@@ -388,7 +388,6 @@ Describe 'PR re-review manual-review notifications' {
             $job | Should -Match "github\.event_name != 'workflow_dispatch'"
             $job | Should -Match 'always\(\)'
             $job | Should -Match '!cancelled\(\)'
-            $job | Should -Match "needs\.size_gate\.outputs\.within_cap == 'false'"
             $job | Should -Match "needs\.validate_agent_output\.result == 'failure'"
             $job | Should -Match "\|\|\s*needs\.safe_outputs\.result == 'failure'"
             $job | Should -Match 'REVIEW_BLOCKED:'
@@ -398,8 +397,13 @@ Describe 'PR re-review manual-review notifications' {
             $job | Should -Match 'actions: read'
             $job | Should -Match 'pull-requests: write'
             $job | Should -Match 'Fail incomplete publication[\s\S]*always\(\)[\s\S]*exit 1'
-            $job | Should -Match 'Fail oversized re-review[\s\S]*always\(\)[\s\S]*exit 1'
             $job | Should -Match "Download terminal agent output[\s\S]*needs\.size_gate\.outputs\.within_cap != 'false'"
+
+            $oversized = Get-NotificationJob 'notify_oversized_review' $text
+            $oversized | Should -Match "github\.event_name != 'workflow_dispatch'.*needs\.size_gate\.outputs\.within_cap == 'false'"
+            $oversized | Should -Match 'group: pr-re-review-notification-'
+            $oversized | Should -Match 'Fail oversized re-review[\s\S]*always\(\)[\s\S]*exit 1'
+            $oversized | Should -Not -Match 'needs\.detection'
 
             $update = Get-NotificationJob 'update_manual_review' $text
             $update | Should -Match 'group: pr-re-review-notification-'
@@ -416,6 +420,7 @@ Describe 'PR re-review manual-review notifications' {
             $update | Should -Match "needs\.assess_publication\.outputs\.published == 'true'"
         }
         (Get-NotificationScript 'notify_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'notify_manual_review' $script:Source)
+        (Get-NotificationScript 'notify_oversized_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'notify_oversized_review' $script:Source)
         (Get-NotificationScript 'update_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'update_manual_review' $script:Source)
     }
 
