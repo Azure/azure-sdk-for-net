@@ -4,6 +4,10 @@
 
 ### Features Added
 
+- Added support for service API version `2026-05-01-preview`, which is now the default.
+- Added solution deployments, solution and configuration-template metadata and schemas, and hierarchy configuration metadata and versions.
+- Added bulk solution review, unstaging, hierarchy selection, and solution stage and job state information.
+
 ### Breaking Changes
 
 ### Bugs Fixed

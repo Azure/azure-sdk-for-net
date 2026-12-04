@@ -39,17 +39,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 default);
         }
 
-        /// <summary> DynamicSchema Properties. </summary>
-        /// <param name="displayName"> Display name of the dynamic schema. </param>
-        /// <param name="configurationType"> Type of configuration. </param>
-        /// <param name="configurationModel"> Type of configuration model. </param>
-        /// <param name="provisioningState"> Provisioning state of resource. </param>
-        /// <returns> A new <see cref="Models.EdgeDynamicSchemaProperties"/> instance for mocking. </returns>
-        public static EdgeDynamicSchemaProperties EdgeDynamicSchemaProperties(string displayName = default, EdgeSchemaConfigurationType? configurationType = default, EdgeSchemaConfigurationModelType? configurationModel = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
-        {
-            return new EdgeDynamicSchemaProperties(displayName, configurationType, configurationModel, provisioningState, default);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -176,54 +165,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 properties,
                 extendedLocation,
                 etag,
-                default);
-        }
-
-        /// <summary> Solution Version Properties. </summary>
-        /// <param name="solutionTemplateVersionId"> Solution Template Version Id. </param>
-        /// <param name="revision"> Revision number of resolved config for this solution version. </param>
-        /// <param name="targetDisplayName"> Name of applicable target's display name. </param>
-        /// <param name="configuration"> Resolved configuration values. </param>
-        /// <param name="targetLevelConfiguration"> Configuration on the line level across all solution template versions. </param>
-        /// <param name="specification"> App components spec. </param>
-        /// <param name="reviewId"> Review id of resolved config for this solution version. </param>
-        /// <param name="externalValidationId"> External validation id. </param>
-        /// <param name="state"> State of solution instance. </param>
-        /// <param name="currentStage"> Current Stage of revision. </param>
-        /// <param name="stages"> Stages of revision. </param>
-        /// <param name="solutionInstanceName"> Solution instance name. </param>
-        /// <param name="solutionDependencies"> Solution Dependency Context. </param>
-        /// <param name="errorDetails"> Error Details if any failure is there. </param>
-        /// <param name="latestActionTrackingUri"> The URI for tracking the latest action performed on this solution version. </param>
-        /// <param name="latestActionTriggeredBy"> Object Id of user who triggered the latest action on this solution version. </param>
-        /// <param name="actionType"> The type of the latest action performed on this solution version. </param>
-        /// <param name="provisioningState"> Provisioning state of resource. </param>
-        /// <returns> A new <see cref="Models.EdgeSolutionVersionProperties"/> instance for mocking. </returns>
-        public static EdgeSolutionVersionProperties EdgeSolutionVersionProperties(string solutionTemplateVersionId = default, int? revision = default, string targetDisplayName = default, string configuration = default, string targetLevelConfiguration = default, IDictionary<string, BinaryData> specification = default, string reviewId = default, string externalValidationId = default, SolutionInstanceState? state = default, SolutionStageMap currentStage = default, IEnumerable<SolutionStageMap> stages = default, string solutionInstanceName = default, IEnumerable<EdgeSolutionDependency> solutionDependencies = default, ResponseError errorDetails = default, string latestActionTrackingUri = default, string latestActionTriggeredBy = default, EdgeJobType? actionType = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
-        {
-            specification ??= new ChangeTrackingDictionary<string, BinaryData>();
-            stages ??= new ChangeTrackingList<SolutionStageMap>();
-            solutionDependencies ??= new ChangeTrackingList<EdgeSolutionDependency>();
-
-            return new EdgeSolutionVersionProperties(
-                solutionTemplateVersionId,
-                revision,
-                targetDisplayName,
-                configuration,
-                targetLevelConfiguration,
-                specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                reviewId,
-                externalValidationId,
-                state,
-                currentStage,
-                (stages ?? new ChangeTrackingList<SolutionStageMap>()).ToList(),
-                solutionInstanceName,
-                (solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependency>()).ToList(),
-                errorDetails,
-                latestActionTrackingUri,
-                latestActionTriggeredBy,
-                actionType,
-                provisioningState,
                 default);
         }
 
@@ -715,19 +656,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 extendedLocation,
                 etag,
                 default);
-        }
-
-        /// <summary> Solution Properties. </summary>
-        /// <param name="solutionTemplateId"> Solution template Id. </param>
-        /// <param name="displayName"> Display name of the solution. </param>
-        /// <param name="availableSolutionTemplateVersions"> List of latest revisions for available solution template versions. </param>
-        /// <param name="provisioningState"> Provisioning state of resource. </param>
-        /// <returns> A new <see cref="Models.EdgeSolutionProperties"/> instance for mocking. </returns>
-        public static EdgeSolutionProperties EdgeSolutionProperties(string solutionTemplateId = default, string displayName = default, IEnumerable<AvailableSolutionTemplateVersion> availableSolutionTemplateVersions = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
-        {
-            availableSolutionTemplateVersions ??= new ChangeTrackingList<AvailableSolutionTemplateVersion>();
-
-            return new EdgeSolutionProperties(solutionTemplateId, displayName, (availableSolutionTemplateVersions ?? new ChangeTrackingList<AvailableSolutionTemplateVersion>()).ToList(), provisioningState, default);
         }
 
         /// <summary> Available Solution template Version along with latest revision. </summary>
@@ -1485,20 +1413,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 location,
                 properties,
                 default);
-        }
-
-        /// <summary> Context Properties. </summary>
-        /// <param name="uniqueIdentifier"> A unique identifier for the context, generated by the system. </param>
-        /// <param name="capabilities"> List of Capabilities. </param>
-        /// <param name="hierarchies"> List of Hierarchies. </param>
-        /// <param name="provisioningState"> Provisioning state of resource. </param>
-        /// <returns> A new <see cref="Models.EdgeContextProperties"/> instance for mocking. </returns>
-        public static EdgeContextProperties EdgeContextProperties(string uniqueIdentifier = default, IEnumerable<ContextCapability> capabilities = default, IEnumerable<ContextHierarchy> hierarchies = default, WorkloadOrchestrationProvisioningState? provisioningState = default)
-        {
-            capabilities ??= new ChangeTrackingList<ContextCapability>();
-            hierarchies ??= new ChangeTrackingList<ContextHierarchy>();
-
-            return new EdgeContextProperties(uniqueIdentifier, (capabilities ?? new ChangeTrackingList<ContextCapability>()).ToList(), (hierarchies ?? new ChangeTrackingList<ContextHierarchy>()).ToList(), provisioningState, default);
         }
 
         /// <summary> Capability, to match in Solution Templates &amp; Targets. </summary>
