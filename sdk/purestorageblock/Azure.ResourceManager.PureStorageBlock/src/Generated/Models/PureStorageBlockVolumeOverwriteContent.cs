@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Initializes a new instance of <see cref="PureStorageBlockVolumeOverwriteContent"/>. </summary>
         /// <param name="sourceType"> Source type for the overwrite operation. </param>
-        public PureStorageBlockVolumeOverwriteContent(VolumeSourceType sourceType)
+        public PureStorageBlockVolumeOverwriteContent(PureStorageVolumeSourceType sourceType)
         {
             SourceType = sourceType;
         }
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="sourceSerialNumber"> Serial number of the source volume to overwrite from. Used when sourceType is 'serialNumber'. </param>
         /// <param name="sourceVolumeResourceId"> Azure resource ID of the source volume to clone from. Used when sourceType is 'volume'. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageBlockVolumeOverwriteContent(VolumeSourceType sourceType, ResourceIdentifier sourceVolumeGroupResourceId, VolumeSnapshotSource sourceVolumeSnapshot, string sourceSerialNumber, ResourceIdentifier sourceVolumeResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageBlockVolumeOverwriteContent(PureStorageVolumeSourceType sourceType, ResourceIdentifier sourceVolumeGroupResourceId, PureStorageVolumeSnapshotSource sourceVolumeSnapshot, string sourceSerialNumber, ResourceIdentifier sourceVolumeResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SourceType = sourceType;
             SourceVolumeGroupResourceId = sourceVolumeGroupResourceId;
@@ -42,13 +42,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> Source type for the overwrite operation. </summary>
-        public VolumeSourceType SourceType { get; }
+        public PureStorageVolumeSourceType SourceType { get; }
 
         /// <summary> Azure resource ID of the source volume group. Required when sourceType is 'snapshot' or when the source volume belongs to a different volume group than the target. </summary>
         public ResourceIdentifier SourceVolumeGroupResourceId { get; set; }
 
         /// <summary> Source volume group snapshot and volume snapshot name to restore from. Used when sourceType is 'snapshot'. </summary>
-        public VolumeSnapshotSource SourceVolumeSnapshot { get; set; }
+        public PureStorageVolumeSnapshotSource SourceVolumeSnapshot { get; set; }
 
         /// <summary> Serial number of the source volume to overwrite from. Used when sourceType is 'serialNumber'. </summary>
         public string SourceSerialNumber { get; set; }

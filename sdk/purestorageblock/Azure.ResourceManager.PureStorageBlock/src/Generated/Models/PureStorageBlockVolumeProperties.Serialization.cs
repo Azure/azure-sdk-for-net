@@ -183,11 +183,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             DateTimeOffset? createdOn = default;
             ResourceIdentifier sourceVolumeResourceId = default;
             ResourceIdentifier sourceVolumeGroupResourceId = default;
-            VolumeSourceType? sourceType = default;
-            VolumeSnapshotSource sourceVolumeSnapshot = default;
+            PureStorageVolumeSourceType? sourceType = default;
+            PureStorageVolumeSnapshotSource sourceVolumeSnapshot = default;
             string sourceSerialNumber = default;
             ResourceIdentifier sourceRecoverableVolumeResourceId = default;
-            DestroyedStateProperties softDeletion = default;
+            PureStorageDestroyedStateProperties softDeletion = default;
             PureStorageProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    sourceType = new VolumeSourceType(prop.Value.GetString());
+                    sourceType = new PureStorageVolumeSourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sourceVolumeSnapshot"u8))
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    sourceVolumeSnapshot = VolumeSnapshotSource.DeserializeVolumeSnapshotSource(prop.Value, options);
+                    sourceVolumeSnapshot = PureStorageVolumeSnapshotSource.DeserializePureStorageVolumeSnapshotSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sourceSerialNumber"u8))
@@ -280,7 +280,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    softDeletion = DestroyedStateProperties.DeserializeDestroyedStateProperties(prop.Value, options);
+                    softDeletion = PureStorageDestroyedStateProperties.DeserializePureStorageDestroyedStateProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))

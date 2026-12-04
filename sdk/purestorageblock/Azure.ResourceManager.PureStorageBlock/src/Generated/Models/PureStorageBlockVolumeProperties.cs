@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="softDeletion"> Soft-deletion state of the volume. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageBlockVolumeProperties(PureStorageSpaceUsage space, long? provisionedSize, string serialNumber, DateTimeOffset? createdOn, ResourceIdentifier sourceVolumeResourceId, ResourceIdentifier sourceVolumeGroupResourceId, VolumeSourceType? sourceType, VolumeSnapshotSource sourceVolumeSnapshot, string sourceSerialNumber, ResourceIdentifier sourceRecoverableVolumeResourceId, DestroyedStateProperties softDeletion, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageBlockVolumeProperties(PureStorageSpaceUsage space, long? provisionedSize, string serialNumber, DateTimeOffset? createdOn, ResourceIdentifier sourceVolumeResourceId, ResourceIdentifier sourceVolumeGroupResourceId, PureStorageVolumeSourceType? sourceType, PureStorageVolumeSnapshotSource sourceVolumeSnapshot, string sourceSerialNumber, ResourceIdentifier sourceRecoverableVolumeResourceId, PureStorageDestroyedStateProperties softDeletion, PureStorageProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Space = space;
             ProvisionedSize = provisionedSize;
@@ -72,10 +72,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public ResourceIdentifier SourceVolumeGroupResourceId { get; set; }
 
         /// <summary> Indicates the source type for volume creation. </summary>
-        public VolumeSourceType? SourceType { get; set; }
+        public PureStorageVolumeSourceType? SourceType { get; set; }
 
         /// <summary> Source volume group snapshot and volume snapshot name to restore from. </summary>
-        public VolumeSnapshotSource SourceVolumeSnapshot { get; set; }
+        public PureStorageVolumeSnapshotSource SourceVolumeSnapshot { get; set; }
 
         /// <summary> Serial number of the source volume to import. </summary>
         public string SourceSerialNumber { get; set; }
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public ResourceIdentifier SourceRecoverableVolumeResourceId { get; set; }
 
         /// <summary> Soft-deletion state of the volume. </summary>
-        public DestroyedStateProperties SoftDeletion { get; }
+        public PureStorageDestroyedStateProperties SoftDeletion { get; }
 
         /// <summary> Provisioning state of the resource. </summary>
         public PureStorageProvisioningState? ProvisioningState { get; }

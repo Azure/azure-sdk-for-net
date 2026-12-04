@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.PureStorageBlock
     /// <summary>
     /// A class representing a PureStorageVolume along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="PureStorageVolumeResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="VolumeGroupResource"/> using the GetPureStorageVolumes method.
+    /// Otherwise you can get one from its parent resource <see cref="PureStorageVolumeGroupResource"/> using the GetPureStorageVolumes method.
     /// </summary>
     public partial class PureStorageVolumeResource : ArmResource
     {

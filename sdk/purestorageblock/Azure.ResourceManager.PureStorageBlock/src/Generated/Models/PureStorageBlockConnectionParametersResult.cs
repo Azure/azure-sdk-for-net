@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         internal IscsiConnectionParameters Iscsi { get; }
 
         /// <summary> List of ISCSI endpoints for connection. </summary>
-        public IList<PureStorageIscsiEndpoint> IscsiEndpoints
+        public IReadOnlyList<PureStorageIscsiEndpoint> IscsiEndpoints
         {
             get
             {

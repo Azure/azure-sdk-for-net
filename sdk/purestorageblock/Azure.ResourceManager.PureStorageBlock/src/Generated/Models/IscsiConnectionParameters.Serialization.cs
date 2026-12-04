@@ -13,7 +13,6 @@ using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> ISCSI connection parameters. </summary>
     internal partial class IscsiConnectionParameters : IJsonModel<IscsiConnectionParameters>
     {
         /// <summary> Initializes a new instance of <see cref="IscsiConnectionParameters"/> for deserialization. </summary>
@@ -128,7 +127,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            IList<PureStorageIscsiEndpoint> endpoints = default;
+            IReadOnlyList<PureStorageIscsiEndpoint> endpoints = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {

@@ -17,25 +17,25 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PureStorageBlockActivateSaaSContent"/>. </summary>
-        /// <param name="saasGuid"> SaaS guid for Activate SaaS Resource. </param>
-        public PureStorageBlockActivateSaaSContent(Guid saasGuid)
+        /// <param name="saaSId"> SaaS guid for Activate SaaS Resource. </param>
+        public PureStorageBlockActivateSaaSContent(Guid saaSId)
         {
-            SaasGuid = saasGuid;
+            SaaSId = saaSId;
         }
 
         /// <summary> Initializes a new instance of <see cref="PureStorageBlockActivateSaaSContent"/>. </summary>
-        /// <param name="saasGuid"> SaaS guid for Activate SaaS Resource. </param>
+        /// <param name="saaSId"> SaaS guid for Activate SaaS Resource. </param>
         /// <param name="publisherId"> Publisher Id for PureStorage resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageBlockActivateSaaSContent(Guid saasGuid, string publisherId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageBlockActivateSaaSContent(Guid saaSId, string publisherId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            SaasGuid = saasGuid;
+            SaaSId = saaSId;
             PublisherId = publisherId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> SaaS guid for Activate SaaS Resource. </summary>
-        public Guid SaasGuid { get; }
+        public Guid SaaSId { get; }
 
         /// <summary> Publisher Id for PureStorage resource. </summary>
         public string PublisherId { get; set; }

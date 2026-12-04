@@ -24,14 +24,14 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Initializes a new instance of <see cref="PureStorageBlockVolumeGroupSnapshotListContent"/>. </summary>
         /// <param name="filter"> OData filter expression (e.g. filter=substringof('sna', name) and space/unique gt 1000). </param>
         /// <param name="orderBy"> OData order-by expression (e.g. orderby=name asc). </param>
-        /// <param name="top"> Maximum number of results to return per page. </param>
+        /// <param name="maxCount"> Maximum number of results to return per page. </param>
         /// <param name="skip"> Number of results to skip (page offset). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageBlockVolumeGroupSnapshotListContent(string filter, string orderBy, int? top, int? skip, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageBlockVolumeGroupSnapshotListContent(string filter, string orderBy, int? maxCount, int? skip, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Filter = filter;
             OrderBy = orderBy;
-            Top = top;
+            MaxCount = maxCount;
             Skip = skip;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public string OrderBy { get; set; }
 
         /// <summary> Maximum number of results to return per page. </summary>
-        public int? Top { get; set; }
+        public int? MaxCount { get; set; }
 
         /// <summary> Number of results to skip (page offset). </summary>
         public int? Skip { get; set; }

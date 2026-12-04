@@ -216,16 +216,16 @@ namespace Azure.ResourceManager.PureStorageBlock
         public static Azure.ResourceManager.PureStorageBlock.PureStoragePoolCollection GetPureStoragePools(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource) { throw null; }
         public static Azure.Pageable<Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource> GetPureStoragePools(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.AsyncPageable<Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource> GetPureStoragePoolsAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource GetPureStorageRecoverableVolumeGroupResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageReservationResource> GetPureStorageReservation(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string reservationName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageReservationResource>> GetPureStorageReservationAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string reservationName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.PureStorageReservationResource GetPureStorageReservationResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.PureStorageReservationCollection GetPureStorageReservations(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource) { throw null; }
         public static Azure.Pageable<Azure.ResourceManager.PureStorageBlock.PureStorageReservationResource> GetPureStorageReservations(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.AsyncPageable<Azure.ResourceManager.PureStorageBlock.PureStorageReservationResource> GetPureStorageReservationsAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource GetPureStorageVolumeGroupResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource GetPureStorageVolumeGroupSnapshotResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.PureStorageVolumeResource GetPureStorageVolumeResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource GetRecoverableVolumeGroupResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.VolumeGroupResource GetVolumeGroupResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource GetVolumeGroupSnapshotResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
     }
     public partial class PureStoragePoolCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource>, System.Collections.IEnumerable
     {
@@ -294,12 +294,12 @@ namespace Azure.ResourceManager.PureStorageBlock
         public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageAvsVmResource> GetPureStorageAvsVm(string avsVmId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageAvsVmResource>> GetPureStorageAvsVmAsync(string avsVmId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.PureStorageBlock.PureStorageAvsVmCollection GetPureStorageAvsVms() { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource> GetRecoverableVolumeGroup(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource>> GetRecoverableVolumeGroupAsync(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupCollection GetRecoverableVolumeGroups() { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> GetVolumeGroup(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> GetVolumeGroupAsync(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.PureStorageBlock.VolumeGroupCollection GetVolumeGroups() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource> GetPureStorageRecoverableVolumeGroup(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource>> GetPureStorageRecoverableVolumeGroupAsync(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupCollection GetPureStorageRecoverableVolumeGroups() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> GetPureStorageVolumeGroup(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> GetPureStorageVolumeGroupAsync(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupCollection GetPureStorageVolumeGroups() { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource> RemoveTag(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.ArmOperation RepairAvsConnection(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -313,6 +313,52 @@ namespace Azure.ResourceManager.PureStorageBlock
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStoragePoolData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
+    public partial class PureStorageRecoverableVolumeGroupCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource>, System.Collections.IEnumerable
+    {
+        protected PureStorageRecoverableVolumeGroupCollection() { }
+        public virtual Azure.Response<bool> Exists(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource> Get(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource>> GetAsync(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource> GetIfExists(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource>> GetIfExistsAsync(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource>.GetEnumerator() { throw null; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
+    }
+    public partial class PureStorageRecoverableVolumeGroupData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>
+    {
+        internal PureStorageRecoverableVolumeGroupData() { }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties Properties { get { throw null; } }
+        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PureStorageRecoverableVolumeGroupResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>
+    {
+        public static readonly Azure.Core.ResourceType ResourceType;
+        protected PureStorageRecoverableVolumeGroupResource() { }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData Data { get { throw null; } }
+        public virtual bool HasData { get { throw null; } }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string storagePoolName, string recoverableVolumeGroupName) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class PureStorageReservationCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageReservationResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageReservationResource>, System.Collections.IEnumerable
     {
@@ -411,6 +457,126 @@ namespace Azure.ResourceManager.PureStorageBlock
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class PureStorageVolumeGroupCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>, System.Collections.IEnumerable
+    {
+        protected PureStorageVolumeGroupCollection() { }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string volumeGroupName, Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string volumeGroupName, Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<bool> Exists(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> Get(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> GetAsync(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> GetIfExists(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> GetIfExistsAsync(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>.GetEnumerator() { throw null; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
+    }
+    public partial class PureStorageVolumeGroupData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>
+    {
+        public PureStorageVolumeGroupData(Azure.Core.AzureLocation location) { }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties Properties { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PureStorageVolumeGroupResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>
+    {
+        public static readonly Azure.Core.ResourceType ResourceType;
+        protected PureStorageVolumeGroupResource() { }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData Data { get { throw null; } }
+        public virtual bool HasData { get { throw null; } }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> AddTag(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> AddTagAsync(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult> GetConnectionParameters(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult>> GetConnectionParametersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeResource> GetPureStorageVolume(string volumeName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeResource>> GetPureStorageVolumeAsync(string volumeName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> GetPureStorageVolumeGroupSnapshot(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>> GetPureStorageVolumeGroupSnapshotAsync(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotCollection GetPureStorageVolumeGroupSnapshots() { throw null; }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeCollection GetPureStorageVolumes() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult> GetSnapshots(Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupSnapshotListContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult>> GetSnapshotsAsync(Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupSnapshotListContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus> GetStatus(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus>> GetStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation Overwrite(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupOverwriteContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> OverwriteAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupOverwriteContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> RemoveTag(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> SetTags(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> SetTagsAsync(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
+    public partial class PureStorageVolumeGroupSnapshotCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>, System.Collections.IEnumerable
+    {
+        protected PureStorageVolumeGroupSnapshotCollection() { }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string snapshotName, Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string snapshotName, Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<bool> Exists(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> Get(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> GetAll(string filter = null, string orderBy = null, int? maxCount = default(int?), int? skip = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> GetAllAsync(string filter = null, string orderBy = null, int? maxCount = default(int?), int? skip = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>> GetAsync(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> GetIfExists(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>> GetIfExistsAsync(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>.GetEnumerator() { throw null; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
+    }
+    public partial class PureStorageVolumeGroupSnapshotData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>
+    {
+        public PureStorageVolumeGroupSnapshotData() { }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties Properties { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PureStorageVolumeGroupSnapshotResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>
+    {
+        public static readonly Azure.Core.ResourceType ResourceType;
+        protected PureStorageVolumeGroupSnapshotResource() { }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData Data { get { throw null; } }
+        public virtual bool HasData { get { throw null; } }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName, string snapshotName) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
     public partial class PureStorageVolumeResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeData>
     {
         public static readonly Azure.Core.ResourceType ResourceType;
@@ -432,172 +598,6 @@ namespace Azure.ResourceManager.PureStorageBlock
         public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumePatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
-    public partial class RecoverableVolumeGroupCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource>, System.Collections.IEnumerable
-    {
-        protected RecoverableVolumeGroupCollection() { }
-        public virtual Azure.Response<bool> Exists(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource> Get(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource>> GetAsync(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource> GetIfExists(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource>> GetIfExistsAsync(string recoverableVolumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
-        System.Collections.Generic.IEnumerator<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource>.GetEnumerator() { throw null; }
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
-    }
-    public partial class RecoverableVolumeGroupData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>
-    {
-        internal RecoverableVolumeGroupData() { }
-        public Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties Properties { get { throw null; } }
-        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class RecoverableVolumeGroupResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>
-    {
-        public static readonly Azure.Core.ResourceType ResourceType;
-        protected RecoverableVolumeGroupResource() { }
-        public virtual Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData Data { get { throw null; } }
-        public virtual bool HasData { get { throw null; } }
-        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string storagePoolName, string recoverableVolumeGroupName) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeGroupCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>, System.Collections.IEnumerable
-    {
-        protected VolumeGroupCollection() { }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string volumeGroupName, Azure.ResourceManager.PureStorageBlock.VolumeGroupData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string volumeGroupName, Azure.ResourceManager.PureStorageBlock.VolumeGroupData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<bool> Exists(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> Get(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> GetAsync(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> GetIfExists(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> GetIfExistsAsync(string volumeGroupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
-        System.Collections.Generic.IEnumerator<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>.GetEnumerator() { throw null; }
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
-    }
-    public partial class VolumeGroupData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>
-    {
-        public VolumeGroupData(Azure.Core.AzureLocation location) { }
-        public Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties Properties { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.VolumeGroupData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.VolumeGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeGroupResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>
-    {
-        public static readonly Azure.Core.ResourceType ResourceType;
-        protected VolumeGroupResource() { }
-        public virtual Azure.ResourceManager.PureStorageBlock.VolumeGroupData Data { get { throw null; } }
-        public virtual bool HasData { get { throw null; } }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> AddTag(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> AddTagAsync(string key, string value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult> GetConnectionParameters(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult>> GetConnectionParametersAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeResource> GetPureStorageVolume(string volumeName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeResource>> GetPureStorageVolumeAsync(string volumeName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeCollection GetPureStorageVolumes() { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult> GetSnapshots(Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupSnapshotListContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult>> GetSnapshotsAsync(Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupSnapshotListContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus> GetStatus(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus>> GetStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> GetVolumeGroupSnapshot(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>> GetVolumeGroupSnapshotAsync(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotCollection GetVolumeGroupSnapshots() { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation Overwrite(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupOverwriteContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> OverwriteAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupOverwriteContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> RemoveTag(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> RemoveTagAsync(string key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> SetTags(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> SetTagsAsync(System.Collections.Generic.IDictionary<string, string> tags, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.VolumeGroupData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.VolumeGroupData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.VolumeGroupResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-    }
-    public partial class VolumeGroupSnapshotCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>, System.Collections.IEnumerable
-    {
-        protected VolumeGroupSnapshotCollection() { }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string snapshotName, Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string snapshotName, Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<bool> Exists(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> Get(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> GetAll(string filter = null, string orderBy = null, int? maxCount = default(int?), int? skip = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> GetAllAsync(string filter = null, string orderBy = null, int? maxCount = default(int?), int? skip = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>> GetAsync(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> GetIfExists(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>> GetIfExistsAsync(string snapshotName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
-        System.Collections.Generic.IEnumerator<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>.GetEnumerator() { throw null; }
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
-    }
-    public partial class VolumeGroupSnapshotData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>
-    {
-        public VolumeGroupSnapshotData() { }
-        public Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties Properties { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeGroupSnapshotResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>
-    {
-        public static readonly Azure.Core.ResourceType ResourceType;
-        protected VolumeGroupSnapshotResource() { }
-        public virtual Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData Data { get { throw null; } }
-        public virtual bool HasData { get { throw null; } }
-        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName, string snapshotName) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-    }
 }
 namespace Azure.ResourceManager.PureStorageBlock.Mocking
 {
@@ -609,11 +609,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         public virtual Azure.ResourceManager.PureStorageBlock.PureStorageAvsVmResource GetPureStorageAvsVmResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.PureStorageBlock.PureStorageAvsVmVolumeResource GetPureStorageAvsVmVolumeResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.PureStorageBlock.PureStoragePoolResource GetPureStoragePoolResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupResource GetPureStorageRecoverableVolumeGroupResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.PureStorageBlock.PureStorageReservationResource GetPureStorageReservationResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupResource GetPureStorageVolumeGroupResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotResource GetPureStorageVolumeGroupSnapshotResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.PureStorageBlock.PureStorageVolumeResource GetPureStorageVolumeResource(Azure.Core.ResourceIdentifier id) { throw null; }
-        public virtual Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupResource GetRecoverableVolumeGroupResource(Azure.Core.ResourceIdentifier id) { throw null; }
-        public virtual Azure.ResourceManager.PureStorageBlock.VolumeGroupResource GetVolumeGroupResource(Azure.Core.ResourceIdentifier id) { throw null; }
-        public virtual Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotResource GetVolumeGroupSnapshotResource(Azure.Core.ResourceIdentifier id) { throw null; }
     }
     public partial class MockablePureStorageBlockResourceGroupResource : Azure.ResourceManager.ArmResource
     {
@@ -640,7 +640,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     public static partial class ArmPureStorageBlockModelFactory
     {
-        public static Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties DestroyedStateProperties(bool isDestroyed = false, System.DateTimeOffset? destroyedOn = default(System.DateTimeOffset?), string previousName = null, System.DateTimeOffset? eradicatedOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PerformancePolicyLimits PerformancePolicyLimits(Azure.ResourceManager.PureStorageBlock.Models.PropertyValueRangeLimits iopsLimit = null, Azure.ResourceManager.PureStorageBlock.Models.PropertyValueRangeLimits bandwidthLimit = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleActivationCode PlatformConsoleActivationCode(string username = null, string activationCode = null, System.DateTimeOffset expiresOn = default(System.DateTimeOffset)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleAuthenticationConfiguration PlatformConsoleAuthenticationConfiguration(string authenticationType = null) { throw null; }
@@ -666,16 +665,17 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsVmVolumePatch PureStorageAvsVmVolumePatch(Azure.ResourceManager.PureStorageBlock.Models.PureStorageSoftDeletionState avsVmVolumeUpdateSoftDeletion = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBandwidthUsage PureStorageBandwidthUsage(long current = (long)0, long provisioned = (long)0, long max = (long)0) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBillingUsageProperty PureStorageBillingUsageProperty(string propertyId = null, string propertyName = null, string currentValue = null, string previousValue = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageBillingUsageSeverity severity = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageBillingUsageSeverity), string statusMessage = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBillingUsageProperty> subProperties = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockActivateSaaSContent PureStorageBlockActivateSaaSContent(System.Guid saasGuid = default(System.Guid), string publisherId = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockActivateSaaSContent PureStorageBlockActivateSaaSContent(System.Guid saaSId = default(System.Guid), string publisherId = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult PureStorageBlockConnectionParametersResult(System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageIscsiEndpoint> iscsiEndpoints = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockLatestLinkedSaaSResult PureStorageBlockLatestLinkedSaaSResult(Azure.Core.ResourceIdentifier saaSResourceId = null, bool? isHiddenSaaS = default(bool?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockLinkSaaSContent PureStorageBlockLinkSaaSContent(Azure.Core.ResourceIdentifier saaSResourceId = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockSaaSResourceDetailsResult PureStorageBlockSaaSResourceDetailsResult(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string saasId = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockSaaSResourceDetailsResult PureStorageBlockSaaSResourceDetailsResult(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, string saaSId = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupOverwriteContent PureStorageBlockVolumeGroupOverwriteContent(Azure.Core.ResourceIdentifier sourceSnapshotResourceId = null, Azure.Core.ResourceIdentifier sourceVolumeGroupResourceId = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupSnapshotListContent PureStorageBlockVolumeGroupSnapshotListContent(string filter = null, string orderBy = null, int? top = default(int?), int? skip = default(int?)) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeOverwriteContent PureStorageBlockVolumeOverwriteContent(Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType sourceType = default(Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType), Azure.Core.ResourceIdentifier sourceVolumeGroupResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource sourceVolumeSnapshot = null, string sourceSerialNumber = null, Azure.Core.ResourceIdentifier sourceVolumeResourceId = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeProperties PureStorageBlockVolumeProperties(Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, long? provisionedSize = default(long?), string serialNumber = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.Core.ResourceIdentifier sourceVolumeResourceId = null, Azure.Core.ResourceIdentifier sourceVolumeGroupResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType? sourceType = default(Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType?), Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource sourceVolumeSnapshot = null, string sourceSerialNumber = null, Azure.Core.ResourceIdentifier sourceRecoverableVolumeResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties softDeletion = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupSnapshotListContent PureStorageBlockVolumeGroupSnapshotListContent(string filter = null, string orderBy = null, int? maxCount = default(int?), int? skip = default(int?)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeOverwriteContent PureStorageBlockVolumeOverwriteContent(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType sourceType = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType), Azure.Core.ResourceIdentifier sourceVolumeGroupResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource sourceVolumeSnapshot = null, string sourceSerialNumber = null, Azure.Core.ResourceIdentifier sourceVolumeResourceId = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeProperties PureStorageBlockVolumeProperties(Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, long? provisionedSize = default(long?), string serialNumber = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.Core.ResourceIdentifier sourceVolumeResourceId = null, Azure.Core.ResourceIdentifier sourceVolumeGroupResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType? sourceType = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource sourceVolumeSnapshot = null, string sourceSerialNumber = null, Azure.Core.ResourceIdentifier sourceRecoverableVolumeResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties softDeletion = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageCompanyDetails PureStorageCompanyDetails(string companyName = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageAddressDetails address = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties PureStorageDestroyedStateProperties(bool isDestroyed = false, System.DateTimeOffset? destroyedOn = default(System.DateTimeOffset?), string previousName = null, System.DateTimeOffset? eradicatedOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthAlert PureStorageHealthAlert(Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthAlertLevel level = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthAlertLevel), string message = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthDetails PureStorageHealthDetails(double usedCapacityPercentage = 0, Azure.ResourceManager.PureStorageBlock.Models.PureStorageBandwidthUsage bandwidthUsage = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageIopsUsage iopsUsage = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, double dataReductionRatio = 0, long estimatedMaxCapacity = (long)0) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageIopsUsage PureStorageIopsUsage(long current = (long)0, long provisioned = (long)0, long max = (long)0) { throw null; }
@@ -689,6 +689,8 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties PureStoragePoolProperties(string storagePoolInternalId, string availabilityZone, Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolVnetInjection vnetInjection, long? dataRetentionPeriod, long provisionedBandwidthMbPerSec, long? provisionedIops, Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvs avs, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState, Azure.Core.ResourceIdentifier reservationResourceId) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolProperties PureStoragePoolProperties(string storagePoolInternalId = null, string availabilityZone = null, Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolVnetInjection vnetInjection = null, long? dataRetentionPeriod = default(long?), long provisionedBandwidthMbPerSec = (long)0, long? provisionedIops = default(long?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvs avs = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?), Azure.Core.ResourceIdentifier reservationResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleSettings platformConsoleSettings = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStoragePoolVnetInjection PureStoragePoolVnetInjection(Azure.Core.ResourceIdentifier subnetId = null, Azure.Core.ResourceIdentifier vnetId = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.PureStorageRecoverableVolumeGroupData PureStorageRecoverableVolumeGroupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties PureStorageRecoverableVolumeGroupProperties(System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties softDeletion = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings performanceSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings protectionSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.PureStorageReservationData PureStorageReservationData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.PureStorageBlock.Models.PureStorageReservationProperties properties = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageReservationPatch PureStorageReservationPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageUserDetails reservationUpdateUser = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageReservationProperties PureStorageReservationProperties(string reservationInternalId = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageMarketplaceDetails marketplace = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageUserDetails user = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
@@ -697,13 +699,20 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage PureStorageSpaceUsage(long totalUsed = (long)0, long unique = (long)0, long snapshots = (long)0, long shared = (long)0) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageUserDetails PureStorageUserDetails(string firstName = null, string lastName = null, string emailAddress = null, string upn = null, string phoneNumber = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageCompanyDetails companyDetails = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.PureStorageVolumeData PureStorageVolumeData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupData PureStorageVolumeGroupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch PureStorageVolumeGroupPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties properties = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings PureStorageVolumeGroupPerformanceSettings(long? bandwidthLimitMbPerSec = default(long?), long? iopsLimit = default(long?)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties PureStorageVolumeGroupProperties(string storagePoolInternalId = null, string volumeGroupInternalId = null, Azure.Core.ResourceIdentifier sourceVolumeGroupResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType? sourceType = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType?), Azure.Core.ResourceIdentifier sourceSnapshotResourceId = null, Azure.Core.ResourceIdentifier sourceRecoverableVolumeGroupResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings performanceSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings protectionSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings PureStorageVolumeGroupProtectionSettings(System.TimeSpan? retention = default(System.TimeSpan?), System.TimeSpan? frequency = default(System.TimeSpan?)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData PureStorageVolumeGroupSnapshotData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult PureStorageVolumeGroupSnapshotPostListResult(System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData> value = null, int? count = default(int?), int? totalCount = default(int?)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties PureStorageVolumeGroupSnapshotProperties(Azure.Core.ResourceIdentifier sourceSnapshotResourceId = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), bool? isCreatedByPolicy = default(bool?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties softDeletion = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshot> volumeSnapshots = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus PureStorageVolumeGroupStatus(Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, int connectedHostCount = 0) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties PureStorageVolumeGroupUpdateProperties(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings performanceSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings protectionSettings = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumePatch PureStorageVolumePatch(long? provisionedSize = default(long?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeProperties PureStorageVolumeProperties(string storagePoolInternalId = null, Azure.Core.ResourceIdentifier storagePoolResourceId = null, string volumeInternalId = null, string displayName = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSoftDeletionState softDeletion = null, string createdTimestamp = null, long? provisionedSize = default(long?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsVmVolumeType? volumeType = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsVmVolumeType?), Azure.ResourceManager.PureStorageBlock.Models.PureStorageAvsDiskDetails avs = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageResourceProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageResourceProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshot PureStorageVolumeSnapshot(string name = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, long? provisionedSize = default(long?), string serialNumber = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.RecoverableVolumeGroupData RecoverableVolumeGroupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties RecoverableVolumeGroupProperties(System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties softDeletion = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings performanceSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings protectionSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource PureStorageVolumeSnapshotSource(Azure.Core.ResourceIdentifier volumeGroupSnapshotResourceId = null, string volumeSnapshotName = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.ReservationBillingStatus ReservationBillingStatus(string timestamp = null, long totalUsedCapacityReported = (long)0, int lowDrrPoolCount = 0, double drrWeightedAverage = 0, long totalNonReducibleReported = (long)0, long extraUsedCapacityNonReducible = (long)0, long extraUsedCapacityLowUsageRounding = (long)0, long extraUsedCapacityNonReduciblePlanDiscount = (long)0, long totalUsedCapacityBilled = (long)0, long totalUsedCapacityIncludedPlan = (long)0, long totalUsedCapacityOverage = (long)0, long totalPerformanceReported = (long)0, long totalPerformanceIncludedPlan = (long)0, long totalPerformanceOverage = (long)0) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.ReservationBillingUsageReport ReservationBillingUsageReport(string timestamp = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBillingUsageProperty> billingUsageProperties = null, string overallStatusMessage = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.ServiceInitializationHandle ServiceInitializationHandle(Azure.Core.ResourceIdentifier clusterResourceId = null, string serviceAccountUsername = null) { throw null; }
@@ -715,32 +724,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static Azure.ResourceManager.PureStorageBlock.Models.StoragePoolHealthInfo StoragePoolHealthInfo(Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthDetails health = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthAlert> alerts = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.StoragePoolLimits StoragePoolLimits(Azure.ResourceManager.PureStorageBlock.Models.PropertyValueRangeLimits provisionedBandwidthMbPerSec = null, Azure.ResourceManager.PureStorageBlock.Models.PropertyValueRangeLimits provisionedIops = null, System.Collections.Generic.IEnumerable<string> physicalAvailabilityZones = null) { throw null; }
         public static Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties StoragePoolUpdateProperties(long? provisionedBandwidthMbPerSec = default(long?), Azure.ResourceManager.PureStorageBlock.Models.PlatformConsoleSettings platformConsoleSettings = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.VolumeGroupData VolumeGroupData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch VolumeGroupPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties VolumeGroupProperties(string storagePoolInternalId = null, string volumeGroupInternalId = null, Azure.Core.ResourceIdentifier sourceVolumeGroupResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType? sourceType = default(Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType?), Azure.Core.ResourceIdentifier sourceSnapshotResourceId = null, Azure.Core.ResourceIdentifier sourceRecoverableVolumeGroupResourceId = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings performanceSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings protectionSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData VolumeGroupSnapshotData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult VolumeGroupSnapshotPostListResult(System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData> value = null, int? count = default(int?), int? totalCount = default(int?)) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties VolumeGroupSnapshotProperties(Azure.Core.ResourceIdentifier sourceSnapshotResourceId = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), bool? isCreatedByPolicy = default(bool?), Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties softDeletion = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshot> volumeSnapshots = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? provisioningState = default(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState?)) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus VolumeGroupStatus(Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage space = null, int connectedHostCount = 0) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties VolumeGroupUpdateProperties(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings performanceSettings = null, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings protectionSettings = null) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource VolumeSnapshotSource(Azure.Core.ResourceIdentifier volumeGroupSnapshotResourceId = null, string volumeSnapshotName = null) { throw null; }
-    }
-    public partial class DestroyedStateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties>
-    {
-        internal DestroyedStateProperties() { }
-        public System.DateTimeOffset? DestroyedOn { get { throw null; } }
-        public System.DateTimeOffset? EradicatedOn { get { throw null; } }
-        public bool IsDestroyed { get { throw null; } }
-        public string PreviousName { get { throw null; } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class PerformancePolicyLimits : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PerformancePolicyLimits>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PerformancePolicyLimits>
     {
@@ -1172,9 +1155,9 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     }
     public partial class PureStorageBlockActivateSaaSContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockActivateSaaSContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockActivateSaaSContent>
     {
-        public PureStorageBlockActivateSaaSContent(System.Guid saasGuid) { }
+        public PureStorageBlockActivateSaaSContent(System.Guid saaSId) { }
         public string PublisherId { get { throw null; } set { } }
-        public System.Guid SaasGuid { get { throw null; } }
+        public System.Guid SaaSId { get { throw null; } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockActivateSaaSContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockActivateSaaSContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1188,7 +1171,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     public partial class PureStorageBlockConnectionParametersResult : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult>
     {
         internal PureStorageBlockConnectionParametersResult() { }
-        public System.Collections.Generic.IList<Azure.ResourceManager.PureStorageBlock.Models.PureStorageIscsiEndpoint> IscsiEndpoints { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.PureStorageBlock.Models.PureStorageIscsiEndpoint> IscsiEndpoints { get { throw null; } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockConnectionParametersResult PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1231,7 +1214,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     public partial class PureStorageBlockSaaSResourceDetailsResult : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockSaaSResourceDetailsResult>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockSaaSResourceDetailsResult>
     {
         internal PureStorageBlockSaaSResourceDetailsResult() { }
-        public string SaasId { get { throw null; } }
+        public string SaaSId { get { throw null; } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1261,9 +1244,9 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     {
         public PureStorageBlockVolumeGroupSnapshotListContent() { }
         public string Filter { get { throw null; } set { } }
+        public int? MaxCount { get { throw null; } set { } }
         public string OrderBy { get { throw null; } set { } }
         public int? Skip { get { throw null; } set { } }
-        public int? Top { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupSnapshotListContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeGroupSnapshotListContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1276,12 +1259,12 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
     }
     public partial class PureStorageBlockVolumeOverwriteContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeOverwriteContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeOverwriteContent>
     {
-        public PureStorageBlockVolumeOverwriteContent(Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType sourceType) { }
+        public PureStorageBlockVolumeOverwriteContent(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType sourceType) { }
         public string SourceSerialNumber { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType SourceType { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType SourceType { get { throw null; } }
         public Azure.Core.ResourceIdentifier SourceVolumeGroupResourceId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SourceVolumeResourceId { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource SourceVolumeSnapshot { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource SourceVolumeSnapshot { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeOverwriteContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeOverwriteContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1299,13 +1282,13 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public long? ProvisionedSize { get { throw null; } set { } }
         public Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? ProvisioningState { get { throw null; } }
         public string SerialNumber { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties SoftDeletion { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties SoftDeletion { get { throw null; } }
         public Azure.Core.ResourceIdentifier SourceRecoverableVolumeResourceId { get { throw null; } set { } }
         public string SourceSerialNumber { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType? SourceType { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType? SourceType { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SourceVolumeGroupResourceId { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SourceVolumeResourceId { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource SourceVolumeSnapshot { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource SourceVolumeSnapshot { get { throw null; } set { } }
         public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage Space { get { throw null; } }
         protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageBlockVolumeProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1331,6 +1314,23 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         Azure.ResourceManager.PureStorageBlock.Models.PureStorageCompanyDetails System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageCompanyDetails>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageCompanyDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageCompanyDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PureStorageDestroyedStateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties>
+    {
+        internal PureStorageDestroyedStateProperties() { }
+        public System.DateTimeOffset? DestroyedOn { get { throw null; } }
+        public System.DateTimeOffset? EradicatedOn { get { throw null; } }
+        public bool IsDestroyed { get { throw null; } }
+        public string PreviousName { get { throw null; } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class PureStorageHealthAlert : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthAlert>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageHealthAlert>
     {
@@ -1547,6 +1547,25 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static bool operator !=(Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState left, Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState right) { throw null; }
         public override string ToString() { throw null; }
     }
+    public partial class PureStorageRecoverableVolumeGroupProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties>
+    {
+        internal PureStorageRecoverableVolumeGroupProperties() { }
+        public System.DateTimeOffset? CreatedOn { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings ProtectionSettings { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties SoftDeletion { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage Space { get { throw null; } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageRecoverableVolumeGroupProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class PureStorageReservationPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageReservationPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageReservationPatch>
     {
         public PureStorageReservationPatch() { }
@@ -1666,6 +1685,21 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageUserDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageUserDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class PureStorageVolumeGroupPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch>
+    {
+        public PureStorageVolumeGroupPatch() { }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties Properties { get { throw null; } set { } }
+        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class PureStorageVolumeGroupPerformanceSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings>
     {
         public PureStorageVolumeGroupPerformanceSettings() { }
@@ -1681,6 +1715,28 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class PureStorageVolumeGroupProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties>
+    {
+        public PureStorageVolumeGroupProperties() { }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings ProtectionSettings { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.Core.ResourceIdentifier SourceRecoverableVolumeGroupResourceId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier SourceSnapshotResourceId { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType? SourceType { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier SourceVolumeGroupResourceId { get { throw null; } set { } }
+        public string StoragePoolInternalId { get { throw null; } }
+        public string VolumeGroupInternalId { get { throw null; } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class PureStorageVolumeGroupProtectionSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings>
     {
         public PureStorageVolumeGroupProtectionSettings() { }
@@ -1695,6 +1751,91 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PureStorageVolumeGroupSnapshotPostListResult : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult>
+    {
+        internal PureStorageVolumeGroupSnapshotPostListResult() { }
+        public int? Count { get { throw null; } }
+        public int? TotalCount { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.PureStorageBlock.PureStorageVolumeGroupSnapshotData> Value { get { throw null; } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotPostListResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PureStorageVolumeGroupSnapshotProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties>
+    {
+        public PureStorageVolumeGroupSnapshotProperties() { }
+        public System.DateTimeOffset? CreatedOn { get { throw null; } }
+        public bool? IsCreatedByPolicy { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageDestroyedStateProperties SoftDeletion { get { throw null; } }
+        public Azure.Core.ResourceIdentifier SourceSnapshotResourceId { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage Space { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshot> VolumeSnapshots { get { throw null; } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSnapshotProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct PureStorageVolumeGroupSourceType : System.IEquatable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public PureStorageVolumeGroupSourceType(string value) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType None { get { throw null; } }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType RecoverableVolumeGroup { get { throw null; } }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType Snapshot { get { throw null; } }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType VolumeGroup { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType left, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType left, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupSourceType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class PureStorageVolumeGroupStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus>
+    {
+        internal PureStorageVolumeGroupStatus() { }
+        public int ConnectedHostCount { get { throw null; } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage Space { get { throw null; } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupStatus>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class PureStorageVolumeGroupUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties>
+    {
+        public PureStorageVolumeGroupUpdateProperties() { }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get { throw null; } set { } }
+        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings ProtectionSettings { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class PureStorageVolumePatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumePatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumePatch>
     {
@@ -1751,24 +1892,40 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshot>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshot>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class RecoverableVolumeGroupProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties>
+    public partial class PureStorageVolumeSnapshotSource : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource>
     {
-        internal RecoverableVolumeGroupProperties() { }
-        public System.DateTimeOffset? CreatedOn { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings ProtectionSettings { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? ProvisioningState { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties SoftDeletion { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage Space { get { throw null; } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public PureStorageVolumeSnapshotSource(Azure.Core.ResourceIdentifier volumeGroupSnapshotResourceId, string volumeSnapshotName) { }
+        public Azure.Core.ResourceIdentifier VolumeGroupSnapshotResourceId { get { throw null; } set { } }
+        public string VolumeSnapshotName { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.RecoverableVolumeGroupProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshotSource>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct PureStorageVolumeSourceType : System.IEquatable<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public PureStorageVolumeSourceType(string value) { throw null; }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType None { get { throw null; } }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType RecoverableVolume { get { throw null; } }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType SerialNumber { get { throw null; } }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType Snapshot { get { throw null; } }
+        public static Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType Volume { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType left, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType left, Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSourceType right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class ReservationBillingStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.ReservationBillingStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.ReservationBillingStatus>
     {
@@ -1950,162 +2107,5 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.StoragePoolUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeGroupPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch>
-    {
-        public VolumeGroupPatch() { }
-        public Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties Properties { get { throw null; } set { } }
-        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeGroupProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties>
-    {
-        public VolumeGroupProperties() { }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings ProtectionSettings { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? ProvisioningState { get { throw null; } }
-        public Azure.Core.ResourceIdentifier SourceRecoverableVolumeGroupResourceId { get { throw null; } set { } }
-        public Azure.Core.ResourceIdentifier SourceSnapshotResourceId { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType? SourceType { get { throw null; } set { } }
-        public Azure.Core.ResourceIdentifier SourceVolumeGroupResourceId { get { throw null; } set { } }
-        public string StoragePoolInternalId { get { throw null; } }
-        public string VolumeGroupInternalId { get { throw null; } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeGroupSnapshotPostListResult : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult>
-    {
-        internal VolumeGroupSnapshotPostListResult() { }
-        public int? Count { get { throw null; } }
-        public int? TotalCount { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.PureStorageBlock.VolumeGroupSnapshotData> Value { get { throw null; } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotPostListResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeGroupSnapshotProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties>
-    {
-        public VolumeGroupSnapshotProperties() { }
-        public System.DateTimeOffset? CreatedOn { get { throw null; } }
-        public bool? IsCreatedByPolicy { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageProvisioningState? ProvisioningState { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.DestroyedStateProperties SoftDeletion { get { throw null; } }
-        public Azure.Core.ResourceIdentifier SourceSnapshotResourceId { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage Space { get { throw null; } }
-        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeSnapshot> VolumeSnapshots { get { throw null; } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSnapshotProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct VolumeGroupSourceType : System.IEquatable<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public VolumeGroupSourceType(string value) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType None { get { throw null; } }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType RecoverableVolumeGroup { get { throw null; } }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType Snapshot { get { throw null; } }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType VolumeGroup { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType left, Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType left, Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupSourceType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class VolumeGroupStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus>
-    {
-        internal VolumeGroupStatus() { }
-        public int ConnectedHostCount { get { throw null; } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageSpaceUsage Space { get { throw null; } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupStatus>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeGroupUpdateProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties>
-    {
-        public VolumeGroupUpdateProperties() { }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupPerformanceSettings PerformanceSettings { get { throw null; } set { } }
-        public Azure.ResourceManager.PureStorageBlock.Models.PureStorageVolumeGroupProtectionSettings ProtectionSettings { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeGroupUpdateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VolumeSnapshotSource : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource>
-    {
-        public VolumeSnapshotSource(Azure.Core.ResourceIdentifier volumeGroupSnapshotResourceId, string volumeSnapshotName) { }
-        public Azure.Core.ResourceIdentifier VolumeGroupSnapshotResourceId { get { throw null; } set { } }
-        public string VolumeSnapshotName { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.PureStorageBlock.Models.VolumeSnapshotSource>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct VolumeSourceType : System.IEquatable<Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public VolumeSourceType(string value) { throw null; }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType None { get { throw null; } }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType RecoverableVolume { get { throw null; } }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType SerialNumber { get { throw null; } }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType Snapshot { get { throw null; } }
-        public static Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType Volume { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType left, Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType left, Azure.ResourceManager.PureStorageBlock.Models.VolumeSourceType right) { throw null; }
-        public override string ToString() { throw null; }
     }
 }

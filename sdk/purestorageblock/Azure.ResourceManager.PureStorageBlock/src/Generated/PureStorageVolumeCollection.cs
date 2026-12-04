@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.PureStorageBlock
 {
     /// <summary>
     /// A class representing a collection of <see cref="PureStorageVolumeResource"/> and their operations.
-    /// Each <see cref="PureStorageVolumeResource"/> in the collection will belong to the same instance of <see cref="VolumeGroupResource"/>.
-    /// To get a <see cref="PureStorageVolumeCollection"/> instance call the GetPureStorageVolumes method from an instance of <see cref="VolumeGroupResource"/>.
+    /// Each <see cref="PureStorageVolumeResource"/> in the collection will belong to the same instance of <see cref="PureStorageVolumeGroupResource"/>.
+    /// To get a <see cref="PureStorageVolumeCollection"/> instance call the GetPureStorageVolumes method from an instance of <see cref="PureStorageVolumeGroupResource"/>.
     /// </summary>
     public partial class PureStorageVolumeCollection : ArmCollection, IEnumerable<PureStorageVolumeResource>, IAsyncEnumerable<PureStorageVolumeResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.PureStorageBlock
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != VolumeGroupResource.ResourceType)
+            if (id.ResourceType != PureStorageVolumeGroupResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, VolumeGroupResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, PureStorageVolumeGroupResource.ResourceType), nameof(id));
             }
         }
 

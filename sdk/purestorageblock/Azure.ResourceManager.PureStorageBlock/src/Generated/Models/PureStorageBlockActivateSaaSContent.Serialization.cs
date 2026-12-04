@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 throw new FormatException($"The model {nameof(PureStorageBlockActivateSaaSContent)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("saasGuid"u8);
-            writer.WriteStringValue(SaasGuid);
+            writer.WriteStringValue(SaaSId);
             if (Optional.IsDefined(PublisherId))
             {
                 writer.WritePropertyName("publisherId"u8);
@@ -139,14 +139,14 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            Guid saasGuid = default;
+            Guid saaSId = default;
             string publisherId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("saasGuid"u8))
                 {
-                    saasGuid = new Guid(prop.Value.GetString());
+                    saaSId = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("publisherId"u8))
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PureStorageBlockActivateSaaSContent(saasGuid, publisherId, additionalBinaryDataProperties);
+            return new PureStorageBlockActivateSaaSContent(saaSId, publisherId, additionalBinaryDataProperties);
         }
     }
 }

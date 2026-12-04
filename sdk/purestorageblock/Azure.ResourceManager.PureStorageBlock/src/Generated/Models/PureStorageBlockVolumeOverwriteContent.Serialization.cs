@@ -154,9 +154,9 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            VolumeSourceType sourceType = default;
+            PureStorageVolumeSourceType sourceType = default;
             ResourceIdentifier sourceVolumeGroupResourceId = default;
-            VolumeSnapshotSource sourceVolumeSnapshot = default;
+            PureStorageVolumeSnapshotSource sourceVolumeSnapshot = default;
             string sourceSerialNumber = default;
             ResourceIdentifier sourceVolumeResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 if (prop.NameEquals("sourceType"u8))
                 {
-                    sourceType = new VolumeSourceType(prop.Value.GetString());
+                    sourceType = new PureStorageVolumeSourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sourceVolumeGroupResourceId"u8))
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    sourceVolumeSnapshot = VolumeSnapshotSource.DeserializeVolumeSnapshotSource(prop.Value, options);
+                    sourceVolumeSnapshot = PureStorageVolumeSnapshotSource.DeserializePureStorageVolumeSnapshotSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sourceSerialNumber"u8))

@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Initializes a new instance of <see cref="VolumeGroupSnapshotListResult"/>. </summary>
         /// <param name="value"> Array of volume group snapshots. </param>
-        internal VolumeGroupSnapshotListResult(IEnumerable<VolumeGroupSnapshotData> value)
+        internal VolumeGroupSnapshotListResult(IEnumerable<PureStorageVolumeGroupSnapshotData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="value"> Array of volume group snapshots. </param>
         /// <param name="nextLink"> URL to fetch the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VolumeGroupSnapshotListResult(IList<VolumeGroupSnapshotData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VolumeGroupSnapshotListResult(IList<PureStorageVolumeGroupSnapshotData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> Array of volume group snapshots. </summary>
-        public IList<VolumeGroupSnapshotData> Value { get; }
+        public IList<PureStorageVolumeGroupSnapshotData> Value { get; }
 
         /// <summary> URL to fetch the next page of results. </summary>
         public Uri NextLink { get; }

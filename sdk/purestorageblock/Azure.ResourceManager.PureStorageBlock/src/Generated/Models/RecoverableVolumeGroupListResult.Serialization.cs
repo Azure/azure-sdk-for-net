@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (RecoverableVolumeGroupData item in Value)
+            foreach (PureStorageRecoverableVolumeGroupData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            IList<RecoverableVolumeGroupData> value = default;
+            IList<PureStorageRecoverableVolumeGroupData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<RecoverableVolumeGroupData> array = new List<RecoverableVolumeGroupData>();
+                    List<PureStorageRecoverableVolumeGroupData> array = new List<PureStorageRecoverableVolumeGroupData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RecoverableVolumeGroupData.DeserializeRecoverableVolumeGroupData(item, options));
+                        array.Add(PureStorageRecoverableVolumeGroupData.DeserializePureStorageRecoverableVolumeGroupData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecoverableVolumeGroupListResult(value ?? new ChangeTrackingList<RecoverableVolumeGroupData>(), nextLink, additionalBinaryDataProperties);
+            return new RecoverableVolumeGroupListResult(value ?? new ChangeTrackingList<PureStorageRecoverableVolumeGroupData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

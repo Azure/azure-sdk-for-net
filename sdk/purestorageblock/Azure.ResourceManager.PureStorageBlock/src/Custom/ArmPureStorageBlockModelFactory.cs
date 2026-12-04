@@ -3,6 +3,9 @@
 
 #nullable disable
 
+using System.Collections.Generic;
+using System.Linq;
+
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
     public static partial class ArmPureStorageBlockModelFactory
@@ -15,6 +18,18 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public static PureStorageVolumePatch PureStorageVolumePatch(long? provisionedSize = default)
         {
             return new PureStorageVolumePatch(provisionedSize is null ? default : new VolumeUpdateProperties(provisionedSize, default), default);
+        }
+
+        // Restore model factory method omitted by the generator after customizing
+        // IscsiConnectionParameters.Endpoints to IReadOnlyList<PureStorageIscsiEndpoint>.
+        /// <summary> Initializes a new instance of <see cref="Models.PureStorageBlockConnectionParametersResult"/>. </summary>
+        /// <param name="iscsiEndpoints"> List of ISCSI endpoints for connection. </param>
+        /// <returns> A new <see cref="Models.PureStorageBlockConnectionParametersResult"/> instance for mocking. </returns>
+        public static PureStorageBlockConnectionParametersResult PureStorageBlockConnectionParametersResult(IEnumerable<PureStorageIscsiEndpoint> iscsiEndpoints = default)
+        {
+            return new PureStorageBlockConnectionParametersResult(
+                iscsiEndpoints is null ? default : new IscsiConnectionParameters(iscsiEndpoints.ToList(), default),
+                default);
         }
     }
 }

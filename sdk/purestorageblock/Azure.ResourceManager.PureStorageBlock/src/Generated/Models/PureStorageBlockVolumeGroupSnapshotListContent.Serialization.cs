@@ -95,10 +95,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 writer.WritePropertyName("orderby"u8);
                 writer.WriteStringValue(OrderBy);
             }
-            if (Optional.IsDefined(Top))
+            if (Optional.IsDefined(MaxCount))
             {
                 writer.WritePropertyName("top"u8);
-                writer.WriteNumberValue(Top.Value);
+                writer.WriteNumberValue(MaxCount.Value);
             }
             if (Optional.IsDefined(Skip))
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             string filter = default;
             string orderBy = default;
-            int? top = default;
+            int? maxCount = default;
             int? skip = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    top = prop.Value.GetInt32();
+                    maxCount = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("skip"u8))
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PureStorageBlockVolumeGroupSnapshotListContent(filter, orderBy, top, skip, additionalBinaryDataProperties);
+            return new PureStorageBlockVolumeGroupSnapshotListContent(filter, orderBy, maxCount, skip, additionalBinaryDataProperties);
         }
     }
 }
