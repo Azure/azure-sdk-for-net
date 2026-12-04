@@ -4,9 +4,6 @@
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Generator.Management.Utilities;
-using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Expressions;
@@ -75,7 +72,7 @@ internal sealed class ManagementClientProvider : ClientProvider
         : Fields.Single(candidate => candidate.WireInfo?.IsApiVersion == true);
 
     // Allocates a nested collection-result type name unique within this client so it does not collide
-    // with the client name, members, existing nested types, or [CodeGenType] alias targets.
+    // with the client name, members, existing nested types, or custom client members.
     internal string AllocateNestedCollectionResultName(string baseName)
     {
         var reservedNames = _reservedCollectionResultNames ??= BuildReservedCollectionResultNames();
@@ -104,64 +101,10 @@ internal sealed class ManagementClientProvider : ClientProvider
         {
             var customType = ManagementClientGenerator.Instance.SourceInputModel.Customization?
                 .GetTypeByMetadataName(customCodeView.Type.FullyQualifiedName.TrimStart('.'));
-            if (customType is not null)
-            {
-                var boundCustomNestedTypeNames = NestedTypes
-                    .Concat(CollectionResultProviders.NestedTypes)
-                    .Select(t => t.CustomCodeView?.Name)
-                    .OfType<string>()
-                    .ToHashSet(StringComparer.Ordinal);
-
-                foreach (var member in customType.GetMembers())
-                {
-                    if (member is not INamedTypeSymbol nestedType)
-                    {
-                        reservedNames.Add(member.Name);
-                        continue;
-                    }
-
-                    var originalName = GetCodeGenTypeOriginalName(nestedType);
-                    if (!IsPartialType(nestedType))
-                    {
-                        reservedNames.Add(nestedType.Name);
-                    }
-                    else if (originalName is not null && originalName != nestedType.Name)
-                    {
-                        reservedNames.Add(nestedType.Name);
-                        if (boundCustomNestedTypeNames.Contains(nestedType.Name))
-                        {
-                            reservedNames.Add(originalName);
-                        }
-                    }
-                }
-            }
+            reservedNames.UnionWith(customType?.GetMembers().Select(m => m.Name) ?? []);
         }
 
         return reservedNames;
-    }
-
-    private static bool IsPartialType(INamedTypeSymbol type)
-    {
-        return type.DeclaringSyntaxReferences.Length > 0 &&
-            type.DeclaringSyntaxReferences.All(reference =>
-                reference.GetSyntax() is TypeDeclarationSyntax declaration &&
-                declaration.Modifiers.Any(SyntaxKind.PartialKeyword));
-    }
-
-    private static string? GetCodeGenTypeOriginalName(INamedTypeSymbol type)
-    {
-        foreach (var attribute in type.GetAttributes())
-        {
-            for (var attributeType = attribute.AttributeClass; attributeType is not null; attributeType = attributeType.BaseType)
-            {
-                if (attributeType.Name == "CodeGenTypeAttribute" && attribute.ConstructorArguments.Length > 0)
-                {
-                    return attribute.ConstructorArguments[0].Value as string;
-                }
-            }
-        }
-
-        return null;
     }
 
     protected override FieldProvider[] BuildFields()

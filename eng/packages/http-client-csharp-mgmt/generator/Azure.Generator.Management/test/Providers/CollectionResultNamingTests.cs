@@ -118,7 +118,7 @@ namespace Azure.Generator.Management.Tests.Providers
 
         [TestCase(false)]
         [TestCase(true)]
-        public void ArrayCollectionResultPreservesSameNamePartialAndAvoidsCustomMembers(bool isAsync)
+        public void ArrayCollectionResultAvoidsCustomClientMembers(bool isAsync)
         {
             var suffix = isAsync ? "Async" : "";
             var source = $$"""
@@ -126,33 +126,23 @@ namespace Azure.Generator.Management.Tests.Providers
                 {
                     internal partial class ManagementGroupChildResources
                     {
-                        internal partial class GetDependencies{{suffix}}CollectionResultOfT
-                        {
-                            internal string CustomMember => "preserved";
-                        }
-
                         internal int GetBlocked{{suffix}}CollectionResultOfT { get; }
 
-                        internal class GetNonPartial{{suffix}}CollectionResultOfT { }
+                        internal class GetCustomNested{{suffix}}CollectionResultOfT { }
                     }
                 }
                 """;
             var (_, client, _, itemType) = CreateScenario(customizationSources: [source]);
             var dependency = InputFactory.Model("Dependency", usage: InputModelTypeUsage.Output);
 
-            var partialOp = InputFactory.Operation("getDependencies", responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
             var blockedOp = InputFactory.Operation("getBlocked", responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
-            var nonPartialOp = InputFactory.Operation("getNonPartial", responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
+            var customNestedOp = InputFactory.Operation("getCustomNested", responses: [InputFactory.OperationResponse(statusCodes: [200], bodytype: InputFactory.Array(dependency))]);
 
-            var partialHelper = new ArrayResponseCollectionResultDefinition(client, InputFactory.BasicServiceMethod("getDependencies", partialOp), itemType, isAsync, [], client);
             var blockedHelper = new ArrayResponseCollectionResultDefinition(client, InputFactory.BasicServiceMethod("getBlocked", blockedOp), itemType, isAsync, [], client);
-            var nonPartialHelper = new ArrayResponseCollectionResultDefinition(client, InputFactory.BasicServiceMethod("getNonPartial", nonPartialOp), itemType, isAsync, [], client);
+            var customNestedHelper = new ArrayResponseCollectionResultDefinition(client, InputFactory.BasicServiceMethod("getCustomNested", customNestedOp), itemType, isAsync, [], client);
 
-            Assert.That(partialHelper.Name, Is.EqualTo($"GetDependencies{suffix}CollectionResultOfT"));
-            Assert.That(partialHelper.CustomCodeView, Is.Not.Null);
-            Assert.That(partialHelper.CustomCodeView!.Properties.Select(p => p.Name), Does.Contain("CustomMember"));
             Assert.That(blockedHelper.Name, Is.EqualTo($"GetBlocked{suffix}CollectionResultOfT2"));
-            Assert.That(nonPartialHelper.Name, Is.EqualTo($"GetNonPartial{suffix}CollectionResultOfT2"));
+            Assert.That(customNestedHelper.Name, Is.EqualTo($"GetCustomNested{suffix}CollectionResultOfT2"));
         }
 
         private static (ManagementClientGenerator Plugin, ClientProvider Client, InputPagingServiceMethod[] Methods, CSharpType ItemType) CreateScenario(IEnumerable<string>? customizationSources = null)
