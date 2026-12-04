@@ -46,7 +46,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <summary> Converts a string to a <see cref="ItemFieldComputerToolCallOutputStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ItemFieldComputerToolCallOutputStatus?(string value) => value == null ? null : new ItemFieldComputerToolCallOutputStatus(value);
+        public static implicit operator ItemFieldComputerToolCallOutputStatus?(string value) => value == null ? (ItemFieldComputerToolCallOutputStatus?)null : new ItemFieldComputerToolCallOutputStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationGoal"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationGoal?(string value) => value == null ? null : new AgentOptimizationGoal(value);
+        public static implicit operator AgentOptimizationGoal?(string value) => value == null ? (AgentOptimizationGoal?)null : new AgentOptimizationGoal(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

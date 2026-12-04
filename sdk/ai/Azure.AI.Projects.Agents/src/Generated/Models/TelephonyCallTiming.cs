@@ -23,65 +23,65 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Initializes a new instance of <see cref="TelephonyCallTiming"/>. </summary>
-        /// <param name="receivedOn"> The Unix timestamp (in seconds) for when the provider webhook was received. </param>
-        /// <param name="validatedOn"> The Unix timestamp (in seconds) for when webhook validation completed. </param>
-        /// <param name="admittedOn"> The Unix timestamp (in seconds) for when the call was admitted to an agent binding. </param>
-        /// <param name="answerRequestedOn"> The Unix timestamp (in seconds) for when the service requested that the provider answer the call. </param>
-        /// <param name="answeredOn"> The Unix timestamp (in seconds) for when the provider reported that the call was answered. </param>
-        /// <param name="mediaConnectedOn"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
-        /// <param name="agentSessionReadyOn"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
-        /// <param name="firstCallerAudioOn"> The Unix timestamp (in seconds) for when caller audio was first observed. </param>
-        /// <param name="firstAgentAudioOn"> The Unix timestamp (in seconds) for when agent audio was first observed. </param>
-        /// <param name="endedOn"> The Unix timestamp (in seconds) for when the call reached a terminal state. </param>
+        /// <param name="receivedAt"> The Unix timestamp (in seconds) for when the provider webhook was received. </param>
+        /// <param name="validatedAt"> The Unix timestamp (in seconds) for when webhook validation completed. </param>
+        /// <param name="admittedAt"> The Unix timestamp (in seconds) for when the call was admitted to an agent binding. </param>
+        /// <param name="answerRequestedAt"> The Unix timestamp (in seconds) for when the service requested that the provider answer the call. </param>
+        /// <param name="answeredAt"> The Unix timestamp (in seconds) for when the provider reported that the call was answered. </param>
+        /// <param name="mediaConnectedAt"> The Unix timestamp (in seconds) for when the provider media channel connected. </param>
+        /// <param name="agentSessionReadyAt"> The Unix timestamp (in seconds) for when the voice-agent session became ready. </param>
+        /// <param name="firstCallerAudioAt"> The Unix timestamp (in seconds) for when caller audio was first observed. </param>
+        /// <param name="firstAgentAudioAt"> The Unix timestamp (in seconds) for when agent audio was first observed. </param>
+        /// <param name="endedAt"> The Unix timestamp (in seconds) for when the call reached a terminal state. </param>
         /// <param name="durationBasis"> The timestamp used as the basis for duration. </param>
         /// <param name="timestampSource"> The primary source of the timing milestones. Individual lifecycle events identify their own timestamp source separately. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCallTiming(DateTimeOffset? receivedOn, DateTimeOffset? validatedOn, DateTimeOffset? admittedOn, DateTimeOffset? answerRequestedOn, DateTimeOffset? answeredOn, DateTimeOffset? mediaConnectedOn, DateTimeOffset? agentSessionReadyOn, DateTimeOffset? firstCallerAudioOn, DateTimeOffset? firstAgentAudioOn, DateTimeOffset? endedOn, TelephonyCallDurationBasis? durationBasis, TelephonyCallTimestampSource timestampSource, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCallTiming(DateTimeOffset? receivedAt, DateTimeOffset? validatedAt, DateTimeOffset? admittedAt, DateTimeOffset? answerRequestedAt, DateTimeOffset? answeredAt, DateTimeOffset? mediaConnectedAt, DateTimeOffset? agentSessionReadyAt, DateTimeOffset? firstCallerAudioAt, DateTimeOffset? firstAgentAudioAt, DateTimeOffset? endedAt, TelephonyCallDurationBasis? durationBasis, TelephonyCallTimestampSource timestampSource, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ReceivedOn = receivedOn;
-            ValidatedOn = validatedOn;
-            AdmittedOn = admittedOn;
-            AnswerRequestedOn = answerRequestedOn;
-            AnsweredOn = answeredOn;
-            MediaConnectedOn = mediaConnectedOn;
-            AgentSessionReadyOn = agentSessionReadyOn;
-            FirstCallerAudioOn = firstCallerAudioOn;
-            FirstAgentAudioOn = firstAgentAudioOn;
-            EndedOn = endedOn;
+            ReceivedAt = receivedAt;
+            ValidatedAt = validatedAt;
+            AdmittedAt = admittedAt;
+            AnswerRequestedAt = answerRequestedAt;
+            AnsweredAt = answeredAt;
+            MediaConnectedAt = mediaConnectedAt;
+            AgentSessionReadyAt = agentSessionReadyAt;
+            FirstCallerAudioAt = firstCallerAudioAt;
+            FirstAgentAudioAt = firstAgentAudioAt;
+            EndedAt = endedAt;
             DurationBasis = durationBasis;
             TimestampSource = timestampSource;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The Unix timestamp (in seconds) for when the provider webhook was received. </summary>
-        public DateTimeOffset? ReceivedOn { get; }
+        public DateTimeOffset? ReceivedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when webhook validation completed. </summary>
-        public DateTimeOffset? ValidatedOn { get; }
+        public DateTimeOffset? ValidatedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the call was admitted to an agent binding. </summary>
-        public DateTimeOffset? AdmittedOn { get; }
+        public DateTimeOffset? AdmittedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the service requested that the provider answer the call. </summary>
-        public DateTimeOffset? AnswerRequestedOn { get; }
+        public DateTimeOffset? AnswerRequestedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the provider reported that the call was answered. </summary>
-        public DateTimeOffset? AnsweredOn { get; }
+        public DateTimeOffset? AnsweredAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the provider media channel connected. </summary>
-        public DateTimeOffset? MediaConnectedOn { get; }
+        public DateTimeOffset? MediaConnectedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the voice-agent session became ready. </summary>
-        public DateTimeOffset? AgentSessionReadyOn { get; }
+        public DateTimeOffset? AgentSessionReadyAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when caller audio was first observed. </summary>
-        public DateTimeOffset? FirstCallerAudioOn { get; }
+        public DateTimeOffset? FirstCallerAudioAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when agent audio was first observed. </summary>
-        public DateTimeOffset? FirstAgentAudioOn { get; }
+        public DateTimeOffset? FirstAgentAudioAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the call reached a terminal state. </summary>
-        public DateTimeOffset? EndedOn { get; }
+        public DateTimeOffset? EndedAt { get; }
 
         /// <summary> The timestamp used as the basis for duration. </summary>
         public TelephonyCallDurationBasis? DurationBasis { get; }

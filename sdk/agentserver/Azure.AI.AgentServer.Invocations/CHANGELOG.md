@@ -1,5 +1,21 @@
 # Release History
 
+## 1.0.0-beta.9 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+- Voice `agentserver.connection` spans are no longer sent to the Agent365 exporter. `Microsoft.OpenTelemetry` 1.0.4 exports only GenAI spans (spans with a supported `gen_ai.operation.name`) to Agent365. Per-turn voice spans (`invoke_agent`) are still exported to Agent365, and Azure Monitor and OTLP exports are unchanged. This matches the Python `azure-ai-agentserver-invocations` package.
+
+### Bugs Fixed
+
+- Malformed original-subject metadata now returns a platform `400` response even when the host does not install Core middleware.
+
+### Other Changes
+
+- Updated the `Microsoft.OpenTelemetry` dependency from `1.0.0-beta.1` to `1.0.4`. This fixes the `MissingMethodException` that hosted agents hit at startup when Agent365 export is enabled.
+
 ## 1.0.0-beta.8 (2026-10-28)
 
 ### Features Added
@@ -13,7 +29,6 @@
 
 ### Other Changes
 
-- Reference the published `Azure.AI.AgentServer.Core` 1.0.0-beta.30 package instead of the current Core project, so this release does not require publishing Core 1.0.0-beta.31.
 - Updated resilient task samples to call `SetResilientTasksEnabled()` explicitly; task
   registration alone no longer activates storage or recovery.
 - Updated the resilient research sample to use constructor-injected task handlers and

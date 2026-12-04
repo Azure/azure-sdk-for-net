@@ -97,11 +97,11 @@ namespace Azure.AI.Projects.Agents
             writer.WritePropertyName("status"u8);
             writer.WriteStringValue(Status.ToString());
             writer.WritePropertyName("created_at"u8);
-            writer.WriteNumberValue(CreatedOn, "U");
-            if (Optional.IsDefined(CompletedOn))
+            writer.WriteNumberValue(CreatedAt, "U");
+            if (Optional.IsDefined(CompletedAt))
             {
                 writer.WritePropertyName("completed_at"u8);
-                writer.WriteNumberValue(CompletedOn.Value, "U");
+                writer.WriteNumberValue(CompletedAt.Value, "U");
             }
             if (Optional.IsCollectionDefined(Metadata))
             {
@@ -174,8 +174,8 @@ namespace Azure.AI.Projects.Agents
             string id = default;
             string @object = default;
             VoiceConversationStatus status = default;
-            DateTimeOffset createdOn = default;
-            DateTimeOffset? completedOn = default;
+            DateTimeOffset createdAt = default;
+            DateTimeOffset? completedAt = default;
             IDictionary<string, string> metadata = default;
             RealtimeResponseUsage usage = default;
             FoundryOpenAIError lastError = default;
@@ -199,7 +199,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("created_at"u8))
                 {
-                    createdOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    createdAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("completed_at"u8))
@@ -208,7 +208,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    completedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    completedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))
@@ -259,8 +259,8 @@ namespace Azure.AI.Projects.Agents
                 id,
                 @object,
                 status,
-                createdOn,
-                completedOn,
+                createdAt,
+                completedAt,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 usage,
                 lastError,

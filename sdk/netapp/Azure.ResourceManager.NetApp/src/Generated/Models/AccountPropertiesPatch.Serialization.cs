@@ -13,7 +13,6 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> NetApp account patch properties. </summary>
     internal partial class AccountPropertiesPatch : IJsonModel<AccountPropertiesPatch>
     {
         /// <param name="data"> The data to parse. </param>
@@ -101,6 +100,11 @@ namespace Azure.ResourceManager.NetApp.Models
                     writer.WriteNull("nfsV4IDDomain"u8);
                 }
             }
+            if (Optional.IsDefined(EntraIdConfig))
+            {
+                writer.WritePropertyName("entraIdConfig"u8);
+                WriteEntraIdConfig(writer, options);
+            }
             if (Optional.IsDefined(LdapConfiguration))
             {
                 writer.WritePropertyName("ldapConfiguration"u8);
@@ -152,6 +156,7 @@ namespace Azure.ResourceManager.NetApp.Models
             NetAppAccountEncryption encryption = default;
             bool nfsV4IdDomainIsDefined = false;
             string nfsV4IdDomain = default;
+            object entraIdConfig = default;
             LdapConfigurationPatch ldapConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -190,6 +195,11 @@ namespace Azure.ResourceManager.NetApp.Models
                     nfsV4IdDomain = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("entraIdConfig"u8))
+                {
+                    ReadEntraIdConfig(prop, ref entraIdConfig, options);
+                    continue;
+                }
                 if (prop.NameEquals("ldapConfiguration"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -204,7 +214,13 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AccountPropertiesPatch(activeDirectories ?? new ChangeTrackingList<NetAppAccountActiveDirectory>(), encryption, nfsV4IdDomain, ldapConfiguration, additionalBinaryDataProperties)
+            return new AccountPropertiesPatch(
+                activeDirectories ?? new ChangeTrackingList<NetAppAccountActiveDirectory>(),
+                encryption,
+                nfsV4IdDomain,
+                entraIdConfig,
+                ldapConfiguration,
+                additionalBinaryDataProperties)
             {
                 _nfsV4IdDomainIsDefined = nfsV4IdDomainIsDefined
             };
