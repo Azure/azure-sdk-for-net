@@ -1,6 +1,6 @@
 # Release History
 
-## 1.1.0-beta.1 (Unreleased)
+## 1.1.0-beta.1 (2026-12-04)
 
 ### Features Added
 
@@ -9,10 +9,6 @@
 - Added enclave address-space requests with CIDR prefix lengths or custom CIDR ranges, computed address spaces with ownership information, and top-level network and subnet configuration properties.
 - Added subnet purposes for general, AKS workload, and AKS API server subnets, and community subnet-join policy enforcement modes.
 - Added inbound/outbound rule direction (`VirtualEnclaveCommunityEndpointRuleDirection` and `VirtualEnclaveCommunityEndpointDestinationRule.Direction`), connection states `EnclaveConnectionState.Reconciling` and `EnclaveConnectionState.Degraded`, governed service identifier `VirtualEnclaveGovernedServiceIdentifier.AzureLocal`, and diagnostic destination `VirtualEnclaveDiagnosticDestination.Unspecified`.
-
-### Breaking Changes
-
-### Bugs Fixed
 
 ### Other Changes
 
