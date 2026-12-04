@@ -145,7 +145,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallJobTerminalReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallJobTerminalReason?(string value) => value == null ? null : new TelephonyCallJobTerminalReason(value);
+        public static implicit operator TelephonyCallJobTerminalReason?(string value) => value == null ? (TelephonyCallJobTerminalReason?)null : new TelephonyCallJobTerminalReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

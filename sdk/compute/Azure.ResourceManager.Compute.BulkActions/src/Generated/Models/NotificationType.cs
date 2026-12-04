@@ -11,7 +11,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
-    /// <summary> The delivery method for scheduled action notifications. </summary>
+    /// <summary> The delivery method for recurring bulk action notifications. </summary>
     public readonly partial struct NotificationType : IEquatable<NotificationType>
     {
         private readonly string _value;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Converts a string to a <see cref="NotificationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator NotificationType?(string value) => value == null ? null : new NotificationType(value);
+        public static implicit operator NotificationType?(string value) => value == null ? (NotificationType?)null : new NotificationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

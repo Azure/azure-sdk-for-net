@@ -49,7 +49,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <returns> Returns a <see cref="LocationBasedBulkCreateCustomResource"/> object. </returns>
         public virtual LocationBasedBulkCreateCustomResource GetLocationBasedBulkCreateCustomResource(ResourceIdentifier id)
         {
-            LocationBasedBulkCreateCustomResource.ValidateResourceId(id);
             return new LocationBasedBulkCreateCustomResource(Client, id);
         }
 
@@ -58,7 +57,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <returns> Returns a <see cref="LocationBasedBulkCreateResource"/> object. </returns>
         public virtual LocationBasedBulkCreateResource GetLocationBasedBulkCreateResource(ResourceIdentifier id)
         {
-            LocationBasedBulkCreateResource.ValidateResourceId(id);
             return new LocationBasedBulkCreateResource(Client, id);
         }
 
@@ -67,7 +65,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <returns> Returns a <see cref="ScheduledActionResource"/> object. </returns>
         public virtual ScheduledActionResource GetScheduledActionResource(ResourceIdentifier id)
         {
-            ScheduledActionResource.ValidateResourceId(id);
             return new ScheduledActionResource(Client, id);
         }
 
@@ -76,12 +73,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
         /// <returns> Returns a <see cref="ScheduledActionOccurrenceResource"/> object. </returns>
         public virtual ScheduledActionOccurrenceResource GetScheduledActionOccurrenceResource(ResourceIdentifier id)
         {
-            ScheduledActionOccurrenceResource.ValidateResourceId(id);
             return new ScheduledActionOccurrenceResource(Client, id);
         }
 
         /// <summary>
-        /// Lists scheduled actions associated with the specified VM.
+        /// Lists recurring bulk actions associated with the specified VM.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -109,11 +105,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionExtensionGetByVmsAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetByVms");
+            return new ScheduledActionResourcesAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetByVms");
         }
 
         /// <summary>
-        /// Lists scheduled actions associated with the specified VM.
+        /// Lists recurring bulk actions associated with the specified VM.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -141,11 +137,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionExtensionGetByVmsCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetByVms");
+            return new ScheduledActionResourcesCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetByVms");
         }
 
         /// <summary>
-        /// Lists scheduled action occurrences associated with the specified VM.
+        /// Lists recurring bulk action occurrences associated with the specified VM.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -173,11 +169,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrenceExtensionGetOccurrenceByVmsAsyncCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetOccurrenceByVms");
+            return new OccurrenceExtensionAsyncCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetOccurrenceByVms");
         }
 
         /// <summary>
-        /// Lists scheduled action occurrences associated with the specified VM.
+        /// Lists recurring bulk action occurrences associated with the specified VM.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -205,7 +201,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrenceExtensionGetOccurrenceByVmsCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetOccurrenceByVms");
+            return new OccurrenceExtensionCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetOccurrenceByVms");
         }
     }
 }

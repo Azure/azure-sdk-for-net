@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementAuthorizationServerData, ApiManagementAuthorizationServerResource>(new AuthorizationServerGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementAuthorizationServerData, ApiManagementAuthorizationServerResource>(new ApiManagementAuthorizationServerDataAsyncCollectionResultOfT(
                 _authorizationServerRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementAuthorizationServerData, ApiManagementAuthorizationServerResource>(new AuthorizationServerGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementAuthorizationServerData, ApiManagementAuthorizationServerResource>(new ApiManagementAuthorizationServerDataCollectionResultOfT(
                 _authorizationServerRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -353,7 +353,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AuthorizationServerContracts_Get. </description>
+        /// <description> AuthorizationServerContracts_GetEntityTag. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -377,22 +377,14 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _authorizationServerRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, authsid, context);
+                HttpMessage message = _authorizationServerRestClient.CreateGetEntityTagRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, authsid, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
-                Response result = message.Response;
-                Response<ApiManagementAuthorizationServerData> response = default;
-                switch (result.Status)
+                Response response = message.Response;
+                if ((response.Status < 200 || response.Status >= 300) && response.Status != 404)
                 {
-                    case 200:
-                        response = Response.FromValue(ApiManagementAuthorizationServerData.FromResponse(result), result);
-                        break;
-                    case 404:
-                        response = Response.FromValue((ApiManagementAuthorizationServerData)null, result);
-                        break;
-                    default:
-                        throw new RequestFailedException(result);
+                    throw new RequestFailedException(response);
                 }
-                return Response.FromValue(response.Value != null, response.GetRawResponse());
+                return Response.FromValue(response.Status != 404, response);
             }
             catch (Exception e)
             {
@@ -410,7 +402,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AuthorizationServerContracts_Get. </description>
+        /// <description> AuthorizationServerContracts_GetEntityTag. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -434,22 +426,14 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _authorizationServerRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, authsid, context);
+                HttpMessage message = _authorizationServerRestClient.CreateGetEntityTagRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, authsid, context);
                 Pipeline.Send(message, context.CancellationToken);
-                Response result = message.Response;
-                Response<ApiManagementAuthorizationServerData> response = default;
-                switch (result.Status)
+                Response response = message.Response;
+                if ((response.Status < 200 || response.Status >= 300) && response.Status != 404)
                 {
-                    case 200:
-                        response = Response.FromValue(ApiManagementAuthorizationServerData.FromResponse(result), result);
-                        break;
-                    case 404:
-                        response = Response.FromValue((ApiManagementAuthorizationServerData)null, result);
-                        break;
-                    default:
-                        throw new RequestFailedException(result);
+                    throw new RequestFailedException(response);
                 }
-                return Response.FromValue(response.Value != null, response.GetRawResponse());
+                return Response.FromValue(response.Status != 404, response);
             }
             catch (Exception e)
             {

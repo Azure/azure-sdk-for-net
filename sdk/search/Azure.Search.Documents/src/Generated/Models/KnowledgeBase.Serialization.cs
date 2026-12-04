@@ -108,6 +108,16 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteObjectValue(item, options);
             }
             writer.WriteEndArray();
+            if (Optional.IsCollectionDefined(Tools))
+            {
+                writer.WritePropertyName("tools"u8);
+                writer.WriteStartArray();
+                foreach (KnowledgeBaseTool item in Tools)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
             if (Optional.IsCollectionDefined(Models))
             {
                 writer.WritePropertyName("models"u8);
@@ -133,10 +143,17 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WritePropertyName("@odata.etag"u8);
                 writer.WriteStringValue(ETag.Value.ToString());
             }
-            if (Optional.IsDefined(EncryptionKey))
+            if (Optional.IsDefined(EncryptionKey, _encryptionKeyIsDefined))
             {
-                writer.WritePropertyName("encryptionKey"u8);
-                writer.WriteObjectValue(EncryptionKey, options);
+                if (EncryptionKey != null)
+                {
+                    writer.WritePropertyName("encryptionKey"u8);
+                    writer.WriteObjectValue(EncryptionKey, options);
+                }
+                else
+                {
+                    writer.WriteNull("encryptionKey"u8);
+                }
             }
             if (Optional.IsDefined(Description))
             {
@@ -223,10 +240,12 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             string name = default;
             IList<KnowledgeSourceReference> knowledgeSources = default;
+            IList<KnowledgeBaseTool> tools = default;
             IList<KnowledgeBaseModel> models = default;
             KnowledgeRetrievalReasoningEffort retrievalReasoningEffort = default;
             KnowledgeRetrievalOutputMode? outputMode = default;
             ETag? eTag = default;
+            bool encryptionKeyIsDefined = false;
             SearchResourceEncryptionKey encryptionKey = default;
             string description = default;
             IDictionary<string, string> tags = default;
@@ -250,6 +269,20 @@ namespace Azure.Search.Documents.Indexes.Models
                         array.Add(KnowledgeSourceReference.DeserializeKnowledgeSourceReference(item, options));
                     }
                     knowledgeSources = array;
+                    continue;
+                }
+                if (prop.NameEquals("tools"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<KnowledgeBaseTool> array = new List<KnowledgeBaseTool>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(KnowledgeBaseTool.DeserializeKnowledgeBaseTool(item, options));
+                    }
+                    tools = array;
                     continue;
                 }
                 if (prop.NameEquals("models"u8))
@@ -295,6 +328,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("encryptionKey"u8))
                 {
+                    encryptionKeyIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         encryptionKey = null;
@@ -365,6 +399,7 @@ namespace Azure.Search.Documents.Indexes.Models
             return new KnowledgeBase(
                 name,
                 knowledgeSources ?? new ChangeTrackingList<KnowledgeSourceReference>(),
+                tools ?? new ChangeTrackingList<KnowledgeBaseTool>(),
                 models ?? new ChangeTrackingList<KnowledgeBaseModel>(),
                 retrievalReasoningEffort,
                 outputMode,
@@ -376,7 +411,10 @@ namespace Azure.Search.Documents.Indexes.Models
                 answerInstructions,
                 corsOptions,
                 retrieveDefaults,
-                additionalBinaryDataProperties);
+                additionalBinaryDataProperties)
+            {
+                _encryptionKeyIsDefined = encryptionKeyIsDefined
+            };
         }
     }
 }

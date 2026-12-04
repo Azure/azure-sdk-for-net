@@ -11,7 +11,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
-    /// <summary> The operation performed by the scheduled action. </summary>
+    /// <summary> The operation performed by the recurring bulk action. </summary>
     public readonly partial struct ScheduledActionType : IEquatable<ScheduledActionType>
     {
         private readonly string _value;
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Converts a string to a <see cref="ScheduledActionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ScheduledActionType?(string value) => value == null ? null : new ScheduledActionType(value);
+        public static implicit operator ScheduledActionType?(string value) => value == null ? (ScheduledActionType?)null : new ScheduledActionType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

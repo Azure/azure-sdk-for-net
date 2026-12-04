@@ -16,6 +16,7 @@ using Azure.Core.Pipeline;
 using Azure.Generator.MgmtTypeSpec.MultiService.Tests.Models;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
 {
@@ -312,7 +313,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <returns> A collection of <see cref="FooProperties"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<FooProperties> GetPropertiesAsync(CheckAvailabilityRequest content, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<FooProperties> GetPropertiesAsync(CheckAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -325,7 +326,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
-                CheckAvailabilityRequest.ToRequestContent(content),
+                CheckAvailabilityContent.ToRequestContent(content),
                 context,
                 "FooResource.GetProperties");
         }
@@ -355,7 +356,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <returns> A collection of <see cref="FooProperties"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<FooProperties> GetProperties(CheckAvailabilityRequest content, CancellationToken cancellationToken = default)
+        public virtual Pageable<FooProperties> GetProperties(CheckAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -368,7 +369,7 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
-                CheckAvailabilityRequest.ToRequestContent(content),
+                CheckAvailabilityContent.ToRequestContent(content),
                 context,
                 "FooResource.GetProperties");
         }
@@ -396,19 +397,19 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="FooProperties"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<FooProperties> GetPropertiesAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<FooProperties> ListPropertiesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new FooResourceGetPropertiesAsync0CollectionResultOfT(
+            return new FooResourceListPropertiesAsyncCollectionResultOfT(
                 _foosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "FooResource.GetProperties");
+                "FooResource.ListProperties");
         }
 
         /// <summary>
@@ -434,19 +435,19 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="FooProperties"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<FooProperties> GetProperties(CancellationToken cancellationToken = default)
+        public virtual Pageable<FooProperties> ListProperties(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new FooResourceGetProperties0CollectionResultOfT(
+            return new FooResourceListPropertiesCollectionResultOfT(
                 _foosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "FooResource.GetProperties");
+                "FooResource.ListProperties");
         }
 
         /// <summary>
@@ -667,10 +668,9 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
             {
                 if (await CanUseTagResourceAsync(cancellationToken).ConfigureAwait(false))
                 {
-                    await GetTagResource().DeleteAsync(WaitUntil.Completed, cancellationToken).ConfigureAwait(false);
-                    Response<TagResource> originalTags = await GetTagResource().GetAsync(cancellationToken).ConfigureAwait(false);
-                    originalTags.Value.Data.TagValues.ReplaceWith(tags);
-                    await GetTagResource().CreateOrUpdateAsync(WaitUntil.Completed, originalTags.Value.Data, cancellationToken).ConfigureAwait(false);
+                    TagResourceData tagData = new TagResourceData(new Tag());
+                    tagData.TagValues.ReplaceWith(tags);
+                    await GetTagResource().CreateOrUpdateAsync(WaitUntil.Completed, tagData, cancellationToken).ConfigureAwait(false);
                     RequestContext context = new RequestContext
                     {
                         CancellationToken = cancellationToken
@@ -709,10 +709,9 @@ namespace Azure.Generator.MgmtTypeSpec.MultiService.Tests
             {
                 if (CanUseTagResource(cancellationToken))
                 {
-                    GetTagResource().Delete(WaitUntil.Completed, cancellationToken);
-                    Response<TagResource> originalTags = GetTagResource().Get(cancellationToken);
-                    originalTags.Value.Data.TagValues.ReplaceWith(tags);
-                    GetTagResource().CreateOrUpdate(WaitUntil.Completed, originalTags.Value.Data, cancellationToken);
+                    TagResourceData tagData = new TagResourceData(new Tag());
+                    tagData.TagValues.ReplaceWith(tags);
+                    GetTagResource().CreateOrUpdate(WaitUntil.Completed, tagData, cancellationToken);
                     RequestContext context = new RequestContext
                     {
                         CancellationToken = cancellationToken

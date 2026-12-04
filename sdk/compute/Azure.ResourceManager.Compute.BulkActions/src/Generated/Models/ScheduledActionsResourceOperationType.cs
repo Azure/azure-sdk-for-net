@@ -11,7 +11,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
-    /// <summary> The operation to retry when a scheduled action fails. </summary>
+    /// <summary> The operation to retry when a recurring bulk action fails. </summary>
     public readonly partial struct ScheduledActionsResourceOperationType : IEquatable<ScheduledActionsResourceOperationType>
     {
         private readonly string _value;
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Converts a string to a <see cref="ScheduledActionsResourceOperationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ScheduledActionsResourceOperationType?(string value) => value == null ? null : new ScheduledActionsResourceOperationType(value);
+        public static implicit operator ScheduledActionsResourceOperationType?(string value) => value == null ? (ScheduledActionsResourceOperationType?)null : new ScheduledActionsResourceOperationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

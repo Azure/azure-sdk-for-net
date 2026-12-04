@@ -1,9 +1,86 @@
 # Release History
 
-## 1.0.0-beta.30 (Unreleased)
+## 1.0.0 (2026-11-24)
 
 ### Features Added
 
+- Added experimental (`AAAS005`) [original-subject attribution](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Core/ORIGINAL_SUBJECT.md) snapshots and an explicit per-call model header helper.
+- Added memory-snapshot activation for resilient tasks. When
+  `FOUNDRY_MEMORY_SNAPSHOT_ENABLED=true`, enabled task definitions remain registered
+  during capture without constructing task storage or recovery workers. Restore
+  prepares the session-bound runtime before the application callback, then starts
+  automatic recovery after the callback completes.
+
+### Breaking Changes
+
+- `FoundryStateStore` and the `FoundryStorage*Exception` types are now experimental
+  (`AAAS004`), and `AgentRestoreContext` joins the experimental snapshot lifecycle
+  contract (`AAAS002`). Existing code that uses these types fails to compile until the
+  corresponding diagnostic is suppressed (for example, `#pragma warning disable AAAS004`
+  or `<NoWarn>$(NoWarn);AAAS004</NoWarn>`).
+- `ListRequestOrder` is now an extensible string-backed struct instead of an `enum`, so
+  callers can pass sort orders added by the service later. `FoundryStateStore.ListKeysAsync`
+  now takes `ListRequestOrder? order`, and `null` (the default) still sorts descending.
+  Its built-in values are named `Ascending` and `Descending`. Code using the previous
+  `Asc`/`Desc` member names, `switch` case labels, constants, or `Enum` APIs must be updated.
+  The local fallback supports only the built-in sort orders and throws
+  `NotSupportedException` for custom values.
+
+### Bugs Fixed
+
+- Fixed hosted startup failing with `MissingMethodException` when Agent365 trace export
+  was enabled and a stable `Microsoft.OpenTelemetry` distro was resolved.
+- Ensured snapshot rollback and host disposal join owned workers before releasing
+  stores, bound cleanup waits to the host shutdown timeout, and retained failed
+  cleanup for safe retry without blocking disposal of unrelated services.
+- Paused automatic recovery and external task admission before restored
+  configuration is published, while preserving protocol scope for nested task
+  calls made by already-running workers.
+- Resolved implicit file-replay storage roots after restoration and compared
+  effective task-provider bindings so equivalent hosted endpoints and irrelevant
+  local endpoint changes do not reject a restore.
+
+### Other Changes
+
+- Updated the `Microsoft.OpenTelemetry` dependency from `1.0.0-beta.1` to `1.0.4`.
+
+## 1.0.0-beta.31 (2026-11-04)
+
+### Features Added
+
+- Added the `microsoft.foundry = "True"` string attribute to all collected spans and log records. The default telemetry processors override conflicting marker values without changing `gen_ai.provider.name`.
+- Added protocol-scoped task access for composed hosts and per-task activation
+  checks, stamping the owning protocol on new task records so a disabled
+  protocol cannot start or recover its tasks merely because another protocol
+  enabled the shared runtime. Legacy unmarked application tasks require the
+  explicit Core switch for recovery; existing Invocations chains continue under
+  that opt-in. The new public protocol-scoping helpers and per-task activation
+  option are experimental (`AAAS003`).
+
+### Bugs Fixed
+
+- Prevented a stale steering nudge from canceling a promoted turn after its pending-input queue has drained. Pending-input publication now follows the same turn as the cancellation signal.
+
+## 1.0.0-beta.30 (2026-10-15)
+
+### Features Added
+
+- Added the private `POST /_agent/before-snapshot` and `POST /_agent/after-restore`
+  lifecycle endpoints for memory snapshot capture and restoration, with
+  `POST /_before_snapshot` and `POST /_after_restore` as aliases. Applications can register
+  an `IAgentSnapshotLifecycle` singleton to release and rebuild process state; Core applies
+  session environment overrides first and provides serialized, idempotent retry handling.
+  Consumers acknowledge this experimental contract with the `AAAS002` diagnostic.
+- Added `FoundryEnvironment.SessionInstanceId`, sourced from `FOUNDRY_AGENT_SESSION_GUID`, and
+  validation of the hosted platform's 32-character lowercase hexadecimal session-incarnation ID.
+- Added `TaskDefinition<TInput, TOutput>.GetStatusAsync()` for task-ID migration and compatibility
+  probes without activating or reclaiming the task.
+- Added the hidden `TaskDefinition<TInput, TOutput>.TryStartExistingAsync()` compatibility
+  primitive, which starts a multi-turn task only if its record still exists and never enters the
+  create path.
+- Added host-scoped resilient-task opt-in through `SetResilientTasksEnabled()` and
+  `ResilientTaskOptions.Enabled`. Task registration alone no longer initializes task storage or
+  recovery; enabled hosts run startup recovery and the periodic recovery loop.
 - Added constructor-injected resilient task handlers through
   `IResilientTaskHandler<TInput, TOutput>` registration overloads. The task engine creates
   and asynchronously disposes a fresh dependency-injection scope for every execution
@@ -20,9 +97,11 @@
 - Added `ResilientTaskSettings : ClientSettings` and configuration-bound
   `IHostApplicationBuilder.AddResilientTasks(sectionName)` overloads. Hosted task storage
   now accepts its credential and project endpoint from one settings object.
-
 ### Breaking Changes
 
+- Resilient tasks now default to disabled. Applications that start Core tasks directly must call
+  `SetResilientTasksEnabled()` before host startup. Starting a registered task while disabled
+  throws `ResilientTaskException` with `ResilientTaskErrorCode.NotEnabled`.
 - `UseInMemoryReplay()` now defaults to a bounded 10-minute retention window instead of
   retaining closed streams indefinitely.
 - State-store optimistic-concurrency values now use the standard `Azure.ETag` type.
@@ -33,6 +112,12 @@
 
 ### Bugs Fixed
 
+- Recovered handlers and queued turns drained by their recovered chain can invoke other registered
+  task definitions while the cold-start scan is still running. External callers remain gated until
+  startup recovery completes.
+- Graceful shutdown now closes task-start admission and signals the shutdown cause before waiting
+  for the periodic recovery scan to stop, preventing recovered handlers from starting nested work
+  after shutdown begins.
 - Multi-turn suspension now coordinates the empty-queue decision and execution
   retirement with steering admission. Inputs waiting at that boundary are drained
   or resumed with their own identity instead of being accepted and then erased.

@@ -13,9 +13,6 @@ namespace Azure.ResourceManager.NetApp.Models
     /// <summary> Entra ID Patch configuration for the account. </summary>
     public partial class EntraIdConfigPatch
     {
-        /// <summary> Keeps track of any properties unknown to the library. </summary>
-        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
         /// <summary> Initializes a new instance of <see cref="EntraIdConfigPatch"/>. </summary>
         /// <param name="applicationId"> ApplicationId of the app created by customer to provide authentication and required API permissions for Microsoft Graph endpoint. </param>
         /// <param name="domain"> Domain of the Active directory synced to Entra ID for hybrid identities. </param>

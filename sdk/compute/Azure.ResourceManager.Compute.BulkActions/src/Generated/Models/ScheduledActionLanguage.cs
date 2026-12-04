@@ -11,7 +11,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
-    /// <summary> The language used for scheduled action notifications. </summary>
+    /// <summary> The language used for recurring bulk action notifications. </summary>
     public readonly partial struct ScheduledActionLanguage : IEquatable<ScheduledActionLanguage>
     {
         private readonly string _value;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Converts a string to a <see cref="ScheduledActionLanguage"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ScheduledActionLanguage?(string value) => value == null ? null : new ScheduledActionLanguage(value);
+        public static implicit operator ScheduledActionLanguage?(string value) => value == null ? (ScheduledActionLanguage?)null : new ScheduledActionLanguage(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -11,7 +11,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
-    /// <summary> The provisioning state of a scheduled-action resource within an occurrence. </summary>
+    /// <summary> The provisioning state of a recurring bulk action resource within an occurrence. </summary>
     public readonly partial struct OccurrenceResourceProvisioningState : IEquatable<OccurrenceResourceProvisioningState>
     {
         private readonly string _value;
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Converts a string to a <see cref="OccurrenceResourceProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OccurrenceResourceProvisioningState?(string value) => value == null ? null : new OccurrenceResourceProvisioningState(value);
+        public static implicit operator OccurrenceResourceProvisioningState?(string value) => value == null ? (OccurrenceResourceProvisioningState?)null : new OccurrenceResourceProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
