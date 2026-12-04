@@ -1,14 +1,10 @@
 # Release History
 
-## 1.20.0-beta.1 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
-
-### Bugs Fixed
+## 1.19.1 (2026-12-05)
 
 ### Other Changes
+
+- Clarified that VM Agent platform updates are managed by the platform, cannot be modified through the API, and are planned for deprecation.
 
 ## 1.19.0 (2026-10-30)
 
