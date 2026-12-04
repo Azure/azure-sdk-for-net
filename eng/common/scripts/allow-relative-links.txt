@@ -11,3 +11,5 @@ AGENTS.md
 eng/**
 # Allow relative links for the top-level eval suite (evals is a cross-cutting asset at repo root).
 evals/**
+# Allow relative links in tsp-client documentation.
+tools/tsp-client/**
