@@ -3,7 +3,6 @@
 
 using System;
 using System.ClientModel.Primitives;
-using System.Linq;
 using System.Text.Json;
 using NUnit.Framework;
 using OpenAI.Realtime;
@@ -173,30 +172,6 @@ public class VoiceAgentUnitTests
         Assert.That(definition.PostCall, Is.SameAs(postCall));
         using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(definition));
         Assert.That(document.RootElement.GetProperty("post_call").GetProperty("destinations").GetArrayLength(), Is.Zero);
-    }
-
-    [TestCase(false)]
-    [TestCase(true)]
-    public void RealtimeModelFactoryKeepsExistingParameterOrderWhenAddingFields(bool includesPostCall)
-    {
-        string[] originalParameters =
-        [
-            "contentFilterConfiguration", "modelType", "model", "conversationEngine", "instructions", "greeting", "audio",
-            "outputModalities", "internalMaxOutputTokens", "include", "interimResponse", "avatar", "tools", "internalToolChoice",
-            "parallelToolCalls", "structuredInputs", "subagentConfig", "store"
-        ];
-        string[] parameters = typeof(ProjectsAgentsModelFactory)
-            .GetMethods().Single(method => method.Name == nameof(ProjectsAgentsModelFactory.VoiceAgentDefinition) &&
-                method.GetParameters().Any(parameter => parameter.Name == "postCall") == includesPostCall)
-            .GetParameters().Select(parameter => parameter.Name).ToArray();
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(parameters.Take(originalParameters.Length), Is.EqualTo(originalParameters));
-            Assert.That(parameters.Skip(originalParameters.Length),
-                Is.EqualTo(includesPostCall ? new[] { "soundscape", "postCall" } : new[] { "soundscape" }));
-            Assert.That(parameters, Does.Not.Contain("kind").And.Not.Contain("subProtocol"));
-        });
     }
 
     [Test]

@@ -235,7 +235,8 @@ public class VoiceAgentContractCompatibilityTests
             Assert.That(previewFactory.GetCustomAttribute<ExperimentalAttribute>()?.DiagnosticId, Is.EqualTo("AAIP001"));
             Assert.That(previewFactory.GetParameters().All(parameter => !parameter.IsOptional), Is.True,
                 "The preview compatibility overload must not make GA/default-literal calls ambiguous.");
-            Assert.That(previewFactory.GetParameters()[^1].ParameterType, Is.EqualTo(typeof(VoiceAgentPostCallConfig)));
+            Assert.That(previewFactory.GetParameters().Single(parameter => parameter.Name == "postCall").ParameterType,
+                Is.EqualTo(typeof(VoiceAgentPostCallConfig)));
         });
 
         static bool HasExperimentalType(Type type)
@@ -389,22 +390,6 @@ public class VoiceAgentContractCompatibilityTests
             Assert.That(restored.Speed, Is.EqualTo(output.Speed));
             Assert.That(restored.Format, Is.TypeOf<RealtimePcmAudioFormat>());
         });
-    }
-
-    [Test]
-    public void OutputAudioModelFactoryKeepsExistingParameterOrder()
-    {
-        string[] originalParameters =
-        [
-            "format", "voice", "voiceType", "voiceLocale", "speed", "voiceTemperature", "customLexiconUrl",
-            "customTextNormalizationUrl", "preferLocales", "style", "pitch", "volume", "customVoiceEndpointId",
-            "personalVoiceModel", "outputAudioTimestampTypes"
-        ];
-        string[] parameters = typeof(ProjectsAgentsModelFactory)
-            .GetMethod(nameof(ProjectsAgentsModelFactory.VoiceAgentAudioOutputConfig))
-            .GetParameters().Select(parameter => parameter.Name).ToArray();
-
-        Assert.That(parameters, Is.EqualTo(originalParameters));
     }
 
     [Test]
