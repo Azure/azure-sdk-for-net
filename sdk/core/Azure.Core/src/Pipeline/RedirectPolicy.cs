@@ -16,17 +16,20 @@ namespace Azure.Core.Pipeline
     {
         private readonly int _maxAutomaticRedirections;
         private readonly bool _allowAutoRedirects = false;
+        private readonly HttpMessageSanitizer _sanitizer;
 
         internal static RedirectPolicy Shared { get; } = new RedirectPolicy(false);
 
         /// <summary>
         /// Creates a new instance of the <see cref="RedirectPolicy"/> class.
         /// </summary>
-        /// <param name="allowAutoRedirect">Determinds whether redirects will be handled by this policy. Rather than passing false, consider using the static <see cref="Shared"/> instance instead which defaults to false.</param>
-        internal RedirectPolicy(bool allowAutoRedirect)
+        /// <param name="allowAutoRedirect">Determines whether redirects will be handled by this policy.</param>
+        /// <param name="sanitizer">The sanitizer to use when logging redirect URLs.</param>
+        internal RedirectPolicy(bool allowAutoRedirect, HttpMessageSanitizer? sanitizer = null)
         {
             _allowAutoRedirects = allowAutoRedirect;
             _maxAutomaticRedirections = 50;
+            _sanitizer = sanitizer ?? HttpMessageSanitizer.Default;
         }
 
         /// <summary>
@@ -52,6 +55,7 @@ namespace Azure.Core.Pipeline
 
             uint redirectCount = 0;
             Uri? redirectUri;
+            string? locationString;
 
             Request request = message.Request;
             Response response = message.Response;
@@ -61,7 +65,7 @@ namespace Azure.Core.Pipeline
                 return;
             }
 
-            while ((redirectUri = GetUriForRedirect(request, message.Response)) != null)
+            while ((redirectUri = GetUriForRedirect(request, message.Response, _sanitizer, out locationString)) != null && locationString != null)
             {
                 redirectCount++;
 
@@ -71,7 +75,7 @@ namespace Azure.Core.Pipeline
                     // then just return the 3xx response.
                     if (AzureCoreEventSource.Singleton.IsEnabled())
                     {
-                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, request.Uri.ToString(), redirectUri.ToString());
+                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, _sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, redirectUri, locationString, _sanitizer));
                     }
 
                     break;
@@ -82,7 +86,7 @@ namespace Azure.Core.Pipeline
                 // Clear the authorization header.
                 request.Headers.Remove(HttpHeader.Names.Authorization);
 
-                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response);
+                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response, _sanitizer, locationString);
 
                 // Set up for the redirect
                 request.Uri.Reset(redirectUri);
@@ -106,8 +110,9 @@ namespace Azure.Core.Pipeline
             }
         }
 
-        private static Uri? GetUriForRedirect(Request request, Response response)
+        private static Uri? GetUriForRedirect(Request request, Response response, HttpMessageSanitizer sanitizer, out string? locationString)
         {
+            locationString = null;
             switch (response.Status)
             {
                 case 301:
@@ -122,7 +127,7 @@ namespace Azure.Core.Pipeline
                     return null;
             }
 
-            if (!response.Headers.TryGetValue("Location", out string? locationString))
+            if (!response.Headers.TryGetValue("Location", out locationString) || locationString == null)
             {
                 return null;
             }
@@ -156,13 +161,25 @@ namespace Azure.Core.Pipeline
             {
                 if (AzureCoreEventSource.Singleton.IsEnabled())
                 {
-                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, requestUri.ToString(), location.ToString());
+                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, location, locationString, sanitizer));
                 }
 
                 return null;
             }
 
             return location;
+        }
+
+        internal static string SanitizeRedirectUrl(Request request, Uri redirectUri, string location, HttpMessageSanitizer sanitizer)
+        {
+            // Sanitize before URI resolution normalizes escaped query names.
+            Uri sanitizedRequestUri = new Uri(sanitizer.SanitizeUrl(request.Uri.ToString()));
+            if (!TryParseValue(sanitizer.SanitizeUrl(location), out Uri? sanitizedLocation))
+            {
+                return HttpMessageSanitizer.Default.SanitizeUrl(redirectUri.ToString());
+            }
+            Uri sanitizedRedirectUri = sanitizedLocation.IsAbsoluteUri ? sanitizedLocation : new Uri(sanitizedRequestUri, sanitizedLocation);
+            return new UriBuilder(redirectUri) { Query = sanitizedRedirectUri.Query }.Uri.ToString();
         }
 
         private static bool RequestRequiresForceGet(int statusCode, RequestMethod requestMethod)
