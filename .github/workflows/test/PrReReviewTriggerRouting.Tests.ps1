@@ -274,12 +274,20 @@ Describe 'pr-re-review trigger routing' {
         Test-WorkflowCondition (Get-JobCondition 'agent') @{ needs = $needs } | Should -Be $Runs
     }
 
-    It 'keys workflow concurrency by event so the skipped twin run never queues behind the real run' {
+    It 'keys workflow concurrency by event so the skipped twin run never cancels the real run' {
         $group = (Get-YamlSection $LockLines 'concurrency' 0) -cmatch '^  group: '
         $group | Should -HaveCount 1
         $group | Should -Match '\$\{\{\s*github\.event_name\s*\}\}'
-        # A replay has no pull request number, so each one gets its own group instead of queuing behind the others.
+        # A replay has no pull request number, so each one gets its own group instead of cancelling the others.
         $group | Should -Match '\$\{\{\s*github\.event\.pull_request\.number\s*\|\|\s*github\.run_id\s*\}\}'
+    }
+
+    # The exporter and the publication guard both refuse a stale head, so a run for an older head can never publish.
+    It 'cancels the run for an older head when a newer push arrives' {
+        $concurrency = Get-YamlSection $LockLines 'concurrency' 0
+        $concurrency -cmatch '^  cancel-in-progress: ' | Should -BeExactly '  cancel-in-progress: true'
+        # GitHub rejects a workflow that combines queue: max with cancel-in-progress.
+        $concurrency -cmatch '^  queue: ' | Should -BeNullOrEmpty
     }
 
     It 'adds the replay instructions to the prompt only for a dispatched replay' {
