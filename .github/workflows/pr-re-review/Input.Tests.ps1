@@ -473,6 +473,29 @@ Describe 'Export-PrReReviewDependencyReport' {
             if (Test-Path -LiteralPath $path) { return [IO.File]::ReadAllText($path) }
             return $null
         }
+
+        # Runs a report on a quarter of an input and on all of it, keeping the faster of two runs of each after a warm-up, and
+        # checks the time grew linearly: linear work takes about 4 times as long on the whole input, quadratic work about 16
+        # times, whatever the machine's speed.
+        function Assert-LinearDependencyReport {
+            param([Parameter(Mandatory)][int]$Size, [Parameter(Mandatory)][scriptblock]$Build, [Parameter(Mandatory)][scriptblock]$Report)
+
+            $quarter = & $Build ([int]($Size / 4))
+            $whole = & $Build $Size
+            $null = & $Report (& $Build ([int]($Size / 16)))
+            $quarterTime = $wholeTime = [double]::MaxValue
+            foreach ($run in 1..2) {
+                $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+                $null = & $Report $quarter
+                $quarterTime = [Math]::Min($quarterTime, $stopwatch.Elapsed.TotalMilliseconds)
+                $stopwatch.Restart()
+                $output = & $Report $whole
+                $wholeTime = [Math]::Min($wholeTime, $stopwatch.Elapsed.TotalMilliseconds)
+            }
+            # The 100 ms allowance keeps timer and garbage-collection noise on short runs from failing a linear report.
+            $wholeTime | Should -BeLessThan (8 * $quarterTime + 100) -Because "the report took $([int]$quarterTime) ms on a quarter of the input"
+            return $output
+        }
     }
 
     BeforeEach {
@@ -748,27 +771,51 @@ Describe 'Export-PrReReviewDependencyReport' {
         $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 2 (was 3.0.0-alpha.20261027.4)'))
     }
 
-    It 'reads a changed line of unfinished package items within seconds' {
-        $patch = "@@ -0,0 +1 @@`n+" + ('<PackageReference ' * 10000)
-
-        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
-        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch)
-
-        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+    It 'reads a changed line of unfinished package items in linear time' {
+        Assert-LinearDependencyReport -Size 10000 -Build { param($n) "@@ -0,0 +1 @@`n+" + ('<PackageReference ' * $n) } -Report {
+            param($patch)
+            Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch)
+        }
     }
 
-    It 'reads a file of <Label> within seconds' -ForEach @(
-        @{ Label = 'package items that never close'; Head = '<PackageVersion Include="A" Version="1.0.0" ' * 60000 }
-        @{ Label = 'unclosed comments'; Head = '<!-- ' * 20000 }
-        @{ Label = 'item groups that never close'; Head = '<ItemGroup ' * 6000 }
+    It 'pairs changed pins with the pins they replaced in linear time when <Label>' -ForEach @(
+        @{ Label = 'thousands of packages are repinned'; Id = 'Pkg.N{0}'; Removed = '1.0.0'; Added = '1.0.1' }
+        @{ Label = 'one package is pinned thousands of times'; Id = 'Pkg'; Removed = '1.0.{0}'; Added = '2.0.{0}' }
     ) {
-        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $Head }
+        $build = {
+            param($n)
+            (@("@@ -1,$n +1,$n @@") +
+                (0..($n - 1) | ForEach-Object { "-    <PackageVersion Include=`"$($Id -f $_)`" Version=`"$($Removed -f $_)`" />" }) +
+                (0..($n - 1) | ForEach-Object { "+    <PackageVersion Include=`"$($Id -f $_)`" Version=`"$($Added -f $_)`" />" })) -join "`n"
+        }
 
-        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
-        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+        $report = Assert-LinearDependencyReport -Size 3000 -Build $build -Report {
+            param($patch)
+            Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch) -MaxLookups 0
+        }
 
-        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
-        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1 -Exactly
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/Directory.Packages.props` line 3000: not looked up, because the report reached its lookup limit'))
+    }
+
+    It 'reads a file of <Label> in linear time' -ForEach @(
+        @{ Label = 'package items that never close'; Size = 60000; Build = { param($n) '<PackageVersion Include="A" Version="1.0.0" ' * $n } }
+        @{ Label = 'unclosed comments'; Size = 20000; Build = { param($n) '<!-- ' * $n } }
+        @{ Label = 'item groups that never close'; Size = 6000; Build = { param($n) '<ItemGroup ' * $n } }
+        @{ Label = 'pins inside deeply nested item groups'; Size = 2000; Build = {
+            param($n)
+            ('<ItemGroup>' * $n) + ((0..($n - 1) | ForEach-Object { "<PackageVersion Include=`"Pkg.N$_`" Version=`"1.0.0`" />" }) -join '') + ('</ItemGroup>' * $n)
+        } }
+    ) {
+        $head = @{ Text = $null }
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $head.Text }
+
+        $null = Assert-LinearDependencyReport -Size $Size -Build $Build -Report {
+            param($text)
+            $head.Text = $text
+            Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+        }
+
+        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1
     }
 }
 
