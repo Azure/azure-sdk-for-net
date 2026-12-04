@@ -1,10 +1,29 @@
 # Azure Monitor health models data-plane client library for .NET
 
-The Azure Monitor health models data-plane client library lets .NET applications query health models, inspect entity health, and submit health reports. See the [public data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups?view=rest-health-models-data-plane-2026-10-01-preview) for API version `2026-10-01-preview`.
+The Azure Monitor health models data-plane client library lets .NET applications query health model status, inspect entity health and diagnoses, retrieve historical health data, and submit external health reports.
 
-The data plane is used to read health model status, entity health, and historical data. It also supports submitting external health reports. The control plane is used to create and manage health models, entities, relationships, signal definitions, and discovery rules. For control-plane operations from .NET, use the separate [`Azure.ResourceManager.CloudHealth`](https://www.nuget.org/packages/Azure.ResourceManager.CloudHealth/1.0.0) package.
+## Documentation
 
-Control-plane examples in this README use API version `2026-12-01`. Public documentation for that version is not yet available; the [published control-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/operation-groups?view=rest-health-models-2026-11-01) currently documents `2026-11-01`.
+| Resource | Description |
+| --- | --- |
+| [Control-plane REST API](https://learn.microsoft.com/rest/api/health-models/operation-groups) | Create and manage health models, entities, relationships, signal definitions, and discovery rules. |
+| [Control-plane .NET SDK](https://www.nuget.org/packages/Azure.ResourceManager.CloudHealth) | Manage health model resources with the separate `Azure.ResourceManager.CloudHealth` package. |
+| [Data-plane REST API](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups) | Query health data and submit health reports. |
+| [Health models product documentation](https://learn.microsoft.com/azure/azure-monitor/health-models/overview) | Learn about health models, concepts, and configuration. |
+
+## Available functions
+
+| Function | Description |
+| --- | --- |
+| [List data annotations](#list-data-annotations) | Retrieve annotations recorded for an entity. |
+| [Get an entity's diagnostic snapshot](#get-an-entitys-diagnostic-snapshot) | Inspect an entity's health state, impact, and contributing inputs. |
+| [Diagnose an entity and its dependencies](#diagnose-an-entity-and-its-dependencies) | Inspect the evidence explaining an entity's health. |
+| [Analyze health over lookback windows](#analyze-health-over-lookback-windows) | Calculate health-state durations and evaluate health objectives. |
+| [List health state periods](#list-health-state-periods) | Retrieve health-state periods active during a time window. |
+| [List health state transitions](#list-health-state-transitions) | Retrieve recorded changes in an entity's health state. |
+| [Submit a health report](#submit-a-health-report) | Submit a health observation for an existing entity's signal. |
+| [Check health model status](#check-health-model-status) | Check whether a health model exists and retrieve its health state. |
+| [List signal history](#list-signal-history) | Retrieve recorded signal values and health states. |
 
 ## Getting started
 
@@ -25,13 +44,9 @@ dotnet add package Azure.Identity
 
 ### Get the data-plane endpoint
 
-Before using this SDK, call the Azure Monitor health models control-plane [Health Models - Get](https://learn.microsoft.com/rest/api/health-models/health-models/get?view=rest-health-models-2026-11-01) operation with API version `2026-12-01` to retrieve your health model resource. The linked reference currently documents `2026-11-01`:
+Before using this SDK, call the Azure Monitor health models control-plane [Health Models - Get](https://learn.microsoft.com/rest/api/health-models/health-models/get) operation to retrieve your health model resource.
 
-```http
-GET https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CloudHealth/healthmodels/{healthModelName}?api-version=2026-12-01
-```
-
-Use the data-plane URL returned in the health model response as the `endpoint` when constructing `CloudHealthClient`. The `management.azure.com` URL above is the control-plane URL, not the endpoint to pass to this SDK.
+Use the data-plane URL returned in the health model response as the `endpoint` when constructing `CloudHealthClient`. The `management.azure.com` control-plane URL is not the endpoint to pass to this SDK.
 
 The SDK's `GetHealthModelClient().StatusAsync()` method is a data-plane status query; it does not discover the data-plane URL.
 
@@ -54,7 +69,7 @@ The Azure Monitor health models data plane provides health-model status, entity 
 
 ## Examples
 
-The examples below follow the operation-group and operation order in the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups?view=rest-health-models-data-plane-2026-10-01-preview). They cover every data-plane operation and use the `client` created in [Authenticate the client](#authenticate-the-client). They use asynchronous methods; synchronous counterparts are also available without the `Async` suffix. For synchronous collection queries, use `foreach` instead of `await foreach`.
+The examples below follow the operation-group and operation order in the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups). They cover every data-plane operation and use the `client` created in [Authenticate the client](#authenticate-the-client). They use asynchronous methods; synchronous counterparts are also available without the `Async` suffix. For synchronous collection queries, use `foreach` instead of `await foreach`.
 
 For entity and history queries, replace the placeholders with an entity and signal in your health model. The history examples query the last hour:
 
@@ -69,7 +84,7 @@ Collection queries return `AsyncPageable<T>`. Iterating with `await foreach` aut
 
 ### List data annotations
 
-Return the data annotations recorded for an entity, newest first. Use `DataAnnotations.GetAllAsync` (or `GetAll`) for the [Data Annotations - List](https://learn.microsoft.com/rest/api/health-models/data-plane/data-annotations/list?view=rest-health-models-data-plane-2026-10-01-preview) operation.
+Return the data annotations recorded for an entity, newest first. Use `DataAnnotations.GetAllAsync` (or `GetAll`) for the [Data Annotations - List](https://learn.microsoft.com/rest/api/health-models/data-plane/data-annotations/list) operation.
 
 ```csharp
 await foreach (DataAnnotation annotation in client.GetDataAnnotationsClient()
@@ -82,7 +97,7 @@ await foreach (DataAnnotation annotation in client.GetDataAnnotationsClient()
 
 ### Get an entity's diagnostic snapshot
 
-Return the current diagnostic snapshot for an entity. Use `HealthEntity.GetAsync` (or `Get`) for the [Entity - Get](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/get?view=rest-health-models-data-plane-2026-10-01-preview) operation to retrieve the entity's health state, impact, and contributing inputs. Omit `timestamp` for the latest snapshot, or supply it to retrieve the entity at a point in time.
+Return the current diagnostic snapshot for an entity. Use `HealthEntity.GetAsync` (or `Get`) for the [Entity - Get](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/get) operation to retrieve the entity's health state, impact, and contributing inputs. Omit `timestamp` for the latest snapshot, or supply it to retrieve the entity at a point in time.
 
 ```csharp
 var snapshotResponse = await client.GetHealthEntityClient().GetAsync(entityName);
@@ -96,7 +111,7 @@ Console.WriteLine($"Dependency inputs: {snapshot.DependencyInputs.Count}");
 
 ### Diagnose an entity and its dependencies
 
-Return one bounded diagnosis for an entity, paged through `nextLink`. Use `HealthEntity.GetDiagnosisAsync` (or `GetDiagnosis`) for the [Entity - List Diagnosis](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/list-diagnosis?view=rest-health-models-data-plane-2026-10-01-preview) operation to inspect the evidence explaining an entity's health. `maxDepth` bounds dependency traversal across the entire diagnosis, not each page, and accepts values from 0 through 10.
+Return one bounded diagnosis for an entity, paged through `nextLink`. Use `HealthEntity.GetDiagnosisAsync` (or `GetDiagnosis`) for the [Entity - List Diagnosis](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/list-diagnosis) operation to inspect the evidence explaining an entity's health. `maxDepth` bounds dependency traversal across the entire diagnosis, not each page, and accepts values from 0 through 10.
 
 ```csharp
 await foreach (EntityDiagnosisFragment fragment in client.GetHealthEntityClient()
@@ -109,7 +124,7 @@ await foreach (EntityDiagnosisFragment fragment in client.GetHealthEntityClient(
 
 ### Analyze health over lookback windows
 
-Calculate health-state durations and evaluate the entity's configured Health Objective over one or more lookback windows. Use `EntityHealthAnalysis.GetHealthAnalysisAsync` (or `GetHealthAnalysis`) for the [Entity Health Analysis - Get Health Analysis](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-health-analysis/get-health-analysis?view=rest-health-models-data-plane-2026-10-01-preview) operation. Lookbacks must be unique, positive fixed ISO 8601 durations whose windows start within the last 30 days. This example requests one-hour and one-day windows ending at `endsOn`.
+Calculate health-state durations and evaluate the entity's configured Health Objective over one or more lookback windows. Use `EntityHealthAnalysis.GetHealthAnalysisAsync` (or `GetHealthAnalysis`) for the [Entity Health Analysis - Get Health Analysis](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-health-analysis/get-health-analysis) operation. Lookbacks must be unique, positive fixed ISO 8601 durations whose windows start within the last 30 days. This example requests one-hour and one-day windows ending at `endsOn`.
 
 ```csharp
 var analysisResponse = await client.GetEntityHealthAnalysisClient().GetHealthAnalysisAsync(
@@ -137,7 +152,7 @@ foreach (EntityHealthAnalysisResult window in analysisResponse.Value.Value)
 
 ### List health state periods
 
-Return the health-state periods active during the requested window for an entity. Use `EntityHealthStateHistory.GetAllAsync` (or `GetAll`) for the [Entity Health State History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-health-state-history/list?view=rest-health-models-data-plane-2026-10-01-preview) operation.
+Return the health-state periods active during the requested window for an entity. Use `EntityHealthStateHistory.GetAllAsync` (or `GetAll`) for the [Entity Health State History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-health-state-history/list) operation.
 
 ```csharp
 await foreach (EntityHealthStatePeriod period in client.GetEntityHealthStateHistoryClient()
@@ -149,7 +164,7 @@ await foreach (EntityHealthStatePeriod period in client.GetEntityHealthStateHist
 
 ### List health state transitions
 
-Return the health-state transitions recorded for an entity, newest first. Use `EntityTransitionHistory.GetAllAsync` (or `GetAll`) for the [Entity Transition History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-transition-history/list?view=rest-health-models-data-plane-2026-10-01-preview) operation to query a time range.
+Return the health-state transitions recorded for an entity, newest first. Use `EntityTransitionHistory.GetAllAsync` (or `GetAll`) for the [Entity Transition History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-transition-history/list) operation to query a time range.
 
 ```csharp
 await foreach (HealthStateTransition transition in client.GetEntityTransitionHistoryClient()
@@ -163,7 +178,7 @@ await foreach (HealthStateTransition transition in client.GetEntityTransitionHis
 
 ### Submit a health report
 
-Durably accept a health report for asynchronous processing. Use `HealthReportIngestion.IngestHealthReportAsync` (or `IngestHealthReport`) for the [Health Report Ingestion - Ingest Health Report](https://learn.microsoft.com/rest/api/health-models/data-plane/health-report-ingestion/ingest-health-report?view=rest-health-models-data-plane-2026-10-01-preview) operation. This data-plane operation writes a health observation for an existing entity's signal. An unknown signal name creates an external signal instance, not an entity.
+Durably accept a health report for asynchronous processing. Use `HealthReportIngestion.IngestHealthReportAsync` (or `IngestHealthReport`) for the [Health Report Ingestion - Ingest Health Report](https://learn.microsoft.com/rest/api/health-models/data-plane/health-report-ingestion/ingest-health-report) operation. This data-plane operation writes a health observation for an existing entity's signal. An unknown signal name creates an external signal instance, not an entity.
 
 ```csharp
 var report = new HealthReportPayload(signalName, HealthState.Healthy)
@@ -183,7 +198,7 @@ The submitted `HealthState` is authoritative; the service does not recalculate i
 
 ### Check health model status
 
-Return whether the health model exists and its current health state. Use `HealthModel.StatusAsync` (or `Status`) for the [Model - Status](https://learn.microsoft.com/rest/api/health-models/data-plane/model/status?view=rest-health-models-data-plane-2026-10-01-preview) operation to check status and identify the root entity.
+Return whether the health model exists and its current health state. Use `HealthModel.StatusAsync` (or `Status`) for the [Model - Status](https://learn.microsoft.com/rest/api/health-models/data-plane/model/status) operation to check status and identify the root entity.
 
 ```csharp
 var statusResponse = await client.GetHealthModelClient().StatusAsync();
@@ -194,7 +209,7 @@ Console.WriteLine($"Health state: {statusResponse.Value.HealthModelState}");
 
 ### List signal history
 
-Return the data points recorded for an entity's signal, newest first. Use `SignalHistory.GetAllAsync` (or `GetAll`) for the [Signal History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/signal-history/list?view=rest-health-models-data-plane-2026-10-01-preview) operation to retrieve the recorded values and health states.
+Return the data points recorded for an entity's signal, newest first. Use `SignalHistory.GetAllAsync` (or `GetAll`) for the [Signal History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/signal-history/list) operation to retrieve the recorded values and health states.
 
 ```csharp
 await foreach (SignalHistoryDataPoint point in client.GetSignalHistoryClient()
