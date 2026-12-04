@@ -29,7 +29,8 @@ BeforeAll {
             'esac'
         ) -join "`n") + "`n")
         # Prints nothing until it is killed for its first $STALLED_CALLS calls, like the stalls seen on hosted runners.
-        [IO.File]::WriteAllText((Join-Path $directory 'bin' 'copilot'), (@(
+        $copilot = Join-Path $directory 'bin' 'copilot'
+        [IO.File]::WriteAllText($copilot, (@(
             '#!/usr/bin/env bash'
             'calls="$(dirname "$0")/calls"'
             'n=$(( $(cat "$calls" 2>/dev/null || echo 0) + 1 ))'
@@ -37,6 +38,8 @@ BeforeAll {
             'if [ "$n" -le "$STALLED_CALLS" ]; then exec sleep 30; fi'
             'echo "GitHub Copilot CLI 1.0.103."'
         ) -join "`n") + "`n")
+        # Linux runs it only with the execute bit; Git Bash on Windows runs any file that starts with a shebang.
+        if (!$IsWindows) { [IO.File]::SetUnixFileMode($copilot, [IO.UnixFileMode]'UserRead, UserWrite, UserExecute') }
 
         $step = Get-CiWorkflowStep 'ci-failure-analysis.lock.yml' 'Guard Copilot CLI version probe'
         $guard = Invoke-CiTestProcess -FilePath $shell -Arguments @('--noprofile', '--norc', '-c', $step.Run) -Directory $directory -Environment @{ RUNNER_TEMP = $root }
@@ -48,7 +51,8 @@ BeforeAll {
             STALLED_CALLS = "$StalledCalls"
             GH_AW_COPILOT_VERSION_PROBE_TIMEOUT_SECONDS = '1'
         }
-        $result.Calls = [int][IO.File]::ReadAllText((Join-Path $directory 'bin' 'calls'))
+        $calls = Join-Path $directory 'bin' 'calls'
+        $result.Calls = if (Test-Path $calls) { [int][IO.File]::ReadAllText($calls) } else { 0 }
         return $result
     }
 }
