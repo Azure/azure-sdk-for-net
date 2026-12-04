@@ -6,8 +6,9 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
+using Azure.AI.AgentServer.Core.Storage;
 
-namespace Azure.AI.AgentServer.Core.Storage
+namespace Azure.AI.AgentServer.Core
 {
     /// <summary>
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
@@ -19,7 +20,7 @@ namespace Azure.AI.AgentServer.Core.Storage
     [ModelReaderWriterBuildable(typeof(StateStoreItem))]
     [ModelReaderWriterBuildable(typeof(StateStoreItemKey))]
     [ModelReaderWriterBuildable(typeof(StateStoreItemRef))]
-    public partial class AzureAIAgentServerCoreStorageContext : ModelReaderWriterContext
+    public partial class AzureAIAgentServerCoreContext : ModelReaderWriterContext
     {
     }
 }
