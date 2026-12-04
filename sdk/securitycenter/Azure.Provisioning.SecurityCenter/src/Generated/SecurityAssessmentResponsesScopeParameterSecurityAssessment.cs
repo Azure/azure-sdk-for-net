@@ -13,7 +13,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.SecurityCenter
 {
     /// <summary> Security assessment on a resource - response format. </summary>
-    public partial class SecurityAssessment : ProvisionableResource
+    public partial class SecurityAssessmentResponsesScopeParameterSecurityAssessment : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
@@ -21,10 +21,10 @@ namespace Azure.Provisioning.SecurityCenter
         private SecurityAssessmentPropertiesResult _properties;
         private ProvisioningResourceReference<ProvisionableResource> _scope;
 
-        /// <summary> Creates a new SecurityAssessment. </summary>
+        /// <summary> Creates a new SecurityAssessmentResponsesScopeParameterSecurityAssessment. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SecurityAssessment(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/assessments", resourceVersion ?? "2025-05-04")
+        public SecurityAssessmentResponsesScopeParameterSecurityAssessment(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/assessments", resourceVersion ?? "2025-05-04")
         {
         }
 
@@ -221,7 +221,7 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for SecurityAssessment. </summary>
+        /// <summary> Define all the provisionable properties for SecurityAssessmentResponsesScopeParameterSecurityAssessment. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -233,17 +233,17 @@ namespace Azure.Provisioning.SecurityCenter
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SecurityAssessment. </summary>
+        /// <summary> Creates a reference to an existing SecurityAssessmentResponsesScopeParameterSecurityAssessment. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SecurityAssessment FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static SecurityAssessmentResponsesScopeParameterSecurityAssessment FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SecurityAssessment result = new SecurityAssessment(bicepIdentifier, resourceVersion);
+            SecurityAssessmentResponsesScopeParameterSecurityAssessment result = new SecurityAssessmentResponsesScopeParameterSecurityAssessment(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SecurityAssessment that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for SecurityAssessmentResponsesScopeParameterSecurityAssessment that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

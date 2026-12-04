@@ -6,25 +6,26 @@
 #nullable disable
 
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
 
-namespace Azure.Provisioning.RecoveryServices
+namespace Azure.Provisioning.SecurityCenter
 {
-    /// <summary> DeletedVault information as returned by the resource provider. </summary>
-    public partial class RecoveryServicesDeletedVault : ProvisionableResource
+    /// <summary> Security operator under a given subscription and pricing. </summary>
+    public partial class PricingsSecurityOperators : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private DeletedVaultProperties _properties;
+        private SecurityConnectorIdentity _identity;
 
-        /// <summary> Creates a new RecoveryServicesDeletedVault. </summary>
+        /// <summary> Creates a new PricingsSecurityOperators. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal RecoveryServicesDeletedVault(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.RecoveryServices/locations/deletedVaults", resourceVersion ?? "2026-05-01")
+        public PricingsSecurityOperators(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/pricings/securityOperators", resourceVersion ?? "2023-01-01-preview")
         {
         }
 
@@ -63,56 +64,56 @@ namespace Azure.Provisioning.RecoveryServices
             }
         }
 
-        /// <summary> Gets the Properties. </summary>
-        public DeletedVaultProperties Properties
+        /// <summary> Gets or sets the Identity. </summary>
+        public SecurityConnectorIdentity Identity
         {
             get
             {
                 Initialize();
-                return _properties;
+                return _identity;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _identity, value);
             }
         }
 
-        /// <summary> Define all the provisionable properties for RecoveryServicesDeletedVault. </summary>
+        /// <summary> Define all the provisionable properties for PricingsSecurityOperators. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<DeletedVaultProperties>(nameof(Properties), new string[] { "properties" });
+            _identity = DefineModelProperty<SecurityConnectorIdentity>(nameof(Identity), new string[] { "identity" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing RecoveryServicesDeletedVault. </summary>
+        /// <summary> Creates a reference to an existing PricingsSecurityOperators. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static RecoveryServicesDeletedVault FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static PricingsSecurityOperators FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            RecoveryServicesDeletedVault result = new RecoveryServicesDeletedVault(bicepIdentifier, resourceVersion);
+            PricingsSecurityOperators result = new PricingsSecurityOperators(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for RecoveryServicesDeletedVault that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for PricingsSecurityOperators that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary> Get the requirements for naming this resource. </summary>
         /// <returns> Naming requirements. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override ResourceNameRequirements GetResourceNameRequirements() => new ResourceNameRequirements(1, 24, ResourceNameCharacters.LowercaseLetters | ResourceNameCharacters.UppercaseLetters | ResourceNameCharacters.Numbers | ResourceNameCharacters.Hyphen | ResourceNameCharacters.Underscore | ResourceNameCharacters.Period | ResourceNameCharacters.Parentheses);
+        public override ResourceNameRequirements GetResourceNameRequirements() => new ResourceNameRequirements(3, 63, ResourceNameCharacters.LowercaseLetters | ResourceNameCharacters.UppercaseLetters | ResourceNameCharacters.Numbers | ResourceNameCharacters.Underscore);
 
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-05-01". </summary>
-            public static readonly string V2026_05_01 = "2026-05-01";
-            /// <summary> API version "2026-02-01". </summary>
-            public static readonly string V2026_02_01 = "2026-02-01";
-            /// <summary> API version "2026-01-01". </summary>
-            public static readonly string V2026_01_01 = "2026-01-01";
-            /// <summary> API version "2025-08-01". </summary>
-            public static readonly string V2025_08_01 = "2025-08-01";
+            /// <summary> API version "2023-01-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2023_01_01_PREVIEW = "2023-01-01-preview";
         }
     }
 }

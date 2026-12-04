@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
@@ -14,18 +13,19 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.SecurityCenter
 {
-    /// <summary> Security operator under a given subscription and pricing. </summary>
-    public partial class SecurityOperator : ProvisionableResource
+    /// <summary> Azure DevOps Project resource. </summary>
+    public partial class AzureDevOpsOrgsProjects : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private SecurityConnectorIdentity _identity;
+        private AzureDevOpsProjectProperties _properties;
+        private ProvisioningResourceReference<DevopsAzureDevOpsOrgs> _parent;
 
-        /// <summary> Creates a new SecurityOperator. </summary>
+        /// <summary> Creates a new AzureDevOpsOrgsProjects. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SecurityOperator(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/pricings/securityOperators", resourceVersion ?? "2023-01-01-preview")
+        public AzureDevOpsOrgsProjects(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects", resourceVersion ?? "2025-11-01-preview")
         {
         }
 
@@ -64,56 +64,67 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Gets or sets the Identity. </summary>
-        public SecurityConnectorIdentity Identity
+        /// <summary> Gets or sets the Properties. </summary>
+        public AzureDevOpsProjectProperties Properties
         {
             get
             {
                 Initialize();
-                return _identity;
+                return _properties;
             }
             set
             {
                 Initialize();
-                AssignOrReplace(ref _identity, value);
+                AssignOrReplace(ref _properties, value);
             }
         }
 
-        /// <summary> Define all the provisionable properties for SecurityOperator. </summary>
+        /// <summary> Gets or sets the Parent. </summary>
+        public DevopsAzureDevOpsOrgs Parent
+        {
+            get
+            {
+                Initialize();
+                return _parent.Value;
+            }
+            set
+            {
+                Initialize();
+                _parent.Value = value;
+            }
+        }
+
+        /// <summary> Define all the provisionable properties for AzureDevOpsOrgsProjects. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _identity = DefineModelProperty<SecurityConnectorIdentity>(nameof(Identity), new string[] { "identity" });
+            _properties = DefineModelProperty<AzureDevOpsProjectProperties>(nameof(Properties), new string[] { "properties" });
+            _parent = new ProvisioningResourceReference<DevopsAzureDevOpsOrgs>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SecurityOperator. </summary>
+        /// <summary> Creates a reference to an existing AzureDevOpsOrgsProjects. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SecurityOperator FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static AzureDevOpsOrgsProjects FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SecurityOperator result = new SecurityOperator(bicepIdentifier, resourceVersion);
+            AzureDevOpsOrgsProjects result = new AzureDevOpsOrgsProjects(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SecurityOperator that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for AzureDevOpsOrgsProjects that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
-
-        /// <summary> Get the requirements for naming this resource. </summary>
-        /// <returns> Naming requirements. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override ResourceNameRequirements GetResourceNameRequirements() => new ResourceNameRequirements(3, 63, ResourceNameCharacters.LowercaseLetters | ResourceNameCharacters.UppercaseLetters | ResourceNameCharacters.Numbers | ResourceNameCharacters.Underscore);
 
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2023-01-01-preview". </summary>
+            /// <summary> API version "2025-11-01-preview". </summary>
             [Experimental("AZPROVISION001")]
-            public static readonly string V2023_01_01_PREVIEW = "2023-01-01-preview";
+            public static readonly string V2025_11_01_PREVIEW = "2025-11-01-preview";
         }
     }
 }

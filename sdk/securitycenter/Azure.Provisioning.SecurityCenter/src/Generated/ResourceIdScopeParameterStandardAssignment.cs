@@ -15,7 +15,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.SecurityCenter
 {
     /// <summary> Security Assignment on a resource group over a given scope. </summary>
-    public partial class StandardAssignment : ProvisionableResource
+    public partial class ResourceIdScopeParameterStandardAssignment : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
@@ -23,10 +23,10 @@ namespace Azure.Provisioning.SecurityCenter
         private StandardAssignmentProperties _properties;
         private ProvisioningResourceReference<ProvisionableResource> _scope;
 
-        /// <summary> Creates a new StandardAssignment. </summary>
+        /// <summary> Creates a new ResourceIdScopeParameterStandardAssignment. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public StandardAssignment(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/standardAssignments", resourceVersion ?? "2024-08-01")
+        public ResourceIdScopeParameterStandardAssignment(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/standardAssignments", resourceVersion ?? "2024-08-01")
         {
         }
 
@@ -248,7 +248,7 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for StandardAssignment. </summary>
+        /// <summary> Define all the provisionable properties for ResourceIdScopeParameterStandardAssignment. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -260,17 +260,17 @@ namespace Azure.Provisioning.SecurityCenter
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing StandardAssignment. </summary>
+        /// <summary> Creates a reference to an existing ResourceIdScopeParameterStandardAssignment. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static StandardAssignment FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static ResourceIdScopeParameterStandardAssignment FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            StandardAssignment result = new StandardAssignment(bicepIdentifier, resourceVersion);
+            ResourceIdScopeParameterStandardAssignment result = new ResourceIdScopeParameterStandardAssignment(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for StandardAssignment that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for ResourceIdScopeParameterStandardAssignment that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary> Get the requirements for naming this resource. </summary>

@@ -13,19 +13,19 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.SecurityCenter
 {
-    /// <summary> Azure DevOps Organization resource. </summary>
-    public partial class AzureDevOpsOrg : ProvisionableResource
+    /// <summary> GitLab Group resource. </summary>
+    public partial class DevopsGitLabGroups : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private AzureDevOpsOrgProperties _properties;
-        private ProvisioningResourceReference<DevOpsConfiguration> _parent;
+        private GitLabGroupProperties _properties;
+        private ProvisioningResourceReference<SecurityConnectorsDevops> _parent;
 
-        /// <summary> Creates a new AzureDevOpsOrg. </summary>
+        /// <summary> Creates a new DevopsGitLabGroups. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public AzureDevOpsOrg(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs", resourceVersion ?? "2025-11-01-preview")
+        internal DevopsGitLabGroups(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/gitLabGroups", resourceVersion ?? "2025-11-01-preview")
         {
         }
 
@@ -64,23 +64,18 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Gets or sets the Properties. </summary>
-        public AzureDevOpsOrgProperties Properties
+        /// <summary> Gets the Properties. </summary>
+        public GitLabGroupProperties Properties
         {
             get
             {
                 Initialize();
                 return _properties;
             }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _properties, value);
-            }
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public DevOpsConfiguration Parent
+        public SecurityConnectorsDevops Parent
         {
             get
             {
@@ -94,29 +89,29 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for AzureDevOpsOrg. </summary>
+        /// <summary> Define all the provisionable properties for DevopsGitLabGroups. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<AzureDevOpsOrgProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<DevOpsConfiguration>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _properties = DefineModelProperty<GitLabGroupProperties>(nameof(Properties), new string[] { "properties" });
+            _parent = new ProvisioningResourceReference<SecurityConnectorsDevops>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing AzureDevOpsOrg. </summary>
+        /// <summary> Creates a reference to an existing DevopsGitLabGroups. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static AzureDevOpsOrg FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static DevopsGitLabGroups FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            AzureDevOpsOrg result = new AzureDevOpsOrg(bicepIdentifier, resourceVersion);
+            DevopsGitLabGroups result = new DevopsGitLabGroups(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for AzureDevOpsOrg that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for DevopsGitLabGroups that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

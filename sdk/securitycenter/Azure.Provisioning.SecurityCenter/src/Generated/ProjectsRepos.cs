@@ -13,19 +13,19 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.SecurityCenter
 {
-    /// <summary> Azure DevOps Project resource. </summary>
-    public partial class AzureDevOpsProject : ProvisionableResource
+    /// <summary> Azure DevOps Repository resource. </summary>
+    public partial class ProjectsRepos : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private AzureDevOpsProjectProperties _properties;
-        private ProvisioningResourceReference<AzureDevOpsOrg> _parent;
+        private AzureDevOpsRepositoryProperties _properties;
+        private ProvisioningResourceReference<AzureDevOpsOrgsProjects> _parent;
 
-        /// <summary> Creates a new AzureDevOpsProject. </summary>
+        /// <summary> Creates a new ProjectsRepos. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public AzureDevOpsProject(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects", resourceVersion ?? "2025-11-01-preview")
+        public ProjectsRepos(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs/projects/repos", resourceVersion ?? "2025-11-01-preview")
         {
         }
 
@@ -65,7 +65,7 @@ namespace Azure.Provisioning.SecurityCenter
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        public AzureDevOpsProjectProperties Properties
+        public AzureDevOpsRepositoryProperties Properties
         {
             get
             {
@@ -80,7 +80,7 @@ namespace Azure.Provisioning.SecurityCenter
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public AzureDevOpsOrg Parent
+        public AzureDevOpsOrgsProjects Parent
         {
             get
             {
@@ -94,29 +94,29 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for AzureDevOpsProject. </summary>
+        /// <summary> Define all the provisionable properties for ProjectsRepos. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<AzureDevOpsProjectProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<AzureDevOpsOrg>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _properties = DefineModelProperty<AzureDevOpsRepositoryProperties>(nameof(Properties), new string[] { "properties" });
+            _parent = new ProvisioningResourceReference<AzureDevOpsOrgsProjects>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing AzureDevOpsProject. </summary>
+        /// <summary> Creates a reference to an existing ProjectsRepos. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static AzureDevOpsProject FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static ProjectsRepos FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            AzureDevOpsProject result = new AzureDevOpsProject(bicepIdentifier, resourceVersion);
+            ProjectsRepos result = new ProjectsRepos(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for AzureDevOpsProject that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for ProjectsRepos that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

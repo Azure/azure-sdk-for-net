@@ -14,7 +14,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.RecoveryServices
 {
     /// <summary> Resource information, as returned by the resource provider. </summary>
-    public partial class RecoveryServicesVault : ProvisionableResource
+    public partial class Vaults : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
@@ -26,10 +26,10 @@ namespace Azure.Provisioning.RecoveryServices
         private RecoveryServicesSku _sku;
         private BicepValue<ETag> _eTag;
 
-        /// <summary> Creates a new RecoveryServicesVault. </summary>
+        /// <summary> Creates a new Vaults. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public RecoveryServicesVault(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.RecoveryServices/vaults", resourceVersion ?? "2026-05-01")
+        public Vaults(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.RecoveryServices/vaults", resourceVersion ?? "2026-05-01")
         {
         }
 
@@ -158,7 +158,7 @@ namespace Azure.Provisioning.RecoveryServices
             }
         }
 
-        /// <summary> Define all the provisionable properties for RecoveryServicesVault. </summary>
+        /// <summary> Define all the provisionable properties for Vaults. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -174,17 +174,17 @@ namespace Azure.Provisioning.RecoveryServices
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing RecoveryServicesVault. </summary>
+        /// <summary> Creates a reference to an existing Vaults. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static RecoveryServicesVault FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static Vaults FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            RecoveryServicesVault result = new RecoveryServicesVault(bicepIdentifier, resourceVersion);
+            Vaults result = new Vaults(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for RecoveryServicesVault that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for Vaults that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

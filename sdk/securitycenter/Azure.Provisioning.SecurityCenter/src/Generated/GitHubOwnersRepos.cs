@@ -14,18 +14,18 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.SecurityCenter
 {
     /// <summary> GitHub Repository resource. </summary>
-    public partial class GitHubRepository : ProvisionableResource
+    public partial class GitHubOwnersRepos : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
         private GitHubRepositoryProperties _properties;
-        private ProvisioningResourceReference<GitHubOwner> _parent;
+        private ProvisioningResourceReference<DevopsGitHubOwners> _parent;
 
-        /// <summary> Creates a new GitHubRepository. </summary>
+        /// <summary> Creates a new GitHubOwnersRepos. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal GitHubRepository(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/gitHubOwners/repos", resourceVersion ?? "2025-11-01-preview")
+        internal GitHubOwnersRepos(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/gitHubOwners/repos", resourceVersion ?? "2025-11-01-preview")
         {
         }
 
@@ -75,7 +75,7 @@ namespace Azure.Provisioning.SecurityCenter
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public GitHubOwner Parent
+        public DevopsGitHubOwners Parent
         {
             get
             {
@@ -89,7 +89,7 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for GitHubRepository. </summary>
+        /// <summary> Define all the provisionable properties for GitHubOwnersRepos. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -97,21 +97,21 @@ namespace Azure.Provisioning.SecurityCenter
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _properties = DefineModelProperty<GitHubRepositoryProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<GitHubOwner>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _parent = new ProvisioningResourceReference<DevopsGitHubOwners>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing GitHubRepository. </summary>
+        /// <summary> Creates a reference to an existing GitHubOwnersRepos. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static GitHubRepository FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static GitHubOwnersRepos FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            GitHubRepository result = new GitHubRepository(bicepIdentifier, resourceVersion);
+            GitHubOwnersRepos result = new GitHubOwnersRepos(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for GitHubRepository that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for GitHubOwnersRepos that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

@@ -5,26 +5,27 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
 
-namespace Azure.Provisioning.SecurityCenter
+namespace Azure.Provisioning.RedisEnterprise
 {
-    /// <summary> The private endpoint connection resource. </summary>
-    public partial class SecurityCenterPrivateEndpointConnection : ProvisionableResource
+    /// <summary> The Private Endpoint Connection resource. </summary>
+    public partial class RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
         private PrivateEndpointConnectionProperties _properties;
-        private ProvisioningResourceReference<SecurityCenterPrivateLinkResource> _parent;
+        private ProvisioningResourceReference<RedisEnterpriseCluster> _parent;
 
-        /// <summary> Creates a new SecurityCenterPrivateEndpointConnection. </summary>
+        /// <summary> Creates a new RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SecurityCenterPrivateEndpointConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/privateLinks/privateEndpointConnections", resourceVersion ?? "2026-01-01")
+        public RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cache/redisEnterprise/privateEndpointConnections", resourceVersion ?? "2026-06-01-preview")
         {
         }
 
@@ -79,7 +80,7 @@ namespace Azure.Provisioning.SecurityCenter
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public SecurityCenterPrivateLinkResource Parent
+        public RedisEnterpriseCluster Parent
         {
             get
             {
@@ -106,12 +107,12 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Gets or sets the PrivateLinkServiceConnectionState. </summary>
-        public SecurityCenterPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState
+        /// <summary> Gets or sets the ConnectionState. </summary>
+        public RedisEnterprisePrivateLinkServiceConnectionState ConnectionState
         {
             get
             {
-                return Properties is null ? default : Properties.PrivateLinkServiceConnectionState;
+                return Properties is null ? default : Properties.ConnectionState;
             }
             set
             {
@@ -119,12 +120,12 @@ namespace Azure.Provisioning.SecurityCenter
                 {
                     Properties = new PrivateEndpointConnectionProperties();
                 }
-                Properties.PrivateLinkServiceConnectionState = value;
+                Properties.ConnectionState = value;
             }
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<SecurityCenterPrivateEndpointConnectionProvisioningState> ProvisioningState
+        public BicepValue<RedisEnterprisePrivateEndpointConnectionProvisioningState> ProvisioningState
         {
             get
             {
@@ -149,7 +150,7 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for PrivateEndpointConnection. </summary>
+        /// <summary> Define all the provisionable properties for RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -157,28 +158,38 @@ namespace Azure.Provisioning.SecurityCenter
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _properties = DefineModelProperty<PrivateEndpointConnectionProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<SecurityCenterPrivateLinkResource>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _parent = new ProvisioningResourceReference<RedisEnterpriseCluster>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing PrivateEndpointConnection. </summary>
+        /// <summary> Creates a reference to an existing RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SecurityCenterPrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SecurityCenterPrivateEndpointConnection result = new SecurityCenterPrivateEndpointConnection(bicepIdentifier, resourceVersion);
+            RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection result = new RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for PrivateEndpointConnection that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for RedisEnterpriseClusterRedisEnterprisePrivateEndpointConnection that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-01-01". </summary>
-            public static readonly string V2026_01_01 = "2026-01-01";
+            /// <summary> API version "2026-06-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_06_01_PREVIEW = "2026-06-01-preview";
+            /// <summary> API version "2026-05-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_05_01_PREVIEW = "2026-05-01-preview";
+            /// <summary> API version "2026-02-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_02_01_PREVIEW = "2026-02-01-preview";
+            /// <summary> API version "2025-08-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";
         }
     }
 }

@@ -13,19 +13,19 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.SecurityCenter
 {
-    /// <summary> GitLab Project resource. </summary>
-    public partial class GitLabProject : ProvisionableResource
+    /// <summary> DevOps Configuration resource. </summary>
+    public partial class SecurityConnectorsDevops : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private GitLabProjectProperties _properties;
-        private ProvisioningResourceReference<GitLabGroup> _parent;
+        private DevOpsConfigurationProperties _properties;
+        private ProvisioningResourceReference<SecurityConnector> _parent;
 
-        /// <summary> Creates a new GitLabProject. </summary>
+        /// <summary> Creates a new SecurityConnectorsDevops. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal GitLabProject(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/gitLabGroups/projects", resourceVersion ?? "2025-11-01-preview")
+        public SecurityConnectorsDevops(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops", resourceVersion ?? "2025-11-01-preview")
         {
         }
 
@@ -64,18 +64,23 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Gets the Properties. </summary>
-        public GitLabProjectProperties Properties
+        /// <summary> Gets or sets the Properties. </summary>
+        public DevOpsConfigurationProperties Properties
         {
             get
             {
                 Initialize();
                 return _properties;
             }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _properties, value);
+            }
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public GitLabGroup Parent
+        public SecurityConnector Parent
         {
             get
             {
@@ -89,29 +94,29 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for GitLabProject. </summary>
+        /// <summary> Define all the provisionable properties for SecurityConnectorsDevops. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
-            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
+            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true, defaultValue: "default");
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<GitLabProjectProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<GitLabGroup>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _properties = DefineModelProperty<DevOpsConfigurationProperties>(nameof(Properties), new string[] { "properties" });
+            _parent = new ProvisioningResourceReference<SecurityConnector>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing GitLabProject. </summary>
+        /// <summary> Creates a reference to an existing SecurityConnectorsDevops. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static GitLabProject FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static SecurityConnectorsDevops FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            GitLabProject result = new GitLabProject(bicepIdentifier, resourceVersion);
+            SecurityConnectorsDevops result = new SecurityConnectorsDevops(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for GitLabProject that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for SecurityConnectorsDevops that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

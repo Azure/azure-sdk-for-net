@@ -15,7 +15,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.SecurityCenter
 {
     /// <summary> An API collection as represented by Microsoft Defender for APIs. </summary>
-    public partial class ApiCollection : ProvisionableResource
+    public partial class ExternalResourceApiCollection : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
@@ -23,10 +23,10 @@ namespace Azure.Provisioning.SecurityCenter
         private ApiCollectionProperties _properties;
         private ProvisioningResourceReference<ProvisionableResource> _scope;
 
-        /// <summary> Creates a new ApiCollection. </summary>
+        /// <summary> Creates a new ExternalResourceApiCollection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ApiCollection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/apiCollections", resourceVersion ?? "2023-11-15")
+        public ExternalResourceApiCollection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/apiCollections", resourceVersion ?? "2023-11-15")
         {
         }
 
@@ -225,7 +225,7 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for ApiCollection. </summary>
+        /// <summary> Define all the provisionable properties for ExternalResourceApiCollection. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -237,17 +237,17 @@ namespace Azure.Provisioning.SecurityCenter
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing ApiCollection. </summary>
+        /// <summary> Creates a reference to an existing ExternalResourceApiCollection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static ApiCollection FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static ExternalResourceApiCollection FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            ApiCollection result = new ApiCollection(bicepIdentifier, resourceVersion);
+            ExternalResourceApiCollection result = new ExternalResourceApiCollection(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for ApiCollection that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for ExternalResourceApiCollection that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary> Get the requirements for naming this resource. </summary>

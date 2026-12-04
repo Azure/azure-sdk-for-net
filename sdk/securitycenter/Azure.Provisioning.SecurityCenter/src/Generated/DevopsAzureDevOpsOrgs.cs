@@ -13,19 +13,19 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.SecurityCenter
 {
-    /// <summary> DevOps Configuration resource. </summary>
-    public partial class DevOpsConfiguration : ProvisionableResource
+    /// <summary> Azure DevOps Organization resource. </summary>
+    public partial class DevopsAzureDevOpsOrgs : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private DevOpsConfigurationProperties _properties;
-        private ProvisioningResourceReference<SecurityConnector> _parent;
+        private AzureDevOpsOrgProperties _properties;
+        private ProvisioningResourceReference<SecurityConnectorsDevops> _parent;
 
-        /// <summary> Creates a new DevOpsConfiguration. </summary>
+        /// <summary> Creates a new DevopsAzureDevOpsOrgs. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public DevOpsConfiguration(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops", resourceVersion ?? "2025-11-01-preview")
+        public DevopsAzureDevOpsOrgs(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/azureDevOpsOrgs", resourceVersion ?? "2025-11-01-preview")
         {
         }
 
@@ -65,7 +65,7 @@ namespace Azure.Provisioning.SecurityCenter
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        public DevOpsConfigurationProperties Properties
+        public AzureDevOpsOrgProperties Properties
         {
             get
             {
@@ -80,7 +80,7 @@ namespace Azure.Provisioning.SecurityCenter
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public SecurityConnector Parent
+        public SecurityConnectorsDevops Parent
         {
             get
             {
@@ -94,29 +94,29 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for DevOpsConfiguration. </summary>
+        /// <summary> Define all the provisionable properties for DevopsAzureDevOpsOrgs. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
-            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true, defaultValue: "default");
+            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<DevOpsConfigurationProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<SecurityConnector>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _properties = DefineModelProperty<AzureDevOpsOrgProperties>(nameof(Properties), new string[] { "properties" });
+            _parent = new ProvisioningResourceReference<SecurityConnectorsDevops>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing DevOpsConfiguration. </summary>
+        /// <summary> Creates a reference to an existing DevopsAzureDevOpsOrgs. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static DevOpsConfiguration FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static DevopsAzureDevOpsOrgs FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            DevOpsConfiguration result = new DevOpsConfiguration(bicepIdentifier, resourceVersion);
+            DevopsAzureDevOpsOrgs result = new DevopsAzureDevOpsOrgs(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for DevOpsConfiguration that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for DevopsAzureDevOpsOrgs that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

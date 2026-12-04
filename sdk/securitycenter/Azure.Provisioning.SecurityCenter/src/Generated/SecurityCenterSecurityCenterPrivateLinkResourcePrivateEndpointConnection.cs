@@ -5,28 +5,26 @@
 
 #nullable disable
 
-using Azure;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
 
-namespace Azure.Provisioning.PrivateDns
+namespace Azure.Provisioning.SecurityCenter
 {
-    /// <summary> Describes a DNS record set (a collection of DNS records with the same name and type) in a Private DNS zone. </summary>
-    public partial class PrivateDnsARecord : ProvisionableResource
+    /// <summary> The private endpoint connection resource. </summary>
+    public partial class SecurityCenterSecurityCenterPrivateLinkResourcePrivateEndpointConnection : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private PrivateDnsRecordSetProperties _properties;
-        private BicepValue<ETag> _eTag;
-        private ProvisioningResourceReference<PrivateDnsZone> _parent;
+        private PrivateEndpointConnectionProperties _properties;
+        private ProvisioningResourceReference<SecurityCenterPrivateLinkResource> _parent;
 
-        /// <summary> Creates a new PrivateDnsARecord. </summary>
+        /// <summary> Creates a new SecurityCenterSecurityCenterPrivateLinkResourcePrivateEndpointConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public PrivateDnsARecord(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/privateDnsZones/A", resourceVersion ?? "2024-06-01")
+        public SecurityCenterSecurityCenterPrivateLinkResourcePrivateEndpointConnection(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/privateLinks/privateEndpointConnections", resourceVersion ?? "2026-01-01")
         {
         }
 
@@ -66,7 +64,7 @@ namespace Azure.Provisioning.PrivateDns
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal PrivateDnsRecordSetProperties Properties
+        internal PrivateEndpointConnectionProperties Properties
         {
             get
             {
@@ -80,23 +78,8 @@ namespace Azure.Provisioning.PrivateDns
             }
         }
 
-        /// <summary> Gets or sets the ETag. </summary>
-        public BicepValue<ETag> ETag
-        {
-            get
-            {
-                Initialize();
-                return _eTag;
-            }
-            set
-            {
-                Initialize();
-                _eTag.Assign(value);
-            }
-        }
-
         /// <summary> Gets or sets the Parent. </summary>
-        public PrivateDnsZone Parent
+        public SecurityCenterPrivateLinkResource Parent
         {
             get
             {
@@ -110,97 +93,92 @@ namespace Azure.Provisioning.PrivateDns
             }
         }
 
-        /// <summary> Gets or sets the Metadata. </summary>
-        public BicepDictionary<string> Metadata
+        /// <summary> Gets the GroupIds. </summary>
+        public BicepList<string> GroupIds
         {
             get
             {
-                return Properties is null ? default : Properties.Metadata;
+                if (Properties is null)
+                {
+                    Properties = new PrivateEndpointConnectionProperties();
+                }
+                return Properties.GroupIds;
+            }
+        }
+
+        /// <summary> Gets or sets the PrivateLinkServiceConnectionState. </summary>
+        public SecurityCenterPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState
+        {
+            get
+            {
+                return Properties is null ? default : Properties.PrivateLinkServiceConnectionState;
             }
             set
             {
                 if (Properties is null)
                 {
-                    Properties = new PrivateDnsRecordSetProperties();
+                    Properties = new PrivateEndpointConnectionProperties();
                 }
-                Properties.Metadata = value;
+                Properties.PrivateLinkServiceConnectionState = value;
             }
         }
 
-        /// <summary> Gets or sets the TtlInSeconds. </summary>
-        public BicepValue<long> TtlInSeconds
-        {
-            get
-            {
-                return Properties is null ? default : Properties.TtlInSeconds;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PrivateDnsRecordSetProperties();
-                }
-                Properties.TtlInSeconds = value;
-            }
-        }
-
-        /// <summary> Gets the Fqdn. </summary>
-        public BicepValue<string> Fqdn
+        /// <summary> Gets the ProvisioningState. </summary>
+        public BicepValue<SecurityCenterPrivateEndpointConnectionProvisioningState> ProvisioningState
         {
             get
             {
                 if (Properties is null)
                 {
-                    Properties = new PrivateDnsRecordSetProperties();
+                    Properties = new PrivateEndpointConnectionProperties();
                 }
-                return Properties.Fqdn;
+                return Properties.ProvisioningState;
             }
         }
 
-        /// <summary> Gets the IsAutoRegistered. </summary>
-        public BicepValue<bool> IsAutoRegistered
+        /// <summary> Gets the Id. </summary>
+        public BicepValue<ResourceIdentifier> PrivateEndpointId
         {
             get
             {
                 if (Properties is null)
                 {
-                    Properties = new PrivateDnsRecordSetProperties();
+                    Properties = new PrivateEndpointConnectionProperties();
                 }
-                return Properties.IsAutoRegistered;
+                return Properties.PrivateEndpointId;
             }
         }
 
-        /// <summary> Define all the provisionable properties for PrivateDnsARecord. </summary>
+        /// <summary> Define all the provisionable properties for SecurityCenterPrivateLinkResourcePrivateEndpointConnection. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<PrivateDnsRecordSetProperties>(nameof(Properties), new string[] { "properties" });
-            _eTag = DefineProperty<ETag>(nameof(ETag), new string[] { "etag" });
-            _parent = new ProvisioningResourceReference<PrivateDnsZone>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _properties = DefineModelProperty<PrivateEndpointConnectionProperties>(nameof(Properties), new string[] { "properties" });
+            _parent = new ProvisioningResourceReference<SecurityCenterPrivateLinkResource>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing PrivateDnsARecord. </summary>
+        /// <summary> Creates a reference to an existing SecurityCenterPrivateLinkResourcePrivateEndpointConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static PrivateDnsARecord FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static SecurityCenterSecurityCenterPrivateLinkResourcePrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            PrivateDnsARecord result = new PrivateDnsARecord(bicepIdentifier, resourceVersion);
+            SecurityCenterSecurityCenterPrivateLinkResourcePrivateEndpointConnection result = new SecurityCenterSecurityCenterPrivateLinkResourcePrivateEndpointConnection(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for PrivateDnsARecord that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for SecurityCenterPrivateLinkResourcePrivateEndpointConnection that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2024-06-01". </summary>
-            public static readonly string V2024_06_01 = "2024-06-01";
+            /// <summary> API version "2026-01-01". </summary>
+            public static readonly string V2026_01_01 = "2026-01-01";
         }
     }
 }

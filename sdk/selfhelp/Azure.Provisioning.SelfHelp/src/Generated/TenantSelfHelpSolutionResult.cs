@@ -15,17 +15,17 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.SelfHelp
 {
     /// <summary> Self Help Solution response. </summary>
-    public partial class SelfHelpSolutionResult : ProvisionableResource
+    public partial class TenantSelfHelpSolutionResult : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
         private SolutionsResourcePropertiesSelfHelp _properties;
 
-        /// <summary> Creates a new SelfHelpSolutionResult. </summary>
+        /// <summary> Creates a new TenantSelfHelpSolutionResult. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal SelfHelpSolutionResult(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Help/selfHelp", resourceVersion ?? "2024-03-01-preview")
+        internal TenantSelfHelpSolutionResult(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Help/selfHelp", resourceVersion ?? "2024-03-01-preview")
         {
         }
 
@@ -119,7 +119,7 @@ namespace Azure.Provisioning.SelfHelp
             }
         }
 
-        /// <summary> Define all the provisionable properties for SelfHelpSolutionResult. </summary>
+        /// <summary> Define all the provisionable properties for TenantSelfHelpSolutionResult. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -130,17 +130,17 @@ namespace Azure.Provisioning.SelfHelp
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SelfHelpSolutionResult. </summary>
+        /// <summary> Creates a reference to an existing TenantSelfHelpSolutionResult. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SelfHelpSolutionResult FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static TenantSelfHelpSolutionResult FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SelfHelpSolutionResult result = new SelfHelpSolutionResult(bicepIdentifier, resourceVersion);
+            TenantSelfHelpSolutionResult result = new TenantSelfHelpSolutionResult(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SelfHelpSolutionResult that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for TenantSelfHelpSolutionResult that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary> Get the requirements for naming this resource. </summary>

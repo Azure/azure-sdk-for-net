@@ -13,19 +13,19 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.SecurityCenter
 {
-    /// <summary> GitLab Group resource. </summary>
-    public partial class GitLabGroup : ProvisionableResource
+    /// <summary> GitHub Owner resource. </summary>
+    public partial class DevopsGitHubOwners : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private GitLabGroupProperties _properties;
-        private ProvisioningResourceReference<DevOpsConfiguration> _parent;
+        private GitHubOwnerProperties _properties;
+        private ProvisioningResourceReference<SecurityConnectorsDevops> _parent;
 
-        /// <summary> Creates a new GitLabGroup. </summary>
+        /// <summary> Creates a new DevopsGitHubOwners. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal GitLabGroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/gitLabGroups", resourceVersion ?? "2025-11-01-preview")
+        internal DevopsGitHubOwners(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Security/securityConnectors/devops/gitHubOwners", resourceVersion ?? "2025-11-01-preview")
         {
         }
 
@@ -65,7 +65,7 @@ namespace Azure.Provisioning.SecurityCenter
         }
 
         /// <summary> Gets the Properties. </summary>
-        public GitLabGroupProperties Properties
+        public GitHubOwnerProperties Properties
         {
             get
             {
@@ -75,7 +75,7 @@ namespace Azure.Provisioning.SecurityCenter
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public DevOpsConfiguration Parent
+        public SecurityConnectorsDevops Parent
         {
             get
             {
@@ -89,29 +89,29 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Define all the provisionable properties for GitLabGroup. </summary>
+        /// <summary> Define all the provisionable properties for DevopsGitHubOwners. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<GitLabGroupProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<DevOpsConfiguration>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _properties = DefineModelProperty<GitHubOwnerProperties>(nameof(Properties), new string[] { "properties" });
+            _parent = new ProvisioningResourceReference<SecurityConnectorsDevops>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing GitLabGroup. </summary>
+        /// <summary> Creates a reference to an existing DevopsGitHubOwners. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static GitLabGroup FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static DevopsGitHubOwners FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            GitLabGroup result = new GitLabGroup(bicepIdentifier, resourceVersion);
+            DevopsGitHubOwners result = new DevopsGitHubOwners(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for GitLabGroup that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for DevopsGitHubOwners that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

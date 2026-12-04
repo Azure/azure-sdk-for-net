@@ -5,26 +5,26 @@
 
 #nullable disable
 
+using System.ComponentModel;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
 
-namespace Azure.Provisioning.Search
+namespace Azure.Provisioning.RecoveryServices
 {
-    /// <summary> Network security perimeter (NSP) configuration resource. </summary>
-    public partial class SearchServiceNetworkSecurityPerimeterConfiguration : ProvisionableResource
+    /// <summary> DeletedVault information as returned by the resource provider. </summary>
+    public partial class LocationsDeletedVaults : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private SearchServiceNetworkSecurityPerimeterConfigurationProperties _properties;
-        private ProvisioningResourceReference<SearchService> _parent;
+        private DeletedVaultProperties _properties;
 
-        /// <summary> Creates a new SearchServiceNetworkSecurityPerimeterConfiguration. </summary>
+        /// <summary> Creates a new LocationsDeletedVaults. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal SearchServiceNetworkSecurityPerimeterConfiguration(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Search/searchServices/networkSecurityPerimeterConfigurations", resourceVersion ?? "2025-05-01")
+        internal LocationsDeletedVaults(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.RecoveryServices/locations/deletedVaults", resourceVersion ?? "2026-05-01")
         {
         }
 
@@ -64,7 +64,7 @@ namespace Azure.Provisioning.Search
         }
 
         /// <summary> Gets the Properties. </summary>
-        public SearchServiceNetworkSecurityPerimeterConfigurationProperties Properties
+        public DeletedVaultProperties Properties
         {
             get
             {
@@ -73,51 +73,46 @@ namespace Azure.Provisioning.Search
             }
         }
 
-        /// <summary> Gets or sets the Parent. </summary>
-        public SearchService Parent
-        {
-            get
-            {
-                Initialize();
-                return _parent.Value;
-            }
-            set
-            {
-                Initialize();
-                _parent.Value = value;
-            }
-        }
-
-        /// <summary> Define all the provisionable properties for SearchServiceNetworkSecurityPerimeterConfiguration. </summary>
+        /// <summary> Define all the provisionable properties for LocationsDeletedVaults. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<SearchServiceNetworkSecurityPerimeterConfigurationProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<SearchService>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _properties = DefineModelProperty<DeletedVaultProperties>(nameof(Properties), new string[] { "properties" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SearchServiceNetworkSecurityPerimeterConfiguration. </summary>
+        /// <summary> Creates a reference to an existing LocationsDeletedVaults. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SearchServiceNetworkSecurityPerimeterConfiguration FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static LocationsDeletedVaults FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SearchServiceNetworkSecurityPerimeterConfiguration result = new SearchServiceNetworkSecurityPerimeterConfiguration(bicepIdentifier, resourceVersion);
+            LocationsDeletedVaults result = new LocationsDeletedVaults(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SearchServiceNetworkSecurityPerimeterConfiguration that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for LocationsDeletedVaults that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
+
+        /// <summary> Get the requirements for naming this resource. </summary>
+        /// <returns> Naming requirements. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override ResourceNameRequirements GetResourceNameRequirements() => new ResourceNameRequirements(1, 24, ResourceNameCharacters.LowercaseLetters | ResourceNameCharacters.UppercaseLetters | ResourceNameCharacters.Numbers | ResourceNameCharacters.Hyphen | ResourceNameCharacters.Underscore | ResourceNameCharacters.Period | ResourceNameCharacters.Parentheses);
 
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-05-01". </summary>
-            public static readonly string V2025_05_01 = "2025-05-01";
+            /// <summary> API version "2026-05-01". </summary>
+            public static readonly string V2026_05_01 = "2026-05-01";
+            /// <summary> API version "2026-02-01". </summary>
+            public static readonly string V2026_02_01 = "2026-02-01";
+            /// <summary> API version "2026-01-01". </summary>
+            public static readonly string V2026_01_01 = "2026-01-01";
+            /// <summary> API version "2025-08-01". </summary>
+            public static readonly string V2025_08_01 = "2025-08-01";
         }
     }
 }
