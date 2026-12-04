@@ -261,8 +261,8 @@ namespace Azure.AI.AgentServer.Core.Storage
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
         public ListRequestOrder(string value) { throw null; }
-        public static Azure.AI.AgentServer.Core.Storage.ListRequestOrder Asc { get { throw null; } }
-        public static Azure.AI.AgentServer.Core.Storage.ListRequestOrder Desc { get { throw null; } }
+        public static Azure.AI.AgentServer.Core.Storage.ListRequestOrder Ascending { get { throw null; } }
+        public static Azure.AI.AgentServer.Core.Storage.ListRequestOrder Descending { get { throw null; } }
         public bool Equals(Azure.AI.AgentServer.Core.Storage.ListRequestOrder other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }

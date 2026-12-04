@@ -77,17 +77,31 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
 
         /// <summary> Gets an object representing a <see cref="FooConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="FooConfigurationResource"/> object. </returns>
         public virtual FooConfigurationResource GetFooConfigurationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == FooConfigurationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new FooConfigurationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="BarSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="BarSettingsResource"/> object. </returns>
         public virtual BarSettingsResource GetBarSettingsResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == BarSettingsResource.ResourceType && !string.Equals(id.Name, "current", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "current"), nameof(id));
+            }
             return new BarSettingsResource(Client, id);
         }
 
@@ -229,9 +243,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
 
         /// <summary> Gets an object representing a <see cref="HciVmInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HciVmInstanceResource"/> object. </returns>
         public virtual HciVmInstanceResource GetHciVmInstanceResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HciVmInstanceResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HciVmInstanceResource(Client, id);
         }
 
@@ -791,6 +812,21 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
         public virtual AcronymWidgetResource GetAcronymWidgetResource(ResourceIdentifier id)
         {
             return new AcronymWidgetResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="LocationSingletonResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="LocationSingletonResource"/> object. </returns>
+        public virtual LocationSingletonResource GetLocationSingletonResource(ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == LocationSingletonResource.ResourceType && !string.Equals(id.Name, "current", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "current"), nameof(id));
+            }
+            return new LocationSingletonResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="BarResource"/> along with the instance operations that can be performed on it but with no data. </summary>

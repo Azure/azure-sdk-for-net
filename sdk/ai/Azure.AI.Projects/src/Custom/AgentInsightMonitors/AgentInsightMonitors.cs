@@ -34,7 +34,7 @@ public partial class AgentInsightMonitors
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
     public virtual CollectionResult<AgentInsightMonitorListItem> GetAll(string after = default, string before = default, int? limit = default, MemoryStoreListOrder? order = default, string agentName = default, CancellationToken cancellationToken = default)
     {
-        return new AgentInsightMonitorsGetAllCollectionResultOfT(
+        return new GetAllCollectionResultOfT(
             client: this,
             after: after,
             before: before,
@@ -54,7 +54,7 @@ public partial class AgentInsightMonitors
     /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
     public virtual AsyncCollectionResult<AgentInsightMonitorListItem> GetAllAsync(string after = default, string before = default, int? limit = default, MemoryStoreListOrder? order = default, string agentName = default, CancellationToken cancellationToken = default)
     {
-        return new AgentInsightMonitorsGetAllAsyncCollectionResultOfT(
+        return new GetAllAsyncCollectionResultOfT(
             client: this,
             after: after,
             before: before,
@@ -80,7 +80,7 @@ public partial class AgentInsightMonitors
     {
         Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-        return new AgentInsightMonitorsGetRunsCollectionResultOfT(
+        return new GetRunsCollectionResultOfT(
             client: this,
             monitorId: monitorId,
             after: after,
@@ -108,7 +108,7 @@ public partial class AgentInsightMonitors
     {
         Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-        return new AgentInsightMonitorsGetRunsAsyncCollectionResultOfT(
+        return new GetRunsAsyncCollectionResultOfT(
             client: this,
             monitorId: monitorId,
             after: after,
@@ -138,7 +138,7 @@ public partial class AgentInsightMonitors
     {
         Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-        return new AgentInsightMonitorsGetInsightsCollectionResultOfT(
+        return new GetInsightsCollectionResultOfT(
             client: this,
             monitorId: monitorId,
             after: after,
@@ -170,7 +170,7 @@ public partial class AgentInsightMonitors
     {
         Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-        return new AgentInsightMonitorsGetInsightsAsyncCollectionResultOfT(
+        return new GetInsightsAsyncCollectionResultOfT(
             client: this,
             monitorId: monitorId,
             after: after,

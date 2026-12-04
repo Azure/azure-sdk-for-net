@@ -36,6 +36,24 @@ namespace Azure.Generator.Management.Tests.Providers
             Assert.That(rendered, Does.Not.Contain("ValidateResourceId"));
         }
 
+        [TestCase("current", true)]
+        [TestCase("{name}?query", false)]
+        public void SingletonResourceFactoryUsesNullValidationOnlyForFixedNames(string singletonName, bool expectsValidation)
+        {
+            var (client, models) = InputResourceData.ClientWithResource(singletonResourceName: singletonName);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models, clients: () => [client]);
+            var provider = plugin.Object.OutputLibrary.TypeProviders.OfType<MockableArmClientProvider>().Single();
+            var factory = provider.Methods.Single(m => m.Signature.Name == "GetResponseTypeResource");
+            var factoryProvider = new TestTypeProvider(
+                name: provider.Name,
+                ns: provider.Type.Namespace,
+                declarationModifiers: provider.DeclarationModifiers,
+                methods: [factory]);
+            var rendered = new TypeProviderWriter(factoryProvider).Write().Content;
+
+            Assert.That(rendered.Split("Argument.AssertNotNull(id, nameof(id))").Length - 1, Is.EqualTo(expectsValidation ? 1 : 0));
+        }
+
         private static IEnumerable<MethodInfo> ResourceFactories =>
             typeof(MockableAzureGeneratorMgmtTypeSpecTestsArmClient).GetMethods()
                 .Where(m => m.Name.StartsWith("Get", StringComparison.Ordinal)
