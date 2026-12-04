@@ -7,15 +7,11 @@
 - Upgraded API version to `2026-10-01`.
 - Added FIPS mode, immutable backups, and storage auto-grow threshold and increment settings.
 
-### Breaking Changes
-
 ### Bugs Fixed
 
 - Preserved PostgreSQL version types and JSON string serialization when upgrading the service API.
 - Restored optional arguments on the server data model factory for compatibility with existing mocking code.
 - Fixed an `ArgumentNullException` when converting null strings to nullable FIPS and immutable backup modes.
-
-### Other Changes
 
 ## 1.5.0-beta.2 (2026-06-28)
 
