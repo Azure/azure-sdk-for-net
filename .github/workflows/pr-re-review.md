@@ -156,6 +156,65 @@ jobs:
             Write-Host '::notice::The base branch predates the re-review size gate, so the re-review runs without a size limit.'
             Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'within_cap=true'
           }
+  notify_oversized_review:
+    needs: [size_gate]
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.size_gate.outputs.within_cap == 'false' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pr-re-review-notification-${{ github.event.pull_request.number }}
+      queue: max
+    permissions:
+      actions: read
+      issues: read
+      pull-requests: write
+    steps:
+      - name: Notify that manual review is needed for an oversized read set
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          REVIEW_CHARACTERS: ${{ needs.size_gate.outputs.characters }}
+          REVIEW_LIMIT: ${{ needs.size_gate.outputs.max_characters }}
+        with:
+          script: |
+            const characters = process.env.REVIEW_CHARACTERS;
+            const limit = process.env.REVIEW_LIMIT;
+            if (!/^\d+$/.test(characters) || !/^\d+$/.test(limit)) {
+              throw new Error('Missing read-set size or limit for the size-gate notification');
+            }
+            const reason = `The automated re-review was skipped because its read set is ${Number(characters).toLocaleString('en-US')} characters (limit: ${Number(limit).toLocaleString('en-US')}).`;
+            const eventPr = context.payload.pull_request;
+            if (!eventPr?.number || !eventPr.head?.sha || !eventPr.base?.sha) throw new Error('Missing pull request number or analyzed head/base SHA');
+            const { owner, repo } = context.repo;
+            const pull_number = eventPr.number;
+            const attemptNumber = Number(process.env.GITHUB_RUN_ATTEMPT);
+            if (!Number.isInteger(attemptNumber) || attemptNumber < 1) throw new Error('Missing workflow attempt number');
+            if (attemptNumber > 1) {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id: Number(process.env.GITHUB_RUN_ID), attempt_number: attemptNumber, per_page: 100 });
+              if (!jobs.some(job => job.name === 'size_gate' && job.run_attempt === attemptNumber && job.conclusion !== 'skipped')) {
+                throw new Error('The size_gate evidence is from an earlier attempt; rerun all jobs before notifying.');
+              }
+            }
+            const pr = await github.rest.pulls.get({ owner, repo, pull_number });
+            if (pr.data.state !== 'open' || pr.data.draft || pr.data.head.sha !== eventPr.head.sha) {
+              core.info('The pull request is closed, draft, or has a different head; no notification to post.');
+              return;
+            }
+            const marker = `<!-- pr-re-review-manual-review:pr-${pull_number} -->`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pull_number, per_page: 100 });
+            const previous = comments.find(comment => comment.user?.login === 'github-actions[bot]' && /^<!-- pr-re-review-manual-review:(?:\d+|pr-\d+) -->/.test(comment.body || '') && comment.body.includes('Please request a manual review'));
+            const url = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            const baseNote = pr.data.base.sha !== eventPr.base.sha ? ' The base has changed since this run.' : '';
+            const runLink = '[View workflow run]' + `(${url})`;
+            const body = `${marker}\n${reason} The run analyzed base \`${eventPr.base.sha}\`.${baseNote} Please request a manual review of commit \`${eventPr.head.sha}\` against the current base unless a later automated re-review completes. ${runLink}.\n\n&#45; by copilot`;
+            if (previous) {
+              if (previous.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pull_number, body });
+            }
+      - name: Fail oversized re-review
+        if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.size_gate.outputs.within_cap == 'false' }}
+        run: |
+          echo '::error::The automated re-review was skipped because the read set exceeds the size limit; manual review is needed.'
+          exit 1
   agent:
     needs: [size_gate]
     if: needs.size_gate.outputs.within_cap == 'true'
@@ -259,7 +318,7 @@ jobs:
             }
   notify_manual_review:
     needs: [size_gate, agent, validate_agent_output, safe_outputs, assess_publication]
-    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && (needs.size_gate.outputs.within_cap == 'false' || (needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true')))) }}
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && ((needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true')))) }}
     runs-on: ubuntu-latest
     concurrency:
       group: pr-re-review-notification-${{ github.event.pull_request.number }}
@@ -279,25 +338,14 @@ jobs:
       - name: Notify that manual review is needed
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          REVIEW_OVERSIZED: ${{ needs.size_gate.outputs.within_cap == 'false' }}
           REVIEW_BLOCKED: ${{ needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true'))) }}
           REVIEW_OUTPUT_TYPES: ${{ needs.agent.outputs.output_types }}
-          REVIEW_CHARACTERS: ${{ needs.size_gate.outputs.characters }}
-          REVIEW_LIMIT: ${{ needs.size_gate.outputs.max_characters }}
         with:
           script: |
             const fs = require('fs');
             const path = require('path');
-            const oversized = process.env.REVIEW_OVERSIZED === 'true';
             let reason;
-            if (oversized) {
-              const characters = process.env.REVIEW_CHARACTERS;
-              const limit = process.env.REVIEW_LIMIT;
-              if (!/^\d+$/.test(characters) || !/^\d+$/.test(limit)) {
-                throw new Error('Missing read-set size or limit for the size-gate notification');
-              }
-              reason = `The automated re-review was skipped because its read set is ${Number(characters).toLocaleString('en-US')} characters (limit: ${Number(limit).toLocaleString('en-US')}).`;
-            } else if (process.env.REVIEW_BLOCKED === 'true') {
+            if (process.env.REVIEW_BLOCKED === 'true') {
               reason = 'The automated re-review did not finish publishing its results.';
             } else {
               let types = process.env.REVIEW_OUTPUT_TYPES.split(',').filter(Boolean);
@@ -319,9 +367,8 @@ jobs:
             if (!Number.isInteger(attemptNumber) || attemptNumber < 1) throw new Error('Missing workflow attempt number');
             if (attemptNumber > 1) {
               const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id: Number(process.env.GITHUB_RUN_ID), attempt_number: attemptNumber, per_page: 100 });
-              const sourceJob = oversized ? 'size_gate' : 'agent';
-              if (!jobs.some(job => job.name === sourceJob && job.run_attempt === attemptNumber && job.conclusion !== 'skipped')) {
-                throw new Error(`The ${sourceJob} evidence is from an earlier attempt; rerun all jobs before notifying.`);
+              if (!jobs.some(job => job.name === 'agent' && job.run_attempt === attemptNumber && job.conclusion !== 'skipped')) {
+                throw new Error('The agent evidence is from an earlier attempt; rerun all jobs before notifying.');
               }
             }
             const pr = await github.rest.pulls.get({ owner, repo, pull_number });
@@ -347,11 +394,6 @@ jobs:
         if: ${{ always() && needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true')) }}
         run: |
           echo '::error::The automated re-review did not finish publishing its results; manual review is needed.'
-          exit 1
-      - name: Fail oversized re-review
-        if: ${{ always() && needs.size_gate.outputs.within_cap == 'false' }}
-        run: |
-          echo '::error::The automated re-review was skipped because the read set exceeds the size limit; manual review is needed.'
           exit 1
   update_manual_review:
     needs: [agent, detection, validate_agent_output, safe_outputs, assess_publication, unresolve_review_thread]
