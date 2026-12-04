@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Converts a string to a <see cref="SubnetJoinPolicyMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SubnetJoinPolicyMode?(string value) => value == null ? null : new SubnetJoinPolicyMode(value);
+        public static implicit operator SubnetJoinPolicyMode?(string value) => value == null ? (SubnetJoinPolicyMode?)null : new SubnetJoinPolicyMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

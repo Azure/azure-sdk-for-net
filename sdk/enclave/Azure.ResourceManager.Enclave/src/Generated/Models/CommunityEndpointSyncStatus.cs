@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Converts a string to a <see cref="CommunityEndpointSyncStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CommunityEndpointSyncStatus?(string value) => value == null ? null : new CommunityEndpointSyncStatus(value);
+        public static implicit operator CommunityEndpointSyncStatus?(string value) => value == null ? (CommunityEndpointSyncStatus?)null : new CommunityEndpointSyncStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

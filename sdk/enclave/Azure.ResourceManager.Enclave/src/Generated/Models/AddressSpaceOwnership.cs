@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Converts a string to a <see cref="AddressSpaceOwnership"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AddressSpaceOwnership?(string value) => value == null ? null : new AddressSpaceOwnership(value);
+        public static implicit operator AddressSpaceOwnership?(string value) => value == null ? (AddressSpaceOwnership?)null : new AddressSpaceOwnership(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

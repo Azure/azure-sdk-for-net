@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Converts a string to a <see cref="VirtualEnclaveCommunityEndpointRuleDirection"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VirtualEnclaveCommunityEndpointRuleDirection?(string value) => value == null ? null : new VirtualEnclaveCommunityEndpointRuleDirection(value);
+        public static implicit operator VirtualEnclaveCommunityEndpointRuleDirection?(string value) => value == null ? (VirtualEnclaveCommunityEndpointRuleDirection?)null : new VirtualEnclaveCommunityEndpointRuleDirection(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

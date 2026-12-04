@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <summary> Converts a string to a <see cref="VirtualEnclaveSubnetPurpose"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VirtualEnclaveSubnetPurpose?(string value) => value == null ? null : new VirtualEnclaveSubnetPurpose(value);
+        public static implicit operator VirtualEnclaveSubnetPurpose?(string value) => value == null ? (VirtualEnclaveSubnetPurpose?)null : new VirtualEnclaveSubnetPurpose(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
