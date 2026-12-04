@@ -24,12 +24,12 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="VoiceConversation"/>. </summary>
         /// <param name="id"> The unique id of the conversation. </param>
         /// <param name="status"> The lifecycle status of the conversation. </param>
-        /// <param name="createdOn"> The Unix timestamp (in seconds) for when the conversation was created. </param>
-        internal VoiceConversation(string id, VoiceConversationStatus status, DateTimeOffset createdOn)
+        /// <param name="createdAt"> The Unix timestamp (in seconds) for when the conversation was created. </param>
+        internal VoiceConversation(string id, VoiceConversationStatus status, DateTimeOffset createdAt)
         {
             Id = id;
             Status = status;
-            CreatedOn = createdOn;
+            CreatedAt = createdAt;
             Metadata = new ChangeTrackingDictionary<string, string>();
         }
 
@@ -37,19 +37,19 @@ namespace Azure.AI.Projects.Agents
         /// <param name="id"> The unique id of the conversation. </param>
         /// <param name="object"> The object type. Always `voice.conversation`. </param>
         /// <param name="status"> The lifecycle status of the conversation. </param>
-        /// <param name="createdOn"> The Unix timestamp (in seconds) for when the conversation was created. </param>
-        /// <param name="completedOn"> The Unix timestamp (in seconds) for when session and persistence finalization reached the terminal `completed` or `failed` status. Absent while `status` is `in_progress`. </param>
+        /// <param name="createdAt"> The Unix timestamp (in seconds) for when the conversation was created. </param>
+        /// <param name="completedAt"> The Unix timestamp (in seconds) for when session and persistence finalization reached the terminal `completed` or `failed` status. Absent while `status` is `in_progress`. </param>
         /// <param name="metadata"> A set of key-value pairs attached to the conversation. </param>
         /// <param name="usage"> Final aggregate token usage across all responses in this conversation. Absent while `status` is `in_progress` and populated after successful `completed` finalization; it may be absent when `status` is `failed`, and values are not guaranteed to be reported incrementally. </param>
         /// <param name="lastError"> The terminal error that prevented persistence finalization. Present only when `status` is `failed`. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceConversation(string id, string @object, VoiceConversationStatus status, DateTimeOffset createdOn, DateTimeOffset? completedOn, IDictionary<string, string> metadata, RealtimeResponseUsage usage, FoundryOpenAIError lastError, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VoiceConversation(string id, string @object, VoiceConversationStatus status, DateTimeOffset createdAt, DateTimeOffset? completedAt, IDictionary<string, string> metadata, RealtimeResponseUsage usage, FoundryOpenAIError lastError, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Object = @object;
             Status = status;
-            CreatedOn = createdOn;
-            CompletedOn = completedOn;
+            CreatedAt = createdAt;
+            CompletedAt = completedAt;
             Metadata = metadata;
             Usage = usage;
             LastError = lastError;
@@ -66,10 +66,10 @@ namespace Azure.AI.Projects.Agents
         public VoiceConversationStatus Status { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the conversation was created. </summary>
-        public DateTimeOffset CreatedOn { get; }
+        public DateTimeOffset CreatedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when session and persistence finalization reached the terminal `completed` or `failed` status. Absent while `status` is `in_progress`. </summary>
-        public DateTimeOffset? CompletedOn { get; }
+        public DateTimeOffset? CompletedAt { get; }
 
         /// <summary> A set of key-value pairs attached to the conversation. </summary>
         public IDictionary<string, string> Metadata { get; }
