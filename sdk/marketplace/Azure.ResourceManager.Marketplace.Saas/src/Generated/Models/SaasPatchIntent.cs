@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Marketplace.Saas.Models
 
         /// <summary> Converts a string to a <see cref="SaasPatchIntent"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SaasPatchIntent?(string value) => value == null ? null : new SaasPatchIntent(value);
+        public static implicit operator SaasPatchIntent?(string value) => value == null ? (SaasPatchIntent?)null : new SaasPatchIntent(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

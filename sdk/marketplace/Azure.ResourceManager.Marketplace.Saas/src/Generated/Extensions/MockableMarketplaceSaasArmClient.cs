@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.Marketplace.Saas.Mocking
         /// <returns> Returns a <see cref="SaasResource"/> object. </returns>
         public virtual SaasResource GetSaasResource(ResourceIdentifier id)
         {
-            SaasResource.ValidateResourceId(id);
             return new SaasResource(Client, id);
         }
 
@@ -40,7 +39,6 @@ namespace Azure.ResourceManager.Marketplace.Saas.Mocking
         /// <returns> Returns a <see cref="SaasTenantResource"/> object. </returns>
         public virtual SaasTenantResource GetSaasTenantResource(ResourceIdentifier id)
         {
-            SaasTenantResource.ValidateResourceId(id);
             return new SaasTenantResource(Client, id);
         }
     }

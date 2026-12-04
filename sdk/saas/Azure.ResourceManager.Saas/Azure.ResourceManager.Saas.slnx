@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="src/Azure.ResourceManager.Saas.csproj" />
-  <Project Path="tests/Azure.ResourceManager.Saas.Tests.csproj" />
-</Solution>

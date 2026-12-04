@@ -10,12 +10,12 @@ using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.TestFramework;
 using Azure.Core.Tests;
+using Azure.ResourceManager.Marketplace.Saas.Models;
 using Azure.ResourceManager.Resources;
-using Azure.ResourceManager.Saas.Models;
 using NUnit.Framework;
 using Assert = NUnit.Framework.Legacy.ClassicAssert;
 
-namespace Azure.ResourceManager.Saas.Tests
+namespace Azure.ResourceManager.Marketplace.Saas.Tests
 {
     public class SaasOperationsTests : ClientTestBase
     {
@@ -169,14 +169,14 @@ namespace Azure.ResourceManager.Saas.Tests
             ResourceGroupResource group = CreateArmClient(transport).GetResourceGroupResource(ResourceId.Parent);
             var content = new SaasPurchaseValidationContent("global",
                 new SaasPurchaseValidationProperties(ResourceName) { ProductCode = "invalid-product", IsAutoRenew = false });
-            using var listener = new ClientDiagnosticListener("Azure.ResourceManager.Saas.Mocking", asyncLocal: true);
+            using var listener = new ClientDiagnosticListener("Azure.ResourceManager.Marketplace.Saas.Mocking", asyncLocal: true);
 
             Response<SaasResourceValidationResult> response = await group.ValidatePurchaseAsync(content);
 
             Assert.IsFalse(response.Value.IsValid);
             Assert.AreEqual("InvalidProductCode", response.Value.Details[0].Code);
             Assert.AreEqual("The product was not found.", response.Value.Details[0].Message);
-            listener.AssertScope("MockableSaasResourceGroupResource.ValidatePurchase",
+            listener.AssertScope("MockableMarketplaceSaasResourceGroupResource.ValidatePurchase",
                 new KeyValuePair<string, string>("az.namespace", "Microsoft.SaaS"));
             AssertRequest(transport.SingleRequest, RequestMethod.Post, ResourceId.Parent + "/providers/Microsoft.SaaS/validate");
             using JsonDocument body = ReadBody(transport.SingleRequest);

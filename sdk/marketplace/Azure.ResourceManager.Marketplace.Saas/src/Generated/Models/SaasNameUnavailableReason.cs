@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Marketplace.Saas.Models
 
         /// <summary> Converts a string to a <see cref="SaasNameUnavailableReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SaasNameUnavailableReason?(string value) => value == null ? null : new SaasNameUnavailableReason(value);
+        public static implicit operator SaasNameUnavailableReason?(string value) => value == null ? (SaasNameUnavailableReason?)null : new SaasNameUnavailableReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

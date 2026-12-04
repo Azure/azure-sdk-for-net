@@ -1,5 +1,5 @@
 directory: specification/saas/resource-manager/Microsoft.SaaS/Saas
-commit: d69b4d39e001225415ecd1706763b20cf67e3a06
+commit: e533aac6d974f16695e6ea2b2a3fab012e637b1e
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

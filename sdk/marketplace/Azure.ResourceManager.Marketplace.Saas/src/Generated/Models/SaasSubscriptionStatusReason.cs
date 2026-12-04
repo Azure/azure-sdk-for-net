@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Marketplace.Saas.Models
 
         /// <summary> Converts a string to a <see cref="SaasSubscriptionStatusReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SaasSubscriptionStatusReason?(string value) => value == null ? null : new SaasSubscriptionStatusReason(value);
+        public static implicit operator SaasSubscriptionStatusReason?(string value) => value == null ? (SaasSubscriptionStatusReason?)null : new SaasSubscriptionStatusReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

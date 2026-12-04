@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Marketplace.Saas.Models
 
         /// <summary> Converts a string to a <see cref="SaasDeletionSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SaasDeletionSource?(string value) => value == null ? null : new SaasDeletionSource(value);
+        public static implicit operator SaasDeletionSource?(string value) => value == null ? (SaasDeletionSource?)null : new SaasDeletionSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -1,4 +1,4 @@
-# Azure.ResourceManager.Marketplace.Saas management client library for .NET
+# Azure Marketplace SaaS management client library for .NET
 
 This library supports managing Microsoft Azure resources.
 
