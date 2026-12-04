@@ -624,10 +624,15 @@ function Get-PrReReviewReplayResult {
         ThreadsBefore = [int]$Replay.threads
         ThreadsNow = [int]$Replay.threads
     }
+    $threadComments = @(foreach ($comment in @($Replay.threadComments)) {
+        if ($comment -is [System.Collections.IDictionary]) { [pscustomobject]@{ Id = $comment.id; Body = [string]$comment.body } }
+    })
+    $sdkOwners = [string[]]@($Replay.sdkOwners | Where-Object { $_ })
     $checks = [ordered]@{}
     foreach ($check in @(
         @{ Name = 'coverage'; Script = { Assert-PrReReviewOutput -AgentOutput $AgentOutput -Expected $expected } }
         @{ Name = 'readCoverage'; Script = { Assert-PrReReviewReadCoverage -AgentOutput $AgentOutput -MarkersPath $MarkersPath -SessionLogPath $SessionLogPath } }
+        @{ Name = 'reRaises'; Script = { Assert-PrReReviewReRaises -AgentOutput $AgentOutput -ThreadComments $threadComments -Repository ([string]$Replay.repository) -Number ([int]$Replay.pullRequest) -SdkOwners $sdkOwners } }
     )) {
         try {
             $checks[$check.Name] = [ordered]@{ passed = $true; message = [string](& $check.Script) }
@@ -645,7 +650,7 @@ function Get-PrReReviewReplayResult {
     $types = @($items | ForEach-Object { $_.type })
     $incompleteTypes = $script:IncompleteTypes
     $outcome = if ($types -ccontains 'submit_pull_request_review') {
-        if ($checks.coverage.passed -and $checks.readCoverage.passed) { 'would-publish' } else { 'blocked' }
+        if (@($checks.Values | Where-Object { !$_.passed }).Count -eq 0) { 'would-publish' } else { 'blocked' }
     } elseif (@($types | Where-Object { $incompleteTypes -ccontains $_ }).Count -gt 0) {
         'incomplete'
     } else {
@@ -659,6 +664,7 @@ function Get-PrReReviewReplayResult {
         outcome = $outcome
         coverage = $checks.coverage
         readCoverage = $checks.readCoverage
+        reRaises = $checks.reRaises
         contaminated = $contamination.Count -gt 0
         contamination = $contamination
         items = $items

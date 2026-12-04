@@ -49,6 +49,7 @@ if ($replay) {
 $recoveredPatches = Export-PrReReviewInput -Files $pullRequest.Files -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -MergeBaseSha "$($pullRequest.MergeBaseSha)" -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS
 Write-Host "Exported $($pullRequest.Files.Count) changed files at $($pullRequest.HeadSha) to $env:REVIEW_INPUT_DIR."
 
+$owners = @()
 if (!$ReadSetOnly) {
     $baseSha = if ($replay) { $env:REPLAY_BASE_SHA } else { $env:PR_BASE_SHA }
     try {
@@ -69,17 +70,20 @@ if (!$ReadSetOnly) {
 }
 
 if ($replay) {
-    $threads = Export-PrReReviewHistory -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:REPLAY_PULL_REQUEST) -HeadSha $env:REPLAY_HEAD_SHA -BaseSha $env:REPLAY_BASE_SHA -Files $pullRequest.Files -Cutoff $cutoff -InputDirectory $env:REVIEW_INPUT_DIR
+    $threadComments = @(Export-PrReReviewHistory -Repository $env:GITHUB_REPOSITORY -Number ([int]$env:REPLAY_PULL_REQUEST) -HeadSha $env:REPLAY_HEAD_SHA -BaseSha $env:REPLAY_BASE_SHA -Files $pullRequest.Files -Cutoff $cutoff -InputDirectory $env:REVIEW_INPUT_DIR)
     # Stored beside the markers, outside the agent's view, for the replay guard.
     $summary = [ordered]@{
+        repository = $env:GITHUB_REPOSITORY
         pullRequest = [int]$env:REPLAY_PULL_REQUEST
         headSha = $env:REPLAY_HEAD_SHA
         baseSha = $env:REPLAY_BASE_SHA
         mergeBaseSha = $pullRequest.MergeBaseSha
         historyCutoff = $env:REPLAY_HISTORY_CUTOFF
         changedFiles = $pullRequest.Files.Count
-        threads = $threads
+        threads = $threadComments.Count
+        threadComments = $threadComments
+        sdkOwners = $owners
     }
-    [IO.File]::WriteAllText((Join-Path ([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($env:REVIEW_INPUT_MARKERS))) 'replay.json'), (ConvertTo-Json -InputObject $summary))
-    Write-Host "Exported the review history of #$env:REPLAY_PULL_REQUEST as of $env:REPLAY_HISTORY_CUTOFF ($threads review threads) for a replay."
+    [IO.File]::WriteAllText((Join-Path ([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($env:REVIEW_INPUT_MARKERS))) 'replay.json'), (ConvertTo-Json -InputObject $summary -Depth 5))
+    Write-Host "Exported the review history of #$env:REPLAY_PULL_REQUEST as of $env:REPLAY_HISTORY_CUTOFF ($($threadComments.Count) review threads) for a replay."
 }

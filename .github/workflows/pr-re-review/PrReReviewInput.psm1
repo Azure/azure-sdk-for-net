@@ -298,6 +298,7 @@ query($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
               author { login }
               body
               createdAt
+              databaseId
               publishedAt
               url
               path
@@ -413,6 +414,7 @@ function Export-PrReReviewHistory {
 
     $owner, $name = $Repository -split '/', 2
     $threads = [System.Collections.Generic.List[object]]::new()
+    $firstComments = [System.Collections.Generic.List[object]]::new()
     $cursor = $null
     for ($page = 1; ; $page++) {
         if ($page -gt 100) { throw "Pull request #$Number has more review-thread pages than a replay reads." }
@@ -430,6 +432,7 @@ function Export-PrReReviewHistory {
             })
             if ($nodes.Count -eq 0 -or $comments.Count -eq 0 -or $comments[0].html_url -cne $nodes[0].url) { continue }
             $threads.Add([ordered]@{ id = $thread.id; is_resolved = $thread.isResolved; is_outdated = $thread.isOutdated; is_collapsed = $thread.isCollapsed; total_count = $comments.Count; comments = $comments })
+            $firstComments.Add([ordered]@{ id = [long]$nodes[0].databaseId; body = [string]$nodes[0].body })
         }
         if (!$connection.pageInfo.hasNextPage) { break }
         $cursor = $connection.pageInfo.endCursor
@@ -467,7 +470,8 @@ function Export-PrReReviewHistory {
     [IO.File]::WriteAllText((Join-Path $directory 'review-threads.json'), (ConvertTo-Json -InputObject ([ordered]@{ totalCount = $threads.Count; pageInfo = [ordered]@{ hasNextPage = $false }; review_threads = $threads.ToArray() }) -Depth 10))
     [IO.File]::WriteAllText((Join-Path $directory 'reviews.json'), (ConvertTo-Json -InputObject $reviews -Depth 5))
     [IO.File]::WriteAllText((Join-Path $directory 'issue-comments.json'), (ConvertTo-Json -InputObject $comments -Depth 5))
-    return $threads.Count
+    # The replay guard checks re-raises against the first comment of each thread visible at the cutoff.
+    return $firstComments.ToArray()
 }
 
 # The .NET SDK owners a re-review asks to weigh in on a concern that was dismissed twice.

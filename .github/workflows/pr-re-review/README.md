@@ -29,7 +29,7 @@ gh workflow run pr-re-review.lock.yml --repo Azure/azure-sdk-for-net --ref <bran
 The `pr-re-review-replay` artifact holds `replay-result.json`, and the job summary shows the same verdicts.
 
 - `outcome`: `would-publish`, `blocked` (a review the guard would have refused), `incomplete` (`report_incomplete` or another incomplete-work output), or `no-review`.
-- `coverage` and `readCoverage`: the publication guard's checks, evaluated against the replayed history and files.
+- `coverage`, `readCoverage`, and `reRaises`: the publication guard's checks, evaluated against the replayed history and files. `reRaises` uses the review threads public at the cutoff and the .NET SDK owners in CODEOWNERS at `base_sha`.
 - `contaminated` and `contamination`: tool calls that read the pull request, its history, or code at any other commit. They can reveal what happened after the cutoff, such as the fixes, so do not score a contaminated run unless every flagged call failed and returned nothing.
 - `items`: everything the agent submitted, including the review body and inline comments to score.
 
