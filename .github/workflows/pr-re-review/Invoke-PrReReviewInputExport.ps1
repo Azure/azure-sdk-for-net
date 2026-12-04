@@ -5,8 +5,8 @@
 
 [CmdletBinding()]
 param(
-    # The size gate measures only the read set, which does not include the dependency report.
-    [switch]$SkipDependencyReport
+    # The size gate measures only the read set, which includes neither the dependency report nor the .NET SDK owners.
+    [switch]$ReadSetOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -49,7 +49,7 @@ if ($replay) {
 $recoveredPatches = Export-PrReReviewInput -Files $pullRequest.Files -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -MergeBaseSha "$($pullRequest.MergeBaseSha)" -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS
 Write-Host "Exported $($pullRequest.Files.Count) changed files at $($pullRequest.HeadSha) to $env:REVIEW_INPUT_DIR."
 
-if (!$SkipDependencyReport) {
+if (!$ReadSetOnly) {
     $baseSha = if ($replay) { $env:REPLAY_BASE_SHA } else { $env:PR_BASE_SHA }
     try {
         $reported = Export-PrReReviewDependencyReport -Files $pullRequest.Files -RecoveredPatches $recoveredPatches -Repository $env:GITHUB_REPOSITORY -HeadSha $pullRequest.HeadSha -BaseSha $baseSha -InputDirectory $env:REVIEW_INPUT_DIR
@@ -57,6 +57,14 @@ if (!$SkipDependencyReport) {
     } catch {
         # The report is supporting evidence, so a review without it is still worth running.
         Write-Host "::warning::Could not write the dependency report: $($_.Exception.Message)"
+    }
+    $number = if ($replay) { [int]$env:REPLAY_PULL_REQUEST } else { [int]$env:PR_NUMBER }
+    try {
+        $owners = @(Export-PrReReviewSdkOwners -Repository $env:GITHUB_REPOSITORY -Number $number -BaseSha $baseSha -InputDirectory $env:REVIEW_INPUT_DIR -MarkersPath $env:REVIEW_INPUT_MARKERS)
+        Write-Host ".NET SDK owners to ask about a concern dismissed twice: $(if ($owners.Count) { $owners -join ', ' } else { 'none' })."
+    } catch {
+        # Without the file, a second re-raise asks no one.
+        Write-Host "::warning::Could not export the .NET SDK owners: $($_.Exception.Message)"
     }
 }
 

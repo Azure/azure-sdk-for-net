@@ -470,6 +470,52 @@ function Export-PrReReviewHistory {
     return $threads.Count
 }
 
+# The .NET SDK owners a re-review asks to weigh in on a concern that was dismissed twice.
+function Get-PrReReviewSdkOwners {
+    param([Parameter(Mandatory)][AllowEmptyString()][string]$CodeOwners, [AllowEmptyString()][string]$Author)
+
+    $owners = @()
+    foreach ($line in $CodeOwners -split '\r?\n') {
+        $fields = @(($line -replace '#.*$', '').Trim() -split '\s+' | Where-Object { $_ })
+        # CODEOWNERS applies the last matching line, and /sdk/ names the .NET SDK team's default library owners.
+        if ($fields.Count -gt 0 -and $fields[0] -ceq '/sdk/') {
+            $owners = @($fields | Select-Object -Skip 1)
+        }
+    }
+    $logins = [System.Collections.Generic.List[string]]::new()
+    foreach ($owner in $owners) {
+        # Team handles contain a slash; the re-review asks people.
+        if ($owner -cmatch '^@(?<login>[A-Za-z0-9][A-Za-z0-9-]{0,38})$') {
+            $login = $Matches['login']
+            if ($login -ine $Author -and !@($logins | Where-Object { $_ -ieq $login })) {
+                $logins.Add($login)
+            }
+        }
+    }
+    return $logins.ToArray()
+}
+
+function Export-PrReReviewSdkOwners {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][string]$BaseSha,
+        [Parameter(Mandatory)][string]$InputDirectory,
+        [Parameter(Mandatory)][string]$MarkersPath
+    )
+
+    $author = (ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/pulls/$Number"))).user.login
+    $codeOwners = Invoke-PrReReviewGhApi -Raw -Arguments @('-H', 'Accept: application/vnd.github.raw+json', "repos/$Repository/contents/.github/CODEOWNERS?ref=$BaseSha")
+    $owners = @(Get-PrReReviewSdkOwners -CodeOwners ([string]$codeOwners) -Author ([string]$author))
+    $json = ConvertTo-Json -InputObject $owners -Compress
+    # The agent reads one copy; the publication guard reads the other from the exported-patch markers artifact.
+    foreach ($directory in $InputDirectory, [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($MarkersPath))) {
+        [void][IO.Directory]::CreateDirectory($directory)
+        [IO.File]::WriteAllText((Join-Path $directory 'sdk-owners.json'), $json)
+    }
+    return $owners
+}
+
 # This repository's package source in NuGet.Config, which also proxies the nuget.org packages it uses.
 $script:PackageFeedIndex = 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-net/nuget/v3/index.json'
 # Package items as this repository writes them, with attributes in any order. A scan stops at the next '<', which XML doesn't
@@ -848,4 +894,4 @@ function Export-PrReReviewDependencyReport {
     return $pins.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport
