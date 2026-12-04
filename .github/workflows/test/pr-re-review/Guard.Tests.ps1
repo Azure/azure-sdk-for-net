@@ -5,8 +5,8 @@
 # Licensed under the MIT License.
 
 BeforeAll {
-    $script:GuardDirectory = $PSScriptRoot
-    $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..' '..' '..')).Path
+    $script:GuardDirectory = Join-Path $PSScriptRoot '..' '..' 'pr-re-review'
+    $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..' '..' '..' '..')).Path
     $script:Complete = 'Coverage: 64/64 threads fetched, 14/14 unresolved threads verified, 32/32 changed files reviewed'
     $script:HeadSha = 'a' * 40
     $script:BaseSha = 'b' * 40
@@ -16,6 +16,7 @@ BeforeAll {
         PR_NUMBER = '63126'
         PR_HEAD_SHA = $script:HeadSha
         PR_BASE_SHA = $script:BaseSha
+        PR_BASE_REF = 'main'
         PR_UPDATED_AT = '2026-11-03T00:35:00Z'
         GH_TOKEN = 'token'
         GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql'
@@ -43,7 +44,7 @@ BeforeAll {
             [ordered]@{ path = $path; marker = $marker; chunks = @(@{ content = "+changed line`n# End of review input [$marker]" }) }
         })
         $path = Join-Path $TestDrive "markers-$([guid]::NewGuid()).json"
-        [IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject ([ordered]@{ headSha = 'abc1234'; files = $files }) -Depth 10))
+        [IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject ([ordered]@{ headSha = $script:HeadSha; files = $files }) -Depth 10))
         return [pscustomobject]@{ Path = $path; Files = $files }
     }
 
@@ -159,7 +160,7 @@ BeforeAll {
 
 Describe 'Assert-PrReReviewOutput' {
     BeforeAll {
-        Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+        Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewGuard.psm1') -Force
     }
 
     It 'rejects run 40400877253, which reviewed 50 of 64 threads and skipped Steps 2 and 3' {
@@ -302,7 +303,7 @@ Describe 'Assert-PrReReviewOutput' {
 
 Describe 'Get-PrReReviewTotals' {
     BeforeAll {
-        Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+        Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewGuard.psm1') -Force
         $script:TotalsArguments = @{ Repository = 'Azure/azure-sdk-for-net'; Number = 63126; AnalyzedHeadSha = $script:HeadSha; Since = '2026-11-03T00:35:00Z'; Token = 'token' }
     }
 
@@ -349,7 +350,7 @@ Describe 'Get-PrReReviewTotals' {
 
 Describe 'Assert-PrReReviewReadCoverage' {
     BeforeAll {
-        Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+        Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewGuard.psm1') -Force
         $script:Paths = @('sdk/widgets/Azure.Widgets/CHANGELOG.md', 'sdk/widgets/Azure.Widgets/src/WidgetClient.cs', 'sdk/widgets/Azure.Widgets/api/Azure.Widgets.net8.0.cs')
         $script:CompleteOutput = New-AgentOutput @(New-Review "Re-review of head abc1234.`n`n$script:Complete")
     }
@@ -515,7 +516,7 @@ Describe 'Invoke-PrReReviewCoverageGuard.ps1' {
 
 Describe 'Compiled re-review publication guard' {
     BeforeAll {
-        Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+        Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewGuard.psm1') -Force
         $script:Steps = Get-CompiledSteps
         $script:StepNames = [string[]]@($script:Steps | ForEach-Object Name)
 
@@ -536,7 +537,7 @@ Describe 'Compiled re-review publication guard' {
             $run = @((Get-YamlBlock $guard.Lines.ToArray() 'run: |' 8) | ForEach-Object Trim | Where-Object { $_ })
             $run | Should -Be @('./.github/workflows/pr-re-review/Invoke-PrReReviewGuard.ps1', './.github/workflows/pr-re-review/Invoke-PrReReviewCoverageGuard.ps1')
             $environment = Get-StepMapping $guard 'env'
-            @($environment.Keys | Sort-Object) | Should -Be @('AGENT_OUTPUT', 'AGENT_SESSION_LOG', 'GH_TOKEN', 'PR_BASE_SHA', 'PR_HEAD_SHA', 'PR_NUMBER', 'PR_UPDATED_AT', 'REVIEW_INPUT_MARKERS')
+            @($environment.Keys | Sort-Object) | Should -Be @('AGENT_OUTPUT', 'AGENT_SESSION_LOG', 'GH_TOKEN', 'PR_BASE_REF', 'PR_BASE_SHA', 'PR_HEAD_SHA', 'PR_NUMBER', 'PR_UPDATED_AT', 'REVIEW_INPUT_MARKERS')
             $environment['AGENT_OUTPUT'] | Should -BeExactly '${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}'
             $environment['AGENT_SESSION_LOG'] | Should -BeExactly '/tmp/gh-aw/agent-session.jsonl'
             $environment['REVIEW_INPUT_MARKERS'] | Should -BeExactly '${{ runner.temp }}/pr-re-review-input/markers.json'
@@ -544,6 +545,7 @@ Describe 'Compiled re-review publication guard' {
             $environment['PR_NUMBER'] | Should -BeExactly '${{ github.event.pull_request.number }}'
             $environment['PR_HEAD_SHA'] | Should -BeExactly '${{ github.event.pull_request.head.sha }}'
             $environment['PR_BASE_SHA'] | Should -BeExactly '${{ github.event.pull_request.base.sha }}'
+            $environment['PR_BASE_REF'] | Should -BeExactly '${{ github.event.pull_request.base.ref }}'
             $environment['PR_UPDATED_AT'] | Should -BeExactly '${{ github.event.pull_request.updated_at }}'
             $values = $script:GuardEnvironment + @{ AGENT_OUTPUT = $AgentOutputPath; AGENT_SESSION_LOG = $SessionLogPath; REVIEW_INPUT_MARKERS = $MarkersPath }
             $previous = @{}
@@ -731,7 +733,8 @@ Describe 'Compiled re-review publication guard' {
         $path = Join-Path $TestDrive 'agent_output.json'
         $output = New-AgentOutput @(New-Review "Re-review of head abc1234.`n`n$script:Complete`n`nNo new findings.")
         [IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject $output -Depth 10 -Compress))
-        { Invoke-CompiledGuard $path } | Should -Throw -ExpectedMessage '*changed files*'
+        $markers = New-ReviewInputMarkers @('src/Client.cs')
+        { Invoke-CompiledGuard $path (New-NamesOnlySessionLog) $markers.Path } | Should -Throw -ExpectedMessage '*changed files*'
     }
 }
 
@@ -801,6 +804,34 @@ Describe 'Compiled re-review input export' {
         Get-StepProperty (Get-AgentStep 'Remove exported-patch markers from the runner') 'run' | Should -BeExactly 'rm -rf "${RUNNER_TEMP}/pr-re-review-input"'
     }
 
+    It 'enforces the size gate limit on the exported read set (<Limit>, <Characters> characters)' -ForEach @(
+        @{ Limit = '800000'; Characters = 700001; Throws = $false }
+        @{ Limit = '800000'; Characters = 800001; Throws = $true }
+        @{ Limit = '25'; Characters = 26; Throws = $true }
+        @{ Limit = 'unlimited'; Characters = 800001; Throws = $false }
+        @{ Limit = ''; Characters = 1; Throws = $true }
+        @{ Limit = 'invalid'; Characters = 1; Throws = $true }
+    ) {
+        $export = Get-AgentStep 'Export changed-file patches for the re-review'
+        $environment = Get-StepMapping $export 'env'
+        $environment['REVIEW_MAX_CHARACTERS'] | Should -BeExactly '${{ needs.size_gate.outputs.max_characters }}'
+        $run = ($export.Lines -join "`n")
+        $check = [regex]::Match($run, '(?ms)^\s*\$readSet = .*?(?=^\s*\$tree = )').Value
+        $check | Should -Not -BeNullOrEmpty
+        $previousInput = $env:REVIEW_INPUT_DIR
+        $previousMax = $env:REVIEW_MAX_CHARACTERS
+        try {
+            $env:REVIEW_INPUT_DIR = $TestDrive
+            $env:REVIEW_MAX_CHARACTERS = $Limit
+            [IO.File]::WriteAllText((Join-Path $TestDrive 'files.json'), "{`"readSet`":{`"characters`":$Characters}}")
+            if ($Throws) { { & ([scriptblock]::Create($check)) } | Should -Throw }
+            else { { & ([scriptblock]::Create($check)) } | Should -Not -Throw }
+        } finally {
+            $env:REVIEW_INPUT_DIR = $previousInput
+            $env:REVIEW_MAX_CHARACTERS = $previousMax
+        }
+    }
+
     It 'exports the patches inside the agent sandbox mounts and keeps the markers outside them' {
         $execute = (Get-AgentStep 'Execute GitHub Copilot CLI').Lines -join "`n"
         $mounts = @([regex]::Matches($execute, '--mount "?([^":\s]+):([^":\s]+):r[ow]') | ForEach-Object { $_.Groups[2].Value.TrimEnd('/') + '/' })
@@ -868,6 +899,11 @@ Describe 'Compiled re-review size gate' {
         @($permissions | Where-Object { $_ -match ': write$' }) | Should -BeNullOrEmpty
     }
 
+    It 'passes the gate limit, or the measured size for an older gate, to the agent' {
+        $outputs = Get-YamlBlock (Get-CompiledJob 'size_gate') 'outputs:' 4
+        $outputs | Should -Contain '      max_characters: ${{ steps.measure.outputs.max_characters || steps.measure.outputs.characters }}'
+    }
+
     It 'lets the re-review run without a limit when the base branch predates the size gate' {
         $run = (Get-YamlBlock (Get-GateStep 'Measure the re-review read set').Lines.ToArray() 'run: |' 8) -join "`n"
         $previous = $env:GITHUB_OUTPUT
@@ -875,7 +911,7 @@ Describe 'Compiled re-review size gate' {
         Push-Location $TestDrive
         try {
             & ([scriptblock]::Create($run))
-            Get-Content $env:GITHUB_OUTPUT | Should -Be @('within_cap=true')
+            Get-Content $env:GITHUB_OUTPUT | Should -Be @('within_cap=true', 'max_characters=unlimited')
         } finally {
             Pop-Location
             $env:GITHUB_OUTPUT = $previous
@@ -908,7 +944,7 @@ Describe 'Compiled re-review size gate' {
 
 Describe 'Re-review prompt' {
     BeforeAll {
-        Import-Module (Join-Path $PSScriptRoot 'PrReReviewGuard.psm1') -Force
+        Import-Module (Join-Path (Join-Path $PSScriptRoot '..' '..' 'pr-re-review') 'PrReReviewGuard.psm1') -Force
         $script:Frontmatter, $script:PromptBody = ([IO.File]::ReadAllText((Join-Path $script:GuardDirectory '..' 'pr-re-review.md')) -split '(?m)^---\s*$', 3)[1, 2]
         $script:Step4 = [regex]::Match($script:PromptBody, '(?ms)^## Step 4\b.*?(?=^## |\z)').Value
     }
