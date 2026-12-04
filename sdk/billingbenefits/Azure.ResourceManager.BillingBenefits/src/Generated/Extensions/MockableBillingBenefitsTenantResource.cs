@@ -280,7 +280,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new BillingBenefitsSavingsPlanDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new SavingsPlanOperationGroup.GetBillingBenefitsSavingsPlansAsyncCollectionResultOfT(
                 SavingsPlanOperationGroupRestClient,
                 filter,
                 @orderby,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new BillingBenefitsSavingsPlanData0CollectionResultOfT(
+            return new PageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new SavingsPlanOperationGroup.GetBillingBenefitsSavingsPlansCollectionResultOfT(
                 SavingsPlanOperationGroupRestClient,
                 filter,
                 @orderby,
