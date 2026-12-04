@@ -1,5 +1,11 @@
 # Resource Detection — Design
 
+> **Note:** This document describes the **legacy** resource detection path
+> (`use-legacy-resource-detection: true`, implemented in `resource-detection.ts`).
+> For the `resolveArmResources`-based resource resolution pipeline
+> (`use-legacy-resource-detection: false`), see
+> [resolveArmResources API Integration](./resolve-arm-resources-integration.md).
+
 This document defines, at a design level, the rules for turning a TypeSpec
 ARM specification into a resource graph: which TypeSpec models are ARM
 resources, how each operation is classified, which resource an operation
