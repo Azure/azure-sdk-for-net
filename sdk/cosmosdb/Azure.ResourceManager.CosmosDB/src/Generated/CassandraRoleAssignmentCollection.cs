@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CassandraRoleAssignmentData, CassandraRoleAssignmentResource>(new CassandraRoleAssignmentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CassandraRoleAssignmentData, CassandraRoleAssignmentResource>(new CassandraResources.GetCassandraRoleAssignmentsAsyncCollectionResultOfT(
                 _cassandraResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CassandraRoleAssignmentData, CassandraRoleAssignmentResource>(new CassandraRoleAssignmentDataCollectionResultOfT(
+            return new PageableWrapper<CassandraRoleAssignmentData, CassandraRoleAssignmentResource>(new CassandraResources.GetCassandraRoleAssignmentsCollectionResultOfT(
                 _cassandraResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
