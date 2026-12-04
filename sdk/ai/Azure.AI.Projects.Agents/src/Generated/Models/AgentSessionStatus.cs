@@ -78,7 +78,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentSessionStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentSessionStatus?(string value) => value == null ? null : new AgentSessionStatus(value);
+        public static implicit operator AgentSessionStatus?(string value) => value == null ? (AgentSessionStatus?)null : new AgentSessionStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
