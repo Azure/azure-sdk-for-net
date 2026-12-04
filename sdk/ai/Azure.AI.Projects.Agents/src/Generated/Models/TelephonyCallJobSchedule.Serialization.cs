@@ -75,10 +75,10 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("not_before"u8);
                 writer.WriteNumberValue(NotBefore.Value, "U");
             }
-            if (Optional.IsDefined(ExpiresOn))
+            if (Optional.IsDefined(ExpiresAt))
             {
                 writer.WritePropertyName("expires_at"u8);
-                writer.WriteNumberValue(ExpiresOn.Value, "U");
+                writer.WriteNumberValue(ExpiresAt.Value, "U");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -123,7 +123,7 @@ namespace Azure.AI.Projects.Agents
                 return null;
             }
             DateTimeOffset? notBefore = default;
-            DateTimeOffset? expiresOn = default;
+            DateTimeOffset? expiresAt = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    expiresOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    expiresAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (options.Format != "W")
@@ -150,7 +150,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TelephonyCallJobSchedule(notBefore, expiresOn, additionalBinaryDataProperties);
+            return new TelephonyCallJobSchedule(notBefore, expiresAt, additionalBinaryDataProperties);
         }
     }
 }

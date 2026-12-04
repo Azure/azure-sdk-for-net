@@ -50,7 +50,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentTransport"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentTransport?(string value) => value == null ? null : new VoiceAgentTransport(value);
+        public static implicit operator VoiceAgentTransport?(string value) => value == null ? (VoiceAgentTransport?)null : new VoiceAgentTransport(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

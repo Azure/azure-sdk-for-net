@@ -1,14 +1,15 @@
 ---
 run-name: "${{ inputs.pull_request && 'Replay' || 'Re-review' }} PR #${{ github.event.pull_request.number || inputs.pull_request }} at ${{ github.event.pull_request.head.sha || inputs.head_sha }}"
 on:
+  # The `if:` skips pushes to a draft, so ready_for_review re-reviews them unless size_gate finds another review covers them.
   pull_request:
-    types: [synchronize]
+    types: [synchronize, ready_for_review]
   # Fork PRs get a read-only token under pull_request, so `if:` routes them through
   # pull_request_target instead; same-repo PRs stay on pull_request. Safe here because this
   # agent never builds or runs PR code (unlike sdk-build-repair), and gh-aw restores .github/
   # and AGENTS.md from the base branch after checking out the PR head.
   pull_request_target:
-    types: [synchronize]
+    types: [synchronize, ready_for_review]
     acknowledge-risk: true
   # GitHub Apps aren't repo collaborators, so they report permission "none" and fail the
   # default [admin, maintainer, write] role check even though they're trusted automation —
@@ -183,7 +184,8 @@ jobs:
       - name: Confirm baseline upload
         if: steps.baseline-upload.outcome == 'success'
         run: echo 'Verified baseline uploaded.'
-# Skips the agent, before it spends any AI credits, when the read set is too large for one run; see pr-re-review/README.md.
+# Skips the agent, before it spends any AI credits, when another review covers a pull request marked ready for review,
+# or when the read set is too large for one run; see pr-re-review/README.md.
   size_gate:
     needs: pre_activation
     if: needs.pre_activation.outputs.activated == 'true'
@@ -200,12 +202,30 @@ jobs:
       - name: Checkout trusted re-review helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
           path: .pr-re-review-helpers
           persist-credentials: false
           sparse-checkout: .github/workflows/pr-re-review
+      # Unlike the size gate, this fails closed: without it, a re-review could race Copilot's automatic first pass.
+      - name: Check whether a pull request marked ready needs a re-review
+        id: ready
+        if: github.event.action == 'ready_for_review'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          $gate = './.pr-re-review-helpers/.github/workflows/pr-re-review/Invoke-PrReReviewReadyGate.ps1'
+          if (Test-Path -PathType Leaf $gate) {
+            & $gate
+          } else {
+            Write-Host '::notice::The base branch predates the ready-for-review gate, so the re-review skips a pull request marked ready for review.'
+            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'review=false'
+          }
       - name: Measure the re-review read set
         id: measure
+        if: github.event.action != 'ready_for_review' || steps.ready.outputs.review == 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -237,14 +257,16 @@ imports:
 checkout:
   sparse-checkout: |
     .github
-# gh-aw restores .github from github.event.pull_request.base.sha, which GitHub does not move on later
-# pushes, so the helpers come from the base branch's current tip instead. A pull request cannot change them.
-# A replay has no pull request, so the empty ref checks out the dispatched commit.
+# A pull request must not be able to change these helpers. pull_request_target always runs the default branch's
+# workflow, so a fork PR takes the helpers from that commit, github.sha, rather than from its base branch, which may
+# predate them. Under pull_request, github.sha is the merge commit, which includes the PR's changes, so a same-repo
+# PR takes its base branch's tip, not the base.sha that gh-aw restores .github from, which GitHub does not move on
+# later pushes. A replay has no pull request, so the empty ref checks out the dispatched commit.
 pre-agent-steps:
   - name: Checkout trusted re-review helpers
     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     with:
-      ref: ${{ github.event.pull_request.base.ref }}
+      ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
       path: .pr-re-review-helpers
       persist-credentials: false
       sparse-checkout: .github/workflows/pr-re-review
@@ -342,7 +364,7 @@ safe-outputs:
     - name: Checkout trusted re-review publication guard
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        ref: ${{ github.event.pull_request.base.ref }}
+        ref: ${{ github.event_name == 'pull_request_target' && github.sha || github.event.pull_request.base.ref }}
         persist-credentials: false
         sparse-checkout: .github/workflows/pr-re-review
     - name: Verify re-review helpers match the export
@@ -643,7 +665,7 @@ The gh-aw runtime provides additional defenses including the XPIA system prompt,
 4. Never use `APPROVE` or `REQUEST_CHANGES`. A completed re-review submits exactly one review using the `COMMENT` event — even when findings are blocking-severity; an incomplete one submits none (see Step 4). Convey severity through the 🔴/🟡/ℹ️ markers from the shared rules, not through the review verdict.
 5. Do not modify PR state: do not mark ready for review, merge, close, or convert from draft.
 6. The shared rules files are the only source of review criteria. Do not invent additional rules, and do not restate or duplicate their text in your output — cite them by name/section instead.
-7. Avoid duplicate feedback. Never post a new finding that is already covered by an existing open thread or another reviewer's comment.
+7. Avoid duplicate feedback. Never post a new finding that is already covered by an existing open thread. A concern raised only in a conversation comment or a review body has no thread to track it, so Step 2 verifies it instead of treating it as covered.
 8. The run stops after 25 minutes. Work through Steps 1 to 4 in order without pausing to judge whether the pull request is too large to finish. Step 4 lists the only reasons to stop early; the size of the read set and your effort or token budget are not among them, and are not reasons to break Step 3's reading rules either. If your context fills, earlier output is summarized and the run continues.
 
 ## Step 0 - Apply the shared rules
@@ -662,17 +684,21 @@ on top of that shared foundation.
 
 Every changed file's patch is already exported to `/tmp/gh-aw/pr-review-input/`. `files.json` lists each changed file with its status, line counts, and the files under `patches/` that hold its patch; where GitHub omitted a patch, the input contains a diff computed from the merge-base and head content, the full text of an added or removed file, or a note for binary content or an unchanged rename. The local checkout contains only `.github`, so read surrounding code with `get_file_contents` at the target head commit.
 
+When the pull request changes a package version pin in a `.props`, `.targets`, or `.csproj` file, `dependency-report.md` in the same directory records each newly pinned version's source commit and the dependency versions it was built against, from the package metadata on the Azure SDK dev feed. If it exists, read it in full before judging any pin, or any concern about one. If it is missing, doesn't cover a pin, or couldn't look one up, judge that pin from the patches and the files at the target head commit, and report a compatibility concern you can't confirm as unconfirmed, not fixed.
+
 Read GitHub data with the GitHub MCP `pull_request_read` tool. Page every list to its end; a first page is not the full history.
 
 - `get`: the pull request, including its `changed_files` count.
 - `get_review_comments`: every review thread with its resolution state and comments. Request `perPage: 100` and, while `pageInfo.hasNextPage` is true, request the next page with `after` set to the previous `pageInfo.endCursor`. Record the response's `totalCount`. If a thread's `total_count` exceeds the comments returned for it, that thread's history is incomplete.
 - `get_reviews`: all prior reviews submitted on this PR, paged with `page` and `perPage`, to see what earlier passes (the native Copilot reviewer, human reviewers, and this workflow's own earlier runs) already said.
 
+Read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, paged with `page` and `perPage` until a page returns fewer comments than `perPage`.
+
 `resolve_pull_request_review_thread` takes a thread's `id`. `reply_to_pull_request_review_comment` and `unresolve_review_thread` take the database ID of the thread's first comment, because GitHub accepts replies only to a thread's first comment. That ID is the number after `discussion_r` in the comment's `html_url`.
 
 When a response is too large to return inline, the tool saves it to a file and gives you the path; read the file from disk.
 
-## Step 2 - Verify every existing thread
+## Step 2 - Verify every existing thread and concern
 
 For each thread that is **not resolved**:
 
@@ -688,20 +714,26 @@ For each thread that **is resolved**:
   - If the concern genuinely doesn't apply or the explanation is sound, leave it resolved — no action needed.
   - If you disagree, or the justification is unsupported: post a reply via `reply_to_pull_request_review_comment` explaining why, with concrete supporting evidence (quote the specific test or code that contradicts the resolution, or cite the specific rule from the shared rules files), then call `unresolve_review_thread` with the same `comment_id`. Never call `unresolve_review_thread` without first posting (or simultaneously posting) a substantive, evidenced reply on the same thread — a bare reopen with no explanation is not acceptable.
 
+For each concern raised only outside threads, in a conversation comment or a review body, that asks for a change or questions correctness:
+
+- Check at the target head that the outcome it asked for holds. A version bump, a rename, or an edit near the code is not proof on its own.
+- If it holds, or a later reply explains with sound reasoning why no change is needed, take no action.
+- Otherwise, report it as a finding, inline on the relevant changed line or in the review body if none fits. Link the original comment and state what is still missing or could not be confirmed. This reports the state at the target head, which the original comment could not, so it is not a duplicate under the shared rules, and another reviewer having raised it is not a reason to skip it. If an earlier review from this workflow already reported it, count it as still open in the summary instead of posting it again.
+
 ## Step 3 - Fresh review pass
 
 Independently review every file listed in `files.json`, one file at a time, using the shared rules. When `scopeBaseline` is empty, the list covers the whole PR; otherwise it covers the README changes since the verified full-review baseline. Do not claim a fresh full-PR pass in scoped mode.
 
 A file counts as reviewed only when you have read every file in its `readFiles` array in full, in order, as plain text with no line numbers or filtering. Read them with plain `cat`, at most four parts per command, and never pipe them through `grep`, `cut`, `tail`, or any other filter, including for generated files such as compiled `*.lock.yml` workflows. Never truncate a read (no character or line limits, slicing, or `head`) and never skip a file by name, path, or type. Large patches are split into bounded parts. If a tool saves a response to a file, reread each affected part individually so its complete text appears in a single successful tool result. If you cannot obtain the complete part in a single successful tool result, call `report_incomplete` rather than submitting a review.
 
-Before posting any new finding, confirm it is not already covered by an existing open thread (Step 2) or another reviewer's comment.
+Before posting any new finding, confirm it is not already covered by an existing open thread or by a concern you report from Step 2.
 
 ## Step 4 - Confirm coverage, then submit one review
 
 Submit a review only when the re-review is complete:
 
-- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, and every `get_reviews` page.
-- Step 2 verified every unresolved thread against current file content.
+- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, every `get_reviews` page, and every page of conversation comments.
+- Step 2 verified every unresolved thread and every concern raised outside threads against current file content.
 - Step 3 read every changed file's `readFiles` in full and reviewed it.
 
 If any of these is not true, do not call `submit_pull_request_review`, `create_pull_request_review_comment`, or `noop`; call `report_incomplete` instead. Report incomplete only because of something that happened while you worked: a page failed to load, a tool was unavailable or returned an error, or the 25-minute limit is close while you are still reviewing. An estimate that the pull request is too large to finish is not a reason; keep reviewing until the work is done or one of those happens. In `report_incomplete`, give the counts you completed, list the files you reviewed, and state the work remaining and why. The publishing job blocks any review or inline comment from an incomplete re-review, and the run fails.
@@ -716,7 +748,7 @@ Coverage: <fetched>/<total> threads fetched, <verified>/<unresolved> unresolved 
 
 The rest of the review body should summarize:
 
-- What was verified from prior review threads (addressed / still open / reopened counts, and why any were reopened)
+- What was verified from prior review threads (addressed / still open / reopened counts, and why any were reopened), and which concerns raised outside threads are still open
 - Any new findings from the fresh pass, or a clear statement that there are none
 
 Use the same 🔴/🟡/ℹ️ severity markers and comment structure as the `code-review` skill. If there is nothing new to report and no action was taken in Steps 2-3, submit a short, compact body rather than a full repeated summary; it still includes the coverage line.
