@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NotebookWorkspaceData, NotebookWorkspaceResource>(new NotebookWorkspaceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NotebookWorkspaceData, NotebookWorkspaceResource>(new NotebookWorkspaces.GetByDatabaseAccountAsyncCollectionResultOfT(
                 _notebookWorkspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NotebookWorkspaceData, NotebookWorkspaceResource>(new NotebookWorkspaceDataCollectionResultOfT(
+            return new PageableWrapper<NotebookWorkspaceData, NotebookWorkspaceResource>(new NotebookWorkspaces.GetByDatabaseAccountCollectionResultOfT(
                 _notebookWorkspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
