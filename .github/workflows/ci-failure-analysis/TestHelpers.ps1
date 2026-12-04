@@ -41,6 +41,7 @@ function New-CiFixture {
     }
     $state = @{
         check = $check
+        ciRuns = [System.Collections.Generic.List[object]]::new()
         prs = [System.Collections.Generic.List[object]]::new()
         claims = [System.Collections.Generic.List[object]]::new()
         comments = [System.Collections.Generic.List[object]]::new()
@@ -48,6 +49,7 @@ function New-CiFixture {
         failureOperation = ''
         failureMessage = 'GitHub unavailable'
     }
+    $state.ciRuns.Add($check)
     $state.prs.Add($pr)
     return @{
         Context = $context
@@ -148,7 +150,12 @@ function Invoke-FakeCiRequest {
             $data = if ($id -eq $State.check.id) { $State.check } else { $State.claims | Where-Object { $_.id -eq $id } }
             if (!$data) { throw "Unexpected check ID $id" }
         }
-        'checks.listForRef' { $data = @{ check_runs = $State.claims.ToArray() } }
+        'checks.listForRef' {
+            # With filter=latest, GitHub lists only the newest CI check run, such as one a rerun created.
+            $name = if ($url.Query -cmatch '[?&]check_name=([^&]*)') { [uri]::UnescapeDataString($Matches[1]) }
+            $runs = @(if ($name -ceq 'net - pullrequest') { $State.ciRuns[$State.ciRuns.Count - 1] } else { $State.claims.ToArray() })
+            $data = @{ check_runs = $runs }
+        }
         'checks.create' {
             $data = Copy-TestJson $args
             $data['id'] = 900 + $State.claims.Count
