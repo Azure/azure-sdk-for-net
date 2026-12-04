@@ -65,7 +65,7 @@ namespace Azure.Core.Pipeline
                 return;
             }
 
-            while ((redirectUri = GetUriForRedirect(request, message.Response, _sanitizer, out locationString)) != null)
+            while ((redirectUri = GetUriForRedirect(request, message.Response, _sanitizer, out locationString)) != null && locationString != null)
             {
                 redirectCount++;
 
@@ -75,7 +75,7 @@ namespace Azure.Core.Pipeline
                     // then just return the 3xx response.
                     if (AzureCoreEventSource.Singleton.IsEnabled())
                     {
-                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, _sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, redirectUri, locationString!, _sanitizer));
+                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, _sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, redirectUri, locationString, _sanitizer));
                     }
 
                     break;
@@ -86,7 +86,7 @@ namespace Azure.Core.Pipeline
                 // Clear the authorization header.
                 request.Headers.Remove(HttpHeader.Names.Authorization);
 
-                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response, _sanitizer, locationString!);
+                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response, _sanitizer, locationString);
 
                 // Set up for the redirect
                 request.Uri.Reset(redirectUri);
@@ -127,7 +127,7 @@ namespace Azure.Core.Pipeline
                     return null;
             }
 
-            if (!response.Headers.TryGetValue("Location", out locationString))
+            if (!response.Headers.TryGetValue("Location", out locationString) || locationString == null)
             {
                 return null;
             }
@@ -161,7 +161,7 @@ namespace Azure.Core.Pipeline
             {
                 if (AzureCoreEventSource.Singleton.IsEnabled())
                 {
-                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, location, locationString!, sanitizer));
+                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, location, locationString, sanitizer));
                 }
 
                 return null;
