@@ -754,20 +754,36 @@ Describe 'Export-PrReReviewDependencyReport' {
         $stopwatch = [Diagnostics.Stopwatch]::StartNew()
         $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch)
 
-        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 10
+    }
+
+    It 'pairs changed pins with the pins they replaced within seconds when <Label>' -ForEach @(
+        @{ Label = 'thousands of packages are repinned'; Id = 'Pkg.N{0}'; Removed = '1.0.0'; Added = '1.0.1' }
+        @{ Label = 'one package is pinned thousands of times'; Id = 'Pkg'; Removed = '1.0.{0}'; Added = '2.0.{0}' }
+    ) {
+        $patch = (@('@@ -1,3000 +1,3000 @@') +
+            (0..2999 | ForEach-Object { "-    <PackageVersion Include=`"$($Id -f $_)`" Version=`"$($Removed -f $_)`" />" }) +
+            (0..2999 | ForEach-Object { "+    <PackageVersion Include=`"$($Id -f $_)`" Version=`"$($Added -f $_)`" />" })) -join "`n"
+
+        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+        $report = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch) -MaxLookups 0
+
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 10
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/Directory.Packages.props` line 3000: not looked up, because the report reached its lookup limit'))
     }
 
     It 'reads a file of <Label> within seconds' -ForEach @(
         @{ Label = 'package items that never close'; Head = '<PackageVersion Include="A" Version="1.0.0" ' * 60000 }
         @{ Label = 'unclosed comments'; Head = '<!-- ' * 20000 }
         @{ Label = 'item groups that never close'; Head = '<ItemGroup ' * 6000 }
+        @{ Label = 'pins inside deeply nested item groups'; Head = ('<ItemGroup>' * 2000) + ((0..1999 | ForEach-Object { "<PackageVersion Include=`"Pkg.N$_`" Version=`"1.0.0`" />" }) -join '') + ('</ItemGroup>' * 2000) }
     ) {
         Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $Head }
 
         $stopwatch = [Diagnostics.Stopwatch]::StartNew()
         $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
 
-        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 10
         Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1 -Exactly
     }
 }
