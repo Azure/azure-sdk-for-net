@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.HybridConnectivity.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PublicCloudConnectorData, PublicCloudConnectorResource>(new PublicCloudConnectorDataAsync0CollectionResultOfT(PublicCloudConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridConnectivitySubscriptionResource.GetPublicCloudConnectors"), data => new PublicCloudConnectorResource(Client, data));
+            return new AsyncPageableWrapper<PublicCloudConnectorData, PublicCloudConnectorResource>(new PublicCloudConnectors.GetBySubscriptionAsyncCollectionResultOfT(PublicCloudConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridConnectivitySubscriptionResource.GetPublicCloudConnectors"), data => new PublicCloudConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.HybridConnectivity.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PublicCloudConnectorData, PublicCloudConnectorResource>(new PublicCloudConnectorData0CollectionResultOfT(PublicCloudConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridConnectivitySubscriptionResource.GetPublicCloudConnectors"), data => new PublicCloudConnectorResource(Client, data));
+            return new PageableWrapper<PublicCloudConnectorData, PublicCloudConnectorResource>(new PublicCloudConnectors.GetBySubscriptionCollectionResultOfT(PublicCloudConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridConnectivitySubscriptionResource.GetPublicCloudConnectors"), data => new PublicCloudConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.HybridConnectivity.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PublicCloudConnectorSolutionTypeData, PublicCloudConnectorSolutionTypeResource>(new PublicCloudConnectorSolutionTypeDataAsync0CollectionResultOfT(SolutionTypesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridConnectivitySubscriptionResource.GetPublicCloudConnectorSolutionTypes"), data => new PublicCloudConnectorSolutionTypeResource(Client, data));
+            return new AsyncPageableWrapper<PublicCloudConnectorSolutionTypeData, PublicCloudConnectorSolutionTypeResource>(new SolutionTypes.GetBySubscriptionAsyncCollectionResultOfT(SolutionTypesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridConnectivitySubscriptionResource.GetPublicCloudConnectorSolutionTypes"), data => new PublicCloudConnectorSolutionTypeResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.HybridConnectivity.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PublicCloudConnectorSolutionTypeData, PublicCloudConnectorSolutionTypeResource>(new PublicCloudConnectorSolutionTypeData0CollectionResultOfT(SolutionTypesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridConnectivitySubscriptionResource.GetPublicCloudConnectorSolutionTypes"), data => new PublicCloudConnectorSolutionTypeResource(Client, data));
+            return new PageableWrapper<PublicCloudConnectorSolutionTypeData, PublicCloudConnectorSolutionTypeResource>(new SolutionTypes.GetBySubscriptionCollectionResultOfT(SolutionTypesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHybridConnectivitySubscriptionResource.GetPublicCloudConnectorSolutionTypes"), data => new PublicCloudConnectorSolutionTypeResource(Client, data));
         }
 
         /// <summary>

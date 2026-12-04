@@ -579,7 +579,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequestDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequests.GetByBillingAccountAsyncCollectionResultOfT(
                 _billingRequestsRestClient,
                 Id.Name,
                 filter,
@@ -627,7 +627,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequestData0CollectionResultOfT(
+            return new PageableWrapper<BillingRequestData, BillingRequestResource>(new BillingRequests.GetByBillingAccountCollectionResultOfT(
                 _billingRequestsRestClient,
                 Id.Name,
                 filter,
@@ -1073,7 +1073,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermissionAsyncCollectionResultOfT(_billingAccountsRestClient, Id.Name, context, "BillingAccountResource.GetBillingPermissions");
+            return new BillingAccounts.GetBillingPermissionsAsyncCollectionResultOfT(_billingAccountsRestClient, Id.Name, context, "BillingAccountResource.GetBillingPermissions");
         }
 
         /// <summary>
@@ -1105,7 +1105,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingPermissionCollectionResultOfT(_billingAccountsRestClient, Id.Name, context, "BillingAccountResource.GetBillingPermissions");
+            return new BillingAccounts.GetBillingPermissionsCollectionResultOfT(_billingAccountsRestClient, Id.Name, context, "BillingAccountResource.GetBillingPermissions");
         }
 
         /// <summary>
@@ -1138,7 +1138,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new InvoiceSectionWithCreateSubPermissionAsyncCollectionResultOfT(_billingAccountsRestClient, Id.Name, filter, context, "BillingAccountResource.GetInvoiceSectionsByCreateSubscriptionPermission");
+            return new BillingAccounts.GetInvoiceSectionsByCreateSubscriptionPermissionAsyncCollectionResultOfT(_billingAccountsRestClient, Id.Name, filter, context, "BillingAccountResource.GetInvoiceSectionsByCreateSubscriptionPermission");
         }
 
         /// <summary>
@@ -1171,7 +1171,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new InvoiceSectionWithCreateSubPermissionCollectionResultOfT(_billingAccountsRestClient, Id.Name, filter, context, "BillingAccountResource.GetInvoiceSectionsByCreateSubscriptionPermission");
+            return new BillingAccounts.GetInvoiceSectionsByCreateSubscriptionPermissionCollectionResultOfT(_billingAccountsRestClient, Id.Name, filter, context, "BillingAccountResource.GetInvoiceSectionsByCreateSubscriptionPermission");
         }
 
         /// <summary>
@@ -1209,7 +1209,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingReservationData, BillingReservationResource>(new BillingReservationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<BillingReservationData, BillingReservationResource>(new Reservations.GetByBillingAccountAsyncCollectionResultOfT(
                 _reservationsRestClient,
                 Id.Name,
                 filter,
@@ -1257,7 +1257,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingReservationData, BillingReservationResource>(new BillingReservationData0CollectionResultOfT(
+            return new PageableWrapper<BillingReservationData, BillingReservationResource>(new Reservations.GetByBillingAccountCollectionResultOfT(
                 _reservationsRestClient,
                 Id.Name,
                 filter,
@@ -1419,7 +1419,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingSavingsPlanModelData, BillingSavingsPlanModelResource>(new BillingSavingsPlanModelDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BillingSavingsPlanModelData, BillingSavingsPlanModelResource>(new SavingsPlans.GetByBillingAccountAsyncCollectionResultOfT(
                 _savingsPlansRestClient,
                 Id.Name,
                 filter,
@@ -1467,7 +1467,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingSavingsPlanModelData, BillingSavingsPlanModelResource>(new BillingSavingsPlanModelDataCollectionResultOfT(
+            return new PageableWrapper<BillingSavingsPlanModelData, BillingSavingsPlanModelResource>(new SavingsPlans.GetByBillingAccountCollectionResultOfT(
                 _savingsPlansRestClient,
                 Id.Name,
                 filter,

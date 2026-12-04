@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ImageDefinitionData, ProjectCatalogImageDefinitionResource>(new ImageDefinitionDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<ImageDefinitionData, ProjectCatalogImageDefinitionResource>(new ProjectCatalogImageDefinitions.ListByProjectCatalogAsyncCollectionResultOfT(
                 _projectCatalogImageDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ImageDefinitionData, ProjectCatalogImageDefinitionResource>(new ImageDefinitionData0CollectionResultOfT(
+            return new PageableWrapper<ImageDefinitionData, ProjectCatalogImageDefinitionResource>(new ProjectCatalogImageDefinitions.ListByProjectCatalogCollectionResultOfT(
                 _projectCatalogImageDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

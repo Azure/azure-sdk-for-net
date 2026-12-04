@@ -1051,7 +1051,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableApiManagementServiceSkuResultAsyncCollectionResultOfT(
+            return new ApiManagementServiceSkus.GetAvailableApiManagementServiceSkusAsyncCollectionResultOfT(
                 _apiManagementServiceSkusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1089,7 +1089,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableApiManagementServiceSkuResultCollectionResultOfT(
+            return new ApiManagementServiceSkus.GetAvailableApiManagementServiceSkusCollectionResultOfT(
                 _apiManagementServiceSkusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1135,7 +1135,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContractAsyncCollectionResultOfT(
+            return new Reports.GetReportsByApiAsyncCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1185,7 +1185,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContractCollectionResultOfT(
+            return new Reports.GetReportsByApiCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1234,7 +1234,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContractAsync3CollectionResultOfT(
+            return new Reports.GetReportsByGeoAsyncCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1282,7 +1282,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContract3CollectionResultOfT(
+            return new Reports.GetReportsByGeoCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1437,7 +1437,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContractAsync1CollectionResultOfT(
+            return new Reports.GetReportsByOperationAsyncCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1487,7 +1487,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContract1CollectionResultOfT(
+            return new Reports.GetReportsByOperationCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1537,7 +1537,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContractAsync2CollectionResultOfT(
+            return new Reports.GetReportsByProductAsyncCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1587,7 +1587,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContract2CollectionResultOfT(
+            return new Reports.GetReportsByProductCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1636,7 +1636,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new RequestReportRecordContractAsyncCollectionResultOfT(
+            return new Reports.GetReportsByRequestAsyncCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1684,7 +1684,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new RequestReportRecordContractCollectionResultOfT(
+            return new Reports.GetReportsByRequestCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1725,7 +1725,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AllPoliciesContractAsyncCollectionResultOfT(
+            return new AllPolicies.GetAllPoliciesByServiceAsyncCollectionResultOfT(
                 _allPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1763,7 +1763,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AllPoliciesContractCollectionResultOfT(
+            return new AllPolicies.GetAllPoliciesByServiceCollectionResultOfT(
                 _allPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1809,7 +1809,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContractAsync4CollectionResultOfT(
+            return new Reports.GetReportsBySubscriptionAsyncCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1859,7 +1859,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContract4CollectionResultOfT(
+            return new Reports.GetReportsBySubscriptionCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1905,7 +1905,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new TagResourceContractDetailsAsyncCollectionResultOfT(
+            return new Api.GetApisByTagsAsyncCollectionResultOfT(
                 _apiRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1951,7 +1951,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new TagResourceContractDetailsCollectionResultOfT(
+            return new Api.GetApisByTagsCollectionResultOfT(
                 _apiRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2002,7 +2002,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContractAsync5CollectionResultOfT(
+            return new Reports.GetReportsByTimeAsyncCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2054,7 +2054,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContract5CollectionResultOfT(
+            return new Reports.GetReportsByTimeCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2105,7 +2105,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContractAsync0CollectionResultOfT(
+            return new Reports.GetReportsByUserAsyncCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2155,7 +2155,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ReportRecordContract0CollectionResultOfT(
+            return new Reports.GetReportsByUserCollectionResultOfT(
                 _reportsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2385,7 +2385,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new OutboundEnvironmentEndpointAsyncCollectionResultOfT(
+            return new OutboundNetworkDependenciesEndpoints.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _outboundNetworkDependenciesEndpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2423,7 +2423,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new OutboundEnvironmentEndpointCollectionResultOfT(
+            return new OutboundNetworkDependenciesEndpoints.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _outboundNetworkDependenciesEndpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2580,7 +2580,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyDescriptionContractDataAsyncCollectionResultOfT(
+            return new PolicyDescription.GetPolicyDescriptionsAsyncCollectionResultOfT(
                 _policyDescriptionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2620,7 +2620,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyDescriptionContractDataCollectionResultOfT(
+            return new PolicyDescription.GetPolicyDescriptionsCollectionResultOfT(
                 _policyDescriptionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2659,7 +2659,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PortalSettingsContractDataAsyncCollectionResultOfT(
+            return new PortalSettings.GetPortalSettingsAsyncCollectionResultOfT(
                 _portalSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2697,7 +2697,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PortalSettingsContractDataCollectionResultOfT(
+            return new PortalSettings.GetPortalSettingsCollectionResultOfT(
                 _portalSettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2739,7 +2739,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new TagResourceContractDetailsAsync1CollectionResultOfT(
+            return new Product.GetProductsByTagsAsyncCollectionResultOfT(
                 _productRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2785,7 +2785,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new TagResourceContractDetails1CollectionResultOfT(
+            return new Product.GetProductsByTagsCollectionResultOfT(
                 _productRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2832,7 +2832,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new QuotaCounterContractAsyncCollectionResultOfT(
+            return new QuotaByCounterKeys.GetQuotaByCounterKeysAsyncCollectionResultOfT(
                 _quotaByCounterKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2876,7 +2876,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new QuotaCounterContractCollectionResultOfT(
+            return new QuotaByCounterKeys.GetQuotaByCounterKeysCollectionResultOfT(
                 _quotaByCounterKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2922,7 +2922,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new QuotaCounterContractAsync0CollectionResultOfT(
+            return new QuotaByCounterKeys.UpdateQuotaByCounterKeysAsyncCollectionResultOfT(
                 _quotaByCounterKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2969,7 +2969,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new QuotaCounterContract0CollectionResultOfT(
+            return new QuotaByCounterKeys.UpdateQuotaByCounterKeysCollectionResultOfT(
                 _quotaByCounterKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3343,7 +3343,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new RegionContractAsyncCollectionResultOfT(
+            return new Region.GetRegionsAsyncCollectionResultOfT(
                 _regionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3381,7 +3381,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new RegionContractCollectionResultOfT(
+            return new Region.GetRegionsCollectionResultOfT(
                 _regionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3540,7 +3540,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new TagResourceContractDetailsAsync2CollectionResultOfT(
+            return new TagResource.GetTagResourcesAsyncCollectionResultOfT(
                 _tagResourceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3584,7 +3584,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new TagResourceContractDetails2CollectionResultOfT(
+            return new TagResource.GetTagResourcesCollectionResultOfT(
                 _tagResourceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

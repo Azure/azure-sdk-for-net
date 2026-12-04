@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FailoverGroupData, FailoverGroupResource>(new FailoverGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FailoverGroupData, FailoverGroupResource>(new FailoverGroups.GetByServerAsyncCollectionResultOfT(
                 _failoverGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FailoverGroupData, FailoverGroupResource>(new FailoverGroupDataCollectionResultOfT(
+            return new PageableWrapper<FailoverGroupData, FailoverGroupResource>(new FailoverGroups.GetByServerCollectionResultOfT(
                 _failoverGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

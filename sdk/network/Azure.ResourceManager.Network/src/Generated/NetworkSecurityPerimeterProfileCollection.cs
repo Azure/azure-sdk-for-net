@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkSecurityPerimeterProfileData, NetworkSecurityPerimeterProfileResource>(new NetworkSecurityPerimeterProfileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkSecurityPerimeterProfileData, NetworkSecurityPerimeterProfileResource>(new NetworkSecurityPerimeterProfiles.GetAllAsyncCollectionResultOfT(
                 _networkSecurityPerimeterProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkSecurityPerimeterProfileData, NetworkSecurityPerimeterProfileResource>(new NetworkSecurityPerimeterProfileDataCollectionResultOfT(
+            return new PageableWrapper<NetworkSecurityPerimeterProfileData, NetworkSecurityPerimeterProfileResource>(new NetworkSecurityPerimeterProfiles.GetAllCollectionResultOfT(
                 _networkSecurityPerimeterProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

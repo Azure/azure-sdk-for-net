@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.ApiCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiCenterWorkspaceData, ApiCenterWorkspaceResource>(new ApiCenterWorkspaceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiCenterWorkspaceData, ApiCenterWorkspaceResource>(new Workspaces.GetAllAsyncCollectionResultOfT(
                 _workspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.ApiCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiCenterWorkspaceData, ApiCenterWorkspaceResource>(new ApiCenterWorkspaceDataCollectionResultOfT(
+            return new PageableWrapper<ApiCenterWorkspaceData, ApiCenterWorkspaceResource>(new Workspaces.GetAllCollectionResultOfT(
                 _workspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

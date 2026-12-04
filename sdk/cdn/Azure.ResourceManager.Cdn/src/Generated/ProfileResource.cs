@@ -1647,7 +1647,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new FrontDoorUsageAsyncCollectionResultOfT(
+            return new AFDProfiles.GetFrontDoorProfileResourceUsagesAsyncCollectionResultOfT(
                 _afdProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1685,7 +1685,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new FrontDoorUsageCollectionResultOfT(
+            return new AFDProfiles.GetFrontDoorProfileResourceUsagesCollectionResultOfT(
                 _afdProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2015,7 +2015,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnUsageAsyncCollectionResultOfT(
+            return new Profiles.GetResourceUsagesAsyncCollectionResultOfT(
                 _profilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2053,7 +2053,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnUsageCollectionResultOfT(
+            return new Profiles.GetResourceUsagesCollectionResultOfT(
                 _profilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FirewallPolicyKubeSelectorGroupData, FirewallPolicyKubeSelectorGroupResource>(new FirewallPolicyKubeSelectorGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FirewallPolicyKubeSelectorGroupData, FirewallPolicyKubeSelectorGroupResource>(new FirewallPolicyKubeSelectorGroups.GetAllAsyncCollectionResultOfT(
                 _firewallPolicyKubeSelectorGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FirewallPolicyKubeSelectorGroupData, FirewallPolicyKubeSelectorGroupResource>(new FirewallPolicyKubeSelectorGroupDataCollectionResultOfT(
+            return new PageableWrapper<FirewallPolicyKubeSelectorGroupData, FirewallPolicyKubeSelectorGroupResource>(new FirewallPolicyKubeSelectorGroups.GetAllCollectionResultOfT(
                 _firewallPolicyKubeSelectorGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

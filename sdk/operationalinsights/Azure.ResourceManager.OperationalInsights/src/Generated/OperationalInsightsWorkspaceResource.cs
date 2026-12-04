@@ -567,7 +567,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationalInsightsNetworkSecurityPerimeterConfigurationAsyncCollectionResultOfT(
+            return new Workspaces.GetNetworkSecurityPerimeterConfigurationsAsyncCollectionResultOfT(
                 _workspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -605,7 +605,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationalInsightsNetworkSecurityPerimeterConfigurationCollectionResultOfT(
+            return new Workspaces.GetNetworkSecurityPerimeterConfigurationsCollectionResultOfT(
                 _workspacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1485,7 +1485,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationalInsightsManagementGroupAsyncCollectionResultOfT(
+            return new ManagementGroups.GetManagementGroupsAsyncCollectionResultOfT(
                 _managementGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1523,7 +1523,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationalInsightsManagementGroupCollectionResultOfT(
+            return new ManagementGroups.GetManagementGroupsCollectionResultOfT(
                 _managementGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1873,7 +1873,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationalInsightsSearchSchemaValueAsyncCollectionResultOfT(
+            return new Schema.GetSchemasAsyncCollectionResultOfT(
                 _schemaRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1911,7 +1911,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationalInsightsSearchSchemaValueCollectionResultOfT(
+            return new Schema.GetSchemasCollectionResultOfT(
                 _schemaRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1949,7 +1949,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationalInsightsUsageMetricAsyncCollectionResultOfT(
+            return new Usages.GetUsagesAsyncCollectionResultOfT(
                 _usagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1987,7 +1987,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationalInsightsUsageMetricCollectionResultOfT(
+            return new Usages.GetUsagesCollectionResultOfT(
                 _usagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

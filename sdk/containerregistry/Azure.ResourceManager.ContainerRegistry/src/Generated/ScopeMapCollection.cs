@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScopeMapData, ScopeMapResource>(new ScopeMapDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ScopeMapData, ScopeMapResource>(new ScopeMaps.GetAllAsyncCollectionResultOfT(
                 _scopeMapsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScopeMapData, ScopeMapResource>(new ScopeMapDataCollectionResultOfT(
+            return new PageableWrapper<ScopeMapData, ScopeMapResource>(new ScopeMaps.GetAllCollectionResultOfT(
                 _scopeMapsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

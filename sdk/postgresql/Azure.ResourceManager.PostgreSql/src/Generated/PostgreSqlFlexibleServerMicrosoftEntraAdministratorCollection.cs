@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PostgreSqlFlexibleServerMicrosoftEntraAdministratorData, PostgreSqlFlexibleServerMicrosoftEntraAdministratorResource>(new PostgreSqlFlexibleServerMicrosoftEntraAdministratorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PostgreSqlFlexibleServerMicrosoftEntraAdministratorData, PostgreSqlFlexibleServerMicrosoftEntraAdministratorResource>(new AdministratorsMicrosoftEntra.GetByServerAsyncCollectionResultOfT(
                 _administratorsMicrosoftEntraRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PostgreSqlFlexibleServerMicrosoftEntraAdministratorData, PostgreSqlFlexibleServerMicrosoftEntraAdministratorResource>(new PostgreSqlFlexibleServerMicrosoftEntraAdministratorDataCollectionResultOfT(
+            return new PageableWrapper<PostgreSqlFlexibleServerMicrosoftEntraAdministratorData, PostgreSqlFlexibleServerMicrosoftEntraAdministratorResource>(new AdministratorsMicrosoftEntra.GetByServerCollectionResultOfT(
                 _administratorsMicrosoftEntraRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

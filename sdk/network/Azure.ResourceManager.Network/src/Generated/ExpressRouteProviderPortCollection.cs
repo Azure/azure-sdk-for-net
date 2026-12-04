@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRouteProviderPortData, ExpressRouteProviderPortResource>(new ExpressRouteProviderPortDataAsyncCollectionResultOfT(_expressRouteProviderPortsLocationRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ExpressRouteProviderPortCollection.GetAll"), data => new ExpressRouteProviderPortResource(Client, data));
+            return new AsyncPageableWrapper<ExpressRouteProviderPortData, ExpressRouteProviderPortResource>(new ExpressRouteProviderPortsLocation.GetExpressRouteProviderPortsAsyncCollectionResultOfT(_expressRouteProviderPortsLocationRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ExpressRouteProviderPortCollection.GetAll"), data => new ExpressRouteProviderPortResource(Client, data));
         }
 
         /// <summary>
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRouteProviderPortData, ExpressRouteProviderPortResource>(new ExpressRouteProviderPortDataCollectionResultOfT(_expressRouteProviderPortsLocationRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ExpressRouteProviderPortCollection.GetAll"), data => new ExpressRouteProviderPortResource(Client, data));
+            return new PageableWrapper<ExpressRouteProviderPortData, ExpressRouteProviderPortResource>(new ExpressRouteProviderPortsLocation.GetExpressRouteProviderPortsCollectionResultOfT(_expressRouteProviderPortsLocationRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ExpressRouteProviderPortCollection.GetAll"), data => new ExpressRouteProviderPortResource(Client, data));
         }
 
         /// <summary>

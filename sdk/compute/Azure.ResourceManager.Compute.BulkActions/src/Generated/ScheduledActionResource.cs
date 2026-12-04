@@ -970,7 +970,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionResourceMetadataAsyncCollectionResultOfT(
+            return new ScheduledActions.GetResourcesAsyncCollectionResultOfT(
                 _scheduledActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1008,7 +1008,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionResourceMetadataCollectionResultOfT(
+            return new ScheduledActions.GetResourcesCollectionResultOfT(
                 _scheduledActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

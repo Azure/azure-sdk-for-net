@@ -182,7 +182,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AcronymWidgetData, AcronymWidgetResource>(new AcronymWidgetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AcronymWidgetData, AcronymWidgetResource>(new AcronymWidgets.GetByAddressAsyncCollectionResultOfT(
                 _acronymWidgetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -216,7 +216,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AcronymWidgetData, AcronymWidgetResource>(new AcronymWidgetDataCollectionResultOfT(
+            return new PageableWrapper<AcronymWidgetData, AcronymWidgetResource>(new AcronymWidgets.GetByAddressCollectionResultOfT(
                 _acronymWidgetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -651,7 +651,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new MongoClusterPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new PrivateLinks.GetPrivateLinksAsyncCollectionResultOfT(
                 _privateLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -689,7 +689,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new MongoClusterPrivateLinkResourceDataCollectionResultOfT(
+            return new PrivateLinks.GetPrivateLinksCollectionResultOfT(
                 _privateLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -727,7 +727,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new MongoClusterReplicaAsyncCollectionResultOfT(
+            return new Replicas.GetReplicasByParentAsyncCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -765,7 +765,7 @@ namespace Azure.ResourceManager.MongoCluster
             {
                 CancellationToken = cancellationToken
             };
-            return new MongoClusterReplicaCollectionResultOfT(
+            return new Replicas.GetReplicasByParentCollectionResultOfT(
                 _replicasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
