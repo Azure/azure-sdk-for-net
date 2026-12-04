@@ -801,3 +801,12 @@ or in-repo path. Entries that map to no service directory are owned by `sdk/core
   and reusing a deleted rule's name sends those links to the wrong rule 🟡. A rule is a bullet,
   bold-led paragraph, or table row that states its own requirement; sub-bullets and numbered
   steps that only explain it share its anchor.
+- <a name="skill-examine-all-input" href="#skill-examine-all-input">§</a> **Review automation examines all of its input.**
+  A change to the code-review skill, the re-review workflow, or their helpers that leaves part of
+  its input unexamined — a size, line, or lookup cap, a timeout, a path or type filter, a parse
+  that keeps only the first match, or a `catch` that moves on — means that part is never reviewed.
+  Make the work fit instead, such as a linear parse in place of a length cap 🟡. A limit that
+  cannot be avoided names each item it skipped where the result is read, such as the dependency
+  report's "Not looked up" list or a comment on the pull request; a skip with no such record makes
+  a partial review look complete 🔴. A rule that reads the input and finds nothing to report is
+  not a skip.

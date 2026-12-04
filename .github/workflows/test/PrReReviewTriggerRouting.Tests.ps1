@@ -4,11 +4,12 @@
 # Copyright (c) Microsoft Corporation. All rights reserved.
 # Licensed under the MIT License.
 
-# Every push to a PR fires both pull_request and pull_request_target. Same-repo PRs must be
-# re-reviewed only under pull_request, and fork PRs only under pull_request_target (fork
-# pull_request runs get a read-only token that cannot request Copilot), so each non-draft
-# push is re-reviewed exactly once. These tests evaluate the compiled job conditions, which
-# combine the workflow's `if:` with gh-aw's own same-repo guard on pull_request.
+# Every push to a PR, and marking a draft ready for review, fires both pull_request and
+# pull_request_target. Same-repo PRs must be re-reviewed only under pull_request, and fork PRs
+# only under pull_request_target (fork pull_request runs get a read-only token that cannot
+# request Copilot), so each non-draft push is re-reviewed exactly once, and a draft marked ready
+# at most once. These tests evaluate the compiled job conditions, which combine the workflow's
+# `if:` with gh-aw's own same-repo guard on pull_request.
 
 BeforeDiscovery {
     $routingCases = @(
@@ -47,6 +48,19 @@ BeforeAll {
             $match.Groups[1].Value
         }
         return $condition -replace '^\$\{\{\s*|\s*\}\}$', ''
+    }
+
+    function Get-StepCondition {
+        param([string]$JobName, [string]$StepName)
+
+        $steps = Get-YamlSection (Get-YamlSection (Get-YamlSection $script:LockLines 'jobs' 0) $JobName 2) 'steps' 4
+        # The compiler sorts a custom step's keys, so `name:` is not always on the step's first line.
+        $matching = @((($steps -join "`n") -split '(?m)^ {6}- ') | Where-Object { $_ } | ForEach-Object { "        $_`n" } |
+            Where-Object { $_ -cmatch "(?m)^ {8}name: $([regex]::Escape($StepName))$" })
+        if ($matching.Count -ne 1) { throw "Expected one '$StepName' step in job '$JobName'; found $($matching.Count)." }
+        $match = [regex]::Match($matching[0], '(?m)^ {8}if: (.*)$')
+        if (-not $match.Success) { throw "Step '$StepName' has no 'if:'." }
+        return $match.Groups[1].Value.Trim() -replace '^\$\{\{\s*|\s*\}\}$', ''
     }
 
     # Evaluates only the GitHub Actions expression subset gh-aw emits for these conditions:
@@ -120,7 +134,7 @@ BeforeAll {
         return $value
     }
 
-    function Test-WorkflowCondition {
+    function Resolve-WorkflowExpression {
         param([string]$Expression, [System.Collections.IDictionary]$Context)
 
         $state = @{ Tokens = (ConvertTo-ExpressionToken $Expression); Position = 0 }
@@ -196,7 +210,13 @@ BeforeAll {
 
         $result = Read-OrExpression
         if ($state.Position -ne $state.Tokens.Count) { throw "Unexpected trailing tokens in: $Expression" }
-        return Test-ExpressionTruthy $result
+        return $result
+    }
+
+    function Test-WorkflowCondition {
+        param([string]$Expression, [System.Collections.IDictionary]$Context)
+
+        return Test-ExpressionTruthy (Resolve-WorkflowExpression $Expression $Context)
     }
 
     function New-PushContext {
@@ -215,13 +235,30 @@ BeforeAll {
 }
 
 Describe 'pr-re-review trigger routing' {
-    It 'triggers only on synchronize under <EventName>' -ForEach @(
+    It 'triggers only on synchronize and ready_for_review under <EventName>' -ForEach @(
         @{ EventName = 'pull_request' }
         @{ EventName = 'pull_request_target' }
     ) {
         $trigger = Get-YamlSection (Get-YamlSection $LockLines 'on' 0) $EventName 2
         $types = (Get-YamlSection $trigger 'types' 4) -cmatch '\S' -replace '^\s*- ', ''
-        $types -join ', ' | Should -BeExactly 'synchronize'
+        ($types | Sort-Object) -join ', ' | Should -BeExactly 'ready_for_review, synchronize'
+    }
+
+    # A run for a draft marked ready must reach the agent only when the ready gate says so, or it could race
+    # Copilot's automatic first pass.
+    It 'measures <Label>' -ForEach @(
+        @{ Label = 'a push without asking the ready gate'; EventName = 'pull_request'; Action = 'synchronize'; Review = ''; Asks = $false; Measures = $true }
+        @{ Label = 'a replay without asking the ready gate'; EventName = 'workflow_dispatch'; Action = $null; Review = ''; Asks = $false; Measures = $true }
+        @{ Label = 'a pull request marked ready when the ready gate finds commits to re-review'; EventName = 'pull_request_target'; Action = 'ready_for_review'; Review = 'true'; Asks = $true; Measures = $true }
+        @{ Label = 'nothing when the ready gate skips a pull request marked ready'; EventName = 'pull_request'; Action = 'ready_for_review'; Review = 'false'; Asks = $true; Measures = $false }
+        @{ Label = 'nothing when the ready gate gives no answer'; EventName = 'pull_request'; Action = 'ready_for_review'; Review = ''; Asks = $true; Measures = $false }
+    ) {
+        $context = @{
+            github = @{ event_name = $EventName; event = @{ action = $Action } }
+            steps = @{ ready = @{ outputs = @{ review = $Review } } }
+        }
+        Test-WorkflowCondition (Get-StepCondition 'size_gate' 'Check whether a pull request marked ready needs a re-review') $context | Should -Be $Asks
+        Test-WorkflowCondition (Get-StepCondition 'size_gate' 'Measure the re-review read set') $context | Should -Be $Measures
     }
 
     Context '<JobName> condition' -ForEach @(
@@ -306,5 +343,26 @@ Describe 'pr-re-review trigger routing' {
         $step = for ($i = $restore + 1; $i -lt $agent.Count -and $agent[$i] -cmatch '^ {8}'; $i++) { $agent[$i] }
         $step -join "`n" | Should -Match 'GH_AW_AGENT_FOLDERS: ".*\.github.*"'
         $step -join "`n" | Should -Match 'GH_AW_AGENT_FILES: ".*AGENTS\.md.*"'
+    }
+
+    # pull_request_target always runs the default branch's workflow, so a fork PR's base branch may predate its helpers.
+    It 'loads the trusted helpers for <Name> from <Source>' -ForEach @(
+        @{ Name = 'a fork PR'; Source = 'the default-branch commit its workflow came from'; EventName = 'pull_request_target'; Sha = 'd' * 40; Expected = 'd' * 40 }
+        @{ Name = 'a same-repo PR'; Source = 'its base branch tip, not the merge commit'; EventName = 'pull_request'; Sha = 'm' * 40; Expected = 'feature/storage/stg106base' }
+        @{ Name = 'a replay'; Source = 'the dispatched commit, through an empty ref'; EventName = 'workflow_dispatch'; Sha = 'c' * 40; Expected = $null }
+    ) {
+        $pullRequest = if ($EventName -cne 'workflow_dispatch') { @{ base = @{ ref = 'feature/storage/stg106base'; sha = 'b' * 40 } } }
+        $context = @{ github = @{ event_name = $EventName; sha = $Sha; event = @{ pull_request = $pullRequest } } }
+        $refs = @(for ($i = 0; $i -lt $LockLines.Count; $i++) {
+            if ($LockLines[$i] -cmatch '^ +- name: Checkout trusted re-review ') {
+                for ($j = $i + 1; $j -lt $LockLines.Count -and $LockLines[$j] -cnotmatch '^ +- '; $j++) {
+                    if ($LockLines[$j] -cmatch '^ +ref: \$\{\{ (?<expr>.+) \}\}$') { $Matches['expr'] }
+                }
+            }
+        })
+        $refs | Should -HaveCount 3 -Because 'the agent, the size gate, and the publication guard each check out the helpers'
+        foreach ($ref in $refs) {
+            Should -ActualValue (Resolve-WorkflowExpression $ref $context) -BeExactly $Expected
+        }
     }
 }
