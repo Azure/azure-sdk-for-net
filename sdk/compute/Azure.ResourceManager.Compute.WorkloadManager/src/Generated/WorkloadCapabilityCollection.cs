@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkloadCapabilityData, WorkloadCapabilityResource>(new WorkloadCapabilityDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkloadCapabilityData, WorkloadCapabilityResource>(new Capabilities.GetByWorkloadSpaceAsyncCollectionResultOfT(
                 _capabilitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkloadCapabilityData, WorkloadCapabilityResource>(new WorkloadCapabilityDataCollectionResultOfT(
+            return new PageableWrapper<WorkloadCapabilityData, WorkloadCapabilityResource>(new Capabilities.GetByWorkloadSpaceCollectionResultOfT(
                 _capabilitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

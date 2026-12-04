@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionResourcesAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetByVms");
+            return new ScheduledActionExtension.GetByVmsAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetByVms");
         }
 
         /// <summary>
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionResourcesCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetByVms");
+            return new ScheduledActionExtension.GetByVmsCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetByVms");
         }
 
         /// <summary>
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrenceExtensionAsyncCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetOccurrenceByVms");
+            return new OccurrenceExtension.GetOccurrenceByVmsAsyncCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetOccurrenceByVms");
         }
 
         /// <summary>
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrenceExtensionCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetOccurrenceByVms");
+            return new OccurrenceExtension.GetOccurrenceByVmsCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeBulkActionsArmClient.GetOccurrenceByVms");
         }
     }
 }
