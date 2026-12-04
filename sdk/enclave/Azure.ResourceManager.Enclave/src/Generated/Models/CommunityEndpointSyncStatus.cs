@@ -12,7 +12,7 @@ using Azure.ResourceManager.Enclave;
 namespace Azure.ResourceManager.Enclave.Models
 {
     /// <summary> The synchronization status of a Community Endpoint. </summary>
-    public readonly partial struct SyncStatus : IEquatable<SyncStatus>
+    public readonly partial struct CommunityEndpointSyncStatus : IEquatable<CommunityEndpointSyncStatus>
     {
         private readonly string _value;
         /// <summary> Synchronization is not configured for this endpoint. </summary>
@@ -26,10 +26,10 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <summary> Synchronization succeeded on some destinations but failed on others. Check syncDestinationStatuses for per-destination details. </summary>
         private const string PartiallySucceededValue = "PartiallySucceeded";
 
-        /// <summary> Initializes a new instance of <see cref="SyncStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="CommunityEndpointSyncStatus"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public SyncStatus(string value)
+        public CommunityEndpointSyncStatus(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -37,44 +37,44 @@ namespace Azure.ResourceManager.Enclave.Models
         }
 
         /// <summary> Synchronization is not configured for this endpoint. </summary>
-        public static SyncStatus NotConfigured { get; } = new SyncStatus(NotConfiguredValue);
+        public static CommunityEndpointSyncStatus NotConfigured { get; } = new CommunityEndpointSyncStatus(NotConfiguredValue);
 
         /// <summary> Synchronization completed successfully on all destinations. </summary>
-        public static SyncStatus Succeeded { get; } = new SyncStatus(SucceededValue);
+        public static CommunityEndpointSyncStatus Succeeded { get; } = new CommunityEndpointSyncStatus(SucceededValue);
 
         /// <summary> Synchronization is currently in progress. </summary>
-        public static SyncStatus InProgress { get; } = new SyncStatus(InProgressValue);
+        public static CommunityEndpointSyncStatus InProgress { get; } = new CommunityEndpointSyncStatus(InProgressValue);
 
         /// <summary> Synchronization failed on all destinations. </summary>
-        public static SyncStatus Failed { get; } = new SyncStatus(FailedValue);
+        public static CommunityEndpointSyncStatus Failed { get; } = new CommunityEndpointSyncStatus(FailedValue);
 
         /// <summary> Synchronization succeeded on some destinations but failed on others. Check syncDestinationStatuses for per-destination details. </summary>
-        public static SyncStatus PartiallySucceeded { get; } = new SyncStatus(PartiallySucceededValue);
+        public static CommunityEndpointSyncStatus PartiallySucceeded { get; } = new CommunityEndpointSyncStatus(PartiallySucceededValue);
 
-        /// <summary> Determines if two <see cref="SyncStatus"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="CommunityEndpointSyncStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(SyncStatus left, SyncStatus right) => left.Equals(right);
+        public static bool operator ==(CommunityEndpointSyncStatus left, CommunityEndpointSyncStatus right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="SyncStatus"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="CommunityEndpointSyncStatus"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(SyncStatus left, SyncStatus right) => !left.Equals(right);
+        public static bool operator !=(CommunityEndpointSyncStatus left, CommunityEndpointSyncStatus right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="SyncStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="CommunityEndpointSyncStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SyncStatus(string value) => new SyncStatus(value);
+        public static implicit operator CommunityEndpointSyncStatus(string value) => new CommunityEndpointSyncStatus(value);
 
-        /// <summary> Converts a string to a <see cref="SyncStatus"/>. </summary>
+        /// <summary> Converts a string to a <see cref="CommunityEndpointSyncStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SyncStatus?(string value) => value == null ? null : new SyncStatus(value);
+        public static implicit operator CommunityEndpointSyncStatus?(string value) => value == null ? null : new CommunityEndpointSyncStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SyncStatus other && Equals(other);
+        public override bool Equals(object obj) => obj is CommunityEndpointSyncStatus other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(SyncStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(CommunityEndpointSyncStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

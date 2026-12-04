@@ -27,19 +27,19 @@ namespace Azure.ResourceManager.Enclave.Models
             Argument.AssertNotNull(ruleCollection, nameof(ruleCollection));
 
             RuleCollection = ruleCollection.ToList();
-            SyncTo = new ChangeTrackingList<ResourceIdentifier>();
+            SyncDestinationCommunityIds = new ChangeTrackingList<ResourceIdentifier>();
         }
 
         /// <summary> Initializes a new instance of <see cref="VirtualEnclaveCommunityEndpointPatchProperties"/>. </summary>
         /// <param name="ruleCollection"> Community Endpoint Rule Collection. </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
-        /// <param name="syncTo"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
+        /// <param name="syncDestinationCommunityIds"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclaveCommunityEndpointPatchProperties(IList<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection, VirtualEnclaveUpdateMode? updateMode, IList<ResourceIdentifier> syncTo, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclaveCommunityEndpointPatchProperties(IList<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection, VirtualEnclaveUpdateMode? updateMode, IList<ResourceIdentifier> syncDestinationCommunityIds, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RuleCollection = ruleCollection;
             UpdateMode = updateMode;
-            SyncTo = syncTo;
+            SyncDestinationCommunityIds = syncDestinationCommunityIds;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -50,6 +50,6 @@ namespace Azure.ResourceManager.Enclave.Models
         public VirtualEnclaveUpdateMode? UpdateMode { get; set; }
 
         /// <summary> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </summary>
-        public IList<ResourceIdentifier> SyncTo { get; }
+        public IList<ResourceIdentifier> SyncDestinationCommunityIds { get; }
     }
 }

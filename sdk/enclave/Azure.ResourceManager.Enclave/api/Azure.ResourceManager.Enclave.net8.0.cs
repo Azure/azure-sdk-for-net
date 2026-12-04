@@ -863,13 +863,13 @@ namespace Azure.ResourceManager.Enclave.Models
         public static Azure.ResourceManager.Enclave.Models.CheckAddressSpaceAvailabilityContent CheckAddressSpaceAvailabilityContent(Azure.Core.ResourceIdentifier communityResourceId, Azure.ResourceManager.Enclave.Models.EnclaveVirtualNetwork enclaveVirtualNetwork) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.CheckAddressSpaceAvailabilityContent CheckAddressSpaceAvailabilityContent(Azure.Core.ResourceIdentifier communityResourceId = null, int? prefixLength = default(int?), string addressSpace = null, Azure.ResourceManager.Enclave.Models.EnclaveVirtualNetwork enclaveVirtualNetwork = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.CheckAddressSpaceAvailabilityResult CheckAddressSpaceAvailabilityResult(bool isAvailable = false) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus CommunityEndpointSyncDestinationStatus(Azure.Core.ResourceIdentifier destinationId = null, Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus status = default(Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus), string errorMessage = null, System.DateTimeOffset? lastSyncedOn = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal CommunityEndpointSyncPrincipal(string principalId = null, string principalType = null, string tenantId = null, System.DateTimeOffset performedOn = default(System.DateTimeOffset), string correlationId = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.ComputedAddressSpaceEntry ComputedAddressSpaceEntry(int? prefixLength = default(int?), string addressSpace = null, Azure.ResourceManager.Enclave.Models.AddressSpaceOwnership? ownership = default(Azure.ResourceManager.Enclave.Models.AddressSpaceOwnership?)) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.EnclaveAddressSpaces EnclaveAddressSpaces(string enclaveAddressSpace = null, string managedAddressSpace = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.EnclaveDefaultSettings EnclaveDefaultSettings(Azure.Core.ResourceIdentifier keyVaultResourceId = null, Azure.Core.ResourceIdentifier storageAccountResourceId = null, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> logAnalyticsResourceIdCollection = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveDiagnosticDestination? diagnosticDestination = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveDiagnosticDestination?)) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.EnclaveEndpointDestinationRule EnclaveEndpointDestinationRule(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.EnclaveEndpointProtocol> protocols = null, string endpointRuleName = null, string destination = null, string ports = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.EnclaveVirtualNetwork EnclaveVirtualNetwork(string networkName = null, string networkSize = null, string customCidrRange = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration> subnetConfigurations = null, bool? allowSubnetCommunication = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.SyncDestinationStatus SyncDestinationStatus(Azure.Core.ResourceIdentifier destinationId = null, Azure.ResourceManager.Enclave.Models.SyncStatus status = default(Azure.ResourceManager.Enclave.Models.SyncStatus), string errorMessage = null, System.DateTimeOffset? lastSyncOn = default(System.DateTimeOffset?)) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.SyncPerformedBy SyncPerformedBy(string principalId = null, string principalType = null, string tenantId = null, System.DateTimeOffset performedOn = default(System.DateTimeOffset), string correlationId = null) { throw null; }
         public static Azure.ResourceManager.Enclave.VirtualEnclaveApprovalData VirtualEnclaveApprovalData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveApprovalProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveApprovalPatch VirtualEnclaveApprovalPatch(Azure.ResourceManager.Enclave.Models.VirtualEnclaveApprovalPatchProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveApprovalPatchProperties VirtualEnclaveApprovalPatchProperties(Azure.Core.ResourceIdentifier parentResourceId = null, Azure.Core.ResourceIdentifier grandparentResourceId = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveApprover> approvers = null, string ticketId = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? stateChangedOn = default(System.DateTimeOffset?), Azure.ResourceManager.Enclave.Models.ApprovalRequestMetadataPatch requestMetadata = null) { throw null; }
@@ -880,13 +880,13 @@ namespace Azure.ResourceManager.Enclave.Models
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveBaseApprovalSettings VirtualEnclaveBaseApprovalSettings(Azure.ResourceManager.Enclave.Models.ApprovalSettingConfiguration communityEndpointUpdate = null, Azure.ResourceManager.Enclave.Models.ApprovalSettingConfiguration enclaveEndpointUpdate = null, Azure.ResourceManager.Enclave.Models.ApprovalSettingConfiguration enclaveCreation = null, Azure.ResourceManager.Enclave.Models.ApprovalSettingConfiguration connectionCreation = null, Azure.ResourceManager.Enclave.Models.ApprovalSettingConfiguration connectionUpdate = null, Azure.ResourceManager.Enclave.Models.ApprovalSettingConfiguration communityMaintenanceMode = null, Azure.ResourceManager.Enclave.Models.ApprovalSettingConfiguration enclaveMaintenanceMode = null) { throw null; }
         public static Azure.ResourceManager.Enclave.VirtualEnclaveCommunityData VirtualEnclaveCommunityData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityProperties properties = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
         public static Azure.ResourceManager.Enclave.VirtualEnclaveCommunityEndpointData VirtualEnclaveCommunityEndpointData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule VirtualEnclaveCommunityEndpointDestinationRule(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationType? destinationType = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationType?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProtocol> protocols = null, Azure.Core.ResourceIdentifier transitHubResourceId = null, Azure.ResourceManager.Enclave.Models.RuleDirection? direction = default(Azure.ResourceManager.Enclave.Models.RuleDirection?), string endpointRuleName = null, string destination = null, string ports = null) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule VirtualEnclaveCommunityEndpointDestinationRule(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationType? destinationType = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationType?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProtocol> protocols = null, Azure.Core.ResourceIdentifier transitHubResourceId = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection? direction = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection?), string endpointRuleName = null, string destination = null, string ports = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule VirtualEnclaveCommunityEndpointDestinationRule(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationType? destinationType, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProtocol> protocols, Azure.Core.ResourceIdentifier transitHubResourceId, string endpointRuleName, string destination, string ports) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointPatch VirtualEnclaveCommunityEndpointPatch(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointPatchProperties properties = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointPatchProperties VirtualEnclaveCommunityEndpointPatchProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection, Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode? updateMode) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointPatchProperties VirtualEnclaveCommunityEndpointPatchProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode? updateMode = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode?), System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> syncTo = null) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointPatchProperties VirtualEnclaveCommunityEndpointPatchProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode? updateMode = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode?), System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> syncDestinationCommunityIds = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProperties VirtualEnclaveCommunityEndpointProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> resourceCollection, Azure.ResourceManager.Enclave.Models.VirtualEnclaveProvisioningState? provisioningState, Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode? updateMode) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProperties VirtualEnclaveCommunityEndpointProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = null, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> resourceCollection = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveProvisioningState? provisioningState = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveProvisioningState?), Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode? updateMode = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode?), System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> syncTo = null, Azure.Core.ResourceIdentifier syncFrom = null, Azure.ResourceManager.Enclave.Models.SyncStatus? syncStatus = default(Azure.ResourceManager.Enclave.Models.SyncStatus?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus> syncDestinationStatuses = null, Azure.ResourceManager.Enclave.Models.SyncPerformedBy syncPerformedBy = null) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProperties VirtualEnclaveCommunityEndpointProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = null, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> resourceCollection = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveProvisioningState? provisioningState = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveProvisioningState?), Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode? updateMode = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode?), System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> syncDestinationCommunityIds = null, Azure.Core.ResourceIdentifier syncSourceEndpointId = null, Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus? syncStatus = default(Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus> syncDestinationStatuses = null, Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal syncPerformedBy = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityPatch VirtualEnclaveCommunityPatch(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityPatchProperties properties = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityPatchProperties VirtualEnclaveCommunityPatchProperties(System.Collections.Generic.IEnumerable<string> dnsServers, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveGovernedService> governedServiceList, Azure.ResourceManager.Enclave.Models.CommunityPropertiesPolicyOverride? policyOverride, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveRoleAssignmentItem> communityRoleAssignments, Azure.ResourceManager.Enclave.Models.VirtualEnclaveFirewallSku? firewallSku, Azure.ResourceManager.Enclave.Models.ApprovalSettingsPatchProperties granularApprovalSettings, Azure.ResourceManager.Enclave.Models.VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration, Azure.ResourceManager.Enclave.Models.VirtualEnclaveMonitoringSettingsPatch monitoringSettings, System.Collections.Generic.IEnumerable<string> addressSpaces) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityPatchProperties VirtualEnclaveCommunityPatchProperties(System.Collections.Generic.IEnumerable<string> dnsServers = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveGovernedService> governedServiceList = null, Azure.ResourceManager.Enclave.Models.CommunityPropertiesPolicyOverride? policyOverride = default(Azure.ResourceManager.Enclave.Models.CommunityPropertiesPolicyOverride?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveRoleAssignmentItem> communityRoleAssignments = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveFirewallSku? firewallSku = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveFirewallSku?), Azure.ResourceManager.Enclave.Models.SubnetJoinPolicyMode? subnetJoinPolicyMode = default(Azure.ResourceManager.Enclave.Models.SubnetJoinPolicyMode?), Azure.ResourceManager.Enclave.Models.ApprovalSettingsPatchProperties granularApprovalSettings = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveMaintenanceModeConfigurationPatch maintenanceModeConfiguration = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveMonitoringSettingsPatch monitoringSettings = null, System.Collections.Generic.IEnumerable<string> addressSpaces = null) { throw null; }
@@ -920,7 +920,7 @@ namespace Azure.ResourceManager.Enclave.Models
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveProperties VirtualEnclaveProperties(Azure.ResourceManager.Enclave.Models.VirtualEnclaveProvisioningState? provisioningState, Azure.ResourceManager.Enclave.Models.EnclaveVirtualNetwork enclaveVirtualNetwork, Azure.ResourceManager.Enclave.Models.EnclaveAddressSpaces enclaveAddressSpaces, Azure.Core.ResourceIdentifier communityResourceId, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> resourceCollection, string managedResourceGroupName, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveManagedOnBehalfOfBroker> managedOnBehalfOfMoboBrokerResources, bool? isBastionEnabled, Azure.ResourceManager.Enclave.Models.VirtualEnclaveResourceVisibilityMode? workloadResourceVisibility, Azure.ResourceManager.Enclave.Models.VirtualEnclaveRbacInheritanceMode? rbacInheritance, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveRoleAssignmentItem> enclaveRoleAssignments, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveRoleAssignmentItem> workloadRoleAssignments, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveGovernedService> governedServiceList, Azure.ResourceManager.Enclave.Models.EnclaveDefaultSettings enclaveDefaultSettings, Azure.ResourceManager.Enclave.Models.VirtualEnclaveMaintenanceModeConfiguration maintenanceModeConfiguration, Azure.Core.ResourceIdentifier dedicatedHubResourceId, Azure.ResourceManager.Enclave.Models.VirtualEnclaveApprovalSettings approvalSettings, Azure.ResourceManager.Enclave.Models.VirtualEnclaveMonitoringSettings monitoringSettings) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveRoleAssignmentItem VirtualEnclaveRoleAssignmentItem(string roleDefinitionId = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclavePrincipal> principals = null, string condition = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration VirtualEnclaveSubnetConfiguration(string subnetName, Azure.Core.ResourceIdentifier subnetResourceId, int networkPrefixSize, string subnetDelegation, string addressPrefix, Azure.Core.ResourceIdentifier networkSecurityGroupResourceId) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration VirtualEnclaveSubnetConfiguration(string subnetName = null, Azure.Core.ResourceIdentifier subnetResourceId = null, int networkPrefixSize = 0, string subnetDelegation = null, string addressPrefix = null, Azure.Core.ResourceIdentifier networkSecurityGroupResourceId = null, Azure.ResourceManager.Enclave.Models.SubnetPurpose? subnetPurpose = default(Azure.ResourceManager.Enclave.Models.SubnetPurpose?)) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration VirtualEnclaveSubnetConfiguration(string subnetName = null, Azure.Core.ResourceIdentifier subnetResourceId = null, int networkPrefixSize = 0, string subnetDelegation = null, string addressPrefix = null, Azure.Core.ResourceIdentifier networkSecurityGroupResourceId = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose? subnetPurpose = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose?)) { throw null; }
         public static Azure.ResourceManager.Enclave.VirtualEnclaveTransitHubData VirtualEnclaveTransitHubData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitHubProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitHubPatch VirtualEnclaveTransitHubPatch(Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitHubPatchProperties properties = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitHubPatchProperties VirtualEnclaveTransitHubPatchProperties(Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitHubState? state = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitHubState?), Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitOptionProperties transitOption = null, Azure.ResourceManager.Enclave.Models.VirtualEnclaveSecurityProvider? securityProvider = default(Azure.ResourceManager.Enclave.Models.VirtualEnclaveSecurityProvider?)) { throw null; }
@@ -962,6 +962,61 @@ namespace Azure.ResourceManager.Enclave.Models
         Azure.ResourceManager.Enclave.Models.CheckAddressSpaceAvailabilityResult System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CheckAddressSpaceAvailabilityResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CheckAddressSpaceAvailabilityResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CheckAddressSpaceAvailabilityResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class CommunityEndpointSyncDestinationStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus>
+    {
+        internal CommunityEndpointSyncDestinationStatus() { }
+        public Azure.Core.ResourceIdentifier DestinationId { get { throw null; } }
+        public string ErrorMessage { get { throw null; } }
+        public System.DateTimeOffset? LastSyncedOn { get { throw null; } }
+        public Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus Status { get { throw null; } }
+        protected virtual Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class CommunityEndpointSyncPrincipal : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal>
+    {
+        internal CommunityEndpointSyncPrincipal() { }
+        public string CorrelationId { get { throw null; } }
+        public System.DateTimeOffset PerformedOn { get { throw null; } }
+        public string PrincipalId { get { throw null; } }
+        public string PrincipalType { get { throw null; } }
+        public string TenantId { get { throw null; } }
+        protected virtual Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct CommunityEndpointSyncStatus : System.IEquatable<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public CommunityEndpointSyncStatus(string value) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus Failed { get { throw null; } }
+        public static Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus InProgress { get { throw null; } }
+        public static Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus NotConfigured { get { throw null; } }
+        public static Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus PartiallySucceeded { get { throw null; } }
+        public static Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus Succeeded { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus left, Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus left, Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct CommunityPropertiesPolicyOverride : System.IEquatable<Azure.ResourceManager.Enclave.Models.CommunityPropertiesPolicyOverride>
@@ -1109,23 +1164,6 @@ namespace Azure.ResourceManager.Enclave.Models
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.EnclaveVirtualNetwork>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct RuleDirection : System.IEquatable<Azure.ResourceManager.Enclave.Models.RuleDirection>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public RuleDirection(string value) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.RuleDirection Inbound { get { throw null; } }
-        public static Azure.ResourceManager.Enclave.Models.RuleDirection Outbound { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Enclave.Models.RuleDirection other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Enclave.Models.RuleDirection left, Azure.ResourceManager.Enclave.Models.RuleDirection right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Enclave.Models.RuleDirection (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Enclave.Models.RuleDirection? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Enclave.Models.RuleDirection left, Azure.ResourceManager.Enclave.Models.RuleDirection right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct SubnetJoinPolicyMode : System.IEquatable<Azure.ResourceManager.Enclave.Models.SubnetJoinPolicyMode>
     {
         private readonly object _dummy;
@@ -1140,79 +1178,6 @@ namespace Azure.ResourceManager.Enclave.Models
         public static implicit operator Azure.ResourceManager.Enclave.Models.SubnetJoinPolicyMode (string value) { throw null; }
         public static implicit operator Azure.ResourceManager.Enclave.Models.SubnetJoinPolicyMode? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.Enclave.Models.SubnetJoinPolicyMode left, Azure.ResourceManager.Enclave.Models.SubnetJoinPolicyMode right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct SubnetPurpose : System.IEquatable<Azure.ResourceManager.Enclave.Models.SubnetPurpose>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public SubnetPurpose(string value) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.SubnetPurpose Aks { get { throw null; } }
-        public static Azure.ResourceManager.Enclave.Models.SubnetPurpose AksApiServer { get { throw null; } }
-        public static Azure.ResourceManager.Enclave.Models.SubnetPurpose General { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Enclave.Models.SubnetPurpose other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Enclave.Models.SubnetPurpose left, Azure.ResourceManager.Enclave.Models.SubnetPurpose right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Enclave.Models.SubnetPurpose (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Enclave.Models.SubnetPurpose? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Enclave.Models.SubnetPurpose left, Azure.ResourceManager.Enclave.Models.SubnetPurpose right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class SyncDestinationStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus>
-    {
-        internal SyncDestinationStatus() { }
-        public Azure.Core.ResourceIdentifier DestinationId { get { throw null; } }
-        public string ErrorMessage { get { throw null; } }
-        public System.DateTimeOffset? LastSyncOn { get { throw null; } }
-        public Azure.ResourceManager.Enclave.Models.SyncStatus Status { get { throw null; } }
-        protected virtual Azure.ResourceManager.Enclave.Models.SyncDestinationStatus JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Enclave.Models.SyncDestinationStatus PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Enclave.Models.SyncDestinationStatus System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Enclave.Models.SyncDestinationStatus System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class SyncPerformedBy : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.SyncPerformedBy>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.SyncPerformedBy>
-    {
-        internal SyncPerformedBy() { }
-        public string CorrelationId { get { throw null; } }
-        public System.DateTimeOffset PerformedOn { get { throw null; } }
-        public string PrincipalId { get { throw null; } }
-        public string PrincipalType { get { throw null; } }
-        public string TenantId { get { throw null; } }
-        protected virtual Azure.ResourceManager.Enclave.Models.SyncPerformedBy JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Enclave.Models.SyncPerformedBy PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Enclave.Models.SyncPerformedBy System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.SyncPerformedBy>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.SyncPerformedBy>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Enclave.Models.SyncPerformedBy System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.SyncPerformedBy>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.SyncPerformedBy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.SyncPerformedBy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct SyncStatus : System.IEquatable<Azure.ResourceManager.Enclave.Models.SyncStatus>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public SyncStatus(string value) { throw null; }
-        public static Azure.ResourceManager.Enclave.Models.SyncStatus Failed { get { throw null; } }
-        public static Azure.ResourceManager.Enclave.Models.SyncStatus InProgress { get { throw null; } }
-        public static Azure.ResourceManager.Enclave.Models.SyncStatus NotConfigured { get { throw null; } }
-        public static Azure.ResourceManager.Enclave.Models.SyncStatus PartiallySucceeded { get { throw null; } }
-        public static Azure.ResourceManager.Enclave.Models.SyncStatus Succeeded { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Enclave.Models.SyncStatus other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Enclave.Models.SyncStatus left, Azure.ResourceManager.Enclave.Models.SyncStatus right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Enclave.Models.SyncStatus (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Enclave.Models.SyncStatus? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Enclave.Models.SyncStatus left, Azure.ResourceManager.Enclave.Models.SyncStatus right) { throw null; }
         public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
@@ -1425,7 +1390,7 @@ namespace Azure.ResourceManager.Enclave.Models
         public VirtualEnclaveCommunityEndpointDestinationRule() { }
         public string Destination { get { throw null; } set { } }
         public Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationType? DestinationType { get { throw null; } set { } }
-        public Azure.ResourceManager.Enclave.Models.RuleDirection? Direction { get { throw null; } set { } }
+        public Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection? Direction { get { throw null; } set { } }
         public string EndpointRuleName { get { throw null; } set { } }
         public string Ports { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProtocol> Protocols { get { throw null; } }
@@ -1479,7 +1444,7 @@ namespace Azure.ResourceManager.Enclave.Models
     {
         public VirtualEnclaveCommunityEndpointPatchProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection) { }
         public System.Collections.Generic.IList<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> RuleCollection { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.Core.ResourceIdentifier> SyncTo { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.Core.ResourceIdentifier> SyncDestinationCommunityIds { get { throw null; } }
         public Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode? UpdateMode { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointPatchProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1497,11 +1462,11 @@ namespace Azure.ResourceManager.Enclave.Models
         public Azure.ResourceManager.Enclave.Models.VirtualEnclaveProvisioningState? ProvisioningState { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.Core.ResourceIdentifier> ResourceCollection { get { throw null; } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointDestinationRule> RuleCollection { get { throw null; } }
-        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Enclave.Models.SyncDestinationStatus> SyncDestinationStatuses { get { throw null; } }
-        public Azure.Core.ResourceIdentifier SyncFrom { get { throw null; } }
-        public Azure.ResourceManager.Enclave.Models.SyncPerformedBy SyncPerformedBy { get { throw null; } }
-        public Azure.ResourceManager.Enclave.Models.SyncStatus? SyncStatus { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.Core.ResourceIdentifier> SyncTo { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.Core.ResourceIdentifier> SyncDestinationCommunityIds { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncDestinationStatus> SyncDestinationStatuses { get { throw null; } }
+        public Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncPrincipal SyncPerformedBy { get { throw null; } }
+        public Azure.Core.ResourceIdentifier SyncSourceEndpointId { get { throw null; } }
+        public Azure.ResourceManager.Enclave.Models.CommunityEndpointSyncStatus? SyncStatus { get { throw null; } }
         public Azure.ResourceManager.Enclave.Models.VirtualEnclaveUpdateMode? UpdateMode { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1534,6 +1499,23 @@ namespace Azure.ResourceManager.Enclave.Models
         public static implicit operator Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProtocol (string value) { throw null; }
         public static implicit operator Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProtocol? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProtocol left, Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointProtocol right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VirtualEnclaveCommunityEndpointRuleDirection : System.IEquatable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VirtualEnclaveCommunityEndpointRuleDirection(string value) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection Inbound { get { throw null; } }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection Outbound { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection left, Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection left, Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityEndpointRuleDirection right) { throw null; }
         public override string ToString() { throw null; }
     }
     public partial class VirtualEnclaveCommunityPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.VirtualEnclaveCommunityPatch>
@@ -2269,7 +2251,7 @@ namespace Azure.ResourceManager.Enclave.Models
         public Azure.Core.ResourceIdentifier NetworkSecurityGroupResourceId { get { throw null; } }
         public string SubnetDelegation { get { throw null; } set { } }
         public string SubnetName { get { throw null; } set { } }
-        public Azure.ResourceManager.Enclave.Models.SubnetPurpose? SubnetPurpose { get { throw null; } set { } }
+        public Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose? SubnetPurpose { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier SubnetResourceId { get { throw null; } }
         protected virtual Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -2280,6 +2262,24 @@ namespace Azure.ResourceManager.Enclave.Models
         Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct VirtualEnclaveSubnetPurpose : System.IEquatable<Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public VirtualEnclaveSubnetPurpose(string value) { throw null; }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose Aks { get { throw null; } }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose AksApiServer { get { throw null; } }
+        public static Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose General { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose left, Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose left, Azure.ResourceManager.Enclave.Models.VirtualEnclaveSubnetPurpose right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class VirtualEnclaveTransitHubPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitHubPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Enclave.Models.VirtualEnclaveTransitHubPatch>
     {

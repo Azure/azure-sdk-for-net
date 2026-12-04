@@ -12,28 +12,28 @@ using Azure.Core;
 namespace Azure.ResourceManager.Enclave.Models
 {
     /// <summary> Status of synchronization to a specific destination Community Endpoint. </summary>
-    public partial class SyncDestinationStatus
+    public partial class CommunityEndpointSyncDestinationStatus
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SyncDestinationStatus"/>. </summary>
-        internal SyncDestinationStatus()
+        /// <summary> Initializes a new instance of <see cref="CommunityEndpointSyncDestinationStatus"/>. </summary>
+        internal CommunityEndpointSyncDestinationStatus()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="SyncDestinationStatus"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="CommunityEndpointSyncDestinationStatus"/>. </summary>
         /// <param name="destinationId"> ARM resource ID of the destination Community Endpoint. </param>
         /// <param name="status"> The synchronization status for this destination. </param>
         /// <param name="errorMessage"> Error message if the sync to this destination failed. </param>
-        /// <param name="lastSyncOn"> Timestamp of the last successful sync to this destination. </param>
+        /// <param name="lastSyncedOn"> Timestamp of the last successful sync to this destination. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SyncDestinationStatus(ResourceIdentifier destinationId, SyncStatus status, string errorMessage, DateTimeOffset? lastSyncOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CommunityEndpointSyncDestinationStatus(ResourceIdentifier destinationId, CommunityEndpointSyncStatus status, string errorMessage, DateTimeOffset? lastSyncedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DestinationId = destinationId;
             Status = status;
             ErrorMessage = errorMessage;
-            LastSyncOn = lastSyncOn;
+            LastSyncedOn = lastSyncedOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -41,12 +41,12 @@ namespace Azure.ResourceManager.Enclave.Models
         public ResourceIdentifier DestinationId { get; }
 
         /// <summary> The synchronization status for this destination. </summary>
-        public SyncStatus Status { get; }
+        public CommunityEndpointSyncStatus Status { get; }
 
         /// <summary> Error message if the sync to this destination failed. </summary>
         public string ErrorMessage { get; }
 
         /// <summary> Timestamp of the last successful sync to this destination. </summary>
-        public DateTimeOffset? LastSyncOn { get; }
+        public DateTimeOffset? LastSyncedOn { get; }
     }
 }

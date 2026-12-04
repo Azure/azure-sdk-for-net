@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.Enclave.Models
             string subnetDelegation = default;
             string addressPrefix = default;
             ResourceIdentifier networkSecurityGroupResourceId = default;
-            SubnetPurpose? subnetPurpose = default;
+            VirtualEnclaveSubnetPurpose? subnetPurpose = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     {
                         continue;
                     }
-                    subnetPurpose = new SubnetPurpose(prop.Value.GetString());
+                    subnetPurpose = new VirtualEnclaveSubnetPurpose(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

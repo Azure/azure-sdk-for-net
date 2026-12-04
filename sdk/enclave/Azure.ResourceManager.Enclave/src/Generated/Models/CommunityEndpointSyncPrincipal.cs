@@ -11,24 +11,24 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Enclave.Models
 {
     /// <summary> Information about the principal who performed the sync operation. </summary>
-    public partial class SyncPerformedBy
+    public partial class CommunityEndpointSyncPrincipal
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SyncPerformedBy"/>. </summary>
-        internal SyncPerformedBy()
+        /// <summary> Initializes a new instance of <see cref="CommunityEndpointSyncPrincipal"/>. </summary>
+        internal CommunityEndpointSyncPrincipal()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="SyncPerformedBy"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="CommunityEndpointSyncPrincipal"/>. </summary>
         /// <param name="principalId"> Object ID of the user principal who configured syncTo. </param>
         /// <param name="principalType"> The type of principal (e.g., User, ServicePrincipal). </param>
         /// <param name="tenantId"> Tenant ID of the principal. </param>
         /// <param name="performedOn"> Timestamp when the syncTo was configured or last modified. </param>
         /// <param name="correlationId"> ARM correlation ID from the source PUT that set up syncTo. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SyncPerformedBy(string principalId, string principalType, string tenantId, DateTimeOffset performedOn, string correlationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CommunityEndpointSyncPrincipal(string principalId, string principalType, string tenantId, DateTimeOffset performedOn, string correlationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PrincipalId = principalId;
             PrincipalType = principalType;

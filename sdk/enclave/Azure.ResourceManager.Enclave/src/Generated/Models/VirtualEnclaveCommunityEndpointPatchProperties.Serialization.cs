@@ -92,11 +92,11 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WritePropertyName("updateMode"u8);
                 writer.WriteStringValue(UpdateMode.Value.ToString());
             }
-            if (Optional.IsCollectionDefined(SyncTo))
+            if (Optional.IsCollectionDefined(SyncDestinationCommunityIds))
             {
                 writer.WritePropertyName("syncTo"u8);
                 writer.WriteStartArray();
-                foreach (ResourceIdentifier item in SyncTo)
+                foreach (ResourceIdentifier item in SyncDestinationCommunityIds)
                 {
                     if (item == null)
                     {
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.Enclave.Models
             }
             IList<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default;
             VirtualEnclaveUpdateMode? updateMode = default;
-            IList<ResourceIdentifier> syncTo = default;
+            IList<ResourceIdentifier> syncDestinationCommunityIds = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.Enclave.Models
                             array.Add(new ResourceIdentifier(item.GetString()));
                         }
                     }
-                    syncTo = array;
+                    syncDestinationCommunityIds = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VirtualEnclaveCommunityEndpointPatchProperties(ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>(), updateMode, syncTo ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
+            return new VirtualEnclaveCommunityEndpointPatchProperties(ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>(), updateMode, syncDestinationCommunityIds ?? new ChangeTrackingList<ResourceIdentifier>(), additionalBinaryDataProperties);
         }
     }
 }

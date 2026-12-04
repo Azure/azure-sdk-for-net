@@ -14,51 +14,51 @@ using Azure.ResourceManager.Enclave;
 namespace Azure.ResourceManager.Enclave.Models
 {
     /// <summary> Information about the principal who performed the sync operation. </summary>
-    public partial class SyncPerformedBy : IJsonModel<SyncPerformedBy>
+    public partial class CommunityEndpointSyncPrincipal : IJsonModel<CommunityEndpointSyncPrincipal>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SyncPerformedBy PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual CommunityEndpointSyncPrincipal PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SyncPerformedBy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CommunityEndpointSyncPrincipal>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSyncPerformedBy(document.RootElement, options);
+                        return DeserializeCommunityEndpointSyncPrincipal(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SyncPerformedBy)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(CommunityEndpointSyncPrincipal)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SyncPerformedBy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CommunityEndpointSyncPrincipal>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerEnclaveContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SyncPerformedBy)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(CommunityEndpointSyncPrincipal)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SyncPerformedBy>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CommunityEndpointSyncPrincipal>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SyncPerformedBy IPersistableModel<SyncPerformedBy>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        CommunityEndpointSyncPrincipal IPersistableModel<CommunityEndpointSyncPrincipal>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SyncPerformedBy>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<CommunityEndpointSyncPrincipal>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SyncPerformedBy>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<CommunityEndpointSyncPrincipal>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SyncPerformedBy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CommunityEndpointSyncPrincipal>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SyncPerformedBy)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(CommunityEndpointSyncPrincipal)} does not support writing '{format}' format.");
             }
             if (options.Format != "W")
             {
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SyncPerformedBy IJsonModel<SyncPerformedBy>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        CommunityEndpointSyncPrincipal IJsonModel<CommunityEndpointSyncPrincipal>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SyncPerformedBy JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual CommunityEndpointSyncPrincipal JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SyncPerformedBy>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CommunityEndpointSyncPrincipal>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SyncPerformedBy)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(CommunityEndpointSyncPrincipal)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSyncPerformedBy(document.RootElement, options);
+            return DeserializeCommunityEndpointSyncPrincipal(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SyncPerformedBy DeserializeSyncPerformedBy(JsonElement element, ModelReaderWriterOptions options)
+        internal static CommunityEndpointSyncPrincipal DeserializeCommunityEndpointSyncPrincipal(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SyncPerformedBy(
+            return new CommunityEndpointSyncPrincipal(
                 principalId,
                 principalType,
                 tenantId,

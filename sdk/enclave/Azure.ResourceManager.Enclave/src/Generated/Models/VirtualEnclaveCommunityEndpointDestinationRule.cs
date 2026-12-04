@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="destination"> Destination address. Can include multiple CIDR/IP Addresses or fqdn tags or fqdns (for community endpoint) separated by commas. </param>
         /// <param name="ports"> Port. Can include multiple ports separated by commas or a range indicated by a hyphen. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclaveCommunityEndpointDestinationRule(VirtualEnclaveCommunityEndpointDestinationType? destinationType, IList<VirtualEnclaveCommunityEndpointProtocol> protocols, ResourceIdentifier transitHubResourceId, RuleDirection? direction, string endpointRuleName, string destination, string ports, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclaveCommunityEndpointDestinationRule(VirtualEnclaveCommunityEndpointDestinationType? destinationType, IList<VirtualEnclaveCommunityEndpointProtocol> protocols, ResourceIdentifier transitHubResourceId, VirtualEnclaveCommunityEndpointRuleDirection? direction, string endpointRuleName, string destination, string ports, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DestinationType = destinationType;
             Protocols = protocols;
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Enclave.Models
         public ResourceIdentifier TransitHubResourceId { get; set; }
 
         /// <summary> The direction of traffic for this rule. Defaults to Outbound if not specified. </summary>
-        public RuleDirection? Direction { get; set; }
+        public VirtualEnclaveCommunityEndpointRuleDirection? Direction { get; set; }
 
         /// <summary> Endpoint Rule Name. </summary>
         public string EndpointRuleName { get; set; }

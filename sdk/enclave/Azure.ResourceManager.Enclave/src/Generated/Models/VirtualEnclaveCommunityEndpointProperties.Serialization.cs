@@ -112,11 +112,11 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WritePropertyName("updateMode"u8);
                 writer.WriteStringValue(UpdateMode.Value.ToString());
             }
-            if (Optional.IsCollectionDefined(SyncTo))
+            if (Optional.IsCollectionDefined(SyncDestinationCommunityIds))
             {
                 writer.WritePropertyName("syncTo"u8);
                 writer.WriteStartArray();
-                foreach (ResourceIdentifier item in SyncTo)
+                foreach (ResourceIdentifier item in SyncDestinationCommunityIds)
                 {
                     if (item == null)
                     {
@@ -127,10 +127,10 @@ namespace Azure.ResourceManager.Enclave.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(SyncFrom))
+            if (options.Format != "W" && Optional.IsDefined(SyncSourceEndpointId))
             {
                 writer.WritePropertyName("syncFrom"u8);
-                writer.WriteStringValue(SyncFrom);
+                writer.WriteStringValue(SyncSourceEndpointId);
             }
             if (options.Format != "W" && Optional.IsDefined(SyncStatus))
             {
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Enclave.Models
             {
                 writer.WritePropertyName("syncDestinationStatuses"u8);
                 writer.WriteStartArray();
-                foreach (SyncDestinationStatus item in SyncDestinationStatuses)
+                foreach (CommunityEndpointSyncDestinationStatus item in SyncDestinationStatuses)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -198,11 +198,11 @@ namespace Azure.ResourceManager.Enclave.Models
             IReadOnlyList<ResourceIdentifier> resourceCollection = default;
             VirtualEnclaveProvisioningState? provisioningState = default;
             VirtualEnclaveUpdateMode? updateMode = default;
-            IList<ResourceIdentifier> syncTo = default;
-            ResourceIdentifier syncFrom = default;
-            SyncStatus? syncStatus = default;
-            IReadOnlyList<SyncDestinationStatus> syncDestinationStatuses = default;
-            SyncPerformedBy syncPerformedBy = default;
+            IList<ResourceIdentifier> syncDestinationCommunityIds = default;
+            ResourceIdentifier syncSourceEndpointId = default;
+            CommunityEndpointSyncStatus? syncStatus = default;
+            IReadOnlyList<CommunityEndpointSyncDestinationStatus> syncDestinationStatuses = default;
+            CommunityEndpointSyncPrincipal syncPerformedBy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -273,7 +273,7 @@ namespace Azure.ResourceManager.Enclave.Models
                             array.Add(new ResourceIdentifier(item.GetString()));
                         }
                     }
-                    syncTo = array;
+                    syncDestinationCommunityIds = array;
                     continue;
                 }
                 if (prop.NameEquals("syncFrom"u8))
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     {
                         continue;
                     }
-                    syncFrom = new ResourceIdentifier(prop.Value.GetString());
+                    syncSourceEndpointId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("syncStatus"u8))
@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     {
                         continue;
                     }
-                    syncStatus = new SyncStatus(prop.Value.GetString());
+                    syncStatus = new CommunityEndpointSyncStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("syncDestinationStatuses"u8))
@@ -300,10 +300,10 @@ namespace Azure.ResourceManager.Enclave.Models
                     {
                         continue;
                     }
-                    List<SyncDestinationStatus> array = new List<SyncDestinationStatus>();
+                    List<CommunityEndpointSyncDestinationStatus> array = new List<CommunityEndpointSyncDestinationStatus>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SyncDestinationStatus.DeserializeSyncDestinationStatus(item, options));
+                        array.Add(CommunityEndpointSyncDestinationStatus.DeserializeCommunityEndpointSyncDestinationStatus(item, options));
                     }
                     syncDestinationStatuses = array;
                     continue;
@@ -314,7 +314,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     {
                         continue;
                     }
-                    syncPerformedBy = SyncPerformedBy.DeserializeSyncPerformedBy(prop.Value, options);
+                    syncPerformedBy = CommunityEndpointSyncPrincipal.DeserializeCommunityEndpointSyncPrincipal(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -327,10 +327,10 @@ namespace Azure.ResourceManager.Enclave.Models
                 resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>(),
                 provisioningState,
                 updateMode,
-                syncTo ?? new ChangeTrackingList<ResourceIdentifier>(),
-                syncFrom,
+                syncDestinationCommunityIds ?? new ChangeTrackingList<ResourceIdentifier>(),
+                syncSourceEndpointId,
                 syncStatus,
-                syncDestinationStatuses ?? new ChangeTrackingList<SyncDestinationStatus>(),
+                syncDestinationStatuses ?? new ChangeTrackingList<CommunityEndpointSyncDestinationStatus>(),
                 syncPerformedBy,
                 additionalBinaryDataProperties);
         }

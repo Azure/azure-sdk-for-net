@@ -15,51 +15,51 @@ using Azure.ResourceManager.Enclave;
 namespace Azure.ResourceManager.Enclave.Models
 {
     /// <summary> Status of synchronization to a specific destination Community Endpoint. </summary>
-    public partial class SyncDestinationStatus : IJsonModel<SyncDestinationStatus>
+    public partial class CommunityEndpointSyncDestinationStatus : IJsonModel<CommunityEndpointSyncDestinationStatus>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SyncDestinationStatus PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual CommunityEndpointSyncDestinationStatus PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SyncDestinationStatus>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CommunityEndpointSyncDestinationStatus>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSyncDestinationStatus(document.RootElement, options);
+                        return DeserializeCommunityEndpointSyncDestinationStatus(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SyncDestinationStatus)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(CommunityEndpointSyncDestinationStatus)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SyncDestinationStatus>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CommunityEndpointSyncDestinationStatus>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerEnclaveContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SyncDestinationStatus)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(CommunityEndpointSyncDestinationStatus)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SyncDestinationStatus>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CommunityEndpointSyncDestinationStatus>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SyncDestinationStatus IPersistableModel<SyncDestinationStatus>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        CommunityEndpointSyncDestinationStatus IPersistableModel<CommunityEndpointSyncDestinationStatus>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SyncDestinationStatus>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<CommunityEndpointSyncDestinationStatus>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SyncDestinationStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<CommunityEndpointSyncDestinationStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -70,10 +70,10 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SyncDestinationStatus>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CommunityEndpointSyncDestinationStatus>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SyncDestinationStatus)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(CommunityEndpointSyncDestinationStatus)} does not support writing '{format}' format.");
             }
             if (options.Format != "W")
             {
@@ -90,10 +90,10 @@ namespace Azure.ResourceManager.Enclave.Models
                 writer.WritePropertyName("errorMessage"u8);
                 writer.WriteStringValue(ErrorMessage);
             }
-            if (options.Format != "W" && Optional.IsDefined(LastSyncOn))
+            if (options.Format != "W" && Optional.IsDefined(LastSyncedOn))
             {
                 writer.WritePropertyName("lastSyncTime"u8);
-                writer.WriteStringValue(LastSyncOn.Value, "O");
+                writer.WriteStringValue(LastSyncedOn.Value, "O");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -114,33 +114,33 @@ namespace Azure.ResourceManager.Enclave.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SyncDestinationStatus IJsonModel<SyncDestinationStatus>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        CommunityEndpointSyncDestinationStatus IJsonModel<CommunityEndpointSyncDestinationStatus>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SyncDestinationStatus JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual CommunityEndpointSyncDestinationStatus JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SyncDestinationStatus>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CommunityEndpointSyncDestinationStatus>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SyncDestinationStatus)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(CommunityEndpointSyncDestinationStatus)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSyncDestinationStatus(document.RootElement, options);
+            return DeserializeCommunityEndpointSyncDestinationStatus(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SyncDestinationStatus DeserializeSyncDestinationStatus(JsonElement element, ModelReaderWriterOptions options)
+        internal static CommunityEndpointSyncDestinationStatus DeserializeCommunityEndpointSyncDestinationStatus(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
             ResourceIdentifier destinationId = default;
-            SyncStatus status = default;
+            CommunityEndpointSyncStatus status = default;
             string errorMessage = default;
-            DateTimeOffset? lastSyncOn = default;
+            DateTimeOffset? lastSyncedOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.Enclave.Models
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    status = new SyncStatus(prop.Value.GetString());
+                    status = new CommunityEndpointSyncStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("errorMessage"u8))
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     {
                         continue;
                     }
-                    lastSyncOn = prop.Value.GetDateTimeOffset("O");
+                    lastSyncedOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SyncDestinationStatus(destinationId, status, errorMessage, lastSyncOn, additionalBinaryDataProperties);
+            return new CommunityEndpointSyncDestinationStatus(destinationId, status, errorMessage, lastSyncedOn, additionalBinaryDataProperties);
         }
     }
 }

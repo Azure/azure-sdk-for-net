@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="networkSecurityGroupResourceId"> Network security group ID. </param>
         /// <param name="subnetPurpose"> The purpose of the subnet, used to determine automatic configuration behavior. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveSubnetConfiguration"/> instance for mocking. </returns>
-        public static VirtualEnclaveSubnetConfiguration VirtualEnclaveSubnetConfiguration(string subnetName = default, ResourceIdentifier subnetResourceId = default, int networkPrefixSize = default, string subnetDelegation = default, string addressPrefix = default, ResourceIdentifier networkSecurityGroupResourceId = default, SubnetPurpose? subnetPurpose = default)
+        public static VirtualEnclaveSubnetConfiguration VirtualEnclaveSubnetConfiguration(string subnetName = default, ResourceIdentifier subnetResourceId = default, int networkPrefixSize = default, string subnetDelegation = default, string addressPrefix = default, ResourceIdentifier networkSecurityGroupResourceId = default, VirtualEnclaveSubnetPurpose? subnetPurpose = default)
         {
             return new VirtualEnclaveSubnetConfiguration(
                 subnetName,
@@ -910,28 +910,28 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="resourceCollection"> List of resource ids created by community endpoint. </param>
         /// <param name="provisioningState"> Provisioning State. </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
-        /// <param name="syncTo"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
-        /// <param name="syncFrom"> ARM resource ID of the source Community Endpoint that manages this endpoint's rules via synchronization. This property is read-only and set by the RP on destination CEPs created by the sync process. </param>
+        /// <param name="syncDestinationCommunityIds"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
+        /// <param name="syncSourceEndpointId"> ARM resource ID of the source Community Endpoint that manages this endpoint's rules via synchronization. This property is read-only and set by the RP on destination CEPs created by the sync process. </param>
         /// <param name="syncStatus"> The synchronization status of this Community Endpoint. Tracks sync state independently of provisioningState. </param>
         /// <param name="syncDestinationStatuses"> Per-destination synchronization status. Only populated on source CEPs that have syncTo configured. </param>
         /// <param name="syncPerformedBy"> Information about the principal who last configured or modified syncTo. Set by the RP and surfaced for audit transparency. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityEndpointProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveCommunityEndpointProperties VirtualEnclaveCommunityEndpointProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default, IEnumerable<ResourceIdentifier> resourceCollection = default, VirtualEnclaveProvisioningState? provisioningState = default, VirtualEnclaveUpdateMode? updateMode = default, IEnumerable<ResourceIdentifier> syncTo = default, ResourceIdentifier syncFrom = default, SyncStatus? syncStatus = default, IEnumerable<SyncDestinationStatus> syncDestinationStatuses = default, SyncPerformedBy syncPerformedBy = default)
+        public static VirtualEnclaveCommunityEndpointProperties VirtualEnclaveCommunityEndpointProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default, IEnumerable<ResourceIdentifier> resourceCollection = default, VirtualEnclaveProvisioningState? provisioningState = default, VirtualEnclaveUpdateMode? updateMode = default, IEnumerable<ResourceIdentifier> syncDestinationCommunityIds = default, ResourceIdentifier syncSourceEndpointId = default, CommunityEndpointSyncStatus? syncStatus = default, IEnumerable<CommunityEndpointSyncDestinationStatus> syncDestinationStatuses = default, CommunityEndpointSyncPrincipal syncPerformedBy = default)
         {
             ruleCollection ??= new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>();
             resourceCollection ??= new ChangeTrackingList<ResourceIdentifier>();
-            syncTo ??= new ChangeTrackingList<ResourceIdentifier>();
-            syncDestinationStatuses ??= new ChangeTrackingList<SyncDestinationStatus>();
+            syncDestinationCommunityIds ??= new ChangeTrackingList<ResourceIdentifier>();
+            syncDestinationStatuses ??= new ChangeTrackingList<CommunityEndpointSyncDestinationStatus>();
 
             return new VirtualEnclaveCommunityEndpointProperties(
                 (ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(),
                 (resourceCollection ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 provisioningState,
                 updateMode,
-                (syncTo ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                syncFrom,
+                (syncDestinationCommunityIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                syncSourceEndpointId,
                 syncStatus,
-                (syncDestinationStatuses ?? new ChangeTrackingList<SyncDestinationStatus>()).ToList(),
+                (syncDestinationStatuses ?? new ChangeTrackingList<CommunityEndpointSyncDestinationStatus>()).ToList(),
                 syncPerformedBy,
                 default);
         }
@@ -945,7 +945,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="destination"> Destination address. Can include multiple CIDR/IP Addresses or fqdn tags or fqdns (for community endpoint) separated by commas. </param>
         /// <param name="ports"> Port. Can include multiple ports separated by commas or a range indicated by a hyphen. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityEndpointDestinationRule"/> instance for mocking. </returns>
-        public static VirtualEnclaveCommunityEndpointDestinationRule VirtualEnclaveCommunityEndpointDestinationRule(VirtualEnclaveCommunityEndpointDestinationType? destinationType = default, IEnumerable<VirtualEnclaveCommunityEndpointProtocol> protocols = default, ResourceIdentifier transitHubResourceId = default, RuleDirection? direction = default, string endpointRuleName = default, string destination = default, string ports = default)
+        public static VirtualEnclaveCommunityEndpointDestinationRule VirtualEnclaveCommunityEndpointDestinationRule(VirtualEnclaveCommunityEndpointDestinationType? destinationType = default, IEnumerable<VirtualEnclaveCommunityEndpointProtocol> protocols = default, ResourceIdentifier transitHubResourceId = default, VirtualEnclaveCommunityEndpointRuleDirection? direction = default, string endpointRuleName = default, string destination = default, string ports = default)
         {
             protocols ??= new ChangeTrackingList<VirtualEnclaveCommunityEndpointProtocol>();
 
@@ -964,11 +964,11 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="destinationId"> ARM resource ID of the destination Community Endpoint. </param>
         /// <param name="status"> The synchronization status for this destination. </param>
         /// <param name="errorMessage"> Error message if the sync to this destination failed. </param>
-        /// <param name="lastSyncOn"> Timestamp of the last successful sync to this destination. </param>
-        /// <returns> A new <see cref="Models.SyncDestinationStatus"/> instance for mocking. </returns>
-        public static SyncDestinationStatus SyncDestinationStatus(ResourceIdentifier destinationId = default, SyncStatus status = default, string errorMessage = default, DateTimeOffset? lastSyncOn = default)
+        /// <param name="lastSyncedOn"> Timestamp of the last successful sync to this destination. </param>
+        /// <returns> A new <see cref="Models.CommunityEndpointSyncDestinationStatus"/> instance for mocking. </returns>
+        public static CommunityEndpointSyncDestinationStatus CommunityEndpointSyncDestinationStatus(ResourceIdentifier destinationId = default, CommunityEndpointSyncStatus status = default, string errorMessage = default, DateTimeOffset? lastSyncedOn = default)
         {
-            return new SyncDestinationStatus(destinationId, status, errorMessage, lastSyncOn, default);
+            return new CommunityEndpointSyncDestinationStatus(destinationId, status, errorMessage, lastSyncedOn, default);
         }
 
         /// <summary> Information about the principal who performed the sync operation. </summary>
@@ -977,10 +977,10 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="tenantId"> Tenant ID of the principal. </param>
         /// <param name="performedOn"> Timestamp when the syncTo was configured or last modified. </param>
         /// <param name="correlationId"> ARM correlation ID from the source PUT that set up syncTo. </param>
-        /// <returns> A new <see cref="Models.SyncPerformedBy"/> instance for mocking. </returns>
-        public static SyncPerformedBy SyncPerformedBy(string principalId = default, string principalType = default, string tenantId = default, DateTimeOffset performedOn = default, string correlationId = default)
+        /// <returns> A new <see cref="Models.CommunityEndpointSyncPrincipal"/> instance for mocking. </returns>
+        public static CommunityEndpointSyncPrincipal CommunityEndpointSyncPrincipal(string principalId = default, string principalType = default, string tenantId = default, DateTimeOffset performedOn = default, string correlationId = default)
         {
-            return new SyncPerformedBy(
+            return new CommunityEndpointSyncPrincipal(
                 principalId,
                 principalType,
                 tenantId,
@@ -1003,14 +1003,14 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <summary> Community Endpoint patchable Properties. </summary>
         /// <param name="ruleCollection"> Community Endpoint Rule Collection. </param>
         /// <param name="updateMode"> Whether update mode is automatic or manual. </param>
-        /// <param name="syncTo"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
+        /// <param name="syncDestinationCommunityIds"> Array of ARM resource IDs of destination communities to synchronize this endpoint's rules to. The RP creates and manages the destination CEPs automatically within each community. Maximum 100 destinations per source endpoint. </param>
         /// <returns> A new <see cref="Models.VirtualEnclaveCommunityEndpointPatchProperties"/> instance for mocking. </returns>
-        public static VirtualEnclaveCommunityEndpointPatchProperties VirtualEnclaveCommunityEndpointPatchProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default, VirtualEnclaveUpdateMode? updateMode = default, IEnumerable<ResourceIdentifier> syncTo = default)
+        public static VirtualEnclaveCommunityEndpointPatchProperties VirtualEnclaveCommunityEndpointPatchProperties(IEnumerable<VirtualEnclaveCommunityEndpointDestinationRule> ruleCollection = default, VirtualEnclaveUpdateMode? updateMode = default, IEnumerable<ResourceIdentifier> syncDestinationCommunityIds = default)
         {
             ruleCollection ??= new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>();
-            syncTo ??= new ChangeTrackingList<ResourceIdentifier>();
+            syncDestinationCommunityIds ??= new ChangeTrackingList<ResourceIdentifier>();
 
-            return new VirtualEnclaveCommunityEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(), updateMode, (syncTo ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
+            return new VirtualEnclaveCommunityEndpointPatchProperties((ruleCollection ?? new ChangeTrackingList<VirtualEnclaveCommunityEndpointDestinationRule>()).ToList(), updateMode, (syncDestinationCommunityIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
         }
 
         /// <param name="virtualEnclaveDedicatedHubPatchDesignation"> Designation of hub resource allocation (Pooled or Reserved). </param>

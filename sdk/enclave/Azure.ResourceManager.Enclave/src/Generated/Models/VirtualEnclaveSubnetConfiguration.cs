@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.Enclave.Models
         /// <param name="networkSecurityGroupResourceId"> Network security group ID. </param>
         /// <param name="subnetPurpose"> The purpose of the subnet, used to determine automatic configuration behavior. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualEnclaveSubnetConfiguration(string subnetName, ResourceIdentifier subnetResourceId, int networkPrefixSize, string subnetDelegation, string addressPrefix, ResourceIdentifier networkSecurityGroupResourceId, SubnetPurpose? subnetPurpose, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualEnclaveSubnetConfiguration(string subnetName, ResourceIdentifier subnetResourceId, int networkPrefixSize, string subnetDelegation, string addressPrefix, ResourceIdentifier networkSecurityGroupResourceId, VirtualEnclaveSubnetPurpose? subnetPurpose, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SubnetName = subnetName;
             SubnetResourceId = subnetResourceId;
@@ -70,6 +70,6 @@ namespace Azure.ResourceManager.Enclave.Models
         public ResourceIdentifier NetworkSecurityGroupResourceId { get; }
 
         /// <summary> The purpose of the subnet, used to determine automatic configuration behavior. </summary>
-        public SubnetPurpose? SubnetPurpose { get; set; }
+        public VirtualEnclaveSubnetPurpose? SubnetPurpose { get; set; }
     }
 }

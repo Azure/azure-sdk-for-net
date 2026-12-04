@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.Enclave.Models
             VirtualEnclaveCommunityEndpointDestinationType? destinationType = default;
             IList<VirtualEnclaveCommunityEndpointProtocol> protocols = default;
             ResourceIdentifier transitHubResourceId = default;
-            RuleDirection? direction = default;
+            VirtualEnclaveCommunityEndpointRuleDirection? direction = default;
             string endpointRuleName = default;
             string destination = default;
             string ports = default;
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Enclave.Models
                     {
                         continue;
                     }
-                    direction = new RuleDirection(prop.Value.GetString());
+                    direction = new VirtualEnclaveCommunityEndpointRuleDirection(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("endpointRuleName"u8))
