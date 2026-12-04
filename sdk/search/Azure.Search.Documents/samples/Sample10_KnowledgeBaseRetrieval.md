@@ -12,7 +12,7 @@ For more information, see the [agentic retrieval documentation](https://learn.mi
 
 ## Required Namespaces
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseRetrieval_Namespaces
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample10_KnowledgeBase_Namespaces
 using Azure.Identity;
 using Azure.Core;
 using Azure.Search.Documents.Indexes;
@@ -26,7 +26,7 @@ using Azure.Search.Documents.Models;
 
 First, create a search index with semantic search configured. The semantic configuration helps the knowledge base understand field relevance.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseRetrieval_CreateIndex
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample10_KnowledgeBase_CreateIndex
 // Get the service endpoint and authenticate with Microsoft Entra ID
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
@@ -72,7 +72,7 @@ await indexClient.CreateIndexAsync(searchIndex);
 
 Populate the index with documents that will serve as the knowledge base's data source.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseRetrieval_UploadDocuments
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample10_KnowledgeBase_UploadDocuments
 // Upload documents to the index
 SearchClient searchClient = new SearchClient(endpoint, indexName, credential);
 
@@ -91,7 +91,7 @@ await searchClient.IndexDocumentsAsync(IndexDocumentsBatch.Upload(hotels));
 
 A knowledge source defines where the knowledge base retrieves data from. Here we create one that references our search index.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseRetrieval_CreateKnowledgeSource
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample10_KnowledgeBase_CreateKnowledgeSource
 // Create a knowledge source that references the search index
 string knowledgeSourceName = "hotels-knowledge-source";
 SearchIndexKnowledgeSource knowledgeSource = new SearchIndexKnowledgeSource(
@@ -116,7 +116,7 @@ await indexClient.CreateKnowledgeSourceAsync(knowledgeSource);
 
 A knowledge base orchestrates retrieval from one or more knowledge sources. You can optionally configure an Azure OpenAI model for query planning.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseRetrieval_CreateKnowledgeBase
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample10_KnowledgeBase_CreateKnowledgeBase
 // Create a knowledge base that orchestrates retrieval from the knowledge source
 string knowledgeBaseName = "hotels-knowledge-base";
 KnowledgeBase knowledgeBase = new KnowledgeBase(
@@ -147,7 +147,7 @@ await indexClient.CreateKnowledgeBaseAsync(knowledgeBase);
 
 Use the `KnowledgeBaseRetrievalClient` to send a user message and retrieve relevant content.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseRetrieval_RetrieveFromKnowledgeBase
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample10_KnowledgeBase_RetrieveFromKnowledgeBase
 // Create a KnowledgeBaseRetrievalClient to query the knowledge base
 KnowledgeBaseRetrievalClient retrievalClient = new KnowledgeBaseRetrievalClient(
     endpoint, knowledgeBaseName, credential);
@@ -183,7 +183,7 @@ foreach (KnowledgeBaseReference reference in retrievalResponse.References)
 
 If you already have a knowledge base set up, you can retrieve from it directly:
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeBaseRetrieval_Retrieve
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample10_KnowledgeBase_Retrieve
 // Get the service endpoint and authenticate with Microsoft Entra ID
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
