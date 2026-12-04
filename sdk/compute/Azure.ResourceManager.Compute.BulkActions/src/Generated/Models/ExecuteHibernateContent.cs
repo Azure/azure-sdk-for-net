@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -15,6 +16,19 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="ExecuteHibernateContent"/>. </summary>
+        /// <param name="executionParameters"> The execution settings for the bulk action. </param>
+        /// <param name="resources"> The target virtual machines. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="executionParameters"/> or <paramref name="resources"/> is null. </exception>
+        public ExecuteHibernateContent(BulkActionExecutionParameterDetail executionParameters, UserRequestResources resources)
+        {
+            Argument.AssertNotNull(executionParameters, nameof(executionParameters));
+            Argument.AssertNotNull(resources, nameof(resources));
+
+            ExecutionParameters = executionParameters;
+            Resources = resources;
+        }
 
         /// <summary> Initializes a new instance of <see cref="ExecuteHibernateContent"/>. </summary>
         /// <param name="executionParameters"> The execution settings for the bulk action. </param>
