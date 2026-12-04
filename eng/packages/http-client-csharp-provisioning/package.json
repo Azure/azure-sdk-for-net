@@ -20,9 +20,7 @@
     }
   },
   "scripts": {
-    "preinstall": "npm --prefix ../http-client-csharp-mgmt ci --ignore-scripts",
     "clean": "rimraf ./dist ./emitter/temp && dotnet clean ./generator",
-    "prebuild:emitter": "npm --prefix ../http-client-csharp-mgmt run build:emitter && rimraf ./node_modules/@azure-typespec/http-client-csharp-mgmt && npm install --ignore-scripts --no-audit --no-fund",
     "build:emitter": "tsc -p ./emitter/tsconfig.build.json",
     "build:generator": "dotnet build ./generator",
     "build": "npm run build:emitter && npm run build:generator",
@@ -38,9 +36,9 @@
     "dist/**"
   ],
   "dependencies": {
-    "@azure-typespec/http-client-csharp": "1.0.0-alpha.20261115.1",
-    "@azure-typespec/http-client-csharp-mgmt": "file:../http-client-csharp-mgmt",
-    "@typespec/http-client-csharp": "1.0.0-alpha.20261112.2",
+    "@azure-typespec/http-client-csharp": "1.0.0-alpha.20261126.1",
+    "@azure-typespec/http-client-csharp-mgmt": "1.0.0-alpha.20261203.2",
+    "@typespec/http-client-csharp": "1.0.0-alpha.20261120.2",
     "pluralize": "^8.0.0"
   },
   "peerDependencies": {

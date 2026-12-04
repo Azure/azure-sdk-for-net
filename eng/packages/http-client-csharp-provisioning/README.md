@@ -35,21 +35,6 @@ before changing constructor or setter generation.
 npm install @azure-typespec/http-client-csharp-provisioning
 ```
 
-## Local development
-
-The management emitter is temporarily referenced through
-`file:../http-client-csharp-mgmt` to consume the ARM resolver changes from this
-checkout. Installing this package also restores the management emitter's
-dependencies. `npm run build:emitter` builds the management emitter first and
-reinstalls the local package to refresh its compiled output.
-If installing with `--ignore-scripts`, restore the management emitter's
-dependencies separately with `npm --prefix ../http-client-csharp-mgmt ci --ignore-scripts`.
-The base emitter versions are aligned with the management emitter.
-`install-links=true` installs the local dependency as a regular package rather
-than a symlink, sharing this package's TypeSpec compiler and typekit registrations.
-Replace the local reference with a published management emitter version before
-publishing this package.
-
 ## Usage
 
 1. Via the command line
@@ -101,8 +86,7 @@ paths calculated for both SDK packages and local fixtures.
 
 Keep the management generator dependency in `package.json` aligned with
 `AzureManagementGeneratorVersion` in
-`eng/centralpackagemanagement/Directory.Generation.Packages.props` (except for
-the temporary local management emitter reference described above). Match the
+`eng/centralpackagemanagement/Directory.Generation.Packages.props`. Match the
 remaining npm generator dependencies and TypeSpec versions to the selected
 management generator release, and keep `Azure.Generator` aligned with
 `AzureGeneratorVersion` without a provisioning-specific CPM override. After
