@@ -29,11 +29,14 @@ BeforeAll {
             'esac'
         ) -join "`n") + "`n")
         # Prints nothing until it is killed for its first $STALLED_CALLS calls, like the stalls seen on hosted runners.
+        # It counts the call with builtins only, because starting processes in Git Bash can outlast the probe timeout.
         $copilot = Join-Path $directory 'bin' 'copilot'
         [IO.File]::WriteAllText($copilot, (@(
             '#!/usr/bin/env bash'
-            'calls="$(dirname "$0")/calls"'
-            'n=$(( $(cat "$calls" 2>/dev/null || echo 0) + 1 ))'
+            'calls="${0%/*}/calls"'
+            'n=0'
+            'if [ -f "$calls" ]; then read -r n < "$calls"; fi'
+            'n=$((n + 1))'
             'echo "$n" > "$calls"'
             'if [ "$n" -le "$STALLED_CALLS" ]; then exec sleep 30; fi'
             'echo "GitHub Copilot CLI 1.0.103."'
@@ -49,7 +52,7 @@ BeforeAll {
             RUNNER_TEMP = $root
             FAKE_COPILOT = "$root/bin/copilot"
             STALLED_CALLS = "$StalledCalls"
-            GH_AW_COPILOT_VERSION_PROBE_TIMEOUT_SECONDS = '1'
+            GH_AW_COPILOT_VERSION_PROBE_TIMEOUT_SECONDS = '2'
         }
         $calls = Join-Path $directory 'bin' 'calls'
         $result.Calls = if (Test-Path $calls) { [int][IO.File]::ReadAllText($calls) } else { 0 }
