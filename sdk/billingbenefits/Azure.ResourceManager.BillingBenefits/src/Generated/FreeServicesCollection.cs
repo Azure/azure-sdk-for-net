@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServicesDataAsyncCollectionResultOfT(_freeServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FreeServicesCollection.GetAll"), data => new FreeServicesResource(Client, data));
+            return new AsyncPageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServices.GetByResourceGroupAsyncCollectionResultOfT(_freeServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FreeServicesCollection.GetAll"), data => new FreeServicesResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServicesDataCollectionResultOfT(_freeServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FreeServicesCollection.GetAll"), data => new FreeServicesResource(Client, data));
+            return new PageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServices.GetByResourceGroupCollectionResultOfT(_freeServicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FreeServicesCollection.GetAll"), data => new FreeServicesResource(Client, data));
         }
 
         /// <summary>
