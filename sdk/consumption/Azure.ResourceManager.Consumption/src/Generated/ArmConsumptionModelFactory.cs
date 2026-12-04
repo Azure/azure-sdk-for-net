@@ -1446,51 +1446,6 @@ namespace Azure.ResourceManager.Consumption.Models
                 tenantId);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="location"> Resource Location. </param>
-        /// <param name="sku"> Resource sku. </param>
-        /// <param name="currency"> An ISO 4217 currency code identifier for the costs and savings. </param>
-        /// <param name="properties"> Resource specific properties. </param>
-        /// <param name="resourceGroup"> Resource Group. </param>
-        /// <param name="savings"> Savings information for the recommendation. </param>
-        /// <param name="scope"> Scope of the reservation, ex: Single or Shared. </param>
-        /// <param name="usage"> Historical usage details used to calculate the estimated savings. </param>
-        /// <param name="managementGroupId"> Management group id associated with management group scoped recommendation. </param>
-        /// <param name="tenantId"> The tenant ID associated with the management group. Populated only when managementGroupId is populated. </param>
-        /// <param name="totalRetailUsageInCUs"> Total projected retail usage in commitment units (CUs). </param>
-        /// <param name="eTag"> The etag for the resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.ConsumptionReservationRecommendationDetails"/> instance for mocking. </returns>
-        public static ConsumptionReservationRecommendationDetails ConsumptionReservationRecommendationDetails(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AzureLocation? location = default, string sku = default, string currency = default, ConsumptionResourceProperties properties = default, string resourceGroup = default, ConsumptionSavingsProperties savings = default, string scope = default, ConsumptionUsageProperties usage = default, ResourceIdentifier managementGroupId = default, string tenantId = default, float? totalRetailUsageInCUs = default, ETag? eTag = default, IReadOnlyDictionary<string, string> tags = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new ConsumptionReservationRecommendationDetails(
-                id,
-                name,
-                resourceType,
-                systemData,
-                location,
-                sku,
-                currency is null && properties is null && resourceGroup is null && savings is null && scope is null && usage is null && managementGroupId is null && tenantId is null && totalRetailUsageInCUs is null ? default : new ReservationRecommendationDetailsProperties(
-                    currency,
-                    properties,
-                    resourceGroup,
-                    savings,
-                    scope,
-                    usage,
-                    managementGroupId,
-                    tenantId,
-                    totalRetailUsageInCUs is null ? default : new ReservationRecommendationDetailsProjectedUsageProperties(totalRetailUsageInCUs, default),
-                    default),
-                eTag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
-        }
-
         /// <summary> Details of the resource. </summary>
         /// <param name="appliedScopes"> List of subscriptions for which the reservation is applied. </param>
         /// <param name="onDemandRate"> On-demand rate of the resource. Most resources use hourly rates, except for BlockBlob, ManagedDisk, Backup, and Azure Files, which use monthly rates. Only hardware rates are included; software rates are excluded.  Note: there could be new resources that use hourly rates in the future. </param>

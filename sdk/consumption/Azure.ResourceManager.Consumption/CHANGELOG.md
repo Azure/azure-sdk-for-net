@@ -13,6 +13,8 @@
 
 ### Bugs Fixed
 
+- Preserved optional argument compatibility for the reservation recommendation details model factory.
+
 ### Other Changes
 
 - Migrated from AutoRest to TypeSpec-based code generation.

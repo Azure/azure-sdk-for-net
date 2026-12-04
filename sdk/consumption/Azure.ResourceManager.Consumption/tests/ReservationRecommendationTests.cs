@@ -3,6 +3,7 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -120,6 +121,52 @@ namespace Azure.ResourceManager.Consumption.Tests
             Assert.IsNull(details.ManagementGroupId);
             Assert.IsNull(details.TenantId);
             Assert.IsNull(details.TotalRetailUsageInCUs);
+        }
+
+        [Test]
+        public void DetailsFactorySupportsGaNamedEtag()
+        {
+            var etag = new ETag("test");
+
+            var details = ArmConsumptionModelFactory.ConsumptionReservationRecommendationDetails(etag: etag);
+
+            Assert.AreEqual(etag, details.ETag);
+            Assert.IsEmpty(details.Tags);
+        }
+
+        [Test]
+        public void DetailsFactorySupportsGaPositionalEtagWithoutTags()
+        {
+            var etag = new ETag("test");
+
+            var details = ArmConsumptionModelFactory.ConsumptionReservationRecommendationDetails(
+                null, null, default, null, null, null, "USD", null, null, null, null, null, etag);
+
+            Assert.AreEqual(etag, details.ETag);
+            Assert.AreEqual("USD", details.Currency);
+            Assert.IsEmpty(details.Tags);
+        }
+
+        [Test]
+        public void DetailsFactoryIncludesManagementGroupFields()
+        {
+            var etag = new ETag("test");
+            var details = ArmConsumptionModelFactory.ConsumptionReservationRecommendationDetails(
+                etag: etag,
+                tags: new Dictionary<string, string> { ["environment"] = "test" },
+                managementGroupId: new ResourceIdentifier(ManagementGroupId),
+                tenantId: "example-tenant",
+                totalRetailUsageInCUs: 12.5f);
+
+            Assert.AreEqual(etag, details.ETag);
+            Assert.AreEqual("test", details.Tags["environment"]);
+            Assert.AreEqual(ManagementGroupId, details.ManagementGroupId.ToString());
+            Assert.AreEqual("example-tenant", details.TenantId);
+            Assert.AreEqual(12.5f, details.TotalRetailUsageInCUs);
+
+            using var document = JsonDocument.Parse(ModelReaderWriter.Write(details));
+            Assert.AreEqual(ManagementGroupId, document.RootElement.GetProperty("properties").GetProperty("managementGroupId").GetString());
+            Assert.AreEqual(12.5f, document.RootElement.GetProperty("properties").GetProperty("projectedUsage").GetProperty("totalRetailUsageInCUs").GetSingle());
         }
 
         private sealed class CancellationTokenPolicy : HttpPipelineSynchronousPolicy
