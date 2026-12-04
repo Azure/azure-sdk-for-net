@@ -13,19 +13,19 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.Storage
 {
-    /// <summary> The storage account blob inventory policy. </summary>
-    public partial class BlobInventoryPolicy : ProvisionableResource
+    /// <summary> The Get Storage Account ManagementPolicies operation response. </summary>
+    public partial class StorageAccountsManagementPolicies : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private BlobInventoryPolicyProperties _properties;
+        private ManagementPolicyProperties _properties;
         private ProvisioningResourceReference<StorageAccount> _parent;
 
-        /// <summary> Creates a new BlobInventoryPolicy. </summary>
+        /// <summary> Creates a new StorageAccountsManagementPolicies. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public BlobInventoryPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Storage/storageAccounts/inventoryPolicies", resourceVersion ?? "2026-06-01")
+        public StorageAccountsManagementPolicies(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Storage/storageAccounts/managementPolicies", resourceVersion ?? "2026-06-01")
         {
         }
 
@@ -65,7 +65,7 @@ namespace Azure.Provisioning.Storage
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal BlobInventoryPolicyProperties Properties
+        internal ManagementPolicyProperties Properties
         {
             get
             {
@@ -101,52 +101,52 @@ namespace Azure.Provisioning.Storage
             {
                 if (Properties is null)
                 {
-                    Properties = new BlobInventoryPolicyProperties();
+                    Properties = new ManagementPolicyProperties();
                 }
                 return Properties.LastModifiedOn;
             }
         }
 
-        /// <summary> Gets or sets the PolicySchema. </summary>
-        public BlobInventoryPolicySchema PolicySchema
+        /// <summary> Gets or sets the Rules. </summary>
+        public BicepList<ManagementPolicyRule> Rules
         {
             get
             {
-                return Properties is null ? default : Properties.PolicySchema;
+                return Properties is null ? default : Properties.Rules;
             }
             set
             {
                 if (Properties is null)
                 {
-                    Properties = new BlobInventoryPolicyProperties();
+                    Properties = new ManagementPolicyProperties();
                 }
-                Properties.PolicySchema = value;
+                Properties.Rules = value;
             }
         }
 
-        /// <summary> Define all the provisionable properties for BlobInventoryPolicy. </summary>
+        /// <summary> Define all the provisionable properties for StorageAccountsManagementPolicies. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
-            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true, defaultValue: "default");
+            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<BlobInventoryPolicyProperties>(nameof(Properties), new string[] { "properties" });
+            _properties = DefineModelProperty<ManagementPolicyProperties>(nameof(Properties), new string[] { "properties" });
             _parent = new ProvisioningResourceReference<StorageAccount>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing BlobInventoryPolicy. </summary>
+        /// <summary> Creates a reference to an existing StorageAccountsManagementPolicies. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static BlobInventoryPolicy FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static StorageAccountsManagementPolicies FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            BlobInventoryPolicy result = new BlobInventoryPolicy(bicepIdentifier, resourceVersion);
+            StorageAccountsManagementPolicies result = new StorageAccountsManagementPolicies(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for BlobInventoryPolicy that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for StorageAccountsManagementPolicies that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

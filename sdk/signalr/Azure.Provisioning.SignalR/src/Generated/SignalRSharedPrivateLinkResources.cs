@@ -15,7 +15,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.SignalR
 {
     /// <summary> Describes a Shared Private Link Resource. </summary>
-    public partial class SignalRSharedPrivateLink : ProvisionableResource
+    public partial class SignalRSharedPrivateLinkResources : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
@@ -23,10 +23,10 @@ namespace Azure.Provisioning.SignalR
         private SharedPrivateLinkResourceProperties _properties;
         private ProvisioningResourceReference<SignalRService> _parent;
 
-        /// <summary> Creates a new SignalRSharedPrivateLink. </summary>
+        /// <summary> Creates a new SignalRSharedPrivateLinkResources. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SignalRSharedPrivateLink(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.SignalRService/signalR/sharedPrivateLinkResources", resourceVersion ?? "2025-01-01-preview")
+        public SignalRSharedPrivateLinkResources(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.SignalRService/signalR/sharedPrivateLinkResources", resourceVersion ?? "2025-01-01-preview")
         {
         }
 
@@ -189,7 +189,7 @@ namespace Azure.Provisioning.SignalR
             }
         }
 
-        /// <summary> Define all the provisionable properties for SignalRSharedPrivateLink. </summary>
+        /// <summary> Define all the provisionable properties for SignalRSharedPrivateLinkResources. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -201,17 +201,17 @@ namespace Azure.Provisioning.SignalR
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SignalRSharedPrivateLink. </summary>
+        /// <summary> Creates a reference to an existing SignalRSharedPrivateLinkResources. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SignalRSharedPrivateLink FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static SignalRSharedPrivateLinkResources FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SignalRSharedPrivateLink result = new SignalRSharedPrivateLink(bicepIdentifier, resourceVersion);
+            SignalRSharedPrivateLinkResources result = new SignalRSharedPrivateLinkResources(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SignalRSharedPrivateLink that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for SignalRSharedPrivateLinkResources that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary> Get the requirements for naming this resource. </summary>

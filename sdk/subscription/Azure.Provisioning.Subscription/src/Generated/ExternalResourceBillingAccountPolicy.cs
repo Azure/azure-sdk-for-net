@@ -11,20 +11,21 @@ using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
 
-namespace Azure.Provisioning.ServiceFabric
+namespace Azure.Provisioning.Subscription
 {
-    /// <summary> Describes a VM Sizes. </summary>
-    public partial class ServiceFabricVmSizeResource : ProvisionableResource
+    /// <summary> Billing account policies information. </summary>
+    public partial class ExternalResourceBillingAccountPolicy : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private VMSize _properties;
+        private BillingAccountPolicyProperties _properties;
+        private ProvisioningResourceReference<ProvisionableResource> _scope;
 
-        /// <summary> Creates a new ServiceFabricVmSizeResource. </summary>
+        /// <summary> Creates a new ExternalResourceBillingAccountPolicy. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal ServiceFabricVmSizeResource(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceFabric/locations/unsupportedVmSizes", resourceVersion ?? "2026-03-01-preview")
+        internal ExternalResourceBillingAccountPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Subscription/policies", resourceVersion ?? "2025-11-01-preview")
         {
         }
 
@@ -38,18 +39,13 @@ namespace Azure.Provisioning.ServiceFabric
             }
         }
 
-        /// <summary> Gets or sets the Name. </summary>
+        /// <summary> Gets the Name. </summary>
         public BicepValue<string> Name
         {
             get
             {
                 Initialize();
                 return _name;
-            }
-            set
-            {
-                Initialize();
-                _name.Assign(value);
             }
         }
 
@@ -64,7 +60,7 @@ namespace Azure.Provisioning.ServiceFabric
         }
 
         /// <summary> Gets the Properties. </summary>
-        internal VMSize Properties
+        public BillingAccountPolicyProperties Properties
         {
             get
             {
@@ -73,48 +69,52 @@ namespace Azure.Provisioning.ServiceFabric
             }
         }
 
-        /// <summary> Gets the VmSize. </summary>
-        public BicepValue<string> VmSize
+        /// <summary> Gets or sets the Scope. </summary>
+        public ProvisionableResource Scope
         {
             get
             {
-                return Properties is null ? default : Properties.VmSize;
+                Initialize();
+                return _scope.Value;
+            }
+            set
+            {
+                Initialize();
+                _scope.Value = value;
             }
         }
 
-        /// <summary> Define all the provisionable properties for ServiceFabricVmSizeResource. </summary>
+        /// <summary> Define all the provisionable properties for ExternalResourceBillingAccountPolicy. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
-            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
+            _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true, defaultValue: "default");
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<VMSize>(nameof(Properties), new string[] { "properties" }, isOutput: true);
+            _properties = DefineModelProperty<BillingAccountPolicyProperties>(nameof(Properties), new string[] { "properties" });
+            _scope = new ProvisioningResourceReference<ProvisionableResource>(DefineProperty<string>(nameof(Scope), new string[] { "scope" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing ServiceFabricVmSizeResource. </summary>
+        /// <summary> Creates a reference to an existing ExternalResourceBillingAccountPolicy. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static ServiceFabricVmSizeResource FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static ExternalResourceBillingAccountPolicy FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            ServiceFabricVmSizeResource result = new ServiceFabricVmSizeResource(bicepIdentifier, resourceVersion);
+            ExternalResourceBillingAccountPolicy result = new ExternalResourceBillingAccountPolicy(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for ServiceFabricVmSizeResource that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for ExternalResourceBillingAccountPolicy that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-03-01-preview". </summary>
+            /// <summary> API version "2025-11-01-preview". </summary>
             [Experimental("AZPROVISION001")]
-            public static readonly string V2026_03_01_PREVIEW = "2026-03-01-preview";
-            /// <summary> API version "2023-11-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2023_11_01_PREVIEW = "2023-11-01-preview";
+            public static readonly string V2025_11_01_PREVIEW = "2025-11-01-preview";
         }
     }
 }

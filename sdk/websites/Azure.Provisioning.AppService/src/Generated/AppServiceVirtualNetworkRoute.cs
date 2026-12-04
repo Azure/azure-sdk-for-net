@@ -5,26 +5,31 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
 
-namespace Azure.Provisioning.Sql
+namespace Azure.Provisioning.AppService
 {
-    /// <summary> A job version. </summary>
-    public partial class SqlServerJobVersion : ProvisionableResource
+    /// <summary> Virtual Network route contract used to pass routing information for a Virtual Network. </summary>
+    public partial class AppServiceVirtualNetworkRoute : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private ProvisioningResourceReference<SqlServerJob> _parent;
+        private VnetRouteProperties _properties;
+        private ProvisioningResourceReference<AppServicePlanVirtualNetworkConnection> _parent;
 
-        /// <summary> Creates a new SqlServerJobVersion. </summary>
+        /// <summary> Creates a new AppServiceVirtualNetworkRoute. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal SqlServerJobVersion(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/servers/jobAgents/jobs/versions", resourceVersion ?? "2025-08-01-preview")
+        public AppServiceVirtualNetworkRoute(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Web/serverfarms/virtualNetworkConnections/routes", resourceVersion ?? "2025-03-01")
+        {
+        }
+
+        /// <summary> Initializes a new instance of <see cref="AppServiceVirtualNetworkRoute"/>. </summary>
+        public AppServiceVirtualNetworkRoute() : this(default, default)
         {
         }
 
@@ -63,8 +68,23 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets or sets the Properties. </summary>
+        internal VnetRouteProperties Properties
+        {
+            get
+            {
+                Initialize();
+                return _properties;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _properties, value);
+            }
+        }
+
         /// <summary> Gets or sets the Parent. </summary>
-        public SqlServerJob Parent
+        public AppServicePlanVirtualNetworkConnection Parent
         {
             get
             {
@@ -78,41 +98,36 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Define all the provisionable properties for SqlServerJobVersion. </summary>
+        /// <summary> Define all the provisionable properties for AppServiceVirtualNetworkRoute. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _parent = new ProvisioningResourceReference<SqlServerJob>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _properties = DefineModelProperty<VnetRouteProperties>(nameof(Properties), new string[] { "properties" });
+            _parent = new ProvisioningResourceReference<AppServicePlanVirtualNetworkConnection>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SqlServerJobVersion. </summary>
+        /// <summary> Creates a reference to an existing AppServiceVirtualNetworkRoute. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SqlServerJobVersion FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static AppServiceVirtualNetworkRoute FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SqlServerJobVersion result = new SqlServerJobVersion(bicepIdentifier, resourceVersion);
+            AppServiceVirtualNetworkRoute result = new AppServiceVirtualNetworkRoute(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SqlServerJobVersion that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for AppServiceVirtualNetworkRoute that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-08-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";
-            /// <summary> API version "2025-02-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_02_01_PREVIEW = "2025-02-01-preview";
-            /// <summary> API version "2025-01-01". </summary>
-            public static readonly string V2025_01_01 = "2025-01-01";
+            /// <summary> API version "2025-03-01". </summary>
+            public static readonly string V2025_03_01 = "2025-03-01";
         }
     }
 }

@@ -11,20 +11,20 @@ using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 using Azure.Provisioning.Resources;
 
-namespace Azure.Provisioning.Sql
+namespace Azure.Provisioning.ServiceFabric
 {
-    /// <summary> Time Zone property. </summary>
-    public partial class SqlTimeZone : ProvisionableResource
+    /// <summary> Describes a VM Sizes. </summary>
+    public partial class LocationsUnsupportedVmSizes : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private TimeZoneProperties _properties;
+        private VMSize _properties;
 
-        /// <summary> Creates a new SqlTimeZone. </summary>
+        /// <summary> Creates a new LocationsUnsupportedVmSizes. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal SqlTimeZone(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/timeZones", resourceVersion ?? "2025-08-01-preview")
+        internal LocationsUnsupportedVmSizes(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceFabric/locations/unsupportedVmSizes", resourceVersion ?? "2026-03-01-preview")
         {
         }
 
@@ -64,7 +64,7 @@ namespace Azure.Provisioning.Sql
         }
 
         /// <summary> Gets the Properties. </summary>
-        internal TimeZoneProperties Properties
+        internal VMSize Properties
         {
             get
             {
@@ -73,59 +73,48 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Gets the TimeZoneId. </summary>
-        public BicepValue<string> TimeZoneId
+        /// <summary> Gets the VmSize. </summary>
+        public BicepValue<string> VmSize
         {
             get
             {
-                return Properties is null ? default : Properties.TimeZoneId;
+                return Properties is null ? default : Properties.VmSize;
             }
         }
 
-        /// <summary> Gets the DisplayName. </summary>
-        public BicepValue<string> DisplayName
-        {
-            get
-            {
-                return Properties is null ? default : Properties.DisplayName;
-            }
-        }
-
-        /// <summary> Define all the provisionable properties for SqlTimeZone. </summary>
+        /// <summary> Define all the provisionable properties for LocationsUnsupportedVmSizes. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<TimeZoneProperties>(nameof(Properties), new string[] { "properties" });
+            _properties = DefineModelProperty<VMSize>(nameof(Properties), new string[] { "properties" }, isOutput: true);
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SqlTimeZone. </summary>
+        /// <summary> Creates a reference to an existing LocationsUnsupportedVmSizes. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SqlTimeZone FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static LocationsUnsupportedVmSizes FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SqlTimeZone result = new SqlTimeZone(bicepIdentifier, resourceVersion);
+            LocationsUnsupportedVmSizes result = new LocationsUnsupportedVmSizes(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SqlTimeZone that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for LocationsUnsupportedVmSizes that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-08-01-preview". </summary>
+            /// <summary> API version "2026-03-01-preview". </summary>
             [Experimental("AZPROVISION001")]
-            public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";
-            /// <summary> API version "2025-02-01-preview". </summary>
+            public static readonly string V2026_03_01_PREVIEW = "2026-03-01-preview";
+            /// <summary> API version "2023-11-01-preview". </summary>
             [Experimental("AZPROVISION001")]
-            public static readonly string V2025_02_01_PREVIEW = "2025-02-01-preview";
-            /// <summary> API version "2025-01-01". </summary>
-            public static readonly string V2025_01_01 = "2025-01-01";
+            public static readonly string V2023_11_01_PREVIEW = "2023-11-01-preview";
         }
     }
 }

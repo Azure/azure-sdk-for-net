@@ -9,21 +9,22 @@ using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
+using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.Sql
 {
-    /// <summary> An IPv6 server firewall rule. </summary>
-    public partial class IPv6FirewallRule : ProvisionableResource
+    /// <summary> A job version. </summary>
+    public partial class JobsVersions : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
-        private IPv6ServerFirewallRuleProperties _properties;
-        private ProvisioningResourceReference<SqlServer> _parent;
+        private SystemData _systemData;
+        private ProvisioningResourceReference<SqlServerJob> _parent;
 
-        /// <summary> Creates a new IPv6FirewallRule. </summary>
+        /// <summary> Creates a new JobsVersions. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public IPv6FirewallRule(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/servers/ipv6FirewallRules", resourceVersion ?? "2025-08-01-preview")
+        internal JobsVersions(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/servers/jobAgents/jobs/versions", resourceVersion ?? "2025-08-01-preview")
         {
         }
 
@@ -52,23 +53,18 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Gets or sets the Properties. </summary>
-        internal IPv6ServerFirewallRuleProperties Properties
+        /// <summary> Gets the SystemData. </summary>
+        public SystemData SystemData
         {
             get
             {
                 Initialize();
-                return _properties;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _properties, value);
+                return _systemData;
             }
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public SqlServer Parent
+        public SqlServerJob Parent
         {
             get
             {
@@ -82,62 +78,28 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Gets or sets the StartIPv6Address. </summary>
-        public BicepValue<string> StartIPv6Address
-        {
-            get
-            {
-                return Properties is null ? default : Properties.StartIPv6Address;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new IPv6ServerFirewallRuleProperties();
-                }
-                Properties.StartIPv6Address = value;
-            }
-        }
-
-        /// <summary> Gets or sets the EndIPv6Address. </summary>
-        public BicepValue<string> EndIPv6Address
-        {
-            get
-            {
-                return Properties is null ? default : Properties.EndIPv6Address;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new IPv6ServerFirewallRuleProperties();
-                }
-                Properties.EndIPv6Address = value;
-            }
-        }
-
-        /// <summary> Define all the provisionable properties for IPv6FirewallRule. </summary>
+        /// <summary> Define all the provisionable properties for JobsVersions. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
-            _properties = DefineModelProperty<IPv6ServerFirewallRuleProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<SqlServer>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
+            _parent = new ProvisioningResourceReference<SqlServerJob>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing IPv6FirewallRule. </summary>
+        /// <summary> Creates a reference to an existing JobsVersions. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static IPv6FirewallRule FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static JobsVersions FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            IPv6FirewallRule result = new IPv6FirewallRule(bicepIdentifier, resourceVersion);
+            JobsVersions result = new JobsVersions(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for IPv6FirewallRule that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for JobsVersions that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

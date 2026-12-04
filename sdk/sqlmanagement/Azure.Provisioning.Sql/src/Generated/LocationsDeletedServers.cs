@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
@@ -13,18 +14,18 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.Sql
 {
-    /// <summary> Usage Metric of a Subscription in a Location. </summary>
-    public partial class SubscriptionUsage : ProvisionableResource
+    /// <summary> A deleted server. </summary>
+    public partial class LocationsDeletedServers : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private SubscriptionUsageProperties _properties;
+        private DeletedServerProperties _properties;
 
-        /// <summary> Creates a new SubscriptionUsage. </summary>
+        /// <summary> Creates a new LocationsDeletedServers. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal SubscriptionUsage(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/usages", resourceVersion ?? "2025-08-01-preview")
+        internal LocationsDeletedServers(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/deletedServers", resourceVersion ?? "2025-08-01-preview")
         {
         }
 
@@ -64,7 +65,7 @@ namespace Azure.Provisioning.Sql
         }
 
         /// <summary> Gets the Properties. </summary>
-        internal SubscriptionUsageProperties Properties
+        internal DeletedServerProperties Properties
         {
             get
             {
@@ -73,64 +74,82 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Gets the DisplayName. </summary>
-        public BicepValue<string> DisplayName
+        /// <summary> Gets the Version. </summary>
+        public BicepValue<string> Version
         {
             get
             {
-                return Properties is null ? default : Properties.DisplayName;
+                return Properties is null ? default : Properties.Version;
             }
         }
 
-        /// <summary> Gets the CurrentValue. </summary>
-        public BicepValue<double> CurrentValue
+        /// <summary> Gets the DeletedOn. </summary>
+        public BicepValue<DateTimeOffset> DeletedOn
         {
             get
             {
-                return Properties is null ? default : Properties.CurrentValue;
+                return Properties is null ? default : Properties.DeletedOn;
             }
         }
 
-        /// <summary> Gets the Limit. </summary>
-        public BicepValue<double> Limit
+        /// <summary> Gets the OriginalId. </summary>
+        public BicepValue<ResourceIdentifier> OriginalId
         {
             get
             {
-                return Properties is null ? default : Properties.Limit;
+                return Properties is null ? default : Properties.OriginalId;
             }
         }
 
-        /// <summary> Gets the Unit. </summary>
-        public BicepValue<string> Unit
+        /// <summary> Gets the OriginalResourceGroup. </summary>
+        public BicepValue<string> OriginalResourceGroup
         {
             get
             {
-                return Properties is null ? default : Properties.Unit;
+                return Properties is null ? default : Properties.OriginalResourceGroup;
             }
         }
 
-        /// <summary> Define all the provisionable properties for SubscriptionUsage. </summary>
+        /// <summary> Gets the FullyQualifiedDomainName. </summary>
+        public BicepValue<string> FullyQualifiedDomainName
+        {
+            get
+            {
+                return Properties is null ? default : Properties.FullyQualifiedDomainName;
+            }
+        }
+
+        /// <summary> Gets the ScheduledPurgeOn. </summary>
+        public BicepValue<DateTimeOffset> ScheduledPurgeOn
+        {
+            get
+            {
+                return Properties is null ? default : Properties.ScheduledPurgeOn;
+            }
+        }
+
+        /// <summary> Define all the provisionable properties for LocationsDeletedServers. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<SubscriptionUsageProperties>(nameof(Properties), new string[] { "properties" });
+            _properties = DefineModelProperty<DeletedServerProperties>(nameof(Properties), new string[] { "properties" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SubscriptionUsage. </summary>
+        /// <summary> Creates a reference to an existing LocationsDeletedServers. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SubscriptionUsage FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static LocationsDeletedServers FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SubscriptionUsage result = new SubscriptionUsage(bicepIdentifier, resourceVersion);
+            LocationsDeletedServers result = new LocationsDeletedServers(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SubscriptionUsage that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for LocationsDeletedServers that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

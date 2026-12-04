@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System;
 using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
@@ -14,18 +13,18 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.Sql
 {
-    /// <summary> A deleted server. </summary>
-    public partial class DeletedServer : ProvisionableResource
+    /// <summary> Time Zone property. </summary>
+    public partial class LocationsTimeZones : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private DeletedServerProperties _properties;
+        private TimeZoneProperties _properties;
 
-        /// <summary> Creates a new DeletedServer. </summary>
+        /// <summary> Creates a new LocationsTimeZones. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal DeletedServer(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/deletedServers", resourceVersion ?? "2025-08-01-preview")
+        internal LocationsTimeZones(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/timeZones", resourceVersion ?? "2025-08-01-preview")
         {
         }
 
@@ -65,7 +64,7 @@ namespace Azure.Provisioning.Sql
         }
 
         /// <summary> Gets the Properties. </summary>
-        internal DeletedServerProperties Properties
+        internal TimeZoneProperties Properties
         {
             get
             {
@@ -74,82 +73,46 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Gets the Version. </summary>
-        public BicepValue<string> Version
+        /// <summary> Gets the TimeZoneId. </summary>
+        public BicepValue<string> TimeZoneId
         {
             get
             {
-                return Properties is null ? default : Properties.Version;
+                return Properties is null ? default : Properties.TimeZoneId;
             }
         }
 
-        /// <summary> Gets the DeletedOn. </summary>
-        public BicepValue<DateTimeOffset> DeletedOn
+        /// <summary> Gets the DisplayName. </summary>
+        public BicepValue<string> DisplayName
         {
             get
             {
-                return Properties is null ? default : Properties.DeletedOn;
+                return Properties is null ? default : Properties.DisplayName;
             }
         }
 
-        /// <summary> Gets the OriginalId. </summary>
-        public BicepValue<ResourceIdentifier> OriginalId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.OriginalId;
-            }
-        }
-
-        /// <summary> Gets the OriginalResourceGroup. </summary>
-        public BicepValue<string> OriginalResourceGroup
-        {
-            get
-            {
-                return Properties is null ? default : Properties.OriginalResourceGroup;
-            }
-        }
-
-        /// <summary> Gets the FullyQualifiedDomainName. </summary>
-        public BicepValue<string> FullyQualifiedDomainName
-        {
-            get
-            {
-                return Properties is null ? default : Properties.FullyQualifiedDomainName;
-            }
-        }
-
-        /// <summary> Gets the ScheduledPurgeOn. </summary>
-        public BicepValue<DateTimeOffset> ScheduledPurgeOn
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ScheduledPurgeOn;
-            }
-        }
-
-        /// <summary> Define all the provisionable properties for DeletedServer. </summary>
+        /// <summary> Define all the provisionable properties for LocationsTimeZones. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<DeletedServerProperties>(nameof(Properties), new string[] { "properties" });
+            _properties = DefineModelProperty<TimeZoneProperties>(nameof(Properties), new string[] { "properties" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing DeletedServer. </summary>
+        /// <summary> Creates a reference to an existing LocationsTimeZones. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static DeletedServer FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static LocationsTimeZones FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            DeletedServer result = new DeletedServer(bicepIdentifier, resourceVersion);
+            LocationsTimeZones result = new LocationsTimeZones(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for DeletedServer that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for LocationsTimeZones that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

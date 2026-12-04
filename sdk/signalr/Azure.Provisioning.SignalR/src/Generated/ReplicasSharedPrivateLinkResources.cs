@@ -15,7 +15,7 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.SignalR
 {
     /// <summary> Describes a Shared Private Link Resource. </summary>
-    public partial class SignalRReplicaSharedPrivateLinkResource : ProvisionableResource
+    public partial class ReplicasSharedPrivateLinkResources : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
@@ -23,10 +23,10 @@ namespace Azure.Provisioning.SignalR
         private SharedPrivateLinkResourceProperties _properties;
         private ProvisioningResourceReference<SignalRReplica> _parent;
 
-        /// <summary> Creates a new SignalRReplicaSharedPrivateLinkResource. </summary>
+        /// <summary> Creates a new ReplicasSharedPrivateLinkResources. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SignalRReplicaSharedPrivateLinkResource(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.SignalRService/signalR/replicas/sharedPrivateLinkResources", resourceVersion ?? "2025-01-01-preview")
+        public ReplicasSharedPrivateLinkResources(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.SignalRService/signalR/replicas/sharedPrivateLinkResources", resourceVersion ?? "2025-01-01-preview")
         {
         }
 
@@ -189,7 +189,7 @@ namespace Azure.Provisioning.SignalR
             }
         }
 
-        /// <summary> Define all the provisionable properties for SignalRReplicaSharedPrivateLinkResource. </summary>
+        /// <summary> Define all the provisionable properties for ReplicasSharedPrivateLinkResources. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -201,17 +201,17 @@ namespace Azure.Provisioning.SignalR
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SignalRReplicaSharedPrivateLinkResource. </summary>
+        /// <summary> Creates a reference to an existing ReplicasSharedPrivateLinkResources. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SignalRReplicaSharedPrivateLinkResource FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static ReplicasSharedPrivateLinkResources FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SignalRReplicaSharedPrivateLinkResource result = new SignalRReplicaSharedPrivateLinkResource(bicepIdentifier, resourceVersion);
+            ReplicasSharedPrivateLinkResources result = new ReplicasSharedPrivateLinkResources(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SignalRReplicaSharedPrivateLinkResource that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for ReplicasSharedPrivateLinkResources that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary> Get the requirements for naming this resource. </summary>

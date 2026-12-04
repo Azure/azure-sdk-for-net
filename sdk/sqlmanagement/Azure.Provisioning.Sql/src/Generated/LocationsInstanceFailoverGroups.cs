@@ -14,17 +14,17 @@ using Azure.Provisioning.Resources;
 namespace Azure.Provisioning.Sql
 {
     /// <summary> An instance failover group. </summary>
-    public partial class InstanceFailoverGroup : ProvisionableResource
+    public partial class LocationsInstanceFailoverGroups : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
         private InstanceFailoverGroupProperties _properties;
 
-        /// <summary> Creates a new InstanceFailoverGroup. </summary>
+        /// <summary> Creates a new LocationsInstanceFailoverGroups. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public InstanceFailoverGroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/instanceFailoverGroups", resourceVersion ?? "2025-08-01-preview")
+        public LocationsInstanceFailoverGroups(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/instanceFailoverGroups", resourceVersion ?? "2025-08-01-preview")
         {
         }
 
@@ -189,7 +189,7 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Define all the provisionable properties for InstanceFailoverGroup. </summary>
+        /// <summary> Define all the provisionable properties for LocationsInstanceFailoverGroups. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
@@ -200,17 +200,17 @@ namespace Azure.Provisioning.Sql
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing InstanceFailoverGroup. </summary>
+        /// <summary> Creates a reference to an existing LocationsInstanceFailoverGroups. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static InstanceFailoverGroup FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static LocationsInstanceFailoverGroups FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            InstanceFailoverGroup result = new InstanceFailoverGroup(bicepIdentifier, resourceVersion);
+            LocationsInstanceFailoverGroups result = new LocationsInstanceFailoverGroups(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for InstanceFailoverGroup that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for LocationsInstanceFailoverGroups that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

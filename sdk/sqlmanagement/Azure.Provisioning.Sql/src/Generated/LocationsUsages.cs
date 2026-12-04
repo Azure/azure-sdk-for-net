@@ -13,18 +13,18 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.Sql
 {
-    /// <summary> A server trust group. </summary>
-    public partial class SqlServerTrustGroup : ProvisionableResource
+    /// <summary> Usage Metric of a Subscription in a Location. </summary>
+    public partial class LocationsUsages : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private ServerTrustGroupProperties _properties;
+        private SubscriptionUsageProperties _properties;
 
-        /// <summary> Creates a new SqlServerTrustGroup. </summary>
+        /// <summary> Creates a new LocationsUsages. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SqlServerTrustGroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/serverTrustGroups", resourceVersion ?? "2025-08-01-preview")
+        internal LocationsUsages(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/usages", resourceVersion ?? "2025-08-01-preview")
         {
         }
 
@@ -63,77 +63,74 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Gets or sets the Properties. </summary>
-        internal ServerTrustGroupProperties Properties
+        /// <summary> Gets the Properties. </summary>
+        internal SubscriptionUsageProperties Properties
         {
             get
             {
                 Initialize();
                 return _properties;
             }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _properties, value);
-            }
         }
 
-        /// <summary> Gets or sets the GroupMembers. </summary>
-        public BicepList<ServerTrustGroupServerInfo> GroupMembers
+        /// <summary> Gets the DisplayName. </summary>
+        public BicepValue<string> DisplayName
         {
             get
             {
-                return Properties is null ? default : Properties.GroupMembers;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ServerTrustGroupProperties();
-                }
-                Properties.GroupMembers = value;
+                return Properties is null ? default : Properties.DisplayName;
             }
         }
 
-        /// <summary> Gets or sets the TrustScopes. </summary>
-        public BicepList<ServerTrustGroupPropertiesTrustScopesItem> TrustScopes
+        /// <summary> Gets the CurrentValue. </summary>
+        public BicepValue<double> CurrentValue
         {
             get
             {
-                return Properties is null ? default : Properties.TrustScopes;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ServerTrustGroupProperties();
-                }
-                Properties.TrustScopes = value;
+                return Properties is null ? default : Properties.CurrentValue;
             }
         }
 
-        /// <summary> Define all the provisionable properties for SqlServerTrustGroup. </summary>
+        /// <summary> Gets the Limit. </summary>
+        public BicepValue<double> Limit
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Limit;
+            }
+        }
+
+        /// <summary> Gets the Unit. </summary>
+        public BicepValue<string> Unit
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Unit;
+            }
+        }
+
+        /// <summary> Define all the provisionable properties for LocationsUsages. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<ServerTrustGroupProperties>(nameof(Properties), new string[] { "properties" });
+            _properties = DefineModelProperty<SubscriptionUsageProperties>(nameof(Properties), new string[] { "properties" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SqlServerTrustGroup. </summary>
+        /// <summary> Creates a reference to an existing LocationsUsages. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SqlServerTrustGroup FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static LocationsUsages FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SqlServerTrustGroup result = new SqlServerTrustGroup(bicepIdentifier, resourceVersion);
+            LocationsUsages result = new LocationsUsages(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SqlServerTrustGroup that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for LocationsUsages that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

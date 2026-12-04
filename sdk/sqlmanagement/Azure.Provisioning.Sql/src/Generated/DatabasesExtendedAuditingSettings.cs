@@ -14,20 +14,19 @@ using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.Sql
 {
-    /// <summary> A database blob auditing policy. </summary>
-    public partial class SqlDatabaseBlobAuditingPolicy : ProvisionableResource
+    /// <summary> An extended database blob auditing policy. </summary>
+    public partial class DatabasesExtendedAuditingSettings : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private DatabaseBlobAuditingPolicyProperties _properties;
-        private BicepValue<string> _kind;
+        private ExtendedDatabaseBlobAuditingPolicyProperties _properties;
         private ProvisioningResourceReference<SqlDatabase> _parent;
 
-        /// <summary> Creates a new SqlDatabaseBlobAuditingPolicy. </summary>
+        /// <summary> Creates a new DatabasesExtendedAuditingSettings. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SqlDatabaseBlobAuditingPolicy(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/servers/databases/auditingSettings", resourceVersion ?? "2025-08-01-preview")
+        public DatabasesExtendedAuditingSettings(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/servers/databases/extendedAuditingSettings", resourceVersion ?? "2025-08-01-preview")
         {
         }
 
@@ -67,7 +66,7 @@ namespace Azure.Provisioning.Sql
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal DatabaseBlobAuditingPolicyProperties Properties
+        internal ExtendedDatabaseBlobAuditingPolicyProperties Properties
         {
             get
             {
@@ -78,16 +77,6 @@ namespace Azure.Provisioning.Sql
             {
                 Initialize();
                 AssignOrReplace(ref _properties, value);
-            }
-        }
-
-        /// <summary> Gets the Kind. </summary>
-        public BicepValue<string> Kind
-        {
-            get
-            {
-                Initialize();
-                return _kind;
             }
         }
 
@@ -106,6 +95,23 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets or sets the PredicateExpression. </summary>
+        public BicepValue<string> PredicateExpression
+        {
+            get
+            {
+                return Properties is null ? default : Properties.PredicateExpression;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
+                }
+                Properties.PredicateExpression = value;
+            }
+        }
+
         /// <summary> Gets or sets the RetentionDays. </summary>
         public BicepValue<int> RetentionDays
         {
@@ -117,7 +123,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.RetentionDays = value;
             }
@@ -134,7 +140,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.AuditActionsAndGroups = value;
             }
@@ -151,7 +157,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.IsStorageSecondaryKeyInUse = value;
             }
@@ -168,7 +174,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.IsAzureMonitorTargetEnabled = value;
             }
@@ -185,7 +191,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.QueueDelayMs = value;
             }
@@ -202,7 +208,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.IsManagedIdentityInUse = value;
             }
@@ -219,7 +225,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.State = value;
             }
@@ -236,7 +242,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.StorageEndpoint = value;
             }
@@ -253,7 +259,7 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.StorageAccountAccessKey = value;
             }
@@ -270,36 +276,35 @@ namespace Azure.Provisioning.Sql
             {
                 if (Properties is null)
                 {
-                    Properties = new DatabaseBlobAuditingPolicyProperties();
+                    Properties = new ExtendedDatabaseBlobAuditingPolicyProperties();
                 }
                 Properties.StorageAccountSubscriptionId = value;
             }
         }
 
-        /// <summary> Define all the provisionable properties for SqlDatabaseBlobAuditingPolicy. </summary>
+        /// <summary> Define all the provisionable properties for DatabasesExtendedAuditingSettings. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _properties = DefineModelProperty<DatabaseBlobAuditingPolicyProperties>(nameof(Properties), new string[] { "properties" });
-            _kind = DefineProperty<string>(nameof(Kind), new string[] { "kind" }, isOutput: true);
+            _properties = DefineModelProperty<ExtendedDatabaseBlobAuditingPolicyProperties>(nameof(Properties), new string[] { "properties" });
             _parent = new ProvisioningResourceReference<SqlDatabase>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SqlDatabaseBlobAuditingPolicy. </summary>
+        /// <summary> Creates a reference to an existing DatabasesExtendedAuditingSettings. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SqlDatabaseBlobAuditingPolicy FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static DatabasesExtendedAuditingSettings FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SqlDatabaseBlobAuditingPolicy result = new SqlDatabaseBlobAuditingPolicy(bicepIdentifier, resourceVersion);
+            DatabasesExtendedAuditingSettings result = new DatabasesExtendedAuditingSettings(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SqlDatabaseBlobAuditingPolicy that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for DatabasesExtendedAuditingSettings that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>

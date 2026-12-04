@@ -9,21 +9,22 @@ using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
+using Azure.Provisioning.Resources;
 
 namespace Azure.Provisioning.Sql
 {
-    /// <summary> A server firewall rule. </summary>
-    public partial class SqlFirewallRule : ProvisionableResource
+    /// <summary> A server trust group. </summary>
+    public partial class LocationsServerTrustGroups : ProvisionableResource
     {
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
-        private ServerFirewallRuleProperties _properties;
-        private ProvisioningResourceReference<SqlServer> _parent;
+        private SystemData _systemData;
+        private ServerTrustGroupProperties _properties;
 
-        /// <summary> Creates a new SqlFirewallRule. </summary>
+        /// <summary> Creates a new LocationsServerTrustGroups. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SqlFirewallRule(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/servers/firewallRules", resourceVersion ?? "2025-08-01-preview")
+        public LocationsServerTrustGroups(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/locations/serverTrustGroups", resourceVersion ?? "2025-08-01-preview")
         {
         }
 
@@ -52,8 +53,18 @@ namespace Azure.Provisioning.Sql
             }
         }
 
+        /// <summary> Gets the SystemData. </summary>
+        public SystemData SystemData
+        {
+            get
+            {
+                Initialize();
+                return _systemData;
+            }
+        }
+
         /// <summary> Gets or sets the Properties. </summary>
-        internal ServerFirewallRuleProperties Properties
+        internal ServerTrustGroupProperties Properties
         {
             get
             {
@@ -67,77 +78,62 @@ namespace Azure.Provisioning.Sql
             }
         }
 
-        /// <summary> Gets or sets the Parent. </summary>
-        public SqlServer Parent
+        /// <summary> Gets or sets the GroupMembers. </summary>
+        public BicepList<ServerTrustGroupServerInfo> GroupMembers
         {
             get
             {
-                Initialize();
-                return _parent.Value;
-            }
-            set
-            {
-                Initialize();
-                _parent.Value = value;
-            }
-        }
-
-        /// <summary> Gets or sets the StartIPAddress. </summary>
-        public BicepValue<string> StartIPAddress
-        {
-            get
-            {
-                return Properties is null ? default : Properties.StartIPAddress;
+                return Properties is null ? default : Properties.GroupMembers;
             }
             set
             {
                 if (Properties is null)
                 {
-                    Properties = new ServerFirewallRuleProperties();
+                    Properties = new ServerTrustGroupProperties();
                 }
-                Properties.StartIPAddress = value;
+                Properties.GroupMembers = value;
             }
         }
 
-        /// <summary> Gets or sets the EndIPAddress. </summary>
-        public BicepValue<string> EndIPAddress
+        /// <summary> Gets or sets the TrustScopes. </summary>
+        public BicepList<ServerTrustGroupPropertiesTrustScopesItem> TrustScopes
         {
             get
             {
-                return Properties is null ? default : Properties.EndIPAddress;
+                return Properties is null ? default : Properties.TrustScopes;
             }
             set
             {
                 if (Properties is null)
                 {
-                    Properties = new ServerFirewallRuleProperties();
+                    Properties = new ServerTrustGroupProperties();
                 }
-                Properties.EndIPAddress = value;
+                Properties.TrustScopes = value;
             }
         }
 
-        /// <summary> Define all the provisionable properties for SqlFirewallRule. </summary>
+        /// <summary> Define all the provisionable properties for LocationsServerTrustGroups. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
-            _properties = DefineModelProperty<ServerFirewallRuleProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<SqlServer>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
+            _properties = DefineModelProperty<ServerTrustGroupProperties>(nameof(Properties), new string[] { "properties" });
             DefineAdditionalProperties();
         }
 
-        /// <summary> Creates a reference to an existing SqlFirewallRule. </summary>
+        /// <summary> Creates a reference to an existing LocationsServerTrustGroups. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public static SqlFirewallRule FromExisting(string bicepIdentifier, string resourceVersion = null)
+        public static LocationsServerTrustGroups FromExisting(string bicepIdentifier, string resourceVersion = null)
         {
-            SqlFirewallRule result = new SqlFirewallRule(bicepIdentifier, resourceVersion);
+            LocationsServerTrustGroups result = new LocationsServerTrustGroups(bicepIdentifier, resourceVersion);
             result.IsExistingResource = true;
             return result;
         }
 
-        /// <summary> Define additional provisionable properties for SqlFirewallRule that are not part of the generated code. </summary>
+        /// <summary> Define additional provisionable properties for LocationsServerTrustGroups that are not part of the generated code. </summary>
         partial void DefineAdditionalProperties();
 
         /// <summary></summary>
