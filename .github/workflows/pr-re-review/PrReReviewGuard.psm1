@@ -12,6 +12,8 @@ $script:CoveragePattern = '^coverage\s*:\s*(?<fetched>[0-9]{1,6})\s*/\s*(?<total
 $script:IncompleteTypes = @('report_incomplete', 'missing_tool', 'missing_data')
 # pr-re-review.md asks for this exact first line on a comment that re-raises a resolved thread.
 $script:ReRaisePattern = '^Re-raising https://github\.com/(?<repository>[A-Za-z0-9._-]+/[A-Za-z0-9._-]+)/pull/(?<number>[0-9]+)#discussion_r(?<id>[0-9]+)$'
+# A finding can start with the word too ("Re-raising the exception..."), so only a leading one that links a thread is a re-raise.
+$script:ReRaiseAttemptPattern = '^re-?raising\b.*(?:/pull/[0-9]|discussion_r[0-9])'
 $script:TotalsQuery = @'
 query($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
   repository(owner: $owner, name: $repo) {
@@ -213,7 +215,7 @@ function Assert-PrReReviewReRaises {
     $count = 0
     foreach ($item in @($AgentOutput.items | Where-Object { $_.type -ceq 'create_pull_request_review_comment' })) {
         $first = ([string]$item.body -split '\r?\n', 2)[0].Trim()
-        if ($first -notmatch '(?i)\bre-?raising\b') {
+        if (($first -replace '^[^\p{L}\p{N}]+', '') -notmatch $script:ReRaiseAttemptPattern) {
             continue
         }
         $link = Get-PrReReviewReRaiseLink $item.body

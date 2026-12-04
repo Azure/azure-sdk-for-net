@@ -414,8 +414,18 @@ Describe 'Assert-PrReReviewReRaises' {
         { Test-ReRaises -Threads $script:Original -Bodies "Re-raising $Link`n🟡 Still missing." } | Should -Throw -ExpectedMessage '*not a review thread on #63126*'
     }
 
-    It 'rejects a re-raise whose first line is more than the link' {
-        { Test-ReRaises -Threads $script:Original -Bodies "🟡 Re-raising $($script:Discussion)101: the null check is still missing." } | Should -Throw -ExpectedMessage '*exactly*'
+    It 'rejects a re-raise whose first line has <Label>' -ForEach @(
+        @{ Label = 'a severity marker and more than the link'; Before = '🟡 Re-raising '; After = ': the null check is still missing.' }
+        @{ Label = 'bold formatting'; Before = '**Re-raising** '; After = '' }
+    ) {
+        { Test-ReRaises -Threads $script:Original -Bodies "$Before$($script:Discussion)101$After`n🟡 Still missing." } | Should -Throw -ExpectedMessage '*exactly*'
+    }
+
+    It 'accepts an ordinary finding that <Label>' -ForEach @(
+        @{ Label = 'discusses re-raising'; Body = "🔴 Avoid re-raising unresolved threads from the review body.`nPost them inline instead." }
+        @{ Label = 'starts with re-raising but links no thread'; Body = "🟡 Re-raising the exception with throw ex resets its stack trace.`nUse a bare throw instead." }
+    ) {
+        Test-ReRaises -Threads $script:Original -Bodies $Body | Should -Match '0 re-raises'
     }
 }
 
