@@ -298,6 +298,7 @@ query($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
               author { login }
               body
               createdAt
+              databaseId
               publishedAt
               url
               path
@@ -413,6 +414,7 @@ function Export-PrReReviewHistory {
 
     $owner, $name = $Repository -split '/', 2
     $threads = [System.Collections.Generic.List[object]]::new()
+    $firstComments = [System.Collections.Generic.List[object]]::new()
     $cursor = $null
     for ($page = 1; ; $page++) {
         if ($page -gt 100) { throw "Pull request #$Number has more review-thread pages than a replay reads." }
@@ -430,6 +432,7 @@ function Export-PrReReviewHistory {
             })
             if ($nodes.Count -eq 0 -or $comments.Count -eq 0 -or $comments[0].html_url -cne $nodes[0].url) { continue }
             $threads.Add([ordered]@{ id = $thread.id; is_resolved = $thread.isResolved; is_outdated = $thread.isOutdated; is_collapsed = $thread.isCollapsed; total_count = $comments.Count; comments = $comments })
+            $firstComments.Add([ordered]@{ id = [long]$nodes[0].databaseId; body = [string]$nodes[0].body })
         }
         if (!$connection.pageInfo.hasNextPage) { break }
         $cursor = $connection.pageInfo.endCursor
@@ -467,7 +470,43 @@ function Export-PrReReviewHistory {
     [IO.File]::WriteAllText((Join-Path $directory 'review-threads.json'), (ConvertTo-Json -InputObject ([ordered]@{ totalCount = $threads.Count; pageInfo = [ordered]@{ hasNextPage = $false }; review_threads = $threads.ToArray() }) -Depth 10))
     [IO.File]::WriteAllText((Join-Path $directory 'reviews.json'), (ConvertTo-Json -InputObject $reviews -Depth 5))
     [IO.File]::WriteAllText((Join-Path $directory 'issue-comments.json'), (ConvertTo-Json -InputObject $comments -Depth 5))
-    return $threads.Count
+    # The replay guard checks re-raises against the first comment of each thread visible at the cutoff.
+    return $firstComments.ToArray()
+}
+
+# The .NET SDK owners a re-review asks to weigh in on a concern that was dismissed twice. gh-aw escapes @mentions of anyone
+# but the pull request's author and assignees, so safe-outputs.mentions.allowed in pr-re-review.md must list the same logins.
+$script:SdkOwners = @('m-nash', 'ArthurMa1978')
+
+function Get-PrReReviewSdkOwners {
+    param([AllowEmptyString()][string]$Author)
+
+    return [string[]]@($script:SdkOwners | Where-Object { $_ -ine $Author })
+}
+
+function Export-PrReReviewSdkOwners {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][string]$InputDirectory,
+        [Parameter(Mandatory)][string]$MarkersPath
+    )
+
+    try {
+        $author = [string](ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/pulls/$Number"))).user.login
+    } catch {
+        # Asking no one would let the next dismissal be final without the owners ever seeing it.
+        Write-Host "::warning::Could not look up the author of #$Number, so a second re-raise asks every .NET SDK owner: $($_.Exception.Message)"
+        $author = ''
+    }
+    $owners = @(Get-PrReReviewSdkOwners -Author $author)
+    $json = ConvertTo-Json -InputObject $owners -Compress
+    # The agent reads one copy; the publication guard reads the other from the exported-patch markers artifact.
+    foreach ($directory in $InputDirectory, [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($MarkersPath))) {
+        [void][IO.Directory]::CreateDirectory($directory)
+        [IO.File]::WriteAllText((Join-Path $directory 'sdk-owners.json'), $json)
+    }
+    return $owners
 }
 
 # This repository's package source in NuGet.Config, which also proxies the nuget.org packages it uses.
@@ -848,4 +887,4 @@ function Export-PrReReviewDependencyReport {
     return $pins.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport
