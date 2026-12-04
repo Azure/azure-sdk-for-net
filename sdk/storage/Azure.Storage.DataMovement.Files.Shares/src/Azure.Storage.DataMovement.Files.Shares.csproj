@@ -22,7 +22,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Azure.Core" />
-    <!-- The ProjectReference is commented out because Azure.Storage.Files.Shares is include via PackageReference above. -->
+    <!-- The ProjectReference is commented out because Azure.Storage.Files.Shares is included via PackageReference below. -->
     <!-- It is retained here for reference in case the dependency needs to be switched back to a PackageReference in the future. -->
     <!-- <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\Azure.Storage.Files.Shares\src\Azure.Storage.Files.Shares.csproj" /> -->
     <PackageReference Include="Azure.Storage.Files.Shares" />
