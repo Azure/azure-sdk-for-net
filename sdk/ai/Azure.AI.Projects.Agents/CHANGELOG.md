@@ -46,6 +46,7 @@
  - Removed the `Obsolete` attribute from experimental `WorkflowAgentDefinition`, but it still remains deprecated.
 
 ### Bugs Fixed
+- Fixed `InvalidOperationException` ("No ModelReaderWriterTypeBuilder found") when serializing or deserializing properties typed as OpenAI string-valued structs: `VoiceResult.Status` and `OutputModalities` (which broke `BetaVoiceAgentsConversations.GetAgentConversationResponses` and `GetAgentConversationResponse`), `VoiceAgentSemanticVadTurnDetection.Eagerness`, `WebSearchToolboxTool.SearchContextSize`, `McpToolboxTool.ConnectorId`, and `ToolboxShellContainerAutoEnvironment.MemoryLimit`.
 
 ### Other Changes
 
