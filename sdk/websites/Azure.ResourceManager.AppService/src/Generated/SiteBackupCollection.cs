@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebAppBackupData, SiteBackupResource>(new WebAppBackupDataAsync2CollectionResultOfT(
+            return new AsyncPageableWrapper<WebAppBackupData, SiteBackupResource>(new BackupItems.GetBackupsAsyncCollectionResultOfT(
                 _backupItemsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebAppBackupData, SiteBackupResource>(new WebAppBackupData2CollectionResultOfT(
+            return new PageableWrapper<WebAppBackupData, SiteBackupResource>(new BackupItems.GetBackupsCollectionResultOfT(
                 _backupItemsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
