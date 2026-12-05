@@ -48,6 +48,14 @@ namespace Azure.ResourceManager.Sql
         private readonly SynapseLinkWorkspaces _synapseLinkWorkspacesRestClient;
         private readonly ClientDiagnostics _databaseExtensionsClientDiagnostics;
         private readonly DatabaseExtensions _databaseExtensionsRestClient;
+        private readonly ClientDiagnostics _topQueriesClientDiagnostics;
+        private readonly TopQueries _topQueriesRestClient;
+        private readonly ClientDiagnostics _readerEndpointsListClientDiagnostics;
+        private readonly ReaderEndpointsList _readerEndpointsListRestClient;
+        private readonly ClientDiagnostics _topQueriesQueryTextClientDiagnostics;
+        private readonly TopQueriesQueryText _topQueriesQueryTextRestClient;
+        private readonly ClientDiagnostics _topQueryStatisticsClientDiagnostics;
+        private readonly TopQueryStatistics _topQueryStatisticsRestClient;
         private readonly SqlDatabaseData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Sql/servers/databases";
@@ -73,25 +81,33 @@ namespace Azure.ResourceManager.Sql
         {
             TryGetApiVersion(ResourceType, out string sqlDatabaseApiVersion);
             _databasesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _databasesRestClient = new Databases(_databasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _databasesRestClient = new Databases(_databasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _databaseOperationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _databaseOperationsRestClient = new DatabaseOperations(_databaseOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _databaseOperationsRestClient = new DatabaseOperations(_databaseOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _restorePointsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _restorePointsRestClient = new RestorePoints(_restorePointsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _restorePointsRestClient = new RestorePoints(_restorePointsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _databaseUsagesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _databaseUsagesRestClient = new DatabaseUsages(_databaseUsagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _databaseUsagesRestClient = new DatabaseUsages(_databaseUsagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _databaseColumnsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _databaseColumnsRestClient = new DatabaseColumns(_databaseColumnsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _databaseColumnsRestClient = new DatabaseColumns(_databaseColumnsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _sensitivityLabelsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _sensitivityLabelsRestClient = new SensitivityLabels(_sensitivityLabelsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _sensitivityLabelsRestClient = new SensitivityLabels(_sensitivityLabelsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _recommendedSensitivityLabelsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _recommendedSensitivityLabelsRestClient = new RecommendedSensitivityLabels(_recommendedSensitivityLabelsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _recommendedSensitivityLabelsRestClient = new RecommendedSensitivityLabels(_recommendedSensitivityLabelsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _databaseEncryptionProtectorsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _databaseEncryptionProtectorsRestClient = new DatabaseEncryptionProtectors(_databaseEncryptionProtectorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _databaseEncryptionProtectorsRestClient = new DatabaseEncryptionProtectors(_databaseEncryptionProtectorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _synapseLinkWorkspacesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _synapseLinkWorkspacesRestClient = new SynapseLinkWorkspaces(_synapseLinkWorkspacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _synapseLinkWorkspacesRestClient = new SynapseLinkWorkspaces(_synapseLinkWorkspacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             _databaseExtensionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _databaseExtensionsRestClient = new DatabaseExtensions(_databaseExtensionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-08-01-preview");
+            _databaseExtensionsRestClient = new DatabaseExtensions(_databaseExtensionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
+            _topQueriesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
+            _topQueriesRestClient = new TopQueries(_topQueriesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
+            _readerEndpointsListClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
+            _readerEndpointsListRestClient = new ReaderEndpointsList(_readerEndpointsListClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
+            _topQueriesQueryTextClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
+            _topQueriesQueryTextRestClient = new TopQueriesQueryText(_topQueriesQueryTextClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
+            _topQueryStatisticsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
+            _topQueryStatisticsRestClient = new TopQueryStatistics(_topQueryStatisticsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDatabaseApiVersion ?? "2026-11-01-preview");
             ValidateResourceId(id);
         }
 
@@ -145,7 +161,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -195,7 +211,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -245,7 +261,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -304,7 +320,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -363,7 +379,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -412,7 +428,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -461,7 +477,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -505,7 +521,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -549,7 +565,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -608,7 +624,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -667,7 +683,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -706,7 +722,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -745,7 +761,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -784,7 +800,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -823,7 +839,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -882,7 +898,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -941,7 +957,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -991,7 +1007,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1041,7 +1057,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1100,7 +1116,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1159,7 +1175,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1214,7 +1230,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1269,7 +1285,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1316,7 +1332,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1363,7 +1379,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1410,7 +1426,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1457,7 +1473,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1512,7 +1528,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1567,7 +1583,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1617,7 +1633,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1667,7 +1683,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1717,7 +1733,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1767,7 +1783,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1814,7 +1830,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1861,7 +1877,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1900,7 +1916,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1939,7 +1955,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -1988,7 +2004,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -2037,7 +2053,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -2099,7 +2115,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -2161,7 +2177,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -2200,7 +2216,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -2224,6 +2240,346 @@ namespace Azure.ResourceManager.Sql
                 Id.Name,
                 context,
                 "SqlDatabaseResource.GetDatabaseExtensions");
+        }
+
+        /// <summary>
+        /// Get top resource consuming queries of a database
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/topQueries. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Queries_ListByDatabase. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="SqlDatabaseResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="TopQueriesDatabase"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<TopQueriesDatabase> GetByDatabaseAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new TopQueriesDatabaseAsyncCollectionResultOfT(
+                _topQueriesRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Parent.Name,
+                Id.Name,
+                context,
+                "SqlDatabaseResource.GetByDatabase");
+        }
+
+        /// <summary>
+        /// Get top resource consuming queries of a database
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/topQueries. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Queries_ListByDatabase. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="SqlDatabaseResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="TopQueriesDatabase"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<TopQueriesDatabase> GetByDatabase(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new TopQueriesDatabaseCollectionResultOfT(
+                _topQueriesRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Parent.Name,
+                Id.Name,
+                context,
+                "SqlDatabaseResource.GetByDatabase");
+        }
+
+        /// <summary>
+        /// Lists the reader endpoints for a primary server and database.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/readerEndpoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ReaderEndpointsList_ListByDatabase. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="SqlDatabaseResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="ReaderEndpointResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ReaderEndpointResource> GetByDatabaseAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpointDataAsyncCollectionResultOfT(
+                _readerEndpointsListRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Parent.Name,
+                Id.Name,
+                context,
+                "SqlDatabaseResource.GetByDatabase"), data => new ReaderEndpointResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists the reader endpoints for a primary server and database.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/readerEndpoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ReaderEndpointsList_ListByDatabase. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="SqlDatabaseResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="ReaderEndpointResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ReaderEndpointResource> GetByDatabase(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<ReaderEndpointData, ReaderEndpointResource>(new ReaderEndpointDataCollectionResultOfT(
+                _readerEndpointsListRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Parent.Name,
+                Id.Name,
+                context,
+                "SqlDatabaseResource.GetByDatabase"), data => new ReaderEndpointResource(Client, data));
+        }
+
+        /// <summary>
+        /// Gets the text of a query in a database.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/topQueries/{topQueryName}/queryText. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> TopQueriesQueryText_ListByQuery. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="SqlDatabaseResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="topQueryName"> The numeric query identifier. </param>
+        /// <param name="includeQueryText"> Whether to include query text in the response. Defaults to false. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="topQueryName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="topQueryName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A collection of <see cref="QueryTextDatabase"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<QueryTextDatabase> GetByQueryAsync(string topQueryName, bool? includeQueryText = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(topQueryName, nameof(topQueryName));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new QueryTextDatabaseAsyncCollectionResultOfT(
+                _topQueriesQueryTextRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Parent.Name,
+                Id.Name,
+                topQueryName,
+                includeQueryText,
+                context,
+                "SqlDatabaseResource.GetByQuery");
+        }
+
+        /// <summary>
+        /// Gets the text of a query in a database.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/topQueries/{topQueryName}/queryText. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> TopQueriesQueryText_ListByQuery. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="SqlDatabaseResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="topQueryName"> The numeric query identifier. </param>
+        /// <param name="includeQueryText"> Whether to include query text in the response. Defaults to false. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="topQueryName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="topQueryName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A collection of <see cref="QueryTextDatabase"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<QueryTextDatabase> GetByQuery(string topQueryName, bool? includeQueryText = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(topQueryName, nameof(topQueryName));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new QueryTextDatabaseCollectionResultOfT(
+                _topQueriesQueryTextRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Parent.Name,
+                Id.Name,
+                topQueryName,
+                includeQueryText,
+                context,
+                "SqlDatabaseResource.GetByQuery");
+        }
+
+        /// <summary>
+        /// Get query statistics.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/topQueries/{topQueryName}/statistics. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> TopQueryStatistics_ListByQuery. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="SqlDatabaseResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="topQueryName"> The query ID. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="topQueryName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="topQueryName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A collection of <see cref="QueryStatisticsDatabase"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<QueryStatisticsDatabase> GetByQueryAsync(string topQueryName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(topQueryName, nameof(topQueryName));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new QueryStatisticsDatabaseAsyncCollectionResultOfT(
+                _topQueryStatisticsRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Parent.Name,
+                Id.Name,
+                topQueryName,
+                context,
+                "SqlDatabaseResource.GetByQuery");
+        }
+
+        /// <summary>
+        /// Get query statistics.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/topQueries/{topQueryName}/statistics. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> TopQueryStatistics_ListByQuery. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="SqlDatabaseResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="topQueryName"> The query ID. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="topQueryName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="topQueryName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A collection of <see cref="QueryStatisticsDatabase"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<QueryStatisticsDatabase> GetByQuery(string topQueryName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(topQueryName, nameof(topQueryName));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new QueryStatisticsDatabaseCollectionResultOfT(
+                _topQueryStatisticsRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Parent.Name,
+                Id.Name,
+                topQueryName,
+                context,
+                "SqlDatabaseResource.GetByQuery");
         }
 
         /// <summary> Add a tag to the current resource. </summary>
@@ -3055,7 +3411,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -3086,7 +3442,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>

@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             Pipeline,
             Diagnostics.ApplicationId,
             Endpoint,
-            "2026-08-01-preview",
+            "2026-11-01-preview",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         private ClientDiagnostics ManagedInstancesClientDiagnostics => _managedInstancesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Sql.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
@@ -70,31 +70,31 @@ namespace Azure.ResourceManager.Sql.Mocking
 
         private ClientDiagnostics InstancePoolsClientDiagnostics => _instancePoolsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Sql.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private InstancePools InstancePoolsRestClient => _instancePoolsRestClient ??= new InstancePools(InstancePoolsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Sql/instancePools", out string apiVersion0) ? apiVersion0 : "2026-08-01-preview");
+        private InstancePools InstancePoolsRestClient => _instancePoolsRestClient ??= new InstancePools(InstancePoolsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Sql/instancePools", out string apiVersion0) ? apiVersion0 : "2026-11-01-preview");
 
         private ClientDiagnostics VirtualClustersClientDiagnostics => _virtualClustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Sql.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private VirtualClusters VirtualClustersRestClient => _virtualClustersRestClient ??= new VirtualClusters(VirtualClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Sql/virtualClusters", out string apiVersion1) ? apiVersion1 : "2026-08-01-preview");
+        private VirtualClusters VirtualClustersRestClient => _virtualClustersRestClient ??= new VirtualClusters(VirtualClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Sql/virtualClusters", out string apiVersion1) ? apiVersion1 : "2026-11-01-preview");
 
         private ClientDiagnostics DeletedServersClientDiagnostics => _deletedServersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Sql.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private DeletedServers DeletedServersRestClient => _deletedServersRestClient ??= new DeletedServers(DeletedServersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private DeletedServers DeletedServersRestClient => _deletedServersRestClient ??= new DeletedServers(DeletedServersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-01-preview");
 
         private ClientDiagnostics LongTermRetentionBackupsClientDiagnostics => _longTermRetentionBackupsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Sql.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private LongTermRetentionBackups LongTermRetentionBackupsRestClient => _longTermRetentionBackupsRestClient ??= new LongTermRetentionBackups(LongTermRetentionBackupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private LongTermRetentionBackups LongTermRetentionBackupsRestClient => _longTermRetentionBackupsRestClient ??= new LongTermRetentionBackups(LongTermRetentionBackupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-01-preview");
 
         private ClientDiagnostics LongTermRetentionManagedInstanceBackupsClientDiagnostics => _longTermRetentionManagedInstanceBackupsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Sql.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private LongTermRetentionManagedInstanceBackups LongTermRetentionManagedInstanceBackupsRestClient => _longTermRetentionManagedInstanceBackupsRestClient ??= new LongTermRetentionManagedInstanceBackups(LongTermRetentionManagedInstanceBackupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private LongTermRetentionManagedInstanceBackups LongTermRetentionManagedInstanceBackupsRestClient => _longTermRetentionManagedInstanceBackupsRestClient ??= new LongTermRetentionManagedInstanceBackups(LongTermRetentionManagedInstanceBackupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-01-preview");
 
         private ClientDiagnostics SyncGroupsClientDiagnostics => _syncGroupsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Sql.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private SyncGroups SyncGroupsRestClient => _syncGroupsRestClient ??= new SyncGroups(SyncGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private SyncGroups SyncGroupsRestClient => _syncGroupsRestClient ??= new SyncGroups(SyncGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-01-preview");
 
         private ClientDiagnostics CapabilitiesClientDiagnostics => _capabilitiesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Sql.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Capabilities CapabilitiesRestClient => _capabilitiesRestClient ??= new Capabilities(CapabilitiesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-08-01-preview");
+        private Capabilities CapabilitiesRestClient => _capabilitiesRestClient ??= new Capabilities(CapabilitiesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-01-preview");
 
         /// <summary> Gets a collection of DeletedServers in the <see cref="SubscriptionResource"/>. </summary>
         /// <param name="locationName"> The locationName for the resource. </param>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -310,6 +310,80 @@ namespace Azure.ResourceManager.Sql.Mocking
             Argument.AssertNotNullOrEmpty(backupName, nameof(backupName));
 
             return GetSubscriptionLongTermRetentionManagedInstanceBackups(locationName, managedInstanceName, databaseName).Get(backupName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of RestorableDroppedManagedInstanceByLocations in the <see cref="SubscriptionResource"/>. </summary>
+        /// <param name="locationName"> The locationName for the resource. </param>
+        /// <returns> An object representing collection of RestorableDroppedManagedInstanceByLocations and their operations over a RestorableDroppedManagedInstanceByLocationResource. </returns>
+        public virtual RestorableDroppedManagedInstanceByLocationCollection GetRestorableDroppedManagedInstanceByLocations(AzureLocation locationName)
+        {
+            return new RestorableDroppedManagedInstanceByLocationCollection(Client, Id, locationName);
+        }
+
+        /// <summary>
+        /// Gets a restorable dropped managed instance in a location.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RestorableDroppedManagedInstancesByLocation_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="locationName"> The locationName for the resource. </param>
+        /// <param name="restorableDroppedManagedInstanceId">
+        /// The dropped managed instance identifier, in the format 'instanceName,deletionTime',
+        /// where deletionTime is a Windows FILETIME value.
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedManagedInstanceId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="restorableDroppedManagedInstanceId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<RestorableDroppedManagedInstanceByLocationResource>> GetRestorableDroppedManagedInstanceByLocationAsync(AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
+
+            return await GetRestorableDroppedManagedInstanceByLocations(locationName).GetAsync(restorableDroppedManagedInstanceId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets a restorable dropped managed instance in a location.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RestorableDroppedManagedInstancesByLocation_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="locationName"> The locationName for the resource. </param>
+        /// <param name="restorableDroppedManagedInstanceId">
+        /// The dropped managed instance identifier, in the format 'instanceName,deletionTime',
+        /// where deletionTime is a Windows FILETIME value.
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="restorableDroppedManagedInstanceId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="restorableDroppedManagedInstanceId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<RestorableDroppedManagedInstanceByLocationResource> GetRestorableDroppedManagedInstanceByLocation(AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(restorableDroppedManagedInstanceId, nameof(restorableDroppedManagedInstanceId));
+
+            return GetRestorableDroppedManagedInstanceByLocations(locationName).Get(restorableDroppedManagedInstanceId, cancellationToken);
         }
 
         /// <summary> Gets a collection of SubscriptionUsages in the <see cref="SubscriptionResource"/>. </summary>
@@ -333,7 +407,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -363,7 +437,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -401,7 +475,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -431,7 +505,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -461,7 +535,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -490,7 +564,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -519,7 +593,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -548,7 +622,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -577,7 +651,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -605,7 +679,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -633,7 +707,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -661,7 +735,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -689,7 +763,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -737,7 +811,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -785,7 +859,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -813,7 +887,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -841,7 +915,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -883,7 +957,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -925,7 +999,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -973,7 +1047,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1021,7 +1095,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1065,7 +1139,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1109,7 +1183,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1153,7 +1227,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1197,7 +1271,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1226,7 +1300,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1255,7 +1329,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1301,7 +1375,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1347,7 +1421,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1378,7 +1452,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1409,7 +1483,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -1443,7 +1517,7 @@ namespace Azure.ResourceManager.Sql.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

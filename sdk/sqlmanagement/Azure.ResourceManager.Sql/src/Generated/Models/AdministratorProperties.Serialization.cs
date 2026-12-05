@@ -98,6 +98,11 @@ namespace Azure.ResourceManager.Sql.Models
                 writer.WritePropertyName("azureADOnlyAuthentication"u8);
                 writer.WriteBooleanValue(IsAzureADOnlyAuthenticationEnabled.Value);
             }
+            if (options.Format != "W" && Optional.IsDefined(Status))
+            {
+                writer.WritePropertyName("status"u8);
+                writer.WriteStringValue(Status.Value.ToString());
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -145,6 +150,7 @@ namespace Azure.ResourceManager.Sql.Models
             Guid sid = default;
             Guid? tenantId = default;
             bool? isAzureADOnlyAuthenticationEnabled = default;
+            ExternalAdminStatus? status = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -185,6 +191,15 @@ namespace Azure.ResourceManager.Sql.Models
                     isAzureADOnlyAuthenticationEnabled = prop.Value.GetBoolean();
                     continue;
                 }
+                if (prop.NameEquals("status"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    status = new ExternalAdminStatus(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -196,6 +211,7 @@ namespace Azure.ResourceManager.Sql.Models
                 sid,
                 tenantId,
                 isAzureADOnlyAuthenticationEnabled,
+                status,
                 additionalBinaryDataProperties);
         }
     }
