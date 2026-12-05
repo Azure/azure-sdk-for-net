@@ -1,6 +1,6 @@
 <Project>
   <ItemGroup>
-      <PackageVersion Include="Azure.AI.Projects.Agents" Version="3.0.0" />
+      <PackageVersion Include="Azure.AI.Projects.Agents" Version="3.1.0-alpha.20261204.3" />
   </ItemGroup>
   <ItemGroup Condition="'$(IsTestProject)' == 'true'">
     <PackageVersion Update="NUnit3TestAdapter" Version="5.1.0" />

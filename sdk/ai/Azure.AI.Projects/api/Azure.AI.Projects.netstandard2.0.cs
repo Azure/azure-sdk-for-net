@@ -2986,9 +2986,17 @@ namespace Azure.AI.Projects
     public partial class ProjectsLiveSessionClient : System.IAsyncDisposable, System.IDisposable
     {
         protected ProjectsLiveSessionClient() { }
+        public Azure.AI.Projects.Agents.LiveServerEventLiveSessionClosed SessionClosed { get { throw null; } }
+        public Azure.AI.Projects.Agents.LiveServerEventLiveSessionStarted SessionStarted { get { throw null; } }
+        public System.Net.WebSockets.WebSocketState State { get { throw null; } }
         public virtual System.Threading.Tasks.Task CloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual void Dispose() { }
         public virtual System.Threading.Tasks.ValueTask DisposeAsync() { throw null; }
+        public virtual System.Collections.Generic.IAsyncEnumerable<Azure.AI.Projects.Agents.LiveServerEvent> ReceiveEventsAsync([System.Runtime.CompilerServices.EnumeratorCancellationAttribute] System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task SendCommandAsync(System.BinaryData command, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task SendEventAsync(Azure.AI.Projects.Agents.LiveClientEvent clientEvent, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task SendInputAudioAsync(System.BinaryData audio, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task SendInputAudioAsync(System.IO.Stream audio, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     public partial class ProjectsLiveSessionClientOptions
     {
