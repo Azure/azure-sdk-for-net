@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Added support for API version `2026-11-03-preview` and Agent Fabric resources, including members, associations, egress trust bundles, workload enrollment, sandboxes, and network security policies and policy groups.
+- Agent Fabric trust bundle cache validity is exposed as a `TimeSpan`, preserving the service's integer-second representation.
+
 ### Breaking Changes
 
 ### Bugs Fixed
