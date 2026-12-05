@@ -3,12 +3,10 @@
 
 #nullable disable // TODO: remove and fix errors
 
-using Azure.Monitor.OpenTelemetry.Exporter.Internals;
-
-using BenchmarkDotNet.Attributes;
-
 using System.Collections.Generic;
 using System.Diagnostics;
+using Azure.Monitor.OpenTelemetry.Exporter.Internals;
+using BenchmarkDotNet.Attributes;
 
 /*
 BenchmarkDotNet=v0.13.1, OS=Windows 10.0.22000
