@@ -102,5 +102,32 @@ namespace Azure.Data.Tables.Tests
             // If enableTenantDiscovery is true, all but the first request should be authorized.
             Assert.That(transport.Requests.Skip(enableTenantDiscovery ? 1 : 0).All(r => r.Headers.TryGetValue("Authorization", out _)), Is.True);
         }
+        [Test]
+        public async Task DstsAuthorizationUriExtractsTenantId()
+        {
+            // Regression test for https://github.com/Azure/azure-sdk-for-net/issues/65306
+            // A dSTS authority URI is https://<host>.dsts.core.windows.net/dstsv2/<tenant-guid>,
+            // so the discovered tenant must be the second segment, not the literal "dstsv2".
+            _expectedTenantId = "72f988bf-86f1-41af-91ab-2d7cd011db47";
+            bool firstRequest = true;
+            var challengeResponse = new MockResponse((int)HttpStatusCode.Unauthorized);
+            challengeResponse.AddHeader(
+                new HttpHeader(
+                    HttpHeader.Names.WwwAuthenticate,
+                    $"Bearer authorization_uri=https://usnorth-passive-dsts.dsts.core.windows.net/dstsv2/{_expectedTenantId}/oauth2/authorize resource_id=https://storage.azure.com"));
+
+            var policy = new TableBearerTokenChallengeAuthorizationPolicy(_cred, _scopes[0], true);
+            MockTransport transport = CreateMockTransport(_ =>
+            {
+                var response = firstRequest ? challengeResponse : new MockResponse(200);
+                firstRequest = false;
+                return response;
+            });
+
+            await SendGetRequest(transport, policy, uri: new Uri("https://example.com"));
+            await SendGetRequest(transport, policy, uri: new Uri("https://example.com"));
+
+            Assert.That(transport.Requests[1].Headers.TryGetValue("Authorization", out _), Is.True);
+        }
     }
 }
