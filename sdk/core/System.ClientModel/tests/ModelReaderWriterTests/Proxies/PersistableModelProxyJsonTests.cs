@@ -94,6 +94,31 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.AreEqual("options", Assert.Throws<ArgumentNullException>(() => proxy.Write(null!))!.ParamName);
             Assert.AreEqual("data", Assert.Throws<ArgumentNullException>(() => proxy.Create(null!, ModelReaderWriterOptions.Json))!.ParamName);
             Assert.AreEqual("options", Assert.Throws<ArgumentNullException>(() => proxy.Create(BinaryData.FromString(Payload), null!))!.ParamName);
+            Assert.AreEqual("options", Assert.Throws<ArgumentNullException>(() => proxy.CanHandle(ReadOnlyMemory<byte>.Empty, null!))!.ParamName);
+        }
+
+        [Test]
+        public void ReaderCanHandle_SelectsPayloadsOnEveryReadPath()
+        {
+            ModelReaderWriterOptions options = CreateOptions("J", new JsonOnlyProxy { OnlyReads = "payload" });
+            const string Other = "{\"value\":\"other\"}";
+
+            Assert.AreEqual("proxied: payload", ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString(Payload), options)!.Value, "ModelReaderWriter, handled");
+            Assert.AreEqual("other", ModelReaderWriter.Read<PlainTextModel>(BinaryData.FromString(Other), options)!.Value, "ModelReaderWriter, declined");
+            List<PlainTextModel> items = ModelReaderWriter.Read<List<PlainTextModel>>(BinaryData.FromString($"[{Payload},{Other}]"), options)!;
+            Assert.AreEqual("proxied: payload", items[0].Value, "Collection, handled");
+            Assert.AreEqual("other", items[1].Value, "Collection, declined");
+        }
+
+        [Test]
+        public void DefaultDataCanHandle_DoesNotParseNonJsonOrEmptyData()
+        {
+            var proxy = new WireFormatJsonProxy("X") { OnlyReads = "payload" };
+            ReadOnlyMemory<byte> xml = BinaryData.FromString("<value>payload</value>").ToMemory();
+
+            Assert.IsTrue(proxy.CanHandle(xml, new ModelReaderWriterOptions("X")), "X");
+            Assert.IsTrue(proxy.CanHandle(xml, new ModelReaderWriterOptions("W")), "W resolving to X");
+            Assert.IsTrue(proxy.CanHandle(ReadOnlyMemory<byte>.Empty, ModelReaderWriterOptions.Json), "Empty");
         }
 
         private static ModelReaderWriterOptions CreateOptions<T>(string format, PersistableModelProxy<T> proxy)
@@ -110,6 +135,20 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             internal List<JsonTokenType> ReaderTokenTypes { get; } = [];
             internal int JsonWriteCount { get; private set; }
+
+            // When set, the proxy reads only payloads whose "value" matches. Only the reader overload of CanHandle
+            // checks it, so reads through ModelReaderWriter rely on the default data overload to consult it.
+            internal string? OnlyReads { get; set; }
+
+            public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
+            {
+                if (OnlyReads is null)
+                {
+                    return true;
+                }
+                using JsonDocument document = JsonDocument.ParseValue(ref reader);
+                return document.RootElement.GetProperty("value").GetString() == OnlyReads;
+            }
 
             public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {

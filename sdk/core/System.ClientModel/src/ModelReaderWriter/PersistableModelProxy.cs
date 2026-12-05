@@ -125,14 +125,29 @@ public abstract class PersistableModelProxy<T> : IJsonModel<T>
 
     /// <summary>
     /// Determines whether this proxy handles reading from the specified binary data.
-    /// Override to inspect the data (e.g. check a discriminator field) and return false
-    /// if this proxy should not handle deserialization.
-    /// Default returns true.
     /// </summary>
+    /// <remarks>
+    /// Reads through <see cref="ModelReaderWriter"/> call this overload. For JSON, the default implementation creates a
+    /// reader positioned at the start of the value and returns the result of
+    /// <see cref="CanHandle(Utf8JsonReader, ModelReaderWriterOptions)"/>, so a JSON proxy overrides only that overload to
+    /// select payloads on every read path. For other formats, and for empty data, it returns true. Override this
+    /// overload to inspect payloads in another format.
+    /// </remarks>
     /// <param name="data">The data to inspect.</param>
     /// <param name="options">The <see cref="ModelReaderWriterOptions"/> in effect for the current operation.</param>
     /// <returns>True if this proxy handles the data; otherwise, false.</returns>
-    public virtual bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options) => true;
+    /// <exception cref="ArgumentNullException"><paramref name="options"/> is null.</exception>
+    public virtual bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
+    {
+        Argument.AssertNotNull(options, nameof(options));
+        if (data.IsEmpty || ResolveFormat(options) != "J")
+        {
+            return true;
+        }
+
+        Utf8JsonReader reader = new(data.Span);
+        return !reader.Read() || CanHandle(reader, options);
+    }
 
     /// <summary>
     /// Determines whether this proxy handles reading from the specified JSON reader.
@@ -141,8 +156,10 @@ public abstract class PersistableModelProxy<T> : IJsonModel<T>
     /// Default returns true.
     /// </summary>
     /// <remarks>
-    /// The reader is passed by value, so advancing it to inspect the JSON doesn't change the position of the
-    /// caller's reader.
+    /// Every JSON read path consults this overload: collection items and <see cref="JsonModelConverter"/> call it
+    /// directly, and other reads through <see cref="ModelReaderWriter"/> call it through the default
+    /// <see cref="CanHandle(ReadOnlyMemory{byte}, ModelReaderWriterOptions)"/>. The reader is passed by value, so
+    /// advancing it to inspect the JSON doesn't change the position of the caller's reader.
     /// </remarks>
     /// <param name="reader">A copy of the JSON reader, positioned at the start of the element.</param>
     /// <param name="options">The <see cref="ModelReaderWriterOptions"/> in effect for the current operation.</param>
@@ -151,10 +168,12 @@ public abstract class PersistableModelProxy<T> : IJsonModel<T>
 
     // Resolves the wire format through the interface, as ModelReaderWriter does, so "W" is supported when
     // GetFormatFromOptions returns "J".
+    private string ResolveFormat(ModelReaderWriterOptions options)
+        => options.Format == "W" ? ((IPersistableModel<T>)this).GetFormatFromOptions(options) : options.Format;
+
     private void ValidateJsonFormat(ModelReaderWriterOptions options, string operation)
     {
-        string format = options.Format == "W" ? ((IPersistableModel<T>)this).GetFormatFromOptions(options) : options.Format;
-        if (format != "J")
+        if (ResolveFormat(options) != "J")
         {
             throw new FormatException($"The proxy for {typeof(T).Name} does not support {operation} '{options.Format}' format.");
         }

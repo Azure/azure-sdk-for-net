@@ -117,19 +117,12 @@ BinaryData data = ModelReaderWriter.Write(model, options);
 
 ### Conditional proxy
 
-A conditional proxy inspects the data or model before deciding whether to handle it. Override the `CanHandle` methods of `PersistableModelProxy<T>`; each returns `true` by default, so override every one whose payloads or models the proxy should decline. On writes, `options.ProxiedModel` is the original model being serialized, not the proxy.
+A conditional proxy inspects the data or model before deciding whether to handle it. Override the `CanHandle` methods of `PersistableModelProxy<T>`, which return `true` by default. `CanHandle(T, …)` selects the models the proxy writes. For JSON, `CanHandle(Utf8JsonReader, …)` selects the payloads it reads, on every read path. Override `CanHandle(ReadOnlyMemory<byte>, …)` only to inspect payloads in another format. On writes, `options.ProxiedModel` is the original model being serialized, not the proxy.
 
 ```C# Snippet:Readme_Conditional_Proxy
 public class DerivedModelProxy : PersistableModelProxy<BaseModel>
 {
     // Only handle if the JSON contains "kind": "derived"
-    public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
-    {
-        using var doc = JsonDocument.Parse(data);
-        return doc.RootElement.TryGetProperty("kind", out var kind)
-            && kind.GetString() == "derived";
-    }
-
     public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
     {
         using var doc = JsonDocument.ParseValue(ref reader);

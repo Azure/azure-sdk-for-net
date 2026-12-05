@@ -256,13 +256,6 @@ internal class ModelReaderWriterSamples
     public class DerivedModelProxy : PersistableModelProxy<BaseModel>
     {
         // Only handle if the JSON contains "kind": "derived"
-        public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
-        {
-            using var doc = JsonDocument.Parse(data);
-            return doc.RootElement.TryGetProperty("kind", out var kind)
-                && kind.GetString() == "derived";
-        }
-
         public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             using var doc = JsonDocument.ParseValue(ref reader);
