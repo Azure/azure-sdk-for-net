@@ -137,6 +137,9 @@ public static class ModelReaderWriter
 
     private static BinaryData WritePersistable<T>(IPersistableModel<T> model, ModelReaderWriterOptions options)
     {
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+        model = options.ResolveProxy(model);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         if (ShouldWriteAsJson(model, options, out IJsonModel<T>? jsonModel))
         {
             using (UnsafeBufferSequence.Reader reader = new ModelWriter<T>(jsonModel, options).ExtractReader())
@@ -242,6 +245,19 @@ public static class ModelReaderWriter
 
     private static T? ReadInternal<T>(BinaryData data, ModelReaderWriterOptions options, ModelReaderWriterContext context)
     {
+        // Value-type (struct) models can't be surfaced as IPersistableModel<object> (variance does not
+        // apply to value types), which the non-generic read path requires. Route such models through
+        // the generic, proxy-aware read path using a typed template instance.
+        if (typeof(T).IsValueType && default(T) is IPersistableModel<T> template)
+        {
+            if (data is null)
+            {
+                throw new ArgumentNullException(nameof(data));
+            }
+
+            return options.ReadWithChain(template, data);
+        }
+
         var obj = ReadInternal(data, typeof(T), options, context);
         return obj is null ? (T?)obj : (T)obj;
     }
@@ -267,7 +283,7 @@ public static class ModelReaderWriter
         }
         else if (returnObj is IPersistableModel<object> persistableModel)
         {
-            return persistableModel.Create(data, options);
+            return options.ReadWithChain(persistableModel, data, returnType);
         }
         else
         {

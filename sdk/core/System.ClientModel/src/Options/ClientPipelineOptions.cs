@@ -2,6 +2,8 @@
 // Licensed under the MIT License.
 
 using System.ClientModel.Internal;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Microsoft.Extensions.Configuration;
 
@@ -16,6 +18,8 @@ namespace System.ClientModel.Primitives;
 /// </summary>
 public class ClientPipelineOptions
 {
+    private const string FrozenMessage = "Cannot change a ClientPipelineOptions instance after it has been used to create a ClientPipeline.";
+
     private static readonly ClientPipelineOptions _defaultOptions = new();
     internal static ClientPipelineOptions Default => _defaultOptions;
 
@@ -27,6 +31,7 @@ public class ClientPipelineOptions
     private TimeSpan? _timeout;
     private ClientLoggingOptions? _loggingOptions;
     private bool? _enabledDistributedTracing;
+    private List<ProxyEntry>? _modelProxies;
 
     /// <summary>
     /// Initializes a new instance of <see cref="ClientPipelineOptions"/>.
@@ -121,6 +126,30 @@ public class ClientPipelineOptions
             _transport = value;
         }
     }
+
+    /// <summary>
+    /// Adds a proxy that reads and writes models of type <typeparamref name="T"/>, and the types derived from it,
+    /// for clients constructed with these options.
+    /// </summary>
+    /// <remarks>
+    /// A client applies these proxies to the <see cref="ModelReaderWriterOptions"/> it uses to read and write models.
+    /// See <see cref="ModelReaderWriterOptions.AddProxy{T}(PersistableModelProxy{T})"/> for how proxies are matched to
+    /// models. Proxies can't be added once these options are frozen.
+    /// </remarks>
+    /// <typeparam name="T">The model type the proxy handles.</typeparam>
+    /// <param name="proxy">The proxy to add.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="proxy"/> is null.</exception>
+    /// <exception cref="InvalidOperationException">These options are frozen.</exception>
+    [Experimental("SCME0007")]
+    public void AddProxy<T>(PersistableModelProxy<T> proxy)
+    {
+        Argument.AssertNotNull(proxy, nameof(proxy));
+        AssertNotFrozen();
+
+        (_modelProxies ??= []).Add(new ModelProxyEntry<T>(proxy));
+    }
+
+    internal IReadOnlyList<ProxyEntry>? ModelProxies => _modelProxies;
 
     #endregion
 
@@ -278,6 +307,7 @@ public class ClientPipelineOptions
         clone._timeout = _timeout;
         clone._enabledDistributedTracing = _enabledDistributedTracing;
         clone._loggingOptions = _loggingOptions?.Clone();
+        clone._modelProxies = _modelProxies is null ? null : new List<ProxyEntry>(_modelProxies);
         clone.PerCallPolicies = PerCallPolicies is not null
             ? (PipelinePolicy[])PerCallPolicies.Clone()
             : null;
@@ -313,7 +343,7 @@ public class ClientPipelineOptions
     {
         if (_frozen)
         {
-            throw new InvalidOperationException("Cannot change a ClientPipelineOptions instance after it has been used to create a ClientPipeline.");
+            throw new InvalidOperationException(FrozenMessage);
         }
     }
 
