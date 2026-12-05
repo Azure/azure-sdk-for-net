@@ -12,7 +12,7 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> The OptionalServices of AzureStackHCI Cluster. </summary>
-    internal partial class OptionalServices
+    public partial class OptionalServices
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -24,15 +24,33 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Initializes a new instance of <see cref="OptionalServices"/>. </summary>
         /// <param name="customLocation"> The name of custom location. </param>
+        /// <param name="capacityPolicy">
+        /// Optional Day Zero capacity policy used to seed the cluster's Capacity Settings
+        /// singleton during deployment. When omitted, the service uses its own defaults.
+        /// </param>
+        /// <param name="confidentialVmIntent"> Captures the customer's intent to enable or disable Confidential VM (CVM) support on the AzureStackHCI Cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OptionalServices(string customLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OptionalServices(string customLocation, DeploymentCapacityPolicy capacityPolicy, ConfidentialVmIntent? confidentialVmIntent, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CustomLocation = customLocation;
+            CapacityPolicy = capacityPolicy;
+            ConfidentialVmIntent = confidentialVmIntent;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The name of custom location. </summary>
         [WirePath("customLocation")]
         public string CustomLocation { get; set; }
+
+        /// <summary>
+        /// Optional Day Zero capacity policy used to seed the cluster's Capacity Settings
+        /// singleton during deployment. When omitted, the service uses its own defaults.
+        /// </summary>
+        [WirePath("capacityPolicy")]
+        public DeploymentCapacityPolicy CapacityPolicy { get; set; }
+
+        /// <summary> Captures the customer's intent to enable or disable Confidential VM (CVM) support on the AzureStackHCI Cluster. </summary>
+        [WirePath("confidentialVmIntent")]
+        public ConfidentialVmIntent? ConfidentialVmIntent { get; set; }
     }
 }
