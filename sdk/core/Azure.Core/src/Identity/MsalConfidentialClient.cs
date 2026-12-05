@@ -202,9 +202,10 @@ namespace Azure.Identity
                 builder.WithMtlsProofOfPossession();
             }
 
-            if (!string.IsNullOrEmpty(tenantId))
+            string normalizedTenantId = NormalizeTenantId(tenantId);
+            if (!string.IsNullOrEmpty(normalizedTenantId))
             {
-                builder.WithTenantId(tenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
             if (!string.IsNullOrEmpty(claims))
             {
@@ -244,9 +245,10 @@ namespace Azure.Identity
             IConfidentialClientApplication client = await GetClientAsync(enableCae, async, cancellationToken).ConfigureAwait(false);
 
             var builder = client.AcquireTokenSilent(scopes, account);
-            if (!string.IsNullOrEmpty(tenantId))
+            string normalizedTenantId = NormalizeTenantId(tenantId);
+            if (!string.IsNullOrEmpty(normalizedTenantId))
             {
-                builder.WithTenantId(tenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
             if (!string.IsNullOrEmpty(claims))
             {
@@ -287,9 +289,10 @@ namespace Azure.Identity
 
             var builder = client.AcquireTokenByAuthorizationCode(scopes, code);
 
-            if (!string.IsNullOrEmpty(tenantId))
+            string normalizedTenantId = NormalizeTenantId(tenantId);
+            if (!string.IsNullOrEmpty(normalizedTenantId))
             {
-                builder.WithTenantId(tenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
             if (!string.IsNullOrEmpty(claims))
             {
@@ -330,9 +333,10 @@ namespace Azure.Identity
                 .AcquireTokenOnBehalfOf(scopes, userAssertionValue)
                 .WithSendX5C(_includeX5CClaimHeader);
 
-            if (!string.IsNullOrEmpty(tenantId))
+            string normalizedTenantId = NormalizeTenantId(tenantId);
+            if (!string.IsNullOrEmpty(normalizedTenantId))
             {
-                builder.WithTenantId(tenantId);
+                builder.WithTenantId(normalizedTenantId);
             }
             if (!string.IsNullOrEmpty(claims))
             {

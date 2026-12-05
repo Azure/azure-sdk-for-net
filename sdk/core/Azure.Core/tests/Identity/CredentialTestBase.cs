@@ -513,6 +513,96 @@ namespace Azure.Core.Tests.Identity
             Assert.AreEqual(token, actualToken.Token);
         }
 
+        [Test]
+        public async Task DstsTenantDiscoveryDoesNotSendDstsv2AsTenant()
+        {
+            // "dstsv2" is the dSTS path prefix, not a tenant. When challenge-based tenant
+            // discovery yields it as the per-request tenant, Azure.Identity must use the
+            // dSTS tenant embedded in AuthorityHost instead of sending "dstsv2" to MSAL,
+            // which would build a "/dstsv2/dstsv2/oauth2/v2.0/token" URL and return 404.
+            // See https://github.com/Azure/azure-sdk-for-net/issues/65304.
+            var token = Guid.NewGuid().ToString();
+            TransportConfig transportConfig = new()
+            {
+                TokenFactory = req => token,
+                RequestValidator = req =>
+                {
+                    if (req.Uri.Path.EndsWith("/token"))
+                    {
+                        Assert.AreEqual("usnorth-passive-dsts.dsts.core.windows.net", req.Uri.Host);
+                        Assert.AreEqual($"/dstsv2/{TenantId}/oauth2/v2.0/token", req.Uri.Path);
+                    }
+                }
+            };
+            var factory = MockTokenTransportFactory(transportConfig);
+            var mockTransport = new MockTransport(factory);
+
+            var config = new CommonCredentialTestConfig()
+            {
+                TransportConfig = transportConfig,
+                Transport = mockTransport,
+                TenantId = TenantId,
+                AuthorityHost = new($"https://usnorth-passive-dsts.dsts.core.windows.net/dstsv2/{TenantId}"),
+                AdditionallyAllowedTenants = new List<string> { "*" },
+                RedirectUri = new Uri("http://localhost:8400/")
+            };
+            var credential = GetTokenCredential(config);
+            if (!CredentialTestHelpers.IsMsalCredential(credential))
+            {
+                Assert.Ignore("DstsTenantDiscoveryDoesNotSendDstsv2AsTenant tests do not apply to the non-MSAL credentials.");
+            }
+            transportConfig.IsPubClient = CredentialTestHelpers.IsCredentialTypePubClient(credential);
+
+            // First call to populate the account record for confidential client creds
+            await credential.GetTokenAsync(new TokenRequestContext(MockScopes.Default, tenantId: "dstsv2"), default);
+            var actualToken = await credential.GetTokenAsync(new TokenRequestContext(MockScopes.Alternate, tenantId: "dstsv2"), default);
+            Assert.AreEqual(token, actualToken.Token);
+        }
+
+        [Test]
+        public async Task DstsTenantDiscoveryUsesConfiguredTenantWhenAuthorityHostHasNoTenant()
+        {
+            // Same as DstsTenantDiscoveryDoesNotSendDstsv2AsTenant, but AuthorityHost has
+            // no tenant segment, so the credential's configured TenantId must be used.
+            // See https://github.com/Azure/azure-sdk-for-net/issues/65304.
+            var token = Guid.NewGuid().ToString();
+            TransportConfig transportConfig = new()
+            {
+                TokenFactory = req => token,
+                RequestValidator = req =>
+                {
+                    if (req.Uri.Path.EndsWith("/token"))
+                    {
+                        Assert.AreEqual("usnorth-passive-dsts.dsts.core.windows.net", req.Uri.Host);
+                        Assert.AreEqual($"/dstsv2/{TenantId}/oauth2/v2.0/token", req.Uri.Path);
+                    }
+                }
+            };
+            var factory = MockTokenTransportFactory(transportConfig);
+            var mockTransport = new MockTransport(factory);
+
+            var config = new CommonCredentialTestConfig()
+            {
+                TransportConfig = transportConfig,
+                Transport = mockTransport,
+                TenantId = TenantId,
+                AuthorityHost = new("https://usnorth-passive-dsts.dsts.core.windows.net/dstsv2"),
+                AdditionallyAllowedTenants = new List<string> { "*" },
+                RedirectUri = new Uri("http://localhost:8400/")
+            };
+            var credential = GetTokenCredential(config);
+            if (!CredentialTestHelpers.IsMsalCredential(credential))
+            {
+                Assert.Ignore("DstsTenantDiscoveryUsesConfiguredTenantWhenAuthorityHostHasNoTenant tests do not apply to the non-MSAL credentials.");
+            }
+            transportConfig.IsPubClient = CredentialTestHelpers.IsCredentialTypePubClient(credential);
+
+            // First call to populate the account record for confidential client creds
+            await credential.GetTokenAsync(new TokenRequestContext(MockScopes.Default, tenantId: "dstsv2"), default);
+            var actualToken = await credential.GetTokenAsync(new TokenRequestContext(MockScopes.Alternate, tenantId: "dstsv2"), default);
+            Assert.AreEqual(token, actualToken.Token);
+        }
+
         public class MemoryTokenCache : UnsafeTokenCacheOptions
         {
             public ReadOnlyMemory<byte> Data { get; set; } = new ReadOnlyMemory<byte>();
