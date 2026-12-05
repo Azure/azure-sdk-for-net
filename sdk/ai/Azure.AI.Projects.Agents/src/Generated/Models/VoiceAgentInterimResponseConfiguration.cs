@@ -4,7 +4,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
@@ -12,7 +11,6 @@ namespace Azure.AI.Projects.Agents
     /// Fields shared by interim-response configurations.
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentLlmInterimResponseConfiguration"/> and <see cref="VoiceAgentStaticInterimResponseConfiguration"/>.
     /// </summary>
-    [Experimental("AAIP001")]
     public abstract partial class VoiceAgentInterimResponseConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -20,7 +18,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of <see cref="VoiceAgentInterimResponseConfiguration"/>. </summary>
         /// <param name="type"> The interim-response implementation. </param>
-        private protected VoiceAgentInterimResponseConfiguration(string @type)
+        private protected VoiceAgentInterimResponseConfiguration(VoiceAgentInterimResponseType @type)
         {
             Type = @type;
             Triggers = new ChangeTrackingList<VoiceAgentInterimResponseTrigger>();
@@ -31,7 +29,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="triggers"> Conditions that may trigger one interim response. </param>
         /// <param name="latencyThreshold"> The latency threshold in milliseconds. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceAgentInterimResponseConfiguration(string @type, IList<VoiceAgentInterimResponseTrigger> triggers, TimeSpan? latencyThreshold, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VoiceAgentInterimResponseConfiguration(VoiceAgentInterimResponseType @type, IList<VoiceAgentInterimResponseTrigger> triggers, TimeSpan? latencyThreshold, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             Triggers = triggers;
@@ -40,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The interim-response implementation. </summary>
-        internal string Type { get; set; }
+        internal VoiceAgentInterimResponseType Type { get; set; }
 
         /// <summary> Conditions that may trigger one interim response. </summary>
         public IList<VoiceAgentInterimResponseTrigger> Triggers { get; }

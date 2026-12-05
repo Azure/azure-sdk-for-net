@@ -7,7 +7,7 @@ using System.Collections.Generic;
 
 namespace Azure.AI.Projects.Evaluation
 {
-    /// <summary> Reference to a versioned Foundry Dataset. </summary>
+    /// <summary> Reference to a Dataset whose concrete version has already been resolved. </summary>
     public partial class VersionedDatasetReference
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -15,7 +15,7 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Initializes a new instance of <see cref="VersionedDatasetReference"/>. </summary>
         /// <param name="name"> Dataset name. </param>
-        /// <param name="version"> Dataset version. </param>
+        /// <param name="version"> Concrete Dataset version. </param>
         internal VersionedDatasetReference(string name, string version)
         {
             Name = name;
@@ -24,7 +24,7 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Initializes a new instance of <see cref="VersionedDatasetReference"/>. </summary>
         /// <param name="name"> Dataset name. </param>
-        /// <param name="version"> Dataset version. </param>
+        /// <param name="version"> Concrete Dataset version. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal VersionedDatasetReference(string name, string version, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
@@ -36,7 +36,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <summary> Dataset name. </summary>
         public string Name { get; }
 
-        /// <summary> Dataset version. </summary>
+        /// <summary> Concrete Dataset version. </summary>
         public string Version { get; }
     }
 }

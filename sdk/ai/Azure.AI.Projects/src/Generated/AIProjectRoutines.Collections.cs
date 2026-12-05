@@ -6,7 +6,6 @@ using System;
 using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 
 namespace Azure.AI.Projects
@@ -180,7 +179,6 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
         internal partial class GetRoutinesCollectionResultOfT : CollectionResult<ProjectsRoutine>
         {
             private readonly AIProjectRoutines _client;
@@ -272,7 +270,6 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
         internal partial class GetRoutinesAsyncCollectionResultOfT : AsyncCollectionResult<ProjectsRoutine>
         {
             private readonly AIProjectRoutines _client;
@@ -546,7 +543,6 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
         internal partial class GetRoutineRunsCollectionResultOfT : CollectionResult<RoutineRun>
         {
             private readonly AIProjectRoutines _client;
@@ -644,7 +640,6 @@ namespace Azure.AI.Projects
             }
         }
 
-        [Experimental("AAIP001")]
         internal partial class GetRoutineRunsAsyncCollectionResultOfT : AsyncCollectionResult<RoutineRun>
         {
             private readonly AIProjectRoutines _client;

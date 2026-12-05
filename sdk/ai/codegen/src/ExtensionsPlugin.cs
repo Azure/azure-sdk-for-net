@@ -3,11 +3,7 @@
 
 using Extensions.Plugin.Visitors;
 using Microsoft.TypeSpec.Generator;
-using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Reflection.Emit;
-using System.Text;
 
 namespace Extensions.Plugin
 {
@@ -21,10 +17,14 @@ namespace Extensions.Plugin
         /// <inheritdoc />
         public override void Apply(CodeModelGenerator generator)
         {
+            VoiceAgentLiveVisitor.Configure(generator.InputLibrary.InputNamespace);
+            generator.AddVisitor(new VoiceAgentLiveVisitor());
+            generator.AddVisitor(new VoiceAgentTelephonyPaginationVisitor());
+            generator.AddVisitor(new TelephonyCampaignOperationVisitor());
             generator.AddVisitor(new PreserveDateNamesVisitor());
             generator.AddVisitor(new SerializationOverrideVisitor());
             // ExperimentalAttributeVisitor runs first so our intentional AAIP001 marking (driven by the
-            // typespec x-ms-foundry-meta CSV tables) wins for any declaration that is experimental both because
+            // TypeSpec required-preview metadata) wins for any declaration that is experimental both because
             // we intend it to be and because it exposes OpenAI-experimental surface. OpenAIExperimentalVisitor
             // then marks the remaining OpenAI-dependency surface with AAIP002. Both skip already-attributed
             // declarations, and because C# suppresses experimental references inside any [Experimental] scope
@@ -63,6 +63,9 @@ namespace Extensions.Plugin
                 "BrowserAutomationToolCallOutput",
                 "FabricDataAgentToolCall",
                 "FabricDataAgentToolCallOutput",
+                // Dynamic roots keep inherited constructors and message payload serialization consistent.
+                "LiveDecisionInputItemParam",
+                "LiveDecisionStoredInputItemParam",
                 "MemoryCommandToolCall",
                 "MemoryCommandToolCallOutput",
                 "MemorySearchToolCall",

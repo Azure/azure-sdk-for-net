@@ -6,7 +6,7 @@ using System;
 using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Azure.AI.Projects.Agents
@@ -83,12 +83,12 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultTelephonyCallSummary)result).LastId;
+                    nextToken = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallSummary)result);
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
                     }
-                    message = _client.CreateGetTelephonyCallsRequest(_agentName, _foundryFeatures, _provider, _status, _startedAfter, _startedBefore, _limit, _order, nextToken, _before, _options);
+                    message = _client.CreateGetTelephonyCallsRequest(_agentName, _foundryFeatures, _provider, _status, _startedAfter, _startedBefore, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _options);
                 }
             }
 
@@ -97,7 +97,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultTelephonyCallSummary)page).LastId;
+                string nextPage = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallSummary)page);
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -123,6 +123,22 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
+            }
+
+            /// <summary> Gets the boundary cursor only when more results exist. </summary>
+            /// <param name="page"> The current telephony page. </param>
+            private string GetTelephonyContinuationCursor(AgentsPagedResultTelephonyCallSummary page)
+            {
+                if (!page.HasMore)
+                {
+                    return null;
+                }
+                string cursor = _before != null ? page.FirstId : page.LastId;
+                if (string.IsNullOrEmpty(cursor))
+                {
+                    throw new JsonException(_before != null ? "A backward telephony call-history page with has_more=true must include a non-empty first_id." : "A forward telephony call-history page with has_more=true must include a non-empty last_id.");
+                }
+                return cursor;
             }
         }
 
@@ -195,12 +211,12 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultTelephonyCallSummary)result).LastId;
+                    nextToken = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallSummary)result);
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
                     }
-                    message = _client.CreateGetTelephonyCallsRequest(_agentName, _foundryFeatures, _provider, _status, _startedAfter, _startedBefore, _limit, _order, nextToken, _before, _options);
+                    message = _client.CreateGetTelephonyCallsRequest(_agentName, _foundryFeatures, _provider, _status, _startedAfter, _startedBefore, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _options);
                 }
             }
 
@@ -209,7 +225,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultTelephonyCallSummary)page).LastId;
+                string nextPage = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallSummary)page);
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -236,9 +252,24 @@ namespace Azure.AI.Projects.Agents
                     throw;
                 }
             }
+
+            /// <summary> Gets the boundary cursor only when more results exist. </summary>
+            /// <param name="page"> The current telephony page. </param>
+            private string GetTelephonyContinuationCursor(AgentsPagedResultTelephonyCallSummary page)
+            {
+                if (!page.HasMore)
+                {
+                    return null;
+                }
+                string cursor = _before != null ? page.FirstId : page.LastId;
+                if (string.IsNullOrEmpty(cursor))
+                {
+                    throw new JsonException(_before != null ? "A backward telephony call-history page with has_more=true must include a non-empty first_id." : "A forward telephony call-history page with has_more=true must include a non-empty last_id.");
+                }
+                return cursor;
+            }
         }
 
-        [Experimental("AAIP001")]
         internal partial class GetTelephonyCallsCollectionResultOfT : CollectionResult<TelephonyCallSummary>
         {
             private readonly BetaVoiceAgentsTelephony _client;
@@ -308,12 +339,12 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultTelephonyCallSummary)result).LastId;
+                    nextToken = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallSummary)result);
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
                     }
-                    message = _client.CreateGetTelephonyCallsRequest(_agentName, _foundryFeatures, _provider, _status, _startedAfter, _startedBefore, _limit, _order, nextToken, _before, _options);
+                    message = _client.CreateGetTelephonyCallsRequest(_agentName, _foundryFeatures, _provider, _status, _startedAfter, _startedBefore, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _options);
                 }
             }
 
@@ -322,7 +353,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultTelephonyCallSummary)page).LastId;
+                string nextPage = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallSummary)page);
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -357,9 +388,24 @@ namespace Azure.AI.Projects.Agents
                     throw;
                 }
             }
+
+            /// <summary> Gets the boundary cursor only when more results exist. </summary>
+            /// <param name="page"> The current telephony page. </param>
+            private string GetTelephonyContinuationCursor(AgentsPagedResultTelephonyCallSummary page)
+            {
+                if (!page.HasMore)
+                {
+                    return null;
+                }
+                string cursor = _before != null ? page.FirstId : page.LastId;
+                if (string.IsNullOrEmpty(cursor))
+                {
+                    throw new JsonException(_before != null ? "A backward telephony call-history page with has_more=true must include a non-empty first_id." : "A forward telephony call-history page with has_more=true must include a non-empty last_id.");
+                }
+                return cursor;
+            }
         }
 
-        [Experimental("AAIP001")]
         internal partial class GetTelephonyCallsAsyncCollectionResultOfT : AsyncCollectionResult<TelephonyCallSummary>
         {
             private readonly BetaVoiceAgentsTelephony _client;
@@ -429,12 +475,12 @@ namespace Azure.AI.Projects.Agents
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultTelephonyCallSummary)result).LastId;
+                    nextToken = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallSummary)result);
                     if (string.IsNullOrEmpty(nextToken))
                     {
                         yield break;
                     }
-                    message = _client.CreateGetTelephonyCallsRequest(_agentName, _foundryFeatures, _provider, _status, _startedAfter, _startedBefore, _limit, _order, nextToken, _before, _options);
+                    message = _client.CreateGetTelephonyCallsRequest(_agentName, _foundryFeatures, _provider, _status, _startedAfter, _startedBefore, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _options);
                 }
             }
 
@@ -443,7 +489,7 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultTelephonyCallSummary)page).LastId;
+                string nextPage = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallSummary)page);
                 if (!string.IsNullOrEmpty(nextPage))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
@@ -481,6 +527,518 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
+            }
+
+            /// <summary> Gets the boundary cursor only when more results exist. </summary>
+            /// <param name="page"> The current telephony page. </param>
+            private string GetTelephonyContinuationCursor(AgentsPagedResultTelephonyCallSummary page)
+            {
+                if (!page.HasMore)
+                {
+                    return null;
+                }
+                string cursor = _before != null ? page.FirstId : page.LastId;
+                if (string.IsNullOrEmpty(cursor))
+                {
+                    throw new JsonException(_before != null ? "A backward telephony call-history page with has_more=true must include a non-empty first_id." : "A forward telephony call-history page with has_more=true must include a non-empty last_id.");
+                }
+                return cursor;
+            }
+        }
+
+        internal partial class GetTelephonyCallJobsCollectionResult : CollectionResult
+        {
+            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly string _agentName;
+            private readonly int? _limit;
+            private readonly string _order;
+            private readonly string _after;
+            private readonly string _before;
+            private readonly string _status;
+            private readonly string _campaignName;
+            private readonly RequestOptions _options;
+
+            /// <summary> Initializes a new instance of GetTelephonyCallJobsCollectionResult, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The BetaVoiceAgentsTelephony client used to send requests. </param>
+            /// <param name="agentName"> The owning voice agent. Authorization is applied before pagination. </param>
+            /// <param name="limit">
+            /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
+            /// default is 20.
+            /// </param>
+            /// <param name="order">
+            /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
+            /// for descending order.
+            /// </param>
+            /// <param name="after">
+            /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
+            /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
+            /// </param>
+            /// <param name="before">
+            /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
+            /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
+            /// </param>
+            /// <param name="status"> Optional lifecycle filter. </param>
+            /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
+            /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            public GetTelephonyCallJobsCollectionResult(BetaVoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
+            {
+                _client = client;
+                _agentName = agentName;
+                _limit = limit;
+                _order = order;
+                _after = after;
+                _before = before;
+                _status = status;
+                _campaignName = campaignName;
+                _options = options;
+            }
+
+            /// <summary> Gets the raw pages of the collection. </summary>
+            /// <returns> The raw pages of the collection. </returns>
+            public override IEnumerable<ClientResult> GetRawPages()
+            {
+                PipelineMessage message = _client.CreateGetTelephonyCallJobsRequest(_agentName, _limit, _order, _after, _before, _status, _campaignName, _options);
+                string nextToken = null;
+                while (true)
+                {
+                    ClientResult result = GetNextResponse(message);
+                    yield return result;
+
+                    nextToken = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallJob)result);
+                    if (string.IsNullOrEmpty(nextToken))
+                    {
+                        yield break;
+                    }
+                    message = _client.CreateGetTelephonyCallJobsRequest(_agentName, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _status, _campaignName, _options);
+                }
+            }
+
+            /// <summary> Gets the continuation token from the specified page. </summary>
+            /// <param name="page"></param>
+            /// <returns> The continuation token for the specified page. </returns>
+            public override ContinuationToken GetContinuationToken(ClientResult page)
+            {
+                string nextPage = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallJob)page);
+                if (!string.IsNullOrEmpty(nextPage))
+                {
+                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            /// <summary> Sends the request in the pipeline message and returns the response. </summary>
+            /// <param name="message"> The pipeline message containing the request to send. </param>
+            private ClientResult GetNextResponse(PipelineMessage message)
+            {
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+                scope.Start();
+                try
+                {
+                    return ClientResult.FromResponse(_client.Pipeline.ProcessMessage(message, _options));
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+
+            /// <summary> Gets the boundary cursor only when more results exist. </summary>
+            /// <param name="page"> The current telephony page. </param>
+            private string GetTelephonyContinuationCursor(AgentsPagedResultTelephonyCallJob page)
+            {
+                if (!page.HasMore)
+                {
+                    return null;
+                }
+                string cursor = _before != null ? page.FirstId : page.LastId;
+                if (string.IsNullOrEmpty(cursor))
+                {
+                    throw new JsonException(_before != null ? "A backward telephony call-job page with has_more=true must include a non-empty first_id." : "A forward telephony call-job page with has_more=true must include a non-empty last_id.");
+                }
+                return cursor;
+            }
+        }
+
+        internal partial class GetTelephonyCallJobsAsyncCollectionResult : AsyncCollectionResult
+        {
+            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly string _agentName;
+            private readonly int? _limit;
+            private readonly string _order;
+            private readonly string _after;
+            private readonly string _before;
+            private readonly string _status;
+            private readonly string _campaignName;
+            private readonly RequestOptions _options;
+
+            /// <summary> Initializes a new instance of GetTelephonyCallJobsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The BetaVoiceAgentsTelephony client used to send requests. </param>
+            /// <param name="agentName"> The owning voice agent. Authorization is applied before pagination. </param>
+            /// <param name="limit">
+            /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
+            /// default is 20.
+            /// </param>
+            /// <param name="order">
+            /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
+            /// for descending order.
+            /// </param>
+            /// <param name="after">
+            /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
+            /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
+            /// </param>
+            /// <param name="before">
+            /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
+            /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
+            /// </param>
+            /// <param name="status"> Optional lifecycle filter. </param>
+            /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
+            /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            public GetTelephonyCallJobsAsyncCollectionResult(BetaVoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
+            {
+                _client = client;
+                _agentName = agentName;
+                _limit = limit;
+                _order = order;
+                _after = after;
+                _before = before;
+                _status = status;
+                _campaignName = campaignName;
+                _options = options;
+            }
+
+            /// <summary> Gets the raw pages of the collection. </summary>
+            /// <returns> The raw pages of the collection. </returns>
+            public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
+            {
+                PipelineMessage message = _client.CreateGetTelephonyCallJobsRequest(_agentName, _limit, _order, _after, _before, _status, _campaignName, _options);
+                string nextToken = null;
+                while (true)
+                {
+                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    yield return result;
+
+                    nextToken = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallJob)result);
+                    if (string.IsNullOrEmpty(nextToken))
+                    {
+                        yield break;
+                    }
+                    message = _client.CreateGetTelephonyCallJobsRequest(_agentName, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _status, _campaignName, _options);
+                }
+            }
+
+            /// <summary> Gets the continuation token from the specified page. </summary>
+            /// <param name="page"></param>
+            /// <returns> The continuation token for the specified page. </returns>
+            public override ContinuationToken GetContinuationToken(ClientResult page)
+            {
+                string nextPage = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallJob)page);
+                if (!string.IsNullOrEmpty(nextPage))
+                {
+                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            /// <summary> Sends the request in the pipeline message and returns the response. </summary>
+            /// <param name="message"> The pipeline message containing the request to send. </param>
+            private async ValueTask<ClientResult> GetNextResponseAsync(PipelineMessage message)
+            {
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+                scope.Start();
+                try
+                {
+                    return ClientResult.FromResponse(await _client.Pipeline.ProcessMessageAsync(message, _options).ConfigureAwait(false));
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+
+            /// <summary> Gets the boundary cursor only when more results exist. </summary>
+            /// <param name="page"> The current telephony page. </param>
+            private string GetTelephonyContinuationCursor(AgentsPagedResultTelephonyCallJob page)
+            {
+                if (!page.HasMore)
+                {
+                    return null;
+                }
+                string cursor = _before != null ? page.FirstId : page.LastId;
+                if (string.IsNullOrEmpty(cursor))
+                {
+                    throw new JsonException(_before != null ? "A backward telephony call-job page with has_more=true must include a non-empty first_id." : "A forward telephony call-job page with has_more=true must include a non-empty last_id.");
+                }
+                return cursor;
+            }
+        }
+
+        internal partial class GetTelephonyCallJobsCollectionResultOfT : CollectionResult<TelephonyCallJob>
+        {
+            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly string _agentName;
+            private readonly int? _limit;
+            private readonly string _order;
+            private readonly string _after;
+            private readonly string _before;
+            private readonly string _status;
+            private readonly string _campaignName;
+            private readonly RequestOptions _options;
+
+            /// <summary> Initializes a new instance of GetTelephonyCallJobsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The BetaVoiceAgentsTelephony client used to send requests. </param>
+            /// <param name="agentName"> The owning voice agent. Authorization is applied before pagination. </param>
+            /// <param name="limit">
+            /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
+            /// default is 20.
+            /// </param>
+            /// <param name="order">
+            /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
+            /// for descending order.
+            /// </param>
+            /// <param name="after">
+            /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
+            /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
+            /// </param>
+            /// <param name="before">
+            /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
+            /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
+            /// </param>
+            /// <param name="status"> Optional lifecycle filter. </param>
+            /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
+            /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            public GetTelephonyCallJobsCollectionResultOfT(BetaVoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
+            {
+                _client = client;
+                _agentName = agentName;
+                _limit = limit;
+                _order = order;
+                _after = after;
+                _before = before;
+                _status = status;
+                _campaignName = campaignName;
+                _options = options;
+            }
+
+            /// <summary> Gets the raw pages of the collection. </summary>
+            /// <returns> The raw pages of the collection. </returns>
+            public override IEnumerable<ClientResult> GetRawPages()
+            {
+                PipelineMessage message = _client.CreateGetTelephonyCallJobsRequest(_agentName, _limit, _order, _after, _before, _status, _campaignName, _options);
+                string nextToken = null;
+                while (true)
+                {
+                    ClientResult result = GetNextResponse(message);
+                    yield return result;
+
+                    nextToken = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallJob)result);
+                    if (string.IsNullOrEmpty(nextToken))
+                    {
+                        yield break;
+                    }
+                    message = _client.CreateGetTelephonyCallJobsRequest(_agentName, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _status, _campaignName, _options);
+                }
+            }
+
+            /// <summary> Gets the continuation token from the specified page. </summary>
+            /// <param name="page"></param>
+            /// <returns> The continuation token for the specified page. </returns>
+            public override ContinuationToken GetContinuationToken(ClientResult page)
+            {
+                string nextPage = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallJob)page);
+                if (!string.IsNullOrEmpty(nextPage))
+                {
+                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            /// <summary> Gets the values from the specified page. </summary>
+            /// <param name="page"></param>
+            /// <returns> The values from the specified page. </returns>
+            protected override IEnumerable<TelephonyCallJob> GetValuesFromPage(ClientResult page)
+            {
+                return ((AgentsPagedResultTelephonyCallJob)page).Data;
+            }
+
+            /// <summary> Sends the request in the pipeline message and returns the response. </summary>
+            /// <param name="message"> The pipeline message containing the request to send. </param>
+            private ClientResult GetNextResponse(PipelineMessage message)
+            {
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+                scope.Start();
+                try
+                {
+                    return ClientResult.FromResponse(_client.Pipeline.ProcessMessage(message, _options));
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+
+            /// <summary> Gets the boundary cursor only when more results exist. </summary>
+            /// <param name="page"> The current telephony page. </param>
+            private string GetTelephonyContinuationCursor(AgentsPagedResultTelephonyCallJob page)
+            {
+                if (!page.HasMore)
+                {
+                    return null;
+                }
+                string cursor = _before != null ? page.FirstId : page.LastId;
+                if (string.IsNullOrEmpty(cursor))
+                {
+                    throw new JsonException(_before != null ? "A backward telephony call-job page with has_more=true must include a non-empty first_id." : "A forward telephony call-job page with has_more=true must include a non-empty last_id.");
+                }
+                return cursor;
+            }
+        }
+
+        internal partial class GetTelephonyCallJobsAsyncCollectionResultOfT : AsyncCollectionResult<TelephonyCallJob>
+        {
+            private readonly BetaVoiceAgentsTelephony _client;
+            private readonly string _agentName;
+            private readonly int? _limit;
+            private readonly string _order;
+            private readonly string _after;
+            private readonly string _before;
+            private readonly string _status;
+            private readonly string _campaignName;
+            private readonly RequestOptions _options;
+
+            /// <summary> Initializes a new instance of GetTelephonyCallJobsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The BetaVoiceAgentsTelephony client used to send requests. </param>
+            /// <param name="agentName"> The owning voice agent. Authorization is applied before pagination. </param>
+            /// <param name="limit">
+            /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
+            /// default is 20.
+            /// </param>
+            /// <param name="order">
+            /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
+            /// for descending order.
+            /// </param>
+            /// <param name="after">
+            /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
+            /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
+            /// </param>
+            /// <param name="before">
+            /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
+            /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
+            /// </param>
+            /// <param name="status"> Optional lifecycle filter. </param>
+            /// <param name="campaignName"> Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors. </param>
+            /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            public GetTelephonyCallJobsAsyncCollectionResultOfT(BetaVoiceAgentsTelephony client, string agentName, int? limit, string order, string after, string before, string status, string campaignName, RequestOptions options)
+            {
+                _client = client;
+                _agentName = agentName;
+                _limit = limit;
+                _order = order;
+                _after = after;
+                _before = before;
+                _status = status;
+                _campaignName = campaignName;
+                _options = options;
+            }
+
+            /// <summary> Gets the raw pages of the collection. </summary>
+            /// <returns> The raw pages of the collection. </returns>
+            public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
+            {
+                PipelineMessage message = _client.CreateGetTelephonyCallJobsRequest(_agentName, _limit, _order, _after, _before, _status, _campaignName, _options);
+                string nextToken = null;
+                while (true)
+                {
+                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    yield return result;
+
+                    nextToken = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallJob)result);
+                    if (string.IsNullOrEmpty(nextToken))
+                    {
+                        yield break;
+                    }
+                    message = _client.CreateGetTelephonyCallJobsRequest(_agentName, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _status, _campaignName, _options);
+                }
+            }
+
+            /// <summary> Gets the continuation token from the specified page. </summary>
+            /// <param name="page"></param>
+            /// <returns> The continuation token for the specified page. </returns>
+            public override ContinuationToken GetContinuationToken(ClientResult page)
+            {
+                string nextPage = GetTelephonyContinuationCursor((AgentsPagedResultTelephonyCallJob)page);
+                if (!string.IsNullOrEmpty(nextPage))
+                {
+                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            /// <summary> Gets the values from the specified page. </summary>
+            /// <param name="page"></param>
+            /// <returns> The values from the specified page. </returns>
+            protected override async IAsyncEnumerable<TelephonyCallJob> GetValuesFromPageAsync(ClientResult page)
+            {
+                foreach (TelephonyCallJob item in ((AgentsPagedResultTelephonyCallJob)page).Data)
+                {
+                    yield return item;
+                    await Task.Yield();
+                }
+            }
+
+            /// <summary> Sends the request in the pipeline message and returns the response. </summary>
+            /// <param name="message"> The pipeline message containing the request to send. </param>
+            private async ValueTask<ClientResult> GetNextResponseAsync(PipelineMessage message)
+            {
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsTelephony.GetTelephonyCallJobs");
+                scope.Start();
+                try
+                {
+                    return ClientResult.FromResponse(await _client.Pipeline.ProcessMessageAsync(message, _options).ConfigureAwait(false));
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+
+            /// <summary> Gets the boundary cursor only when more results exist. </summary>
+            /// <param name="page"> The current telephony page. </param>
+            private string GetTelephonyContinuationCursor(AgentsPagedResultTelephonyCallJob page)
+            {
+                if (!page.HasMore)
+                {
+                    return null;
+                }
+                string cursor = _before != null ? page.FirstId : page.LastId;
+                if (string.IsNullOrEmpty(cursor))
+                {
+                    throw new JsonException(_before != null ? "A backward telephony call-job page with has_more=true must include a non-empty first_id." : "A forward telephony call-job page with has_more=true must include a non-empty last_id.");
+                }
+                return cursor;
             }
         }
     }

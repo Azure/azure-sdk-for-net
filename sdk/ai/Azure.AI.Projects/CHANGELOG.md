@@ -3,6 +3,16 @@
 ## 3.1.0-beta.1 (Unreleased)
 
 ### Features Added
+- Added experimental `ProjectsLiveClient`, `ProjectsLiveSessionClient`, and `ProjectsLiveSessionClientOptions` for native GPT Live Voice Agent sessions, including generated event streaming, raw audio, text guidance, Responses tool results, and confirmed native graceful shutdown.
+- Native Live connections require TLS-protected WebSocket endpoints and use the authentication token provider's options factory.
+- Added opt-in Voice Agent realtime tracing for connections, sessions, responses, tool milestones, audio usage, cancellation, and errors using the existing Foundry GenAI tracing settings. Added correlated, payload-free realtime diagnostic logs.
+- Included first-text/audio latency, reported audio formats and sample rates, session audio totals, consistent session lifecycle events, and bounded opt-in transcript/tool message content in Voice Agent telemetry.
+- Added rubric-based evaluator definitions and quality warnings for rubric generation.
+- Added `EvaluationDataGenerationJobOutputConfiguration` and `EvaluationRuleActionType` models from the current service contract.
+- Added detailed Agent Insights models for priorities, highlighted and linked traces, estimated cost and token usage, suspensions, proposed fixes, and recommended actions.
+- Restored evaluator diagnostics and health models, recurring evaluation schedules, trace and conversation evaluation data sources, and user-conversation simulation models.
+- Added rubric scoring configuration and safety-generation inputs, including allowed-behavior dimensions and generated weights.
+- Added stored-completions evaluation sources with the `ProjectsMetadata` model.
 
 ### Breaking Changes
 - Renamed `StartTime` and `EndTime` to `StartsAt` and `EndsAt` on `CronTrigger` and `RecurrenceTrigger`. On the corresponding `AzureAIProjectsModelFactory` methods, use the named arguments `startsAt` and `endsAt` instead of `startTime` and `endTime`.
@@ -11,10 +21,31 @@
 - Removed the `AgentTaxonomyInput(EvaluationTarget, IEnumerable<RiskCategory>)` constructor. Use the parameterless constructor, set `Target`, and add items to `RiskCategories`.
 - Removed the `EvaluationTaxonomy(EvaluationTaxonomyInput)` constructor. Use the parameterless constructor and set `TaxonomyInput`.
 - Removed the four-parameter `AzureAIProjectsModelFactory.CodeBasedEvaluatorDefinition` and three-parameter `AzureAIProjectsModelFactory.MemoryStoreDefaultOptions` overloads. Use the remaining overloads, which accept the same arguments plus optional parameters. Recompile callers built against the removed overloads.
+- Realtime connection options no longer allow overriding the client-managed `Authorization` header; these overrides throw `ArgumentException`. Conditional Voice Agents preview opt-ins may be supplied explicitly through the `Foundry-Features` header or `foundry_features` query.
+- Renamed `EvalCsvRunDataSource` to `CsvEvalRunDataSource`, `AzureAITraceDataSourceEvalRunDataSource` to `TraceSourceEvalRunDataSource`, and `AzureAITraceDataSourcePreviewEvalRunDataSource` to `TraceSourcePreviewEvalRunDataSource`, including their model-factory methods.
+- `EndpointEvaluatorSchemaVersion`, `TracesPreviewEvalRunDataSource`, and `UserConversationSimulationPreviewEvalRunDataSource` now require the `AAIP001` experimental opt-in.
+- `EvaluationsDimension.Weight` is nullable again. Dimensions now also expose `Allowed`, `GeneratedWeight`, and `IsAlwaysApplicable`.
+- `EvaluatorGenerationArtifacts.Reference` now uses `VersionedDatasetReference` instead of the removed `DatasetReference` model, retaining the required dataset version.
+- `AgentInsightMonitors.GetInsights` and `GetInsightsAsync` now serialize category, severity, and status collections to the plural `categories`, `severities`, and `statuses` query parameters.
+- Agent Insights monitor creation now accepts the agent name, model deployment, and optional settings directly instead of `AgentInsightMonitorCreate`. Run creation now accepts evaluator and input arguments instead of `AgentInsightRunCreate`.
+- Agent Insights monitors again expose typed `Priorities` and `AgentSummary` instead of `Overview`; the overview request models were removed.
 
 ### Bugs Fixed
+- Stopped automatically opting GA Realtime sessions and Voice Agent REST operations into preview. Native GPT Live retains its required opt-in, while conditional Handoff, SIP, and post-call configurations require an explicit caller opt-in.
+- Preserved per-request feature headers on inherited Agents clients and initialized settings-based connection caching consistently.
+- Realtime WebSocket authentication now honors provider-created token options and explicitly rejects unsupported authentication flows.
+- Fixed synchronous Realtime event streaming and connection failures when explicitly setting the `realtime` WebSocket subprotocol.
+- Preserved the Agent Insights collection-filter overloads during regeneration so calls that omit optional filters remain unambiguous.
+
+### Sample Updates
+- Updated existing Voice Agent examples to distinguish GA Realtime usage from explicitly opted-in native GPT Live definition creation.
+- Added native Live samples for connections, session controls, multi-turn text, audio streaming, function calling, and stored-conversation REST APIs, including synchronous/asynchronous typed/protocol overloads, typed delegation ownership and session updates, persistence finalization polling, speech-item validation, and coordinated audio cleanup and graceful shutdown.
+- Consolidated the Realtime WebSocket transport and saved-conversation samples into one end-to-end example with bounded requests, completed-response validation, and temporary-agent cleanup.
+- Added two focused Voice Agent samples: downloading audio retained after an interruption and delegating native GPT Live work to a Foundry-managed agent.
+- Added the `Sample23_RubricEvaluators` sample, covering Likert, Boolean, and safety rubric evaluators, and updated `Sample22_EvaluatorGenerationJob` with quality scoring and safety evaluator generation.
 
 ### Other Changes
+- Agent Insights requests again include the required `AgentInsights=V1Preview` feature header.
 
 ## 3.0.0 (2026-11-19)
 
@@ -74,6 +105,10 @@
 - The `AzureAIModelTarget` property `SamplingParams` was renamed to `samplingParameters`.
 - Added `[Experimental("AAIP002")]` to `AzureAIProjectsModelFactory.AzureAIAgentTarget(string, string, IEnumerable<ToolDescription>)`, which shipped without the attribute in 2.0.x. Using it now requires suppressing the `AAIP002` diagnostic.
 
+### Sample Updates
+
+- Added samples for recorded-audio evaluation and voice-agent simulation using built-in audio evaluators.
+
 ## 3.0.0-beta.6 (2026-10-30)
 
 ### Features Added
@@ -88,6 +123,7 @@
 
 ### Sample Updates
 
+- Added Realtime function-calling and recorded-speech audio samples.
 - Added runnable Voice Agent REST and realtime telemetry samples using the existing Foundry tracing settings, OpenTelemetry console exporter, and correlated realtime diagnostic logs.
 
 ## 3.0.0-beta.5 (2026-10-16)

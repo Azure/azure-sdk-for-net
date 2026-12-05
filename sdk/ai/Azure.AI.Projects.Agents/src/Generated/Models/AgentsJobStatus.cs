@@ -21,6 +21,8 @@ namespace Azure.AI.Projects.Agents
         private const string FailedValue = "failed";
         /// <summary> Job was cancelled by the caller. </summary>
         private const string CancelledValue = "cancelled";
+        /// <summary> Job was skipped. </summary>
+        private const string SkippedValue = "skipped";
 
         /// <summary> Initializes a new instance of <see cref="AgentsJobStatus"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -46,6 +48,9 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Job was cancelled by the caller. </summary>
         public static AgentsJobStatus Cancelled { get; } = new AgentsJobStatus(CancelledValue);
+
+        /// <summary> Job was skipped. </summary>
+        public static AgentsJobStatus Skipped { get; } = new AgentsJobStatus(SkippedValue);
 
         /// <summary> Determines if two <see cref="AgentsJobStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

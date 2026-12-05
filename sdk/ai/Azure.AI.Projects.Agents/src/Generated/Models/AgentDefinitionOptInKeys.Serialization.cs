@@ -11,6 +11,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="value"> The value to serialize. </param>
         public static string ToSerialString(this AgentDefinitionOptInKeys value) => value switch
         {
+            AgentDefinitionOptInKeys.A2aAgentsV1Preview => "A2AAgents=V1Preview",
             AgentDefinitionOptInKeys.WorkflowAgentsV1Preview => "WorkflowAgents=V1Preview",
             AgentDefinitionOptInKeys.ExternalAgentsV1Preview => "ExternalAgents=V1Preview",
             AgentDefinitionOptInKeys.DraftAgentsV1Preview => "DraftAgents=V1Preview",
@@ -25,6 +26,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="value"> The value to deserialize. </param>
         public static AgentDefinitionOptInKeys ToAgentDefinitionOptInKeys(this string value)
         {
+            if (StringComparer.OrdinalIgnoreCase.Equals(value, "A2AAgents=V1Preview"))
+            {
+                return AgentDefinitionOptInKeys.A2aAgentsV1Preview;
+            }
             if (StringComparer.OrdinalIgnoreCase.Equals(value, "WorkflowAgents=V1Preview"))
             {
                 return AgentDefinitionOptInKeys.WorkflowAgentsV1Preview;

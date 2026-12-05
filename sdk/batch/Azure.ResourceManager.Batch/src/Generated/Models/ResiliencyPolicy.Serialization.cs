@@ -11,10 +11,17 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Azure.ResourceManager.Batch;
 
+<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/DatasetReference.Serialization.cs
+namespace Azure.AI.Projects.Agents
+{
+    /// <summary> Reference to a Foundry Dataset in the current project. Consuming operations define supported Dataset kinds and resolution behavior. </summary>
+    public partial class DatasetReference : IJsonModel<DatasetReference>
+========
 namespace Azure.ResourceManager.Batch.Models
 {
     /// <summary> The resiliency policy for compute nodes in a pool. </summary>
     internal partial class ResiliencyPolicy : IJsonModel<ResiliencyPolicy>
+>>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/batch/Azure.ResourceManager.Batch/src/Generated/Models/ResiliencyPolicy.Serialization.cs
     {
         /// <summary> Initializes a new instance of <see cref="ResiliencyPolicy"/> for deserialization. </summary>
         internal ResiliencyPolicy()
@@ -45,7 +52,11 @@ namespace Azure.ResourceManager.Batch.Models
             switch (format)
             {
                 case "J":
+<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/DatasetReference.Serialization.cs
+                    return ModelReaderWriter.Write(this, options, AzureAIProjectsAgentsContext.Default);
+========
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerBatchContext.Default);
+>>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/batch/Azure.ResourceManager.Batch/src/Generated/Models/ResiliencyPolicy.Serialization.cs
                 default:
                     throw new FormatException($"The model {nameof(ResiliencyPolicy)} does not support writing '{options.Format}' format.");
             }
@@ -79,8 +90,18 @@ namespace Azure.ResourceManager.Batch.Models
             {
                 throw new FormatException($"The model {nameof(ResiliencyPolicy)} does not support writing '{format}' format.");
             }
+<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/DatasetReference.Serialization.cs
+            writer.WritePropertyName("name"u8);
+            writer.WriteStringValue(Name);
+            if (Optional.IsDefined(Version))
+            {
+                writer.WritePropertyName("version"u8);
+                writer.WriteStringValue(Version);
+            }
+========
             writer.WritePropertyName("zoneAllocationPolicy"u8);
             writer.WriteObjectValue(ZoneAllocationPolicy, options);
+>>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/batch/Azure.ResourceManager.Batch/src/Generated/Models/ResiliencyPolicy.Serialization.cs
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
