@@ -52,7 +52,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="LiveDecisionQuestionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LiveDecisionQuestionType?(string value) => value == null ? null : new LiveDecisionQuestionType(value);
+        public static implicit operator LiveDecisionQuestionType?(string value) => value == null ? (LiveDecisionQuestionType?)null : new LiveDecisionQuestionType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -19,9 +19,9 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of <see cref="PerRecipientSchedule"/>. </summary>
         /// <param name="type"> How each recipient's earliest dispatch time is determined. </param>
-        /// <param name="expiresOn"> Exclusive deadline for new attempts, including retries; active calls may finish. Must be later than every scheduled_at. </param>
+        /// <param name="expiresAt"> Exclusive deadline for new attempts, including retries; active calls may finish. Must be later than every scheduled_at. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PerRecipientSchedule(TelephonyCampaignScheduleType @type, DateTimeOffset? expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type, expiresOn, additionalBinaryDataProperties)
+        internal PerRecipientSchedule(TelephonyCampaignScheduleType @type, DateTimeOffset? expiresAt, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type, expiresAt, additionalBinaryDataProperties)
         {
         }
     }

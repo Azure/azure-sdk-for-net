@@ -82,7 +82,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-                return new BetaVoiceAgentsLiveConversationsGetLiveAgentConversationsCollectionResult(
+                return new GetLiveAgentConversationsCollectionResult(
                     this,
                     agentName,
                     limit,
@@ -138,7 +138,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-                return new BetaVoiceAgentsLiveConversationsGetLiveAgentConversationsAsyncCollectionResult(
+                return new GetLiveAgentConversationsAsyncCollectionResult(
                     this,
                     agentName,
                     limit,
@@ -182,7 +182,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-            return new BetaVoiceAgentsLiveConversationsGetLiveAgentConversationsCollectionResultOfT(
+            return new GetLiveAgentConversationsCollectionResultOfT(
                 this,
                 agentName,
                 limit,
@@ -220,7 +220,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-            return new BetaVoiceAgentsLiveConversationsGetLiveAgentConversationsAsyncCollectionResultOfT(
+            return new GetLiveAgentConversationsAsyncCollectionResultOfT(
                 this,
                 agentName,
                 limit,
@@ -470,7 +470,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                return new BetaVoiceAgentsLiveConversationsGetLiveAgentConversationItemsCollectionResult(
+                return new GetLiveAgentConversationItemsCollectionResult(
                     this,
                     agentName,
                     conversationId,
@@ -529,7 +529,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-                return new BetaVoiceAgentsLiveConversationsGetLiveAgentConversationItemsAsyncCollectionResult(
+                return new GetLiveAgentConversationItemsAsyncCollectionResult(
                     this,
                     agentName,
                     conversationId,
@@ -576,7 +576,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new BetaVoiceAgentsLiveConversationsGetLiveAgentConversationItemsCollectionResultOfT(
+            return new GetLiveAgentConversationItemsCollectionResultOfT(
                 this,
                 agentName,
                 conversationId,
@@ -617,7 +617,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));
 
-            return new BetaVoiceAgentsLiveConversationsGetLiveAgentConversationItemsAsyncCollectionResultOfT(
+            return new GetLiveAgentConversationItemsAsyncCollectionResultOfT(
                 this,
                 agentName,
                 conversationId,

@@ -16,12 +16,12 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="DimensionRemovedDiagnosticChange"/>. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
         /// <param name="dimensionId"> The public dimension identifier associated with the change. It remains stable until explicitly changed; changing an identifier produces a removal change for the prior identifier and an addition change for the new identifier. </param>
         /// <param name="before"> The complete dimension snapshot before removal. </param>
-        internal DimensionRemovedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredOn, EvaluatorDiagnosticChangeType changeType, EvaluatorDiagnosticActor actor, string dimensionId, EvaluationsDimension before) : base(id, evaluatorVersion, occurredOn, changeType, EvaluatorDiagnosticType.DimensionRemoved)
+        internal DimensionRemovedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredAt, EvaluatorDiagnosticChangeType changeType, EvaluatorDiagnosticActor actor, string dimensionId, EvaluationsDimension before) : base(id, evaluatorVersion, occurredAt, changeType, EvaluatorDiagnosticType.DimensionRemoved)
         {
             Actor = actor;
             DimensionId = dimensionId;
@@ -32,7 +32,7 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="DimensionRemovedDiagnosticChange"/>. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="type"> The diagnostic change shape. </param>
@@ -41,7 +41,7 @@ namespace Azure.AI.Projects
         /// <param name="dimensionId"> The public dimension identifier associated with the change. It remains stable until explicitly changed; changing an identifier produces a removal change for the prior identifier and an addition change for the new identifier. </param>
         /// <param name="before"> The complete dimension snapshot before removal. </param>
         /// <param name="changedFields"> The public dimension fields changed, when reported. </param>
-        internal DimensionRemovedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredOn, EvaluatorDiagnosticChangeType changeType, string explanation, EvaluatorDiagnosticType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, EvaluatorDiagnosticActor actor, string dimensionId, EvaluationsDimension before, IList<string> changedFields) : base(id, evaluatorVersion, occurredOn, changeType, explanation, @type, additionalBinaryDataProperties)
+        internal DimensionRemovedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredAt, EvaluatorDiagnosticChangeType changeType, string explanation, EvaluatorDiagnosticType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, EvaluatorDiagnosticActor actor, string dimensionId, EvaluationsDimension before, IList<string> changedFields) : base(id, evaluatorVersion, occurredAt, changeType, explanation, @type, additionalBinaryDataProperties)
         {
             Actor = actor;
             DimensionId = dimensionId;

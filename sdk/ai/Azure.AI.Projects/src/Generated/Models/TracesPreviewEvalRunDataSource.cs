@@ -30,17 +30,17 @@ namespace Azure.AI.Projects
         /// Lookback window (in hours) applied when retrieving traces from Application Insights.
         ///     For scheduled evaluations this is inferred from the recurrence interval.
         /// </param>
-        /// <param name="endsOn"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
+        /// <param name="endsAt"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
         /// <param name="maxTraces"> Sampling limit applied to traces retrieved for evaluation. </param>
         /// <param name="ingestionDelaySeconds"> The delay to apply for ingestion when querying traces. </param>
-        internal TracesPreviewEvalRunDataSource(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> traceIds, IList<string> conversationIds, string agentId, string agentName, int? lookbackHours, DateTimeOffset? endsOn, int? maxTraces, TimeSpan? ingestionDelaySeconds) : base(@type, additionalBinaryDataProperties)
+        internal TracesPreviewEvalRunDataSource(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> traceIds, IList<string> conversationIds, string agentId, string agentName, int? lookbackHours, DateTimeOffset? endsAt, int? maxTraces, TimeSpan? ingestionDelaySeconds) : base(@type, additionalBinaryDataProperties)
         {
             TraceIds = traceIds;
             ConversationIds = conversationIds;
             AgentId = agentId;
             AgentName = agentName;
             LookbackHours = lookbackHours;
-            EndsOn = endsOn;
+            EndsAt = endsAt;
             MaxTraces = maxTraces;
             IngestionDelaySeconds = ingestionDelaySeconds;
         }
@@ -64,7 +64,7 @@ namespace Azure.AI.Projects
         public int? LookbackHours { get; set; }
 
         /// <summary> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </summary>
-        public DateTimeOffset? EndsOn { get; set; }
+        public DateTimeOffset? EndsAt { get; set; }
 
         /// <summary> Sampling limit applied to traces retrieved for evaluation. </summary>
         public int? MaxTraces { get; set; }

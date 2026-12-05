@@ -53,7 +53,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="TraceSourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TraceSourceType?(string value) => value == null ? null : new TraceSourceType(value);
+        public static implicit operator TraceSourceType?(string value) => value == null ? (TraceSourceType?)null : new TraceSourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

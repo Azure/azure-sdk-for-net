@@ -1,4 +1,6 @@
-## 3.0.1-beta.1 (Unreleased)
+# Release History
+
+## 3.1.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -6,10 +8,9 @@
 - Marked `ToolConfigs` as obsolete on `AzureAISearchTool`, `AzureFunctionTool`, `BingGroundingTool`, `CaptureStructuredOutputsTool`, and `OpenApiTool`. Also marked `Name` and `Description` as obsolete on `AzureAISearchTool`, `BingGroundingTool`, and `CaptureStructuredOutputsTool`, matching their existing service deprecations.
 
 ### Bugs Fixed
+- Removed the `Obsolete` attribute from experimental `BrowserAutomationPreviewTool`. The legacy tool remains deprecated; use `BrowserAutomationTool` instead.
 
 ### Other Changes
-
-# Release History
 
 ## 3.0.0 (2026-11-12)
 
@@ -22,6 +23,7 @@
 - The `ProjectConversationsClient` constructor now accepts `ConversationClientOptions` instead of `OpenAIClientOptions`.
 - `ProjectResponsesClient.GetResponseStreamingAsync` now yields strongly typed response items.
 - `ProjectResponsesClient`'s experimental diagnostic changed from `OPENAI001` to `AAIP002`.
+- Applications using this library with `Azure.AI.Projects.Agents` must update affected agent model references, including `VersionRefIndicator` to `VersionReferenceIndicator` and `ToolboxPolicies.RaiConfig` to `ToolboxPolicies.ContentFilterConfiguration`. These changes are in the Agents library and do not alter this package's public API. See the `Azure.AI.Projects.Agents` changelog for the complete list.
 
 - Removed the unrelated Voice Agents preview flag from default OpenAI-compatible requests.
 

@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationSkillValidationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationSkillValidationType?(string value) => value == null ? null : new AgentOptimizationSkillValidationType(value);
+        public static implicit operator AgentOptimizationSkillValidationType?(string value) => value == null ? (AgentOptimizationSkillValidationType?)null : new AgentOptimizationSkillValidationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

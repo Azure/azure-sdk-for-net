@@ -148,10 +148,10 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("attempt_count"u8);
                 writer.WriteNumberValue(AttemptCount);
             }
-            if (options.Format != "W" && Optional.IsDefined(NextAttemptOn))
+            if (options.Format != "W" && Optional.IsDefined(NextAttemptAt))
             {
                 writer.WritePropertyName("next_attempt_at"u8);
-                writer.WriteNumberValue(NextAttemptOn.Value, "U");
+                writer.WriteNumberValue(NextAttemptAt.Value, "U");
             }
             if (options.Format != "W" && Optional.IsDefined(TerminalReason))
             {
@@ -166,12 +166,12 @@ namespace Azure.AI.Projects.Agents
             if (options.Format != "W")
             {
                 writer.WritePropertyName("created_at"u8);
-                writer.WriteNumberValue(CreatedOn, "U");
+                writer.WriteNumberValue(CreatedAt, "U");
             }
             if (options.Format != "W")
             {
                 writer.WritePropertyName("updated_at"u8);
-                writer.WriteNumberValue(UpdatedOn, "U");
+                writer.WriteNumberValue(UpdatedAt, "U");
             }
             writer.WritePropertyName("source"u8);
             writer.WriteObjectValue(Source, options);
@@ -233,11 +233,11 @@ namespace Azure.AI.Projects.Agents
             TelephonyCallJobCancellation cancellation = default;
             TelephonyOutboundRetryPolicy retryPolicy = default;
             int attemptCount = default;
-            DateTimeOffset? nextAttemptOn = default;
+            DateTimeOffset? nextAttemptAt = default;
             TelephonyCallJobTerminalReason? terminalReason = default;
             long revision = default;
-            DateTimeOffset createdOn = default;
-            DateTimeOffset updatedOn = default;
+            DateTimeOffset createdAt = default;
+            DateTimeOffset updatedAt = default;
             TelephonyAddress source = default;
             string campaignName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -328,7 +328,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    nextAttemptOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    nextAttemptAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("terminal_reason"u8))
@@ -347,12 +347,12 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("created_at"u8))
                 {
-                    createdOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    createdAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("updated_at"u8))
                 {
-                    updatedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    updatedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("source"u8))
@@ -382,11 +382,11 @@ namespace Azure.AI.Projects.Agents
                 cancellation,
                 retryPolicy,
                 attemptCount,
-                nextAttemptOn,
+                nextAttemptAt,
                 terminalReason,
                 revision,
-                createdOn,
-                updatedOn,
+                createdAt,
+                updatedAt,
                 source,
                 campaignName,
                 additionalBinaryDataProperties);

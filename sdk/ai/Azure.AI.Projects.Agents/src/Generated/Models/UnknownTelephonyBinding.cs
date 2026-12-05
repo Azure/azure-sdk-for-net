@@ -14,9 +14,9 @@ namespace Azure.AI.Projects.Agents
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
         /// <param name="label"> The optional display label for the binding. </param>
-        /// <param name="incomingCallUrl"> The service-generated incoming address: an HTTPS webhook for webhook-based providers or a SIP/SIPS ingress URI for SIP. </param>
+        /// <param name="incomingCallUri"> The service-generated incoming address: an HTTPS webhook for webhook-based providers or a SIP/SIPS ingress URI for SIP. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownTelephonyBinding(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUrl, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, provider != default ? provider : "unknown", connectionName, label, incomingCallUrl, additionalBinaryDataProperties)
+        internal UnknownTelephonyBinding(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUri, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, provider != default ? provider : "unknown", connectionName, label, incomingCallUri, additionalBinaryDataProperties)
         {
         }
     }

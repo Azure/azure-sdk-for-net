@@ -118,7 +118,7 @@ namespace Azure.AI.Projects.Agents
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string responseId = default;
             VoiceAgentLiveDelegationTarget target = default;
-            DateTimeOffset createdOn = default;
+            DateTimeOffset createdAt = default;
             string commentary = default;
             string thinking = default;
             foreach (var prop in element.EnumerateObject())
@@ -145,7 +145,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("created_at"u8))
                 {
-                    createdOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    createdAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("commentary"u8))
@@ -169,7 +169,7 @@ namespace Azure.AI.Projects.Agents
                 additionalBinaryDataProperties,
                 responseId,
                 target,
-                createdOn,
+                createdAt,
                 commentary,
                 thinking);
         }

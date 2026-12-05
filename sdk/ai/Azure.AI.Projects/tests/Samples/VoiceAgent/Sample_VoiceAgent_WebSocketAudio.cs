@@ -54,14 +54,14 @@ public class Sample_VoiceAgent_WebSocketAudio : SamplesBase
             Model = modelDeploymentName,
             Instructions = "Identify the subject of the spoken question in one English sentence. " +
                 "You cannot access live information; do not invent facts or promise a lookup.",
-            Audio = new VoiceAgentAudioConfig
+            Audio = new VoiceAgentAudioConfiguration
             {
-                Input = new VoiceAgentAudioInputConfig
+                Input = new VoiceAgentAudioInputConfiguration
                 {
                     Format = new RealtimePcmAudioFormat { Rate = audioSampleRate },
                     TurnDetection = null
                 },
-                Output = new VoiceAgentAudioOutputConfig
+                Output = new VoiceAgentAudioOutputConfiguration
                 {
                     Format = new RealtimePcmAudioFormat { Rate = audioSampleRate }
                 }

@@ -55,7 +55,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCampaignScheduleType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCampaignScheduleType?(string value) => value == null ? null : new TelephonyCampaignScheduleType(value);
+        public static implicit operator TelephonyCampaignScheduleType?(string value) => value == null ? (TelephonyCampaignScheduleType?)null : new TelephonyCampaignScheduleType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

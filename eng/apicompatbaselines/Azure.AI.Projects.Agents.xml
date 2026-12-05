@@ -3,330 +3,502 @@
 <Suppressions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.A2APreviewTool</Target>
+    <Target>T:Azure.AI.Projects.Agents.CreateTeamsPhoneExtensibilityTelephonyBindingContent</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.AzureAISearchTool</Target>
+    <Target>T:Azure.AI.Projects.Agents.CreateTelephonyBindingContent</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.AzureAISearchToolIndex</Target>
+    <Target>T:Azure.AI.Projects.Agents.CreateTelephonyCallJobContent</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.AzureAISearchToolOptions</Target>
+    <Target>T:Azure.AI.Projects.Agents.CreateTwilioTelephonyBindingContent</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.AzureFunctionBinding</Target>
+    <Target>T:Azure.AI.Projects.Agents.PstnTelephonyTransferDestination</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.AzureFunctionDefinition</Target>
+    <Target>T:Azure.AI.Projects.Agents.SipTelephonyTransferDestination</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.AzureFunctionDefinitionFunction</Target>
+    <Target>T:Azure.AI.Projects.Agents.TeamsTelephonyTransferDestination</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.AzureFunctionStorageQueue</Target>
+    <Target>T:Azure.AI.Projects.Agents.TelephonyBindingStatus</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.AzureFunctionTool</Target>
+    <Target>T:Azure.AI.Projects.Agents.TelephonyOutboundDestination</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BingCustomSearchConfiguration</Target>
+    <Target>T:Azure.AI.Projects.Agents.TelephonyOutboundDestinationType</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BingCustomSearchPreviewTool</Target>
+    <Target>T:Azure.AI.Projects.Agents.TelephonyOutboundFixedIntervalRetryPolicyResult</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BingCustomSearchToolOptions</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BingGroundingSearchConfiguration</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BingGroundingSearchToolOptions</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BingGroundingTool</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BrowserAutomationPreviewTool</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BrowserAutomationToolConnectionParameters</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.BrowserAutomationToolOptions</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.CaptureStructuredOutputsTool</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.FabricDataAgentToolOptions</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.MemorySearchPreviewTool</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.MemorySearchToolOptions</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.MicrosoftFabricPreviewTool</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenAPIAnonymousAuthenticationDetails</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenApiAuthenticationDetails</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenApiFunctionDefinition</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenAPIFunctionEntry</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenAPIManagedAuthenticationDetails</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenAPIManagedSecurityScheme</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenApiProjectConnectionAuthenticationDetails</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenApiProjectConnectionSecurityScheme</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.OpenAPITool</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.ProjectsAgentTool</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.ProjectWebSearchConfiguration</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.ResponseToolExtensions</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.SharePointGroundingToolOptions</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.SharepointPreviewTool</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.StructuredOutputDefinition</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0001</DiagnosticId>
-    <Target>T:Azure.AI.Projects.Agents.ToolProjectConnection</Target>
+    <Target>T:Azure.AI.Projects.Agents.TelephonyTransferDestination</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.HostedAgentDefinition.get_Tools</Target>
+    <Target>M:Azure.AI.Projects.Agents.AgentsSkill.get_CreatedOn</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.A2APreviewTool(System.Uri,System.String,System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.CreateTelephonyBinding(System.String,Azure.AI.Projects.Agents.CreateTelephonyBindingContent,System.Threading.CancellationToken)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AzureAISearchTool(Azure.AI.Projects.Agents.AzureAISearchToolOptions)</Target>
+    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.CreateTelephonyBindingAsync(System.String,Azure.AI.Projects.Agents.CreateTelephonyBindingContent,System.Threading.CancellationToken)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AzureAISearchToolIndex(System.String,System.String,System.Nullable{Azure.AI.Projects.Agents.AzureAISearchQueryType},System.Nullable{System.Int32},System.String,System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.CreateTelephonyCallJob(System.String,System.String,Azure.AI.Projects.Agents.CreateTelephonyCallJobContent,System.Threading.CancellationToken)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AzureAISearchToolOptions(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.AzureAISearchToolIndex})</Target>
+    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.CreateTelephonyCallJobAsync(System.String,System.String,Azure.AI.Projects.Agents.CreateTelephonyCallJobContent,System.Threading.CancellationToken)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AzureFunctionBinding(Azure.AI.Projects.Agents.AzureFunctionStorageQueue)</Target>
+    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.GetTelephonyBindings(System.String,System.Nullable{Azure.AI.Projects.Agents.TelephonyProvider},System.Nullable{Azure.AI.Projects.Agents.TelephonyBindingStatus},System.Nullable{System.Int32},System.Nullable{Azure.AI.Projects.Agents.AgentListOrder},System.String,System.String,System.Threading.CancellationToken)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AzureFunctionDefinition(Azure.AI.Projects.Agents.AzureFunctionDefinitionFunction,Azure.AI.Projects.Agents.AzureFunctionBinding,Azure.AI.Projects.Agents.AzureFunctionBinding)</Target>
+    <Target>M:Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony.GetTelephonyBindingsAsync(System.String,System.Nullable{Azure.AI.Projects.Agents.TelephonyProvider},System.Nullable{Azure.AI.Projects.Agents.TelephonyBindingStatus},System.Nullable{System.Int32},System.Nullable{Azure.AI.Projects.Agents.AgentListOrder},System.String,System.String,System.Threading.CancellationToken)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AzureFunctionDefinitionFunction(System.String,System.String,System.BinaryData)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.CreateTeamsPhoneExtensibilityTelephonyBindingContent(System.String,System.String,System.String,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AzureFunctionStorageQueue(System.String,System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.CreateTelephonyBindingContent(System.String,System.String,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AzureFunctionTool(Azure.AI.Projects.Agents.AzureFunctionDefinition)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.CreateTelephonyCallJobContent(Azure.AI.Projects.Agents.TelephonyOutboundDestination,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},Azure.AI.Projects.Agents.TelephonyCallJobSchedule,Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BingCustomSearchConfiguration(System.String,System.String,System.String,System.String,System.Nullable{System.Int64},System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.CreateTwilioTelephonyBindingContent(System.String,System.String,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BingCustomSearchPreviewTool(Azure.AI.Projects.Agents.BingCustomSearchToolOptions)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.McpToolboxTool(System.String,System.String,System.Collections.Generic.IDictionary{System.String,Azure.AI.Extensions.OpenAI.ToolConfig},System.String,System.Uri,System.Nullable{OpenAI.Responses.McpToolConnectorId},System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},OpenAI.Responses.McpToolFilter,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.CallableToolAllowedCaller},System.BinaryData,System.Nullable{System.Boolean},System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BingCustomSearchToolOptions(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.BingCustomSearchConfiguration})</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.PstnTelephonyTransferDestination(System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BingGroundingSearchConfiguration(System.String,System.String,System.String,System.Nullable{System.Int64},System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.SipTelephonyTransferDestination(System.Uri)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BingGroundingSearchToolOptions(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.BingGroundingSearchConfiguration})</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TeamsPhoneExtensibilityTelephonyBinding(System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyBindingStatus,System.Uri,System.String,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BingGroundingTool(Azure.AI.Projects.Agents.BingGroundingSearchToolOptions)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TeamsPhoneExtensibilityTelephonyBindingListItem(System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyBindingStatus,System.Uri,System.String,System.String,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BrowserAutomationPreviewTool(Azure.AI.Projects.Agents.BrowserAutomationToolOptions)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TeamsTelephonyTransferDestination(System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BrowserAutomationToolConnectionParameters(System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyBinding(System.String,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyBindingStatus,System.Uri)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.BrowserAutomationToolOptions(Azure.AI.Projects.Agents.BrowserAutomationToolConnectionParameters)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyBindingListItem(System.String,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyBindingStatus,System.Uri,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.CaptureStructuredOutputsTool(Azure.AI.Projects.Agents.StructuredOutputDefinition)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallJob(Azure.AI.Projects.Agents.TelephonyOutboundDestination,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},Azure.AI.Projects.Agents.TelephonyCallJobSchedule,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallJobStatus,Azure.AI.Projects.Agents.TelephonyCallJobCancellation,Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy,System.Int32,System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallJobTerminalReason},System.Int64,System.DateTimeOffset,System.DateTimeOffset)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.FabricDataAgentToolOptions(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.ToolProjectConnection})</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyOutboundDestination(Azure.AI.Projects.Agents.TelephonyOutboundDestinationType,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.HostedAgentDefinition(Azure.AI.Projects.Agents.ContentFilterConfiguration,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.ProjectsAgentTool},System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.ProtocolVersionRecord},System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyOutboundFixedIntervalRetryPolicyResult(System.Nullable{System.Int32},System.TimeSpan)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.MemorySearchPreviewTool(System.String,System.String,Azure.AI.Projects.Agents.MemorySearchToolOptions,System.Nullable{System.Int32})</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyTransferDestination(System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.MemorySearchToolOptions(System.Nullable{System.Int32})</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyTransferTarget(System.String,System.String,Azure.AI.Projects.Agents.TelephonyTransferDestination)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.MicrosoftFabricPreviewTool(Azure.AI.Projects.Agents.FabricDataAgentToolOptions)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TwilioTelephonyBinding(System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyBindingStatus,System.Uri,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenAPIAnonymousAuthenticationDetails</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TwilioTelephonyBindingListItem(System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyBindingStatus,System.Uri,System.String,System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenApiAuthenticationDetails(System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.VoiceAgentDefinition(Azure.AI.Projects.Agents.ContentFilterConfiguration,System.Nullable{Azure.AI.Projects.Agents.VoiceModelType},System.String,Azure.AI.Projects.Agents.VoiceConversationEngine,System.String,Azure.AI.Projects.Agents.VoiceAgentGreetingConfiguration,Azure.AI.Projects.Agents.VoiceAgentAudioConfiguration,Azure.AI.Projects.Agents.VoiceAgentSoundscapeConfiguration,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.VoiceOutputModality},System.BinaryData,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.VoiceAgentSessionIncludeOption},Azure.AI.Projects.Agents.VoiceAgentInterimResponseConfiguration,Azure.AI.Projects.Agents.VoiceAgentAvatarConfiguration,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.VoiceAgentTool},Azure.AI.Projects.Agents.ToolChoiceOption,System.Nullable{System.Boolean},System.Collections.Generic.IDictionary{System.String,Azure.AI.Projects.Agents.StructuredInputDefinition},Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration,Azure.AI.Projects.Agents.VoiceAgentPostCallConfiguration,System.Nullable{System.Boolean})</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenApiFunctionDefinition(System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},Azure.AI.Projects.Agents.OpenApiAuthenticationDetails,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.OpenAPIFunctionEntry})</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.VoiceAgentEndConversationSystemTool(System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenAPIFunctionEntry(System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData})</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.VoiceAgentSubagentConfiguration(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.VoiceAgentSubagent})</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenAPIManagedAuthenticationDetails(Azure.AI.Projects.Agents.OpenAPIManagedSecurityScheme)</Target>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.VoiceAgentSystemTool(System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenAPIManagedSecurityScheme(System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.SkillVersion.get_CreatedOn</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenApiProjectConnectionAuthenticationDetails(Azure.AI.Projects.Agents.OpenApiProjectConnectionSecurityScheme)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyBinding.get_Status</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenApiProjectConnectionSecurityScheme(System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyBindingListItem.get_Status</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.OpenAPITool(Azure.AI.Projects.Agents.OpenApiFunctionDefinition)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJob.get_CreatedOn</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.ProjectsAgentTool(System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJob.get_Destination</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.ProjectWebSearchConfiguration(System.String,System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJob.get_NextAttemptOn</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.SharePointGroundingToolOptions(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.ToolProjectConnection})</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJob.get_Object</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.SharepointPreviewTool(Azure.AI.Projects.Agents.SharePointGroundingToolOptions)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJob.get_Source</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.StructuredOutputDefinition(System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},System.Nullable{System.Boolean})</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJob.get_UpdatedOn</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.ToolProjectConnection(System.String)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJobCancellation.get_RequestedOn</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.WebSearchToolExtensions.&lt;G&gt;$133B1A79670A0C05D9616EBAA22781D3.get_CustomSearchConfiguration</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJobSchedule.get_ExpiresOn</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.WebSearchToolExtensions.get_CustomSearchConfiguration(OpenAI.Responses.WebSearchTool)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallJobSchedule.set_ExpiresOn(System.Nullable{System.DateTimeOffset})</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.Agents.WebSearchToolExtensions.set_CustomSearchConfiguration(OpenAI.Responses.WebSearchTool,Azure.AI.Projects.Agents.ProjectWebSearchConfiguration)</Target>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallLifecycleEvent.get_ObservedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallLifecycleEvent.get_OccurredOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallRecord.get_AgentSessionReadyOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallRecord.get_AnsweredOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallRecord.get_EndedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallRecord.get_MediaConnectedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallRecord.get_StartedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallSummary.get_AgentSessionReadyOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallSummary.get_AnsweredOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallSummary.get_EndedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallSummary.get_MediaConnectedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallSummary.get_StartedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_AdmittedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_AgentSessionReadyOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_AnsweredOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_AnswerRequestedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_EndedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_FirstAgentAudioOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_FirstCallerAudioOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_MediaConnectedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_ReceivedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyCallTiming.get_ValidatedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyTransferTarget.#ctor(System.String,Azure.AI.Projects.Agents.TelephonyTransferDestination)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.TelephonyTransferTarget.get_Destination</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentAudioOutputConfiguration.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentAudioOutputConfiguration.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.#ctor(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.VoiceAgentSubagent})</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.get_Subagents</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceConversation.get_CompletedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceConversation.get_CreatedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceRecordingChannelLayout.get_Left</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceRecordingChannelLayout.get_Right</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceResult.get_CompletedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceResult.get_CreatedOn</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0009</DiagnosticId>
+    <Target>T:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0012</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentAudioOutputConfiguration.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0012</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.VoiceAgentAudioOutputConfiguration.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0014</DiagnosticId>
+    <Target>T:Azure.AI.Projects.Agents.BrowserAutomationPreviewToolboxTool:[T:System.ObsoleteAttribute]</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0014</DiagnosticId>
+    <Target>T:Azure.AI.Projects.Agents.WorkflowAgentDefinition:[T:System.ObsoleteAttribute]</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.AgentsSkill(System.String,System.String,System.String,System.DateTimeOffset,System.String,System.String)$3</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.SkillVersion(System.String,System.String,System.String,System.String,System.String,System.DateTimeOffset)$5</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallJobCancellation(System.String,System.String,System.DateTimeOffset,System.Int64)$2</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallJobSchedule(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})$1</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallLifecycleEvent(System.Int64,Azure.AI.Projects.Agents.TelephonyCallLifecycleEventName,Azure.AI.Projects.Agents.TelephonyCallLifecycleEventSource,Azure.AI.Projects.Agents.TelephonyCallLifecycleEventOutcome,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},Azure.AI.Projects.Agents.TelephonyCallTimestampSource,System.Nullable{Azure.AI.Projects.Agents.TelephonyCallLifecycleEventReason},System.String,System.Nullable{System.Int64},System.Nullable{System.Int32},System.Nullable{System.Int32})$4</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallLifecycleEvent(System.Int64,Azure.AI.Projects.Agents.TelephonyCallLifecycleEventName,Azure.AI.Projects.Agents.TelephonyCallLifecycleEventSource,Azure.AI.Projects.Agents.TelephonyCallLifecycleEventOutcome,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},Azure.AI.Projects.Agents.TelephonyCallTimestampSource,System.Nullable{Azure.AI.Projects.Agents.TelephonyCallLifecycleEventReason},System.String,System.Nullable{System.Int64},System.Nullable{System.Int32},System.Nullable{System.Int32})$5</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallRecord(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,Azure.AI.Projects.Agents.TelephonyCallTiming,Azure.AI.Projects.Agents.TelephonyCallTrace,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.TelephonyCallLifecycleEvent},System.Boolean)$10</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallRecord(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,Azure.AI.Projects.Agents.TelephonyCallTiming,Azure.AI.Projects.Agents.TelephonyCallTrace,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.TelephonyCallLifecycleEvent},System.Boolean)$11</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallRecord(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,Azure.AI.Projects.Agents.TelephonyCallTiming,Azure.AI.Projects.Agents.TelephonyCallTrace,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.TelephonyCallLifecycleEvent},System.Boolean)$7</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallRecord(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,Azure.AI.Projects.Agents.TelephonyCallTiming,Azure.AI.Projects.Agents.TelephonyCallTrace,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.TelephonyCallLifecycleEvent},System.Boolean)$8</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallRecord(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,Azure.AI.Projects.Agents.TelephonyCallTiming,Azure.AI.Projects.Agents.TelephonyCallTrace,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.TelephonyCallLifecycleEvent},System.Boolean)$9</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallSummary(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)$10</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallSummary(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)$11</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallSummary(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)$7</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallSummary(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)$8</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallSummary(System.String,Azure.AI.Projects.Agents.TelephonyProvider,System.String,System.String,System.String,Azure.AI.Projects.Agents.TelephonyCallStatus,Azure.AI.Projects.Agents.TelephonyCallPhase,System.DateTimeOffset,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.TimeSpan},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallEndReason},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)$9</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$0</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$1</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$2</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$3</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$4</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$5</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$6</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$7</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$8</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.TelephonyCallTiming(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.AI.Projects.Agents.TelephonyCallDurationBasis},Azure.AI.Projects.Agents.TelephonyCallTimestampSource)$9</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.VoiceResult(System.String,System.Nullable{Azure.AI.Projects.Agents.VoiceResponseObject},System.Nullable{OpenAI.Realtime.RealtimeResponseStatus},OpenAI.Realtime.RealtimeResponseStatusDetails,System.Collections.Generic.IEnumerable{OpenAI.Realtime.RealtimeItem},System.Collections.Generic.IDictionary{System.String,System.BinaryData},OpenAI.Realtime.RealtimeResponseUsage,System.String,System.Collections.Generic.IEnumerable{OpenAI.Realtime.RealtimeOutputModality},System.BinaryData,Azure.AI.Projects.Agents.VoiceResponseAudio,System.Nullable{System.Single},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})$12</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Agents.ProjectsAgentsModelFactory.VoiceResult(System.String,System.Nullable{Azure.AI.Projects.Agents.VoiceResponseObject},System.Nullable{OpenAI.Realtime.RealtimeResponseStatus},OpenAI.Realtime.RealtimeResponseStatusDetails,System.Collections.Generic.IEnumerable{OpenAI.Realtime.RealtimeItem},System.Collections.Generic.IDictionary{System.String,System.BinaryData},OpenAI.Realtime.RealtimeResponseUsage,System.String,System.Collections.Generic.IEnumerable{OpenAI.Realtime.RealtimeOutputModality},System.BinaryData,Azure.AI.Projects.Agents.VoiceResponseAudio,System.Nullable{System.Single},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})$13</Target>
   </Suppression>
 </Suppressions>

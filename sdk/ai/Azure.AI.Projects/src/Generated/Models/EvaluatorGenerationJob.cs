@@ -45,13 +45,13 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="scoring"> Rubric scoring selected for this generation attempt, including an inherited saved mode. Omitted for legacy generation. </param>
         /// <param name="passThreshold"> Normalized pass threshold supplied or inherited for this generation attempt. Omitted when no threshold was supplied or saved. Boolean scoring always uses an effective threshold of 1. </param>
         /// <param name="dimensions"> Caller-approved dimensions fixed for this generation attempt, not the complete generated result. Omission retains normal regeneration ownership handling; an empty list explicitly clears the fixed set. </param>
-        /// <param name="createdOn"> The timestamp when the job was created, represented in Unix time (seconds since January 1, 1970). </param>
-        /// <param name="finishedOn"> The timestamp when the job finished, represented in Unix time (seconds since January 1, 1970). </param>
+        /// <param name="createdAt"> The timestamp when the job was created, represented in Unix time (seconds since January 1, 1970). </param>
+        /// <param name="finishedAt"> The timestamp when the job finished, represented in Unix time (seconds since January 1, 1970). </param>
         /// <param name="usage"> Token consumption summary. Populated when the job reaches a terminal state. </param>
         /// <param name="inputQualityWarnings"> Non-fatal input-quality advisories produced by the generation pipeline. Read-only; service-generated; populated only on terminal jobs when advisories fired. Omitted when generation was clean. Cleared when a subsequent `PATCH` to the paired `EvaluatorVersion.definition` invalidates the advisories. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         [Experimental("AAIP001")]
-        internal EvaluatorGenerationJob(string id, EvaluatorVersion result, ProjectsJobStatus status, FoundryOpenAIError error, IList<EvaluatorGenerationJobSource> sources, EvaluatorGenerationCategory? category, string model, string evaluatorName, string evaluatorDisplayName, string evaluatorDescription, RubricScoring scoring, float? passThreshold, IReadOnlyList<EvaluationsDimension> dimensions, DateTimeOffset createdOn, DateTimeOffset? finishedOn, EvaluatorGenerationTokenUsage usage, IReadOnlyList<RubricGenerationInputQualityWarning> inputQualityWarnings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EvaluatorGenerationJob(string id, EvaluatorVersion result, ProjectsJobStatus status, FoundryOpenAIError error, IList<EvaluatorGenerationJobSource> sources, EvaluatorGenerationCategory? category, string model, string evaluatorName, string evaluatorDisplayName, string evaluatorDescription, RubricScoring scoring, float? passThreshold, IReadOnlyList<EvaluationsDimension> dimensions, DateTimeOffset createdAt, DateTimeOffset? finishedAt, EvaluatorGenerationTokenUsage usage, IReadOnlyList<RubricGenerationInputQualityWarning> inputQualityWarnings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Result = result;
@@ -66,8 +66,8 @@ namespace Azure.AI.Projects.Evaluation
             Scoring = scoring;
             PassThreshold = passThreshold;
             Dimensions = dimensions;
-            CreatedOn = createdOn;
-            FinishedOn = finishedOn;
+            CreatedAt = createdAt;
+            FinishedAt = finishedAt;
             Usage = usage;
             InputQualityWarnings = inputQualityWarnings;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -112,10 +112,10 @@ namespace Azure.AI.Projects.Evaluation
         public IReadOnlyList<EvaluationsDimension> Dimensions { get; }
 
         /// <summary> The timestamp when the job was created, represented in Unix time (seconds since January 1, 1970). </summary>
-        public DateTimeOffset CreatedOn { get; }
+        public DateTimeOffset CreatedAt { get; }
 
         /// <summary> The timestamp when the job finished, represented in Unix time (seconds since January 1, 1970). </summary>
-        public DateTimeOffset? FinishedOn { get; }
+        public DateTimeOffset? FinishedAt { get; }
 
         /// <summary> Token consumption summary. Populated when the job reaches a terminal state. </summary>
         public EvaluatorGenerationTokenUsage Usage { get; }

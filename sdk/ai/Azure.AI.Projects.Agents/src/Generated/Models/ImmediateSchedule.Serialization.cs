@@ -99,7 +99,7 @@ namespace Azure.AI.Projects.Agents
                 return null;
             }
             TelephonyCampaignScheduleType @type = default;
-            DateTimeOffset? expiresOn = default;
+            DateTimeOffset? expiresAt = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -114,7 +114,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    expiresOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    expiresAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (options.Format != "W")
@@ -122,7 +122,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ImmediateSchedule(@type, expiresOn, additionalBinaryDataProperties);
+            return new ImmediateSchedule(@type, expiresAt, additionalBinaryDataProperties);
         }
     }
 }

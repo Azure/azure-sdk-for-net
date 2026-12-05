@@ -50,7 +50,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="EndpointEvaluatorSchemaVersion"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EndpointEvaluatorSchemaVersion?(string value) => value == null ? null : new EndpointEvaluatorSchemaVersion(value);
+        public static implicit operator EndpointEvaluatorSchemaVersion?(string value) => value == null ? (EndpointEvaluatorSchemaVersion?)null : new EndpointEvaluatorSchemaVersion(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -21,14 +21,14 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="EvaluatorDiagnostic"/>. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="type"> The diagnostic change shape. </param>
-        private protected EvaluatorDiagnostic(string id, string evaluatorVersion, DateTimeOffset occurredOn, EvaluatorDiagnosticChangeType changeType, EvaluatorDiagnosticType @type)
+        private protected EvaluatorDiagnostic(string id, string evaluatorVersion, DateTimeOffset occurredAt, EvaluatorDiagnosticChangeType changeType, EvaluatorDiagnosticType @type)
         {
             Id = id;
             EvaluatorVersion = evaluatorVersion;
-            OccurredOn = occurredOn;
+            OccurredAt = occurredAt;
             ChangeType = changeType;
             Type = @type;
         }
@@ -36,16 +36,16 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="EvaluatorDiagnostic"/>. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="type"> The diagnostic change shape. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EvaluatorDiagnostic(string id, string evaluatorVersion, DateTimeOffset occurredOn, EvaluatorDiagnosticChangeType changeType, string explanation, EvaluatorDiagnosticType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EvaluatorDiagnostic(string id, string evaluatorVersion, DateTimeOffset occurredAt, EvaluatorDiagnosticChangeType changeType, string explanation, EvaluatorDiagnosticType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             EvaluatorVersion = evaluatorVersion;
-            OccurredOn = occurredOn;
+            OccurredAt = occurredAt;
             ChangeType = changeType;
             Explanation = explanation;
             Type = @type;
@@ -59,7 +59,7 @@ namespace Azure.AI.Projects
         public string EvaluatorVersion { get; }
 
         /// <summary> The server-recorded time when the change occurred, expressed as Unix seconds. </summary>
-        public DateTimeOffset OccurredOn { get; }
+        public DateTimeOffset OccurredAt { get; }
 
         /// <summary> A stable machine-readable classification describing why the change occurred. </summary>
         public EvaluatorDiagnosticChangeType ChangeType { get; }

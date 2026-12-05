@@ -21,7 +21,7 @@ public static class Sample_VoiceAgent_DownloadGeneratedAudio
         VoiceGeneratedAudioItem metadata = await conversations.GetAgentConversationGeneratedAudioItemAsync(
             agentName, conversationId, itemId, cancellationToken);
         if (metadata.ConversationId != conversationId || metadata.ItemId != itemId ||
-            metadata.DurationMs is null || metadata.DurationMs <= TimeSpan.Zero)
+            metadata.Duration is null || metadata.Duration <= TimeSpan.Zero)
         {
             throw new InvalidOperationException("No generated audio artifact was returned for this item.");
         }
@@ -35,7 +35,7 @@ public static class Sample_VoiceAgent_DownloadGeneratedAudio
         byte[] bytes = audio.ToArray();
         using FileStream file = new(outputPath, FileMode.CreateNew, FileAccess.Write);
         await file.WriteAsync(bytes, 0, bytes.Length, cancellationToken);
-        Console.WriteLine($"Saved generated audio: {bytes.Length} WAV bytes; duration {metadata.DurationMs}.");
+        Console.WriteLine($"Saved generated audio: {bytes.Length} WAV bytes; duration {metadata.Duration}.");
     }
     #endregion
 }

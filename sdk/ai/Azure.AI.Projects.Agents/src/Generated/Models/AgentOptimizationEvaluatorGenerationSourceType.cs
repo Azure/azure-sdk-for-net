@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationEvaluatorGenerationSourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationEvaluatorGenerationSourceType?(string value) => value == null ? null : new AgentOptimizationEvaluatorGenerationSourceType(value);
+        public static implicit operator AgentOptimizationEvaluatorGenerationSourceType?(string value) => value == null ? (AgentOptimizationEvaluatorGenerationSourceType?)null : new AgentOptimizationEvaluatorGenerationSourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

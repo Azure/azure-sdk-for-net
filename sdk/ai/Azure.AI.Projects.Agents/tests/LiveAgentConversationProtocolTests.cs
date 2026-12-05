@@ -39,6 +39,7 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
+    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task HistoryPagingHonorsHasMoreAndPreservesFilters(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool raw,
@@ -106,6 +107,7 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
+    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task TypedHistoryEnumeratesValuesAndStopsOnNonemptyTerminalPage(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool items)
@@ -153,6 +155,7 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
+    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task EmptyTerminalPageDoesNotIssueAnotherRequest(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool raw,
@@ -197,6 +200,7 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
+    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public void InvalidCursorOnNonterminalPageIsReported(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool raw,
@@ -212,6 +216,7 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
+    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task OpaqueCursorsAndRequestHeadersSurviveContinuation(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool raw,

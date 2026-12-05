@@ -6,7 +6,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.AI.Projects.Evaluation;
+using Azure.AI.Projects.Agents;
 
 namespace Azure.AI.Projects
 {
@@ -147,7 +147,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    samplingParams = ModelSamplingParams.DeserializeModelSamplingParams(prop.Value, options);
+                    samplingParams = ModelReaderWriter.Read<ModelSamplingParams>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("voice_model"u8))

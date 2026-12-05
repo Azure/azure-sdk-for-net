@@ -141,12 +141,12 @@ namespace Azure.AI.Projects.Agents
             if (options.Format != "W")
             {
                 writer.WritePropertyName("created_at"u8);
-                writer.WriteNumberValue(CreatedOn, "U");
+                writer.WriteNumberValue(CreatedAt, "U");
             }
             if (options.Format != "W")
             {
                 writer.WritePropertyName("updated_at"u8);
-                writer.WriteNumberValue(UpdatedOn, "U");
+                writer.WriteNumberValue(UpdatedAt, "U");
             }
             if (options.Format != "W")
             {
@@ -158,10 +158,10 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("operation_id"u8);
                 writer.WriteStringValue(OperationId);
             }
-            if (options.Format != "W" && Optional.IsDefined(FinishedOn))
+            if (options.Format != "W" && Optional.IsDefined(FinishedAt))
             {
                 writer.WritePropertyName("finished_at"u8);
-                writer.WriteNumberValue(FinishedOn.Value, "U");
+                writer.WriteNumberValue(FinishedAt.Value, "U");
             }
             if (options.Format != "W" && Optional.IsDefined(LockedAgentVersion))
             {
@@ -224,11 +224,11 @@ namespace Azure.AI.Projects.Agents
             TelephonyCampaignStatus status = default;
             FoundryOpenAIError error = default;
             string name = default;
-            DateTimeOffset createdOn = default;
-            DateTimeOffset updatedOn = default;
+            DateTimeOffset createdAt = default;
+            DateTimeOffset updatedAt = default;
             string etag = default;
             string operationId = default;
-            DateTimeOffset? finishedOn = default;
+            DateTimeOffset? finishedAt = default;
             string lockedAgentVersion = default;
             TelephonyCampaignProgress progress = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -306,12 +306,12 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("created_at"u8))
                 {
-                    createdOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    createdAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("updated_at"u8))
                 {
-                    updatedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    updatedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("etag"u8))
@@ -330,7 +330,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    finishedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    finishedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("locked_agent_version"u8))
@@ -358,11 +358,11 @@ namespace Azure.AI.Projects.Agents
                 status,
                 error,
                 name,
-                createdOn,
-                updatedOn,
+                createdAt,
+                updatedAt,
                 etag,
                 operationId,
-                finishedOn,
+                finishedAt,
                 lockedAgentVersion,
                 progress,
                 additionalBinaryDataProperties);

@@ -32,16 +32,16 @@ namespace Azure.AI.Projects.Agents
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
         /// <param name="label"> The optional display label for the binding. </param>
-        /// <param name="incomingCallUrl"> The service-generated incoming address: an HTTPS webhook for webhook-based providers or a SIP/SIPS ingress URI for SIP. </param>
+        /// <param name="incomingCallUri"> The service-generated incoming address: an HTTPS webhook for webhook-based providers or a SIP/SIPS ingress URI for SIP. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
-        internal TelephonyBinding(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUrl, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyBinding(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Provider = provider;
             ConnectionName = connectionName;
             Label = label;
-            IncomingCallUrl = incomingCallUrl;
+            IncomingCallUri = incomingCallUri;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
@@ -59,6 +59,6 @@ namespace Azure.AI.Projects.Agents
         public string Label { get; set; }
 
         /// <summary> The service-generated incoming address: an HTTPS webhook for webhook-based providers or a SIP/SIPS ingress URI for SIP. </summary>
-        public Uri IncomingCallUrl { get; }
+        public Uri IncomingCallUri { get; }
     }
 }

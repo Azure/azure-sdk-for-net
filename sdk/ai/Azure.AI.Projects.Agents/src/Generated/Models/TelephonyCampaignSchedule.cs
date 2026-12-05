@@ -27,12 +27,12 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of <see cref="TelephonyCampaignSchedule"/>. </summary>
         /// <param name="type"> How each recipient's earliest dispatch time is determined. </param>
-        /// <param name="expiresOn"> Exclusive deadline for new attempts, including retries; active calls may finish. Must be later than every scheduled_at. </param>
+        /// <param name="expiresAt"> Exclusive deadline for new attempts, including retries; active calls may finish. Must be later than every scheduled_at. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCampaignSchedule(TelephonyCampaignScheduleType @type, DateTimeOffset? expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCampaignSchedule(TelephonyCampaignScheduleType @type, DateTimeOffset? expiresAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
-            ExpiresOn = expiresOn;
+            ExpiresAt = expiresAt;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -40,6 +40,6 @@ namespace Azure.AI.Projects.Agents
         internal TelephonyCampaignScheduleType Type { get; set; }
 
         /// <summary> Exclusive deadline for new attempts, including retries; active calls may finish. Must be later than every scheduled_at. </summary>
-        public DateTimeOffset? ExpiresOn { get; set; }
+        public DateTimeOffset? ExpiresAt { get; set; }
     }
 }

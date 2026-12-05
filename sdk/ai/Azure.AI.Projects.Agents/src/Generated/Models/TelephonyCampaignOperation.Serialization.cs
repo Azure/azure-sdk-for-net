@@ -102,12 +102,12 @@ namespace Azure.AI.Projects.Agents
             if (options.Format != "W")
             {
                 writer.WritePropertyName("created_at"u8);
-                writer.WriteNumberValue(CreatedOn, "U");
+                writer.WriteNumberValue(CreatedAt, "U");
             }
-            if (options.Format != "W" && Optional.IsDefined(FinishedOn))
+            if (options.Format != "W" && Optional.IsDefined(FinishedAt))
             {
                 writer.WritePropertyName("finished_at"u8);
-                writer.WriteNumberValue(FinishedOn.Value, "U");
+                writer.WriteNumberValue(FinishedAt.Value, "U");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -155,8 +155,8 @@ namespace Azure.AI.Projects.Agents
             AgentsJobStatus status = default;
             FoundryOpenAIError error = default;
             TelephonyCampaignOperationKind kind = default;
-            DateTimeOffset createdOn = default;
-            DateTimeOffset? finishedOn = default;
+            DateTimeOffset createdAt = default;
+            DateTimeOffset? finishedAt = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -186,7 +186,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("created_at"u8))
                 {
-                    createdOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    createdAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("finished_at"u8))
@@ -195,7 +195,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    finishedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    finishedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (options.Format != "W")
@@ -208,8 +208,8 @@ namespace Azure.AI.Projects.Agents
                 status,
                 error,
                 kind,
-                createdOn,
-                finishedOn,
+                createdAt,
+                finishedAt,
                 additionalBinaryDataProperties);
         }
     }

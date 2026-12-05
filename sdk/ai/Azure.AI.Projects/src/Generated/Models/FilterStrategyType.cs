@@ -48,7 +48,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="FilterStrategyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FilterStrategyType?(string value) => value == null ? null : new FilterStrategyType(value);
+        public static implicit operator FilterStrategyType?(string value) => value == null ? (FilterStrategyType?)null : new FilterStrategyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

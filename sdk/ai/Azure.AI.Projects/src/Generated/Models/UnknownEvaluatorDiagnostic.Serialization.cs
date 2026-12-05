@@ -104,7 +104,7 @@ namespace Azure.AI.Projects
             }
             string id = default;
             string evaluatorVersion = default;
-            DateTimeOffset occurredOn = default;
+            DateTimeOffset occurredAt = default;
             EvaluatorDiagnosticChangeType changeType = default;
             string explanation = default;
             EvaluatorDiagnosticType @type = default;
@@ -123,7 +123,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("occurred_at"u8))
                 {
-                    occurredOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    occurredAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("change_type"u8))
@@ -149,7 +149,7 @@ namespace Azure.AI.Projects
             return new UnknownEvaluatorDiagnostic(
                 id,
                 evaluatorVersion,
-                occurredOn,
+                occurredAt,
                 changeType,
                 explanation,
                 @type,

@@ -76,7 +76,7 @@ namespace Azure.AI.Projects.Agents
                 throw new FormatException($"The model {nameof(AgentOptimizationSkillExecutionSummary)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("updated_at"u8);
-            writer.WriteNumberValue(UpdatedOn, "U");
+            writer.WriteNumberValue(UpdatedAt, "U");
             writer.WritePropertyName("steps"u8);
             writer.WriteStartArray();
             foreach (AgentOptimizationSkillExecutionStep item in Steps)
@@ -126,14 +126,14 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            DateTimeOffset updatedOn = default;
+            DateTimeOffset updatedAt = default;
             IList<AgentOptimizationSkillExecutionStep> steps = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("updated_at"u8))
                 {
-                    updatedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    updatedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("steps"u8))
@@ -151,7 +151,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentOptimizationSkillExecutionSummary(updatedOn, steps ?? new ChangeTrackingList<AgentOptimizationSkillExecutionStep>(), additionalBinaryDataProperties);
+            return new AgentOptimizationSkillExecutionSummary(updatedAt, steps ?? new ChangeTrackingList<AgentOptimizationSkillExecutionStep>(), additionalBinaryDataProperties);
         }
     }
 }

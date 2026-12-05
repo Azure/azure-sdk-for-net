@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationTraceConnectionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationTraceConnectionType?(string value) => value == null ? null : new AgentOptimizationTraceConnectionType(value);
+        public static implicit operator AgentOptimizationTraceConnectionType?(string value) => value == null ? (AgentOptimizationTraceConnectionType?)null : new AgentOptimizationTraceConnectionType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

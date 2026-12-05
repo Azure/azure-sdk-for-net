@@ -44,7 +44,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="ModelIdsLive"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ModelIdsLive?(string value) => value == null ? null : new ModelIdsLive(value);
+        public static implicit operator ModelIdsLive?(string value) => value == null ? (ModelIdsLive?)null : new ModelIdsLive(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

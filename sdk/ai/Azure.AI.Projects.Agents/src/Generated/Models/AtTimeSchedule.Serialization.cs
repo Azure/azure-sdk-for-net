@@ -77,7 +77,7 @@ namespace Azure.AI.Projects.Agents
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("scheduled_at"u8);
-            writer.WriteNumberValue(ScheduledOn, "U");
+            writer.WriteNumberValue(ScheduledAt, "U");
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -106,9 +106,9 @@ namespace Azure.AI.Projects.Agents
                 return null;
             }
             TelephonyCampaignScheduleType @type = default;
-            DateTimeOffset? expiresOn = default;
+            DateTimeOffset? expiresAt = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DateTimeOffset scheduledOn = default;
+            DateTimeOffset scheduledAt = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -122,12 +122,12 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    expiresOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    expiresAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("scheduled_at"u8))
                 {
-                    scheduledOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    scheduledAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (options.Format != "W")
@@ -135,7 +135,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AtTimeSchedule(@type, expiresOn, additionalBinaryDataProperties, scheduledOn);
+            return new AtTimeSchedule(@type, expiresAt, additionalBinaryDataProperties, scheduledAt);
         }
     }
 }

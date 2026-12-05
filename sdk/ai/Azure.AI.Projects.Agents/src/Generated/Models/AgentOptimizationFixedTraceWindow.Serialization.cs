@@ -77,9 +77,9 @@ namespace Azure.AI.Projects.Agents
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("start_time"u8);
-            writer.WriteNumberValue(StartsOn, "U");
+            writer.WriteNumberValue(StartsAt, "U");
             writer.WritePropertyName("end_time"u8);
-            writer.WriteNumberValue(EndsOn, "U");
+            writer.WriteNumberValue(EndsAt, "U");
             if (Optional.IsDefined(MaxTraces))
             {
                 writer.WritePropertyName("max_traces"u8);
@@ -114,8 +114,8 @@ namespace Azure.AI.Projects.Agents
             }
             AgentOptimizationTraceWindowType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DateTimeOffset startsOn = default;
-            DateTimeOffset endsOn = default;
+            DateTimeOffset startsAt = default;
+            DateTimeOffset endsAt = default;
             int? maxTraces = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -126,12 +126,12 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("start_time"u8))
                 {
-                    startsOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    startsAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("end_time"u8))
                 {
-                    endsOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    endsAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("max_traces"u8))
@@ -148,7 +148,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentOptimizationFixedTraceWindow(@type, additionalBinaryDataProperties, startsOn, endsOn, maxTraces);
+            return new AgentOptimizationFixedTraceWindow(@type, additionalBinaryDataProperties, startsAt, endsAt, maxTraces);
         }
     }
 }

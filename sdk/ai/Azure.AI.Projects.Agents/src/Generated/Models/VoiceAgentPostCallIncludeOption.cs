@@ -45,7 +45,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentPostCallIncludeOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentPostCallIncludeOption?(string value) => value == null ? null : new VoiceAgentPostCallIncludeOption(value);
+        public static implicit operator VoiceAgentPostCallIncludeOption?(string value) => value == null ? (VoiceAgentPostCallIncludeOption?)null : new VoiceAgentPostCallIncludeOption(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

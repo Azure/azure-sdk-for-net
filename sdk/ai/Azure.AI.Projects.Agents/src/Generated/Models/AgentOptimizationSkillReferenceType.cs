@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationSkillReferenceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationSkillReferenceType?(string value) => value == null ? null : new AgentOptimizationSkillReferenceType(value);
+        public static implicit operator AgentOptimizationSkillReferenceType?(string value) => value == null ? (AgentOptimizationSkillReferenceType?)null : new AgentOptimizationSkillReferenceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -14,8 +14,8 @@ namespace Azure.AI.Projects.Agents
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentLiveResponsesDelegationConversationItem"/>. </summary>
         /// <param name="id"> Item ID used for retrieval. Foundry assigns speech IDs; delegation IDs retain their native value. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
-        internal VoiceAgentLiveResponsesDelegationConversationItem(string id, DateTimeOffset createdOn) : base(id, VoiceAgentLiveDelegationTarget.Responses, createdOn)
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
+        internal VoiceAgentLiveResponsesDelegationConversationItem(string id, DateTimeOffset createdAt) : base(id, VoiceAgentLiveDelegationTarget.Responses, createdAt)
         {
         }
 
@@ -25,9 +25,9 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="responseId"> The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations. </param>
         /// <param name="target"> The configured delegation owner. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
         /// <param name="output"> Final backend text, omitted when unavailable; excludes raw tool output. </param>
-        internal VoiceAgentLiveResponsesDelegationConversationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdOn, string output) : base(@type, id, additionalBinaryDataProperties, responseId, target, createdOn)
+        internal VoiceAgentLiveResponsesDelegationConversationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdAt, string output) : base(@type, id, additionalBinaryDataProperties, responseId, target, createdAt)
         {
             Output = output;
         }

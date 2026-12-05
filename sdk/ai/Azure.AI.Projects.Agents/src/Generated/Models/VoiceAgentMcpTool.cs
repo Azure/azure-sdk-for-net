@@ -30,11 +30,7 @@ namespace Azure.AI.Projects.Agents
             ServerLabel = serverLabel;
             Headers = new ChangeTrackingDictionary<string, string>();
             AllowedCallers = new ChangeTrackingList<CallableToolAllowedCaller>();
-#pragma warning disable CS0612 // This generated code references obsolete functionality.
-#pragma warning disable CS0618 // This generated code references obsolete functionality.
             ToolConfigs = new ChangeTrackingDictionary<string, ToolConfig>();
-#pragma warning restore CS0618 // This generated code references obsolete functionality.
-#pragma warning restore CS0612 // This generated code references obsolete functionality.
         }
 #pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
@@ -42,7 +38,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="type"> The tool kind. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="serverLabel"> A label for this MCP server, used to identify it in tool calls. </param>
-        /// <param name="serverUrl">
+        /// <param name="serverUri">
         /// The URL for the MCP server. One of `server_url`, `connector_id`, or
         ///   `tunnel_id` must be provided.
         /// </param>
@@ -61,10 +57,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="toolConfigs"> Deprecated. This property is deprecated and will be removed in a future version. </param>
         /// <param name="responseScheduling"> When the MCP invocation creates a follow-up response. Defaults to `when_idle`. </param>
         [Experimental("AAIP002")]
-        internal VoiceAgentMcpTool(VoiceAgentToolType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serverLabel, Uri serverUrl, string authorization, string serverDescription, IDictionary<string, string> headers, McpToolFilter allowedTools, IList<CallableToolAllowedCaller> allowedCallers, BinaryData requireApprovalInternal, bool? deferLoading, string projectConnectionId, IDictionary<string, ToolConfig> toolConfigs, VoiceAgentToolResponseScheduling? responseScheduling) : base(@type, additionalBinaryDataProperties)
+        internal VoiceAgentMcpTool(VoiceAgentToolType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serverLabel, Uri serverUri, string authorization, string serverDescription, IDictionary<string, string> headers, McpToolFilter allowedTools, IList<CallableToolAllowedCaller> allowedCallers, BinaryData requireApprovalInternal, bool? deferLoading, string projectConnectionId, IDictionary<string, ToolConfig> toolConfigs, VoiceAgentToolResponseScheduling? responseScheduling) : base(@type, additionalBinaryDataProperties)
         {
             ServerLabel = serverLabel;
-            ServerUrl = serverUrl;
+            ServerUri = serverUri;
             Authorization = authorization;
             ServerDescription = serverDescription;
             Headers = headers;
@@ -73,11 +69,7 @@ namespace Azure.AI.Projects.Agents
             RequireApprovalInternal = requireApprovalInternal;
             DeferLoading = deferLoading;
             ProjectConnectionId = projectConnectionId;
-#pragma warning disable CS0612 // This generated code references obsolete functionality.
-#pragma warning disable CS0618 // This generated code references obsolete functionality.
             ToolConfigs = toolConfigs;
-#pragma warning restore CS0618 // This generated code references obsolete functionality.
-#pragma warning restore CS0612 // This generated code references obsolete functionality.
             ResponseScheduling = responseScheduling;
         }
 
@@ -88,7 +80,7 @@ namespace Azure.AI.Projects.Agents
         /// The URL for the MCP server. One of `server_url`, `connector_id`, or
         ///   `tunnel_id` must be provided.
         /// </summary>
-        public Uri ServerUrl { get; set; }
+        public Uri ServerUri { get; set; }
 
         /// <summary>
         /// An OAuth access token that can be used with a remote MCP server, either
@@ -118,9 +110,6 @@ namespace Azure.AI.Projects.Agents
             }
         }
 
-        /// <summary> Gets or sets the AllowedCallers. </summary>
-        public IList<CallableToolAllowedCaller> AllowedCallers { get; set; }
-
         /// <summary> Whether this MCP tool is deferred and discovered via tool search. </summary>
         public bool? DeferLoading { get; set; }
 
@@ -128,7 +117,6 @@ namespace Azure.AI.Projects.Agents
         public string ProjectConnectionId { get; set; }
 
         /// <summary> Deprecated. This property is deprecated and will be removed in a future version. </summary>
-        [Obsolete("This property is deprecated and will be removed in a future version.")]
         public IDictionary<string, ToolConfig> ToolConfigs { get; }
 
         /// <summary> When the MCP invocation creates a follow-up response. Defaults to `when_idle`. </summary>

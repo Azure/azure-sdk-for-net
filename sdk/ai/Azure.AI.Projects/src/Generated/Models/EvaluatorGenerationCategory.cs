@@ -50,7 +50,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="EvaluatorGenerationCategory"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EvaluatorGenerationCategory?(string value) => value == null ? null : new EvaluatorGenerationCategory(value);
+        public static implicit operator EvaluatorGenerationCategory?(string value) => value == null ? (EvaluatorGenerationCategory?)null : new EvaluatorGenerationCategory(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

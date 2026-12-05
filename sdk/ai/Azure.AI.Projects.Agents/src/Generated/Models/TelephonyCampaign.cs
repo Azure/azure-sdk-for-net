@@ -39,15 +39,15 @@ namespace Azure.AI.Projects.Agents
         /// <param name="status"> Business execution state. Each asynchronous action has its own retained operation monitor. </param>
         /// <param name="error"> Preparation/control failure, cleared on retry. Never includes secrets or raw recipient values. </param>
         /// <param name="name"> Immutable name supplied as campaign_name in the PUT path, not the request body; echoed in responses. Unique within the project and Agent. </param>
-        /// <param name="createdOn"> Creation time. </param>
-        /// <param name="updatedOn"> Last observable progress update. </param>
+        /// <param name="createdAt"> Creation time. </param>
+        /// <param name="updatedAt"> Last observable progress update. </param>
         /// <param name="etag"> Conditional-action token, not a cache validator. Changes with control state, not progress. </param>
         /// <param name="operationId"> Latest accepted action, for discovery only. Poll the initiating response's Operation-Id/Operation-Location instead. </param>
-        /// <param name="finishedOn"> Time of terminal completion for the current round; cleared when failed preparation is replaced. </param>
+        /// <param name="finishedAt"> Time of terminal completion for the current round; cleared when failed preparation is replaced. </param>
         /// <param name="lockedAgentVersion"> Latest Agent version pinned once per preparation and shared by retries/calls. Omitted until resolved; replacement clears it. Unavailable pins fail without fallback. </param>
         /// <param name="progress"> Available partial accounting even when the job fails or is cancelled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCampaign(string connectionName, TelephonyAddress source, IList<TelephonyRecipient> recipients, DatasetReference recipientDataset, TelephonyCampaignSchedule schedule, TelephonyOutboundRetryPolicy retryPolicy, TelephonyCampaignStatus status, FoundryOpenAIError error, string name, DateTimeOffset createdOn, DateTimeOffset updatedOn, string etag, string operationId, DateTimeOffset? finishedOn, string lockedAgentVersion, TelephonyCampaignProgress progress, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCampaign(string connectionName, TelephonyAddress source, IList<TelephonyRecipient> recipients, DatasetReference recipientDataset, TelephonyCampaignSchedule schedule, TelephonyOutboundRetryPolicy retryPolicy, TelephonyCampaignStatus status, FoundryOpenAIError error, string name, DateTimeOffset createdAt, DateTimeOffset updatedAt, string etag, string operationId, DateTimeOffset? finishedAt, string lockedAgentVersion, TelephonyCampaignProgress progress, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConnectionName = connectionName;
             Source = source;
@@ -58,11 +58,11 @@ namespace Azure.AI.Projects.Agents
             Status = status;
             Error = error;
             Name = name;
-            CreatedOn = createdOn;
-            UpdatedOn = updatedOn;
+            CreatedAt = createdAt;
+            UpdatedAt = updatedAt;
             Etag = etag;
             OperationId = operationId;
-            FinishedOn = finishedOn;
+            FinishedAt = finishedAt;
             LockedAgentVersion = lockedAgentVersion;
             Progress = progress;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -96,10 +96,10 @@ namespace Azure.AI.Projects.Agents
         public string Name { get; }
 
         /// <summary> Creation time. </summary>
-        public DateTimeOffset CreatedOn { get; }
+        public DateTimeOffset CreatedAt { get; }
 
         /// <summary> Last observable progress update. </summary>
-        public DateTimeOffset UpdatedOn { get; }
+        public DateTimeOffset UpdatedAt { get; }
 
         /// <summary> Conditional-action token, not a cache validator. Changes with control state, not progress. </summary>
         public string Etag { get; }
@@ -108,7 +108,7 @@ namespace Azure.AI.Projects.Agents
         public string OperationId { get; }
 
         /// <summary> Time of terminal completion for the current round; cleared when failed preparation is replaced. </summary>
-        public DateTimeOffset? FinishedOn { get; }
+        public DateTimeOffset? FinishedAt { get; }
 
         /// <summary> Latest Agent version pinned once per preparation and shared by retries/calls. Omitted until resolved; replacement clears it. Unavailable pins fail without fallback. </summary>
         public string LockedAgentVersion { get; }

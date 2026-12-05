@@ -9,7 +9,7 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Configuration for referenced Foundry agents invoked as delegated background specialists. </summary>
-    public partial class VoiceAgentDelegateSubagentConfig : VoiceAgentSubagentConfig
+    public partial class VoiceAgentDelegateSubagentConfig : VoiceAgentSubagentConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentDelegateSubagentConfig"/>. </summary>
         /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this Voice Agent may consult. </param>

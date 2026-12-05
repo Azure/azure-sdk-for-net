@@ -820,7 +820,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-                return new AgentInsightMonitorsGetInsightsCollectionResult(
+                return new GetInsightsCollectionResult(
                     this,
                     monitorId,
                     after,
@@ -870,7 +870,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-                return new AgentInsightMonitorsGetInsightsAsyncCollectionResult(
+                return new GetInsightsAsyncCollectionResult(
                     this,
                     monitorId,
                     after,

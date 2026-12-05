@@ -4,7 +4,6 @@
 
 using System;
 using System.ClientModel.Primitives;
-using System.Text;
 using System.Text.Json;
 
 namespace Azure.AI.Projects.Agents
@@ -123,7 +122,7 @@ namespace Azure.AI.Projects.Agents
                     @type = new LiveDecisionInputItemParamType(prop.Value.GetString());
                     continue;
                 }
-                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
+                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
             }
             return new UnknownLiveDecisionInputItemParam(@type, patch);
         }

@@ -13,6 +13,7 @@ using Microsoft.ClientModel.TestFramework;
 using Microsoft.ClientModel.TestFramework.TestProxy.Admin;
 using NUnit.Framework;
 using OpenAI.Realtime;
+using static Azure.AI.Projects.Agents.BetaVoiceAgentsTelephony;
 
 #pragma warning disable AAIP001, AAIP002, OPENAI001, OPENAI002
 
@@ -164,7 +165,7 @@ public class VoiceAgentContractCompatibilityTests
     [TestCase(typeof(VoiceAgentDefinition))]
     [TestCase(typeof(VoiceAgentBaseDefinition))]
     [TestCase(typeof(VoiceAgentSubProtocol))]
-    [TestCase(typeof(VoiceAgentSubagentConfig))]
+    [TestCase(typeof(VoiceAgentSubagentConfiguration))]
     [TestCase(typeof(VoiceAgentDelegateSubagentConfig))]
     [TestCase(typeof(VoiceAgentTool))]
     [TestCase(typeof(VoiceAgentMcpTool))]
@@ -180,10 +181,6 @@ public class VoiceAgentContractCompatibilityTests
     [TestCase(typeof(TeamsPhoneExtensibilityTelephonyBinding))]
     [TestCase(typeof(BetaVoiceAgentsConversations))]
     [TestCase(typeof(BetaVoiceAgentsTelephony))]
-    [TestCase(typeof(BetaVoiceAgentsTelephonyGetTelephonyCallsCollectionResult))]
-    [TestCase(typeof(BetaVoiceAgentsTelephonyGetTelephonyCallsAsyncCollectionResult))]
-    [TestCase(typeof(BetaVoiceAgentsTelephonyGetTelephonyCallJobsCollectionResult))]
-    [TestCase(typeof(BetaVoiceAgentsTelephonyGetTelephonyCallJobsAsyncCollectionResult))]
     [TestCase(typeof(GenerateVoiceAgentContent))]
     public void CoreVoiceTypesAreNotBlanketPreview(Type type)
     {
@@ -197,7 +194,7 @@ public class VoiceAgentContractCompatibilityTests
     [TestCase(typeof(SipAddress))]
     [TestCase(typeof(SipTelephonyBinding))]
     [TestCase(typeof(TelephonyCampaign))]
-    [TestCase(typeof(VoiceAgentPostCallConfig))]
+    [TestCase(typeof(VoiceAgentPostCallConfiguration))]
     [TestCase(typeof(VoiceAgentPostCallDestination))]
     [TestCase(typeof(VoiceAgentPostCallDestinationType))]
     [TestCase(typeof(VoiceAgentPostCallIncludeOption))]
@@ -235,7 +232,7 @@ public class VoiceAgentContractCompatibilityTests
             Assert.That(previewFactory.GetCustomAttribute<ExperimentalAttribute>()?.DiagnosticId, Is.EqualTo("AAIP001"));
             Assert.That(previewFactory.GetParameters().All(parameter => !parameter.IsOptional), Is.True,
                 "The preview compatibility overload must not make GA/default-literal calls ambiguous.");
-            Assert.That(previewFactory.GetParameters()[^1].ParameterType, Is.EqualTo(typeof(VoiceAgentPostCallConfig)));
+            Assert.That(previewFactory.GetParameters()[^1].ParameterType, Is.EqualTo(typeof(VoiceAgentPostCallConfiguration)));
         });
 
         static bool HasExperimentalType(Type type)
@@ -276,7 +273,7 @@ public class VoiceAgentContractCompatibilityTests
     [Test]
     public void McpToolboxHeadersRoundTrip()
     {
-        MCPToolboxTool tool = ModelReaderWriter.Read<MCPToolboxTool>(BinaryData.FromString("""
+        McpToolboxTool tool = ModelReaderWriter.Read<McpToolboxTool>(BinaryData.FromString("""
             {"type":"mcp","server_label":"support","project_connection_id":"support-connection","headers":{"X-Request-Id":"request-id"}}
             """));
         using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(tool, new("W")));
@@ -297,7 +294,7 @@ public class VoiceAgentContractCompatibilityTests
         BinaryData data = BinaryData.FromString(
             "{" + discriminator + "\"subagents\":[{\"agent_name\":\"specialist\",\"agent_capabilities\":\"Answers questions\"}]}");
 
-        VoiceAgentSubagentConfig configuration = ModelReaderWriter.Read<VoiceAgentSubagentConfig>(data);
+        VoiceAgentSubagentConfiguration configuration = ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(data);
 
         Assert.That(configuration, Is.TypeOf<VoiceAgentDelegateSubagentConfig>());
         VoiceAgentDelegateSubagentConfig delegated = (VoiceAgentDelegateSubagentConfig)configuration;
@@ -311,7 +308,7 @@ public class VoiceAgentContractCompatibilityTests
         BinaryData written = ModelReaderWriter.Write(configuration, new("W"));
         using JsonDocument document = JsonDocument.Parse(written);
         Assert.That(document.RootElement.GetProperty("subagent_type").GetString(), Is.EqualTo("delegate"));
-        VoiceAgentSubagentConfig restored = ModelReaderWriter.Read<VoiceAgentSubagentConfig>(written);
+        VoiceAgentSubagentConfiguration restored = ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(written);
         Assert.That(restored, Is.TypeOf<VoiceAgentDelegateSubagentConfig>());
         Assert.That(((VoiceAgentDelegateSubagentConfig)restored).Subagents[0].AgentName, Is.EqualTo("specialist"));
     }
@@ -320,7 +317,7 @@ public class VoiceAgentContractCompatibilityTests
     public void UnknownSubagentModeRemainsForwardCompatible()
     {
         BinaryData data = BinaryData.FromString("{\"subagent_type\":\"future\",\"future_setting\":7}");
-        VoiceAgentSubagentConfig configuration = ModelReaderWriter.Read<VoiceAgentSubagentConfig>(data);
+        VoiceAgentSubagentConfiguration configuration = ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(data);
 
         Assert.That(configuration, Is.Not.InstanceOf<VoiceAgentDelegateSubagentConfig>());
         Assert.That(configuration, Is.Not.InstanceOf<VoiceAgentInlineSubagentConfig>());
@@ -341,7 +338,7 @@ public class VoiceAgentContractCompatibilityTests
             Delay = TimeSpan.FromMilliseconds(250),
             TransferMessage = null
         });
-        VoiceAgentSubagentConfig configuration = new VoiceAgentInlineSubagentConfig(
+        VoiceAgentSubagentConfiguration configuration = new VoiceAgentInlineSubagentConfig(
             [entrypoint, new("specialist", "Answers specialist questions")]);
 
         BinaryData data = ModelReaderWriter.Write(configuration, new("W"));
@@ -357,7 +354,7 @@ public class VoiceAgentContractCompatibilityTests
             Assert.That(handoff.GetProperty("transfer_message").ValueKind, Is.EqualTo(JsonValueKind.Null));
         });
 
-        VoiceAgentSubagentConfig restored = ModelReaderWriter.Read<VoiceAgentSubagentConfig>(data);
+        VoiceAgentSubagentConfiguration restored = ModelReaderWriter.Read<VoiceAgentSubagentConfiguration>(data);
         Assert.That(restored, Is.TypeOf<VoiceAgentInlineSubagentConfig>());
         Assert.That(((VoiceAgentInlineSubagentConfig)restored).Subagents[0].HandoffConditions[0].Delay,
             Is.EqualTo(TimeSpan.FromMilliseconds(250)));
@@ -366,7 +363,7 @@ public class VoiceAgentContractCompatibilityTests
     [Test]
     public void OutputAudioRetainsFlatInheritedVoiceFields()
     {
-        VoiceAgentAudioOutputConfig output = new()
+        VoiceAgentAudioOutputConfiguration output = new()
         {
             Voice = "alloy",
             Speed = 1.1f,
@@ -381,7 +378,7 @@ public class VoiceAgentContractCompatibilityTests
             Assert.That(document.RootElement.GetProperty("format").GetProperty("rate").GetInt32(), Is.EqualTo(24000));
         });
 
-        VoiceAgentAudioOutputConfig restored = ModelReaderWriter.Read<VoiceAgentAudioOutputConfig>(
+        VoiceAgentAudioOutputConfiguration restored = ModelReaderWriter.Read<VoiceAgentAudioOutputConfiguration>(
             BinaryData.FromString(document.RootElement.GetRawText()));
         Assert.Multiple(() =>
         {
@@ -396,12 +393,12 @@ public class VoiceAgentContractCompatibilityTests
     {
         string[] originalParameters =
         [
-            "format", "voice", "voiceType", "voiceLocale", "speed", "voiceTemperature", "customLexiconUrl",
-            "customTextNormalizationUrl", "preferLocales", "style", "pitch", "volume", "customVoiceEndpointId",
+            "format", "voice", "voiceType", "voiceLocale", "speed", "voiceTemperature", "customLexiconUri",
+            "customTextNormalizationUri", "preferLocales", "style", "pitch", "volume", "customVoiceEndpointId",
             "personalVoiceModel", "outputAudioTimestampTypes"
         ];
         string[] parameters = typeof(ProjectsAgentsModelFactory)
-            .GetMethod(nameof(ProjectsAgentsModelFactory.VoiceAgentAudioOutputConfig))
+            .GetMethod(nameof(ProjectsAgentsModelFactory.VoiceAgentAudioOutputConfiguration))
             .GetParameters().Select(parameter => parameter.Name).ToArray();
 
         Assert.That(parameters, Is.EqualTo(originalParameters));

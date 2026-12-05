@@ -11,7 +11,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary> Configuration for inline voice subagents that may become active through Handoff. </summary>
     [Experimental("AAIP001")]
-    public partial class VoiceAgentInlineSubagentConfig : VoiceAgentSubagentConfig
+    public partial class VoiceAgentInlineSubagentConfig : VoiceAgentSubagentConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentInlineSubagentConfig"/>. </summary>
         /// <param name="subagents">

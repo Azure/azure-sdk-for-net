@@ -1,6 +1,6 @@
 # Release History
 
-## 3.0.1-beta.1 (Unreleased)
+## 3.1.0-beta.1 (Unreleased)
 
 ### Features Added
 - Added experimental `ProjectsLiveClient`, `ProjectsLiveSessionClient`, and `ProjectsLiveSessionClientOptions` for native GPT Live Voice Agent sessions, including generated event streaming, raw audio, text guidance, Responses tool results, and confirmed native graceful shutdown.
@@ -15,6 +15,12 @@
 - Added stored-completions evaluation sources with the `ProjectsMetadata` model.
 
 ### Breaking Changes
+- Renamed `StartTime` and `EndTime` to `StartsAt` and `EndsAt` on `CronTrigger` and `RecurrenceTrigger`. On the corresponding `AzureAIProjectsModelFactory` methods, use the named arguments `startsAt` and `endsAt` instead of `startTime` and `endTime`.
+- Renamed `ScheduleRun.TriggerTime` to `TriggerAt`. On `AzureAIProjectsModelFactory.ScheduleRun`, use the named argument `triggerAt` instead of `triggerTime`.
+- Renamed `AttackStrategy.Url` to `AttackStrategy.Uri`. The serialized value remains `"url"`.
+- Removed the `AgentTaxonomyInput(EvaluationTarget, IEnumerable<RiskCategory>)` constructor. Use the parameterless constructor, set `Target`, and add items to `RiskCategories`.
+- Removed the `EvaluationTaxonomy(EvaluationTaxonomyInput)` constructor. Use the parameterless constructor and set `TaxonomyInput`.
+- Removed the four-parameter `AzureAIProjectsModelFactory.CodeBasedEvaluatorDefinition` and three-parameter `AzureAIProjectsModelFactory.MemoryStoreDefaultOptions` overloads. Use the remaining overloads, which accept the same arguments plus optional parameters. Recompile callers built against the removed overloads.
 - Realtime connection options no longer allow overriding the client-managed `Authorization` header; these overrides throw `ArgumentException`. Conditional Voice Agents preview opt-ins may be supplied explicitly through the `Foundry-Features` header or `foundry_features` query.
 - Renamed `EvalCsvRunDataSource` to `CsvEvalRunDataSource`, `AzureAITraceDataSourceEvalRunDataSource` to `TraceSourceEvalRunDataSource`, and `AzureAITraceDataSourcePreviewEvalRunDataSource` to `TraceSourcePreviewEvalRunDataSource`, including their model-factory methods.
 - `EndpointEvaluatorSchemaVersion`, `TracesPreviewEvalRunDataSource`, and `UserConversationSimulationPreviewEvalRunDataSource` now require the `AAIP001` experimental opt-in.
@@ -40,15 +46,64 @@
 
 ### Other Changes
 - Agent Insights requests again include the required `AgentInsights=V1Preview` feature header.
-- Regenerated from `foundry/snap-20261109` at [`3a17de2b4c2b23eec9e2f0985dbe5f6e2f417e0b`](https://github.com/Azure/azure-rest-api-specs/tree/3a17de2b4c2b23eec9e2f0985dbe5f6e2f417e0b), using OpenAI TypeSpec 1.34.1.
 
-## 3.0.0 (2026-11-12)
+## 3.0.0 (2026-11-19)
 
 ### Features Added
 - Uploading of models now can be cancelled.
 
 ### Breaking Changes
+- Added `[Experimental("AAIP001")]` to the following APIs that shipped without the attribute in 2.0.x. Using them now requires suppressing the `AAIP001` diagnostic.
+  - Types in `Azure.AI.Projects`: `ProjectsScheduleTask`, `TreatmentEffectType`.
+  - Types in `Azure.AI.Projects.Evaluation`:
+    `AgentClusterInsightRequest`, `AgentClusterInsightResult`, `AgentTaxonomyInput`, `AttackStrategy`,
+    `AzureOpenAIModelConfiguration`, `ChartCoordinate`, `ClusterInsightResult`, `ClusterTokenUsage`,
+    `CodeBasedEvaluatorDefinition`, `CronTrigger`, `DailyRecurrenceSchedule`, `EvalResult`,
+    `EvalRunResultCompareItem`, `EvalRunResultComparison`, `EvalRunResultSummary`,
+    `EvaluationComparisonInsightRequest`, `EvaluationComparisonInsightResult`, `EvaluationResultSample`,
+    `EvaluationRunClusterInsightRequest`, `EvaluationRunClusterInsightResult`, `EvaluationScheduleTask`,
+    `EvaluationTaxonomies`, `EvaluationTaxonomy`, `EvaluationTaxonomyInput`, `HourlyRecurrenceSchedule`,
+    `InsightCluster`, `InsightModelConfiguration`, `InsightRequest`, `InsightResult`, `InsightSample`,
+    `InsightScheduleTask`, `InsightSummary`, `InsightType`, `InsightsMetadata`, `MonthlyRecurrenceSchedule`,
+    `OneTimeTrigger`, `ProjectsInsight`, `ProjectsSchedule`, `PromptBasedEvaluatorDefinition`,
+    `RecurrenceSchedule`, `RecurrenceTrigger`, `RedTeam`, `RiskCategory`, `ScheduleProvisioningStatus`,
+    `ScheduleRun`, `ScheduleTaskType`, `ScheduleTrigger`, `TargetConfig`, `TaxonomyCategory`,
+    `TaxonomySubCategory`, `WeeklyRecurrenceSchedule`.
+  - Types in `Azure.AI.Projects.Memory`:
+    `ChatSummaryMemoryItem`, `DeleteMemoryStoreResponse`, `MemoryItem`, `MemoryOperation`,
+    `MemoryOperationKind`, `MemorySearchItem`, `MemorySearchOptions`, `MemoryStore`,
+    `MemoryStoreDefaultDefinition`, `MemoryStoreDefaultOptions`, `MemoryStoreDefinition`,
+    `MemoryStoreDeleteScopeResponse`, `MemoryStoreObjectType`, `MemoryStoreOperationUsage`,
+    `MemoryStoreSearchResponse`, `MemoryUpdateResult`, `MemoryUpdateResultDetails`, `UserProfileMemoryItem`.
+  - `AIProjectClient` properties: `Insights`, `MemoryStores`, `RedTeams`, `Schedules`.
+  - `AzureAIProjectsModelFactory` methods:
+    `AgentClusterInsightRequest`, `AgentClusterInsightResult`, `AzureOpenAIModelConfiguration`,
+    `ChartCoordinate`, `ClusterInsightResult`, `ClusterTokenUsage`, `CodeBasedEvaluatorDefinition`,
+    `DeleteMemoryStoreResponse`, `EvalResult`, `EvalRunResultCompareItem`, `EvalRunResultComparison`,
+    `EvalRunResultSummary`, `EvaluationComparisonInsightRequest`, `EvaluationComparisonInsightResult`,
+    `EvaluationRunClusterInsightRequest`, `EvaluationRunClusterInsightResult`, `EvaluationScheduleTask`,
+    `EvaluationTaxonomy`, `HumanEvaluationPreviewRuleAction`, `InsightCluster`, `InsightModelConfiguration`,
+    `InsightRequest`, `InsightResult`, `InsightScheduleTask`, `InsightSummary`, `InsightsMetadata`,
+    `MemoryOperation`, `MemorySearchItem`, `MemoryStore`, `MemoryStoreDefaultOptions`,
+    `MemoryStoreDeleteScopeResponse`, `MemoryStoreSearchResponse`, `MemoryUpdateResultDetails`,
+    `ProjectsInsight`, `ProjectsSchedule`, `ProjectsScheduleTask`, `PromptBasedEvaluatorDefinition`,
+    `RedTeam`, `ScheduleRun`, `TargetConfig`, `TaxonomyCategory`, `TaxonomySubCategory`.
+- `AIProjectClient.GetAIProjectMemoryStoresClient()` also now requires suppression of `AAIP001`. The current `AzureAIProjectsModelFactory.MemoryStoreOperationUsage` overload is experimental as well; its signature differs from the 2.0.x overload.
 - Renamed `ModelCredentialRequest` to `ModelCredentialContent`.
+- The `ModelSamplingParams` class was removed. Please use `ModelSamplingParams` from `Azure.AI.Projects.Agents` package.
+- The `AzureAIModelTarget` property `SamplingParams` was renamed to `SamplingParameters` and now uses `ModelSamplingParams` from `Azure.AI.Projects.Agents`. The corresponding `AzureAIProjectsModelFactory.AzureAIModelTarget` parameter was renamed from `samplingParams` to `samplingParameters`.
+- `InputFileContentParam` and `InputTextContentParam` classes were removed.
+- `ResponseUsageInputTokensDetails` and `ResponseUsageOutputTokensDetails` were removed: `MemoryStoreOperationUsage.InputTokensDetails` and `OutputTokensDetails` now return `OpenAI.Responses.ResponseInputTokenUsageDetails` and `ResponseOutputTokenUsageDetails`.
+- `Azure.AI.Projects.Memory.MemorySearchResultOptions` was removed: `MemorySearchOptions.ResultOptions` is now `Azure.AI.Extensions.OpenAI.MemorySearchResultOptions`.
+- `OpenAI.AgentObjectType` was removed.
+- The `Azure.AI.Projects.Agents` dependency has renamed agent models and members used by project clients. For example, replace `VersionRefIndicator` with `VersionReferenceIndicator` and `VoiceAgentAudioConfig` with `VoiceAgentAudioConfiguration`. See the `Azure.AI.Projects.Agents` changelog for the complete list.
+- Renamed `Azure.AI.Projects.DatasetReference` to `Azure.AI.Projects.Evaluation.VersionedDatasetReference` and renamed the corresponding model-factory method.
+- Moved `RubricBasedEvaluatorDefinition` and `TracesEvaluatorGenerationJobSource` from `Azure.AI.Projects` to `Azure.AI.Projects.Evaluation`.
+- Renamed timestamp properties and corresponding constructor/model-factory parameters from `*On` to `*At` on routine, data-generation, evaluator-generation, and Agent Insights models.
+- Changed `EvaluationsDimension.Weight` and the corresponding constructor/model-factory parameters from `int` to `int?` to support null weights.
+- Removed `AgentInsightsV1Preview` from `FoundryFeaturesOptInKeys`.
+- The `AzureAIModelTarget` property `SamplingParams` was renamed to `samplingParameters`.
+- Added `[Experimental("AAIP002")]` to `AzureAIProjectsModelFactory.AzureAIAgentTarget(string, string, IEnumerable<ToolDescription>)`, which shipped without the attribute in 2.0.x. Using it now requires suppressing the `AAIP002` diagnostic.
 
 ### Sample Updates
 

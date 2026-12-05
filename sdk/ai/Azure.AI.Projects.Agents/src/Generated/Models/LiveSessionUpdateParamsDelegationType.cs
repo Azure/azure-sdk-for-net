@@ -52,7 +52,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="LiveSessionUpdateParamsDelegationType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LiveSessionUpdateParamsDelegationType?(string value) => value == null ? null : new LiveSessionUpdateParamsDelegationType(value);
+        public static implicit operator LiveSessionUpdateParamsDelegationType?(string value) => value == null ? (LiveSessionUpdateParamsDelegationType?)null : new LiveSessionUpdateParamsDelegationType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

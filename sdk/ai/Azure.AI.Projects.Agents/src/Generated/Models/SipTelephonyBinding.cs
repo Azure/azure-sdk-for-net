@@ -27,11 +27,11 @@ namespace Azure.AI.Projects.Agents
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
         /// <param name="label"> The optional display label for the binding. </param>
-        /// <param name="incomingCallUrl"> The service-generated incoming address: an HTTPS webhook for webhook-based providers or a SIP/SIPS ingress URI for SIP. </param>
+        /// <param name="incomingCallUri"> The service-generated incoming address: an HTTPS webhook for webhook-based providers or a SIP/SIPS ingress URI for SIP. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="phoneNumber"> Optional display metadata, not a routing key or E.164-constrained destination. </param>
         /// <param name="allowedCallingNumbers"> Exact E.164 caller numbers or restricted anchored patterns, validated by the service. Omit or use [] for no restriction. </param>
-        internal SipTelephonyBinding(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUrl, IDictionary<string, BinaryData> additionalBinaryDataProperties, string phoneNumber, IList<string> allowedCallingNumbers) : base(id, provider, connectionName, label, incomingCallUrl, additionalBinaryDataProperties)
+        internal SipTelephonyBinding(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUri, IDictionary<string, BinaryData> additionalBinaryDataProperties, string phoneNumber, IList<string> allowedCallingNumbers) : base(id, provider, connectionName, label, incomingCallUri, additionalBinaryDataProperties)
         {
             PhoneNumber = phoneNumber;
             AllowedCallingNumbers = allowedCallingNumbers;

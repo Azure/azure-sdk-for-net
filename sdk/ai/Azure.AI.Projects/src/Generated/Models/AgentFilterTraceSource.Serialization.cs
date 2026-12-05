@@ -86,15 +86,15 @@ namespace Azure.AI.Projects
                 writer.WritePropertyName("agent_version"u8);
                 writer.WriteStringValue(AgentVersion);
             }
-            if (Optional.IsDefined(StartsOn))
+            if (Optional.IsDefined(StartsAt))
             {
                 writer.WritePropertyName("start_time"u8);
-                writer.WriteNumberValue(StartsOn.Value, "U");
+                writer.WriteNumberValue(StartsAt.Value, "U");
             }
-            if (Optional.IsDefined(EndsOn))
+            if (Optional.IsDefined(EndsAt))
             {
                 writer.WritePropertyName("end_time"u8);
-                writer.WriteNumberValue(EndsOn.Value, "U");
+                writer.WriteNumberValue(EndsAt.Value, "U");
             }
             if (Optional.IsDefined(MaxTraces))
             {
@@ -138,8 +138,8 @@ namespace Azure.AI.Projects
             string agentId = default;
             string agentName = default;
             string agentVersion = default;
-            DateTimeOffset? startsOn = default;
-            DateTimeOffset? endsOn = default;
+            DateTimeOffset? startsAt = default;
+            DateTimeOffset? endsAt = default;
             int? maxTraces = default;
             FilterStrategyType? filterStrategy = default;
             foreach (var prop in element.EnumerateObject())
@@ -170,7 +170,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    startsOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    startsAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("end_time"u8))
@@ -179,7 +179,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    endsOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    endsAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("max_traces"u8))
@@ -211,8 +211,8 @@ namespace Azure.AI.Projects
                 agentId,
                 agentName,
                 agentVersion,
-                startsOn,
-                endsOn,
+                startsAt,
+                endsAt,
                 maxTraces,
                 filterStrategy);
         }

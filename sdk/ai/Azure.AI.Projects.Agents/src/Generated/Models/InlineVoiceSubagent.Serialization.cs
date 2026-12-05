@@ -291,7 +291,7 @@ namespace Azure.AI.Projects.Agents
             bool voiceAdaptationIsDefined = false;
             VoiceAgentHandoffVoiceAdaptation voiceAdaptation = default;
             bool interimResponseIsDefined = false;
-            VoiceAgentInterimResponseConfig interimResponse = default;
+            VoiceAgentInterimResponseConfiguration interimResponse = default;
             bool? parallelToolCalls = default;
             IList<VoiceAgentHandoffCondition> handoffConditions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -429,7 +429,7 @@ namespace Azure.AI.Projects.Agents
                         interimResponse = null;
                         continue;
                     }
-                    interimResponse = VoiceAgentInterimResponseConfig.DeserializeVoiceAgentInterimResponseConfig(prop.Value, options);
+                    interimResponse = VoiceAgentInterimResponseConfiguration.DeserializeVoiceAgentInterimResponseConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("parallel_tool_calls"u8))

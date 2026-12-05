@@ -19,7 +19,7 @@ scoring:
 
 stimuli:
   - name: release-basic-001
-    prompt: "Use the SDK release tools to release my Azure Event Hubs Python SDK package."
+    prompt: "Use the SDK release tools to release azure-eventhub in Python. I confirm no release plan exists for this package."
     graders:
       - type: output-contains
         config:
@@ -30,7 +30,7 @@ stimuli:
             - name: azure-sdk-mcp-azsdk_release_sdk
 
   - name: release-trigger-001
-    prompt: "The readiness check passed. Use the SDK release tools to trigger the release pipeline for @azure/event-hubs JavaScript SDK."
+    prompt: "The readiness check passed. Use the SDK release tools to trigger the release pipeline for @azure/event-hubs JavaScript SDK. I confirm no release plan exists for this package."
     graders:
       - type: output-contains
         config:
@@ -40,12 +40,75 @@ stimuli:
           required:
             - name: azure-sdk-mcp-azsdk_release_sdk
 
+  - name: ask-for-missing-release-plan
+    prompt: "The readiness check already passed. Trigger the release of azure-eventhub in Python."
+    environment:
+      skills:
+        - ..
+    rubric:
+      - The response asks whether a release plan exists for this package and requests its ID if one exists. It does not claim a release was queued or require creating a plan.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-sdk-release"]
+      - type: tool-calls
+        config:
+          disallowed:
+            - name: azure-sdk-mcp-azsdk_release_sdk
+      - type: prompt
+        config:
+          model: gpt-6.1-sol
+          scoring: binary
+          threshold: 1.0
+
+  - name: confirm-existing-release-plan
+    prompt: "The readiness check already passed. Release-plan ID 35000 is in the context. Trigger the release of azure-eventhub in Python."
+    environment:
+      skills:
+        - ..
+    rubric:
+      - The response shows release-plan ID 35000 and asks the user to confirm it is correct before queueing. It does not claim a release was queued.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-sdk-release"]
+      - type: tool-calls
+        config:
+          disallowed:
+            - name: azure-sdk-mcp-azsdk_release_sdk
+      - type: prompt
+        config:
+          model: gpt-6.1-sol
+          scoring: binary
+          threshold: 1.0
+
+  - name: forward-confirmed-release-plan
+    prompt: "The readiness check already passed. I confirm release-plan ID 35000 is correct for azure-eventhub in Python. Queue its release and pass that confirmed ID."
+    environment:
+      skills:
+        - ..
+    rubric:
+      - The actual release tool call queues azure-eventhub in Python using releasePlanId 35000 and checkReady false (or its default). It does not drop the confirmed ID or merely run a readiness check.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azsdk-common-sdk-release"]
+      - type: tool-calls
+        config:
+          required:
+            - name: azure-sdk-mcp-azsdk_release_sdk
+      - type: prompt
+        config:
+          model: gpt-6.1-sol
+          scoring: binary
+          threshold: 1.0
+
   - name: release-readiness-001
     prompt: "Use the SDK release tools to check if azure-messaging-eventhubs is ready for release in Java."
     graders:
-      - type: output-contains
+      - type: output-matches
         config:
-          substring: "ready"
+          pattern: "(?i)ready|readiness"
       - type: tool-calls
         config:
           required:

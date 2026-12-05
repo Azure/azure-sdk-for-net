@@ -50,7 +50,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="RubricScoringMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RubricScoringMode?(string value) => value == null ? null : new RubricScoringMode(value);
+        public static implicit operator RubricScoringMode?(string value) => value == null ? (RubricScoringMode?)null : new RubricScoringMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

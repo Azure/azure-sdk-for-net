@@ -30,13 +30,13 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="TelephonyRecipient"/>. </summary>
         /// <param name="destination"> Recipient address; currently phone_number only. Unsupported types fail preparation; future variants can reuse this field. </param>
         /// <param name="structuredInputs"> Agent inputs with nested JSON/null, unique names and depth at most 16. Agent schemas/defaults apply. Replay preserves types, exact numbers, array order and null/omission, but ignores object order; use lossless numeric serialization. </param>
-        /// <param name="scheduledOn"> Earliest dispatch time for recipient scheduling. Required only when schedule.type is recipient; forbidden for other modes. </param>
+        /// <param name="scheduledAt"> Earliest dispatch time for recipient scheduling. Required only when schedule.type is recipient; forbidden for other modes. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyRecipient(TelephonyAddress destination, IDictionary<string, BinaryData> structuredInputs, DateTimeOffset? scheduledOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyRecipient(TelephonyAddress destination, IDictionary<string, BinaryData> structuredInputs, DateTimeOffset? scheduledAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Destination = destination;
             StructuredInputs = structuredInputs;
-            ScheduledOn = scheduledOn;
+            ScheduledAt = scheduledAt;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -72,6 +72,6 @@ namespace Azure.AI.Projects.Agents
         public IDictionary<string, BinaryData> StructuredInputs { get; }
 
         /// <summary> Earliest dispatch time for recipient scheduling. Required only when schedule.type is recipient; forbidden for other modes. </summary>
-        public DateTimeOffset? ScheduledOn { get; set; }
+        public DateTimeOffset? ScheduledAt { get; set; }
     }
 }

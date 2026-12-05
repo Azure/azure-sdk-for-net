@@ -114,8 +114,9 @@ public class ProjectsLiveClient
             }
             socket.Options.SetRequestHeader("x-ms-client-request-id", Guid.NewGuid().ToString());
             await socket.ConnectAsync(uri, timeout.Token).ConfigureAwait(false);
-            session = new ProjectsLiveSessionClient(socket);
-            await session.InitializeAsync(timeout.Token).ConfigureAwait(false);
+            // TODO: Uncomment after the bootrstrap
+            //session = new ProjectsLiveSessionClient(socket);
+            //await session.InitializeAsync(timeout.Token).ConfigureAwait(false);
             ProjectsLiveSessionClient result = session;
             session = null;
             socket = null;

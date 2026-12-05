@@ -53,7 +53,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyAddressType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyAddressType?(string value) => value == null ? null : new TelephonyAddressType(value);
+        public static implicit operator TelephonyAddressType?(string value) => value == null ? (TelephonyAddressType?)null : new TelephonyAddressType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

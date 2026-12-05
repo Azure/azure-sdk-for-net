@@ -10,12 +10,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Azure.AI.Projects.Evaluation;
 using Microsoft.ClientModel.TestFramework;
 using NUnit.Framework;
 
 namespace Azure.AI.Projects.Tests;
-#pragma warning disable SCME0006
+#pragma warning disable SCME0006, AAIP001
 
 /// <summary>
 /// Asynchronous recorded tests for data generation job operations using test-proxy.

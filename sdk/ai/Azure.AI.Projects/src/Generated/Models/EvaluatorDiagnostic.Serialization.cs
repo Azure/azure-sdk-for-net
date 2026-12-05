@@ -83,7 +83,7 @@ namespace Azure.AI.Projects
             writer.WritePropertyName("evaluator_version"u8);
             writer.WriteStringValue(EvaluatorVersion);
             writer.WritePropertyName("occurred_at"u8);
-            writer.WriteNumberValue(OccurredOn, "U");
+            writer.WriteNumberValue(OccurredAt, "U");
             writer.WritePropertyName("change_type"u8);
             writer.WriteStringValue(ChangeType.ToString());
             if (Optional.IsDefined(Explanation))

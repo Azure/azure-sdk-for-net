@@ -52,7 +52,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="LiveInitialItemType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LiveInitialItemType?(string value) => value == null ? null : new LiveInitialItemType(value);
+        public static implicit operator LiveInitialItemType?(string value) => value == null ? (LiveInitialItemType?)null : new LiveInitialItemType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

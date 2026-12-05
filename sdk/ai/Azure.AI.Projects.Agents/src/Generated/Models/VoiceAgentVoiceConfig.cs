@@ -34,8 +34,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="voiceLocale"> The enforced BCP-47 output locale. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="speed"> The numeric output speed multiplier. Applies to all known `voice_type` values and defaults to 1. </param>
         /// <param name="voiceTemperature"> The voice variation temperature. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
-        /// <param name="customLexiconUrl"> The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
-        /// <param name="customTextNormalizationUrl"> The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
+        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
+        /// <param name="customTextNormalizationUri"> The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="preferLocales"> Preferred BCP-47 locales for multilingual synthesis. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="style"> The voice speaking style. Applies only when `voice_type` is `azure-standard`. </param>
         /// <param name="pitch"> The voice pitch adjustment. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
@@ -43,15 +43,15 @@ namespace Azure.AI.Projects.Agents
         /// <param name="customVoiceEndpointId"> The Azure custom-voice deployment endpoint identifier. Applies only when `voice_type` is `azure-custom`. </param>
         /// <param name="personalVoiceModel"> The Azure personal or avatar voice model. Applies only when `voice_type` is `azure-personal` or `avatar-voice-sync`. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceAgentVoiceConfig(string voice, VoiceType? voiceType, string voiceLocale, float? speed, float? voiceTemperature, Uri customLexiconUrl, Uri customTextNormalizationUrl, IList<string> preferLocales, string style, string pitch, string volume, string customVoiceEndpointId, string personalVoiceModel, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VoiceAgentVoiceConfig(string voice, VoiceType? voiceType, string voiceLocale, float? speed, float? voiceTemperature, Uri customLexiconUri, Uri customTextNormalizationUri, IList<string> preferLocales, string style, string pitch, string volume, string customVoiceEndpointId, string personalVoiceModel, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Voice = voice;
             VoiceType = voiceType;
             VoiceLocale = voiceLocale;
             Speed = speed;
             VoiceTemperature = voiceTemperature;
-            CustomLexiconUrl = customLexiconUrl;
-            CustomTextNormalizationUrl = customTextNormalizationUrl;
+            CustomLexiconUri = customLexiconUri;
+            CustomTextNormalizationUri = customTextNormalizationUri;
             PreferLocales = preferLocales;
             Style = style;
             Pitch = pitch;
@@ -77,10 +77,10 @@ namespace Azure.AI.Projects.Agents
         public float? VoiceTemperature { get; set; }
 
         /// <summary> The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public Uri CustomLexiconUrl { get; set; }
+        public Uri CustomLexiconUri { get; set; }
 
         /// <summary> The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
-        public Uri CustomTextNormalizationUrl { get; set; }
+        public Uri CustomTextNormalizationUri { get; set; }
 
         /// <summary> Preferred BCP-47 locales for multilingual synthesis. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </summary>
         public IList<string> PreferLocales { get; }

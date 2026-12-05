@@ -1,5 +1,5 @@
 directory: specification/ai-foundry/data-plane/Foundry/src/sdk-csharp-azure-ai-extensions-openai
-commit: 3a17de2b4c2b23eec9e2f0985dbe5f6e2f417e0b
+commit: 9f9a1eb8a8f9cc53420ab105e46732ae34d58085
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 - specification/ai-foundry/data-plane/Foundry/src/common

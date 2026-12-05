@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="MCPToolboxRequestHeaderBindingSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MCPToolboxRequestHeaderBindingSource?(string value) => value == null ? null : new MCPToolboxRequestHeaderBindingSource(value);
+        public static implicit operator MCPToolboxRequestHeaderBindingSource?(string value) => value == null ? (MCPToolboxRequestHeaderBindingSource?)null : new MCPToolboxRequestHeaderBindingSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -204,12 +204,12 @@ namespace Extensions.Plugin.Visitors
         /// <inheritdoc />
         protected override ModelProvider PreVisitModel(InputModelType modelType, ModelProvider type)
         {
-            var preview = GetPreviewMetadata(modelType.Decorators);
-            if (preview.Required || IsLiveDecisionDependency(modelType, type))
+            var (Required, Conditional) = GetPreviewMetadata(modelType.Decorators);
+            if (Required || IsLiveDecisionDependency(modelType, type))
             {
                 _experimentalClasses.Add(type.Type.FullyQualifiedName);
             }
-            if (preview.Conditional)
+            if (Conditional)
             {
                 _conditionalClasses.Add(type.Type.FullyQualifiedName);
             }

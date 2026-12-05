@@ -13,9 +13,9 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="TwilioTelephonyBindingListItem"/>. </summary>
         /// <param name="id"> The service-generated binding identifier. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
-        /// <param name="incomingCallUrl"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
+        /// <param name="incomingCallUri"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
         /// <param name="phoneNumber"> The Twilio E.164 phone number. </param>
-        internal TwilioTelephonyBindingListItem(string id, string connectionName, Uri incomingCallUrl, string phoneNumber) : base(id, TelephonyProvider.Twilio, connectionName, incomingCallUrl)
+        internal TwilioTelephonyBindingListItem(string id, string connectionName, Uri incomingCallUri, string phoneNumber) : base(id, TelephonyProvider.Twilio, connectionName, incomingCallUri)
         {
             PhoneNumber = phoneNumber;
         }
@@ -25,11 +25,11 @@ namespace Azure.AI.Projects.Agents
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
         /// <param name="label"> The optional display label for the binding. </param>
-        /// <param name="incomingCallUrl"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
+        /// <param name="incomingCallUri"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
         /// <param name="etag"> The entity tag to send in the `If-Match` header when updating or deleting this binding. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="phoneNumber"> The Twilio E.164 phone number. </param>
-        internal TwilioTelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUrl, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties, string phoneNumber) : base(id, provider, connectionName, label, incomingCallUrl, etag, additionalBinaryDataProperties)
+        internal TwilioTelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUri, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties, string phoneNumber) : base(id, provider, connectionName, label, incomingCallUri, etag, additionalBinaryDataProperties)
         {
             PhoneNumber = phoneNumber;
         }

@@ -10,7 +10,7 @@ using OpenAI.Realtime;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> OpenAI semantic VAD turn-detection settings. </summary>
-    public partial class VoiceAgentSemanticVadTurnDetection : VoiceAgentTurnDetectionConfig
+    public partial class VoiceAgentSemanticVadTurnDetection : VoiceAgentTurnDetectionConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentSemanticVadTurnDetection"/>. </summary>
 #pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
@@ -24,24 +24,24 @@ namespace Azure.AI.Projects.Agents
         /// <param name="autoTruncate"> Whether the input audio buffer is truncated automatically when speech stops. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="eagerness"></param>
-        /// <param name="createResponse"></param>
-        /// <param name="interruptResponse"></param>
+        /// <param name="createResponseEnabled"></param>
+        /// <param name="interruptResponseEnabled"></param>
         [Experimental("AAIP002")]
-        internal VoiceAgentSemanticVadTurnDetection(VoiceAgentTurnDetectionType @type, bool? autoTruncate, IDictionary<string, BinaryData> additionalBinaryDataProperties, RealtimeSemanticVadEagernessLevel? eagerness, bool? createResponse, bool? interruptResponse) : base(@type, autoTruncate, additionalBinaryDataProperties)
+        internal VoiceAgentSemanticVadTurnDetection(VoiceAgentTurnDetectionType @type, bool? autoTruncate, IDictionary<string, BinaryData> additionalBinaryDataProperties, RealtimeSemanticVadEagernessLevel? eagerness, bool? createResponseEnabled, bool? interruptResponseEnabled) : base(@type, autoTruncate, additionalBinaryDataProperties)
         {
             Eagerness = eagerness;
-            CreateResponse = createResponse;
-            InterruptResponse = interruptResponse;
+            CreateResponseEnabled = createResponseEnabled;
+            InterruptResponseEnabled = interruptResponseEnabled;
         }
 
         /// <summary> Gets or sets the Eagerness. </summary>
         [Experimental("AAIP002")]
         public RealtimeSemanticVadEagernessLevel? Eagerness { get; set; }
 
-        /// <summary> Gets or sets the CreateResponse. </summary>
-        public bool? CreateResponse { get; set; }
+        /// <summary> Gets or sets the CreateResponseEnabled. </summary>
+        public bool? CreateResponseEnabled { get; set; }
 
-        /// <summary> Gets or sets the InterruptResponse. </summary>
-        public bool? InterruptResponse { get; set; }
+        /// <summary> Gets or sets the InterruptResponseEnabled. </summary>
+        public bool? InterruptResponseEnabled { get; set; }
     }
 }

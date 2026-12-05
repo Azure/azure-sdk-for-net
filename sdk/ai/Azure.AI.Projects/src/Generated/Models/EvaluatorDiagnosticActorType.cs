@@ -50,7 +50,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="EvaluatorDiagnosticActorType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EvaluatorDiagnosticActorType?(string value) => value == null ? null : new EvaluatorDiagnosticActorType(value);
+        public static implicit operator EvaluatorDiagnosticActorType?(string value) => value == null ? (EvaluatorDiagnosticActorType?)null : new EvaluatorDiagnosticActorType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -60,7 +60,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="LiveDecisionInputItemParamType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LiveDecisionInputItemParamType?(string value) => value == null ? null : new LiveDecisionInputItemParamType(value);
+        public static implicit operator LiveDecisionInputItemParamType?(string value) => value == null ? (LiveDecisionInputItemParamType?)null : new LiveDecisionInputItemParamType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

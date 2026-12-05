@@ -139,8 +139,6 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable CS0612 // This generated code references obsolete functionality.
-#pragma warning disable CS0618 // This generated code references obsolete functionality.
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal static ProjectsAgentDefinition DeserializeProjectsAgentDefinition(JsonElement element, ModelReaderWriterOptions options)
         {
@@ -166,8 +164,6 @@ namespace Azure.AI.Projects.Agents
             }
             return UnknownAgentDefinition.DeserializeUnknownAgentDefinition(element, options);
         }
-#pragma warning restore CS0612 // This generated code references obsolete functionality.
-#pragma warning restore CS0618 // This generated code references obsolete functionality.
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
     }
 }

@@ -16,11 +16,11 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="DefinitionUpdatedDiagnosticChange"/>. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
         /// <param name="fieldChanges"> The functional field changes applied. </param>
-        internal DefinitionUpdatedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredOn, EvaluatorDiagnosticChangeType changeType, EvaluatorDiagnosticActor actor, IEnumerable<EvaluatorFieldChange> fieldChanges) : base(id, evaluatorVersion, occurredOn, changeType, EvaluatorDiagnosticType.DefinitionUpdated)
+        internal DefinitionUpdatedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredAt, EvaluatorDiagnosticChangeType changeType, EvaluatorDiagnosticActor actor, IEnumerable<EvaluatorFieldChange> fieldChanges) : base(id, evaluatorVersion, occurredAt, changeType, EvaluatorDiagnosticType.DefinitionUpdated)
         {
             Actor = actor;
             FieldChanges = fieldChanges.ToList();
@@ -29,14 +29,14 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="DefinitionUpdatedDiagnosticChange"/>. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="type"> The diagnostic change shape. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
         /// <param name="fieldChanges"> The functional field changes applied. </param>
-        internal DefinitionUpdatedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredOn, EvaluatorDiagnosticChangeType changeType, string explanation, EvaluatorDiagnosticType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, EvaluatorDiagnosticActor actor, IList<EvaluatorFieldChange> fieldChanges) : base(id, evaluatorVersion, occurredOn, changeType, explanation, @type, additionalBinaryDataProperties)
+        internal DefinitionUpdatedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredAt, EvaluatorDiagnosticChangeType changeType, string explanation, EvaluatorDiagnosticType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, EvaluatorDiagnosticActor actor, IList<EvaluatorFieldChange> fieldChanges) : base(id, evaluatorVersion, occurredAt, changeType, explanation, @type, additionalBinaryDataProperties)
         {
             Actor = actor;
             FieldChanges = fieldChanges;

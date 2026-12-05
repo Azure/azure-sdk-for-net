@@ -13,9 +13,9 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="TeamsPhoneExtensibilityTelephonyBindingListItem"/>. </summary>
         /// <param name="id"> The service-generated binding identifier. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
-        /// <param name="incomingCallUrl"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
+        /// <param name="incomingCallUri"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
         /// <param name="resourceAccountObjectId"> The Microsoft Teams resource-account object identifier as a GUID. </param>
-        internal TeamsPhoneExtensibilityTelephonyBindingListItem(string id, string connectionName, Uri incomingCallUrl, string resourceAccountObjectId) : base(id, TelephonyProvider.TeamsPhoneExtensibility, connectionName, incomingCallUrl)
+        internal TeamsPhoneExtensibilityTelephonyBindingListItem(string id, string connectionName, Uri incomingCallUri, string resourceAccountObjectId) : base(id, TelephonyProvider.TeamsPhoneExtensibility, connectionName, incomingCallUri)
         {
             ResourceAccountObjectId = resourceAccountObjectId;
         }
@@ -25,12 +25,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
         /// <param name="label"> The optional display label for the binding. </param>
-        /// <param name="incomingCallUrl"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
+        /// <param name="incomingCallUri"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
         /// <param name="etag"> The entity tag to send in the `If-Match` header when updating or deleting this binding. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="phoneNumber"> The optional display phone number for the Teams resource account. </param>
         /// <param name="resourceAccountObjectId"> The Microsoft Teams resource-account object identifier as a GUID. </param>
-        internal TeamsPhoneExtensibilityTelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUrl, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties, string phoneNumber, string resourceAccountObjectId) : base(id, provider, connectionName, label, incomingCallUrl, etag, additionalBinaryDataProperties)
+        internal TeamsPhoneExtensibilityTelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUri, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties, string phoneNumber, string resourceAccountObjectId) : base(id, provider, connectionName, label, incomingCallUri, etag, additionalBinaryDataProperties)
         {
             PhoneNumber = phoneNumber;
             ResourceAccountObjectId = resourceAccountObjectId;

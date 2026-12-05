@@ -93,7 +93,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentInputTranscriptionModel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentInputTranscriptionModel?(string value) => value == null ? null : new VoiceAgentInputTranscriptionModel(value);
+        public static implicit operator VoiceAgentInputTranscriptionModel?(string value) => value == null ? (VoiceAgentInputTranscriptionModel?)null : new VoiceAgentInputTranscriptionModel(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

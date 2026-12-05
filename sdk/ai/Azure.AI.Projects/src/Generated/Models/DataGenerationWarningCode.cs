@@ -43,7 +43,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="DataGenerationWarningCode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DataGenerationWarningCode?(string value) => value == null ? null : new DataGenerationWarningCode(value);
+        public static implicit operator DataGenerationWarningCode?(string value) => value == null ? (DataGenerationWarningCode?)null : new DataGenerationWarningCode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

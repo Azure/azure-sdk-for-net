@@ -39,11 +39,12 @@ public partial class EvaluationsDimension
     /// <param name="id"> The dimension identifier. </param>
     /// <param name="description"> What this dimension measures. </param>
     /// <param name="weight"> The configured dimension weight. </param>
-    public EvaluationsDimension(string id, string description, int weight)
+    public EvaluationsDimension(string id, string description, int? weight)
         : this(id, description, null, weight, null, null, new Dictionary<string, BinaryData>())
     {
     }
 }
+[CodeGenType("VersionedDatasetReference")] public partial class VersionedDatasetReference { }
 [CodeGenType("EndpointBasedEvaluatorDefinition")] public partial class EndpointBasedEvaluatorDefinition { }
 [CodeGenType("EvalResult")] public partial class EvalResult { }
 [CodeGenType("EvalRunResultCompareItem")] public partial class EvalRunResultCompareItem { }
@@ -137,6 +138,7 @@ public partial class EvaluatorGenerationInputs
 [CodeGenType("RecurrenceType")] internal readonly partial struct RecurrenceType { }
 [CodeGenType("RedTeam")] public partial class RedTeam { }
 [CodeGenType("RiskCategory")] public readonly partial struct RiskCategory { }
+[CodeGenType("RubricBasedEvaluatorDefinition")] public partial class RubricBasedEvaluatorDefinition { }
 [CodeGenType("SampleType")] internal readonly partial struct SampleType { }
 [CodeGenType("ScheduleProvisioningStatus")] public readonly partial struct ScheduleProvisioningStatus { }
 [CodeGenType("ScheduleRun")] public partial class ScheduleRun { }
@@ -144,6 +146,7 @@ public partial class EvaluatorGenerationInputs
 [CodeGenType("RedTeamTargetConfig")] public abstract partial class TargetConfig { }
 [CodeGenType("TaxonomyCategory")] public partial class TaxonomyCategory { }
 [CodeGenType("TaxonomySubCategory")] public partial class TaxonomySubCategory { }
+[CodeGenType("TracesEvaluatorGenerationJobSource")] public partial class TracesEvaluatorGenerationJobSource { }
 [CodeGenType("TriggerType")] internal readonly partial struct TriggerType { }
 [CodeGenType("UnknownEvaluationRuleAction")] internal partial class UnknownEvaluationRuleAction { }
 [CodeGenType("UnknownEvaluationTarget")] internal partial class UnknownEvaluationTarget { }
@@ -156,11 +159,3 @@ public partial class EvaluatorGenerationInputs
 [CodeGenType("UnknownScheduleTask")] internal partial class UnknownScheduleTask { }
 [CodeGenType("UnknownRedTeamTargetConfig")][Experimental("AAIP001")] internal partial class UnknownTargetConfig { }
 [CodeGenType("UnknownTrigger")] internal partial class UnknownTrigger { }
-
-// Mark experimental classes if they cannot be marked automatically.
-[CodeGenType("ProjectInsightsGetAllAsyncCollectionResult")][Experimental("AAIP001")] internal partial class ProjectInsightsGetAllAsyncCollectionResult { }
-[CodeGenType("ProjectInsightsGetAllCollectionResult")][Experimental("AAIP001")] internal partial class ProjectInsightsGetAllCollectionResult { }
-[CodeGenType("EvaluationTaxonomiesGetAllAsyncCollectionResult")][Experimental("AAIP001")] internal partial class EvaluationTaxonomiesGetAllAsyncCollectionResult { }
-[CodeGenType("EvaluationTaxonomiesGetAllCollectionResult")][Experimental("AAIP001")] internal partial class EvaluationTaxonomiesGetAllCollectionResult { }
-[CodeGenType("RedTeamsGetAllAsyncCollectionResult")][Experimental("AAIP001")] internal partial class RedTeamsGetAllAsyncCollectionResult { }
-[CodeGenType("RedTeamsGetAllCollectionResult")][Experimental("AAIP001")] internal partial class RedTeamsGetAllCollectionResult { }

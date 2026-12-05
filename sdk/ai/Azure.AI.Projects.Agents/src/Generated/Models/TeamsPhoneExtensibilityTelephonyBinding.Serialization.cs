@@ -114,7 +114,7 @@ namespace Azure.AI.Projects.Agents
             TelephonyProvider provider = default;
             string connectionName = default;
             string label = default;
-            Uri incomingCallUrl = default;
+            Uri incomingCallUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string phoneNumber = default;
             string resourceAccountObjectId = default;
@@ -142,7 +142,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("incoming_call_url"u8))
                 {
-                    DeserializeIncomingCallUrl(prop, ref incomingCallUrl);
+                    DeserializeIncomingCallUrl(prop, ref incomingCallUri);
                     continue;
                 }
                 if (prop.NameEquals("phone_number"u8))
@@ -165,7 +165,7 @@ namespace Azure.AI.Projects.Agents
                 provider,
                 connectionName,
                 label,
-                incomingCallUrl,
+                incomingCallUri,
                 additionalBinaryDataProperties,
                 phoneNumber,
                 resourceAccountObjectId);

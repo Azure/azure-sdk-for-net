@@ -75,7 +75,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCampaignStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCampaignStatus?(string value) => value == null ? null : new TelephonyCampaignStatus(value);
+        public static implicit operator TelephonyCampaignStatus?(string value) => value == null ? (TelephonyCampaignStatus?)null : new TelephonyCampaignStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -2,12 +2,12 @@
 // Licensed under the MIT License.
 
 using System;
-using System.ClientModel;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Text.Json;
 using System.Threading;
 using Microsoft.CodeAnalysis;
@@ -37,8 +37,8 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
     ];
     private static readonly string[] AudioOutputFactoryParameters =
     [
-        "format", "voice", "voiceType", "voiceLocale", "speed", "voiceTemperature", "customLexiconUrl",
-        "customTextNormalizationUrl", "preferLocales", "style", "pitch", "volume", "customVoiceEndpointId",
+        "format", "voice", "voiceType", "voiceLocale", "speed", "voiceTemperature", "customLexiconUri",
+        "customTextNormalizationUri", "preferLocales", "style", "pitch", "volume", "customVoiceEndpointId",
         "personalVoiceModel", "outputAudioTimestampTypes"
     ];
     private readonly Dictionary<string, ModelProvider> _models = new(StringComparer.Ordinal);
@@ -137,7 +137,7 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
         {
             method.Update(bodyStatements: BuildVoiceDefinitionDispatch(method));
         }
-        if (method.Signature.Name == "DeserializeVoiceAgentSubagentConfig")
+        if (method.Signature.Name == "DeserializeVoiceAgentSubagentConfiguration")
         {
             ValueExpression element = method.Signature.Parameters[0].AsVariable();
             ValueExpression options = method.Signature.Parameters[1].AsVariable();
@@ -165,7 +165,7 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
             method.Update(bodyStatements: body);
         }
         if (method.EnclosingType is ModelFactoryProvider && method.Signature.ReturnType?.Name is
-            "VoiceAgentLiveDefinition" or "VoiceAgentBaseDefinition" or "VoiceAgentAudioOutputConfig")
+            "VoiceAgentLiveDefinition" or "VoiceAgentBaseDefinition" or "VoiceAgentAudioOutputConfiguration")
         {
             UpdateVoiceFactory(method);
         }
@@ -485,9 +485,43 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
         string name = method.Signature.ReturnType.Name;
         string[] originalParameters = name switch
         {
-            "VoiceAgentAudioOutputConfig" => AudioOutputFactoryParameters,
+            "VoiceAgentAudioOutputConfiguration" => AudioOutputFactoryParameters,
             _ => null
         };
+        if (originalParameters != null)
+        {
+            HashSet<string> actualParameters = [.. method.Signature.Parameters.Select(parameter => parameter.Name)];
+            StringBuilder invalidParameters = new();
+            foreach (string parameter in originalParameters)
+            {
+                if (!actualParameters.Contains(parameter))
+                {
+                    invalidParameters.Append($"{parameter}, ");
+                }
+            }
+            if (invalidParameters.Length > 0)
+            {
+                invalidParameters.Remove(invalidParameters.Length - 2, 2);
+            }
+            string wrongParameters = invalidParameters.ToString();
+            invalidParameters.Clear();
+            IEnumerable<string> missingParameters = actualParameters.Except(originalParameters);
+            foreach (string missing in missingParameters)
+            {
+                invalidParameters.Append($"{missing}, ");
+            }
+            if (invalidParameters.Length > 0)
+            {
+                invalidParameters.Remove(invalidParameters.Length - 2, 2);
+            }
+            string missingParametersStr = invalidParameters.ToString();
+            string error = (string.IsNullOrEmpty(wrongParameters) ? "" : $"Expected parameters not in factory method: {wrongParameters}\n") +
+                           (string.IsNullOrEmpty(missingParametersStr) ? "" : $"Parameters in factory method, but not in the expected list: {wrongParameters}\n");
+            if (!string.IsNullOrEmpty(error))
+            {
+                throw new InvalidOperationException(error);
+            }
+        }
         // Keep the existing parameter order and append fields added by newer schemas.
         ParameterProvider[] parameters = originalParameters != null
             ? [
@@ -495,7 +529,7 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
                 .. method.Signature.Parameters.Where(parameter => parameter.Name is not ("kind" or "subProtocol") &&
                     !originalParameters.Contains(parameter.Name))
             ]
-            : method.Signature.Parameters.Where(parameter => parameter.Name != "kind").ToArray();
+            : [..method.Signature.Parameters.Where(parameter => parameter.Name != "kind")];
         IReadOnlyList<ParameterProvider> constructor = _models[name].FullConstructor.Signature.Parameters;
         List<MethodBodyStatement> body = [];
         foreach (MethodBodyStatement statement in method.BodyStatements)

@@ -25,17 +25,17 @@ namespace Azure.AI.Projects.Agents
         /// <param name="status"> Current lifecycle status. </param>
         /// <param name="error"> Error details — populated only on failure. </param>
         /// <param name="kind"> Work tracked by this monitor. </param>
-        /// <param name="createdOn"> Creation time of this operation. </param>
-        /// <param name="finishedOn"> When preparation, cancellation or deletion finished. </param>
+        /// <param name="createdAt"> Creation time of this operation. </param>
+        /// <param name="finishedAt"> When preparation, cancellation or deletion finished. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCampaignOperation(string id, AgentsJobStatus status, FoundryOpenAIError error, TelephonyCampaignOperationKind kind, DateTimeOffset createdOn, DateTimeOffset? finishedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCampaignOperation(string id, AgentsJobStatus status, FoundryOpenAIError error, TelephonyCampaignOperationKind kind, DateTimeOffset createdAt, DateTimeOffset? finishedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Status = status;
             Error = error;
             Kind = kind;
-            CreatedOn = createdOn;
-            FinishedOn = finishedOn;
+            CreatedAt = createdAt;
+            FinishedAt = finishedAt;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -52,9 +52,9 @@ namespace Azure.AI.Projects.Agents
         public TelephonyCampaignOperationKind Kind { get; }
 
         /// <summary> Creation time of this operation. </summary>
-        public DateTimeOffset CreatedOn { get; }
+        public DateTimeOffset CreatedAt { get; }
 
         /// <summary> When preparation, cancellation or deletion finished. </summary>
-        public DateTimeOffset? FinishedOn { get; }
+        public DateTimeOffset? FinishedAt { get; }
     }
 }

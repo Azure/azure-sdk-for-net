@@ -53,7 +53,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentProfanityFilterMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentProfanityFilterMode?(string value) => value == null ? null : new VoiceAgentProfanityFilterMode(value);
+        public static implicit operator VoiceAgentProfanityFilterMode?(string value) => value == null ? (VoiceAgentProfanityFilterMode?)null : new VoiceAgentProfanityFilterMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

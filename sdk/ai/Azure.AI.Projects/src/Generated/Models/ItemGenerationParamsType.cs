@@ -68,7 +68,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="ItemGenerationParamsType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ItemGenerationParamsType?(string value) => value == null ? null : new ItemGenerationParamsType(value);
+        public static implicit operator ItemGenerationParamsType?(string value) => value == null ? (ItemGenerationParamsType?)null : new ItemGenerationParamsType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

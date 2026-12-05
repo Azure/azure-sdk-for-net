@@ -13,23 +13,23 @@ namespace Azure.AI.Projects.Agents
     public partial class AtTimeSchedule : TelephonyCampaignSchedule
     {
         /// <summary> Initializes a new instance of <see cref="AtTimeSchedule"/>. </summary>
-        /// <param name="scheduledOn"> Common earliest dispatch time; successful preparation is required. </param>
-        public AtTimeSchedule(DateTimeOffset scheduledOn) : base(TelephonyCampaignScheduleType.Scheduled)
+        /// <param name="scheduledAt"> Common earliest dispatch time; successful preparation is required. </param>
+        public AtTimeSchedule(DateTimeOffset scheduledAt) : base(TelephonyCampaignScheduleType.Scheduled)
         {
-            ScheduledOn = scheduledOn;
+            ScheduledAt = scheduledAt;
         }
 
         /// <summary> Initializes a new instance of <see cref="AtTimeSchedule"/>. </summary>
         /// <param name="type"> How each recipient's earliest dispatch time is determined. </param>
-        /// <param name="expiresOn"> Exclusive deadline for new attempts, including retries; active calls may finish. Must be later than every scheduled_at. </param>
+        /// <param name="expiresAt"> Exclusive deadline for new attempts, including retries; active calls may finish. Must be later than every scheduled_at. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="scheduledOn"> Common earliest dispatch time; successful preparation is required. </param>
-        internal AtTimeSchedule(TelephonyCampaignScheduleType @type, DateTimeOffset? expiresOn, IDictionary<string, BinaryData> additionalBinaryDataProperties, DateTimeOffset scheduledOn) : base(@type, expiresOn, additionalBinaryDataProperties)
+        /// <param name="scheduledAt"> Common earliest dispatch time; successful preparation is required. </param>
+        internal AtTimeSchedule(TelephonyCampaignScheduleType @type, DateTimeOffset? expiresAt, IDictionary<string, BinaryData> additionalBinaryDataProperties, DateTimeOffset scheduledAt) : base(@type, expiresAt, additionalBinaryDataProperties)
         {
-            ScheduledOn = scheduledOn;
+            ScheduledAt = scheduledAt;
         }
 
         /// <summary> Common earliest dispatch time; successful preparation is required. </summary>
-        public DateTimeOffset ScheduledOn { get; set; }
+        public DateTimeOffset ScheduledAt { get; set; }
     }
 }

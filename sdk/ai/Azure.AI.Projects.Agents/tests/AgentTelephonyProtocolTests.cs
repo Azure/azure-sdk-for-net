@@ -516,7 +516,7 @@ public class AgentTelephonyProtocolTests
             case ClientResult<TelephonyBinding> binding:
                 Assert.That(binding.Value, Is.TypeOf<TwilioTelephonyBinding>());
                 Assert.That(binding.Value.Id, Is.EqualTo("fake-binding"));
-                Assert.That(binding.Value.IncomingCallUrl.AbsoluteUri, Is.EqualTo("https://example.com/incoming"));
+                Assert.That(binding.Value.IncomingCallUri.AbsoluteUri, Is.EqualTo("https://example.com/incoming"));
                 break;
             case ClientResult<TelephonyCallRecord> call:
                 Assert.That(call.Value.Id, Is.EqualTo("fake-call"));

@@ -93,10 +93,10 @@ namespace Azure.AI.Projects.Agents
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("server_label"u8);
             writer.WriteStringValue(ServerLabel);
-            if (Optional.IsDefined(ServerUrl))
+            if (Optional.IsDefined(ServerUri))
             {
                 writer.WritePropertyName("server_url"u8);
-                writer.WriteStringValue(ServerUrl.AbsoluteUri);
+                writer.WriteStringValue(ServerUri.AbsoluteUri);
             }
             if (Optional.IsDefined(Authorization))
             {
@@ -151,7 +151,7 @@ namespace Azure.AI.Projects.Agents
                     writer.WriteStartArray();
                     foreach (CallableToolAllowedCaller item in AllowedCallers)
                     {
-                        writer.WriteStringValue(item.ToSerialString());
+                        writer.WriteStringValue(item.ToString());
                     }
                     writer.WriteEndArray();
                 }
@@ -182,8 +182,6 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("project_connection_id"u8);
                 writer.WriteStringValue(ProjectConnectionId);
             }
-#pragma warning disable CS0612 // This generated code references obsolete functionality.
-#pragma warning disable CS0618 // This generated code references obsolete functionality.
             if (Optional.IsCollectionDefined(ToolConfigs))
             {
                 writer.WritePropertyName("tool_configs"u8);
@@ -200,8 +198,6 @@ namespace Azure.AI.Projects.Agents
                 }
                 writer.WriteEndObject();
             }
-#pragma warning restore CS0618 // This generated code references obsolete functionality.
-#pragma warning restore CS0612 // This generated code references obsolete functionality.
             if (Optional.IsDefined(ResponseScheduling))
             {
                 writer.WritePropertyName("response_scheduling"u8);
@@ -243,7 +239,7 @@ namespace Azure.AI.Projects.Agents
             VoiceAgentToolType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string serverLabel = default;
-            Uri serverUrl = default;
+            Uri serverUri = default;
             string authorization = default;
             string serverDescription = default;
             IDictionary<string, string> headers = new ChangeTrackingDictionary<string, string>();
@@ -273,7 +269,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    serverUrl = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    serverUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("authorization"u8))
@@ -324,7 +320,7 @@ namespace Azure.AI.Projects.Agents
                     List<CallableToolAllowedCaller> array = new List<CallableToolAllowedCaller>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(item.GetString().ToCallableToolAllowedCaller());
+                        array.Add(new CallableToolAllowedCaller(item.GetString()));
                     }
                     allowedCallers = array;
                     continue;
@@ -392,7 +388,7 @@ namespace Azure.AI.Projects.Agents
                 @type,
                 additionalBinaryDataProperties,
                 serverLabel,
-                serverUrl,
+                serverUri,
                 authorization,
                 serverDescription,
                 headers,

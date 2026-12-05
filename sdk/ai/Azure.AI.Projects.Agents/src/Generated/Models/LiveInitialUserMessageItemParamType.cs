@@ -44,7 +44,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="LiveInitialUserMessageItemParamType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LiveInitialUserMessageItemParamType?(string value) => value == null ? null : new LiveInitialUserMessageItemParamType(value);
+        public static implicit operator LiveInitialUserMessageItemParamType?(string value) => value == null ? (LiveInitialUserMessageItemParamType?)null : new LiveInitialUserMessageItemParamType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

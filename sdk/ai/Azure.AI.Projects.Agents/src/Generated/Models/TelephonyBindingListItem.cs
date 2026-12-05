@@ -20,14 +20,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="id"> The service-generated binding identifier. </param>
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
-        /// <param name="incomingCallUrl"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
+        /// <param name="incomingCallUri"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
-        private protected TelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, Uri incomingCallUrl)
+        private protected TelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, Uri incomingCallUri)
         {
             Id = id;
             Provider = provider;
             ConnectionName = connectionName;
-            IncomingCallUrl = incomingCallUrl;
+            IncomingCallUri = incomingCallUri;
         }
 #pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
@@ -36,17 +36,17 @@ namespace Azure.AI.Projects.Agents
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
         /// <param name="label"> The optional display label for the binding. </param>
-        /// <param name="incomingCallUrl"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
+        /// <param name="incomingCallUri"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
         /// <param name="etag"> The entity tag to send in the `If-Match` header when updating or deleting this binding. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
 #pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
-        internal TelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUrl, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUri, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Provider = provider;
             ConnectionName = connectionName;
             Label = label;
-            IncomingCallUrl = incomingCallUrl;
+            IncomingCallUri = incomingCallUri;
             Etag = etag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -65,7 +65,7 @@ namespace Azure.AI.Projects.Agents
         public string Label { get; }
 
         /// <summary> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </summary>
-        public Uri IncomingCallUrl { get; }
+        public Uri IncomingCallUri { get; }
 
         /// <summary> The entity tag to send in the `If-Match` header when updating or deleting this binding. </summary>
         public string Etag { get; }

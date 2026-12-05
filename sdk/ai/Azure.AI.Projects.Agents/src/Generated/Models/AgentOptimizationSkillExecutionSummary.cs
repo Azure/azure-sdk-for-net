@@ -15,27 +15,27 @@ namespace Azure.AI.Projects.Agents
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="AgentOptimizationSkillExecutionSummary"/>. </summary>
-        /// <param name="updatedOn"> Time the recorded execution facts last changed, as a UTC Unix timestamp in seconds. </param>
+        /// <param name="updatedAt"> Time the recorded execution facts last changed, as a UTC Unix timestamp in seconds. </param>
         /// <param name="steps"> At most eleven distinct steps in pipeline order. Older snapshots may omit collect_feedback or evaluate_training_traces. </param>
-        internal AgentOptimizationSkillExecutionSummary(DateTimeOffset updatedOn, IEnumerable<AgentOptimizationSkillExecutionStep> steps)
+        internal AgentOptimizationSkillExecutionSummary(DateTimeOffset updatedAt, IEnumerable<AgentOptimizationSkillExecutionStep> steps)
         {
-            UpdatedOn = updatedOn;
+            UpdatedAt = updatedAt;
             Steps = steps.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="AgentOptimizationSkillExecutionSummary"/>. </summary>
-        /// <param name="updatedOn"> Time the recorded execution facts last changed, as a UTC Unix timestamp in seconds. </param>
+        /// <param name="updatedAt"> Time the recorded execution facts last changed, as a UTC Unix timestamp in seconds. </param>
         /// <param name="steps"> At most eleven distinct steps in pipeline order. Older snapshots may omit collect_feedback or evaluate_training_traces. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentOptimizationSkillExecutionSummary(DateTimeOffset updatedOn, IList<AgentOptimizationSkillExecutionStep> steps, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentOptimizationSkillExecutionSummary(DateTimeOffset updatedAt, IList<AgentOptimizationSkillExecutionStep> steps, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            UpdatedOn = updatedOn;
+            UpdatedAt = updatedAt;
             Steps = steps;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Time the recorded execution facts last changed, as a UTC Unix timestamp in seconds. </summary>
-        public DateTimeOffset UpdatedOn { get; }
+        public DateTimeOffset UpdatedAt { get; }
 
         /// <summary> At most eleven distinct steps in pipeline order. Older snapshots may omit collect_feedback or evaluate_training_traces. </summary>
         public IList<AgentOptimizationSkillExecutionStep> Steps { get; }

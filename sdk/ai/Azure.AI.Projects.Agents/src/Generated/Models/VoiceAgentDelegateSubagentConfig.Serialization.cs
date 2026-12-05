@@ -10,7 +10,7 @@ using System.Text.Json;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Configuration for referenced Foundry agents invoked as delegated background specialists. </summary>
-    public partial class VoiceAgentDelegateSubagentConfig : VoiceAgentSubagentConfig, IJsonModel<VoiceAgentDelegateSubagentConfig>
+    public partial class VoiceAgentDelegateSubagentConfig : VoiceAgentSubagentConfiguration, IJsonModel<VoiceAgentDelegateSubagentConfig>
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentDelegateSubagentConfig"/> for deserialization. </summary>
         internal VoiceAgentDelegateSubagentConfig()
@@ -19,7 +19,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override VoiceAgentSubagentConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override VoiceAgentSubagentConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDelegateSubagentConfig>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -91,7 +91,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override VoiceAgentSubagentConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override VoiceAgentSubagentConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentDelegateSubagentConfig>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

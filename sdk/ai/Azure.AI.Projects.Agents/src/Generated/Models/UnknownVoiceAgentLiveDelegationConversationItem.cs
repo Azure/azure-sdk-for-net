@@ -17,8 +17,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="responseId"> The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations. </param>
         /// <param name="target"> The configured delegation owner. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
-        internal UnknownVoiceAgentLiveDelegationConversationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdOn) : base(@type != default ? @type : "unknown", id, additionalBinaryDataProperties, responseId, target != default ? target : "unknown", createdOn)
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
+        internal UnknownVoiceAgentLiveDelegationConversationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdAt) : base(@type != default ? @type : "unknown", id, additionalBinaryDataProperties, responseId, target != default ? target : "unknown", createdAt)
         {
         }
     }

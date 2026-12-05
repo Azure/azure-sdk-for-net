@@ -322,7 +322,7 @@ public partial class BetaVoiceAgentsTelephony
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-        return new BetaVoiceAgentsTelephonyGetTelephonyCallsCollectionResultOfT(
+        return new GetTelephonyCallsCollectionResultOfT(
             client: this,
             agentName: agentName,
             foundryFeatures: default,
@@ -369,7 +369,7 @@ public partial class BetaVoiceAgentsTelephony
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-        return new BetaVoiceAgentsTelephonyGetTelephonyCallsAsyncCollectionResultOfT(
+        return new GetTelephonyCallsAsyncCollectionResultOfT(
             client: this,
             agentName: agentName,
             foundryFeatures: default,

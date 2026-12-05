@@ -83,7 +83,7 @@ namespace Azure.AI.Projects.Agents
             writer.WritePropertyName("target"u8);
             writer.WriteStringValue(Target.ToString());
             writer.WritePropertyName("created_at"u8);
-            writer.WriteNumberValue(CreatedOn, "U");
+            writer.WriteNumberValue(CreatedAt, "U");
         }
 
         /// <param name="reader"> The JSON reader. </param>

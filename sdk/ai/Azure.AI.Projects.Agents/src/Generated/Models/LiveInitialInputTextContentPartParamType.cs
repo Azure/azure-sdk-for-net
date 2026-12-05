@@ -44,7 +44,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="LiveInitialInputTextContentPartParamType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LiveInitialInputTextContentPartParamType?(string value) => value == null ? null : new LiveInitialInputTextContentPartParamType(value);
+        public static implicit operator LiveInitialInputTextContentPartParamType?(string value) => value == null ? (LiveInitialInputTextContentPartParamType?)null : new LiveInitialInputTextContentPartParamType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

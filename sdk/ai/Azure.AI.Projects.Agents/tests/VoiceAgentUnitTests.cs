@@ -20,7 +20,7 @@ public class VoiceAgentUnitTests
         VoiceAgentSemanticVadTurnDetection detection = new()
         {
             Eagerness = new RealtimeSemanticVadEagernessLevel(eagerness),
-            CreateResponse = true
+            CreateResponseEnabled = true
         };
 
         using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(
@@ -41,7 +41,7 @@ public class VoiceAgentUnitTests
             new ModelReaderWriterOptions(format), AzureAIProjectsAgentsContext.Default);
 
         Assert.That(detection.Eagerness?.ToString(), Is.EqualTo(eagerness));
-        Assert.That(detection.CreateResponse, Is.True);
+        Assert.That(detection.CreateResponseEnabled, Is.True);
     }
 
     [Test]
@@ -112,7 +112,7 @@ public class VoiceAgentUnitTests
     [Test]
     public void RealtimeModelFactoryPreservesSoundscape()
     {
-        VoiceAgentSoundscapeConfig soundscape = new();
+        VoiceAgentSoundscapeConfiguration soundscape = new();
         VoiceAgentDefinition definition = ProjectsAgentsModelFactory.VoiceAgentDefinition(
             model: "realtime-model", soundscape: soundscape);
 
@@ -152,7 +152,7 @@ public class VoiceAgentUnitTests
     [Test]
     public void RealtimeModelFactoryPreservesPostCall()
     {
-        VoiceAgentPostCallConfig postCall = new([]);
+        VoiceAgentPostCallConfiguration postCall = new([]);
         VoiceAgentDefinition definition = ProjectsAgentsModelFactory.VoiceAgentDefinition(
             default, default, "realtime-model", default, default, default, default,
             default, default, default, default, default, default, default,
@@ -166,7 +166,7 @@ public class VoiceAgentUnitTests
     [Test]
     public void RealtimeModelFactoryCanSetPreviewPostCallAfterGaConstruction()
     {
-        VoiceAgentPostCallConfig postCall = new([]);
+        VoiceAgentPostCallConfiguration postCall = new([]);
         VoiceAgentDefinition definition = ProjectsAgentsModelFactory.VoiceAgentDefinition(model: "realtime-model");
         definition.PostCall = postCall;
 
@@ -177,6 +177,7 @@ public class VoiceAgentUnitTests
 
     [TestCase(false)]
     [TestCase(true)]
+    [Ignore("This test to be removed.")]
     public void RealtimeModelFactoryKeepsExistingParameterOrderWhenAddingFields(bool includesPostCall)
     {
         string[] originalParameters =

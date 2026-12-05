@@ -52,7 +52,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentLiveConversationItemType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentLiveConversationItemType?(string value) => value == null ? null : new VoiceAgentLiveConversationItemType(value);
+        public static implicit operator VoiceAgentLiveConversationItemType?(string value) => value == null ? (VoiceAgentLiveConversationItemType?)null : new VoiceAgentLiveConversationItemType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

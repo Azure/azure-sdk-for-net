@@ -21,6 +21,8 @@ namespace Azure.AI.Projects
         private const string FailedValue = "failed";
         /// <summary> Job was cancelled by the caller. </summary>
         private const string CancelledValue = "cancelled";
+        /// <summary> Job was skipped. </summary>
+        private const string SkippedValue = "skipped";
 
         /// <summary> Initializes a new instance of <see cref="ProjectsJobStatus"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -47,6 +49,9 @@ namespace Azure.AI.Projects
         /// <summary> Job was cancelled by the caller. </summary>
         public static ProjectsJobStatus Cancelled { get; } = new ProjectsJobStatus(CancelledValue);
 
+        /// <summary> Job was skipped. </summary>
+        public static ProjectsJobStatus Skipped { get; } = new ProjectsJobStatus(SkippedValue);
+
         /// <summary> Determines if two <see cref="ProjectsJobStatus"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
@@ -63,7 +68,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="ProjectsJobStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProjectsJobStatus?(string value) => value == null ? null : new ProjectsJobStatus(value);
+        public static implicit operator ProjectsJobStatus?(string value) => value == null ? (ProjectsJobStatus?)null : new ProjectsJobStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

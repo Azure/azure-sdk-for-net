@@ -148,7 +148,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="LiveServerEventType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LiveServerEventType?(string value) => value == null ? null : new LiveServerEventType(value);
+        public static implicit operator LiveServerEventType?(string value) => value == null ? (LiveServerEventType?)null : new LiveServerEventType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

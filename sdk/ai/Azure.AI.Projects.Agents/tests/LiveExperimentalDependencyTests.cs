@@ -65,7 +65,6 @@ public class LiveExperimentalDependencyTests
     [TestCase(typeof(ProjectsAgentDefinition))]
     [TestCase(typeof(DeclarativeAgentDefinition))]
     [TestCase(typeof(ProjectsAgentRecord))]
-    [TestCase(typeof(AgentReference))]
     [TestCase(typeof(ContentFilterConfiguration))]
     [TestCase(typeof(AgentAdministrationClient))]
     [TestCase(typeof(ProjectsAgentsModelFactory))]
@@ -78,7 +77,6 @@ public class LiveExperimentalDependencyTests
         => Assert.That(ExperimentalDiagnosticIds(type), Is.EqualTo(new[] { "OPENAI001" }));
 
     [TestCase(typeof(ProjectsAgentDefinition))]
-    [TestCase(typeof(AgentReference))]
     [TestCase(typeof(ContentFilterConfiguration))]
     public void StableFactoriesRemainNonExperimental(Type modelType)
     {

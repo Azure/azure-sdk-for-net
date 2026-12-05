@@ -3,11 +3,7 @@
 
 using Extensions.Plugin.Visitors;
 using Microsoft.TypeSpec.Generator;
-using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Reflection.Emit;
-using System.Text;
 
 namespace Extensions.Plugin
 {
@@ -25,6 +21,7 @@ namespace Extensions.Plugin
             generator.AddVisitor(new VoiceAgentLiveVisitor());
             generator.AddVisitor(new VoiceAgentTelephonyPaginationVisitor());
             generator.AddVisitor(new TelephonyCampaignOperationVisitor());
+            generator.AddVisitor(new PreserveDateNamesVisitor());
             generator.AddVisitor(new SerializationOverrideVisitor());
             // ExperimentalAttributeVisitor runs first so our intentional AAIP001 marking (driven by the
             // TypeSpec required-preview metadata) wins for any declaration that is experimental both because

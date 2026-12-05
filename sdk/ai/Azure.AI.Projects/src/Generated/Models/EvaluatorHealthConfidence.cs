@@ -55,7 +55,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="EvaluatorHealthConfidence"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EvaluatorHealthConfidence?(string value) => value == null ? null : new EvaluatorHealthConfidence(value);
+        public static implicit operator EvaluatorHealthConfidence?(string value) => value == null ? (EvaluatorHealthConfidence?)null : new EvaluatorHealthConfidence(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

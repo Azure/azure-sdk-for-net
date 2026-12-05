@@ -11,32 +11,32 @@ namespace Azure.AI.Projects.Agents
     public partial class AgentOptimizationFixedTraceWindow : AgentOptimizationTraceWindow
     {
         /// <summary> Initializes a new instance of <see cref="AgentOptimizationFixedTraceWindow"/>. </summary>
-        /// <param name="startsOn"> Inclusive UTC Unix timestamp in seconds, at or after the Unix epoch. Must precede the effective end_time after truncation to job submission time. The service rejects empty or inverted effective intervals. </param>
-        /// <param name="endsOn"> Exclusive UTC Unix timestamp in seconds. A future value is truncated to job submission time, and the effective end is returned in the job configuration. The service does not wait for future traces. </param>
-        public AgentOptimizationFixedTraceWindow(DateTimeOffset startsOn, DateTimeOffset endsOn) : base(AgentOptimizationTraceWindowType.Fixed)
+        /// <param name="startsAt"> Inclusive UTC Unix timestamp in seconds, at or after the Unix epoch. Must precede the effective end_time after truncation to job submission time. The service rejects empty or inverted effective intervals. </param>
+        /// <param name="endsAt"> Exclusive UTC Unix timestamp in seconds. A future value is truncated to job submission time, and the effective end is returned in the job configuration. The service does not wait for future traces. </param>
+        public AgentOptimizationFixedTraceWindow(DateTimeOffset startsAt, DateTimeOffset endsAt) : base(AgentOptimizationTraceWindowType.Fixed)
         {
-            StartsOn = startsOn;
-            EndsOn = endsOn;
+            StartsAt = startsAt;
+            EndsAt = endsAt;
         }
 
         /// <summary> Initializes a new instance of <see cref="AgentOptimizationFixedTraceWindow"/>. </summary>
         /// <param name="type"> Trace window discriminator. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="startsOn"> Inclusive UTC Unix timestamp in seconds, at or after the Unix epoch. Must precede the effective end_time after truncation to job submission time. The service rejects empty or inverted effective intervals. </param>
-        /// <param name="endsOn"> Exclusive UTC Unix timestamp in seconds. A future value is truncated to job submission time, and the effective end is returned in the job configuration. The service does not wait for future traces. </param>
+        /// <param name="startsAt"> Inclusive UTC Unix timestamp in seconds, at or after the Unix epoch. Must precede the effective end_time after truncation to job submission time. The service rejects empty or inverted effective intervals. </param>
+        /// <param name="endsAt"> Exclusive UTC Unix timestamp in seconds. A future value is truncated to job submission time, and the effective end is returned in the job configuration. The service does not wait for future traces. </param>
         /// <param name="maxTraces"> Maximum number of trace conversations to select, from 1 to 100 inclusive. If omitted, the service defaults to 100. Selects the latest matching readable traces before collecting their annotations or evaluation results; feedback availability does not affect selection priority. </param>
-        internal AgentOptimizationFixedTraceWindow(AgentOptimizationTraceWindowType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, DateTimeOffset startsOn, DateTimeOffset endsOn, int? maxTraces) : base(@type, additionalBinaryDataProperties)
+        internal AgentOptimizationFixedTraceWindow(AgentOptimizationTraceWindowType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, DateTimeOffset startsAt, DateTimeOffset endsAt, int? maxTraces) : base(@type, additionalBinaryDataProperties)
         {
-            StartsOn = startsOn;
-            EndsOn = endsOn;
+            StartsAt = startsAt;
+            EndsAt = endsAt;
             MaxTraces = maxTraces;
         }
 
         /// <summary> Inclusive UTC Unix timestamp in seconds, at or after the Unix epoch. Must precede the effective end_time after truncation to job submission time. The service rejects empty or inverted effective intervals. </summary>
-        public DateTimeOffset StartsOn { get; set; }
+        public DateTimeOffset StartsAt { get; set; }
 
         /// <summary> Exclusive UTC Unix timestamp in seconds. A future value is truncated to job submission time, and the effective end is returned in the job configuration. The service does not wait for future traces. </summary>
-        public DateTimeOffset EndsOn { get; set; }
+        public DateTimeOffset EndsAt { get; set; }
 
         /// <summary> Maximum number of trace conversations to select, from 1 to 100 inclusive. If omitted, the service defaults to 100. Selects the latest matching readable traces before collecting their annotations or evaluation results; feedback availability does not affect selection priority. </summary>
         public int? MaxTraces { get; set; }

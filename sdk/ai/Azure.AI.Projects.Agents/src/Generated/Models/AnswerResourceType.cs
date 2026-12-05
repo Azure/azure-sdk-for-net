@@ -54,7 +54,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AnswerResourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AnswerResourceType?(string value) => value == null ? null : new AnswerResourceType(value);
+        public static implicit operator AnswerResourceType?(string value) => value == null ? (AnswerResourceType?)null : new AnswerResourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

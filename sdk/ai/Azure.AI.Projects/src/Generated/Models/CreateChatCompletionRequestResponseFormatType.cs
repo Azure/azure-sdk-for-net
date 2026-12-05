@@ -50,7 +50,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="CreateChatCompletionRequestResponseFormatType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CreateChatCompletionRequestResponseFormatType?(string value) => value == null ? null : new CreateChatCompletionRequestResponseFormatType(value);
+        public static implicit operator CreateChatCompletionRequestResponseFormatType?(string value) => value == null ? (CreateChatCompletionRequestResponseFormatType?)null : new CreateChatCompletionRequestResponseFormatType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

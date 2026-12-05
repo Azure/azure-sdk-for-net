@@ -45,7 +45,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="evaluation"> Evaluation summary, including reporting-only measurements for skill baseline and generated candidates. Omitted when no measurements are available. Missing scores do not imply success or zero. </param>
         /// <param name="promotion"> Promotion metadata. Omitted if this candidate has not been promoted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentOptimizationCandidate(string candidateId, string jobId, string name, AgentOptimizationCandidateStatus status, FoundryOpenAIError error, DateTimeOffset startedOn, AgentOptimizationCandidateOutput output, AgentOptimizationSkillExecutionSummary executionSummary, AgentOptimizationSkillResolvedContext resolvedContext, string rationale, IList<AgentOptimizationCandidateFile> files, string agentVersion, AgentOptimizationCandidateEvaluation evaluation, AgentOptimizationCandidatePromotionInfo promotion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentOptimizationCandidate(string candidateId, string jobId, string name, AgentOptimizationCandidateStatus status, FoundryOpenAIError error, DateTimeOffset startedOn, AgentOptimizationCandidateOutput output, AgentOptimizationSkillExecutionSummary executionSummary, AgentOptimizationSkillResolvedContext resolvedContext, string rationale, IList<AgentOptimizationCandidateFile> files, string agentVersion, AgentOptimizationCandidateEvaluation evaluation, AgentOptimizationCandidatePromotion promotion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CandidateId = candidateId;
             JobId = jobId;
@@ -104,6 +104,6 @@ namespace Azure.AI.Projects.Agents
         public AgentOptimizationCandidateEvaluation Evaluation { get; }
 
         /// <summary> Promotion metadata. Omitted if this candidate has not been promoted. </summary>
-        public AgentOptimizationCandidatePromotionInfo Promotion { get; }
+        public AgentOptimizationCandidatePromotion Promotion { get; }
     }
 }

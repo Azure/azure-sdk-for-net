@@ -15,8 +15,8 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="SipTelephonyBindingListItem"/>. </summary>
         /// <param name="id"> The service-generated binding identifier. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
-        /// <param name="incomingCallUrl"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
-        internal SipTelephonyBindingListItem(string id, string connectionName, Uri incomingCallUrl) : base(id, TelephonyProvider.Sip, connectionName, incomingCallUrl)
+        /// <param name="incomingCallUri"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
+        internal SipTelephonyBindingListItem(string id, string connectionName, Uri incomingCallUri) : base(id, TelephonyProvider.Sip, connectionName, incomingCallUri)
         {
             AllowedCallingNumbers = new ChangeTrackingList<string>();
         }
@@ -26,12 +26,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="provider"> The telephony provider. </param>
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
         /// <param name="label"> The optional display label for the binding. </param>
-        /// <param name="incomingCallUrl"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
+        /// <param name="incomingCallUri"> The service-generated HTTPS webhook or SIP/SIPS ingress URI to configure with the telephony provider. </param>
         /// <param name="etag"> The entity tag to send in the `If-Match` header when updating or deleting this binding. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="phoneNumber"> Optional display phone metadata, not a routing key. </param>
         /// <param name="allowedCallingNumbers"> Current exact E.164 caller numbers or restricted fully anchored patterns. </param>
-        internal SipTelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUrl, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties, string phoneNumber, IList<string> allowedCallingNumbers) : base(id, provider, connectionName, label, incomingCallUrl, etag, additionalBinaryDataProperties)
+        internal SipTelephonyBindingListItem(string id, TelephonyProvider provider, string connectionName, string label, Uri incomingCallUri, string etag, IDictionary<string, BinaryData> additionalBinaryDataProperties, string phoneNumber, IList<string> allowedCallingNumbers) : base(id, provider, connectionName, label, incomingCallUri, etag, additionalBinaryDataProperties)
         {
             PhoneNumber = phoneNumber;
             AllowedCallingNumbers = allowedCallingNumbers;

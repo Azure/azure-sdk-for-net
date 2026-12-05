@@ -14,8 +14,8 @@ namespace Azure.AI.Projects.Agents
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentLiveClientDelegationConversationItem"/>. </summary>
         /// <param name="id"> Item ID used for retrieval. Foundry assigns speech IDs; delegation IDs retain their native value. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
-        internal VoiceAgentLiveClientDelegationConversationItem(string id, DateTimeOffset createdOn) : base(id, VoiceAgentLiveDelegationTarget.Client, createdOn)
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
+        internal VoiceAgentLiveClientDelegationConversationItem(string id, DateTimeOffset createdAt) : base(id, VoiceAgentLiveDelegationTarget.Client, createdAt)
         {
         }
 
@@ -25,10 +25,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="responseId"> The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations. </param>
         /// <param name="target"> The configured delegation owner. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
         /// <param name="commentary"> Guidance for Live to communicate to the user, when accepted. </param>
         /// <param name="thinking"> Accepted background context, not private reasoning or a request to speak. </param>
-        internal VoiceAgentLiveClientDelegationConversationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdOn, string commentary, string thinking) : base(@type, id, additionalBinaryDataProperties, responseId, target, createdOn)
+        internal VoiceAgentLiveClientDelegationConversationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdAt, string commentary, string thinking) : base(@type, id, additionalBinaryDataProperties, responseId, target, createdAt)
         {
             Commentary = commentary;
             Thinking = thinking;

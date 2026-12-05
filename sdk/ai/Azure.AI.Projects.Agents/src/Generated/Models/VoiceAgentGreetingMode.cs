@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentGreetingMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentGreetingMode?(string value) => value == null ? null : new VoiceAgentGreetingMode(value);
+        public static implicit operator VoiceAgentGreetingMode?(string value) => value == null ? (VoiceAgentGreetingMode?)null : new VoiceAgentGreetingMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

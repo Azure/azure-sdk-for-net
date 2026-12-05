@@ -164,9 +164,9 @@ public class Sample_VoiceEvaluation : EvaluationSampleBase
             ModelType = new VoiceModelType(voiceModelType),
             Model = voiceModel,
             Instructions = "You are a store assistant. The Springfield, Illinois store closes at nine PM every day. Ask for the location if needed. Answer briefly.",
-            Audio = new VoiceAgentAudioConfig
+            Audio = new VoiceAgentAudioConfiguration
             {
-                Output = new VoiceAgentAudioOutputConfig
+                Output = new VoiceAgentAudioOutputConfiguration
                 {
                     Voice = "en-US-AvaNeural",
                     VoiceType = VoiceType.AzureStandard

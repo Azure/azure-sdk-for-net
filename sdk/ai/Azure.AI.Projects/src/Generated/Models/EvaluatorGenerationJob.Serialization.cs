@@ -169,12 +169,12 @@ namespace Azure.AI.Projects.Evaluation
             if (options.Format != "W")
             {
                 writer.WritePropertyName("created_at"u8);
-                writer.WriteNumberValue(CreatedOn, "U");
+                writer.WriteNumberValue(CreatedAt, "U");
             }
-            if (options.Format != "W" && Optional.IsDefined(FinishedOn))
+            if (options.Format != "W" && Optional.IsDefined(FinishedAt))
             {
                 writer.WritePropertyName("finished_at"u8);
-                writer.WriteNumberValue(FinishedOn.Value, "U");
+                writer.WriteNumberValue(FinishedAt.Value, "U");
             }
             if (options.Format != "W" && Optional.IsDefined(Usage))
             {
@@ -252,8 +252,8 @@ namespace Azure.AI.Projects.Evaluation
             RubricScoring scoring = default;
             float? passThreshold = default;
             IReadOnlyList<EvaluationsDimension> dimensions = default;
-            DateTimeOffset createdOn = default;
-            DateTimeOffset? finishedOn = default;
+            DateTimeOffset createdAt = default;
+            DateTimeOffset? finishedAt = default;
             EvaluatorGenerationTokenUsage usage = default;
             IReadOnlyList<RubricGenerationInputQualityWarning> inputQualityWarnings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -360,7 +360,7 @@ namespace Azure.AI.Projects.Evaluation
                 }
                 if (prop.NameEquals("created_at"u8))
                 {
-                    createdOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    createdAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("finished_at"u8))
@@ -369,7 +369,7 @@ namespace Azure.AI.Projects.Evaluation
                     {
                         continue;
                     }
-                    finishedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    finishedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("usage"u8))
@@ -414,8 +414,8 @@ namespace Azure.AI.Projects.Evaluation
                 scoring,
                 passThreshold,
                 dimensions ?? new ChangeTrackingList<EvaluationsDimension>(),
-                createdOn,
-                finishedOn,
+                createdAt,
+                finishedAt,
                 usage,
                 inputQualityWarnings ?? new ChangeTrackingList<RubricGenerationInputQualityWarning>(),
                 additionalBinaryDataProperties);

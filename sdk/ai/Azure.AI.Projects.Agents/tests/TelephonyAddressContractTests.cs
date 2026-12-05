@@ -55,7 +55,7 @@ public class TelephonyAddressContractTests
         {
             Assert.That(restored, Is.TypeOf<TwilioTelephonyBinding>());
             Assert.That(restored.ConnectionName, Is.EqualTo("connection"));
-            Assert.That(restored.IncomingCallUrl, Is.Null);
+            Assert.That(restored.IncomingCallUri, Is.Null);
             Assert.That(((TwilioTelephonyBinding)restored).PhoneNumber, Is.EqualTo("+15555550100"));
         });
     }
@@ -83,7 +83,7 @@ public class TelephonyAddressContractTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(restored.IncomingCallUrl?.AbsoluteUri, Is.EqualTo(incomingCallUrl));
+            Assert.That(restored.IncomingCallUri?.AbsoluteUri, Is.EqualTo(incomingCallUrl));
             Assert.That(wire.RootElement.TryGetProperty("incoming_call_url", out _), Is.False);
             Assert.That(wire.RootElement.GetProperty("connection_name").GetString(), Is.EqualTo("connection"));
         });

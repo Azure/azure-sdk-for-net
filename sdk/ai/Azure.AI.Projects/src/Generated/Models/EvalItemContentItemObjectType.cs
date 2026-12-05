@@ -54,7 +54,7 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="EvalItemContentItemObjectType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EvalItemContentItemObjectType?(string value) => value == null ? null : new EvalItemContentItemObjectType(value);
+        public static implicit operator EvalItemContentItemObjectType?(string value) => value == null ? (EvalItemContentItemObjectType?)null : new EvalItemContentItemObjectType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

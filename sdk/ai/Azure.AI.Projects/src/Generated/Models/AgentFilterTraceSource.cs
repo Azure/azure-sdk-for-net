@@ -21,17 +21,17 @@ namespace Azure.AI.Projects
         /// <param name="agentId"> The identifier of the agent to filter traces by. </param>
         /// <param name="agentName"> The name of the agent to filter traces by. </param>
         /// <param name="agentVersion"> The version of the agent to filter traces by. </param>
-        /// <param name="startsOn"> Start time for the trace query window, expressed as a Unix timestamp (seconds). </param>
-        /// <param name="endsOn"> End time for the trace query window, expressed as a Unix timestamp (seconds). </param>
+        /// <param name="startsAt"> Start time for the trace query window, expressed as a Unix timestamp (seconds). </param>
+        /// <param name="endsAt"> End time for the trace query window, expressed as a Unix timestamp (seconds). </param>
         /// <param name="maxTraces"> Maximum number of traces to sample. Must be greater than 0. </param>
         /// <param name="filterStrategy"> The strategy used to filter traces. </param>
-        internal AgentFilterTraceSource(TraceSourceType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string agentId, string agentName, string agentVersion, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxTraces, FilterStrategyType? filterStrategy) : base(@type, additionalBinaryDataProperties)
+        internal AgentFilterTraceSource(TraceSourceType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string agentId, string agentName, string agentVersion, DateTimeOffset? startsAt, DateTimeOffset? endsAt, int? maxTraces, FilterStrategyType? filterStrategy) : base(@type, additionalBinaryDataProperties)
         {
             AgentId = agentId;
             AgentName = agentName;
             AgentVersion = agentVersion;
-            StartsOn = startsOn;
-            EndsOn = endsOn;
+            StartsAt = startsAt;
+            EndsAt = endsAt;
             MaxTraces = maxTraces;
             FilterStrategy = filterStrategy;
         }
@@ -46,10 +46,10 @@ namespace Azure.AI.Projects
         public string AgentVersion { get; set; }
 
         /// <summary> Start time for the trace query window, expressed as a Unix timestamp (seconds). </summary>
-        public DateTimeOffset? StartsOn { get; set; }
+        public DateTimeOffset? StartsAt { get; set; }
 
         /// <summary> End time for the trace query window, expressed as a Unix timestamp (seconds). </summary>
-        public DateTimeOffset? EndsOn { get; set; }
+        public DateTimeOffset? EndsAt { get; set; }
 
         /// <summary> Maximum number of traces to sample. Must be greater than 0. </summary>
         public int? MaxTraces { get; set; }

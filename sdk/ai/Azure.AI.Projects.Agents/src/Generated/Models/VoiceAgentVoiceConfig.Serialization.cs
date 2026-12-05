@@ -104,15 +104,15 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("voice_temperature"u8);
                 writer.WriteNumberValue(VoiceTemperature.Value);
             }
-            if (Optional.IsDefined(CustomLexiconUrl))
+            if (Optional.IsDefined(CustomLexiconUri))
             {
                 writer.WritePropertyName("custom_lexicon_url"u8);
-                writer.WriteStringValue(CustomLexiconUrl.AbsoluteUri);
+                writer.WriteStringValue(CustomLexiconUri.AbsoluteUri);
             }
-            if (Optional.IsDefined(CustomTextNormalizationUrl))
+            if (Optional.IsDefined(CustomTextNormalizationUri))
             {
                 writer.WritePropertyName("custom_text_normalization_url"u8);
-                writer.WriteStringValue(CustomTextNormalizationUrl.AbsoluteUri);
+                writer.WriteStringValue(CustomTextNormalizationUri.AbsoluteUri);
             }
             if (Optional.IsCollectionDefined(PreferLocales))
             {
@@ -201,8 +201,8 @@ namespace Azure.AI.Projects.Agents
             string voiceLocale = default;
             float? speed = default;
             float? voiceTemperature = default;
-            Uri customLexiconUrl = default;
-            Uri customTextNormalizationUrl = default;
+            Uri customLexiconUri = default;
+            Uri customTextNormalizationUri = default;
             IList<string> preferLocales = default;
             string style = default;
             string pitch = default;
@@ -255,7 +255,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    customLexiconUrl = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    customLexiconUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("custom_text_normalization_url"u8))
@@ -264,7 +264,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    customTextNormalizationUrl = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    customTextNormalizationUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("prefer_locales"u8))
@@ -324,8 +324,8 @@ namespace Azure.AI.Projects.Agents
                 voiceLocale,
                 speed,
                 voiceTemperature,
-                customLexiconUrl,
-                customTextNormalizationUrl,
+                customLexiconUri,
+                customTextNormalizationUri,
                 preferLocales ?? new ChangeTrackingList<string>(),
                 style,
                 pitch,

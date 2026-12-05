@@ -1,6 +1,6 @@
 # Release History
 
-## 3.0.0-beta.8 (Unreleased)
+## 3.1.0-beta.1 (Unreleased)
 
 ### Features Added
 - Promoted core Realtime/cascaded Voice Agent definitions, persisted conversations/responses/items, heard/generated audio and recordings, audio/voice/avatar/soundscape configuration, tools, delegate subagents, and non-SIP telephony to GA in the service contract. These shared types and core client operations no longer require a blanket `AAIP001` opt-in.
@@ -18,16 +18,57 @@
 - Restored the experimental legacy Skills API, including skill-version operations on the `/skills` routes with the preview `api-version` query, plus MCP toolbox request-header bindings.
 
 ### Breaking Changes
-- Marked `MCPToolboxTool.ConnectorId` and `VoiceAgentMcpTool.ToolConfigs` as obsolete, matching their existing service deprecations.
-- The preview `ProjectsAgentsModelFactory.VoiceAgentDefinition` overload containing `postCall` now requires all arguments to avoid ambiguous calls to the optional GA overload. For named-argument usage, create the GA definition and then set its preview `PostCall` property. The full positional preview signature is retained.
-- `VoiceAgentTransferRouting.RingTimeoutSeconds` now uses `TimeSpan?` instead of `int?`; JSON continues to use seconds.
-- `AgentOptimizationJob.Status` now uses the shared `AgentsJobStatus`. The `AgentOptimizationJobStatus` type and its named `Skipped` value were removed; existing list filters continue to accept `AgentsJobStatus`.
-- Realtime voice definitions now emit the required `sub_protocol` discriminator with the value `realtime`.
-- `VoiceAgentSubagentConfig` is now an abstract base class. Use `VoiceAgentDelegateSubagentConfig` for referenced agents or `VoiceAgentInlineSubagentConfig` for inline handoff graphs.
-- Telephony binding creation now accepts `TelephonyBinding` provider-specific models instead of the removed create-content models. Binding status fields and the binding-list status filter were removed.
-- Telephony transfer and outbound addresses now use the `TelephonyAddress` hierarchy with the `type` discriminator. Use `PhoneNumber`, `TeamsAddress`, or `SipAddress` instead of the removed destination models.
-- Outbound call-job creation now accepts `TelephonyCallJobCreate`, including a typed source address, and uses the `telephony_call_jobs` route.
-- `VoiceRecordingChannelLayout.Left` and `Right` now use the extensible `VoiceAudioRole` type instead of `string`. Their wire values remain `user` and `agent`.
+- Renamed the following `DateTimeOffset` properties from the `On` suffix to the `At` suffix, along with their corresponding `ProjectsAgentsModelFactory` parameters where present (for example, `createdOn` is now `createdAt`):
+
+  | Type | Previous | Replacement |
+  | --- | --- | --- |
+  | `AgentsSkill` | `CreatedOn` | `CreatedAt` |
+  | `SkillVersion` | `CreatedOn` | `CreatedAt` |
+  | `TelephonyCallJob` | `CreatedOn` | `CreatedAt` |
+  | `TelephonyCallJob` | `NextAttemptOn` | `NextAttemptAt` |
+  | `TelephonyCallJob` | `UpdatedOn` | `UpdatedAt` |
+  | `TelephonyCallJobCancellation` | `RequestedOn` | `RequestedAt` |
+  | `TelephonyCallJobSchedule` | `ExpiresOn` | `ExpiresAt` |
+  | `TelephonyCallLifecycleEvent` | `ObservedOn` | `ObservedAt` |
+  | `TelephonyCallLifecycleEvent` | `OccurredOn` | `OccurredAt` |
+  | `TelephonyCallRecord` | `AgentSessionReadyOn` | `AgentSessionReadyAt` |
+  | `TelephonyCallRecord` | `AnsweredOn` | `AnsweredAt` |
+  | `TelephonyCallRecord` | `EndedOn` | `EndedAt` |
+  | `TelephonyCallRecord` | `MediaConnectedOn` | `MediaConnectedAt` |
+  | `TelephonyCallRecord` | `StartedOn` | `StartedAt` |
+  | `TelephonyCallSummary` | `AgentSessionReadyOn` | `AgentSessionReadyAt` |
+  | `TelephonyCallSummary` | `AnsweredOn` | `AnsweredAt` |
+  | `TelephonyCallSummary` | `EndedOn` | `EndedAt` |
+  | `TelephonyCallSummary` | `MediaConnectedOn` | `MediaConnectedAt` |
+  | `TelephonyCallSummary` | `StartedOn` | `StartedAt` |
+  | `TelephonyCallTiming` | `AdmittedOn` | `AdmittedAt` |
+  | `TelephonyCallTiming` | `AgentSessionReadyOn` | `AgentSessionReadyAt` |
+  | `TelephonyCallTiming` | `AnswerRequestedOn` | `AnswerRequestedAt` |
+  | `TelephonyCallTiming` | `AnsweredOn` | `AnsweredAt` |
+  | `TelephonyCallTiming` | `EndedOn` | `EndedAt` |
+  | `TelephonyCallTiming` | `FirstAgentAudioOn` | `FirstAgentAudioAt` |
+  | `TelephonyCallTiming` | `FirstCallerAudioOn` | `FirstCallerAudioAt` |
+  | `TelephonyCallTiming` | `MediaConnectedOn` | `MediaConnectedAt` |
+  | `TelephonyCallTiming` | `ReceivedOn` | `ReceivedAt` |
+  | `TelephonyCallTiming` | `ValidatedOn` | `ValidatedAt` |
+  | `VoiceConversation` | `CompletedOn` | `CompletedAt` |
+  | `VoiceConversation` | `CreatedOn` | `CreatedAt` |
+  | `VoiceResult` | `CompletedOn` | `CompletedAt` |
+  | `VoiceResult` | `CreatedOn` | `CreatedAt` |
+ - Removed the `Obsolete` attribute from experimental `BrowserAutomationPreviewToolboxTool`. The legacy tool remains deprecated; use `BrowserAutomationToolboxTool` instead. 
+ - Removed the `Obsolete` attribute from experimental `WorkflowAgentDefinition`, but it still remains deprecated.
+ - Marked `MCPToolboxTool.ConnectorId` and `VoiceAgentMcpTool.ToolConfigs` as obsolete, matching their existing service deprecations.
+ - The preview `ProjectsAgentsModelFactory.VoiceAgentDefinition` overload containing `postCall` now requires all arguments to avoid ambiguous calls to the optional GA overload. For named-argument usage, create the GA definition and then set its preview `PostCall` property. The full positional preview signature is retained.
+ - `VoiceAgentTransferRouting.RingTimeoutSeconds` now uses `TimeSpan?` instead of `int?`; JSON continues to use seconds.
+ - `AgentOptimizationJob.Status` now uses the shared `AgentsJobStatus`. The `AgentOptimizationJobStatus` type and its named `Skipped` value were removed; existing list filters continue to accept `AgentsJobStatus`.
+ - Realtime voice definitions now emit the required `sub_protocol` discriminator with the value `realtime`.
+ - `VoiceAgentSubagentConfig` is now an abstract base class. Use `VoiceAgentDelegateSubagentConfig` for referenced agents or `VoiceAgentInlineSubagentConfig` for inline handoff graphs.
+ - Telephony binding creation now accepts `TelephonyBinding` provider-specific models instead of the removed create-content models. Binding status fields and the binding-list status filter were removed.
+ - Telephony transfer and outbound addresses now use the `TelephonyAddress` hierarchy with the `type` discriminator. Use `PhoneNumber`, `TeamsAddress`, or `SipAddress` instead of the removed destination models.
+ - Outbound call-job creation now accepts `TelephonyCallJobCreate`, including a typed source address, and uses the `telephony_call_jobs` route.
+ - `VoiceRecordingChannelLayout.Left` and `Right` now use the extensible `VoiceAudioRole` type instead of `string`. Their wire values remain `user` and `agent`.
+
+
 
 ### Bugs Fixed
 - Removed blanket Voice Agents preview headers from GA generation, conversation/audio reads, and non-SIP telephony. Conditional operations now preserve explicit caller opt-ins; native GPT Live history and telephony campaigns retain their required preview header.
@@ -47,15 +88,79 @@
 - Added Voice Agent REST administration, read-only telephony inspection, and campaign inspection samples, including typed address configuration without dispatching calls.
 
 ### Other Changes
-- Regenerated from `foundry/snap-20261109` at [`3a17de2b4c2b23eec9e2f0985dbe5f6e2f417e0b`](https://github.com/Azure/azure-rest-api-specs/tree/3a17de2b4c2b23eec9e2f0985dbe5f6e2f417e0b), using OpenAI TypeSpec 1.34.1.
 
-## 3.0.0-beta.7 (2026-11-12)
+## 3.0.0 (2026-11-12)
 
 ### Breaking Changes
 - `AzureFunctionDefinitionFunction` was removed, please use the same class from `Azure.AI.Extensions.OpenAI`.
 - Renamed `GenerateVoiceAgentRequest` to `GenerateVoiceAgentContent` and `UpdateToolboxRequest` to `UpdateToolboxContent`.
 - Removed the `AgentCard(string, IEnumerable<AgentCardSkill>)` and `VersionSelector(IEnumerable<VersionSelectionRule>)` constructors. Use the parameterless constructors and set `Version`/`Skills` and `VersionSelectionRules` with initializers.
 - `TelephonyTransferTarget` constructor no longer takes `name`; set the `Name` property instead.
+- `AgentReference` class was removed, please use class `AgentReference` from `Azure.AI.Extensions.OpenAI` package.
+- `MCPToolboxTool` was renamed to `McpToolboxTool`.
+- `PSTNTelephonyTransferDestination` was renamed to `PstnTelephonyTransferDestination`.
+- The order of `GetAgentVersionsAsync` and `GetAgentVersions` arguments was changed. Now it is `string agentName, bool? includeDrafts, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default`.
+- The `DownloadAgentCode` and `DownloadAgentCodeAsync` methods of `AgentAdministrationClient` are now returning `ClientResult<BinaryData>` and `Task<ClientResult<BinaryData>>` respectively.
+- The `Download` and `DownloadAsync` methods of `AgentSessionFiles` are now returning  returning `ClientResult<BinaryData>` and `Task<ClientResult<BinaryData>>` respectively.
+- Renamed the following models and their `ProjectsAgentsModelFactory` methods:
+
+  | Previous | Replacement |
+  | --- | --- |
+  | `AgentOptimizationCandidatePromotionInfo` | `AgentOptimizationCandidatePromotion` |
+  | `HeaderTelemetryEndpointAuth` | `HeaderTelemetryEndpointAuthentication` |
+  | `InlineSkillParam` | `InlineSkill` |
+  | `InlineSkillSourceParam` | `InlineSkillSource` |
+  | `SkillReference` | `AgentSkillReference` |
+  | `SkillReferenceParam` | `SkillReference` |
+  | `TelemetryConfig` | `TelemetryConfiguration` |
+  | `VersionRefIndicator` | `VersionReferenceIndicator` |
+  | `VoiceAgentAudioConfig` | `VoiceAgentAudioConfiguration` |
+  | `VoiceAgentAudioInputConfig` | `VoiceAgentAudioInputConfiguration` |
+  | `VoiceAgentAudioOutputConfig` | `VoiceAgentAudioOutputConfiguration` |
+  | `VoiceAgentAvatarConfig` | `VoiceAgentAvatarConfiguration` |
+  | `VoiceAgentAvatarVideoParams` | `VoiceAgentAvatarVideoParameters` |
+  | `VoiceAgentGreetingConfig` | `VoiceAgentGreetingConfiguration` |
+  | `VoiceAgentInterimResponseConfig` | `VoiceAgentInterimResponseConfiguration` |
+  | `VoiceAgentLlmGeneratedGreetingConfig` | `VoiceAgentLlmGeneratedGreetingConfiguration` |
+  | `VoiceAgentLlmInterimResponseConfig` | `VoiceAgentLlmInterimResponseConfiguration` |
+  | `VoiceAgentPostCallConfig` | `VoiceAgentPostCallConfiguration` |
+  | `VoiceAgentSoundscapeConfig` | `VoiceAgentSoundscapeConfiguration` |
+  | `VoiceAgentSoundscapeSourceConfig` | `VoiceAgentSoundscapeSourceConfiguration` |
+  | `VoiceAgentSoundscapeTrackConfig` | `VoiceAgentSoundscapeTrackConfiguration` |
+  | `VoiceAgentSoundscapeWorkingTrackConfig` | `VoiceAgentSoundscapeWorkingTrackConfiguration` |
+  | `VoiceAgentStaticInterimResponseConfig` | `VoiceAgentStaticInterimResponseConfiguration` |
+  | `VoiceAgentSubagentConfig` | `VoiceAgentSubagentConfiguration` |
+  | `VoiceAgentTemplateGreetingConfig` | `VoiceAgentTemplateGreetingConfiguration` |
+  | `VoiceAgentTurnDetectionConfig` | `VoiceAgentTurnDetectionConfiguration` |
+
+- `SkillReference` and `ProjectsAgentsModelFactory.SkillReference` now refer to the former `SkillReferenceParam` container skill. Use `AgentSkillReference` and `ProjectsAgentsModelFactory.AgentSkillReference` for the previous agent skill reference.
+- Renamed the following properties and their corresponding model-factory parameters where present. Type names in the table reflect the renamed models above.
+
+  | Type | Previous | Replacement |
+  | --- | --- | --- |
+  | `A2AToolboxTool`, `A2APreviewToolboxTool` | `BaseUrl` | `BaseUri` |
+  | `TelephonyBinding`, `TelephonyBindingListItem` | `IncomingCallUrl` | `IncomingCallUri` |
+  | `VoiceAgentAudioOutputConfiguration` | `CustomLexiconUrl`, `CustomTextNormalizationUrl` | `CustomLexiconUri`, `CustomTextNormalizationUri` |
+  | `VoiceAgentAvatarVideoBackground` | `ImageUrl` | `ImageUri` |
+  | `VoiceAgentMcpTool` | `ServerUrl` | `ServerUri` |
+  | `TelephonyCallRecord`, `TelephonyCallSummary`, `VoiceAudioItem`, `VoiceGeneratedAudioItem`, `VoiceRecording` | `DurationMs` | `Duration` |
+  | `VoiceAudioItem`, `VoiceGeneratedAudioItem` | `StartOffsetMs` | `StartOffset` |
+  | `AgentOptimizationJob` | `RunDurationMs` | `RunDuration` |
+  | `AgentOptimizationCandidateEvaluation`, `AgentOptimizationJobLatency` | `AvgLatencyMs` | `AvgLatency` |
+  | `SessionConfiguration` | `IdleTimeoutSeconds` | `IdleTimeout` |
+  | `VoiceAgentEndOfUtteranceDetection` | `TimeoutMs` | `Timeout` |
+  | `VoiceAgentInterimResponseConfiguration` | `LatencyThresholdMs` | `LatencyThreshold` |
+  | `FileSearchToolboxTool` | `MaxNumResults` | `MaxResultCount` |
+  | `UserConversationSimulationConfiguration` | `DesiredNumTurns`, `MaxNumTurns` | `DesiredTurnCount`, `MaxTurnCount` |
+  | `ToolboxPolicies` | `RaiConfig` | `ContentFilterConfiguration` |
+
+- On `VoiceAgentServerVadTurnDetection`, `VoiceAgentAzureSemanticVadTurnDetection`, `VoiceAgentAzureSemanticVadEnTurnDetection`, and `VoiceAgentAzureSemanticVadMultilingualTurnDetection`, renamed `PrefixPaddingMs`, `SilenceDurationMs`, and `SpeechDurationMs` to `PrefixPadding`, `SilenceDuration`, and `SpeechDuration`. On `VoiceAgentServerVadTurnDetection`, `IdleTimeoutMs` was also renamed to `IdleTimeout`, and `IdleTimeout`, `PrefixPadding`, and `SilenceDuration` changed from `long?` to `TimeSpan?`. Convert millisecond values with `TimeSpan.FromMilliseconds`. The corresponding model-factory parameters changed as well.
+- On those four turn-detection types and `VoiceAgentSemanticVadTurnDetection`, renamed `CreateResponse` and `InterruptResponse` to `CreateResponseEnabled` and `InterruptResponseEnabled`, including the corresponding model-factory parameters.
+- `CallableToolAllowedCaller`, `VoiceAgentAudioInputConfigTranscriptionDelay`, `VoiceAgentAudioTimestampType`, `VoiceAgentEchoCancellationReferenceSource`, and `VoiceAgentSessionIncludeOption` changed from enums to extensible structs. Replace enum-specific casts and constant `switch` cases with comparisons against their static values.
+- `AllowedCallers` is now get-only on `CodeInterpreterToolboxTool`, `McpToolboxTool`, and `VoiceAgentMcpTool`; add items to the collection instead of replacing it. The `ShellToolboxTool.AllowedCallers` setter was also removed.
+- Renamed `AgentAdministrationClient.GetAgentOptimizationJobCandidatesClient` to `GetAgentOptimizationJobCandidates`.
+- `AgentAdministrationClient.GetSessionLogStream` and `GetSessionLogStreamAsync` are now experimental and require the `AAIP001` diagnostic to be suppressed on supported target frameworks.
+- Renamed the `internalMaxOutputTokens` named parameter of `ProjectsAgentsModelFactory.VoiceAgentDefinition` to `maxOutputTokens`.
 
 ### Bugs Fixed
 - Fixed the cancellation of `ToolboxRecord` update.

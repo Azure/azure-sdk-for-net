@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Azure.AI.Extensions.OpenAI;
+using Azure.AI.Projects.Agents;
 using Azure.AI.Projects.Evaluation;
 using Azure.AI.Projects.Memory;
 using OpenAI.Responses;
@@ -24,13 +25,13 @@ namespace Azure.AI.Projects
         /// <param name="enabled"> Whether scheduled insight generation is armed for the monitor. </param>
         /// <param name="runIntervalHours"> Interval between scheduled insight runs, in hours. </param>
         /// <param name="modelDeploymentName"> The model deployment to use for analyzing traces. Accepts either the deployment name alone or with the connection name as '{connectionName}/modelDeploymentName'. </param>
-        /// <param name="nextScheduledRunOn"> The next time a scheduled agent insight run will start. Omitted when scheduled generation is disabled. </param>
+        /// <param name="nextScheduledRunAt"> The next time a scheduled agent insight run will start. Omitted when scheduled generation is disabled. </param>
         /// <param name="estimatedCost"> Estimated cost accumulated by Agent Insights for this monitor. </param>
         /// <param name="suspension"> Why the system suspended scheduled generation. Null when the monitor is not suspended. </param>
         /// <param name="priorities"> Analysis priorities. Omitted when not configured. </param>
-        /// <param name="updatedOn"> The time when this monitor was last updated. </param>
+        /// <param name="updatedAt"> The time when this monitor was last updated. </param>
         /// <returns> A new <see cref="Projects.AgentInsightMonitorListItem"/> instance for mocking. </returns>
-        public static AgentInsightMonitorListItem AgentInsightMonitorListItem(string id = default, string agentName = default, bool enabled = default, double runIntervalHours = default, string modelDeploymentName = default, DateTimeOffset? nextScheduledRunOn = default, AgentInsightEstimatedCost estimatedCost = default, AgentInsightSuspension suspension = default, AgentInsightPrioritiesRead priorities = default, DateTimeOffset updatedOn = default)
+        public static AgentInsightMonitorListItem AgentInsightMonitorListItem(string id = default, string agentName = default, bool enabled = default, double runIntervalHours = default, string modelDeploymentName = default, DateTimeOffset? nextScheduledRunAt = default, AgentInsightEstimatedCost estimatedCost = default, AgentInsightSuspension suspension = default, AgentInsightPrioritiesRead priorities = default, DateTimeOffset updatedAt = default)
         {
             return new AgentInsightMonitorListItem(
                 id,
@@ -38,11 +39,11 @@ namespace Azure.AI.Projects
                 enabled,
                 runIntervalHours,
                 modelDeploymentName,
-                nextScheduledRunOn,
+                nextScheduledRunAt,
                 estimatedCost,
                 suspension,
                 priorities,
-                updatedOn,
+                updatedAt,
                 additionalBinaryDataProperties: null);
         }
 
@@ -57,14 +58,14 @@ namespace Azure.AI.Projects
         /// <summary> Structured reason why scheduled generation is suspended for a monitor. </summary>
         /// <param name="code"> Stable, machine-readable suspension category. </param>
         /// <param name="message"> Human-readable description of the suspension. </param>
-        /// <param name="occurredOn"> The time when the suspension occurred. </param>
+        /// <param name="occurredAt"> The time when the suspension occurred. </param>
         /// <param name="details"> Additional reason-specific suspension details. </param>
         /// <returns> A new <see cref="Projects.AgentInsightSuspension"/> instance for mocking. </returns>
-        public static AgentInsightSuspension AgentInsightSuspension(string code = default, string message = default, DateTimeOffset occurredOn = default, IDictionary<string, BinaryData> details = default)
+        public static AgentInsightSuspension AgentInsightSuspension(string code = default, string message = default, DateTimeOffset occurredAt = default, IDictionary<string, BinaryData> details = default)
         {
             details ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new AgentInsightSuspension(code, message, occurredOn, details, additionalBinaryDataProperties: null);
+            return new AgentInsightSuspension(code, message, occurredAt, details, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Monitor analysis priorities returned by the service. </summary>
@@ -95,14 +96,14 @@ namespace Azure.AI.Projects
         /// <param name="enabled"> Whether scheduled insight generation is armed for the monitor. </param>
         /// <param name="runIntervalHours"> Interval between scheduled insight runs, in hours. </param>
         /// <param name="modelDeploymentName"> The model deployment to use for analyzing traces. Accepts either the deployment name alone or with the connection name as '{connectionName}/modelDeploymentName'. </param>
-        /// <param name="nextScheduledRunOn"> The next time a scheduled agent insight run will start. Omitted when scheduled generation is disabled. </param>
+        /// <param name="nextScheduledRunAt"> The next time a scheduled agent insight run will start. Omitted when scheduled generation is disabled. </param>
         /// <param name="estimatedCost"> Estimated cost accumulated by Agent Insights for this monitor. </param>
         /// <param name="suspension"> Why the system suspended scheduled generation. Null when the monitor is not suspended. </param>
         /// <param name="agentSummary"> Generated summary. Omitted when unavailable. </param>
         /// <param name="priorities"> Analysis priorities. Omitted when not configured. </param>
-        /// <param name="updatedOn"> The time when this monitor was last updated. </param>
+        /// <param name="updatedAt"> The time when this monitor was last updated. </param>
         /// <returns> A new <see cref="Projects.AgentInsightMonitor"/> instance for mocking. </returns>
-        public static AgentInsightMonitor AgentInsightMonitor(string id = default, string agentName = default, bool enabled = default, double runIntervalHours = default, string modelDeploymentName = default, DateTimeOffset? nextScheduledRunOn = default, AgentInsightEstimatedCost estimatedCost = default, AgentInsightSuspension suspension = default, AgentInsightSummary agentSummary = default, AgentInsightPrioritiesRead priorities = default, DateTimeOffset updatedOn = default)
+        public static AgentInsightMonitor AgentInsightMonitor(string id = default, string agentName = default, bool enabled = default, double runIntervalHours = default, string modelDeploymentName = default, DateTimeOffset? nextScheduledRunAt = default, AgentInsightEstimatedCost estimatedCost = default, AgentInsightSuspension suspension = default, AgentInsightSummary agentSummary = default, AgentInsightPrioritiesRead priorities = default, DateTimeOffset updatedAt = default)
         {
             return new AgentInsightMonitor(
                 id,
@@ -110,12 +111,12 @@ namespace Azure.AI.Projects
                 enabled,
                 runIntervalHours,
                 modelDeploymentName,
-                nextScheduledRunOn,
+                nextScheduledRunAt,
                 estimatedCost,
                 suspension,
                 agentSummary,
                 priorities,
-                updatedOn,
+                updatedAt,
                 additionalBinaryDataProperties: null);
         }
 
@@ -176,12 +177,12 @@ namespace Azure.AI.Projects
         /// <param name="category"> An open, service-generated category label for the issue. Clients must accept previously unseen values. </param>
         /// <param name="status"> The lifecycle status of the insight. </param>
         /// <param name="traceCount"> The number of traces that provide evidence for this insight. </param>
-        /// <param name="createdOn"> The time when this insight was created. </param>
-        /// <param name="updatedOn"> The time when this insight was last updated. </param>
+        /// <param name="createdAt"> The time when this insight was created. </param>
+        /// <param name="updatedAt"> The time when this insight was last updated. </param>
         /// <param name="description"> The root-cause diagnosis for the issue. </param>
         /// <param name="details"> Additional insight details. Omitted unless details are requested. </param>
         /// <returns> A new <see cref="Projects.AgentInsight"/> instance for mocking. </returns>
-        public static AgentInsight AgentInsight(string id = default, string monitorId = default, string agentName = default, string agentVersion = default, string title = default, AgentInsightSeverity severity = default, string category = default, AgentInsightStatus status = default, int traceCount = default, DateTimeOffset createdOn = default, DateTimeOffset updatedOn = default, string description = default, AgentInsightDetails details = default)
+        public static AgentInsight AgentInsight(string id = default, string monitorId = default, string agentName = default, string agentVersion = default, string title = default, AgentInsightSeverity severity = default, string category = default, AgentInsightStatus status = default, int traceCount = default, DateTimeOffset createdAt = default, DateTimeOffset updatedAt = default, string description = default, AgentInsightDetails details = default)
         {
             return new AgentInsight(
                 id,
@@ -193,8 +194,8 @@ namespace Azure.AI.Projects
                 category,
                 status,
                 traceCount,
-                createdOn,
-                updatedOn,
+                createdAt,
+                updatedAt,
                 description,
                 details,
                 additionalBinaryDataProperties: null);
@@ -987,11 +988,11 @@ namespace Azure.AI.Projects
         /// Lookback window (in hours) applied when retrieving traces from Application Insights.
         ///     For scheduled evaluations this is inferred from the recurrence interval.
         /// </param>
-        /// <param name="endsOn"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
+        /// <param name="endsAt"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
         /// <param name="maxTraces"> Sampling limit applied to traces retrieved for evaluation. </param>
         /// <param name="ingestionDelaySeconds"> The delay to apply for ingestion when querying traces. </param>
         /// <returns> A new <see cref="Projects.TracesEvalRunDataSource"/> instance for mocking. </returns>
-        public static TracesEvalRunDataSource TracesEvalRunDataSource(IEnumerable<string> traceIds = default, IEnumerable<string> conversationIds = default, string agentId = default, string agentName = default, int? lookbackHours = default, DateTimeOffset? endsOn = default, int? maxTraces = default, TimeSpan? ingestionDelaySeconds = default)
+        public static TracesEvalRunDataSource TracesEvalRunDataSource(IEnumerable<string> traceIds = default, IEnumerable<string> conversationIds = default, string agentId = default, string agentName = default, int? lookbackHours = default, DateTimeOffset? endsAt = default, int? maxTraces = default, TimeSpan? ingestionDelaySeconds = default)
         {
             traceIds ??= new ChangeTrackingList<string>();
             conversationIds ??= new ChangeTrackingList<string>();
@@ -1004,7 +1005,7 @@ namespace Azure.AI.Projects
                 agentId,
                 agentName,
                 lookbackHours,
-                endsOn,
+                endsAt,
                 maxTraces,
                 ingestionDelaySeconds);
         }
@@ -1029,12 +1030,12 @@ namespace Azure.AI.Projects
         /// Lookback window (in hours) applied when retrieving traces from Application Insights.
         ///     For scheduled evaluations this is inferred from the recurrence interval.
         /// </param>
-        /// <param name="endsOn"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
+        /// <param name="endsAt"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
         /// <param name="maxTraces"> Sampling limit applied to traces retrieved for evaluation. </param>
         /// <param name="ingestionDelaySeconds"> The delay to apply for ingestion when querying traces. </param>
         /// <returns> A new <see cref="Projects.TracesPreviewEvalRunDataSource"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TracesPreviewEvalRunDataSource TracesPreviewEvalRunDataSource(IEnumerable<string> traceIds = default, IEnumerable<string> conversationIds = default, string agentId = default, string agentName = default, int? lookbackHours = default, DateTimeOffset? endsOn = default, int? maxTraces = default, TimeSpan? ingestionDelaySeconds = default)
+        public static TracesPreviewEvalRunDataSource TracesPreviewEvalRunDataSource(IEnumerable<string> traceIds = default, IEnumerable<string> conversationIds = default, string agentId = default, string agentName = default, int? lookbackHours = default, DateTimeOffset? endsAt = default, int? maxTraces = default, TimeSpan? ingestionDelaySeconds = default)
         {
             traceIds ??= new ChangeTrackingList<string>();
             conversationIds ??= new ChangeTrackingList<string>();
@@ -1047,7 +1048,7 @@ namespace Azure.AI.Projects
                 agentId,
                 agentName,
                 lookbackHours,
-                endsOn,
+                endsAt,
                 maxTraces,
                 ingestionDelaySeconds);
         }
@@ -1098,12 +1099,12 @@ namespace Azure.AI.Projects
         /// <param name="agentId"> The identifier of the agent to filter traces by. </param>
         /// <param name="agentName"> The name of the agent to filter traces by. </param>
         /// <param name="agentVersion"> The version of the agent to filter traces by. </param>
-        /// <param name="startsOn"> Start time for the trace query window, expressed as a Unix timestamp (seconds). </param>
-        /// <param name="endsOn"> End time for the trace query window, expressed as a Unix timestamp (seconds). </param>
+        /// <param name="startsAt"> Start time for the trace query window, expressed as a Unix timestamp (seconds). </param>
+        /// <param name="endsAt"> End time for the trace query window, expressed as a Unix timestamp (seconds). </param>
         /// <param name="maxTraces"> Maximum number of traces to sample. Must be greater than 0. </param>
         /// <param name="filterStrategy"> The strategy used to filter traces. </param>
         /// <returns> A new <see cref="Projects.AgentFilterTraceSource"/> instance for mocking. </returns>
-        public static AgentFilterTraceSource AgentFilterTraceSource(string agentId = default, string agentName = default, string agentVersion = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, int? maxTraces = default, FilterStrategyType? filterStrategy = default)
+        public static AgentFilterTraceSource AgentFilterTraceSource(string agentId = default, string agentName = default, string agentVersion = default, DateTimeOffset? startsAt = default, DateTimeOffset? endsAt = default, int? maxTraces = default, FilterStrategyType? filterStrategy = default)
         {
             return new AgentFilterTraceSource(
                 TraceSourceType.AgentFilter,
@@ -1111,8 +1112,8 @@ namespace Azure.AI.Projects
                 agentId,
                 agentName,
                 agentVersion,
-                startsOn,
-                endsOn,
+                startsAt,
+                endsAt,
                 maxTraces,
                 filterStrategy);
         }
@@ -1272,22 +1273,11 @@ namespace Azure.AI.Projects
         /// See [evaluate administrator-connected models](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-admin-connected-models?tabs=python).
         /// </summary>
         /// <param name="model"> The name of the model deployment to invoke as the evaluation target. </param>
-        /// <param name="samplingParams"> The parameters used to control the sampling behavior of the model during text generation. </param>
+        /// <param name="samplingParameters"> The parameters used to control the sampling behavior of the model during text generation. </param>
         /// <returns> A new <see cref="Evaluation.AzureAIModelTarget"/> instance for mocking. </returns>
-        public static AzureAIModelTarget AzureAIModelTarget(string model = default, ModelSamplingParams samplingParams = default)
+        public static AzureAIModelTarget AzureAIModelTarget(string model = default, ModelSamplingParams samplingParameters = default)
         {
-            return new AzureAIModelTarget("azure_ai_model", additionalBinaryDataProperties: null, model, samplingParams);
-        }
-
-        /// <summary> Represents a set of parameters used to control the sampling behavior of a language model during text generation. </summary>
-        /// <param name="temperature"> The temperature parameter for sampling. Defaults to 1.0. </param>
-        /// <param name="topP"> The top-p parameter for nucleus sampling. Defaults to 1.0. </param>
-        /// <param name="seed"> The random seed for reproducibility. Defaults to 42. </param>
-        /// <param name="maxCompletionTokens"> The maximum number of tokens allowed in the completion. </param>
-        /// <returns> A new <see cref="Evaluation.ModelSamplingParams"/> instance for mocking. </returns>
-        public static ModelSamplingParams ModelSamplingParams(float temperature = default, float topP = default, int seed = default, int maxCompletionTokens = default)
-        {
-            return new ModelSamplingParams(temperature, topP, seed, maxCompletionTokens, additionalBinaryDataProperties: null);
+            return new AzureAIModelTarget("azure_ai_model", additionalBinaryDataProperties: null, model, samplingParameters);
         }
 
         /// <summary>
@@ -1782,34 +1772,34 @@ namespace Azure.AI.Projects
         /// <summary> Cron based trigger. </summary>
         /// <param name="expression"> Five-field cron expression that defines the schedule frequency: minute hour day-of-month month day-of-week. </param>
         /// <param name="timeZone"> Time zone for the cron schedule. Defaults to `UTC`. </param>
-        /// <param name="startTime"> Start time for the cron schedule in ISO 8601 format. </param>
-        /// <param name="endTime"> End time for the cron schedule in ISO 8601 format. </param>
+        /// <param name="startsAt"> Start time for the cron schedule in ISO 8601 format. </param>
+        /// <param name="endsAt"> End time for the cron schedule in ISO 8601 format. </param>
         /// <returns> A new <see cref="Evaluation.CronTrigger"/> instance for mocking. </returns>
-        public static CronTrigger CronTrigger(string expression = default, string timeZone = default, DateTimeOffset? startTime = default, DateTimeOffset? endTime = default)
+        public static CronTrigger CronTrigger(string expression = default, string timeZone = default, DateTimeOffset? startsAt = default, DateTimeOffset? endsAt = default)
         {
             return new CronTrigger(
                 TriggerType.Cron,
                 additionalBinaryDataProperties: null,
                 expression,
                 timeZone,
-                startTime,
-                endTime);
+                startsAt,
+                endsAt);
         }
 
         /// <summary> Recurrence based trigger. </summary>
-        /// <param name="startTime"> Start time for the recurrence schedule in ISO 8601 format. </param>
-        /// <param name="endTime"> End time for the recurrence schedule in ISO 8601 format. </param>
+        /// <param name="startsAt"> Start time for the recurrence schedule in ISO 8601 format. </param>
+        /// <param name="endsAt"> End time for the recurrence schedule in ISO 8601 format. </param>
         /// <param name="timeZone"> Time zone for the recurrence schedule. Defaults to `UTC`. </param>
         /// <param name="interval"> Interval for the recurrence schedule. </param>
         /// <param name="schedule"> Recurrence schedule for the recurrence trigger. </param>
         /// <returns> A new <see cref="Evaluation.RecurrenceTrigger"/> instance for mocking. </returns>
-        public static RecurrenceTrigger RecurrenceTrigger(DateTimeOffset? startTime = default, DateTimeOffset? endTime = default, string timeZone = default, int interval = default, RecurrenceSchedule schedule = default)
+        public static RecurrenceTrigger RecurrenceTrigger(DateTimeOffset? startsAt = default, DateTimeOffset? endsAt = default, string timeZone = default, int interval = default, RecurrenceSchedule schedule = default)
         {
             return new RecurrenceTrigger(
                 TriggerType.Recurrence,
                 additionalBinaryDataProperties: null,
-                startTime,
-                endTime,
+                startsAt,
+                endsAt,
                 timeZone,
                 interval,
                 schedule);
@@ -1908,11 +1898,11 @@ namespace Azure.AI.Projects
         /// <param name="agentId"> The unique agent ID used to filter traces. Provide either `agent_id` or `agent_name` — at least one is required. </param>
         /// <param name="agentName"> The agent name to fetch traces for. Provide either `agent_id` or `agent_name` — at least one is required. </param>
         /// <param name="agentVersion"> The agent version. If not specified, traces for ALL versions of the agent are included within the time window. </param>
-        /// <param name="startsOn"> Start of the time window (Unix timestamp in seconds) for fetching traces. </param>
-        /// <param name="endsOn"> End of the time window (Unix timestamp in seconds). Defaults to current time. </param>
+        /// <param name="startsAt"> Start of the time window (Unix timestamp in seconds) for fetching traces. </param>
+        /// <param name="endsAt"> End of the time window (Unix timestamp in seconds). Defaults to current time. </param>
         /// <param name="traceIds"> Optional explicit list of trace IDs to include. </param>
         /// <returns> A new <see cref="Projects.TracesDataGenerationJobSource"/> instance for mocking. </returns>
-        public static TracesDataGenerationJobSource TracesDataGenerationJobSource(string description = default, string agentId = default, string agentName = default, string agentVersion = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<string> traceIds = default)
+        public static TracesDataGenerationJobSource TracesDataGenerationJobSource(string description = default, string agentId = default, string agentName = default, string agentVersion = default, DateTimeOffset startsAt = default, DateTimeOffset? endsAt = default, IEnumerable<string> traceIds = default)
         {
             traceIds ??= new ChangeTrackingList<string>();
 
@@ -1923,8 +1913,8 @@ namespace Azure.AI.Projects
                 agentId,
                 agentName,
                 agentVersion,
-                startsOn,
-                endsOn,
+                startsAt,
+                endsAt,
                 traceIds.ToList());
         }
 
@@ -2041,18 +2031,18 @@ namespace Azure.AI.Projects
         /// </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="type"> The diagnostic change shape. </param>
         /// <returns> A new <see cref="Projects.EvaluatorDiagnostic"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static EvaluatorDiagnostic EvaluatorDiagnostic(string id = default, string evaluatorVersion = default, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, string @type = default)
+        public static EvaluatorDiagnostic EvaluatorDiagnostic(string id = default, string evaluatorVersion = default, DateTimeOffset occurredAt = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, string @type = default)
         {
             return new UnknownEvaluatorDiagnostic(
                 id,
                 evaluatorVersion,
-                occurredOn,
+                occurredAt,
                 changeType,
                 explanation,
                 new EvaluatorDiagnosticType(@type),
@@ -2062,7 +2052,7 @@ namespace Azure.AI.Projects
         /// <summary> Health computed during evaluator generation and retained as a historical snapshot. GET does not recompute these values after later edits. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
@@ -2070,12 +2060,12 @@ namespace Azure.AI.Projects
         /// <param name="health"> The computed health metrics and their availability. </param>
         /// <returns> A new <see cref="Projects.HealthComputedDiagnosticChange"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static HealthComputedDiagnosticChange HealthComputedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string generationJobId = default, EvaluatorHealthMetrics health = default)
+        public static HealthComputedDiagnosticChange HealthComputedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredAt = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string generationJobId = default, EvaluatorHealthMetrics health = default)
         {
             return new HealthComputedDiagnosticChange(
                 id,
                 evaluatorVersion,
-                occurredOn,
+                occurredAt,
                 changeType,
                 explanation,
                 EvaluatorDiagnosticType.HealthComputed,
@@ -2147,7 +2137,7 @@ namespace Azure.AI.Projects
         /// <summary> A diagnostic change recording the creation of an evaluator version. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
@@ -2155,12 +2145,12 @@ namespace Azure.AI.Projects
         /// <param name="generationJobId"> The evaluator generation job that created the version, when applicable. </param>
         /// <returns> A new <see cref="Projects.VersionCreatedDiagnosticChange"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static VersionCreatedDiagnosticChange VersionCreatedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string priorVersion = default, string generationJobId = default)
+        public static VersionCreatedDiagnosticChange VersionCreatedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredAt = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string priorVersion = default, string generationJobId = default)
         {
             return new VersionCreatedDiagnosticChange(
                 id,
                 evaluatorVersion,
-                occurredOn,
+                occurredAt,
                 changeType,
                 explanation,
                 EvaluatorDiagnosticType.VersionCreated,
@@ -2173,7 +2163,7 @@ namespace Azure.AI.Projects
         /// <summary> A diagnostic change recording the addition of a rubric dimension. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
@@ -2182,14 +2172,14 @@ namespace Azure.AI.Projects
         /// <param name="changedFields"> The public dimension fields changed, when reported. </param>
         /// <returns> A new <see cref="Projects.DimensionAddedDiagnosticChange"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static DimensionAddedDiagnosticChange DimensionAddedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string dimensionId = default, EvaluationsDimension after = default, IEnumerable<string> changedFields = default)
+        public static DimensionAddedDiagnosticChange DimensionAddedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredAt = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string dimensionId = default, EvaluationsDimension after = default, IEnumerable<string> changedFields = default)
         {
             changedFields ??= new ChangeTrackingList<string>();
 
             return new DimensionAddedDiagnosticChange(
                 id,
                 evaluatorVersion,
-                occurredOn,
+                occurredAt,
                 changeType,
                 explanation,
                 EvaluatorDiagnosticType.DimensionAdded,
@@ -2223,7 +2213,7 @@ namespace Azure.AI.Projects
         /// <summary> A diagnostic change recording an update to a rubric dimension. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
@@ -2233,14 +2223,14 @@ namespace Azure.AI.Projects
         /// <param name="changedFields"> The public dimension fields changed, when reported. </param>
         /// <returns> A new <see cref="Projects.DimensionUpdatedDiagnosticChange"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static DimensionUpdatedDiagnosticChange DimensionUpdatedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string dimensionId = default, EvaluationsDimension before = default, EvaluationsDimension after = default, IEnumerable<string> changedFields = default)
+        public static DimensionUpdatedDiagnosticChange DimensionUpdatedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredAt = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string dimensionId = default, EvaluationsDimension before = default, EvaluationsDimension after = default, IEnumerable<string> changedFields = default)
         {
             changedFields ??= new ChangeTrackingList<string>();
 
             return new DimensionUpdatedDiagnosticChange(
                 id,
                 evaluatorVersion,
-                occurredOn,
+                occurredAt,
                 changeType,
                 explanation,
                 EvaluatorDiagnosticType.DimensionUpdated,
@@ -2255,7 +2245,7 @@ namespace Azure.AI.Projects
         /// <summary> A diagnostic change recording the removal of a rubric dimension. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
@@ -2264,14 +2254,14 @@ namespace Azure.AI.Projects
         /// <param name="changedFields"> The public dimension fields changed, when reported. </param>
         /// <returns> A new <see cref="Projects.DimensionRemovedDiagnosticChange"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static DimensionRemovedDiagnosticChange DimensionRemovedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string dimensionId = default, EvaluationsDimension before = default, IEnumerable<string> changedFields = default)
+        public static DimensionRemovedDiagnosticChange DimensionRemovedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredAt = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, string dimensionId = default, EvaluationsDimension before = default, IEnumerable<string> changedFields = default)
         {
             changedFields ??= new ChangeTrackingList<string>();
 
             return new DimensionRemovedDiagnosticChange(
                 id,
                 evaluatorVersion,
-                occurredOn,
+                occurredAt,
                 changeType,
                 explanation,
                 EvaluatorDiagnosticType.DimensionRemoved,
@@ -2285,21 +2275,21 @@ namespace Azure.AI.Projects
         /// <summary> A diagnostic change recording functional evaluator changes outside individual dimensions. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
         /// <param name="fieldChanges"> The functional field changes applied. </param>
         /// <returns> A new <see cref="Projects.DefinitionUpdatedDiagnosticChange"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static DefinitionUpdatedDiagnosticChange DefinitionUpdatedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredOn = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, IEnumerable<EvaluatorFieldChange> fieldChanges = default)
+        public static DefinitionUpdatedDiagnosticChange DefinitionUpdatedDiagnosticChange(string id = default, string evaluatorVersion = default, DateTimeOffset occurredAt = default, EvaluatorDiagnosticChangeType changeType = default, string explanation = default, EvaluatorDiagnosticActor actor = default, IEnumerable<EvaluatorFieldChange> fieldChanges = default)
         {
             fieldChanges ??= new ChangeTrackingList<EvaluatorFieldChange>();
 
             return new DefinitionUpdatedDiagnosticChange(
                 id,
                 evaluatorVersion,
-                occurredOn,
+                occurredAt,
                 changeType,
                 explanation,
                 EvaluatorDiagnosticType.DefinitionUpdated,
@@ -2372,7 +2362,7 @@ namespace Azure.AI.Projects
 
         /// <summary>
         /// Base evaluator configuration with discriminator
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Evaluation.CodeBasedEvaluatorDefinition"/>, <see cref="Evaluation.EndpointBasedEvaluatorDefinition"/>, <see cref="Evaluation.PromptBasedEvaluatorDefinition"/>, and <see cref="Projects.RubricBasedEvaluatorDefinition"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Evaluation.CodeBasedEvaluatorDefinition"/>, <see cref="Evaluation.EndpointBasedEvaluatorDefinition"/>, <see cref="Evaluation.PromptBasedEvaluatorDefinition"/>, and <see cref="Evaluation.RubricBasedEvaluatorDefinition"/>.
         /// </summary>
         /// <param name="type"> The type of evaluator definition. </param>
         /// <param name="initParameters"> The JSON schema (Draft 2020-12) for the evaluator's input parameters. This includes parameters like type, properties, required. </param>
@@ -2459,7 +2449,7 @@ namespace Azure.AI.Projects
         /// <param name="dimensions"> The rubric criteria. Safety dimensions require allowed and omit weight. Rating generation includes a service residual; Boolean generation does not inject a generic residual. Existing ordinary and legacy definitions retain their behavior. </param>
         /// <param name="passThreshold"> Optional normalized threshold for Likert scoring, interpreted as 0.5 when omitted. Ordinary Boolean scoring requires all applicable checks to pass: omit this field or set it to 1; its effective threshold is 1 and other values are rejected. Safety rubrics omit this field and report two separate metrics without an overall threshold. </param>
         /// <param name="scoring"> Simple scoring choices. Omission preserves existing legacy scoring for existing clients. No policy version is required from the caller. </param>
-        /// <returns> A new <see cref="Projects.RubricBasedEvaluatorDefinition"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Evaluation.RubricBasedEvaluatorDefinition"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
         public static RubricBasedEvaluatorDefinition RubricBasedEvaluatorDefinition(BinaryData initParameters = default, BinaryData dataSchema = default, IDictionary<string, EvaluatorMetric> metrics = default, IEnumerable<EvaluationsDimension> dimensions = default, float? passThreshold = default, RubricScoring scoring = default)
         {
@@ -2522,7 +2512,7 @@ namespace Azure.AI.Projects
         /// <summary> Reference to a Dataset whose concrete version has already been resolved. </summary>
         /// <param name="name"> Dataset name. </param>
         /// <param name="version"> Concrete Dataset version. </param>
-        /// <returns> A new <see cref="Projects.VersionedDatasetReference"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="Evaluation.VersionedDatasetReference"/> instance for mocking. </returns>
         public static VersionedDatasetReference VersionedDatasetReference(string name = default, string version = default)
         {
             return new VersionedDatasetReference(name, version, additionalBinaryDataProperties: null);
@@ -2568,7 +2558,7 @@ namespace Azure.AI.Projects
 
         /// <summary>
         /// The base source model for evaluator generation jobs. Polymorphic over `type`.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Projects.AgentEvaluatorGenerationJobSource"/>, <see cref="Projects.DatasetEvaluatorGenerationJobSource"/>, <see cref="Projects.PromptEvaluatorGenerationJobSource"/>, and <see cref="Projects.TracesEvaluatorGenerationJobSource"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Projects.AgentEvaluatorGenerationJobSource"/>, <see cref="Projects.DatasetEvaluatorGenerationJobSource"/>, <see cref="Projects.PromptEvaluatorGenerationJobSource"/>, and <see cref="Evaluation.TracesEvaluatorGenerationJobSource"/>.
         /// </summary>
         /// <param name="type"> The type of source. </param>
         /// <returns> A new <see cref="Evaluation.EvaluatorGenerationJobSource"/> instance for mocking. </returns>
@@ -2601,11 +2591,11 @@ namespace Azure.AI.Projects
         /// <param name="agentId"> The unique agent ID used to filter traces. Provide either `agent_id` or `agent_name` — at least one is required. </param>
         /// <param name="agentName"> The agent name to fetch traces for. Provide either `agent_id` or `agent_name` — at least one is required. </param>
         /// <param name="agentVersion"> The agent version. If not specified, traces for ALL versions of the agent are included within the time window. </param>
-        /// <param name="startsOn"> Start of the time window (Unix timestamp in seconds) for fetching traces. </param>
-        /// <param name="endsOn"> End of the time window (Unix timestamp in seconds). Defaults to current time. </param>
+        /// <param name="startsAt"> Start of the time window (Unix timestamp in seconds) for fetching traces. </param>
+        /// <param name="endsAt"> End of the time window (Unix timestamp in seconds). Defaults to current time. </param>
         /// <param name="traceIds"> Optional explicit list of trace IDs to include. </param>
-        /// <returns> A new <see cref="Projects.TracesEvaluatorGenerationJobSource"/> instance for mocking. </returns>
-        public static TracesEvaluatorGenerationJobSource TracesEvaluatorGenerationJobSource(string description = default, string agentId = default, string agentName = default, string agentVersion = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<string> traceIds = default)
+        /// <returns> A new <see cref="Evaluation.TracesEvaluatorGenerationJobSource"/> instance for mocking. </returns>
+        public static TracesEvaluatorGenerationJobSource TracesEvaluatorGenerationJobSource(string description = default, string agentId = default, string agentName = default, string agentVersion = default, DateTimeOffset startsAt = default, DateTimeOffset? endsAt = default, IEnumerable<string> traceIds = default)
         {
             traceIds ??= new ChangeTrackingList<string>();
 
@@ -2616,8 +2606,8 @@ namespace Azure.AI.Projects
                 agentId,
                 agentName,
                 agentVersion,
-                startsOn,
-                endsOn,
+                startsAt,
+                endsAt,
                 traceIds.ToList());
         }
 
@@ -3045,12 +3035,12 @@ namespace Azure.AI.Projects
         /// <param name="runId"> Identifier of the schedule run. </param>
         /// <param name="scheduleId"> Identifier of the schedule. </param>
         /// <param name="success"> Trigger success status of the schedule run. </param>
-        /// <param name="triggerTime"> Trigger time of the schedule run. </param>
+        /// <param name="triggerAt"> Trigger time of the schedule run. </param>
         /// <param name="error"> Error information for the schedule run. </param>
         /// <param name="properties"> Properties of the schedule run. </param>
         /// <returns> A new <see cref="Evaluation.ScheduleRun"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static ScheduleRun ScheduleRun(string runId = default, string scheduleId = default, bool success = default, DateTimeOffset? triggerTime = default, string error = default, IReadOnlyDictionary<string, string> properties = default)
+        public static ScheduleRun ScheduleRun(string runId = default, string scheduleId = default, bool success = default, DateTimeOffset? triggerAt = default, string error = default, IReadOnlyDictionary<string, string> properties = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
 
@@ -3058,7 +3048,7 @@ namespace Azure.AI.Projects
                 runId,
                 scheduleId,
                 success,
-                triggerTime,
+                triggerAt,
                 error,
                 properties,
                 additionalBinaryDataProperties: null);
@@ -3445,10 +3435,10 @@ namespace Azure.AI.Projects
         /// <param name="isEnabled"> Whether the routine is enabled. </param>
         /// <param name="triggers"> The triggers configured for the routine. </param>
         /// <param name="action"> The action executed when the routine fires. </param>
-        /// <param name="createdOn"> The time when the routine was created. </param>
-        /// <param name="updatedOn"> The time when the routine was last updated. </param>
+        /// <param name="createdAt"> The time when the routine was created. </param>
+        /// <param name="updatedAt"> The time when the routine was last updated. </param>
         /// <returns> A new <see cref="Projects.ProjectsRoutine"/> instance for mocking. </returns>
-        public static ProjectsRoutine ProjectsRoutine(string name = default, string description = default, bool isEnabled = default, IDictionary<string, RoutineTrigger> triggers = default, RoutineAction action = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default)
+        public static ProjectsRoutine ProjectsRoutine(string name = default, string description = default, bool isEnabled = default, IDictionary<string, RoutineTrigger> triggers = default, RoutineAction action = default, DateTimeOffset? createdAt = default, DateTimeOffset? updatedAt = default)
         {
             triggers ??= new ChangeTrackingDictionary<string, RoutineTrigger>();
 
@@ -3458,8 +3448,8 @@ namespace Azure.AI.Projects
                 isEnabled,
                 triggers,
                 action,
-                createdOn,
-                updatedOn,
+                createdAt,
+                updatedAt,
                 additionalBinaryDataProperties: null);
         }
 
@@ -3476,10 +3466,10 @@ namespace Azure.AI.Projects
         /// <param name="agentEndpointId"> The legacy endpoint-scoped agent identifier recorded for the routine attempt. </param>
         /// <param name="conversationId"> The conversation identifier used by a responses API dispatch. </param>
         /// <param name="sessionId"> The hosted-agent session identifier used by an invocations API dispatch. </param>
-        /// <param name="triggeredOn"> The logical trigger time recorded for the routine attempt. </param>
-        /// <param name="scheduledFireOn"> The scheduled fire time recorded for timer and schedule deliveries. </param>
-        /// <param name="startedOn"> The time when the underlying run started. </param>
-        /// <param name="endedOn"> The time when the underlying run reached a terminal state. </param>
+        /// <param name="triggeredAt"> The logical trigger time recorded for the routine attempt. </param>
+        /// <param name="scheduledFireAt"> The scheduled fire time recorded for timer and schedule deliveries. </param>
+        /// <param name="startedAt"> The time when the underlying run started. </param>
+        /// <param name="endedAt"> The time when the underlying run reached a terminal state. </param>
         /// <param name="dispatchId"> The dispatch identifier associated with the routine attempt. </param>
         /// <param name="actionCorrelationId"> The downstream action correlation identifier, when available. </param>
         /// <param name="responseId"> The downstream response or invocation identifier, when available. </param>
@@ -3488,7 +3478,7 @@ namespace Azure.AI.Projects
         /// <param name="errorType"> The fully qualified error type captured for a failed attempt, when available. </param>
         /// <param name="errorMessage"> The truncated failure message captured for a failed attempt, when available. </param>
         /// <returns> A new <see cref="Projects.RoutineRun"/> instance for mocking. </returns>
-        public static RoutineRun RoutineRun(string id = default, BinaryData statusInternal = default, RoutineRunPhase? phase = default, RoutineTriggerKind? triggerType = default, string triggerName = default, IDictionary<string, BinaryData> triggerEventPayload = default, RoutineAttemptSource? attemptSource = default, RoutineActionKind? actionType = default, string agentId = default, string agentEndpointId = default, string conversationId = default, string sessionId = default, DateTimeOffset? triggeredOn = default, DateTimeOffset? scheduledFireOn = default, DateTimeOffset? startedOn = default, DateTimeOffset? endedOn = default, string dispatchId = default, string actionCorrelationId = default, string responseId = default, string taskId = default, int? errorStatusCode = default, string errorType = default, string errorMessage = default)
+        public static RoutineRun RoutineRun(string id = default, BinaryData statusInternal = default, RoutineRunPhase? phase = default, RoutineTriggerKind? triggerType = default, string triggerName = default, IDictionary<string, BinaryData> triggerEventPayload = default, RoutineAttemptSource? attemptSource = default, RoutineActionKind? actionType = default, string agentId = default, string agentEndpointId = default, string conversationId = default, string sessionId = default, DateTimeOffset? triggeredAt = default, DateTimeOffset? scheduledFireAt = default, DateTimeOffset? startedAt = default, DateTimeOffset? endedAt = default, string dispatchId = default, string actionCorrelationId = default, string responseId = default, string taskId = default, int? errorStatusCode = default, string errorType = default, string errorMessage = default)
         {
             triggerEventPayload ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -3505,10 +3495,10 @@ namespace Azure.AI.Projects
                 agentEndpointId,
                 conversationId,
                 sessionId,
-                triggeredOn,
-                scheduledFireOn,
-                startedOn,
-                endedOn,
+                triggeredAt,
+                scheduledFireAt,
+                startedAt,
+                endedAt,
                 dispatchId,
                 actionCorrelationId,
                 responseId,
@@ -3852,6 +3842,55 @@ namespace Azure.AI.Projects
             return EvaluationRule(id: id, displayName: displayName, description: description, action: action, filter: filter, eventType: eventType, schedule: default, provisioningStatus: default, error: default, enabled: enabled, systemData: systemData);
         }
 
+        /// <summary> A single dimension — one independent, measurable quality dimension within a rubric evaluator's scoring blueprint. </summary>
+        /// <param name="id"> Stable identifier for this dimension (snake_case, e.g., `correct_resolution`). Required. Provided by the user when manually creating a rubric evaluator or during human-in-the-loop review of a generated set; the generation pipeline produces an initial value the user can edit. Editable when saving new versions. </param>
+        /// <param name="description"> What this dimension measures (e.g., 'Correctly identifies the user's reservation intent and pursues the appropriate workflow'). </param>
+        /// <param name="weight"> Relative weight of this dimension (1-10). The generation pipeline assigns exactly one dimension weight 8-10; all others use 1-6. User edits are not constrained by this heuristic. </param>
+        /// <param name="isAlwaysApplicable"> When true, the LLM judge always scores this dimension regardless of relevance (skips applicability assessment). The service-generated general quality/policy dimension has this set to true and is non-editable. Users may set this on their own custom dimensions. The service defaults to `false` if a value is not specified by the caller. </param>
+        /// <returns> A new <see cref="Evaluation.EvaluationsDimension"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EvaluationsDimension EvaluationsDimension(string id, string description, int? weight, bool? isAlwaysApplicable)
+        {
+            return EvaluationsDimension(id: id, description: description, allowed: default, weight: weight, generatedWeight: default, isAlwaysApplicable: isAlwaysApplicable);
+        }
+
+        /// <summary> Traces source for evaluator generation jobs — conversation traces from Application Insights. </summary>
+        /// <param name="description"> Optional description of what this source represents — helps the pipeline interpret its content (e.g., 'Company refund policy document' or 'Describes the agent's core capabilities'). </param>
+        /// <param name="agentId"> The unique agent ID used to filter traces. Provide either `agent_id` or `agent_name` — at least one is required. </param>
+        /// <param name="agentName"> The agent name to fetch traces for. Provide either `agent_id` or `agent_name` — at least one is required. </param>
+        /// <param name="agentVersion"> The agent version. If not specified, traces for ALL versions of the agent are included within the time window. </param>
+        /// <param name="startsAt"> Start of the time window (Unix timestamp in seconds) for fetching traces. </param>
+        /// <param name="endsAt"> End of the time window (Unix timestamp in seconds). Defaults to current time. </param>
+        /// <returns> A new <see cref="Evaluation.TracesEvaluatorGenerationJobSource"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static TracesEvaluatorGenerationJobSource TracesEvaluatorGenerationJobSource(string description, string agentId, string agentName, string agentVersion, DateTimeOffset startsAt, DateTimeOffset? endsAt)
+        {
+            return TracesEvaluatorGenerationJobSource(description: description, agentId: agentId, agentName: agentName, agentVersion: agentVersion, startsAt: startsAt, endsAt: endsAt, traceIds: default);
+        }
+
+        /// <summary> Result produced by a successful data generation job. </summary>
+        /// <param name="outputs"> The final job outputs: Azure OpenAI files for fine-tuning, or datasets for evaluation. </param>
+        /// <param name="generatedSamples"> The number of samples actually generated. </param>
+        /// <param name="tokenUsage"> The token usage information for the data generation job. </param>
+        /// <returns> A new <see cref="Projects.DataGenerationJobResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataGenerationJobResult DataGenerationJobResult(IEnumerable<DataGenerationJobOutput> outputs, int generatedSamples, DataGenerationTokenUsage tokenUsage)
+        {
+            return DataGenerationJobResult(outputs: outputs, generatedSamples: generatedSamples, tokenUsage: tokenUsage, warnings: default);
+        }
+
+        /// <summary> The configuration for a data generation job with Traces type. </summary>
+        /// <param name="trainSplit"> The proportion of the generated data to be used for training when the data is used for fine-tuning. The rest will be used for validation. Value should be between 0 and 1. </param>
+        /// <param name="modelOptions"> The LLM model options. </param>
+        /// <param name="maxSamples"> Maximum number of samples to generate, up to service-defined limits. If omitted, sampling is turned off. </param>
+        /// <param name="redactPrivateContent"> Whether to redact private content from traces. When omitted or set to true, private content is redacted. Set to false to opt out of redaction. </param>
+        /// <returns> A new <see cref="Projects.TracesDataGenerationJobConfiguration"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static TracesDataGenerationJobConfiguration TracesDataGenerationJobConfiguration(float? trainSplit, DataGenerationModelOptions modelOptions, int? maxSamples, bool? redactPrivateContent)
+        {
+            return TracesDataGenerationJobConfiguration(trainSplit: trainSplit, modelOptions: modelOptions, maxSamples: maxSamples, redactPrivateContent: redactPrivateContent, generateTestCaseRubric: default);
+        }
+
         /// <summary> Evaluation rule action for continuous evaluation. </summary>
         /// <param name="evalId"> Eval Id to add continuous evaluation runs to. </param>
         /// <param name="maxHourlyRuns"> Maximum number of evaluation runs allowed per hour. </param>
@@ -3894,31 +3933,6 @@ namespace Azure.AI.Projects
         public static EvaluatorMetric EvaluatorMetric(EvaluatorMetricType? @type, EvaluatorMetricDirection? desirableDirection, float? minValue, float? maxValue, bool? isPrimary)
         {
             return EvaluatorMetric(@type: @type, desirableDirection: desirableDirection, minValue: minValue, maxValue: maxValue, threshold: default, isPrimary: isPrimary);
-        }
-
-        /// <summary> Code-based evaluator definition using python code. </summary>
-        /// <param name="initParameters"> The JSON schema (Draft 2020-12) for the evaluator's input parameters. This includes parameters like type, properties, required. </param>
-        /// <param name="dataSchema"> The JSON schema (Draft 2020-12) for the evaluator's input data. This includes parameters like type, properties, required. </param>
-        /// <param name="metrics"> List of output metrics produced by this evaluator. </param>
-        /// <param name="codeText"> Inline code text for the evaluator. </param>
-        /// <returns> A new <see cref="Evaluation.CodeBasedEvaluatorDefinition"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [Experimental("AAIP001")]
-        public static CodeBasedEvaluatorDefinition CodeBasedEvaluatorDefinition(BinaryData initParameters, BinaryData dataSchema, IDictionary<string, EvaluatorMetric> metrics, string codeText)
-        {
-            return CodeBasedEvaluatorDefinition(initParameters: initParameters, dataSchema: dataSchema, metrics: metrics, codeText: codeText, entryPoint: default, imageTag: default, blobUri: default);
-        }
-
-        /// <summary> Default memory store configurations. </summary>
-        /// <param name="isUserProfileEnabled"> Whether to enable user profile extraction and storage. Default is true. </param>
-        /// <param name="userProfileDetails"> Specific categories or types of user profile information to extract and store. </param>
-        /// <param name="isChatSummaryEnabled"> Whether to enable chat summary extraction and storage. Default is true. </param>
-        /// <returns> A new <see cref="Memory.MemoryStoreDefaultOptions"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [Experimental("AAIP001")]
-        public static MemoryStoreDefaultOptions MemoryStoreDefaultOptions(bool isUserProfileEnabled, string userProfileDetails, bool isChatSummaryEnabled)
-        {
-            return MemoryStoreDefaultOptions(isUserProfileEnabled: isUserProfileEnabled, userProfileDetails: userProfileDetails, isChatSummaryEnabled: isChatSummaryEnabled, isProceduralMemoryEnabled: default, defaultTtlSeconds: default);
         }
 
         /// <summary> Represents a request for a pending upload. </summary>

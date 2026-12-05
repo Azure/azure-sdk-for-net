@@ -15,11 +15,11 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="VoiceAgentLiveDelegationConversationItem"/>. </summary>
         /// <param name="id"> Item ID used for retrieval. Foundry assigns speech IDs; delegation IDs retain their native value. </param>
         /// <param name="target"> The configured delegation owner. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
-        internal VoiceAgentLiveDelegationConversationItem(string id, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdOn) : base(VoiceAgentLiveConversationItemType.Delegation, id)
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
+        internal VoiceAgentLiveDelegationConversationItem(string id, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdAt) : base(VoiceAgentLiveConversationItemType.Delegation, id)
         {
             Target = target;
-            CreatedOn = createdOn;
+            CreatedAt = createdAt;
         }
 
         /// <summary> Initializes a new instance of <see cref="VoiceAgentLiveDelegationConversationItem"/>. </summary>
@@ -28,12 +28,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="responseId"> The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations. </param>
         /// <param name="target"> The configured delegation owner. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
-        internal VoiceAgentLiveDelegationConversationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdOn) : base(@type, id, additionalBinaryDataProperties)
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
+        internal VoiceAgentLiveDelegationConversationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdAt) : base(@type, id, additionalBinaryDataProperties)
         {
             ResponseId = responseId;
             Target = target;
-            CreatedOn = createdOn;
+            CreatedAt = createdAt;
         }
 
         /// <summary> The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations. </summary>
@@ -43,6 +43,6 @@ namespace Azure.AI.Projects.Agents
         internal VoiceAgentLiveDelegationTarget Target { get; set; }
 
         /// <summary> Observed delegation creation time, in Unix seconds. </summary>
-        public DateTimeOffset CreatedOn { get; }
+        public DateTimeOffset CreatedAt { get; }
     }
 }

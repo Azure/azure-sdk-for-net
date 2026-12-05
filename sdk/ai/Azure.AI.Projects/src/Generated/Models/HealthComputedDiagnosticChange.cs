@@ -15,12 +15,12 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="HealthComputedDiagnosticChange"/>. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
         /// <param name="generationJobId"> The generation job that produced the health snapshot. </param>
         /// <param name="health"> The computed health metrics and their availability. </param>
-        internal HealthComputedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredOn, EvaluatorDiagnosticChangeType changeType, EvaluatorDiagnosticActor actor, string generationJobId, EvaluatorHealthMetrics health) : base(id, evaluatorVersion, occurredOn, changeType, EvaluatorDiagnosticType.HealthComputed)
+        internal HealthComputedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredAt, EvaluatorDiagnosticChangeType changeType, EvaluatorDiagnosticActor actor, string generationJobId, EvaluatorHealthMetrics health) : base(id, evaluatorVersion, occurredAt, changeType, EvaluatorDiagnosticType.HealthComputed)
         {
             Actor = actor;
             GenerationJobId = generationJobId;
@@ -30,7 +30,7 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="HealthComputedDiagnosticChange"/>. </summary>
         /// <param name="id"> The stable server-assigned diagnostic identifier. </param>
         /// <param name="evaluatorVersion"> The evaluator version associated with the recorded snapshot. </param>
-        /// <param name="occurredOn"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
+        /// <param name="occurredAt"> The server-recorded time when the change occurred, expressed as Unix seconds. </param>
         /// <param name="changeType"> A stable machine-readable classification describing why the change occurred. </param>
         /// <param name="explanation"> A bounded deterministic summary of the change. </param>
         /// <param name="type"> The diagnostic change shape. </param>
@@ -38,7 +38,7 @@ namespace Azure.AI.Projects
         /// <param name="actor"> The authenticated user or service responsible for the lineage event. </param>
         /// <param name="generationJobId"> The generation job that produced the health snapshot. </param>
         /// <param name="health"> The computed health metrics and their availability. </param>
-        internal HealthComputedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredOn, EvaluatorDiagnosticChangeType changeType, string explanation, EvaluatorDiagnosticType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, EvaluatorDiagnosticActor actor, string generationJobId, EvaluatorHealthMetrics health) : base(id, evaluatorVersion, occurredOn, changeType, explanation, @type, additionalBinaryDataProperties)
+        internal HealthComputedDiagnosticChange(string id, string evaluatorVersion, DateTimeOffset occurredAt, EvaluatorDiagnosticChangeType changeType, string explanation, EvaluatorDiagnosticType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, EvaluatorDiagnosticActor actor, string generationJobId, EvaluatorHealthMetrics health) : base(id, evaluatorVersion, occurredAt, changeType, explanation, @type, additionalBinaryDataProperties)
         {
             Actor = actor;
             GenerationJobId = generationJobId;

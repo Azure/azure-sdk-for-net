@@ -100,10 +100,10 @@ namespace Azure.AI.Projects.Agents
                 }
                 writer.WriteEndObject();
             }
-            if (Optional.IsDefined(ScheduledOn))
+            if (Optional.IsDefined(ScheduledAt))
             {
                 writer.WritePropertyName("scheduled_at"u8);
-                writer.WriteNumberValue(ScheduledOn.Value, "U");
+                writer.WriteNumberValue(ScheduledAt.Value, "U");
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -149,7 +149,7 @@ namespace Azure.AI.Projects.Agents
             }
             TelephonyAddress destination = default;
             IDictionary<string, BinaryData> structuredInputs = default;
-            DateTimeOffset? scheduledOn = default;
+            DateTimeOffset? scheduledAt = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -185,7 +185,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    scheduledOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    scheduledAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (options.Format != "W")
@@ -193,7 +193,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TelephonyRecipient(destination, structuredInputs ?? new ChangeTrackingDictionary<string, BinaryData>(), scheduledOn, additionalBinaryDataProperties);
+            return new TelephonyRecipient(destination, structuredInputs ?? new ChangeTrackingDictionary<string, BinaryData>(), scheduledAt, additionalBinaryDataProperties);
         }
     }
 }

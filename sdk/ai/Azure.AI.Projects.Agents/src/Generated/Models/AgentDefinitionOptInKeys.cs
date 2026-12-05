@@ -5,8 +5,10 @@
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Feature opt-in keys for agent definition operations supporting conditional preview features. </summary>
-    internal enum AgentDefinitionOptInKeys
+    public enum AgentDefinitionOptInKeys
     {
+        /// <summary> A2aAgentsV1Preview. </summary>
+        A2aAgentsV1Preview,
         /// <summary> WorkflowAgentsV1Preview. </summary>
         WorkflowAgentsV1Preview,
         /// <summary> ExternalAgentsV1Preview. </summary>

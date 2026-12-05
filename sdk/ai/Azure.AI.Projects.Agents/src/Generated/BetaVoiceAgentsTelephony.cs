@@ -401,7 +401,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                return new BetaVoiceAgentsTelephonyGetTelephonyCallsCollectionResult(
+                return new GetTelephonyCallsCollectionResult(
                     this,
                     agentName,
                     foundryFeatures,
@@ -463,7 +463,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                return new BetaVoiceAgentsTelephonyGetTelephonyCallsAsyncCollectionResult(
+                return new GetTelephonyCallsAsyncCollectionResult(
                     this,
                     agentName,
                     foundryFeatures,
@@ -513,7 +513,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual CollectionResult<TelephonyCallSummary> GetTelephonyCalls(string agentName, AgentDefinitionOptInKeys? foundryFeatures = default, TelephonyProvider? provider = default, TelephonyCallStatus? status = default, DateTimeOffset? startedAfter = default, DateTimeOffset? startedBefore = default, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
         {
-            return new BetaVoiceAgentsTelephonyGetTelephonyCallsCollectionResultOfT(
+            return new GetTelephonyCallsCollectionResultOfT(
                 this,
                 agentName,
                 foundryFeatures?.ToSerialString(),
@@ -557,7 +557,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual AsyncCollectionResult<TelephonyCallSummary> GetTelephonyCallsAsync(string agentName, AgentDefinitionOptInKeys? foundryFeatures = default, TelephonyProvider? provider = default, TelephonyCallStatus? status = default, DateTimeOffset? startedAfter = default, DateTimeOffset? startedBefore = default, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
         {
-            return new BetaVoiceAgentsTelephonyGetTelephonyCallsAsyncCollectionResultOfT(
+            return new GetTelephonyCallsAsyncCollectionResultOfT(
                 this,
                 agentName,
                 foundryFeatures?.ToSerialString(),
@@ -1126,7 +1126,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                return new BetaVoiceAgentsTelephonyGetTelephonyCallJobsCollectionResult(
+                return new GetTelephonyCallJobsCollectionResult(
                     this,
                     agentName,
                     limit,
@@ -1182,7 +1182,7 @@ namespace Azure.AI.Projects.Agents
             scope.Start();
             try
             {
-                return new BetaVoiceAgentsTelephonyGetTelephonyCallJobsAsyncCollectionResult(
+                return new GetTelephonyCallJobsAsyncCollectionResult(
                     this,
                     agentName,
                     limit,
@@ -1226,7 +1226,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual CollectionResult<TelephonyCallJob> GetTelephonyCallJobs(string agentName, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, TelephonyCallJobStatus? status = default, string campaignName = default, CancellationToken cancellationToken = default)
         {
-            return new BetaVoiceAgentsTelephonyGetTelephonyCallJobsCollectionResultOfT(
+            return new GetTelephonyCallJobsCollectionResultOfT(
                 this,
                 agentName,
                 limit,
@@ -1264,7 +1264,7 @@ namespace Azure.AI.Projects.Agents
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         internal virtual AsyncCollectionResult<TelephonyCallJob> GetTelephonyCallJobsAsync(string agentName, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, TelephonyCallJobStatus? status = default, string campaignName = default, CancellationToken cancellationToken = default)
         {
-            return new BetaVoiceAgentsTelephonyGetTelephonyCallJobsAsyncCollectionResultOfT(
+            return new GetTelephonyCallJobsAsyncCollectionResultOfT(
                 this,
                 agentName,
                 limit,

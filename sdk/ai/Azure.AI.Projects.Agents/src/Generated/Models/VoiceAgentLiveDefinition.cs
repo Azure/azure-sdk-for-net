@@ -39,7 +39,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="greeting"> Template-only startup greeting, rendered with session structured inputs. Foundry-only; not sent in native Live settings. </param>
         /// <param name="audio"> Startup audio formats and output voice. </param>
         /// <param name="delegation"> Delegation settings. Omit for client mode. responses.model is a backend deployment name in the Live resource, not a model catalog ID. </param>
-        internal VoiceAgentLiveDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSubProtocol subProtocol, string instructions, IDictionary<string, StructuredInputDefinition> structuredInputs, bool? store, VoiceModelType modelType, string model, VoiceAgentTemplateGreetingConfig greeting, LiveInitialSessionAudioParam audio, VoiceAgentLiveDelegation delegation) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties, subProtocol, instructions, structuredInputs, store)
+        internal VoiceAgentLiveDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSubProtocol subProtocol, string instructions, IDictionary<string, StructuredInputDefinition> structuredInputs, bool? store, VoiceModelType modelType, string model, VoiceAgentTemplateGreetingConfiguration greeting, LiveInitialSessionAudioParam audio, VoiceAgentLiveDelegation delegation) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties, subProtocol, instructions, structuredInputs, store)
         {
             ModelType = modelType;
             Model = model;
@@ -55,7 +55,7 @@ namespace Azure.AI.Projects.Agents
         public string Model { get; set; }
 
         /// <summary> Template-only startup greeting, rendered with session structured inputs. Foundry-only; not sent in native Live settings. </summary>
-        public VoiceAgentTemplateGreetingConfig Greeting { get; set; }
+        public VoiceAgentTemplateGreetingConfiguration Greeting { get; set; }
 
         /// <summary> Startup audio formats and output voice. </summary>
         public LiveInitialSessionAudioParam Audio { get; set; }

@@ -135,7 +135,7 @@ namespace Azure.AI.Projects.Agents
             bool? store = default;
             VoiceModelType modelType = default;
             string model = default;
-            VoiceAgentTemplateGreetingConfig greeting = default;
+            VoiceAgentTemplateGreetingConfiguration greeting = default;
             LiveInitialSessionAudioParam audio = default;
             VoiceAgentLiveDelegation delegation = default;
             foreach (var prop in element.EnumerateObject())
@@ -203,7 +203,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    greeting = VoiceAgentTemplateGreetingConfig.DeserializeVoiceAgentTemplateGreetingConfig(prop.Value, options);
+                    greeting = VoiceAgentTemplateGreetingConfiguration.DeserializeVoiceAgentTemplateGreetingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("audio"u8))

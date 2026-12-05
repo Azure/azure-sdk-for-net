@@ -40,15 +40,15 @@ namespace Azure.AI.Projects.Agents
         /// <param name="cancellation"> The recorded cancellation request, when cancellation was requested. </param>
         /// <param name="retryPolicy"> Frozen retry policy. Omission at creation returns fixed_interval with max_attempts=1 and interval=0 seconds: one initial attempt, no retry. </param>
         /// <param name="attemptCount"> The number of provider attempts created so far. </param>
-        /// <param name="nextAttemptOn"> The Unix timestamp in seconds at which the next retry becomes eligible. </param>
+        /// <param name="nextAttemptAt"> The Unix timestamp in seconds at which the next retry becomes eligible. </param>
         /// <param name="terminalReason"> The stable service-generated reason for the overall outbound call job, which can span multiple provider attempts, when available. Interpret this with `status`: a queued job can retain a temporary dispatch-deferral reason. Additional string codes may be returned. </param>
         /// <param name="revision"> The monotonically increasing optimistic-concurrency revision. </param>
-        /// <param name="createdOn"> The Unix timestamp in seconds when the call job was created. </param>
-        /// <param name="updatedOn"> The Unix timestamp in seconds when the call job was last updated. </param>
+        /// <param name="createdAt"> The Unix timestamp in seconds when the call job was created. </param>
+        /// <param name="updatedAt"> The Unix timestamp in seconds when the call job was last updated. </param>
         /// <param name="source"> Caller identity: phone_number for Twilio/SIP, or a teams resource-account GUID for ACS/Teams Phone extensibility. No sip source URI. </param>
         /// <param name="campaignName"> Owning Campaign, absent for direct calls. Instance-bound despite name reuse; Campaign deletion hides then removes its jobs. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCallJob(TelephonyAddress destination, string connectionName, string purpose, IDictionary<string, BinaryData> structuredInputs, TelephonyCallJobSchedule schedule, string id, string agentName, TelephonyCallJobStatus status, TelephonyCallJobCancellation cancellation, TelephonyOutboundRetryPolicy retryPolicy, int attemptCount, DateTimeOffset? nextAttemptOn, TelephonyCallJobTerminalReason? terminalReason, long revision, DateTimeOffset createdOn, DateTimeOffset updatedOn, TelephonyAddress source, string campaignName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCallJob(TelephonyAddress destination, string connectionName, string purpose, IDictionary<string, BinaryData> structuredInputs, TelephonyCallJobSchedule schedule, string id, string agentName, TelephonyCallJobStatus status, TelephonyCallJobCancellation cancellation, TelephonyOutboundRetryPolicy retryPolicy, int attemptCount, DateTimeOffset? nextAttemptAt, TelephonyCallJobTerminalReason? terminalReason, long revision, DateTimeOffset createdAt, DateTimeOffset updatedAt, TelephonyAddress source, string campaignName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Destination = destination;
             ConnectionName = connectionName;
@@ -61,11 +61,11 @@ namespace Azure.AI.Projects.Agents
             Cancellation = cancellation;
             RetryPolicy = retryPolicy;
             AttemptCount = attemptCount;
-            NextAttemptOn = nextAttemptOn;
+            NextAttemptAt = nextAttemptAt;
             TerminalReason = terminalReason;
             Revision = revision;
-            CreatedOn = createdOn;
-            UpdatedOn = updatedOn;
+            CreatedAt = createdAt;
+            UpdatedAt = updatedAt;
             Source = source;
             CampaignName = campaignName;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -130,7 +130,7 @@ namespace Azure.AI.Projects.Agents
         public int AttemptCount { get; }
 
         /// <summary> The Unix timestamp in seconds at which the next retry becomes eligible. </summary>
-        public DateTimeOffset? NextAttemptOn { get; }
+        public DateTimeOffset? NextAttemptAt { get; }
 
         /// <summary> The stable service-generated reason for the overall outbound call job, which can span multiple provider attempts, when available. Interpret this with `status`: a queued job can retain a temporary dispatch-deferral reason. Additional string codes may be returned. </summary>
         public TelephonyCallJobTerminalReason? TerminalReason { get; }
@@ -139,10 +139,10 @@ namespace Azure.AI.Projects.Agents
         public long Revision { get; }
 
         /// <summary> The Unix timestamp in seconds when the call job was created. </summary>
-        public DateTimeOffset CreatedOn { get; }
+        public DateTimeOffset CreatedAt { get; }
 
         /// <summary> The Unix timestamp in seconds when the call job was last updated. </summary>
-        public DateTimeOffset UpdatedOn { get; }
+        public DateTimeOffset UpdatedAt { get; }
 
         /// <summary> Caller identity: phone_number for Twilio/SIP, or a teams resource-account GUID for ACS/Teams Phone extensibility. No sip source URI. </summary>
         public TelephonyAddress Source { get; }

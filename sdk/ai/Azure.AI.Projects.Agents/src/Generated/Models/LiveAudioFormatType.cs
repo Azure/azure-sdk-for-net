@@ -52,7 +52,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="LiveAudioFormatType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LiveAudioFormatType?(string value) => value == null ? null : new LiveAudioFormatType(value);
+        public static implicit operator LiveAudioFormatType?(string value) => value == null ? (LiveAudioFormatType?)null : new LiveAudioFormatType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

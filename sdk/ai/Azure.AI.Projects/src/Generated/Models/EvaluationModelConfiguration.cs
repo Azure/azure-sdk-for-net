@@ -4,7 +4,7 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.AI.Projects.Evaluation;
+using Azure.AI.Projects.Agents;
 
 namespace Azure.AI.Projects
 {

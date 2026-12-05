@@ -52,7 +52,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentLiveDelegationTarget"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentLiveDelegationTarget?(string value) => value == null ? null : new VoiceAgentLiveDelegationTarget(value);
+        public static implicit operator VoiceAgentLiveDelegationTarget?(string value) => value == null ? (VoiceAgentLiveDelegationTarget?)null : new VoiceAgentLiveDelegationTarget(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

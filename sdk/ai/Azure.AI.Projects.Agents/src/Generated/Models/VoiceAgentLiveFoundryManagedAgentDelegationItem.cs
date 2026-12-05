@@ -15,13 +15,13 @@ namespace Azure.AI.Projects.Agents
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentLiveFoundryManagedAgentDelegationItem"/>. </summary>
         /// <param name="id"> Item ID used for retrieval. Foundry assigns speech IDs; delegation IDs retain their native value. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
         /// <param name="agentName"> Target agent name in the same project. </param>
         /// <param name="agentVersion"> Target version pinned at connection start. </param>
         /// <param name="offsetMs"> Native delegation offset from session start, in milliseconds. </param>
         /// <param name="output"> Accepted guidance in order; empty until a result is accepted. Entries have no individual IDs, are noncumulative, and are independent of backend output_index. Partial results survive failure or cancellation. </param>
         /// <param name="status"> The persisted delegation outcome. </param>
-        internal VoiceAgentLiveFoundryManagedAgentDelegationItem(string id, DateTimeOffset createdOn, string agentName, string agentVersion, TimeSpan offsetMs, IEnumerable<VoiceAgentLiveDelegationResultItem> output, VoiceAgentLiveDelegationStatus status) : base(id, VoiceAgentLiveDelegationTarget.FoundryManagedAgent, createdOn)
+        internal VoiceAgentLiveFoundryManagedAgentDelegationItem(string id, DateTimeOffset createdAt, string agentName, string agentVersion, TimeSpan offsetMs, IEnumerable<VoiceAgentLiveDelegationResultItem> output, VoiceAgentLiveDelegationStatus status) : base(id, VoiceAgentLiveDelegationTarget.FoundryManagedAgent, createdAt)
         {
             AgentName = agentName;
             AgentVersion = agentVersion;
@@ -36,7 +36,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="responseId"> The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations. </param>
         /// <param name="target"> The configured delegation owner. </param>
-        /// <param name="createdOn"> Observed delegation creation time, in Unix seconds. </param>
+        /// <param name="createdAt"> Observed delegation creation time, in Unix seconds. </param>
         /// <param name="agentName"> Target agent name in the same project. </param>
         /// <param name="agentVersion"> Target version pinned at connection start. </param>
         /// <param name="offsetMs"> Native delegation offset from session start, in milliseconds. </param>
@@ -44,7 +44,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="output"> Accepted guidance in order; empty until a result is accepted. Entries have no individual IDs, are noncumulative, and are independent of backend output_index. Partial results survive failure or cancellation. </param>
         /// <param name="delegationContext"> Task context sent to the target agent, not the full request body. </param>
         /// <param name="status"> The persisted delegation outcome. </param>
-        internal VoiceAgentLiveFoundryManagedAgentDelegationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdOn, string agentName, string agentVersion, TimeSpan offsetMs, string backendConversationId, IList<VoiceAgentLiveDelegationResultItem> output, string delegationContext, VoiceAgentLiveDelegationStatus status) : base(@type, id, additionalBinaryDataProperties, responseId, target, createdOn)
+        internal VoiceAgentLiveFoundryManagedAgentDelegationItem(VoiceAgentLiveConversationItemType @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, string responseId, VoiceAgentLiveDelegationTarget target, DateTimeOffset createdAt, string agentName, string agentVersion, TimeSpan offsetMs, string backendConversationId, IList<VoiceAgentLiveDelegationResultItem> output, string delegationContext, VoiceAgentLiveDelegationStatus status) : base(@type, id, additionalBinaryDataProperties, responseId, target, createdAt)
         {
             AgentName = agentName;
             AgentVersion = agentVersion;

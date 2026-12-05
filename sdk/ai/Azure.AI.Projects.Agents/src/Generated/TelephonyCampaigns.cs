@@ -284,7 +284,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-                return new TelephonyCampaignsGetAllCollectionResult(
+                return new GetAllCollectionResult(
                     this,
                     agentName,
                     limit,
@@ -334,7 +334,7 @@ namespace Azure.AI.Projects.Agents
             {
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-                return new TelephonyCampaignsGetAllAsyncCollectionResult(
+                return new GetAllAsyncCollectionResult(
                     this,
                     agentName,
                     limit,
@@ -372,7 +372,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-            return new TelephonyCampaignsGetAllCollectionResultOfT(
+            return new GetAllCollectionResultOfT(
                 this,
                 agentName,
                 limit,
@@ -404,7 +404,7 @@ namespace Azure.AI.Projects.Agents
         {
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-            return new TelephonyCampaignsGetAllAsyncCollectionResultOfT(
+            return new GetAllAsyncCollectionResultOfT(
                 this,
                 agentName,
                 limit,
@@ -648,7 +648,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(campaignName, nameof(campaignName));
 
-                return new TelephonyCampaignsGetValidationErrorsCollectionResult(
+                return new GetValidationErrorsCollectionResult(
                     this,
                     agentName,
                     campaignName,
@@ -696,7 +696,7 @@ namespace Azure.AI.Projects.Agents
                 Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
                 Argument.AssertNotNullOrEmpty(campaignName, nameof(campaignName));
 
-                return new TelephonyCampaignsGetValidationErrorsAsyncCollectionResult(
+                return new GetValidationErrorsAsyncCollectionResult(
                     this,
                     agentName,
                     campaignName,
@@ -732,7 +732,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(campaignName, nameof(campaignName));
 
-            return new TelephonyCampaignsGetValidationErrorsCollectionResultOfT(
+            return new GetValidationErrorsCollectionResultOfT(
                 this,
                 agentName,
                 campaignName,
@@ -762,7 +762,7 @@ namespace Azure.AI.Projects.Agents
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
             Argument.AssertNotNullOrEmpty(campaignName, nameof(campaignName));
 
-            return new TelephonyCampaignsGetValidationErrorsAsyncCollectionResultOfT(
+            return new GetValidationErrorsAsyncCollectionResultOfT(
                 this,
                 agentName,
                 campaignName,
