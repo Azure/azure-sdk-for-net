@@ -100,6 +100,7 @@ public abstract class PersistableModelProxy<T> : IJsonModel<T>
         Utf8JsonReader reader = new(data.ToMemory().Span);
         reader.Read();
         // Calls through the interface, as the JSON paths do, so a proxy that reimplements IJsonModel<T> reads the same way on every path.
+        // The interface method is annotated T?, so the null-forgiving operator matches this method's T return type.
         return ((IJsonModel<T>)this).Create(ref reader, options)!;
     }
 

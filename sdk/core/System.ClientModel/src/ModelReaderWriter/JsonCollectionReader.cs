@@ -44,12 +44,13 @@ internal class JsonCollectionReader : CollectionReader
         object collection = collectionWrapper.Builder;
 
         Debug.Assert(builder.GetItemType() is not null);
+        Type itemType = builder.GetItemType()!;
 
         bool isElementDictionary = false;
         IJsonModel<object>? jsonModel = null;
         string? propertyName = null;
 
-        var itemBuilder = context.GetTypeBuilder(builder.GetItemType()!);
+        var itemBuilder = context.GetTypeBuilder(itemType);
         var itemInstance = itemBuilder.CreateObject();
         if (itemInstance is ModelReaderWriterTypeBuilder.CollectionWrapper itemCollectionWrapper)
         {
@@ -61,7 +62,7 @@ internal class JsonCollectionReader : CollectionReader
         }
         else
         {
-            throw new InvalidOperationException($"Item type '{builder.GetItemType()?.ToFriendlyName()}' must implement IJsonModel");
+            throw new InvalidOperationException($"Item type '{itemType.ToFriendlyName()}' must implement IJsonModel");
         }
 
         while (reader.Read())
@@ -78,7 +79,7 @@ internal class JsonCollectionReader : CollectionReader
                     }
                     else if (jsonModel is not null)
                     {
-                        collectionWrapper.AddItem(options.ReadWithChain(builder.GetItemType()!, jsonModel, ref reader), propertyName);
+                        collectionWrapper.AddItem(options.ReadWithChain(itemType, jsonModel, ref reader), propertyName);
                     }
                     else
                     {
@@ -100,7 +101,7 @@ internal class JsonCollectionReader : CollectionReader
                     else
                     {
                         Debug.Assert(jsonModel != null);
-                        collectionWrapper.AddItem(options.ReadWithChain(builder.GetItemType()!, jsonModel!, ref reader), propertyName);
+                        collectionWrapper.AddItem(options.ReadWithChain(itemType, jsonModel!, ref reader), propertyName);
                     }
                     break;
                 case JsonTokenType.EndArray:
