@@ -1,14 +1,12 @@
 # Release History
 
-## 1.10.0-beta.2 (Unreleased)
+## 1.10.0 (2026-12-01)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Stable release of version `1.10.0-beta.1`, targeting API version `2026-07-01`.
+- Added vault and recovery point immutability configuration support.
+- Added PostgreSQL Flexible Server backup solution settings.
 
 ## 1.10.0-beta.1 (2026-10-30)
 
