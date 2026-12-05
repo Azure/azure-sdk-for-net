@@ -28,6 +28,7 @@ internal sealed class ManagementClientProvider : ClientProvider
     private readonly FieldProvider _userAgentField;
     private readonly PropertyProvider? _pipelineProperty;
     private readonly PropertyProvider? _clientDiagnosticsProperty;
+    private HashSet<string>? _reservedCollectionResultNames;
 
     public ManagementClientProvider(InputClient inputClient)
         : base(inputClient)
@@ -69,6 +70,42 @@ internal sealed class ManagementClientProvider : ClientProvider
     internal FieldProvider ConstructorApiVersionField => _isRootClient
         ? _apiVersionField!
         : Fields.Single(candidate => candidate.WireInfo?.IsApiVersion == true);
+
+    // Allocates a nested collection-result type name unique within this client so it does not collide
+    // with the client name, members, existing nested types, or custom client members.
+    internal string AllocateNestedCollectionResultName(string baseName)
+    {
+        var reservedNames = _reservedCollectionResultNames ??= BuildReservedCollectionResultNames();
+        var candidate = baseName;
+        var suffix = 2;
+        while (!reservedNames.Add(candidate))
+        {
+            candidate = $"{baseName}{suffix++}";
+        }
+
+        return candidate;
+    }
+
+    private HashSet<string> BuildReservedCollectionResultNames()
+    {
+        var reservedNames = RestClient.Methods
+            .Select(m => m.Signature.Name)
+            .Concat(Fields.Select(f => f.Name))
+            .Concat(Properties.Select(p => p.Name))
+            .Concat(NestedTypes.Select(t => t.Name))
+            .Concat(CollectionResultProviders.NestedTypes.Select(t => t.Name))
+            .ToHashSet(StringComparer.Ordinal);
+        reservedNames.Add(Name);
+
+        if (CustomCodeView is { } customCodeView)
+        {
+            var customType = ManagementClientGenerator.Instance.SourceInputModel.Customization?
+                .GetTypeByMetadataName(customCodeView.Type.FullyQualifiedName.TrimStart('.'));
+            reservedNames.UnionWith(customType?.GetMembers().Select(m => m.Name) ?? []);
+        }
+
+        return reservedNames;
+    }
 
     protected override FieldProvider[] BuildFields()
     {

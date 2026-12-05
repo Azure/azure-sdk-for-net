@@ -39,8 +39,9 @@ namespace Azure.Generator.Management.Providers
         private readonly bool _isAsync;
         private readonly IReadOnlyList<ParameterProvider> _constructorParameters;
         private readonly TypeProvider _backCompatProvider;
-        private readonly string _methodName;
         private readonly string _name;
+
+        internal ClientProvider RestClient => _restClient;
 
         private readonly FieldProvider _clientField;
         private readonly IReadOnlyList<FieldProvider> _parameterFields;
@@ -63,9 +64,7 @@ namespace Azure.Generator.Management.Providers
             CSharpType itemType,
             bool isAsync,
             IReadOnlyList<ParameterProvider> constructorParameters,
-            TypeProvider backCompatProvider,
-            string methodName,
-            string enclosingTypeName)
+            TypeProvider backCompatProvider)
         {
             _restClient = restClient;
             _serviceMethod = serviceMethod;
@@ -73,10 +72,8 @@ namespace Azure.Generator.Management.Providers
             _isAsync = isAsync;
             _constructorParameters = constructorParameters;
             _backCompatProvider = backCompatProvider;
-            _methodName = methodName;
-            _name = ManagementClientGenerator.Instance.OutputLibrary.GetArrayCollectionResultName(
-                $"{enclosingTypeName}{methodName}", ManagementClientGenerator.Instance.TypeFactory.PrimaryNamespace,
-                backCompatProvider, serviceMethod, isAsync);
+            var baseName = $"{_serviceMethod.Operation.Name.ToIdentifierName()}{(_isAsync ? "Async" : "")}CollectionResultOfT";
+            _name = ((ManagementClientProvider)_restClient).AllocateNestedCollectionResultName(baseName);
 
             _clientField = new FieldProvider(
                 FieldModifiers.Private | FieldModifiers.ReadOnly,
@@ -101,12 +98,18 @@ namespace Azure.Generator.Management.Providers
         }
 
         protected override string BuildRelativeFilePath() =>
-            Path.Combine("src", "Generated", "CollectionResults", $"{Name}.cs");
+            Path.Combine("src", "Generated", $"{_restClient.Name}.Collections.cs");
 
-        protected override string BuildName() => $"{_name}CollectionResultOfT";
+        protected override TypeProvider BuildDeclaringTypeProvider() => _restClient;
+
+        protected override bool IsRootedByDeclaringType => false;
+
+        protected override string BuildNamespace() => _restClient.Type.Namespace;
+
+        protected override string BuildName() => _name;
 
         protected override TypeSignatureModifiers BuildDeclarationModifiers() =>
-            TypeSignatureModifiers.Internal | TypeSignatureModifiers.Partial;
+            TypeSignatureModifiers.Internal | TypeSignatureModifiers.Partial | TypeSignatureModifiers.Class;
 
         protected override IReadOnlyList<CSharpType> BuildHelperDependencyTypes() => [_restClient.Type];
 

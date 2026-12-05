@@ -216,9 +216,7 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
                 _itemType,
                 _isAsync,
                 constructorParams,
-                _enclosingType,
-                _methodName,  // Pass the actual method name for proper class naming
-                _enclosingType.Name);  // Pass the enclosing type name (e.g., "FooResource")
+                _enclosingType);
 
             return collectionResult;
         }
