@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.NetworkSecurity;
@@ -31,16 +32,21 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
         /// <returns> Returns a <see cref="NeuroShieldResource"/> object. </returns>
         public virtual NeuroShieldResource GetNeuroShieldResource(ResourceIdentifier id)
         {
-            NeuroShieldResource.ValidateResourceId(id);
             return new NeuroShieldResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="NeuroShieldSummaryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="NeuroShieldSummaryResource"/> object. </returns>
         public virtual NeuroShieldSummaryResource GetNeuroShieldSummaryResource(ResourceIdentifier id)
         {
-            NeuroShieldSummaryResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == NeuroShieldSummaryResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new NeuroShieldSummaryResource(Client, id);
         }
 
@@ -49,7 +55,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
         /// <returns> Returns a <see cref="NeuroShieldProtectedResource"/> object. </returns>
         public virtual NeuroShieldProtectedResource GetNeuroShieldProtectedResource(ResourceIdentifier id)
         {
-            NeuroShieldProtectedResource.ValidateResourceId(id);
             return new NeuroShieldProtectedResource(Client, id);
         }
 
@@ -58,7 +63,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
         /// <returns> Returns a <see cref="NeuroShieldFindingResource"/> object. </returns>
         public virtual NeuroShieldFindingResource GetNeuroShieldFindingResource(ResourceIdentifier id)
         {
-            NeuroShieldFindingResource.ValidateResourceId(id);
             return new NeuroShieldFindingResource(Client, id);
         }
 
@@ -67,7 +71,6 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
         /// <returns> Returns a <see cref="NeuroShieldMitigationResource"/> object. </returns>
         public virtual NeuroShieldMitigationResource GetNeuroShieldMitigationResource(ResourceIdentifier id)
         {
-            NeuroShieldMitigationResource.ValidateResourceId(id);
             return new NeuroShieldMitigationResource(Client, id);
         }
     }

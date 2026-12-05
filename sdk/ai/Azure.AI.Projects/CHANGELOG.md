@@ -1,5 +1,21 @@
 # Release History
 
+## 3.1.0-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+- Renamed `StartTime` and `EndTime` to `StartsAt` and `EndsAt` on `CronTrigger` and `RecurrenceTrigger`. On the corresponding `AzureAIProjectsModelFactory` methods, use the named arguments `startsAt` and `endsAt` instead of `startTime` and `endTime`.
+- Renamed `ScheduleRun.TriggerTime` to `TriggerAt`. On `AzureAIProjectsModelFactory.ScheduleRun`, use the named argument `triggerAt` instead of `triggerTime`.
+- Renamed `AttackStrategy.Url` to `AttackStrategy.Uri`. The serialized value remains `"url"`.
+- Removed the `AgentTaxonomyInput(EvaluationTarget, IEnumerable<RiskCategory>)` constructor. Use the parameterless constructor, set `Target`, and add items to `RiskCategories`.
+- Removed the `EvaluationTaxonomy(EvaluationTaxonomyInput)` constructor. Use the parameterless constructor and set `TaxonomyInput`.
+- Removed the four-parameter `AzureAIProjectsModelFactory.CodeBasedEvaluatorDefinition` and three-parameter `AzureAIProjectsModelFactory.MemoryStoreDefaultOptions` overloads. Use the remaining overloads, which accept the same arguments plus optional parameters. Recompile callers built against the removed overloads.
+
+### Bugs Fixed
+
+### Other Changes
+
 ## 3.0.0 (2026-11-19)
 
 ### Features Added

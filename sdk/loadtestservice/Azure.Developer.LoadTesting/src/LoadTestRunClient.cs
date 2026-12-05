@@ -216,7 +216,7 @@ namespace Azure.Developer.LoadTesting
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual AsyncPageable<BinaryData> GetTestRunsAsync(string orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, RequestContext context)
         {
-            return new LoadTestRunClientGetTestRunsAsyncCollectionResult(
+            return new GetTestRunsAsyncCollectionResult(
                 this,
                 orderby,
                 search,
@@ -243,7 +243,7 @@ namespace Azure.Developer.LoadTesting
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual Pageable<BinaryData> GetTestRuns(string orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, RequestContext context)
         {
-            return new LoadTestRunClientGetTestRunsCollectionResult(
+            return new GetTestRunsCollectionResult(
                 this,
                 orderby,
                 search,
@@ -277,7 +277,7 @@ namespace Azure.Developer.LoadTesting
         public virtual AsyncPageable<LoadTestRun> GetTestRunsAsync(string orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, CancellationToken cancellationToken)
 #pragma warning restore AZC0002
         {
-            return new LoadTestRunClientGetTestRunsAsyncCollectionResultOfT(
+            return new GetTestRunsAsyncCollectionResultOfT(
                 this,
                 orderby,
                 search,
@@ -311,7 +311,7 @@ namespace Azure.Developer.LoadTesting
         public virtual Pageable<LoadTestRun> GetTestRuns(string orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, CancellationToken cancellationToken)
 #pragma warning restore AZC0002
         {
-            return new LoadTestRunClientGetTestRunsCollectionResultOfT(
+            return new GetTestRunsCollectionResultOfT(
                 this,
                 orderby,
                 search,
@@ -339,7 +339,7 @@ namespace Azure.Developer.LoadTesting
         /// <remarks> Get all test profile runs for the given filters. </remarks>
         public virtual AsyncPageable<TestProfileRun> GetTestProfileRunsAsync(DateTimeOffset? minStartDateTime = null, DateTimeOffset? maxStartDateTime = null, DateTimeOffset? minEndDateTime = null, DateTimeOffset? maxEndDateTime = null, DateTimeOffset? createdDateStartTime = null, DateTimeOffset? createdDateEndTime = null, IEnumerable<string> testProfileRunIds = null, IEnumerable<string> testProfileIds = null, IEnumerable<string> statuses = null, CancellationToken cancellationToken = default)
         {
-            return new LoadTestRunClientGetTestProfileRunsAsyncCollectionResultOfT(
+            return new GetTestProfileRunsAsyncCollectionResultOfT(
                 this,
                 null,
                 minEndDateTime,
@@ -368,7 +368,7 @@ namespace Azure.Developer.LoadTesting
         /// <remarks> Get all test profile runs for the given filters. </remarks>
         public virtual Pageable<TestProfileRun> GetTestProfileRuns(DateTimeOffset? minStartDateTime = null, DateTimeOffset? maxStartDateTime = null, DateTimeOffset? minEndDateTime = null, DateTimeOffset? maxEndDateTime = null, DateTimeOffset? createdDateStartTime = null, DateTimeOffset? createdDateEndTime = null, IEnumerable<string> testProfileRunIds = null, IEnumerable<string> testProfileIds = null, IEnumerable<string> statuses = null, CancellationToken cancellationToken = default)
         {
-            return new LoadTestRunClientGetTestProfileRunsCollectionResultOfT(
+            return new GetTestProfileRunsCollectionResultOfT(
                 this,
                 null,
                 minEndDateTime,
@@ -412,7 +412,7 @@ namespace Azure.Developer.LoadTesting
         /// <returns> The <see cref="AsyncPageable{T}"/> from the service containing a list of <see cref="BinaryData"/> objects. Details of the body schema for each item in the collection are in the Remarks section below. </returns>
         public virtual AsyncPageable<BinaryData> GetTestProfileRunsAsync(DateTimeOffset? minStartDateTime, DateTimeOffset? maxStartDateTime, DateTimeOffset? minEndDateTime, DateTimeOffset? maxEndDateTime, DateTimeOffset? createdDateStartTime, DateTimeOffset? createdDateEndTime, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context)
         {
-            return new LoadTestRunClientGetTestProfileRunsAsyncCollectionResult(
+            return new GetTestProfileRunsAsyncCollectionResult(
                 this,
                 null,
                 minStartDateTime,
@@ -456,7 +456,7 @@ namespace Azure.Developer.LoadTesting
         /// <returns> The <see cref="Pageable{T}"/> from the service containing a list of <see cref="BinaryData"/> objects. Details of the body schema for each item in the collection are in the Remarks section below. </returns>
         public virtual Pageable<BinaryData> GetTestProfileRuns(DateTimeOffset? minStartDateTime, DateTimeOffset? maxStartDateTime, DateTimeOffset? minEndDateTime, DateTimeOffset? maxEndDateTime, DateTimeOffset? createdDateStartTime, DateTimeOffset? createdDateEndTime, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context)
         {
-            return new LoadTestRunClientGetTestProfileRunsCollectionResult(
+            return new GetTestProfileRunsCollectionResult(
                 this,
                 null,
                 minStartDateTime,
