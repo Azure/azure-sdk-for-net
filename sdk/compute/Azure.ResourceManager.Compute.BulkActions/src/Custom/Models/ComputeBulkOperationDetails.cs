@@ -11,6 +11,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
     public partial class ComputeBulkOperationDetails
     {
         /// <summary> Type of deadline of the operation. </summary>
+        // Preserve the GA property name; generation otherwise emits DeadlineType.
         [CodeGenMember("DeadlineType")]
         public BulkActionDeadlineKind? DeadlineKind { get; }
     }
