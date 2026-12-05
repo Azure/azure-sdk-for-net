@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.0.0-beta.1</Version>
+    <PackageId>Azure.ResourceManager.Windows365.ServiceConnector</PackageId>
+    <Description>Azure Resource Manager client SDK for Azure resource provider Microsoft.Windows365 ServiceConnector.</Description>
+    <PackageTags>azure;management;arm;resource manager;windows365;serviceconnector</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(AzureCoreSharedSources)ExperimentalAttribute.cs" LinkBase="Shared/Core" />
+  </ItemGroup>
+</Project>
