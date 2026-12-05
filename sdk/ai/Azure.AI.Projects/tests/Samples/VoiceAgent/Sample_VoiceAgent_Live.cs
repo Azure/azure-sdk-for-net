@@ -16,7 +16,7 @@
 //using Azure.Identity;
 //using OpenAI.Responses;
 
-//#pragma warning disable AAIP001, AAIP002, OPENAI001
+#pragma warning disable AAIP001, AAIP002, OPENAI001
 
 //namespace Azure.AI.Projects.Tests.Samples;
 
@@ -24,7 +24,7 @@
 //{
 //    private const int MaximumToolContinuations = 8;
 
-//    #region Snippet:Sample_VoiceAgent_Live_Options
+    #region Snippet:Sample_VoiceAgent_Live_Options
 //    public static async Task ConnectionOptionsAsync(
 //        string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
 //    {
@@ -58,9 +58,9 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_OptionsValues
+    #region Snippet:Sample_VoiceAgent_Live_OptionsValues
 //    internal static ProjectsLiveSessionClientOptions CreateConnectionOptions(string version)
 //    {
 //        ProjectsLiveSessionClientOptions options = new()
@@ -73,9 +73,9 @@
 //        options.Headers["x-correlation-id"] = Guid.NewGuid().ToString();
 //        return options;
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_Connect
+    #region Snippet:Sample_VoiceAgent_Live_Connect
 //    public static async Task ConnectAsync(string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
 //    {
 //        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
@@ -97,9 +97,9 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_Controls
+    #region Snippet:Sample_VoiceAgent_Live_Controls
 //    public static async Task SessionControlsAsync(
 //        string projectEndpoint, string liveDeployment, string backendDeployment, CancellationToken cancellationToken)
 //    {
@@ -121,9 +121,9 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_ControlEvents
+    #region Snippet:Sample_VoiceAgent_Live_ControlEvents
 //    internal static async Task RunSessionControlsAsync(
 //        ProjectsLiveSessionClient session, TextWriter output, CancellationToken cancellationToken)
 //    {
@@ -213,9 +213,9 @@
 //            throw new InvalidOperationException("Live disconnected before acknowledging all session controls.");
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_StreamAudio
+    #region Snippet:Sample_VoiceAgent_Live_StreamAudio
 //    public static async Task StreamAudioAsync(string projectEndpoint, string liveDeployment,
 //        string speechWavePath, string outputWavePath, CancellationToken cancellationToken)
 //    {
@@ -243,9 +243,9 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_Cancellation
+    #region Snippet:Sample_VoiceAgent_Live_Cancellation
 //    public static async Task CancelReceiveAsync(string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
 //    {
 //        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
@@ -278,9 +278,9 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_Stored
+    #region Snippet:Sample_VoiceAgent_Live_Stored
 //    public static async Task StoredConversationAsync(string projectEndpoint, string liveDeployment, string speechWavePath,
 //        string outputDirectory, bool synchronous, bool protocol, CancellationToken cancellationToken)
 //    {
@@ -343,9 +343,9 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_Persistence
+    #region Snippet:Sample_VoiceAgent_Live_Persistence
 //    internal static async Task WaitForPersistenceAsync(
 //        BetaVoiceAgentsLiveConversations history, string agentName, string conversationId, CancellationToken cancellationToken)
 //    {
@@ -373,9 +373,9 @@
 //            await Task.Delay(TimeSpan.FromMilliseconds(500), finalization.Token);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_Audio
+    #region Snippet:Sample_VoiceAgent_Live_Audio
 //    public static async Task ConversationAsync(
 //        string projectEndpoint, string liveDeployment, string speechWavePath, string outputWavePath, CancellationToken cancellationToken)
 //    {
@@ -408,9 +408,9 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_Text
+    #region Snippet:Sample_VoiceAgent_Live_Text
 //    public static async Task TextConversationAsync(
 //        string projectEndpoint, string liveDeployment, string backendDeployment, IEnumerable<string> prompts, CancellationToken cancellationToken)
 //    {
@@ -436,9 +436,9 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
-//    #region Snippet:Sample_VoiceAgent_Live_Function
+    #region Snippet:Sample_VoiceAgent_Live_Function
 //    public static async Task FunctionAsync(
 //        string projectEndpoint, string liveDeployment, string backendDeployment, CancellationToken cancellationToken)
 //    {
@@ -461,7 +461,7 @@
 //            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
 //        }
 //    }
-//    #endregion
+    #endregion
 
 //    internal static async Task RunResponsesConversationAsync(ProjectsLiveSessionClient session, IEnumerable<string> prompts,
 //        TextWriter output, bool handleTools, CancellationToken cancellationToken)
@@ -534,7 +534,7 @@
 //                    {
 //                        throw new InvalidOperationException("Sample tool continuation limit exceeded.");
 //                    }
-//                    #region Snippet:Sample_VoiceAgent_Live_ToolResults
+                    #region Snippet:Sample_VoiceAgent_Live_ToolResults
 //                    // Wait for response.completed, then submit all tool results and continue once.
 //                    foreach (ResponseItem result in pendingResults)
 //                    {
@@ -543,7 +543,7 @@
 //                    pendingResults.Clear();
 //                    answerReceived = false;
 //                    await session.SendEventAsync(new LiveClientEventLiveResponseCreateParam(), cancellationToken);
-//                    #endregion
+                    #endregion
 //                }
 //            }
 //            if (!complete)
@@ -554,7 +554,7 @@
 //        }
 //    }
 
-//    #region Snippet:Sample_VoiceAgent_Live_AudioTasks
+    #region Snippet:Sample_VoiceAgent_Live_AudioTasks
 //    internal static async Task RunAudioConversationAsync(ProjectsLiveSessionClient session, byte[] speech, Stream output,
 //        TextWriter transcript, CancellationToken cancellationToken, bool streamAudio = false,
 //        Func<TimeSpan> elapsedTime = null, Func<TimeSpan, CancellationToken, Task> delayAsync = null)
@@ -586,7 +586,7 @@
 //        await transcript.WriteLineAsync($"Total audio transferred: {inputBytes + outputBytes} bytes " +
 //            $"({(inputBytes + outputBytes) / 1024.0:F1} KB)");
 //    }
-//    #endregion
+    #endregion
 
 //    internal static async Task<long> ReceiveAudioAsync(ProjectsLiveSessionClient session, Stream output, TextWriter transcript,
 //        CancellationToken cancellationToken)
@@ -804,7 +804,7 @@
 //        return sentBytes;
 //    }
 
-//    #region Snippet:Sample_VoiceAgent_Live_StreamSend
+    #region Snippet:Sample_VoiceAgent_Live_StreamSend
 //    private static async Task<long> FeedAudioStreamAsync(ProjectsLiveSessionClient session, byte[] speech,
 //        CancellationToken cancellationToken, Func<TimeSpan> elapsedTime, Func<TimeSpan, CancellationToken, Task> delayAsync)
 //    {
@@ -813,7 +813,7 @@
 //        await session.SendInputAudioAsync(audio, cancellationToken);
 //        return audio.BytesRead;
 //    }
-//    #endregion
+    #endregion
 
 //    private static async Task FeedSilenceAsync(
 //        ProjectsLiveSessionClient session, CancellationToken stopToken, CancellationToken cancellationToken)

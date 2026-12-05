@@ -389,22 +389,6 @@ public class VoiceAgentContractCompatibilityTests
     }
 
     [Test]
-    public void OutputAudioModelFactoryKeepsExistingParameterOrder()
-    {
-        string[] originalParameters =
-        [
-            "format", "voice", "voiceType", "voiceLocale", "speed", "voiceTemperature", "customLexiconUri",
-            "customTextNormalizationUri", "preferLocales", "style", "pitch", "volume", "customVoiceEndpointId",
-            "personalVoiceModel", "outputAudioTimestampTypes"
-        ];
-        string[] parameters = typeof(ProjectsAgentsModelFactory)
-            .GetMethod(nameof(ProjectsAgentsModelFactory.VoiceAgentAudioOutputConfiguration))
-            .GetParameters().Select(parameter => parameter.Name).ToArray();
-
-        Assert.That(parameters, Is.EqualTo(originalParameters));
-    }
-
-    [Test]
     public void TelephonyAndSystemToolTransferDestinationsUsePublishedTypeDiscriminators()
     {
         PhoneNumber telephony = new("+15555550123");

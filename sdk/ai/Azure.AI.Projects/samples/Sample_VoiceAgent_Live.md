@@ -47,27 +47,27 @@ and an encrypted WebSocket connection; unencrypted endpoints are rejected.
 the agent definition, so **do not send `session.start` yourself**.
 
 ```C# Snippet:Sample_VoiceAgent_Live_Connect
-public static async Task ConnectAsync(string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
-{
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    await project.AgentAdministrationClient.CreateAgentVersionAsync(
-        agentName, new ProjectsAgentVersionCreationOptions(CreateDefinition(liveDeployment)),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
-            agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
-        Console.WriteLine($"Live model: {session.SessionStarted.Session.Model}");
-        // Foundry already started the session. Do not send another session.start event.
-        await session.CloseAsync(cancellationToken);
-        Console.WriteLine($"Final Live usage: {session.SessionClosed.Usage.Seconds} seconds");
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task ConnectAsync(string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
+//    {
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        await project.AgentAdministrationClient.CreateAgentVersionAsync(
+//            agentName, new ProjectsAgentVersionCreationOptions(CreateDefinition(liveDeployment)),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
+//                agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
+//            Console.WriteLine($"Live model: {session.SessionStarted.Session.Model}");
+//            // Foundry already started the session. Do not send another session.start event.
+//            await session.CloseAsync(cancellationToken);
+//            Console.WriteLine($"Final Live usage: {session.SessionClosed.Usage.Seconds} seconds");
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 `CloseAsync` waits for `session.closed` and the WebSocket closing handshake. Final usage and the
@@ -81,31 +81,31 @@ The same Live session keeps the conversation across turns. This example returns 
 Responses model, not spoken captions, and needs no microphone or speaker.
 
 ```C# Snippet:Sample_VoiceAgent_Live_Text
-public static async Task TextConversationAsync(
-    string projectEndpoint, string liveDeployment, string backendDeployment, IEnumerable<string> prompts, CancellationToken cancellationToken)
-{
-    if (prompts == null)
-    {
-        throw new ArgumentNullException(nameof(prompts));
-    }
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    VoiceAgentLiveDefinition definition = CreateResponsesDefinition(liveDeployment, backendDeployment, tools: false);
-    await project.AgentAdministrationClient.CreateAgentVersionAsync(
-        agentName, new ProjectsAgentVersionCreationOptions(definition),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
-            agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
-        await RunResponsesConversationAsync(session, prompts, Console.Out, handleTools: false, cancellationToken);
-        await session.CloseAsync(cancellationToken);
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task TextConversationAsync(
+//        string projectEndpoint, string liveDeployment, string backendDeployment, IEnumerable<string> prompts, CancellationToken cancellationToken)
+//    {
+//        if (prompts == null)
+//        {
+//            throw new ArgumentNullException(nameof(prompts));
+//        }
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        VoiceAgentLiveDefinition definition = CreateResponsesDefinition(liveDeployment, backendDeployment, tools: false);
+//        await project.AgentAdministrationClient.CreateAgentVersionAsync(
+//            agentName, new ProjectsAgentVersionCreationOptions(definition),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
+//                agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
+//            await RunResponsesConversationAsync(session, prompts, Console.Out, handleTools: false, cancellationToken);
+//            await session.CloseAsync(cancellationToken);
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 For example, call the method with two prompts and a bounded cancellation token:
@@ -135,75 +135,75 @@ The sample prints event types, raw input/output/total audio bytes, duration, sam
 channels. Input totals include the silence sent after the recording.
 
 ```C# Snippet:Sample_VoiceAgent_Live_Audio
-public static async Task ConversationAsync(
-    string projectEndpoint, string liveDeployment, string speechWavePath, string outputWavePath, CancellationToken cancellationToken)
-{
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    await project.AgentAdministrationClient.CreateAgentVersionAsync(
-        agentName, new ProjectsAgentVersionCreationOptions(CreateDefinition(liveDeployment)),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
-            agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
-        using Stream speechFile = File.OpenRead(speechWavePath);
-        byte[] speech = ReadPcmWave(speechFile);
-        using MemoryStream output = new();
-        await session.SendEventAsync(new LiveClientEventLiveThinkingAppendParam(null,
-            "This example has no connection to a live weather service.")
-        { EventId = "sample-context" }, cancellationToken);
-        await RunAudioConversationAsync(session, speech, output, Console.Out, cancellationToken);
-        if (output.Length == 0)
-        {
-            throw new InvalidOperationException("No speech audio was returned.");
-        }
-        using Stream waveFile = File.Create(outputWavePath);
-        WritePcmWave(waveFile, output.ToArray());
-        Console.WriteLine($"\nActual speech input: {speech.Length} bytes; generated output: {output.Length} bytes.");
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task ConversationAsync(
+//        string projectEndpoint, string liveDeployment, string speechWavePath, string outputWavePath, CancellationToken cancellationToken)
+//    {
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        await project.AgentAdministrationClient.CreateAgentVersionAsync(
+//            agentName, new ProjectsAgentVersionCreationOptions(CreateDefinition(liveDeployment)),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
+//                agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
+//            using Stream speechFile = File.OpenRead(speechWavePath);
+//            byte[] speech = ReadPcmWave(speechFile);
+//            using MemoryStream output = new();
+//            await session.SendEventAsync(new LiveClientEventLiveThinkingAppendParam(null,
+//                "This example has no connection to a live weather service.")
+//            { EventId = "sample-context" }, cancellationToken);
+//            await RunAudioConversationAsync(session, speech, output, Console.Out, cancellationToken);
+//            if (output.Length == 0)
+//            {
+//                throw new InvalidOperationException("No speech audio was returned.");
+//            }
+//            using Stream waveFile = File.Create(outputWavePath);
+//            WritePcmWave(waveFile, output.ToArray());
+//            Console.WriteLine($"\nActual speech input: {speech.Length} bytes; generated output: {output.Length} bytes.");
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 Send, receive, and close concurrently. If a task fails, cancel and await the remaining tasks
 before disposing the session:
 
 ```C# Snippet:Sample_VoiceAgent_Live_AudioTasks
-internal static async Task RunAudioConversationAsync(ProjectsLiveSessionClient session, byte[] speech, Stream output,
-    TextWriter transcript, CancellationToken cancellationToken, bool streamAudio = false,
-    Func<TimeSpan> elapsedTime = null, Func<TimeSpan, CancellationToken, Task> delayAsync = null)
-{
-    if (elapsedTime == null)
-    {
-        Stopwatch clock = Stopwatch.StartNew();
-        elapsedTime = () => clock.Elapsed;
-    }
-    delayAsync ??= Task.Delay;
-    using CancellationTokenSource flow = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-    Task<long> receiving = ReceiveAudioAsync(session, output, transcript, flow.Token);
-    Task<long> feeding = streamAudio
-        ? FeedAudioStreamAsync(session, speech, flow.Token, elapsedTime, delayAsync)
-        : FeedAudioAsync(session, speech, flow.Token, elapsedTime, delayAsync);
-    Task closing = CloseAfterAudioAsync(session, feeding, cancellationToken);
-    Task first = await Task.WhenAny(receiving, closing);
-    if (first == receiving || first.IsFaulted || first.IsCanceled)
-    {
-        flow.Cancel();
-    }
-    await Task.WhenAll(receiving, closing);
-    long inputBytes = await feeding;
-    long outputBytes = await receiving;
-    await transcript.WriteLineAsync($"Input audio sent: {inputBytes} bytes ({inputBytes / 1024.0:F1} KB), " +
-        $"{inputBytes / 48000.0:F2}s PCM16LE / 24000 Hz / 1 channel");
-    await transcript.WriteLineAsync($"Output audio received: {outputBytes} bytes ({outputBytes / 1024.0:F1} KB), " +
-        $"{outputBytes / 48000.0:F2}s PCM16LE / 24000 Hz / 1 channel");
-    await transcript.WriteLineAsync($"Total audio transferred: {inputBytes + outputBytes} bytes " +
-        $"({(inputBytes + outputBytes) / 1024.0:F1} KB)");
-}
+//    internal static async Task RunAudioConversationAsync(ProjectsLiveSessionClient session, byte[] speech, Stream output,
+//        TextWriter transcript, CancellationToken cancellationToken, bool streamAudio = false,
+//        Func<TimeSpan> elapsedTime = null, Func<TimeSpan, CancellationToken, Task> delayAsync = null)
+//    {
+//        if (elapsedTime == null)
+//        {
+//            Stopwatch clock = Stopwatch.StartNew();
+//            elapsedTime = () => clock.Elapsed;
+//        }
+//        delayAsync ??= Task.Delay;
+//        using CancellationTokenSource flow = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+//        Task<long> receiving = ReceiveAudioAsync(session, output, transcript, flow.Token);
+//        Task<long> feeding = streamAudio
+//            ? FeedAudioStreamAsync(session, speech, flow.Token, elapsedTime, delayAsync)
+//            : FeedAudioAsync(session, speech, flow.Token, elapsedTime, delayAsync);
+//        Task closing = CloseAfterAudioAsync(session, feeding, cancellationToken);
+//        Task first = await Task.WhenAny(receiving, closing);
+//        if (first == receiving || first.IsFaulted || first.IsCanceled)
+//        {
+//            flow.Cancel();
+//        }
+//        await Task.WhenAll(receiving, closing);
+//        long inputBytes = await feeding;
+//        long outputBytes = await receiving;
+//        await transcript.WriteLineAsync($"Input audio sent: {inputBytes} bytes ({inputBytes / 1024.0:F1} KB), " +
+//            $"{inputBytes / 48000.0:F2}s PCM16LE / 24000 Hz / 1 channel");
+//        await transcript.WriteLineAsync($"Output audio received: {outputBytes} bytes ({outputBytes / 1024.0:F1} KB), " +
+//            $"{outputBytes / 48000.0:F2}s PCM16LE / 24000 Hz / 1 channel");
+//        await transcript.WriteLineAsync($"Total audio transferred: {inputBytes + outputBytes} bytes " +
+//            $"({(inputBytes + outputBytes) / 1024.0:F1} KB)");
+//    }
 ```
 
 The sample sends the whole recording, then eight seconds of silence before closing. This wait
@@ -227,41 +227,41 @@ The `response.item.create` and `response.create` commands control that model, no
 3. Send `response.create` once to continue. Do not start it from `response.output_item.done`.
 
 ```C# Snippet:Sample_VoiceAgent_Live_Function
-public static async Task FunctionAsync(
-    string projectEndpoint, string liveDeployment, string backendDeployment, CancellationToken cancellationToken)
-{
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    VoiceAgentLiveDefinition definition = CreateResponsesDefinition(liveDeployment, backendDeployment, tools: true);
-    await project.AgentAdministrationClient.CreateAgentVersionAsync(
-        agentName, new ProjectsAgentVersionCreationOptions(definition),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
-            agentName, cancellationToken: cancellationToken);
-        await RunResponsesConversationAsync(session,
-            ["Call get_test_value and report the verified result."], Console.Out, handleTools: true, cancellationToken);
-        await session.CloseAsync(cancellationToken);
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task FunctionAsync(
+//        string projectEndpoint, string liveDeployment, string backendDeployment, CancellationToken cancellationToken)
+//    {
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        VoiceAgentLiveDefinition definition = CreateResponsesDefinition(liveDeployment, backendDeployment, tools: true);
+//        await project.AgentAdministrationClient.CreateAgentVersionAsync(
+//            agentName, new ProjectsAgentVersionCreationOptions(definition),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
+//                agentName, cancellationToken: cancellationToken);
+//            await RunResponsesConversationAsync(session,
+//                ["Call get_test_value and report the verified result."], Console.Out, handleTools: true, cancellationToken);
+//            await session.CloseAsync(cancellationToken);
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 The shared loop submits the results and continues once:
 
 ```C# Snippet:Sample_VoiceAgent_Live_ToolResults
-// Wait for response.completed, then submit all tool results and continue once.
-foreach (ResponseItem result in pendingResults)
-{
-    await session.SendEventAsync(new LiveClientEventLiveResponseItemCreateParam(result), cancellationToken);
-}
-pendingResults.Clear();
-answerReceived = false;
-await session.SendEventAsync(new LiveClientEventLiveResponseCreateParam(), cancellationToken);
+//                    // Wait for response.completed, then submit all tool results and continue once.
+//                    foreach (ResponseItem result in pendingResults)
+//                    {
+//                        await session.SendEventAsync(new LiveClientEventLiveResponseItemCreateParam(result), cancellationToken);
+//                    }
+//                    pendingResults.Clear();
+//                    answerReceived = false;
+//                    await session.SendEventAsync(new LiveClientEventLiveResponseCreateParam(), cancellationToken);
 ```
 
 `get_test_value` returns a demonstration value. The loop rejects duplicate calls, unexpected
@@ -280,54 +280,54 @@ feature channel.
 `await using` calls `DisposeAsync` to try graceful shutdown.
 
 ```C# Snippet:Sample_VoiceAgent_Live_Options
-public static async Task ConnectionOptionsAsync(
-    string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
-{
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    VoiceAgentLiveDefinition definition = CreateDefinition(liveDeployment);
-    definition.Instructions = "Answer briefly in {{language}}.";
-    definition.StructuredInputs["language"] = new StructuredInputDefinition
-    {
-        Description = "Language used for spoken answers.",
-        DefaultValue = BinaryData.FromObjectAsJson("English")
-    };
-    ProjectsAgentVersion version = await project.AgentAdministrationClient.CreateAgentVersionAsync(
-        agentName, new ProjectsAgentVersionCreationOptions(definition),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        ProjectsLiveClient live = project.ProjectsLiveClient;
-        Console.WriteLine($"Live endpoint: {live.Endpoint}; shares project pipeline: {ReferenceEquals(live.Pipeline, project.Pipeline)}");
-        ProjectsLiveSessionClientOptions options = CreateConnectionOptions(version.Version);
-        ProjectsLiveSessionClient session = await live.StartSessionAsync(agentName, options, cancellationToken);
-        await using (session)
-        {
-            Console.WriteLine($"State: {session.State}; model: {session.SessionStarted.Session.Model}");
-        }
-        // DisposeAsync attempts graceful closure before releasing the connection.
-        Console.WriteLine($"Closed: {session.State}; final usage: {session.SessionClosed.Usage.Seconds} seconds");
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task ConnectionOptionsAsync(
+//        string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
+//    {
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        VoiceAgentLiveDefinition definition = CreateDefinition(liveDeployment);
+//        definition.Instructions = "Answer briefly in {{language}}.";
+//        definition.StructuredInputs["language"] = new StructuredInputDefinition
+//        {
+//            Description = "Language used for spoken answers.",
+//            DefaultValue = BinaryData.FromObjectAsJson("English")
+//        };
+//        ProjectsAgentVersion version = await project.AgentAdministrationClient.CreateAgentVersionAsync(
+//            agentName, new ProjectsAgentVersionCreationOptions(definition),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            ProjectsLiveClient live = project.ProjectsLiveClient;
+//            Console.WriteLine($"Live endpoint: {live.Endpoint}; shares project pipeline: {ReferenceEquals(live.Pipeline, project.Pipeline)}");
+//            ProjectsLiveSessionClientOptions options = CreateConnectionOptions(version.Version);
+//            ProjectsLiveSessionClient session = await live.StartSessionAsync(agentName, options, cancellationToken);
+//            await using (session)
+//            {
+//                Console.WriteLine($"State: {session.State}; model: {session.SessionStarted.Session.Model}");
+//            }
+//            // DisposeAsync attempts graceful closure before releasing the connection.
+//            Console.WriteLine($"Closed: {session.State}; final usage: {session.SessionClosed.Usage.Seconds} seconds");
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 ```C# Snippet:Sample_VoiceAgent_Live_OptionsValues
-internal static ProjectsLiveSessionClientOptions CreateConnectionOptions(string version)
-{
-    ProjectsLiveSessionClientOptions options = new()
-    {
-        AgentVersion = version,
-        // Use either Store or the store query parameter, not both.
-        QueryString = "store=false"
-    };
-    options.StructuredInputs["language"] = BinaryData.FromObjectAsJson("English");
-    options.Headers["x-correlation-id"] = Guid.NewGuid().ToString();
-    return options;
-}
+//    internal static ProjectsLiveSessionClientOptions CreateConnectionOptions(string version)
+//    {
+//        ProjectsLiveSessionClientOptions options = new()
+//        {
+//            AgentVersion = version,
+//            // Use either Store or the store query parameter, not both.
+//            QueryString = "store=false"
+//        };
+//        options.StructuredInputs["language"] = BinaryData.FromObjectAsJson("English");
+//        options.Headers["x-correlation-id"] = Guid.NewGuid().ToString();
+//        return options;
+//    }
 ```
 
 ## Update and control a session
@@ -341,119 +341,119 @@ That silence is billable. Acknowledgments confirm that commands were accepted, n
 `SendCommandAsync` also lets you send a raw JSON command.
 
 ```C# Snippet:Sample_VoiceAgent_Live_Controls
-public static async Task SessionControlsAsync(
-    string projectEndpoint, string liveDeployment, string backendDeployment, CancellationToken cancellationToken)
-{
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    await project.AgentAdministrationClient.CreateAgentVersionAsync(agentName,
-        new ProjectsAgentVersionCreationOptions(CreateResponsesDefinition(liveDeployment, backendDeployment, tools: false)),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
-            agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
-        await RunSessionControlsAsync(session, Console.Out, cancellationToken);
-        await session.SendEventAsync(new LiveClientEventLiveSessionCloseParam { EventId = "sample-close" }, cancellationToken);
-        await session.CloseAsync(cancellationToken);
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task SessionControlsAsync(
+//        string projectEndpoint, string liveDeployment, string backendDeployment, CancellationToken cancellationToken)
+//    {
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        await project.AgentAdministrationClient.CreateAgentVersionAsync(agentName,
+//            new ProjectsAgentVersionCreationOptions(CreateResponsesDefinition(liveDeployment, backendDeployment, tools: false)),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
+//                agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
+//            await RunSessionControlsAsync(session, Console.Out, cancellationToken);
+//            await session.SendEventAsync(new LiveClientEventLiveSessionCloseParam { EventId = "sample-close" }, cancellationToken);
+//            await session.CloseAsync(cancellationToken);
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 ```C# Snippet:Sample_VoiceAgent_Live_ControlEvents
-internal static async Task RunSessionControlsAsync(
-    ProjectsLiveSessionClient session, TextWriter output, CancellationToken cancellationToken)
-{
-    LiveResponsesDelegationUpdateParam delegation = new()
-    {
-        Responses = new LiveResponsesDelegationSettingsUpdateInputParam
-        {
-            Instructions = "Answer briefly using only verified context."
-        }
-    };
-    await session.SendEventAsync(new LiveClientEventLiveSessionUpdateParam(new LiveSessionUpdateParams
-    {
-        Delegation = delegation
-    })
-    { EventId = "sample-update" }, cancellationToken);
-    await session.SendEventAsync(new LiveClientEventLiveInputAudioMuteParam { EventId = "sample-mute" }, cancellationToken);
-    await session.SendEventAsync(new LiveClientEventLiveInputAudioUnmuteParam { EventId = "sample-unmute" }, cancellationToken);
-    await session.SendEventAsync(new LiveClientEventLiveThinkingAppendParam(null,
-        "The verified demonstration value is seven.")
-    { EventId = "sample-thinking" }, cancellationToken);
-    await session.SendEventAsync(new LiveClientEventLiveCommentaryAppendParam(null,
-        "The test lookup is complete.")
-    { EventId = "sample-commentary" }, cancellationToken);
-    await session.SendEventAsync(new LiveClientEventLiveInstructionsAppendParam(null,
-        "Keep spoken answers brief.")
-    { EventId = "sample-instructions" }, cancellationToken);
-    await session.SendCommandAsync(BinaryData.FromString("""
-        {"type":"session.thinking.append","event_id":"sample-raw","delegation_id":null,
-         "content":"This command demonstrates the raw JSON escape hatch."}
-        """), cancellationToken);
+//    internal static async Task RunSessionControlsAsync(
+//        ProjectsLiveSessionClient session, TextWriter output, CancellationToken cancellationToken)
+//    {
+//        LiveResponsesDelegationUpdateParam delegation = new()
+//        {
+//            Responses = new LiveResponsesDelegationSettingsUpdateInputParam
+//            {
+//                Instructions = "Answer briefly using only verified context."
+//            }
+//        };
+//        await session.SendEventAsync(new LiveClientEventLiveSessionUpdateParam(new LiveSessionUpdateParams
+//        {
+//            Delegation = delegation
+//        })
+//        { EventId = "sample-update" }, cancellationToken);
+//        await session.SendEventAsync(new LiveClientEventLiveInputAudioMuteParam { EventId = "sample-mute" }, cancellationToken);
+//        await session.SendEventAsync(new LiveClientEventLiveInputAudioUnmuteParam { EventId = "sample-unmute" }, cancellationToken);
+//        await session.SendEventAsync(new LiveClientEventLiveThinkingAppendParam(null,
+//            "The verified demonstration value is seven.")
+//        { EventId = "sample-thinking" }, cancellationToken);
+//        await session.SendEventAsync(new LiveClientEventLiveCommentaryAppendParam(null,
+//            "The test lookup is complete.")
+//        { EventId = "sample-commentary" }, cancellationToken);
+//        await session.SendEventAsync(new LiveClientEventLiveInstructionsAppendParam(null,
+//            "Keep spoken answers brief.")
+//        { EventId = "sample-instructions" }, cancellationToken);
+//        await session.SendCommandAsync(BinaryData.FromString("""
+//            {"type":"session.thinking.append","event_id":"sample-raw","delegation_id":null,
+//             "content":"This command demonstrates the raw JSON escape hatch."}
+//            """), cancellationToken);
 
-    HashSet<string> pending = new(StringComparer.Ordinal)
-    {
-        "sample-update", "sample-mute", "sample-unmute", "sample-thinking",
-        "sample-commentary", "sample-instructions", "sample-raw"
-    };
-    using CancellationTokenSource flow = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-    Task audio = FeedSilenceAsync(session, flow.Token, cancellationToken);
-    Task acknowledgments = ReceiveAcknowledgmentsAsync();
-    await Task.WhenAny(audio, acknowledgments);
-    flow.Cancel();
-    try
-    {
-        await acknowledgments;
-    }
-    finally
-    {
-        try
-        {
-            await audio;
-        }
-        catch (OperationCanceledException exception) when (
-            exception.CancellationToken == flow.Token && !cancellationToken.IsCancellationRequested)
-        {
-            // Stop the producer after acknowledgments without canceling an in-flight socket send.
-        }
-    }
+//        HashSet<string> pending = new(StringComparer.Ordinal)
+//        {
+//            "sample-update", "sample-mute", "sample-unmute", "sample-thinking",
+//            "sample-commentary", "sample-instructions", "sample-raw"
+//        };
+//        using CancellationTokenSource flow = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+//        Task audio = FeedSilenceAsync(session, flow.Token, cancellationToken);
+//        Task acknowledgments = ReceiveAcknowledgmentsAsync();
+//        await Task.WhenAny(audio, acknowledgments);
+//        flow.Cancel();
+//        try
+//        {
+//            await acknowledgments;
+//        }
+//        finally
+//        {
+//            try
+//            {
+//                await audio;
+//            }
+//            catch (OperationCanceledException exception) when (
+//                exception.CancellationToken == flow.Token && !cancellationToken.IsCancellationRequested)
+//            {
+//                // Stop the producer after acknowledgments without canceling an in-flight socket send.
+//            }
+//        }
 
-    async Task ReceiveAcknowledgmentsAsync()
-    {
-        await foreach (LiveServerEvent serverEvent in session.ReceiveEventsAsync(flow.Token))
-        {
-            ThrowIfServiceFailure(serverEvent);
-            string acknowledged = serverEvent switch
-            {
-                LiveServerEventLiveSessionUpdated value => value.ClientEventId,
-                LiveServerEventLiveInputAudioMuted value => value.ClientEventId,
-                LiveServerEventLiveInputAudioUnmuted value => value.ClientEventId,
-                LiveServerEventLiveThinkingAppended value => value.ClientEventId,
-                LiveServerEventLiveCommentaryAppended value => value.ClientEventId,
-                LiveServerEventLiveInstructionsAppended value => value.ClientEventId,
-                _ => null
-            };
-            if (acknowledged != null && pending.Remove(acknowledged))
-            {
-                await output.WriteLineAsync("Acknowledged: " + acknowledged);
-            }
-            if (serverEvent is LiveServerEventLiveSessionClosed)
-            {
-                throw new InvalidOperationException("Live closed before acknowledging all session controls.");
-            }
-            if (pending.Count == 0)
-            {
-                return;
-            }
-        }
-        throw new InvalidOperationException("Live disconnected before acknowledging all session controls.");
-    }
-}
+//        async Task ReceiveAcknowledgmentsAsync()
+//        {
+//            await foreach (LiveServerEvent serverEvent in session.ReceiveEventsAsync(flow.Token))
+//            {
+//                ThrowIfServiceFailure(serverEvent);
+//                string acknowledged = serverEvent switch
+//                {
+//                    LiveServerEventLiveSessionUpdated value => value.ClientEventId,
+//                    LiveServerEventLiveInputAudioMuted value => value.ClientEventId,
+//                    LiveServerEventLiveInputAudioUnmuted value => value.ClientEventId,
+//                    LiveServerEventLiveThinkingAppended value => value.ClientEventId,
+//                    LiveServerEventLiveCommentaryAppended value => value.ClientEventId,
+//                    LiveServerEventLiveInstructionsAppended value => value.ClientEventId,
+//                    _ => null
+//                };
+//                if (acknowledged != null && pending.Remove(acknowledged))
+//                {
+//                    await output.WriteLineAsync("Acknowledged: " + acknowledged);
+//                }
+//                if (serverEvent is LiveServerEventLiveSessionClosed)
+//                {
+//                    throw new InvalidOperationException("Live closed before acknowledging all session controls.");
+//                }
+//                if (pending.Count == 0)
+//                {
+//                    return;
+//                }
+//            }
+//            throw new InvalidOperationException("Live disconnected before acknowledging all session controls.");
+//        }
+//    }
 ```
 
 ## Stream audio from a file
@@ -464,44 +464,44 @@ for 20 ms chunks followed by eight seconds of silence, then saves the response a
 Byte counts measure raw audio read from the stream, not WAV headers.
 
 ```C# Snippet:Sample_VoiceAgent_Live_StreamAudio
-public static async Task StreamAudioAsync(string projectEndpoint, string liveDeployment,
-    string speechWavePath, string outputWavePath, CancellationToken cancellationToken)
-{
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    await project.AgentAdministrationClient.CreateAgentVersionAsync(
-        agentName, new ProjectsAgentVersionCreationOptions(CreateDefinition(liveDeployment)),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
-            agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
-        using Stream speechFile = File.OpenRead(speechWavePath);
-        using MemoryStream output = new();
-        await RunAudioConversationAsync(session, ReadPcmWave(speechFile), output, Console.Out, cancellationToken, streamAudio: true);
-        if (output.Length == 0)
-        {
-            throw new InvalidOperationException("No speech audio was returned.");
-        }
-        using Stream waveFile = File.Create(outputWavePath);
-        WritePcmWave(waveFile, output.ToArray());
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task StreamAudioAsync(string projectEndpoint, string liveDeployment,
+//        string speechWavePath, string outputWavePath, CancellationToken cancellationToken)
+//    {
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        await project.AgentAdministrationClient.CreateAgentVersionAsync(
+//            agentName, new ProjectsAgentVersionCreationOptions(CreateDefinition(liveDeployment)),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
+//                agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
+//            using Stream speechFile = File.OpenRead(speechWavePath);
+//            using MemoryStream output = new();
+//            await RunAudioConversationAsync(session, ReadPcmWave(speechFile), output, Console.Out, cancellationToken, streamAudio: true);
+//            if (output.Length == 0)
+//            {
+//                throw new InvalidOperationException("No speech audio was returned.");
+//            }
+//            using Stream waveFile = File.Create(outputWavePath);
+//            WritePcmWave(waveFile, output.ToArray());
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 ```C# Snippet:Sample_VoiceAgent_Live_StreamSend
-private static async Task<long> FeedAudioStreamAsync(ProjectsLiveSessionClient session, byte[] speech,
-    CancellationToken cancellationToken, Func<TimeSpan> elapsedTime, Func<TimeSpan, CancellationToken, Task> delayAsync)
-{
-    using PacedPcmStream audio = new(speech, elapsedTime, delayAsync);
-    // The caller controls pacing; the SDK reads to the end and leaves the stream open.
-    await session.SendInputAudioAsync(audio, cancellationToken);
-    return audio.BytesRead;
-}
+//    private static async Task<long> FeedAudioStreamAsync(ProjectsLiveSessionClient session, byte[] speech,
+//        CancellationToken cancellationToken, Func<TimeSpan> elapsedTime, Func<TimeSpan, CancellationToken, Task> delayAsync)
+//    {
+//        using PacedPcmStream audio = new(speech, elapsedTime, delayAsync);
+//        // The caller controls pacing; the SDK reads to the end and leaves the stream open.
+//        await session.SendInputAudioAsync(audio, cancellationToken);
+//        return audio.BytesRead;
+//    }
 ```
 
 ## Cancel a receive
@@ -510,38 +510,38 @@ Canceling a receive may abort the WebSocket. Dispose that session and create a n
 continue. Use `CloseAsync` or `DisposeAsync` when you need graceful shutdown.
 
 ```C# Snippet:Sample_VoiceAgent_Live_Cancellation
-public static async Task CancelReceiveAsync(string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
-{
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    await project.AgentAdministrationClient.CreateAgentVersionAsync(
-        agentName, new ProjectsAgentVersionCreationOptions(CreateDefinition(liveDeployment)),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
-            agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
-        using CancellationTokenSource receiving = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        receiving.CancelAfter(TimeSpan.FromMilliseconds(250));
-        try
-        {
-            await foreach (LiveServerEvent serverEvent in session.ReceiveEventsAsync(receiving.Token))
-            {
-                ThrowIfServiceFailure(serverEvent);
-            }
-            throw new InvalidOperationException("The session ended before the cancellation example ran.");
-        }
-        catch (OperationCanceledException) when (receiving.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
-        {
-            Console.WriteLine("Receive canceled; native finalization has not been confirmed. Create a new session to continue.");
-        }
-        session.Dispose();
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task CancelReceiveAsync(string projectEndpoint, string liveDeployment, CancellationToken cancellationToken)
+//    {
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        await project.AgentAdministrationClient.CreateAgentVersionAsync(
+//            agentName, new ProjectsAgentVersionCreationOptions(CreateDefinition(liveDeployment)),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            using ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
+//                agentName, new ProjectsLiveSessionClientOptions { Store = false }, cancellationToken);
+//            using CancellationTokenSource receiving = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+//            receiving.CancelAfter(TimeSpan.FromMilliseconds(250));
+//            try
+//            {
+//                await foreach (LiveServerEvent serverEvent in session.ReceiveEventsAsync(receiving.Token))
+//                {
+//                    ThrowIfServiceFailure(serverEvent);
+//                }
+//                throw new InvalidOperationException("The session ended before the cancellation example ran.");
+//            }
+//            catch (OperationCanceledException) when (receiving.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
+//            {
+//                Console.WriteLine("Receive canceled; native finalization has not been confirmed. Create a new session to continue.");
+//            }
+//            session.Dispose();
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 ## Audio devices
@@ -562,100 +562,100 @@ This example deletes its conversation after downloading both recordings and alwa
 the temporary agent.
 
 ```C# Snippet:Sample_VoiceAgent_Live_Stored
-public static async Task StoredConversationAsync(string projectEndpoint, string liveDeployment, string speechWavePath,
-    string outputDirectory, bool synchronous, bool protocol, CancellationToken cancellationToken)
-{
-    AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
-    string agentName = NewName();
-    VoiceAgentLiveDefinition definition = CreateDefinition(liveDeployment);
-    definition.Store = true;
-    await project.AgentAdministrationClient.CreateAgentVersionAsync(
-        agentName, new ProjectsAgentVersionCreationOptions(definition),
-        foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
-    try
-    {
-        string conversationId;
-        using (ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
-            agentName, new ProjectsLiveSessionClientOptions { Store = true }, cancellationToken))
-        {
-            conversationId = session.SessionStarted.ConversationId;
-            if (string.IsNullOrEmpty(conversationId))
-            {
-                throw new InvalidOperationException("The service did not return a Foundry conversation ID.");
-            }
-            using Stream speechFile = File.OpenRead(speechWavePath);
-            using MemoryStream output = new();
-            await RunAudioConversationAsync(session, ReadPcmWave(speechFile), output, Console.Out, cancellationToken);
-            if (output.Length == 0 || session.SessionClosed == null || session.State != WebSocketState.Closed)
-            {
-                throw new InvalidOperationException("The stored audio conversation did not finish successfully.");
-            }
-        }
-        BetaVoiceAgentsLiveConversations history = project.AgentAdministrationClient.GetBetaVoiceAgentEndpointLiveConversations();
-        await WaitForPersistenceAsync(history, agentName, conversationId, cancellationToken);
-        Console.WriteLine($"History shares agent pipeline: {ReferenceEquals(history.Pipeline, project.AgentAdministrationClient.Pipeline)}");
-        Console.WriteLine($"Reading stored Live conversation {conversationId} using the {(protocol ? "protocol" : "typed")} {(synchronous ? "sync" : "async")} APIs.");
-        if (synchronous)
-        {
-            if (protocol)
-            {
-                Sample_VoiceAgent_Live_Conversations.ReadProtocol(history, agentName, conversationId, outputDirectory,
-                    deleteConversation: true, cancellationToken);
-            }
-            else
-            {
-                Sample_VoiceAgent_Live_Conversations.Read(history, agentName, conversationId, outputDirectory,
-                    deleteConversation: true, cancellationToken);
-            }
-        }
-        else if (protocol)
-        {
-            await Sample_VoiceAgent_Live_Conversations.ReadProtocolAsync(history, agentName, conversationId, outputDirectory,
-                deleteConversation: true, cancellationToken);
-        }
-        else
-        {
-            await Sample_VoiceAgent_Live_Conversations.ReadAsync(history, agentName, conversationId, outputDirectory,
-                deleteConversation: true, cancellationToken);
-        }
-    }
-    finally
-    {
-        await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
-    }
-}
+//    public static async Task StoredConversationAsync(string projectEndpoint, string liveDeployment, string speechWavePath,
+//        string outputDirectory, bool synchronous, bool protocol, CancellationToken cancellationToken)
+//    {
+//        AIProjectClient project = new(new Uri(projectEndpoint), new DefaultAzureCredential());
+//        string agentName = NewName();
+//        VoiceAgentLiveDefinition definition = CreateDefinition(liveDeployment);
+//        definition.Store = true;
+//        await project.AgentAdministrationClient.CreateAgentVersionAsync(
+//            agentName, new ProjectsAgentVersionCreationOptions(definition),
+//            foundryFeatures: "VoiceAgents=V1Preview", cancellationToken: cancellationToken);
+//        try
+//        {
+//            string conversationId;
+//            using (ProjectsLiveSessionClient session = await project.ProjectsLiveClient.StartSessionAsync(
+//                agentName, new ProjectsLiveSessionClientOptions { Store = true }, cancellationToken))
+//            {
+//                conversationId = session.SessionStarted.ConversationId;
+//                if (string.IsNullOrEmpty(conversationId))
+//                {
+//                    throw new InvalidOperationException("The service did not return a Foundry conversation ID.");
+//                }
+//                using Stream speechFile = File.OpenRead(speechWavePath);
+//                using MemoryStream output = new();
+//                await RunAudioConversationAsync(session, ReadPcmWave(speechFile), output, Console.Out, cancellationToken);
+//                if (output.Length == 0 || session.SessionClosed == null || session.State != WebSocketState.Closed)
+//                {
+//                    throw new InvalidOperationException("The stored audio conversation did not finish successfully.");
+//                }
+//            }
+//            BetaVoiceAgentsLiveConversations history = project.AgentAdministrationClient.GetBetaVoiceAgentEndpointLiveConversations();
+//            await WaitForPersistenceAsync(history, agentName, conversationId, cancellationToken);
+//            Console.WriteLine($"History shares agent pipeline: {ReferenceEquals(history.Pipeline, project.AgentAdministrationClient.Pipeline)}");
+//            Console.WriteLine($"Reading stored Live conversation {conversationId} using the {(protocol ? "protocol" : "typed")} {(synchronous ? "sync" : "async")} APIs.");
+//            if (synchronous)
+//            {
+//                if (protocol)
+//                {
+//                    Sample_VoiceAgent_Live_Conversations.ReadProtocol(history, agentName, conversationId, outputDirectory,
+//                        deleteConversation: true, cancellationToken);
+//                }
+//                else
+//                {
+//                    Sample_VoiceAgent_Live_Conversations.Read(history, agentName, conversationId, outputDirectory,
+//                        deleteConversation: true, cancellationToken);
+//                }
+//            }
+//            else if (protocol)
+//            {
+//                await Sample_VoiceAgent_Live_Conversations.ReadProtocolAsync(history, agentName, conversationId, outputDirectory,
+//                    deleteConversation: true, cancellationToken);
+//            }
+//            else
+//            {
+//                await Sample_VoiceAgent_Live_Conversations.ReadAsync(history, agentName, conversationId, outputDirectory,
+//                    deleteConversation: true, cancellationToken);
+//            }
+//        }
+//        finally
+//        {
+//            await project.AgentAdministrationClient.DeleteAgentAsync(agentName, cancellationToken: CancellationToken.None);
+//        }
+//    }
 ```
 
 This helper waits for storage to finish after the WebSocket closes:
 
 ```C# Snippet:Sample_VoiceAgent_Live_Persistence
-internal static async Task WaitForPersistenceAsync(
-    BetaVoiceAgentsLiveConversations history, string agentName, string conversationId, CancellationToken cancellationToken)
-{
-    cancellationToken.ThrowIfCancellationRequested();
-    using CancellationTokenSource finalization = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-    finalization.CancelAfter(TimeSpan.FromSeconds(30));
-    while (true)
-    {
-        ClientResult<VoiceAgentLiveConversation> result = await history.GetLiveAgentConversationAsync(
-            agentName, conversationId, finalization.Token);
-        VoiceAgentLiveConversation conversation = result.Value;
-        Console.WriteLine($"GET persistence status: HTTP {result.GetRawResponse().Status}; {conversation.Status}");
-        if (conversation.Id != conversationId)
-        {
-            throw new InvalidOperationException("The persisted Live conversation id does not match the stored session.");
-        }
-        if (conversation.Status == VoiceConversationStatus.Completed)
-        {
-            return;
-        }
-        if (conversation.Status != VoiceConversationStatus.InProgress)
-        {
-            throw new InvalidOperationException($"Stored Live conversation persistence finalization failed with status '{conversation.Status}'.");
-        }
-        await Task.Delay(TimeSpan.FromMilliseconds(500), finalization.Token);
-    }
-}
+//    internal static async Task WaitForPersistenceAsync(
+//        BetaVoiceAgentsLiveConversations history, string agentName, string conversationId, CancellationToken cancellationToken)
+//    {
+//        cancellationToken.ThrowIfCancellationRequested();
+//        using CancellationTokenSource finalization = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+//        finalization.CancelAfter(TimeSpan.FromSeconds(30));
+//        while (true)
+//        {
+//            ClientResult<VoiceAgentLiveConversation> result = await history.GetLiveAgentConversationAsync(
+//                agentName, conversationId, finalization.Token);
+//            VoiceAgentLiveConversation conversation = result.Value;
+//            Console.WriteLine($"GET persistence status: HTTP {result.GetRawResponse().Status}; {conversation.Status}");
+//            if (conversation.Id != conversationId)
+//            {
+//                throw new InvalidOperationException("The persisted Live conversation id does not match the stored session.");
+//            }
+//            if (conversation.Status == VoiceConversationStatus.Completed)
+//            {
+//                return;
+//            }
+//            if (conversation.Status != VoiceConversationStatus.InProgress)
+//            {
+//                throw new InvalidOperationException($"Stored Live conversation persistence finalization failed with status '{conversation.Status}'.");
+//            }
+//            await Task.Delay(TimeSpan.FromMilliseconds(500), finalization.Token);
+//        }
+//    }
 ```
 
 Select sync/async and typed/protocol REST methods with these flags. Each run creates a new conversation:

@@ -27,14 +27,9 @@ VoiceAgentDefinition definition = new()
 {
     ModelType = VoiceModelType.SelfDeployed,
     Model = modelDeploymentName,
-<<<<<<< HEAD
     Instructions = "Identify the subject of the spoken question in one English sentence. " +
         "You cannot access live information; do not invent facts or promise a lookup.",
-    Audio = new VoiceAgentAudioConfig
-=======
-    Instructions = "Respond briefly and helpfully.",
     Audio = new VoiceAgentAudioConfiguration
->>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6
     {
         Input = new VoiceAgentAudioInputConfiguration
         {

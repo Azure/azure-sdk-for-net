@@ -31,7 +31,7 @@ DateTimeOffset endsOn = DateTimeOffset.UtcNow;
 TracesDataGenerationJobSource tracesSource = new(endsOn.AddHours(-lookbackHours))
 {
     AgentId = agentId,
-    EndsOn = endsOn,
+    EndsAt = endsOn,
     Description = "Recent traces used to create evaluation test cases."
 };
 

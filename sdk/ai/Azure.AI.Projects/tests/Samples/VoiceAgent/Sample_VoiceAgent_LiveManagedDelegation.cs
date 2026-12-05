@@ -12,13 +12,13 @@
 //using Azure.Identity;
 //using OpenAI.Responses;
 
-//#pragma warning disable AAIP001, AAIP002, OPENAI001
+#pragma warning disable AAIP001, AAIP002, OPENAI001
 
 //namespace Azure.AI.Projects.Tests.Samples;
 
 //public static class Sample_VoiceAgent_LiveManagedDelegation
 //{
-//    #region Snippet:Sample_VoiceAgent_LiveManagedDelegation
+    #region Snippet:Sample_VoiceAgent_LiveManagedDelegation
 //    public static async Task RunAsync(
 //        string projectEndpoint, string liveDeployment,
 //        string managedAgentName, string managedAgentVersion,
@@ -103,7 +103,7 @@
 //            }
 //        }
 //    }
-//    #endregion
+    #endregion
 
 //    private static async Task ReceiveResultAsync(
 //        ProjectsLiveSessionClient session, string expectedCommentary, CancellationToken cancellationToken)

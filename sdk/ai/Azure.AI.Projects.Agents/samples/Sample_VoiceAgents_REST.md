@@ -146,7 +146,7 @@ await foreach (TelephonyCallSummary call in telephony.GetTelephonyCallsAsync(
     limit: 10,
     cancellationToken: timeout.Token))
 {
-    Console.WriteLine($"Call '{call.Id}': {call.Status}, started {call.StartedOn:O}");
+    Console.WriteLine($"Call '{call.Id}': {call.Status}, started {call.StartedAt:O}");
 }
 ClientResult<TelephonyCallRecord> callResult = await telephony.GetTelephonyCallAsync(
     agentName, callId, timeout.Token);
