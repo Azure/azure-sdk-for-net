@@ -73,5 +73,37 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         {
             return new PureStorageAvsVmVolumeResource(Client, id);
         }
+
+        /// <summary> Gets an object representing a <see cref="PureStorageVolumeGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PureStorageVolumeGroupResource"/> object. </returns>
+        public virtual PureStorageVolumeGroupResource GetPureStorageVolumeGroupResource(ResourceIdentifier id)
+        {
+            return new PureStorageVolumeGroupResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="PureStorageVolumeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PureStorageVolumeResource"/> object. </returns>
+        public virtual PureStorageVolumeResource GetPureStorageVolumeResource(ResourceIdentifier id)
+        {
+            return new PureStorageVolumeResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="PureStorageRecoverableVolumeGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PureStorageRecoverableVolumeGroupResource"/> object. </returns>
+        public virtual PureStorageRecoverableVolumeGroupResource GetPureStorageRecoverableVolumeGroupResource(ResourceIdentifier id)
+        {
+            return new PureStorageRecoverableVolumeGroupResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="PureStorageVolumeGroupSnapshotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PureStorageVolumeGroupSnapshotResource"/> object. </returns>
+        public virtual PureStorageVolumeGroupSnapshotResource GetPureStorageVolumeGroupSnapshotResource(ResourceIdentifier id)
+        {
+            return new PureStorageVolumeGroupSnapshotResource(Client, id);
+        }
     }
 }
