@@ -771,7 +771,7 @@ Console.WriteLine($"PDF downloaded and saved to: {Path.GetFullPath("results.pdf"
 
 ### Computer use
 
-`ComputerTool` allows Agents to assist customer in computer related tasks. Its constructor is provided with description of an operation system and screen resolution.
+The preview computer use tool allows Agents to assist customers in computer-related tasks. This example uses a `computer-use-preview` deployment through `COMPUTER_USE_DEPLOYMENT_NAME` and the `computer_use_preview` tool. See the [GA computer use sample](samples/Sample45_ComputerUseGA.md) for the `computer` tool, a separate deployment setting, and batched actions.
 
 ```C# Snippet:Sample_CreateAgent_ComputerUse_Async
 DeclarativeAgentDefinition agentDefinition = new(model: modelDeploymentName)
