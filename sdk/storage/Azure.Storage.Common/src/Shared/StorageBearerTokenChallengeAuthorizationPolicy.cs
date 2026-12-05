@@ -103,7 +103,14 @@ namespace Azure.Storage
                 var authUri = AuthorizationChallengeParser.GetChallengeParameterFromResponse(message.Response, "Bearer", "authorization_uri");
 
                 // tenantId should be the guid as seen in this example: https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/oauth2/authorize
-                tenantId = new Uri(authUri).Segments[1].Trim('/');
+                // For dSTS authorities the first segment is the literal "dstsv2" path prefix, not a tenant,
+                // e.g. https://<host>.dsts.core.windows.net/dstsv2/<tenant-guid> — use the second segment then.
+                var authorizationUri = new Uri(authUri);
+                tenantId = authorizationUri.Segments[1].Trim('/');
+                if (tenantId.Equals("dstsv2", StringComparison.OrdinalIgnoreCase) && authorizationUri.Segments.Length > 2)
+                {
+                    tenantId = authorizationUri.Segments[2].Trim('/');
+                }
 
                 string resourceId = AuthorizationChallengeParser.GetChallengeParameterFromResponse(message.Response, "Bearer", "resource_id");
                 if (resourceId != null)
