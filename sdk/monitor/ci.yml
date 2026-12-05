@@ -13,6 +13,7 @@ trigger:
     - sdk/monitor/Azure.Monitor.Query.Logs
     - sdk/monitor/Azure.Monitor.Query.Metrics
     - sdk/monitor/Azure.Monitor.Ingestion
+    - sdk/monitor/Azure.Monitor.CloudHealth
 
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
@@ -31,3 +32,5 @@ extends:
       safeName: AzureMonitorQueryMetrics
     - name: Azure.Monitor.Ingestion
       safeName: AzureMonitorIngestion
+    - name: Azure.Monitor.CloudHealth
+      safeName: AzureMonitorCloudHealth
