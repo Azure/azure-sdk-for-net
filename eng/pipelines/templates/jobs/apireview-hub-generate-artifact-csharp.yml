@@ -1,0 +1,58 @@
+parameters:
+  - name: kind
+    type: string
+    values:
+      - base
+      - target
+  - name: requestMode
+    type: string
+    values:
+      - create
+      - update
+  - name: repositoryOwner
+    type: string
+    default: Azure
+  - name: ref
+    type: string
+  - name: packageName
+    type: string
+  - name: operationId
+    type: string
+  - name: poolName
+    type: string
+    default: azsdk-pool
+  - name: imageOverride
+    type: string
+    default: ubuntu-24.04
+
+jobs:
+  - template: /eng/common/pipelines/templates/jobs/apireview-hub-generate-artifact-base.yml
+    parameters:
+      ${{ if eq(parameters.kind, 'base') }}:
+        jobName: GenerateBase
+      ${{ if eq(parameters.kind, 'target') }}:
+        jobName: GenerateTarget
+      kind: ${{ parameters.kind }}
+      requestMode: ${{ parameters.requestMode }}
+      language: csharp
+      repositoryFullName: ${{ format('{0}/{1}', parameters.repositoryOwner, 'azure-sdk-for-net') }}
+      ref: ${{ parameters.ref }}
+      packageName: ${{ parameters.packageName }}
+      operationId: ${{ parameters.operationId }}
+      poolName: ${{ parameters.poolName }}
+      imageOverride: ${{ parameters.imageOverride }}
+      stepList:
+        - template: /eng/pipelines/templates/steps/install-dotnet.yml
+          parameters:
+            EnableNuGetCache: false
+        - pwsh: |
+            & (Join-Path $env:BIN_DIRECTORY 'Generate-ApiReviewArtifact.ps1') `
+              -RepositoryRoot $env:SOURCE_DIRECTORY `
+              -PackageName $env:PACKAGE_NAME `
+              -OutputDirectory $env:ARTIFACT_OUTPUT_DIRECTORY
+          displayName: Generate ${{ parameters.kind }} C# API review bundle
+          env:
+            BIN_DIRECTORY: $(BinDirectory)
+            SOURCE_DIRECTORY: $(Build.SourcesDirectory)
+            PACKAGE_NAME: ${{ parameters.packageName }}
+            ARTIFACT_OUTPUT_DIRECTORY: $(ArtifactOutputDirectory)
