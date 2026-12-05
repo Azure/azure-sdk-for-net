@@ -24,7 +24,7 @@ namespace Azure.Provisioning.AppContainers
         /// <summary> Creates a new LogicApp. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public LogicApp(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.App/logicApps", resourceVersion ?? "2026-07-01")
+        internal LogicApp(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.App/logicApps", resourceVersion ?? "2026-07-01")
         {
         }
 
