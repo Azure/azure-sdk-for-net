@@ -21,6 +21,7 @@ using NUnit.Framework;
 using System.ClientModel.Primitives;
 using System.ComponentModel;
 using System.Reflection;
+using System.Runtime.Loader;
 using System.Text;
 using System.Text.Json;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
@@ -1631,6 +1632,170 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(body, Does.Contain("ToList()"));
         }
 
+        [Test]
+        public void RestoredFactoryOverloadInitializesNewGetOnlyCollections()
+        {
+            // Regression for #65208: a restored model-factory overload must initialize newly
+            // added get-only collection properties to a usable, non-null collection instead of
+            // passing `default`, while leaving absent optional models null.
+            // The legacyValue parameter has no current destination, so the generator restores
+            // the overload as a direct construction (the reported Cognitive Services shape)
+            // rather than a delegation to the primary overload.
+            var (plugin, model, _) = CreateAccountPropertiesPlugin();
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var signature = new MethodSignature("AccountProperties", null, MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
+                model.Type, null,
+                [
+                    new ParameterProvider("endpoint", $"", typeof(string), Default,
+                        property: model.Properties.Single(p => p.Name == "Endpoint")),
+                    new ParameterProvider("legacyValue", $"", typeof(string), Default)
+                ]);
+            var previous = new ContractView(factory.Name);
+            previous.ContractMethods = [new MethodProvider(signature, MethodBodyStatement.Empty, previous)];
+            ModelTestHelper.SetLastContractView(factory, previous);
+            ManagementMockHelpers.ProcessTypeForBackCompatibility(factory);
+            using var diagnostics = CaptureDiagnostics(plugin);
+            _ = plugin.Object.GetWriter(factory).Write();
+            Assert.That(Encoding.UTF8.GetString(diagnostics.ToArray()), Does.Not.Contain("\"severity\":\"error\""));
+
+            var restored = factory.Methods.Single(ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod);
+            var body = restored.BodyStatements!.ToDisplayString();
+            Assert.That(body, Does.Contain("ChangeTrackingList<string>()"),
+                "Newly added get-only list properties must start as an empty collection, not default.");
+            Assert.That(body, Does.Contain("ChangeTrackingDictionary<string, string>()"),
+                "Newly added get-only dictionary properties must start as an empty collection, not default.");
+
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var factoryType = assembly.GetType("Samples.SamplesModelFactory")!;
+            var restoredMethod = factoryType.GetMethod("AccountProperties", [typeof(string), typeof(string)])!;
+            var instance = restoredMethod.Invoke(null, ["https://example.com", "legacy"])!;
+            var instanceType = instance.GetType();
+            var configurations = (IList<string>?)instanceType.GetProperty("AgentHostingConfigurations")!.GetValue(instance);
+            Assert.That(configurations, Is.Not.Null,
+                "Restored overload must not return a null new collection.");
+            Assert.That(configurations, Is.Empty);
+            Assert.That(instanceType.GetProperty("ConfigurationTags")!.GetValue(instance), Is.Not.Null);
+            Assert.That(instanceType.GetProperty("Nested")!.GetValue(instance), Is.Null,
+                "An absent optional nested model must stay null, not materialized.");
+
+            // Reading an omitted collection alone must not serialize an empty array.
+            using var omittedJson = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(omittedJson.RootElement.TryGetProperty("agentHostingConfigurations", out _), Is.False);
+            Assert.That(omittedJson.RootElement.TryGetProperty("configurationTags", out _), Is.False);
+            Assert.That(omittedJson.RootElement.TryGetProperty("nested", out _), Is.False);
+
+            // The returned collections must be usable and serialize once populated.
+            configurations!.Add("config-1");
+            var tags = (IDictionary<string, string>)instanceType.GetProperty("ConfigurationTags")!.GetValue(instance)!;
+            tags["k"] = "v";
+            using var populatedJson = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(populatedJson.RootElement.GetProperty("agentHostingConfigurations")[0].GetString(), Is.EqualTo("config-1"));
+            Assert.That(populatedJson.RootElement.GetProperty("configurationTags").GetProperty("k").GetString(), Is.EqualTo("v"));
+        }
+
+        [Test]
+        public void RestoredFactoryDelegationPreservesOmittedCollections()
+        {
+            // Regression for #65208: when every historical parameter still maps to the primary
+            // overload, the restored overload delegates to it and passes `default` for newly
+            // added collections. That stays correct because the repaired primary preserves an
+            // omitted collection as undefined instead of materializing an empty array.
+            var (plugin, model, _) = CreateAccountPropertiesPlugin();
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var signature = new MethodSignature("AccountProperties", null, MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
+                model.Type, null,
+                [
+                    new ParameterProvider("endpoint", $"", typeof(string), Default,
+                        property: model.Properties.Single(p => p.Name == "Endpoint"))
+                ]);
+            var previous = new ContractView(factory.Name);
+            previous.ContractMethods = [new MethodProvider(signature, MethodBodyStatement.Empty, previous)];
+            ModelTestHelper.SetLastContractView(factory, previous);
+            ManagementMockHelpers.ProcessTypeForBackCompatibility(factory);
+            using var diagnostics = CaptureDiagnostics(plugin);
+            _ = plugin.Object.GetWriter(factory).Write();
+            Assert.That(Encoding.UTF8.GetString(diagnostics.ToArray()), Does.Not.Contain("\"severity\":\"error\""));
+
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var factoryType = assembly.GetType("Samples.SamplesModelFactory")!;
+            var restoredMethod = factoryType.GetMethod("AccountProperties", [typeof(string)])!;
+            var instance = restoredMethod.Invoke(null, ["https://example.com"])!;
+            var instanceType = instance.GetType();
+            Assert.That((IList<string>?)instanceType.GetProperty("AgentHostingConfigurations")!.GetValue(instance), Is.Not.Null);
+            Assert.That((IDictionary<string, string>?)instanceType.GetProperty("ConfigurationTags")!.GetValue(instance), Is.Not.Null);
+            using var omittedJson = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(omittedJson.RootElement.TryGetProperty("agentHostingConfigurations", out _), Is.False,
+                "A delegated omitted collection must not serialize as an empty array.");
+            Assert.That(omittedJson.RootElement.TryGetProperty("configurationTags", out _), Is.False);
+        }
+
+        [Test]
+        public void CurrentFactoryOverloadPreservesOmittedCollections()
+        {
+            // Regression for #65208 (scope extended Dec 4 to current overloads): the current
+            // model-factory overload must preserve an omitted collection as undefined instead
+            // of materializing a defined empty array on the wire.
+            var (plugin, model, _) = CreateAccountPropertiesPlugin();
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            using var diagnostics = CaptureDiagnostics(plugin);
+            _ = plugin.Object.GetWriter(factory).Write();
+            Assert.That(Encoding.UTF8.GetString(diagnostics.ToArray()), Does.Not.Contain("\"severity\":\"error\""));
+
+            var method = factory.Methods.Single(m =>
+                m.Signature.Name == "AccountProperties" && !ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(m));
+            var body = method.BodyStatements!.ToDisplayString();
+            Assert.That(body, Does.Not.Contain("??= new ChangeTrackingList"),
+                "The rebuilt return handles null itself; the preamble would defeat its null check.");
+            Assert.That(body, Does.Contain("is null"));
+
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var nestedType = assembly.GetType("Samples.Models.AccountNested")!;
+            var factoryType = assembly.GetType("Samples.SamplesModelFactory")!;
+            var primaryMethod = factoryType.GetMethod("AccountProperties",
+                [typeof(string), typeof(IEnumerable<string>), typeof(IDictionary<string, string>), nestedType])!;
+
+            // Omitted collections stay undefined on the wire.
+            var omitted = primaryMethod.Invoke(null, ["https://example.com", null, null, null])!;
+            var omittedType = omitted.GetType();
+            Assert.That((IList<string>?)omittedType.GetProperty("AgentHostingConfigurations")!.GetValue(omitted), Is.Not.Null);
+            Assert.That((IDictionary<string, string>?)omittedType.GetProperty("ConfigurationTags")!.GetValue(omitted), Is.Not.Null);
+            using var omittedJson = JsonDocument.Parse(ModelReaderWriter.Write(omitted, new ModelReaderWriterOptions("W")));
+            Assert.That(omittedJson.RootElement.TryGetProperty("agentHostingConfigurations", out _), Is.False,
+                "An omitted collection must not serialize as an empty array.");
+            Assert.That(omittedJson.RootElement.TryGetProperty("configurationTags", out _), Is.False);
+
+            // Explicitly empty collections are defined on the wire.
+            var empty = primaryMethod.Invoke(null,
+                ["https://example.com", Array.Empty<string>(), new Dictionary<string, string>(), null])!;
+            using var emptyJson = JsonDocument.Parse(ModelReaderWriter.Write(empty, new ModelReaderWriterOptions("W")));
+            Assert.That(emptyJson.RootElement.GetProperty("agentHostingConfigurations").GetArrayLength(), Is.EqualTo(0));
+            Assert.That(emptyJson.RootElement.GetProperty("configurationTags").EnumerateObject().Count(), Is.EqualTo(0));
+
+            // Populated collections round-trip.
+            var populated = primaryMethod.Invoke(null,
+                ["https://example.com", new[] { "config-1" }, new Dictionary<string, string> { ["k"] = "v" }, null])!;
+            using var populatedJson = JsonDocument.Parse(ModelReaderWriter.Write(populated, new ModelReaderWriterOptions("W")));
+            Assert.That(populatedJson.RootElement.GetProperty("agentHostingConfigurations")[0].GetString(), Is.EqualTo("config-1"));
+            Assert.That(populatedJson.RootElement.GetProperty("configurationTags").GetProperty("k").GetString(), Is.EqualTo("v"));
+        }
+
+        private static (Moq.Mock<ManagementClientGenerator> Plugin, ModelProvider Model, ModelProvider Nested) CreateAccountPropertiesPlugin()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Json;
+            var nested = InputFactory.Model("AccountNested", usage: usage, properties:
+                [InputFactory.Property("note", InputPrimitiveType.String)]);
+            var input = InputFactory.Model("AccountProperties", usage: usage, properties:
+            [
+                InputFactory.Property("endpoint", InputPrimitiveType.String),
+                InputFactory.Property("agentHostingConfigurations", InputFactory.Array(InputPrimitiveType.String)),
+                InputFactory.Property("configurationTags", new InputDictionaryType("dictionary", InputPrimitiveType.String, InputPrimitiveType.String)),
+                InputFactory.Property("nested", nested)
+            ]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, nested],
+                configurationJson: """{"package-name":"Samples"}""");
+            return (plugin, plugin.Object.TypeFactory.CreateModel(input)!, plugin.Object.TypeFactory.CreateModel(nested)!);
+        }
+
         private static (Moq.Mock<ManagementClientGenerator> Plugin, ModelProvider Model) CreateCollectionWrapperModel(
             bool safeFlatten, bool dictionary, bool wrapperRequired)
         {
@@ -1712,7 +1877,12 @@ namespace Azure.Generator.Mgmt.Tests
             using var stream = new MemoryStream();
             var result = compilation.Emit(stream);
             Assert.That(result.Success, Is.True, string.Join(Environment.NewLine, result.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error)));
-            return Assembly.Load(stream.ToArray());
+            // Load into the test assembly's context (not the default one) so the compiled
+            // model's System.ClientModel interfaces resolve to the same assembly identity
+            // the test code uses; byte-array Assembly.Load would split them across contexts.
+            var context = AssemblyLoadContext.GetLoadContext(typeof(FlattenedCompatibilityTests).Assembly)!;
+            stream.Seek(0, SeekOrigin.Begin);
+            return context.LoadFromStream(stream);
         }
 
         private sealed class ContractView(string name) : TypeProvider
