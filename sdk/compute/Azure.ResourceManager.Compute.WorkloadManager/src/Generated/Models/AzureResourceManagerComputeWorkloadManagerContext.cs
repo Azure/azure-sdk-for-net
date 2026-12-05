@@ -15,6 +15,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(CapabilityUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ExecutionIdentity))]
     [ModelReaderWriterBuildable(typeof(ManagedRuntimeBindingProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedRuntimeProfile))]
@@ -33,13 +34,19 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
     [ModelReaderWriterBuildable(typeof(RuntimeLinkResource))]
     [ModelReaderWriterBuildable(typeof(RuntimeNetworkProfile))]
     [ModelReaderWriterBuildable(typeof(ServiceManagedExecutionIdentity))]
+    [ModelReaderWriterBuildable(typeof(Models.SystemAssignedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(WorkloadCapabilityData))]
     [ModelReaderWriterBuildable(typeof(WorkloadCapabilityPatch))]
     [ModelReaderWriterBuildable(typeof(WorkloadCapabilityProperties))]
     [ModelReaderWriterBuildable(typeof(WorkloadCapabilityResource))]
+    [ModelReaderWriterBuildable(typeof(WorkloadCapabilitySetting))]
+    [ModelReaderWriterBuildable(typeof(WorkloadSpaceAggregateOperationStatus))]
+    [ModelReaderWriterBuildable(typeof(WorkloadSpaceCapabilityDependencyStatus))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpaceData))]
+    [ModelReaderWriterBuildable(typeof(WorkloadSpaceDependencyStatus))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpacePatch))]
+    [ModelReaderWriterBuildable(typeof(WorkloadSpaceProperties))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpaceResource))]
     public partial class AzureResourceManagerComputeWorkloadManagerContext : ModelReaderWriterContext
     {

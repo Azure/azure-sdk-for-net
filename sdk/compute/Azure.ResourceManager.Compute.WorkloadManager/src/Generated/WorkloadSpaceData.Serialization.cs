@@ -106,6 +106,11 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                 writer.WritePropertyName("properties"u8);
                 writer.WriteObjectValue(Properties, options);
             }
+            if (Optional.IsDefined(Identity))
+            {
+                writer.WritePropertyName("identity"u8);
+                writer.WriteObjectValue(Identity, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -155,6 +160,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
             WorkloadSpaceProperties properties = default;
+            Models.SystemAssignedServiceIdentity identity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -225,6 +231,15 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                     properties = WorkloadSpaceProperties.DeserializeWorkloadSpaceProperties(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("identity"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    identity = Models.SystemAssignedServiceIdentity.DeserializeSystemAssignedServiceIdentity(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -238,6 +253,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                identity,
                 additionalBinaryDataProperties);
         }
     }
