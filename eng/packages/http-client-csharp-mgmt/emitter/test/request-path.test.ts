@@ -133,6 +133,39 @@ describe("RequestPath", () => {
       );
       strictEqual(rp.singletonName, undefined);
     });
+
+    it("should return undefined for query-suffixed variable last segment", () => {
+      // Regression for #65229: `{name}?disambiguation_dummy` is a variable
+      // name, not a fixed singleton name.
+      const rp = new RequestPath(
+        "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}?disambiguation_dummy"
+      );
+      strictEqual(rp.singletonName, undefined);
+    });
+
+    it("should return undefined for fragment-suffixed variable last segment", () => {
+      const rp = new RequestPath(
+        "/subscriptions/{sub}/providers/Microsoft.Compute/virtualMachines/{vmName}#section"
+      );
+      strictEqual(rp.singletonName, undefined);
+    });
+
+    it("should return the fixed name for query-suffixed fixed last segment", () => {
+      const rp = new RequestPath(
+        "/subscriptions/{sub}/providers/Microsoft.Compute/virtualMachines/{vmName}/default?disambiguation_dummy"
+      );
+      strictEqual(rp.singletonName, "default");
+    });
+
+    it("should preserve the query-bearing raw path", () => {
+      const rp = new RequestPath(
+        "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}?disambiguation_dummy"
+      );
+      strictEqual(
+        rp.path,
+        "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}?disambiguation_dummy"
+      );
+    });
   });
 
   describe("equals", () => {

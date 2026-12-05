@@ -465,6 +465,99 @@ interface ContainerApps {
     );
   });
 
+  it("does not classify query-suffixed variable names as singletons", async () => {
+    // Regression for #65229: a final segment such as
+    // `{applicationDefinitionName}?disambiguation_dummy` is a variable name,
+    // not a fixed singleton name. Both detection paths must agree, and the
+    // query-bearing route must be preserved for operation disambiguation.
+    // The shape mirrors the reduced solutions.tsp fixture.
+    const program = await typeSpecCompile(
+      `
+/** Container app resource */
+model ContainerApp is TrackedResource<ContainerAppProperties> {
+  ...ResourceNameParameter<ContainerApp>;
+}
+
+/** Container app properties */
+model ContainerAppProperties {
+  description?: string;
+}
+
+interface Operations extends Azure.ResourceManager.Operations {}
+
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-custom-resource-no-key" "test"
+alias ContainerAppOps = Azure.ResourceManager.Legacy.RoutedOperations<
+  {
+    ...ApiVersionParameter;
+    ...SubscriptionIdParameter;
+    ...ResourceGroupParameter;
+  },
+  {
+    /** The name of the container app. */
+    @path
+    @key
+    @segment("containerApps")
+    containerAppName: string;
+  },
+  ResourceRoute = #{ useStaticRoute: true }
+>;
+
+@route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}?disambiguation_dummy")
+@armResourceOperations(#{ allowStaticRoutes: true })
+interface ContainerApps {
+  /** Gets the container app on a disambiguated route. */
+  @sharedRoute
+  get is ContainerAppOps.Read<
+    ContainerApp,
+    Response = ArmResponse<ContainerApp> | NotFoundResponse
+  >;
+
+  /** Creates or updates the container app on a disambiguated route. */
+  @sharedRoute
+  createOrUpdate is ContainerAppOps.CreateOrUpdateSync<ContainerApp>;
+}
+`,
+      runner,
+      { providerNamespace: "Microsoft.App" }
+    );
+    const context = createEmitterContext(program);
+    const sdkContext = await createCSharpSdkContext(context);
+    const [root] = createModel(sdkContext);
+
+    const disambiguatedPath =
+      "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/containerApps/{containerAppName}?disambiguation_dummy";
+
+    const detectorSchema = buildArmProviderSchema(sdkContext, root);
+    ok(detectorSchema);
+    const detectorResource = detectorSchema.resources.find(
+      (r) => r.metadata.resourceIdPattern.path === disambiguatedPath
+    );
+    ok(
+      detectorResource,
+      "Query-suffixed variable path should produce a resource"
+    );
+    strictEqual(
+      detectorResource.metadata.singletonResourceName,
+      undefined,
+      "Legacy detector must not treat a query-suffixed variable name as a singleton"
+    );
+
+    const converterSchema = resolveArmResources(program, sdkContext);
+    ok(converterSchema);
+    const converterResource = converterSchema.resources.find(
+      (r) => r.metadata.resourceIdPattern.path === disambiguatedPath
+    );
+    ok(
+      converterResource,
+      "Converter should produce the query-suffixed variable resource"
+    );
+    strictEqual(
+      converterResource.metadata.singletonResourceName,
+      undefined,
+      "resolveArmResources converter must not treat a query-suffixed variable name as a singleton"
+    );
+  });
+
   it("derives singleton name from single-value enum name parameter", async () => {
     const program = await typeSpecCompile(
       `
