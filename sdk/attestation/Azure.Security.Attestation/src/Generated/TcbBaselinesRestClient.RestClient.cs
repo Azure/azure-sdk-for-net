@@ -16,7 +16,7 @@ namespace Azure.Security.Attestation
 
         private static ResponseClassifier PipelineMessageClassifier200 => _pipelineMessageClassifier200 ??= new StatusCodeClassifier(stackalloc ushort[] { 200 });
 
-        internal HttpMessage CreateGetRequest(string attestationType, RequestContext context)
+        internal HttpMessage CreateGetRequest(string attestationType, string baselineVersion, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -25,6 +25,10 @@ namespace Azure.Security.Attestation
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
+            }
+            if (baselineVersion != null)
+            {
+                uri.AppendQuery("baselineVersion", baselineVersion, true);
             }
             HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200);
             Request request = message.Request;
