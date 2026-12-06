@@ -14,11 +14,10 @@ namespace Azure.AI.Projects.Agents
     /// <summary></summary>
     public partial class BetaVoiceAgentsLiveConversations
     {
+        [Experimental("AAIP001")]
         internal partial class GetLiveAgentConversationsCollectionResult : CollectionResult
         {
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             private readonly BetaVoiceAgentsLiveConversations _client;
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
             private readonly string _agentName;
             private readonly int? _limit;
             private readonly string _order;
@@ -48,7 +47,6 @@ namespace Azure.AI.Projects.Agents
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public GetLiveAgentConversationsCollectionResult(BetaVoiceAgentsLiveConversations client, string agentName, int? limit, string order, string after, string before, RequestOptions options)
             {
                 _client = client;
@@ -59,51 +57,42 @@ namespace Azure.AI.Projects.Agents
                 _before = before;
                 _options = options;
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Gets the raw pages of the collection. </summary>
             /// <returns> The raw pages of the collection. </returns>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public override IEnumerable<ClientResult> GetRawPages()
             {
                 PipelineMessage message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, _after, _before, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultVoiceAgentLiveConversation)result).LastId;
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, nextToken, _before, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, cursor, _before, _options);
                 }
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Gets the continuation token from the specified page. </summary>
             /// <param name="page"></param>
             /// <returns> The continuation token for the specified page. </returns>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultVoiceAgentLiveConversation)page).LastId;
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, false);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
             /// <param name="message"> The pipeline message containing the request to send. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             private ClientResult GetNextResponse(PipelineMessage message)
             {
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsLiveConversations.GetLiveAgentConversations");
@@ -118,14 +107,12 @@ namespace Azure.AI.Projects.Agents
                     throw;
                 }
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
         }
 
+        [Experimental("AAIP001")]
         internal partial class GetLiveAgentConversationsAsyncCollectionResult : AsyncCollectionResult
         {
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             private readonly BetaVoiceAgentsLiveConversations _client;
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
             private readonly string _agentName;
             private readonly int? _limit;
             private readonly string _order;
@@ -155,7 +142,6 @@ namespace Azure.AI.Projects.Agents
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public GetLiveAgentConversationsAsyncCollectionResult(BetaVoiceAgentsLiveConversations client, string agentName, int? limit, string order, string after, string before, RequestOptions options)
             {
                 _client = client;
@@ -166,51 +152,42 @@ namespace Azure.AI.Projects.Agents
                 _before = before;
                 _options = options;
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Gets the raw pages of the collection. </summary>
             /// <returns> The raw pages of the collection. </returns>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
             {
                 PipelineMessage message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, _after, _before, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultVoiceAgentLiveConversation)result).LastId;
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, nextToken, _before, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, cursor, _before, _options);
                 }
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Gets the continuation token from the specified page. </summary>
             /// <param name="page"></param>
             /// <returns> The continuation token for the specified page. </returns>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultVoiceAgentLiveConversation)page).LastId;
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, false);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
             /// <param name="message"> The pipeline message containing the request to send. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             private async ValueTask<ClientResult> GetNextResponseAsync(PipelineMessage message)
             {
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsLiveConversations.GetLiveAgentConversations");
@@ -225,7 +202,6 @@ namespace Azure.AI.Projects.Agents
                     throw;
                 }
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
         }
 
 #pragma warning disable AAIP001 // This generated code depends on experimental functionality.
@@ -278,18 +254,18 @@ namespace Azure.AI.Projects.Agents
             public override IEnumerable<ClientResult> GetRawPages()
             {
                 PipelineMessage message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, _after, _before, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultVoiceAgentLiveConversation)result).LastId;
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, nextToken, _before, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, cursor, _before, _options);
                 }
             }
 
@@ -298,20 +274,18 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultVoiceAgentLiveConversation)page).LastId;
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, false);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Gets the values from the specified page. </summary>
             /// <param name="page"></param>
             /// <returns> The values from the specified page. </returns>
+            [Experimental("AAIP001")]
             protected override IEnumerable<VoiceAgentLiveConversation> GetValuesFromPage(ClientResult page)
             {
                 return ((AgentsPagedResultVoiceAgentLiveConversation)page).Data;
@@ -386,18 +360,18 @@ namespace Azure.AI.Projects.Agents
             public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
             {
                 PipelineMessage message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, _after, _before, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultVoiceAgentLiveConversation)result).LastId;
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, nextToken, _before, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetLiveAgentConversationsRequest(_agentName, _limit, _order, cursor, _before, _options);
                 }
             }
 
@@ -406,20 +380,18 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultVoiceAgentLiveConversation)page).LastId;
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, false);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Gets the values from the specified page. </summary>
             /// <param name="page"></param>
             /// <returns> The values from the specified page. </returns>
+            [Experimental("AAIP001")]
             protected override async IAsyncEnumerable<VoiceAgentLiveConversation> GetValuesFromPageAsync(ClientResult page)
             {
                 foreach (VoiceAgentLiveConversation item in ((AgentsPagedResultVoiceAgentLiveConversation)page).Data)
@@ -448,11 +420,10 @@ namespace Azure.AI.Projects.Agents
         }
 #pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
+        [Experimental("AAIP001")]
         internal partial class GetLiveAgentConversationItemsCollectionResult : CollectionResult
         {
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             private readonly BetaVoiceAgentsLiveConversations _client;
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
             private readonly string _agentName;
             private readonly string _conversationId;
             private readonly int? _limit;
@@ -484,7 +455,6 @@ namespace Azure.AI.Projects.Agents
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public GetLiveAgentConversationItemsCollectionResult(BetaVoiceAgentsLiveConversations client, string agentName, string conversationId, int? limit, string order, string after, string before, RequestOptions options)
             {
                 _client = client;
@@ -496,51 +466,42 @@ namespace Azure.AI.Projects.Agents
                 _before = before;
                 _options = options;
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Gets the raw pages of the collection. </summary>
             /// <returns> The raw pages of the collection. </returns>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public override IEnumerable<ClientResult> GetRawPages()
             {
                 PipelineMessage message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, _after, _before, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultVoiceAgentLiveConversationItem)result).LastId;
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, nextToken, _before, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, cursor, _before, _options);
                 }
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Gets the continuation token from the specified page. </summary>
             /// <param name="page"></param>
             /// <returns> The continuation token for the specified page. </returns>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultVoiceAgentLiveConversationItem)page).LastId;
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, false);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
             /// <param name="message"> The pipeline message containing the request to send. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             private ClientResult GetNextResponse(PipelineMessage message)
             {
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsLiveConversations.GetLiveAgentConversationItems");
@@ -555,14 +516,12 @@ namespace Azure.AI.Projects.Agents
                     throw;
                 }
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
         }
 
+        [Experimental("AAIP001")]
         internal partial class GetLiveAgentConversationItemsAsyncCollectionResult : AsyncCollectionResult
         {
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             private readonly BetaVoiceAgentsLiveConversations _client;
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
             private readonly string _agentName;
             private readonly string _conversationId;
             private readonly int? _limit;
@@ -594,7 +553,6 @@ namespace Azure.AI.Projects.Agents
             /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
             /// </param>
             /// <param name="options"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public GetLiveAgentConversationItemsAsyncCollectionResult(BetaVoiceAgentsLiveConversations client, string agentName, string conversationId, int? limit, string order, string after, string before, RequestOptions options)
             {
                 _client = client;
@@ -606,51 +564,42 @@ namespace Azure.AI.Projects.Agents
                 _before = before;
                 _options = options;
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Gets the raw pages of the collection. </summary>
             /// <returns> The raw pages of the collection. </returns>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
             {
                 PipelineMessage message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, _after, _before, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultVoiceAgentLiveConversationItem)result).LastId;
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, nextToken, _before, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, cursor, _before, _options);
                 }
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Gets the continuation token from the specified page. </summary>
             /// <param name="page"></param>
             /// <returns> The continuation token for the specified page. </returns>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultVoiceAgentLiveConversationItem)page).LastId;
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, false);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
             /// <param name="message"> The pipeline message containing the request to send. </param>
-#pragma warning disable AAIP001 // This generated code depends on experimental functionality.
             private async ValueTask<ClientResult> GetNextResponseAsync(PipelineMessage message)
             {
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("BetaVoiceAgentsLiveConversations.GetLiveAgentConversationItems");
@@ -665,7 +614,6 @@ namespace Azure.AI.Projects.Agents
                     throw;
                 }
             }
-#pragma warning restore AAIP001 // This generated code depends on experimental functionality.
         }
 
 #pragma warning disable AAIP001 // This generated code depends on experimental functionality.
@@ -721,18 +669,18 @@ namespace Azure.AI.Projects.Agents
             public override IEnumerable<ClientResult> GetRawPages()
             {
                 PipelineMessage message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, _after, _before, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultVoiceAgentLiveConversationItem)result).LastId;
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, nextToken, _before, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, cursor, _before, _options);
                 }
             }
 
@@ -741,20 +689,18 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultVoiceAgentLiveConversationItem)page).LastId;
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, false);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Gets the values from the specified page. </summary>
             /// <param name="page"></param>
             /// <returns> The values from the specified page. </returns>
+            [Experimental("AAIP001")]
             protected override IEnumerable<VoiceAgentLiveConversationItem> GetValuesFromPage(ClientResult page)
             {
                 return ((AgentsPagedResultVoiceAgentLiveConversationItem)page).Data;
@@ -832,18 +778,18 @@ namespace Azure.AI.Projects.Agents
             public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
             {
                 PipelineMessage message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, _after, _before, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = ((AgentsPagedResultVoiceAgentLiveConversationItem)result).LastId;
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, nextToken, _before, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetLiveAgentConversationItemsRequest(_agentName, _conversationId, _limit, _order, cursor, _before, _options);
                 }
             }
 
@@ -852,20 +798,18 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = ((AgentsPagedResultVoiceAgentLiveConversationItem)page).LastId;
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, false);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Gets the values from the specified page. </summary>
             /// <param name="page"></param>
             /// <returns> The values from the specified page. </returns>
+            [Experimental("AAIP001")]
             protected override async IAsyncEnumerable<VoiceAgentLiveConversationItem> GetValuesFromPageAsync(ClientResult page)
             {
                 foreach (VoiceAgentLiveConversationItem item in ((AgentsPagedResultVoiceAgentLiveConversationItem)page).Data)

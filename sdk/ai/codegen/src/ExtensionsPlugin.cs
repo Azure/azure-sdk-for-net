@@ -19,7 +19,7 @@ namespace Extensions.Plugin
         {
             VoiceAgentLiveVisitor.Configure(generator.InputLibrary.InputNamespace);
             generator.AddVisitor(new VoiceAgentLiveVisitor());
-            generator.AddVisitor(new VoiceAgentTelephonyPaginationVisitor());
+            generator.AddVisitor(new VoiceAgentPaginationVisitor());
             generator.AddVisitor(new TelephonyCampaignOperationVisitor());
             generator.AddVisitor(new PreserveDateNamesVisitor());
             generator.AddVisitor(new SerializationOverrideVisitor());

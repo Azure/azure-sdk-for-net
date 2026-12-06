@@ -322,19 +322,19 @@ public partial class BetaVoiceAgentsTelephony
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-        return new GetTelephonyCallsCollectionResultOfT(
-            client: this,
+        // Forward through the operation contract rather than a generated pager type name.
+        return GetTelephonyCalls(
             agentName: agentName,
             foundryFeatures: default,
-            provider: provider?.ToString(),
-            status: status?.ToString(),
+            provider: provider,
+            status: status,
             startedAfter: startedAfter,
             startedBefore: startedBefore,
             limit: limit,
-            order: order?.ToString(),
+            order: order,
             after: after,
             before: before,
-            options: cancellationToken.ToRequestOptions());
+            cancellationToken: cancellationToken);
     }
 
     /// <summary> Returns the durable inbound call history for the voice agent named in the path. </summary>
@@ -369,19 +369,18 @@ public partial class BetaVoiceAgentsTelephony
     {
         Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
-        return new GetTelephonyCallsAsyncCollectionResultOfT(
-            client: this,
+        return GetTelephonyCallsAsync(
             agentName: agentName,
             foundryFeatures: default,
-            provider: provider?.ToString(),
-            status: status?.ToString(),
+            provider: provider,
+            status: status,
             startedAfter: startedAfter,
             startedBefore: startedBefore,
             limit: limit,
-            order: order?.ToString(),
+            order: order,
             after: after,
             before: before,
-            options: cancellationToken.ToRequestOptions());
+            cancellationToken: cancellationToken);
     }
 
     /// <summary> Retrieves a durable inbound call record owned by the voice agent named in the path. </summary>

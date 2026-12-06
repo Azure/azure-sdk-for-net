@@ -158,7 +158,7 @@ public class TelephonyCampaignPaginationTests
     }
 
     [Test]
-    public async Task NonterminalPageRequiresTheCursorForItsDirection(
+    public async Task MissingContinuationCursorStopsAtCurrentPage(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool protocol,
         [Values(false, true)] bool errors,
@@ -168,30 +168,23 @@ public class TelephonyCampaignPaginationTests
         (TelephonyCampaigns client, MockPipelineTransport transport) = CreateClient(isAsync,
             Page(errors, 1, true, backward ? missingCursor : FirstCursor, backward ? LastCursor : missingCursor));
         RequestOptions options = new();
-        JsonException tokenException;
-        JsonException enumerationException;
         if (isAsync)
         {
             AsyncCollectionResult collection = CreateAsyncCollection(client, protocol, errors, backward, options);
             await using IAsyncEnumerator<ClientResult> enumerator = collection.GetRawPagesAsync().GetAsyncEnumerator();
             Assert.That(await enumerator.MoveNextAsync(), Is.True, "The raw response must remain accessible.");
-            tokenException = Assert.Throws<JsonException>(() => collection.GetContinuationToken(enumerator.Current));
-            enumerationException = Assert.ThrowsAsync<JsonException>(async () => { await enumerator.MoveNextAsync(); });
+            Assert.That(collection.GetContinuationToken(enumerator.Current), Is.Null);
+            Assert.That(await enumerator.MoveNextAsync(), Is.False);
         }
         else
         {
             CollectionResult collection = CreateCollection(client, protocol, errors, backward, options);
             using IEnumerator<ClientResult> enumerator = collection.GetRawPages().GetEnumerator();
             Assert.That(enumerator.MoveNext(), Is.True, "The raw response must remain accessible.");
-            tokenException = Assert.Throws<JsonException>(() => collection.GetContinuationToken(enumerator.Current));
-            enumerationException = Assert.Throws<JsonException>(() => enumerator.MoveNext());
+            Assert.That(collection.GetContinuationToken(enumerator.Current), Is.Null);
+            Assert.That(enumerator.MoveNext(), Is.False);
         }
-        Assert.Multiple(() =>
-        {
-            Assert.That(tokenException.Message, Does.Contain(backward ? "first_id" : "last_id"));
-            Assert.That(enumerationException.Message, Is.EqualTo(tokenException.Message));
-            Assert.That(transport.Requests, Has.Count.EqualTo(1), "An invalid page must fail before another request.");
-        });
+        Assert.That(transport.Requests, Has.Count.EqualTo(1), "Missing cursors must not cause repeated requests.");
     }
 
     [Test]

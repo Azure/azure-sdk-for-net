@@ -7,7 +7,6 @@ using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Azure.AI.Projects.Agents
@@ -59,18 +58,18 @@ namespace Azure.AI.Projects.Agents
             public override IEnumerable<ClientResult> GetRawPages()
             {
                 PipelineMessage message = _client.CreateGetAllRequest(_agentName, _limit, _order, _after, _before, _status, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = GetTelephonyContinuationCursor((TelephonyCampaignPageTelephonyCampaign)result);
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetAllRequest(_agentName, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _status, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetAllRequest(_agentName, _limit, _order, _before != null ? null : cursor, _before != null ? cursor : null, _status, _options);
                 }
             }
 
@@ -79,15 +78,12 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = GetTelephonyContinuationCursor((TelephonyCampaignPageTelephonyCampaign)page);
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, _before != null);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -105,23 +101,6 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
-            }
-
-            /// <summary> Gets the boundary cursor only when more results exist. </summary>
-            /// <param name="page"> The current telephony page. </param>
-            [Experimental("AAIP001")]
-            private string GetTelephonyContinuationCursor(TelephonyCampaignPageTelephonyCampaign page)
-            {
-                if (!page.HasMore)
-                {
-                    return null;
-                }
-                string cursor = _before != null ? page.FirstId : page.LastId;
-                if (string.IsNullOrEmpty(cursor))
-                {
-                    throw new JsonException(_before != null ? "A backward telephony campaign page with has_more=true must include a non-empty first_id." : "A forward telephony campaign page with has_more=true must include a non-empty last_id.");
-                }
-                return cursor;
             }
         }
 
@@ -169,18 +148,18 @@ namespace Azure.AI.Projects.Agents
             public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
             {
                 PipelineMessage message = _client.CreateGetAllRequest(_agentName, _limit, _order, _after, _before, _status, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = GetTelephonyContinuationCursor((TelephonyCampaignPageTelephonyCampaign)result);
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetAllRequest(_agentName, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _status, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetAllRequest(_agentName, _limit, _order, _before != null ? null : cursor, _before != null ? cursor : null, _status, _options);
                 }
             }
 
@@ -189,15 +168,12 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = GetTelephonyContinuationCursor((TelephonyCampaignPageTelephonyCampaign)page);
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, _before != null);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -215,23 +191,6 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
-            }
-
-            /// <summary> Gets the boundary cursor only when more results exist. </summary>
-            /// <param name="page"> The current telephony page. </param>
-            [Experimental("AAIP001")]
-            private string GetTelephonyContinuationCursor(TelephonyCampaignPageTelephonyCampaign page)
-            {
-                if (!page.HasMore)
-                {
-                    return null;
-                }
-                string cursor = _before != null ? page.FirstId : page.LastId;
-                if (string.IsNullOrEmpty(cursor))
-                {
-                    throw new JsonException(_before != null ? "A backward telephony campaign page with has_more=true must include a non-empty first_id." : "A forward telephony campaign page with has_more=true must include a non-empty last_id.");
-                }
-                return cursor;
             }
         }
 
@@ -279,18 +238,18 @@ namespace Azure.AI.Projects.Agents
             public override IEnumerable<ClientResult> GetRawPages()
             {
                 PipelineMessage message = _client.CreateGetAllRequest(_agentName, _limit, _order, _after, _before, _status, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = GetTelephonyContinuationCursor((TelephonyCampaignPageTelephonyCampaign)result);
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetAllRequest(_agentName, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _status, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetAllRequest(_agentName, _limit, _order, _before != null ? null : cursor, _before != null ? cursor : null, _status, _options);
                 }
             }
 
@@ -299,15 +258,12 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = GetTelephonyContinuationCursor((TelephonyCampaignPageTelephonyCampaign)page);
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, _before != null);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Gets the values from the specified page. </summary>
@@ -334,23 +290,6 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
-            }
-
-            /// <summary> Gets the boundary cursor only when more results exist. </summary>
-            /// <param name="page"> The current telephony page. </param>
-            [Experimental("AAIP001")]
-            private string GetTelephonyContinuationCursor(TelephonyCampaignPageTelephonyCampaign page)
-            {
-                if (!page.HasMore)
-                {
-                    return null;
-                }
-                string cursor = _before != null ? page.FirstId : page.LastId;
-                if (string.IsNullOrEmpty(cursor))
-                {
-                    throw new JsonException(_before != null ? "A backward telephony campaign page with has_more=true must include a non-empty first_id." : "A forward telephony campaign page with has_more=true must include a non-empty last_id.");
-                }
-                return cursor;
             }
         }
 
@@ -398,18 +337,18 @@ namespace Azure.AI.Projects.Agents
             public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
             {
                 PipelineMessage message = _client.CreateGetAllRequest(_agentName, _limit, _order, _after, _before, _status, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = GetTelephonyContinuationCursor((TelephonyCampaignPageTelephonyCampaign)result);
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetAllRequest(_agentName, _limit, _order, _before != null ? null : nextToken, _before != null ? nextToken : null, _status, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetAllRequest(_agentName, _limit, _order, _before != null ? null : cursor, _before != null ? cursor : null, _status, _options);
                 }
             }
 
@@ -418,15 +357,12 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = GetTelephonyContinuationCursor((TelephonyCampaignPageTelephonyCampaign)page);
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, _before != null);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Gets the values from the specified page. </summary>
@@ -457,23 +393,6 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
-            }
-
-            /// <summary> Gets the boundary cursor only when more results exist. </summary>
-            /// <param name="page"> The current telephony page. </param>
-            [Experimental("AAIP001")]
-            private string GetTelephonyContinuationCursor(TelephonyCampaignPageTelephonyCampaign page)
-            {
-                if (!page.HasMore)
-                {
-                    return null;
-                }
-                string cursor = _before != null ? page.FirstId : page.LastId;
-                if (string.IsNullOrEmpty(cursor))
-                {
-                    throw new JsonException(_before != null ? "A backward telephony campaign page with has_more=true must include a non-empty first_id." : "A forward telephony campaign page with has_more=true must include a non-empty last_id.");
-                }
-                return cursor;
             }
         }
 
@@ -518,18 +437,18 @@ namespace Azure.AI.Projects.Agents
             public override IEnumerable<ClientResult> GetRawPages()
             {
                 PipelineMessage message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _after, _before, _order, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = GetTelephonyContinuationCursor((TelephonyCampaignValidationErrorPage)result);
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _before != null ? null : nextToken, _before != null ? nextToken : null, _order, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _before != null ? null : cursor, _before != null ? cursor : null, _order, _options);
                 }
             }
 
@@ -538,15 +457,12 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = GetTelephonyContinuationCursor((TelephonyCampaignValidationErrorPage)page);
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, _before != null);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -564,23 +480,6 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
-            }
-
-            /// <summary> Gets the boundary cursor only when more results exist. </summary>
-            /// <param name="page"> The current telephony page. </param>
-            [Experimental("AAIP001")]
-            private string GetTelephonyContinuationCursor(TelephonyCampaignValidationErrorPage page)
-            {
-                if (!page.HasMore)
-                {
-                    return null;
-                }
-                string cursor = _before != null ? page.FirstId : page.LastId;
-                if (string.IsNullOrEmpty(cursor))
-                {
-                    throw new JsonException(_before != null ? "A backward telephony campaign page with has_more=true must include a non-empty first_id." : "A forward telephony campaign page with has_more=true must include a non-empty last_id.");
-                }
-                return cursor;
             }
         }
 
@@ -625,18 +524,18 @@ namespace Azure.AI.Projects.Agents
             public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
             {
                 PipelineMessage message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _after, _before, _order, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = GetTelephonyContinuationCursor((TelephonyCampaignValidationErrorPage)result);
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _before != null ? null : nextToken, _before != null ? nextToken : null, _order, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _before != null ? null : cursor, _before != null ? cursor : null, _order, _options);
                 }
             }
 
@@ -645,15 +544,12 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = GetTelephonyContinuationCursor((TelephonyCampaignValidationErrorPage)page);
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, _before != null);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -671,23 +567,6 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
-            }
-
-            /// <summary> Gets the boundary cursor only when more results exist. </summary>
-            /// <param name="page"> The current telephony page. </param>
-            [Experimental("AAIP001")]
-            private string GetTelephonyContinuationCursor(TelephonyCampaignValidationErrorPage page)
-            {
-                if (!page.HasMore)
-                {
-                    return null;
-                }
-                string cursor = _before != null ? page.FirstId : page.LastId;
-                if (string.IsNullOrEmpty(cursor))
-                {
-                    throw new JsonException(_before != null ? "A backward telephony campaign page with has_more=true must include a non-empty first_id." : "A forward telephony campaign page with has_more=true must include a non-empty last_id.");
-                }
-                return cursor;
             }
         }
 
@@ -732,18 +611,18 @@ namespace Azure.AI.Projects.Agents
             public override IEnumerable<ClientResult> GetRawPages()
             {
                 PipelineMessage message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _after, _before, _order, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextToken = GetTelephonyContinuationCursor((TelephonyCampaignValidationErrorPage)result);
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _before != null ? null : nextToken, _before != null ? nextToken : null, _order, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _before != null ? null : cursor, _before != null ? cursor : null, _order, _options);
                 }
             }
 
@@ -752,15 +631,12 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = GetTelephonyContinuationCursor((TelephonyCampaignValidationErrorPage)page);
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, _before != null);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Gets the values from the specified page. </summary>
@@ -787,23 +663,6 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
-            }
-
-            /// <summary> Gets the boundary cursor only when more results exist. </summary>
-            /// <param name="page"> The current telephony page. </param>
-            [Experimental("AAIP001")]
-            private string GetTelephonyContinuationCursor(TelephonyCampaignValidationErrorPage page)
-            {
-                if (!page.HasMore)
-                {
-                    return null;
-                }
-                string cursor = _before != null ? page.FirstId : page.LastId;
-                if (string.IsNullOrEmpty(cursor))
-                {
-                    throw new JsonException(_before != null ? "A backward telephony campaign page with has_more=true must include a non-empty first_id." : "A forward telephony campaign page with has_more=true must include a non-empty last_id.");
-                }
-                return cursor;
             }
         }
 
@@ -848,18 +707,18 @@ namespace Azure.AI.Projects.Agents
             public override async IAsyncEnumerable<ClientResult> GetRawPagesAsync()
             {
                 PipelineMessage message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _after, _before, _order, _options);
-                string nextToken = null;
                 while (true)
                 {
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextToken = GetTelephonyContinuationCursor((TelephonyCampaignValidationErrorPage)result);
-                    if (string.IsNullOrEmpty(nextToken))
+                    ContinuationToken continuationToken = GetContinuationToken(result);
+                    if (continuationToken == null)
                     {
                         yield break;
                     }
-                    message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _before != null ? null : nextToken, _before != null ? nextToken : null, _order, _options);
+                    string cursor = continuationToken.ToBytes().ToString();
+                    message = _client.CreateGetValidationErrorsRequest(_agentName, _campaignName, _limit, _before != null ? null : cursor, _before != null ? cursor : null, _order, _options);
                 }
             }
 
@@ -868,15 +727,12 @@ namespace Azure.AI.Projects.Agents
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                string nextPage = GetTelephonyContinuationCursor((TelephonyCampaignValidationErrorPage)page);
-                if (!string.IsNullOrEmpty(nextPage))
-                {
-                    return ContinuationToken.FromBytes(BinaryData.FromString(nextPage));
-                }
-                else
+                string cursor = VoiceAgentCursorPagination.GetContinuationCursor(page, _before != null);
+                if (string.IsNullOrEmpty(cursor))
                 {
                     return null;
                 }
+                return ContinuationToken.FromBytes(BinaryData.FromString(cursor));
             }
 
             /// <summary> Gets the values from the specified page. </summary>
@@ -907,23 +763,6 @@ namespace Azure.AI.Projects.Agents
                     scope.Failed(e);
                     throw;
                 }
-            }
-
-            /// <summary> Gets the boundary cursor only when more results exist. </summary>
-            /// <param name="page"> The current telephony page. </param>
-            [Experimental("AAIP001")]
-            private string GetTelephonyContinuationCursor(TelephonyCampaignValidationErrorPage page)
-            {
-                if (!page.HasMore)
-                {
-                    return null;
-                }
-                string cursor = _before != null ? page.FirstId : page.LastId;
-                if (string.IsNullOrEmpty(cursor))
-                {
-                    throw new JsonException(_before != null ? "A backward telephony campaign page with has_more=true must include a non-empty first_id." : "A forward telephony campaign page with has_more=true must include a non-empty last_id.");
-                }
-                return cursor;
             }
         }
     }

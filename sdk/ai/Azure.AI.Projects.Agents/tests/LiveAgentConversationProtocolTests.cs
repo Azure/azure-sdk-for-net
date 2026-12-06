@@ -39,7 +39,6 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task HistoryPagingHonorsHasMoreAndPreservesFilters(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool raw,
@@ -107,7 +106,6 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task TypedHistoryEnumeratesValuesAndStopsOnNonemptyTerminalPage(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool items)
@@ -155,7 +153,6 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task EmptyTerminalPageDoesNotIssueAnotherRequest(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool raw,
@@ -200,8 +197,7 @@ public class LiveAgentConversationProtocolTests
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
-    public void InvalidCursorOnNonterminalPageIsReported(
+    public async Task MissingContinuationCursorStopsAtCurrentPage(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool raw,
         [Values(false, true)] bool items,
@@ -210,13 +206,13 @@ public class LiveAgentConversationProtocolTests
         string cursor = cursorJson == null ? "" : ",\"last_id\":" + cursorJson;
         (AgentAdministrationClient administration, MockPipelineTransport transport) = CreateClient(isAsync,
             """{"data":[],"has_more":true""" + cursor + "}");
-        Assert.ThrowsAsync<JsonException>(async () => await ReadPagesAsync(
-            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, raw, items, new RequestOptions()));
+        List<ClientResult> pages = await ReadPagesAsync(
+            administration.GetBetaVoiceAgentEndpointLiveConversations(), isAsync, raw, items, new RequestOptions());
+        Assert.That(pages, Has.Count.EqualTo(1));
         Assert.That(transport.Requests, Has.Count.EqualTo(1));
     }
 
     [Test]
-    [Ignore("Re enable this test when the ADO work item 5952016 will be resolved.")]
     public async Task OpaqueCursorsAndRequestHeadersSurviveContinuation(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool raw,
