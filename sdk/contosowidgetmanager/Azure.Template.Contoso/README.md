@@ -1,6 +1,6 @@
-# Azure.Template.Contoso client library for .NET
+# Azure Template Contoso client library for .NET
 
-The Azure.Template.Contoso client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.
+The Azure Template Contoso client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.
 
 ## Getting started
 
@@ -16,13 +16,41 @@ dotnet add package Azure.Template.Contoso --prerelease
 
 - You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).
 
+### Authenticate the client
+
+The client authenticates with a `TokenCredential`, such as `DefaultAzureCredential` from the [Azure.Identity](https://www.nuget.org/packages/Azure.Identity) package:
+
+```C#
+var client = new WidgetManagerClient(new Uri("<endpoint>"), new DefaultAzureCredential());
+```
+
 ## Key concepts
+
+`WidgetManagerClient` is the entry point of the library. Call `GetContosoWidgetsClient()` to get a `ContosoWidgets` client for creating, reading, listing and deleting widgets. Widgets can carry optional `Tags` (key/value string pairs), and `GetWidgets` accepts an optional `tag` filter in `key=value` form. Tags and the `tag` filter require service API version `2027-04-01-preview`.
+
+### Thread safety
+
+We guarantee that all client instance methods are thread-safe and independent of each other ([guideline](https://azure.github.io/azure-sdk/dotnet_introduction.html#dotnet-service-methods-thread-safety)). This ensures that the recommendation of reusing client instances is always safe, even across threads.
 
 ## Examples
 
+### List widgets filtered by tag
+
+```C#
+ContosoWidgets widgets = client.GetContosoWidgetsClient();
+foreach (WidgetSuite widget in widgets.GetWidgets(tag: "env=prod"))
+{
+    Console.WriteLine(widget.Name);
+}
+```
+
 ## Troubleshooting
 
+Service errors are surfaced as `RequestFailedException`, which carries the HTTP status code and error code. For more on logging and diagnostics, see the [Azure.Core diagnostics documentation](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/Diagnostics.md).
+
 ## Next steps
+
+See the [Azure SDK for .NET](https://github.com/Azure/azure-sdk-for-net) repository for additional documentation and samples.
 
 ## Contributing
 
