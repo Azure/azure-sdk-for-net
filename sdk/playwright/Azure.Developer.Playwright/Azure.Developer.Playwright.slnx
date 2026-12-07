@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Azure.Developer.Playwright.csproj" />
+  <Project Path="tests/Azure.Developer.Playwright.Tests.csproj" />
+</Solution>

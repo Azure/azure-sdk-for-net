@@ -1,0 +1,6 @@
+directory: specification/loadtestservice/data-plane/playwright
+commit: 9e8b84bb07b0b694e950c4a2a573ac8f417ae6ca
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json
