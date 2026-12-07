@@ -1,6 +1,10 @@
 import { describe, it } from "vitest";
 import { strictEqual, deepStrictEqual, ok } from "assert";
-import { RequestPath, isVariableSegment } from "../src/resource-metadata.js";
+import {
+  RequestPath,
+  getVariableSegmentName,
+  isVariableSegment
+} from "../src/resource-metadata.js";
 import { ResourceScopeKind } from "../src/resource-metadata.js";
 
 describe("RequestPath", () => {
@@ -132,6 +136,35 @@ describe("RequestPath", () => {
         "/subscriptions/{sub}/providers/Microsoft.Compute/virtualMachines/{vmName}"
       );
       strictEqual(rp.singletonName, undefined);
+    });
+
+    it("should ignore query and fragment suffixes on variable last segments", () => {
+      const query = new RequestPath(
+        "/subscriptions/{sub}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}?disambiguation_dummy"
+      );
+      const fragment = new RequestPath(
+        "/subscriptions/{sub}/providers/Microsoft.Solutions/applicationDefinitions/{applicationDefinitionName}#fragment"
+      );
+
+      strictEqual(query.singletonName, undefined);
+      strictEqual(fragment.singletonName, undefined);
+      ok(isVariableSegment(query.segments.at(-1)!));
+      strictEqual(
+        getVariableSegmentName(query.segments.at(-1)!),
+        "applicationDefinitionName"
+      );
+    });
+
+    it("should exclude query and fragment suffixes from fixed singleton names", () => {
+      const query = new RequestPath(
+        "/providers/Microsoft.Foo/bars/default?api-version=2026-01-01"
+      );
+      const fragment = new RequestPath(
+        "/providers/Microsoft.Foo/bars/default#fragment"
+      );
+
+      strictEqual(query.singletonName, "default");
+      strictEqual(fragment.singletonName, "default");
     });
   });
 

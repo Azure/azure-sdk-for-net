@@ -20,19 +20,25 @@ type SdkHttpOperationEnumPathParameter = SdkPathParameter & {
 
 // ─── Path utilities ─────────────────────────────────────────────────────────
 
+function withoutQueryOrFragment(segment: string): string {
+  return segment.split(/[?#]/, 1)[0];
+}
+
 /**
- * Returns true if the segment is a variable segment like {subscriptionId}
+ * Returns true if the segment is a variable segment like {subscriptionId}.
+ * Query and fragment suffixes are ignored while recognizing the path parameter.
  * @param segment the segment
  */
 export function isVariableSegment(segment: string): boolean {
-  return segment.startsWith("{") && segment.endsWith("}");
+  const pathSegment = withoutQueryOrFragment(segment);
+  return pathSegment.startsWith("{") && pathSegment.endsWith("}");
 }
 
 /**
  * Gets the parameter name from a variable segment like {resourceName}.
  */
 export function getVariableSegmentName(segment: string): string {
-  return segment.slice(1, -1);
+  return withoutQueryOrFragment(segment).slice(1, -1);
 }
 
 function literalSegmentsEqual(left: string, right: string): boolean {
@@ -128,7 +134,7 @@ export class RequestPath {
     const lastSeg =
       this.length > 0 ? this.segments[this.length - 1] : undefined;
     if (lastSeg && !isVariableSegment(lastSeg)) {
-      return lastSeg;
+      return withoutQueryOrFragment(lastSeg);
     }
     return undefined;
   }
