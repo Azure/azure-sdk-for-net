@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Migrate.Models
         {
             get
             {
-                return this.StatusCounts is null ? default : StatusCounts.StatusCounts;
+                return this.StatusCounts is null ? default : StatusCounts.Counts;
             }
         }
     }
