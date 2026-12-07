@@ -1,0 +1,11 @@
+import:
+  - ../../.vscode/cspell.json
+overrides:
+  - filename: '**/sdk/migrate/Azure.ResourceManager.Migrate/**/*.cs'
+    words:
+      - Rehost
+      - Rehosted
+      - Replatform
+      - Repurchase
+      - Retire
+      - Refactor
