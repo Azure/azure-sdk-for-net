@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Azure.Template.Contoso.csproj" />
+  <Project Path="tests/Azure.Template.Contoso.Tests.csproj" />
+</Solution>
