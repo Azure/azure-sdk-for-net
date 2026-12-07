@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- SignalR triggers now decode percent-encoded upstream claims marked with `X-ASRS-Header-Encoding: claims=v01`, restoring claims containing commas or colon-space sequences. The v01 marker is recognized even when repeated or accompanied by other encoding parameters. Requests without an encoding header retain their existing parsing behavior.
+
 ### Other Changes
 
 ## 2.4.0 (2026-11-20)
