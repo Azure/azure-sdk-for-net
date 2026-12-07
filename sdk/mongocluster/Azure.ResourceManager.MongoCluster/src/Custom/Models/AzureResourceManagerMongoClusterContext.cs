@@ -10,8 +10,8 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.MongoCluster
 {
     [ModelReaderWriterBuildable(typeof(SubResource))]
-    // The generator excludes new internal models; opt this wrapper into context-based reads.
-    // Tracking: https://github.com/microsoft/typespec/issues/12737
+    // The base generator excludes new internal models; opt this flattened wrapper into context-based reads.
+    // Once https://github.com/Azure/azure-sdk-for-net/issues/65388 is fixed, this custom code can be removed.
     [ModelReaderWriterBuildable(typeof(ServiceManagedFailoverProperties))]
     public partial class AzureResourceManagerMongoClusterContext : ModelReaderWriterContext
     {
