@@ -268,6 +268,7 @@ namespace System.ClientModel.Primitives
         protected void AssertNotFrozen() { }
         public virtual System.ClientModel.Primitives.ClientPipelineOptions Clone() { throw null; }
         public virtual void Freeze() { }
+        public bool TryCreateModelReaderWriterOptions(string format, out System.ClientModel.Primitives.ModelReaderWriterOptions? options) { throw null; }
     }
     public partial class ClientRetryPolicy : System.ClientModel.Primitives.PipelinePolicy
     {

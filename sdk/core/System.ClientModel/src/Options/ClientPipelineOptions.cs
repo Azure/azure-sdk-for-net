@@ -3,6 +3,7 @@
 
 using System.ClientModel.Internal;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Microsoft.Extensions.Configuration;
@@ -132,9 +133,10 @@ public class ClientPipelineOptions
     /// for clients constructed with these options.
     /// </summary>
     /// <remarks>
-    /// A client applies these proxies to the <see cref="ModelReaderWriterOptions"/> it uses to read and write models.
-    /// See <see cref="ModelReaderWriterOptions.AddProxy{T}(PersistableModelProxy{T})"/> for how proxies are matched to
-    /// models. Proxies can't be added once these options are frozen.
+    /// A client applies these proxies to the <see cref="ModelReaderWriterOptions"/> it uses to read and write models
+    /// by calling <see cref="TryCreateModelReaderWriterOptions(string, out ModelReaderWriterOptions?)"/> when it's
+    /// constructed. See <see cref="ModelReaderWriterOptions.AddProxy{T}(PersistableModelProxy{T})"/> for how proxies are
+    /// matched to models. Proxies can't be added once these options are frozen.
     /// </remarks>
     /// <typeparam name="T">The model type the proxy handles.</typeparam>
     /// <param name="proxy">The proxy to add.</param>
@@ -149,7 +151,36 @@ public class ClientPipelineOptions
         (_modelProxies ??= []).Add(new ModelProxyEntry<T>(proxy));
     }
 
-    internal IReadOnlyList<ProxyEntry>? ModelProxies => _modelProxies;
+    /// <summary>
+    /// Creates the <see cref="ModelReaderWriterOptions"/> a client uses to read and write models, with the proxies
+    /// added to these options.
+    /// </summary>
+    /// <remarks>
+    /// Clients call this method once, when they're constructed, and use the returned options for every operation.
+    /// It returns <c>false</c> when no proxies were added, so a client without proxies can keep using shared options.
+    /// Each call returns a new instance with the proxies in the order they were added; proxies added to these options
+    /// afterward don't affect it.
+    /// </remarks>
+    /// <param name="format">The format of the new options. Generated clients pass <c>"W"</c>, the wire format.</param>
+    /// <param name="options">When this method returns <c>true</c>, the new options; otherwise, <c>null</c>.</param>
+    /// <returns><c>true</c> if proxies were added to these options; otherwise, <c>false</c>.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="format"/> is null.</exception>
+    [Experimental("SCME0007")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public bool TryCreateModelReaderWriterOptions(string format, [NotNullWhen(true)] out ModelReaderWriterOptions? options)
+    {
+        Argument.AssertNotNull(format, nameof(format));
+
+        if (_modelProxies is not { Count: > 0 })
+        {
+            options = null;
+            return false;
+        }
+
+        options = new ModelReaderWriterOptions(format);
+        options.AddProxies(_modelProxies);
+        return true;
+    }
 
     #endregion
 

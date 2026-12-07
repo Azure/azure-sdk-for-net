@@ -8,7 +8,8 @@ using NUnit.Framework;
 namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 {
     /// <summary>
-    /// Behavior of <see cref="ClientPipelineOptions.AddProxy{T}(PersistableModelProxy{T})"/>.
+    /// Behavior of <see cref="ClientPipelineOptions.AddProxy{T}(PersistableModelProxy{T})"/> and
+    /// <see cref="ClientPipelineOptions.TryCreateModelReaderWriterOptions(string, out ModelReaderWriterOptions?)"/>.
     /// </summary>
     public class ProxyClientOptionsTests
     {
@@ -21,9 +22,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         // Builds the options a client uses to read and write models from the proxies added to its client options.
         private static ModelReaderWriterOptions CreateModelReaderWriterOptions(ClientPipelineOptions clientOptions)
         {
-            var options = new ModelReaderWriterOptions("J");
-            options.AddProxies(clientOptions.ModelProxies);
-            return options;
+            Assert.IsTrue(clientOptions.TryCreateModelReaderWriterOptions("J", out ModelReaderWriterOptions? options));
+            return options!;
         }
 
         [Test]
@@ -32,7 +32,41 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var options = new ClientPipelineOptions();
 
             Assert.Throws<ArgumentNullException>(() => options.AddProxy<TestTool>(null!));
-            Assert.IsNull(options.ModelProxies);
+            Assert.IsFalse(options.TryCreateModelReaderWriterOptions("J", out _));
+        }
+
+        [Test]
+        public void TryCreateModelReaderWriterOptions_WithoutProxies_ReturnsFalse()
+        {
+            var options = new ClientPipelineOptions();
+
+            Assert.IsFalse(options.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions? modelOptions));
+            Assert.IsNull(modelOptions);
+        }
+
+        [Test]
+        public void TryCreateModelReaderWriterOptions_ReturnsANewCopyEachTime()
+        {
+            var options = new ClientPipelineOptions();
+            options.AddProxy(new DerivedTestToolProxy("special"));
+
+            Assert.IsTrue(options.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions? first));
+            Assert.IsTrue(options.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions? second));
+            Assert.AreEqual("W", first!.Format);
+            Assert.AreNotSame(first, second);
+
+            // The copy doesn't see proxies added to the client options afterward.
+            options.AddProxy(new DerivedTestToolProxy("other"));
+            Assert.That(Read(SpecialToolJson, first), Is.InstanceOf<DerivedTestTool>());
+            Assert.That(Read(OtherToolJson, first).GetType(), Is.EqualTo(typeof(TestTool)));
+        }
+
+        [Test]
+        public void TryCreateModelReaderWriterOptions_NullFormat_Throws()
+        {
+            var options = new ClientPipelineOptions();
+
+            Assert.AreEqual("format", Assert.Throws<ArgumentNullException>(() => options.TryCreateModelReaderWriterOptions(null!, out _))!.ParamName);
         }
 
         [Test]

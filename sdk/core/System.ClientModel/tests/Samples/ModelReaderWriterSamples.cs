@@ -220,6 +220,24 @@ internal class ModelReaderWriterSamples
         #endregion
     }
 
+    #region Snippet:Readme_ClientOptions_TryCreate
+    public class ModelProxyClient
+    {
+        private static readonly ModelReaderWriterOptions s_wireOptions = new("W");
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
+
+        public ModelProxyClient(ClientPipelineOptions options)
+        {
+            // Created once per client and used for every operation. Clients without proxies share s_wireOptions.
+            _modelReaderWriterOptions = options.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions? mrwOptions)
+                ? mrwOptions
+                : s_wireOptions;
+        }
+
+        public BinaryData Write(OutputModel model) => ModelReaderWriter.Write(model, _modelReaderWriterOptions);
+    }
+    #endregion
+
     public void Conditional_Proxy_WithExplicitContext()
     {
         BaseModel model = new DerivedModel();
