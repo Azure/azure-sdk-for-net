@@ -55,7 +55,6 @@ namespace Azure.Core.Pipeline
 
             uint redirectCount = 0;
             Uri? redirectUri;
-            string? locationString;
 
             Request request = message.Request;
             Response response = message.Response;
@@ -65,7 +64,7 @@ namespace Azure.Core.Pipeline
                 return;
             }
 
-            while ((redirectUri = GetUriForRedirect(request, message.Response, _sanitizer, out locationString)) != null && locationString != null)
+            while ((redirectUri = GetUriForRedirect(request, message.Response, _sanitizer)) != null)
             {
                 redirectCount++;
 
@@ -75,7 +74,7 @@ namespace Azure.Core.Pipeline
                     // then just return the 3xx response.
                     if (AzureCoreEventSource.Singleton.IsEnabled())
                     {
-                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, _sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, redirectUri, locationString, _sanitizer));
+                        AzureCoreEventSource.Singleton.RequestRedirectCountExceeded(request.ClientRequestId, _sanitizer.SanitizeUrl(request.Uri.ToString()), _sanitizer.SanitizeUrl(redirectUri.ToString()));
                     }
 
                     break;
@@ -86,7 +85,7 @@ namespace Azure.Core.Pipeline
                 // Clear the authorization header.
                 request.Headers.Remove(HttpHeader.Names.Authorization);
 
-                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response, _sanitizer, locationString);
+                AzureCoreEventSource.Singleton.RequestRedirect(request, redirectUri, response, _sanitizer);
 
                 // Set up for the redirect
                 request.Uri.Reset(redirectUri);
@@ -110,9 +109,8 @@ namespace Azure.Core.Pipeline
             }
         }
 
-        private static Uri? GetUriForRedirect(Request request, Response response, HttpMessageSanitizer sanitizer, out string? locationString)
+        private static Uri? GetUriForRedirect(Request request, Response response, HttpMessageSanitizer sanitizer)
         {
-            locationString = null;
             switch (response.Status)
             {
                 case 301:
@@ -127,7 +125,7 @@ namespace Azure.Core.Pipeline
                     return null;
             }
 
-            if (!response.Headers.TryGetValue("Location", out locationString) || locationString == null)
+            if (!response.Headers.TryGetValue("Location", out string? locationString))
             {
                 return null;
             }
@@ -161,31 +159,13 @@ namespace Azure.Core.Pipeline
             {
                 if (AzureCoreEventSource.Singleton.IsEnabled())
                 {
-                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), SanitizeRedirectUrl(request, location, locationString, sanitizer));
+                    AzureCoreEventSource.Singleton.RequestRedirectBlocked(request.ClientRequestId, sanitizer.SanitizeUrl(requestUri.ToString()), sanitizer.SanitizeUrl(location.ToString()));
                 }
 
                 return null;
             }
 
             return location;
-        }
-
-        internal static string SanitizeRedirectUrl(Request request, Uri redirectUri, string location, HttpMessageSanitizer sanitizer)
-        {
-            // Sanitize before URI resolution normalizes escaped query names.
-            Uri sanitizedRequestUri = new Uri(sanitizer.SanitizeUrl(request.Uri.ToString()));
-            if (!TryParseValue(sanitizer.SanitizeUrl(location), out Uri? sanitizedLocation))
-            {
-                return sanitizer.SanitizeUrl(redirectUri.ToString());
-            }
-            Uri sanitizedRedirectUri = sanitizedLocation.IsAbsoluteUri ? sanitizedLocation : new Uri(sanitizedRequestUri, sanitizedLocation);
-            string sanitizedQuery = sanitizedRedirectUri.Query;
-            // On .NET Framework, the UriBuilder.Query setter always prepends '?', so remove the existing one.
-            if (sanitizedQuery.Length > 0 && sanitizedQuery[0] == '?')
-            {
-                sanitizedQuery = sanitizedQuery.Substring(1);
-            }
-            return new UriBuilder(redirectUri) { Query = sanitizedQuery }.Uri.ToString();
         }
 
         private static bool RequestRequiresForceGet(int statusCode, RequestMethod requestMethod)

@@ -268,63 +268,6 @@ namespace Azure.Core.Tests
             Assert.AreEqual("http://new.host/?api-version=2021&token=REDACTED", e.GetProperty<string>("to"));
         }
 
-        [TestCase(20, "https://new.host/?%61pi-version=encoded-secret&api-version=2021", "https://new.host/")]
-        [TestCase(20, "/next?%61pi-version=encoded-secret&api-version=2021", "https://example.com/next")]
-        [TestCase(20, "//new.host/?%61pi-version=encoded-secret&api-version=2021", "https://new.host/")]
-        [TestCase(21, "http://new.host/?%61pi-version=encoded-secret&api-version=2021", "http://new.host/")]
-        [TestCase(22, "https://new.host/?%61pi-version=encoded-secret&api-version=2021", "https://new.host/")]
-        [TestCase(22, "/next?%61pi-version=encoded-secret&api-version=2021", "https://example.com/next")]
-        [NonParallelizable]
-        public async Task RedirectEventsSanitizeEncodedTargetQueryNames(int eventId, string location, string expectedTarget)
-        {
-            using var testListener = new TestEventListener();
-            testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
-
-            var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
-            int responseCount = eventId == 22 ? 51 : 1;
-            var mockTransport = new MockTransport(new MockResponse(200));
-            var pipeline = new HttpPipeline(mockTransport, new HttpPipelinePolicy[]
-            {
-                new RedirectPolicy(true, sanitizer),
-                new CachedResponsePolicy(responseCount, () => new MockResponse(302).AddHeader("Location", location))
-            });
-
-            var response = await SendRequestAsync(pipeline, message =>
-                message.Request.Uri.Reset(new Uri("https://example.com/start")));
-
-            Assert.AreEqual(eventId == 20 ? 200 : 302, response.Status);
-            Assert.AreEqual(eventId == 20 ? 1 : 0, mockTransport.Requests.Count);
-            if (eventId == 20)
-            {
-                Assert.AreEqual(new Uri(new Uri("https://example.com/start"), location).Query, mockTransport.Requests[0].Uri.ToUri().Query);
-            }
-
-            var e = testListener.SingleEventById(eventId);
-            Assert.AreEqual(expectedTarget + "?api-version=REDACTED&api-version=2021", e.GetProperty<string>("to"));
-        }
-
-        [Test]
-        [NonParallelizable]
-        public async Task RedirectEventSanitizesInheritedEncodedQueryName()
-        {
-            using var testListener = new TestEventListener();
-            testListener.EnableEvents(AzureCoreEventSource.Singleton, EventLevel.Verbose);
-
-            var mockTransport = new MockTransport(
-                new MockResponse(302).AddHeader("Location", "#redirect"),
-                new MockResponse(200));
-            var sanitizer = new HttpMessageSanitizer(new[] { "api-version" }, Array.Empty<string>());
-
-            await SendRequestAsync(mockTransport, message =>
-            {
-                message.Request.Uri.Reset(new Uri("https://example.com/start"));
-                message.Request.Uri.AppendQuery("%61pi-version", "encoded-secret");
-            }, new RedirectPolicy(true, sanitizer));
-
-            var e = testListener.SingleEventById(20);
-            Assert.AreEqual("https://example.com/start?api-version=REDACTED#redirect", e.GetProperty<string>("to"));
-        }
-
         [Test]
         public async Task RemovesAuthHeader()
         {

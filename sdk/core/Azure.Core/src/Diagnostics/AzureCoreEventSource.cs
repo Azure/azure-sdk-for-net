@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Tracing;
 using System.Text;
-using Azure.Core.Pipeline;
 
 namespace Azure.Core.Diagnostics
 {
@@ -319,11 +318,11 @@ namespace Azure.Core.Diagnostics
         }
 
         [NonEvent]
-        public void RequestRedirect(Request request, Uri redirectUri, Response response, HttpMessageSanitizer sanitizer, string location)
+        public void RequestRedirect(Request request, Uri redirectUri, Response response, HttpMessageSanitizer sanitizer)
         {
             if (IsEnabled(EventLevel.Verbose, EventKeywords.None))
             {
-                RequestRedirect(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), RedirectPolicy.SanitizeRedirectUrl(request, redirectUri, location, sanitizer), response.Status);
+                RequestRedirect(request.ClientRequestId, sanitizer.SanitizeUrl(request.Uri.ToString()), sanitizer.SanitizeUrl(redirectUri.ToString()), response.Status);
             }
         }
 
