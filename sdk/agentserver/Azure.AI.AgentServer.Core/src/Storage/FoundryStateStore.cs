@@ -450,7 +450,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <param name="limit">Optional maximum number of results.</param>
         /// <param name="after">Optional cursor: return results after this id. Mutually exclusive with <paramref name="before"/>.</param>
         /// <param name="before">Optional cursor: return results before this id. Mutually exclusive with <paramref name="after"/>.</param>
-        /// <param name="order">Sort order over creation time, or <see langword="null"/> for <see cref="ListRequestOrder.Desc"/>.</param>
+        /// <param name="order">Sort order over creation time, or <see langword="null"/> for <see cref="ListRequestOrder.Descending"/>.</param>
         /// <param name="cancellationToken">A cancellation token.</param>
         /// <returns>A <see cref="StateStoreItemKeyPage"/> of keys.</returns>
         public virtual Task<StateStoreItemKeyPage> ListKeysAsync(
@@ -467,7 +467,7 @@ namespace Azure.AI.AgentServer.Core.Storage
         /// <param name="limit">Optional maximum number of results.</param>
         /// <param name="after">Optional cursor: return results after this id. Mutually exclusive with <paramref name="before"/>.</param>
         /// <param name="before">Optional cursor: return results before this id. Mutually exclusive with <paramref name="after"/>.</param>
-        /// <param name="order">Sort order over creation time, or <see langword="null"/> for <see cref="ListRequestOrder.Desc"/>.</param>
+        /// <param name="order">Sort order over creation time, or <see langword="null"/> for <see cref="ListRequestOrder.Descending"/>.</param>
         /// <param name="callId">The Foundry call ID to forward, or <see langword="null"/> to use the current request context.</param>
         /// <param name="cancellationToken">A cancellation token.</param>
         /// <returns>A <see cref="StateStoreItemKeyPage"/> of keys.</returns>
@@ -485,7 +485,7 @@ namespace Azure.AI.AgentServer.Core.Storage
                 throw new ArgumentException($"{nameof(after)} and {nameof(before)} are mutually exclusive.");
             }
 
-            ListRequestOrder effectiveOrder = order ?? ListRequestOrder.Desc;
+            ListRequestOrder effectiveOrder = order ?? ListRequestOrder.Descending;
 
             if (_localBackend is not null)
             {

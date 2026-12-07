@@ -23,7 +23,6 @@ internal class InheritableSystemObjectModelVisitor : ScmLibraryVisitor
         if (type is SystemObjectModelProvider systemType)
         {
             UpdateNamespace(systemType);
-            EnsureFrameworkTypeRegistered(systemType);
         }
 
         if (type?.BaseModelProvider is not null && type is not SystemObjectModelProvider)
@@ -38,7 +37,6 @@ internal class InheritableSystemObjectModelVisitor : ScmLibraryVisitor
         if (type is SystemObjectModelProvider systemType)
         {
             UpdateNamespace(systemType);
-            EnsureFrameworkTypeRegistered(systemType);
         }
 
         if (type is ModelProvider model3 && model3.BaseModelProvider is not null && model3 is not SystemObjectModelProvider)
@@ -53,22 +51,6 @@ internal class InheritableSystemObjectModelVisitor : ScmLibraryVisitor
     {
         // This is needed because we updated the namespace with NamespaceVisitor in Azure generator earlier
         systemType.Update(@namespace: systemType.SystemType.Namespace);
-    }
-
-    /// <summary>
-    /// Registers the framework CSharpType (from KnownManagementTypes) as an alias in the CSharpTypeMap.
-    /// This allows BuildBaseModelProvider() to find SystemObjectModelProvider when custom code
-    /// uses a Roslyn-resolved framework CSharpType (which differs from the non-framework CSharpType
-    /// created by SystemObjectModelProvider).
-    /// </summary>
-    private static void EnsureFrameworkTypeRegistered(SystemObjectModelProvider systemType)
-    {
-        var frameworkType = new CSharpType(systemType.SystemType.FrameworkType);
-        var typeMap = ManagementClientGenerator.Instance.TypeFactory.CSharpTypeMap;
-        if (!typeMap.ContainsKey(frameworkType))
-        {
-            typeMap[frameworkType] = systemType;
-        }
     }
 
     private HashSet<ModelProvider> _regularUpdated = new();
@@ -103,6 +85,8 @@ internal class InheritableSystemObjectModelVisitor : ScmLibraryVisitor
         // Reset also clears upstream projection state on cached wire properties. Rebuild
         // properties afterwards, rather than restoring the pre-reset list with projections
         // whose wrappers are now public and whose constructor links have been erased.
+        // Defer rebuilding serialization to GetWriter: during PreVisitModel the factory has not
+        // registered this model yet, so unknown discriminator variants can cache a null base type.
         model.Update(name: model.Name, reset: true);
         model.Update(properties: model.Properties.Where(p => !removedPropertyNames.Contains(p.Name)).ToArray());
 

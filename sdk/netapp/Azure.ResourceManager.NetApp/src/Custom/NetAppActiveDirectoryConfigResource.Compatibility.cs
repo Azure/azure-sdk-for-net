@@ -17,6 +17,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.NetApp.Models;
@@ -43,6 +44,9 @@ namespace Azure.ResourceManager.NetApp
 
         internal NetAppActiveDirectoryConfigResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
+            TryGetApiVersion(ResourceType, out string netAppActiveDirectoryConfigApiVersion);
+            _activeDirectoryConfigsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", ResourceType.Namespace, Diagnostics);
+            _activeDirectoryConfigsRestClient = new ActiveDirectoryConfigs(_activeDirectoryConfigsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, netAppActiveDirectoryConfigApiVersion ?? "2026-09-15-preview");
             ValidateResourceId(id);
         }
 

@@ -89,7 +89,10 @@ listed here.
 **Naming**
 
 Apply the [hard naming checks](naming-rules.md#framework-design-guideline-naming--hard-rules),
-including enum naming, along with the Framework Design Guidelines as written.
+including enum naming, along with the Framework Design Guidelines as written. Exception: the
+review-only [verb-prefix rule](naming-rules.md#naming-boolean-properties-parameters) replaces the
+guidelines' optional `Is`/`Can`/`Has` prefix for Boolean properties; Boolean names must still
+[read affirmatively](naming-rules.md#fdg-naming-booleans).
 
 **Type design**
 - <a name="fdg-prefer-classes" href="#fdg-prefer-classes">§</a> Prefer classes over interfaces. **Do not introduce an interface** unless you need multiple
