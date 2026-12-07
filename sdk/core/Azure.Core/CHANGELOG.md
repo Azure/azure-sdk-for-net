@@ -9,6 +9,7 @@
 ### Bugs Fixed
 
 - Fixed `RequestHeaders.Add` and `RequestHeaders.SetValue` to reject header values containing carriage return (`\r`), line feed (`\n`), or NUL (`\0`) characters to prevent header injection. These methods now throw `ArgumentException` for such values.
+- Fixed an issue where a per-request tenant of 'dstsv2' was sent to MSAL for dSTS authorities, causing token acquisition to fail. The tenant embedded in the authority host, or the credential's configured tenant, is now used instead.
 
 ### Other Changes
 

@@ -544,7 +544,11 @@ namespace Azure.Core.Tests.Identity
                 TenantId = TenantId,
                 AuthorityHost = new($"https://usnorth-passive-dsts.dsts.core.windows.net/dstsv2/{TenantId}"),
                 AdditionallyAllowedTenants = new List<string> { "*" },
-                RedirectUri = new Uri("http://localhost:8400/")
+                RedirectUri = new Uri("http://localhost:8400/"),
+                // SharedTokenCacheCredential filters cached accounts by the per-request tenant
+                // before reaching MSAL, so without a matching record the "dstsv2" tenant would
+                // fail account selection instead of exercising the normalization.
+                AuthenticationRecord = new AuthenticationRecord(ExpectedUsername, "login.windows.net", $"{ObjectId}.{TenantId}", TenantId, ClientId),
             };
             var credential = GetTokenCredential(config);
             if (!CredentialTestHelpers.IsMsalCredential(credential))
@@ -588,7 +592,11 @@ namespace Azure.Core.Tests.Identity
                 TenantId = TenantId,
                 AuthorityHost = new("https://usnorth-passive-dsts.dsts.core.windows.net/dstsv2"),
                 AdditionallyAllowedTenants = new List<string> { "*" },
-                RedirectUri = new Uri("http://localhost:8400/")
+                RedirectUri = new Uri("http://localhost:8400/"),
+                // SharedTokenCacheCredential filters cached accounts by the per-request tenant
+                // before reaching MSAL, so without a matching record the "dstsv2" tenant would
+                // fail account selection instead of exercising the normalization.
+                AuthenticationRecord = new AuthenticationRecord(ExpectedUsername, "login.windows.net", $"{ObjectId}.{TenantId}", TenantId, ClientId),
             };
             var credential = GetTokenCredential(config);
             if (!CredentialTestHelpers.IsMsalCredential(credential))
