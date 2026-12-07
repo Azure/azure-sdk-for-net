@@ -194,10 +194,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             {
                 if (ComputeFleetVmProfile is null)
                 {
-                    if (value is null)
-                    {
-                        return;
-                    }
                     ComputeFleetVmProfile = new ComputeFleetVmProfile();
                 }
                 ComputeFleetVmProfile.CapacityReservationGroupId = value;

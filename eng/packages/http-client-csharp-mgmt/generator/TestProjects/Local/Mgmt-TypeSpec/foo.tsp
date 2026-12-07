@@ -88,10 +88,8 @@ model VmProfile {
 
 // Test case for multi-layer safe flatten with internal properties
 // This should flatten CapacityReservationGroupId all the way up to ComputeFleetVmProfile
-// `id` is required so the optional capacityReservationGroup wrapper is a safe-flattened required reference leaf;
-// DeepFlattenNullAssignmentTests relies on this for null assignment through the forwarding chain (#63548).
 model TestSubResource {
-  id: armResourceIdentifier;
+  id?: armResourceIdentifier;
 }
 
 model CapacityReservationProfile {

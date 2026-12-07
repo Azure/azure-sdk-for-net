@@ -42,6 +42,7 @@ import "./solutions.tsp";
 import "./acronym-resource.tsp";
 import "./acronymparameters.tsp";
 import "./location-singleton.tsp";
+import "./deep-flatten-null-assignment.tsp";
 using TypeSpec.Versioning;
 using Azure.ClientGenerator.Core;
 using Azure.ResourceManager;

@@ -18,13 +18,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="IssueTestNestedConfig"/>. </summary>
-        /// <param name="innerValue"> Inner value that gets flattened. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="innerValue"/> is null. </exception>
-        public IssueTestNestedConfig(string innerValue)
+        public IssueTestNestedConfig()
         {
-            Argument.AssertNotNull(innerValue, nameof(innerValue));
-
-            InnerValue = innerValue;
         }
 
         /// <summary> Initializes a new instance of <see cref="IssueTestNestedConfig"/>. </summary>

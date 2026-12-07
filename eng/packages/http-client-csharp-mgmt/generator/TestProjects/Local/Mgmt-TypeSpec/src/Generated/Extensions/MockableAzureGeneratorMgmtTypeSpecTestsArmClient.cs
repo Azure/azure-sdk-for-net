@@ -829,6 +829,14 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             return new LocationSingletonResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="DeepFlattenNullTestResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DeepFlattenNullTestResource"/> object. </returns>
+        public virtual DeepFlattenNullTestResource GetDeepFlattenNullTestResource(ResourceIdentifier id)
+        {
+            return new DeepFlattenNullTestResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="BarResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="BarResource"/> object. </returns>

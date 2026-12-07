@@ -2221,5 +2221,27 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 properties,
                 default);
         }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="label"> Required sibling of the optional wrappers; an absent wrapper must never be materialized without it. </param>
+        /// <param name="chainMiddleInnerSelectionType"> Gets or sets the SelectionType. </param>
+        /// <param name="mode"> Required plain leaf; its explicit-flatten setter must keep lazy-create-and-assign semantics (control). </param>
+        /// <param name="note"> Optional sibling that must survive clearing the deep leaf. </param>
+        /// <param name="innerSelectionType"> Gets or sets the SelectionType. </param>
+        /// <param name="nullableLeafValue"> Gets or sets the Value. </param>
+        /// <returns> A new <see cref="Tests.DeepFlattenNullTestData"/> instance for mocking. </returns>
+        public static DeepFlattenNullTestData DeepFlattenNullTestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string label = default, string chainMiddleInnerSelectionType = default, string mode = default, string note = default, string innerSelectionType = default, string nullableLeafValue = default)
+        {
+            return new DeepFlattenNullTestData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                label is null && innerSelectionType is null && mode is null && note is null && innerSelectionType is null && nullableLeafValue is null ? default : new DeepFlattenNullProperties(label, innerSelectionType is null ? default : new DeepFlattenNullChainOuter(innerSelectionType is null ? default : new DeepFlattenNullChainMiddle(innerSelectionType is null ? default : new SafeFlattenInner(innerSelectionType, default), default), default), mode is null && note is null && innerSelectionType is null ? default : new DeepFlattenNullMiddle(mode, note, innerSelectionType is null ? default : new SafeFlattenInner(innerSelectionType, default), default), nullableLeafValue is null ? default : new NullableLeafWrapper(nullableLeafValue, default), default),
+                default);
+        }
     }
 }

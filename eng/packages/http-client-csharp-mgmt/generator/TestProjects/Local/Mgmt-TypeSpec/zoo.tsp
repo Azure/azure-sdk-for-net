@@ -191,9 +191,8 @@ model IssueTestBaseProperties {
  * Nested configuration model - its properties get flattened.
  */
 model IssueTestNestedConfig {
-  // Required reference leaf: DeepFlattenNullAssignmentTests uses it as the explicit-flatten control for null assignment (#63548).
   /** Inner value that gets flattened */
-  innerValue: string;
+  innerValue?: string;
   
   /** Inner flag that gets flattened */
   innerFlag?: boolean;

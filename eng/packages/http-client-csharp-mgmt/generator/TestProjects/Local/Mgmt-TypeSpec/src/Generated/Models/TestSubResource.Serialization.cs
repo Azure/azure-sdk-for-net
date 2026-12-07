@@ -17,11 +17,6 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     /// <summary> The TestSubResource. </summary>
     internal partial class TestSubResource : IJsonModel<TestSubResource>
     {
-        /// <summary> Initializes a new instance of <see cref="TestSubResource"/> for deserialization. </summary>
-        internal TestSubResource()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual TestSubResource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -89,7 +84,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 throw new FormatException($"The model {nameof(TestSubResource)} does not support writing '{format}' format.");
             }
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
-            if (!Patch.Contains("$.id"u8))
+            if (Optional.IsDefined(Id) && !Patch.Contains("$.id"u8))
             {
                 writer.WritePropertyName("id"u8);
                 writer.WriteStringValue(Id);
@@ -133,6 +128,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             {
                 if (prop.NameEquals("id"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     id = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }

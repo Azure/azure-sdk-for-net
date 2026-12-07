@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System;
 using System.ClientModel.Primitives;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
@@ -22,13 +21,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         private JsonPatch _patch;
 
         /// <summary> Initializes a new instance of <see cref="TestSubResource"/>. </summary>
-        /// <param name="id"></param>
-        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
-        public TestSubResource(ResourceIdentifier id)
+        public TestSubResource()
         {
-            Argument.AssertNotNull(id, nameof(id));
-
-            Id = id;
         }
 
         /// <summary> Initializes a new instance of <see cref="TestSubResource"/>. </summary>

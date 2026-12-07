@@ -3,193 +3,166 @@
 
 using System;
 using System.ClientModel.Primitives;
-using System.Linq;
 using System.Text.Json;
-using Azure.Core;
 using Azure.Generator.MgmtTypeSpec.Tests;
-using Azure.Generator.MgmtTypeSpec.Tests.Models;
-using Azure.ResourceManager.Models;
 using NUnit.Framework;
 
 namespace Azure.Generator.Mgmt.Tests
 {
     /// <summary>
-    /// Runtime + serialization regression tests for null assignment through multi-level forwarding chains
-    /// (see #63548 / #63609), using fixtures that already exist in Mgmt-TypeSpec. Wrapper presence is observed
-    /// through the public serialization surface rather than by reflecting over internal properties.
-    /// <para>
-    /// Deep chain (safe flatten over safe flatten): <c>FooData.ComputeFleetVmCapacityReservationGroupId</c> forwards
-    /// <c>Properties</c> -> <c>ComputeFleetVmProfile</c> -> <c>CapacityReservation</c> to the direct null-clearing
-    /// setter of <c>CapacityReservationProfile.CapacityReservationGroupId</c> (required <c>TestSubResource.id</c>).
-    /// <c>FooProperties</c> is the wrapper that holds the cleared chain; its required members
-    /// (<c>Something</c>, <c>Prop1</c>) are the required siblings that must survive a null assignment.
-    /// </para>
-    /// <para>
-    /// Explicit control (nested <c>@flattenProperty</c>): <c>IssueTestResourcePatch.InnerValue</c> forwards
-    /// <c>Properties</c> -> <c>NestedConfig</c>, whose required reference leaf must keep lazy-create-and-assign semantics.
-    /// </para>
+    /// Runtime and serialization regression tests for null assignment through flattened forwarding chains
+    /// (see #63548 / #63609), using the dedicated fixtures in <c>deep-flatten-null-assignment.tsp</c>.
+    /// Wrapper presence is observed through the serialized payload.
     /// </summary>
     internal class DeepFlattenNullAssignmentTests
     {
-        private const string GroupId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Compute/capacityReservationGroups/crg";
-        private const string FooPrefix = "{\"location\":\"westus\",\"properties\":{\"something\":{\"type\":\"None\"},\"prop1\":[\"a\",\"b\"],\"boolValue\":true";
-
         private static readonly ModelReaderWriterOptions J = new ModelReaderWriterOptions("J");
 
-        private static T Read<T>(string json) where T : class, IPersistableModel<T>
-            => ModelReaderWriter.Read<T>(BinaryData.FromString(json), J, AzureGeneratorMgmtTypeSpecTestsContext.Default)!;
+        private static DeepFlattenNullTestData Read(string properties)
+            => ModelReaderWriter.Read<DeepFlattenNullTestData>(
+                BinaryData.FromString("{\"properties\":" + properties + "}"), J, AzureGeneratorMgmtTypeSpecTestsContext.Default)!;
 
-        private static JsonElement Serialize<T>(T model) where T : class, IPersistableModel<T>
-            => JsonDocument.Parse(ModelReaderWriter.Write(model, J, AzureGeneratorMgmtTypeSpecTestsContext.Default)).RootElement.Clone();
-
-        /// <summary>A Foo whose wrapper (<c>FooProperties</c>) has its required members set, plus optional JSON members.</summary>
-        private static FooData Foo(string extraProperties = "") => Read<FooData>(FooPrefix + extraProperties + "}}");
-
-        private static void AssertRequiredSiblingsPreserved(FooData model, ManagedServiceIdentity? something)
+        private static JsonElement Serialize(DeepFlattenNullTestData model)
         {
-            Assert.That(model.Something, Is.SameAs(something));
-            Assert.That(model.Something!.ManagedServiceIdentityType, Is.EqualTo(ManagedServiceIdentityType.None));
-            Assert.That(model.Prop1.ToArray(), Is.EqualTo(new[] { "a", "b" }));
-            Assert.That(model.BoolValue, Is.True);
-
-            var json = Serialize(model).GetProperty("properties");
-            Assert.That(json.GetProperty("something").GetProperty("type").GetString(), Is.EqualTo("None"));
-            Assert.That(json.GetProperty("prop1").EnumerateArray().Select(e => e.GetString()).ToArray(), Is.EqualTo(new[] { "a", "b" }));
-            Assert.That(json.GetProperty("boolValue").GetBoolean(), Is.True);
+            using var document = JsonDocument.Parse(ModelReaderWriter.Write(model, J, AzureGeneratorMgmtTypeSpecTestsContext.Default));
+            return document.RootElement.Clone();
         }
 
-        // ---- Deep safe-flatten chain: FooData -> Properties -> ComputeFleetVmProfile -> CapacityReservation -> group id ----
+        private static string Json(DeepFlattenNullTestData model) => Serialize(model).GetProperty("properties").GetRawText();
+
+        // ---- Safe flatten over safe flatten: properties -> chain -> middle -> inner.selectionType ----
 
         [Test]
-        public void DeepNullAssignmentWithAbsentOuterWrapperCreatesNothing()
+        public void ChainNullAssignmentWithAbsentOuterWrapperCreatesNothing()
         {
-            var model = Read<FooData>("{}");
-            Assert.That(model.Something, Is.Null, "no FooProperties wrapper exists yet");
+            var model = new DeepFlattenNullTestData();
 
-            Assert.DoesNotThrow(() => model.ComputeFleetVmCapacityReservationGroupId = null);
+            Assert.DoesNotThrow(() => model.ChainMiddleInnerSelectionType = null);
 
-            // Materializing FooProperties here would leave its required members unset and make serialization throw.
-            Assert.That(model.Something, Is.Null);
-            Assert.That(model.ComputeFleetVmCapacityReservationGroupId, Is.Null);
-            JsonElement root = default;
-            Assert.DoesNotThrow(() => root = Serialize(model));
-            Assert.That(root.GetProperty("properties").ValueKind, Is.EqualTo(JsonValueKind.Null));
-        }
-
-        [Test]
-        public void DeepNullAssignmentWithAbsentMiddleWrappersDoesNotCreateThem()
-        {
-            // FooProperties exists; ComputeFleetVmProfile is absent.
-            var model = Foo();
-            var something = model.Something;
-
-            model.ComputeFleetVmCapacityReservationGroupId = null;
-
-            Assert.That(model.ComputeFleetVmCapacityReservationGroupId, Is.Null);
-            AssertRequiredSiblingsPreserved(model, something);
-            Assert.That(Serialize(model).GetProperty("properties").TryGetProperty("computeFleetVmProfile", out _), Is.False);
-
-            // FooProperties and ComputeFleetVmProfile exist; CapacityReservation (the deepest forwarding level) is absent.
-            model = Foo(",\"computeFleetVmProfile\":{}");
-            something = model.Something;
-            Assert.That(Serialize(model).GetProperty("properties").TryGetProperty("computeFleetVmProfile", out _), Is.True);
-
-            model.ComputeFleetVmCapacityReservationGroupId = null;
-
-            AssertRequiredSiblingsPreserved(model, something);
-            var profile = Serialize(model).GetProperty("properties").GetProperty("computeFleetVmProfile");
-            Assert.That(profile.TryGetProperty("capacityReservation", out _), Is.False);
-
-            // Every forwarding wrapper exists; only the leaf (capacityReservationGroup) is absent. Clearing keeps them all.
-            model = Foo(",\"computeFleetVmProfile\":{\"capacityReservation\":{}}");
-            something = model.Something;
-
-            Assert.DoesNotThrow(() => model.ComputeFleetVmCapacityReservationGroupId = null);
-
-            AssertRequiredSiblingsPreserved(model, something);
-            var capacityReservation = Serialize(model).GetProperty("properties")
-                .GetProperty("computeFleetVmProfile").GetProperty("capacityReservation");
-            Assert.That(capacityReservation.TryGetProperty("capacityReservationGroup", out _), Is.False);
-        }
-
-        [Test]
-        public void DeepNullAssignmentWithExistingWrappersClearsOnlyDeepLeaf()
-        {
-            var model = Foo(",\"computeFleetVmProfile\":{\"capacityReservation\":{\"capacityReservationGroup\":{\"id\":\"" + GroupId + "\"}}}");
-            var something = model.Something;
-            Assert.That(model.ComputeFleetVmCapacityReservationGroupId?.ToString(), Is.EqualTo(GroupId));
-
-            model.ComputeFleetVmCapacityReservationGroupId = null;
-
-            Assert.That(model.ComputeFleetVmCapacityReservationGroupId, Is.Null);
-            AssertRequiredSiblingsPreserved(model, something);
-            // The existing wrappers stay in place; only the group leaf is cleared.
-            var capacityReservation = Serialize(model).GetProperty("properties")
-                .GetProperty("computeFleetVmProfile").GetProperty("capacityReservation");
-            Assert.That(capacityReservation.TryGetProperty("capacityReservationGroup", out _), Is.False);
-        }
-
-        [Test]
-        public void DeepNonNullAssignmentWithAbsentWrappersCreatesChain()
-        {
-            var model = Foo();
-            var something = model.Something;
-            Assert.That(Serialize(model).GetProperty("properties").TryGetProperty("computeFleetVmProfile", out _), Is.False);
-
-            model.ComputeFleetVmCapacityReservationGroupId = new ResourceIdentifier(GroupId);
-
-            Assert.That(model.ComputeFleetVmCapacityReservationGroupId?.ToString(), Is.EqualTo(GroupId));
-            var id = Serialize(model).GetProperty("properties").GetProperty("computeFleetVmProfile")
-                .GetProperty("capacityReservation").GetProperty("capacityReservationGroup").GetProperty("id").GetString();
-            Assert.That(id, Is.EqualTo(GroupId));
-            AssertRequiredSiblingsPreserved(model, something);
-        }
-
-        // ---- Explicit-flatten control: IssueTestResourcePatch -> Properties -> NestedConfig -> InnerValue (explicit, required leaf) ----
-
-        [Test]
-        public void ExplicitFlattenNullAssignmentWithAbsentWrapperKeepsLazyCreateSemantics()
-        {
-            var model = new IssueTestResourcePatch();
+            Assert.That(model.ChainMiddleInnerSelectionType, Is.Null);
             Assert.That(Serialize(model).TryGetProperty("properties", out _), Is.False);
+        }
 
-            model.InnerValue = null;
+        [TestCase("{\"label\":\"l\"}")]
+        [TestCase("{\"label\":\"l\",\"chain\":{}}")]
+        [TestCase("{\"label\":\"l\",\"chain\":{\"middle\":{}}}")]
+        public void ChainNullAssignmentWithAbsentIntermediateWrapperDoesNotCreateIt(string properties)
+        {
+            var model = Read(properties);
 
-            // Explicit flatten setters are lazy-create-and-assign: both wrappers are created even for null.
-            var nested = Serialize(model).GetProperty("properties").GetProperty("nestedConfig");
-            Assert.That(nested.GetProperty("innerValue").ValueKind, Is.EqualTo(JsonValueKind.Null));
-            Assert.That(model.InnerValue, Is.Null);
+            Assert.DoesNotThrow(() => model.ChainMiddleInnerSelectionType = null);
+
+            Assert.That(model.ChainMiddleInnerSelectionType, Is.Null);
+            Assert.That(Json(model), Is.EqualTo(properties));
         }
 
         [Test]
-        public void ExplicitFlattenNonNullAssignmentWithAbsentWrapperCreatesChainAndSerializes()
+        public void ChainNullAssignmentClearsOnlyInnerWrapper()
         {
-            var model = new IssueTestResourcePatch();
+            var model = Read("{\"label\":\"l\",\"chain\":{\"middle\":{\"inner\":{\"selectionType\":\"s\"}}},\"middle\":{\"mode\":\"m\"}}");
+            Assert.That(model.ChainMiddleInnerSelectionType, Is.EqualTo("s"));
 
-            model.InnerValue = "value";
+            model.ChainMiddleInnerSelectionType = null;
 
-            Assert.That(model.InnerValue, Is.EqualTo("value"));
-            var nested = Serialize(model).GetProperty("properties").GetProperty("nestedConfig");
-            Assert.That(nested.GetProperty("innerValue").GetString(), Is.EqualTo("value"));
+            Assert.That(model.ChainMiddleInnerSelectionType, Is.Null);
+            Assert.That(model.Label, Is.EqualTo("l"));
+            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"chain\":{\"middle\":{}},\"middle\":{\"mode\":\"m\"}}"));
         }
 
         [Test]
-        public void ExplicitFlattenNullAssignmentWithExistingWrappersPreservesWrappersAndSiblings()
+        public void ChainNonNullAssignmentCreatesWrappers()
         {
-            var model = new IssueTestResourcePatch { DisplayName = "name", InnerFlag = true, InnerValue = "value" };
+            var model = Read("{\"label\":\"l\"}");
 
-            model.InnerValue = null;
+            model.ChainMiddleInnerSelectionType = "s";
 
-            Assert.That(model.InnerValue, Is.Null);
-            Assert.That(model.DisplayName, Is.EqualTo("name"));
-            Assert.That(model.InnerFlag, Is.True);
+            Assert.That(model.ChainMiddleInnerSelectionType, Is.EqualTo("s"));
+            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"chain\":{\"middle\":{\"inner\":{\"selectionType\":\"s\"}}}}"));
+        }
 
-            // The wrappers are kept (not cleared) and the siblings still serialize.
-            var properties = Serialize(model).GetProperty("properties");
-            Assert.That(properties.GetProperty("displayName").GetString(), Is.EqualTo("name"));
-            var nested = properties.GetProperty("nestedConfig");
-            Assert.That(nested.GetProperty("innerValue").ValueKind, Is.EqualTo(JsonValueKind.Null));
-            Assert.That(nested.GetProperty("innerFlag").GetBoolean(), Is.True);
+        // ---- Safe leaf behind an explicit flatten wrapper that has siblings: properties -> middle -> inner.selectionType ----
+
+        [Test]
+        public void SafeLeafNullAssignmentWithAbsentOuterWrapperCreatesNothing()
+        {
+            var model = new DeepFlattenNullTestData();
+
+            Assert.DoesNotThrow(() => model.InnerSelectionType = null);
+
+            Assert.That(Serialize(model).TryGetProperty("properties", out _), Is.False);
+        }
+
+        [Test]
+        public void SafeLeafNullAssignmentWithAbsentIntermediateWrapperDoesNotCreateIt()
+        {
+            var model = Read("{\"label\":\"l\"}");
+
+            model.InnerSelectionType = null;
+
+            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\"}"));
+        }
+
+        [Test]
+        public void SafeLeafNullAssignmentPreservesSiblingsAtEveryLevel()
+        {
+            var model = Read("{\"label\":\"l\",\"middle\":{\"mode\":\"m\",\"note\":\"n\",\"inner\":{\"selectionType\":\"s\"}}}");
+            Assert.That(model.InnerSelectionType, Is.EqualTo("s"));
+
+            model.InnerSelectionType = null;
+
+            Assert.That(model.InnerSelectionType, Is.Null);
+            Assert.That(model.Label, Is.EqualTo("l"));
+            Assert.That(model.Mode, Is.EqualTo("m"));
+            Assert.That(model.Note, Is.EqualTo("n"));
+            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"middle\":{\"mode\":\"m\",\"note\":\"n\"}}"));
+        }
+
+        [Test]
+        public void SafeLeafNonNullAssignmentCreatesWrappersAndSerializes()
+        {
+            var model = new DeepFlattenNullTestData();
+
+            model.InnerSelectionType = "s";
+            // The required siblings of the freshly created wrappers must be supplied before serialization.
+            model.Label = "l";
+            model.Mode = "m";
+
+            Assert.That(model.InnerSelectionType, Is.EqualTo("s"));
+            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"middle\":{\"mode\":\"m\",\"inner\":{\"selectionType\":\"s\"}}}"));
+        }
+
+        // ---- Controls: behavior that must not change ----
+
+        [Test]
+        public void ExplicitFlattenNullAssignmentKeepsLazyCreate()
+        {
+            // Explicit flatten setters are lazy-create-and-assign: the wrappers are created even for null.
+            var model = new DeepFlattenNullTestData();
+
+            model.Note = null;
+
+            Assert.That(Serialize(model).GetProperty("properties").TryGetProperty("middle", out _), Is.True);
+
+            model = Read("{\"label\":\"l\"}");
+
+            model.Note = null;
+
+            Assert.That(Serialize(model).GetProperty("properties").TryGetProperty("middle", out _), Is.True);
+        }
+
+        [Test]
+        public void RequiredNullableLeafNullAssignmentStillCreatesWrapper()
+        {
+            var model = Read("{\"label\":\"l\"}");
+
+            model.NullableLeafValue = null;
+
+            // null is a legitimate value of a required nullable leaf, so the wrapper is sent with it.
+            Assert.That(model.NullableLeafValue, Is.Null);
+            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"nullableLeaf\":{\"value\":null}}"));
+
+            model.NullableLeafValue = "v";
+            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"nullableLeaf\":{\"value\":\"v\"}}"));
         }
     }
 }

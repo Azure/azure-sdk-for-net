@@ -53,6 +53,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
     [ModelReaderWriterBuildable(typeof(CycleTestStoreData))]
     [ModelReaderWriterBuildable(typeof(CycleTestStoreProperties))]
     [ModelReaderWriterBuildable(typeof(CycleTestStoreResource))]
+    [ModelReaderWriterBuildable(typeof(DeepFlattenNullTestData))]
+    [ModelReaderWriterBuildable(typeof(DeepFlattenNullTestResource))]
     [ModelReaderWriterBuildable(typeof(DeleteFinalResultTestData))]
     [ModelReaderWriterBuildable(typeof(DeleteFinalResultTestResource))]
     [ModelReaderWriterBuildable(typeof(DerivedPatch))]

@@ -1753,6 +1753,39 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             return GetDeleteFinalResultTests().Get(deleteFinalResultTestName, cancellationToken);
         }
 
+        /// <summary> Gets a collection of DeepFlattenNullTests in the <see cref="FooResource"/>. </summary>
+        /// <returns> An object representing collection of DeepFlattenNullTests and their operations over a DeepFlattenNullTestResource. </returns>
+        public virtual DeepFlattenNullTestCollection GetDeepFlattenNullTests()
+        {
+            return GetCachedClient(client => new DeepFlattenNullTestCollection(client, Id));
+        }
+
+        /// <summary> Get a DeepFlattenNullTest. </summary>
+        /// <param name="deepFlattenNullTestName"> The name of the DeepFlattenNullTest. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deepFlattenNullTestName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deepFlattenNullTestName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<DeepFlattenNullTestResource>> GetDeepFlattenNullTestAsync(string deepFlattenNullTestName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(deepFlattenNullTestName, nameof(deepFlattenNullTestName));
+
+            return await GetDeepFlattenNullTests().GetAsync(deepFlattenNullTestName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Get a DeepFlattenNullTest. </summary>
+        /// <param name="deepFlattenNullTestName"> The name of the DeepFlattenNullTest. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deepFlattenNullTestName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deepFlattenNullTestName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<DeepFlattenNullTestResource> GetDeepFlattenNullTest(string deepFlattenNullTestName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(deepFlattenNullTestName, nameof(deepFlattenNullTestName));
+
+            return GetDeepFlattenNullTests().Get(deepFlattenNullTestName, cancellationToken);
+        }
+
         /// <summary> Gets a collection of Bars in the <see cref="FooResource"/>. </summary>
         /// <returns> An object representing collection of Bars and their operations over a BarResource. </returns>
         public virtual BarCollection GetBars()
