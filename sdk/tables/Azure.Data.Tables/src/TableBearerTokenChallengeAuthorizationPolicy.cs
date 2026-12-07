@@ -71,14 +71,18 @@ namespace Azure.Data.Tables
                 // tenantId should be the guid as seen in this example: https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/oauth2/authorize
                 // For dSTS authorities the first segment is the literal "dstsv2" path prefix, not a tenant,
                 // e.g. https://<host>.dsts.core.windows.net/dstsv2/<tenant-guid> — use the second segment then.
+                // Resolve the tenant into a local first: publishing "dstsv2" to the shared _tenantId
+                // field before parsing would let a concurrent request observe it and request a
+                // token for the invalid tenant.
                 var authorizationUri = new Uri(authUri);
-                _tenantId = authorizationUri.Segments[1].Trim('/');
-                if (_tenantId.Equals("dstsv2", StringComparison.OrdinalIgnoreCase) && authorizationUri.Segments.Length > 2)
+                string tenantId = authorizationUri.Segments[1].Trim('/');
+                if (tenantId.Equals("dstsv2", StringComparison.OrdinalIgnoreCase) && authorizationUri.Segments.Length > 2)
                 {
-                    _tenantId = authorizationUri.Segments[2].Trim('/');
+                    tenantId = authorizationUri.Segments[2].Trim('/');
                 }
+                _tenantId = tenantId;
 
-                TokenRequestContext context = new TokenRequestContext(_scopes, message.Request.ClientRequestId, tenantId: _tenantId);
+                TokenRequestContext context = new TokenRequestContext(_scopes, message.Request.ClientRequestId, tenantId: tenantId);
                 if (async)
                 {
                     await AuthenticateAndAuthorizeRequestAsync(message, context).ConfigureAwait(false);
