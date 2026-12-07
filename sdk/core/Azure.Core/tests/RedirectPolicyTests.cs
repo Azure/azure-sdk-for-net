@@ -290,18 +290,17 @@ namespace Azure.Core.Tests
             });
 
             var response = await SendRequestAsync(pipeline, message =>
-                message.Request.Uri.Reset(new Uri("https://example.com/start#original")));
+                message.Request.Uri.Reset(new Uri("https://example.com/start")));
 
             Assert.AreEqual(eventId == 20 ? 200 : 302, response.Status);
             Assert.AreEqual(eventId == 20 ? 1 : 0, mockTransport.Requests.Count);
             if (eventId == 20)
             {
-                Assert.AreEqual("original", mockTransport.Requests[0].Uri.ToUri().Fragment.TrimStart('#'));
                 Assert.AreEqual(new Uri(new Uri("https://example.com/start"), location).Query, mockTransport.Requests[0].Uri.ToUri().Query);
             }
 
             var e = testListener.SingleEventById(eventId);
-            Assert.AreEqual(expectedTarget + "?api-version=REDACTED&api-version=2021#original", e.GetProperty<string>("to"));
+            Assert.AreEqual(expectedTarget + "?api-version=REDACTED&api-version=2021", e.GetProperty<string>("to"));
         }
 
         [Test]

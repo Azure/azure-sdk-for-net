@@ -176,10 +176,12 @@ namespace Azure.Core.Pipeline
             Uri sanitizedRequestUri = new Uri(sanitizer.SanitizeUrl(request.Uri.ToString()));
             if (!TryParseValue(sanitizer.SanitizeUrl(location), out Uri? sanitizedLocation))
             {
-                return HttpMessageSanitizer.Default.SanitizeUrl(redirectUri.ToString());
+                return sanitizer.SanitizeUrl(redirectUri.ToString());
             }
             Uri sanitizedRedirectUri = sanitizedLocation.IsAbsoluteUri ? sanitizedLocation : new Uri(sanitizedRequestUri, sanitizedLocation);
-            return new UriBuilder(redirectUri) { Query = sanitizedRedirectUri.Query }.Uri.ToString();
+            string sanitizedQuery = sanitizedRedirectUri.Query;
+            // On .NET Framework, the UriBuilder.Query setter always prepends '?', so remove the existing one.
+            return new UriBuilder(redirectUri) { Query = sanitizedQuery.Length > 0 ? sanitizedQuery.Substring(1) : sanitizedQuery }.Uri.ToString();
         }
 
         private static bool RequestRequiresForceGet(int statusCode, RequestMethod requestMethod)
