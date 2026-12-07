@@ -55,7 +55,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyCallTimestampSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyCallTimestampSource?(string value) => value == null ? null : new TelephonyCallTimestampSource(value);
+        public static implicit operator TelephonyCallTimestampSource?(string value) => value == null ? (TelephonyCallTimestampSource?)null : new TelephonyCallTimestampSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.DesktopVirtualization;
@@ -31,7 +32,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="AppAttachPackageResource"/> object. </returns>
         public virtual AppAttachPackageResource GetAppAttachPackageResource(ResourceIdentifier id)
         {
-            AppAttachPackageResource.ValidateResourceId(id);
             return new AppAttachPackageResource(Client, id);
         }
 
@@ -40,7 +40,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="VirtualApplicationGroupResource"/> object. </returns>
         public virtual VirtualApplicationGroupResource GetVirtualApplicationGroupResource(ResourceIdentifier id)
         {
-            VirtualApplicationGroupResource.ValidateResourceId(id);
             return new VirtualApplicationGroupResource(Client, id);
         }
 
@@ -49,7 +48,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="HostPoolResource"/> object. </returns>
         public virtual HostPoolResource GetHostPoolResource(ResourceIdentifier id)
         {
-            HostPoolResource.ValidateResourceId(id);
             return new HostPoolResource(Client, id);
         }
 
@@ -58,7 +56,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="ScalingPlanResource"/> object. </returns>
         public virtual ScalingPlanResource GetScalingPlanResource(ResourceIdentifier id)
         {
-            ScalingPlanResource.ValidateResourceId(id);
             return new ScalingPlanResource(Client, id);
         }
 
@@ -67,7 +64,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="VirtualWorkspaceResource"/> object. </returns>
         public virtual VirtualWorkspaceResource GetVirtualWorkspaceResource(ResourceIdentifier id)
         {
-            VirtualWorkspaceResource.ValidateResourceId(id);
             return new VirtualWorkspaceResource(Client, id);
         }
 
@@ -76,7 +72,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="VirtualApplicationResource"/> object. </returns>
         public virtual VirtualApplicationResource GetVirtualApplicationResource(ResourceIdentifier id)
         {
-            VirtualApplicationResource.ValidateResourceId(id);
             return new VirtualApplicationResource(Client, id);
         }
 
@@ -85,7 +80,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="VirtualDesktopResource"/> object. </returns>
         public virtual VirtualDesktopResource GetVirtualDesktopResource(ResourceIdentifier id)
         {
-            VirtualDesktopResource.ValidateResourceId(id);
             return new VirtualDesktopResource(Client, id);
         }
 
@@ -94,7 +88,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="HostPoolPrivateEndpointConnectionResource"/> object. </returns>
         public virtual HostPoolPrivateEndpointConnectionResource GetHostPoolPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            HostPoolPrivateEndpointConnectionResource.ValidateResourceId(id);
             return new HostPoolPrivateEndpointConnectionResource(Client, id);
         }
 
@@ -103,7 +96,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="WorkspacePrivateEndpointConnectionResource"/> object. </returns>
         public virtual WorkspacePrivateEndpointConnectionResource GetWorkspacePrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            WorkspacePrivateEndpointConnectionResource.ValidateResourceId(id);
             return new WorkspacePrivateEndpointConnectionResource(Client, id);
         }
 
@@ -112,7 +104,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="SessionHostResource"/> object. </returns>
         public virtual SessionHostResource GetSessionHostResource(ResourceIdentifier id)
         {
-            SessionHostResource.ValidateResourceId(id);
             return new SessionHostResource(Client, id);
         }
 
@@ -121,7 +112,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="UserSessionResource"/> object. </returns>
         public virtual UserSessionResource GetUserSessionResource(ResourceIdentifier id)
         {
-            UserSessionResource.ValidateResourceId(id);
             return new UserSessionResource(Client, id);
         }
 
@@ -130,7 +120,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="ScalingPlanPersonalScheduleResource"/> object. </returns>
         public virtual ScalingPlanPersonalScheduleResource GetScalingPlanPersonalScheduleResource(ResourceIdentifier id)
         {
-            ScalingPlanPersonalScheduleResource.ValidateResourceId(id);
             return new ScalingPlanPersonalScheduleResource(Client, id);
         }
 
@@ -139,7 +128,6 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="ScalingPlanPooledScheduleResource"/> object. </returns>
         public virtual ScalingPlanPooledScheduleResource GetScalingPlanPooledScheduleResource(ResourceIdentifier id)
         {
-            ScalingPlanPooledScheduleResource.ValidateResourceId(id);
             return new ScalingPlanPooledScheduleResource(Client, id);
         }
 
@@ -148,34 +136,51 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
         /// <returns> Returns a <see cref="MsixPackageResource"/> object. </returns>
         public virtual MsixPackageResource GetMsixPackageResource(ResourceIdentifier id)
         {
-            MsixPackageResource.ValidateResourceId(id);
             return new MsixPackageResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ActiveSessionHostConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ActiveSessionHostConfigurationResource"/> object. </returns>
         public virtual ActiveSessionHostConfigurationResource GetActiveSessionHostConfigurationResource(ResourceIdentifier id)
         {
-            ActiveSessionHostConfigurationResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ActiveSessionHostConfigurationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ActiveSessionHostConfigurationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SessionHostManagementResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SessionHostManagementResource"/> object. </returns>
         public virtual SessionHostManagementResource GetSessionHostManagementResource(ResourceIdentifier id)
         {
-            SessionHostManagementResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SessionHostManagementResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new SessionHostManagementResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SessionHostConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="SessionHostConfigurationResource"/> object. </returns>
         public virtual SessionHostConfigurationResource GetSessionHostConfigurationResource(ResourceIdentifier id)
         {
-            SessionHostConfigurationResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == SessionHostConfigurationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new SessionHostConfigurationResource(Client, id);
         }
     }

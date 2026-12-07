@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AIProjectDatasetsOperationsGetDatasetVersionsCollectionResult(this, name, options);
+                return new GetDatasetVersionsCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -93,7 +93,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AIProjectDatasetsOperationsGetDatasetVersionsAsyncCollectionResult(this, name, options);
+                return new GetDatasetVersionsAsyncCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -112,7 +112,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new AIProjectDatasetsOperationsGetDatasetVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetDatasetVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List all versions of the given DatasetVersion. </summary>
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new AIProjectDatasetsOperationsGetDatasetVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetDatasetVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectDatasetsOperationsGetDatasetsCollectionResult(this, options);
+                return new GetDatasetsCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -171,7 +171,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectDatasetsOperationsGetDatasetsAsyncCollectionResult(this, options);
+                return new GetDatasetsAsyncCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -185,7 +185,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectDataset> GetDatasets(CancellationToken cancellationToken = default)
         {
-            return new AIProjectDatasetsOperationsGetDatasetsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetDatasetsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List the latest version of each DatasetVersion. </summary>
@@ -193,7 +193,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectDataset> GetDatasetsAsync(CancellationToken cancellationToken = default)
         {
-            return new AIProjectDatasetsOperationsGetDatasetsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetDatasetsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>

@@ -60,7 +60,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentEndOfUtteranceThresholdLevel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentEndOfUtteranceThresholdLevel?(string value) => value == null ? null : new VoiceAgentEndOfUtteranceThresholdLevel(value);
+        public static implicit operator VoiceAgentEndOfUtteranceThresholdLevel?(string value) => value == null ? (VoiceAgentEndOfUtteranceThresholdLevel?)null : new VoiceAgentEndOfUtteranceThresholdLevel(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
