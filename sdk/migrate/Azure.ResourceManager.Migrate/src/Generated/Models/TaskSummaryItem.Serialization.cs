@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Migrate.Models
             writer.WritePropertyName("aggregatedStatus"u8);
             writer.WriteStringValue(AggregatedStatus);
             writer.WritePropertyName("statusCounts"u8);
-            writer.WriteObjectValue<TaskStatusCounts>(StatusCounts, options);
+            writer.WriteObjectValue(StatusCountSummary, options);
             writer.WritePropertyName("tasks"u8);
             writer.WriteStartArray();
             foreach (TaskData item in Tasks)
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.Migrate.Models
             }
             string stage = default;
             string aggregatedStatus = default;
-            TaskStatusCounts statusCounts = default;
+            TaskStatusCounts statusCountSummary = default;
             IList<TaskData> tasks = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 }
                 if (prop.NameEquals("statusCounts"u8))
                 {
-                    statusCounts = TaskStatusCounts.DeserializeTaskStatusCounts(prop.Value, options);
+                    statusCountSummary = TaskStatusCounts.DeserializeTaskStatusCounts(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tasks"u8))
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TaskSummaryItem(stage, aggregatedStatus, statusCounts, tasks ?? new ChangeTrackingList<TaskData>(), additionalBinaryDataProperties);
+            return new TaskSummaryItem(stage, aggregatedStatus, statusCountSummary, tasks ?? new ChangeTrackingList<TaskData>(), additionalBinaryDataProperties);
         }
     }
 }

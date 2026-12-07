@@ -21,27 +21,27 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <summary> Initializes a new instance of <see cref="TaskSummaryItem"/>. </summary>
         /// <param name="stage"> Task Stage. </param>
         /// <param name="aggregatedStatus"> Aggregated status of tasks in this stage. </param>
-        /// <param name="statusCounts"> Counts of tasks in this stage by status. </param>
+        /// <param name="statusCountSummary"> Counts of tasks in this stage by status. </param>
         /// <param name="tasks"> List of tasks in this stage. </param>
-        internal TaskSummaryItem(string stage, string aggregatedStatus, TaskStatusCounts statusCounts, IEnumerable<TaskData> tasks)
+        internal TaskSummaryItem(string stage, string aggregatedStatus, TaskStatusCounts statusCountSummary, IEnumerable<TaskData> tasks)
         {
             Stage = stage;
             AggregatedStatus = aggregatedStatus;
-            StatusCounts = statusCounts;
+            StatusCountSummary = statusCountSummary;
             Tasks = tasks.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="TaskSummaryItem"/>. </summary>
         /// <param name="stage"> Task Stage. </param>
         /// <param name="aggregatedStatus"> Aggregated status of tasks in this stage. </param>
-        /// <param name="statusCounts"> Counts of tasks in this stage by status. </param>
+        /// <param name="statusCountSummary"> Counts of tasks in this stage by status. </param>
         /// <param name="tasks"> List of tasks in this stage. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TaskSummaryItem(string stage, string aggregatedStatus, TaskStatusCounts statusCounts, IList<TaskData> tasks, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TaskSummaryItem(string stage, string aggregatedStatus, TaskStatusCounts statusCountSummary, IList<TaskData> tasks, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Stage = stage;
             AggregatedStatus = aggregatedStatus;
-            StatusCounts = statusCounts;
+            StatusCountSummary = statusCountSummary;
             Tasks = tasks;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Migrate.Models
         public string AggregatedStatus { get; }
 
         /// <summary> Counts of tasks in this stage by status. </summary>
-        internal TaskStatusCounts StatusCounts { get; }
+        internal TaskStatusCounts StatusCountSummary { get; }
 
         /// <summary> List of tasks in this stage. </summary>
         public IList<TaskData> Tasks { get; }
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Migrate.Models
         {
             get
             {
-                return this.StatusCounts is null ? default : StatusCounts.Counts;
+                return StatusCountSummary is null ? default : StatusCountSummary.StatusCounts;
             }
         }
     }

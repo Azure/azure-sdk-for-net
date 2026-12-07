@@ -1,5 +1,5 @@
 directory: specification/migrate/resource-manager/Microsoft.Migrate/Waves
-commit: 6d4f6ca03d2c86abf262cd530beecf81a368fa6a
+commit: 3e4f20592563c67d581237d85b0471fb82ff4872
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

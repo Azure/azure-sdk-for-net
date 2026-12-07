@@ -19,22 +19,22 @@ namespace Azure.ResourceManager.Migrate.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="TaskStatusCounts"/>. </summary>
-        /// <param name="counts"> Status counts dictionary mapping TaskStatus to the count of tasks with that status. </param>
-        internal TaskStatusCounts(IEnumerable<TaskStatusCountMap> counts)
+        /// <param name="statusCounts"> Status counts dictionary mapping TaskStatus to the count of tasks with that status. </param>
+        internal TaskStatusCounts(IEnumerable<TaskStatusCountMap> statusCounts)
         {
-            Counts = counts.ToList();
+            StatusCounts = statusCounts.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="TaskStatusCounts"/>. </summary>
-        /// <param name="counts"> Status counts dictionary mapping TaskStatus to the count of tasks with that status. </param>
+        /// <param name="statusCounts"> Status counts dictionary mapping TaskStatus to the count of tasks with that status. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TaskStatusCounts(IList<TaskStatusCountMap> counts, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TaskStatusCounts(IList<TaskStatusCountMap> statusCounts, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Counts = counts;
+            StatusCounts = statusCounts;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Status counts dictionary mapping TaskStatus to the count of tasks with that status. </summary>
-        public IList<TaskStatusCountMap> Counts { get; } = new ChangeTrackingList<TaskStatusCountMap>();
+        public IList<TaskStatusCountMap> StatusCounts { get; } = new ChangeTrackingList<TaskStatusCountMap>();
     }
 }

@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.Migrate.Models
             }
             writer.WritePropertyName("statusCounts"u8);
             writer.WriteStartArray();
-            foreach (TaskStatusCountMap item in Counts)
+            foreach (TaskStatusCountMap item in StatusCounts)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.Migrate.Models
             {
                 return null;
             }
-            IList<TaskStatusCountMap> counts = default;
+            IList<TaskStatusCountMap> statusCounts = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     {
                         array.Add(TaskStatusCountMap.DeserializeTaskStatusCountMap(item, options));
                     }
-                    counts = array;
+                    statusCounts = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.Migrate.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TaskStatusCounts(counts ?? new ChangeTrackingList<TaskStatusCountMap>(), additionalBinaryDataProperties);
+            return new TaskStatusCounts(statusCounts ?? new ChangeTrackingList<TaskStatusCountMap>(), additionalBinaryDataProperties);
         }
     }
 }
