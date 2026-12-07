@@ -40,6 +40,7 @@ namespace Azure.ResourceManager.ResourceGraph
     [ModelReaderWriterBuildable(typeof(OfferingData))]
     [ModelReaderWriterBuildable(typeof(OfferingProperties))]
     [ModelReaderWriterBuildable(typeof(OfferingResource))]
+    [ModelReaderWriterBuildable(typeof(OnboardingLocationProperties))]
     [ModelReaderWriterBuildable(typeof(OnboardingTypeSpec))]
     [ModelReaderWriterBuildable(typeof(OntologyActivationData))]
     [ModelReaderWriterBuildable(typeof(OntologyActivationResource))]
