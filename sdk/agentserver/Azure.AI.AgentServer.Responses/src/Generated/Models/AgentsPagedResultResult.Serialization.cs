@@ -9,98 +9,50 @@ using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-========
 using Azure.AI.AgentServer.Responses;
 using OpenAI.Responses;
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
 
 namespace Azure.AI.AgentServer.Responses.Models
 {
     /// <summary> The response data for a requested list of items. </summary>
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-    internal partial class AgentsPagedResultTelephonyCallJob : IJsonModel<AgentsPagedResultTelephonyCallJob>
-    {
-        /// <summary> Initializes a new instance of <see cref="AgentsPagedResultTelephonyCallJob"/> for deserialization. </summary>
-        internal AgentsPagedResultTelephonyCallJob()
-========
     internal partial class AgentsPagedResultResult : IJsonModel<AgentsPagedResultResult>
     {
         /// <summary> Initializes a new instance of <see cref="AgentsPagedResultResult"/> for deserialization. </summary>
         internal AgentsPagedResultResult()
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-        protected virtual AgentsPagedResultTelephonyCallJob PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
-        {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultTelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
-========
         protected virtual AgentsPagedResultResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultResult>)this).GetFormatFromOptions(options) : options.Format;
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-                        return DeserializeAgentsPagedResultTelephonyCallJob(document.RootElement, options);
-                    }
-                default:
-                    throw new FormatException($"The model {nameof(AgentsPagedResultTelephonyCallJob)} does not support reading '{options.Format}' format.");
-========
                         return DeserializeAgentsPagedResultResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AgentsPagedResultResult)} does not support reading '{options.Format}' format.");
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultTelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
-========
             string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultResult>)this).GetFormatFromOptions(options) : options.Format;
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIAgentServerResponsesContext.Default);
                 default:
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-                    throw new FormatException($"The model {nameof(AgentsPagedResultTelephonyCallJob)} does not support writing '{options.Format}' format.");
-========
                     throw new FormatException($"The model {nameof(AgentsPagedResultResult)} does not support writing '{options.Format}' format.");
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-        BinaryData IPersistableModel<AgentsPagedResultTelephonyCallJob>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
-
-        /// <param name="data"> The data to parse. </param>
-        /// <param name="options"> The client options for reading and writing models. </param>
-        AgentsPagedResultTelephonyCallJob IPersistableModel<AgentsPagedResultTelephonyCallJob>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
-
-        /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AgentsPagedResultTelephonyCallJob>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="AgentsPagedResultTelephonyCallJob"/> from. </param>
-        public static explicit operator AgentsPagedResultTelephonyCallJob(ClientResult result)
-        {
-            PipelineResponse response = result.GetRawResponse();
-            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAgentsPagedResultTelephonyCallJob(document.RootElement, ModelSerializationExtensions.WireOptions);
-========
         BinaryData IPersistableModel<AgentsPagedResultResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
@@ -116,16 +68,11 @@ namespace Azure.AI.AgentServer.Responses.Models
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeAgentsPagedResultResult(document.RootElement, ModelSerializationExtensions.WireOptions);
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-        void IJsonModel<AgentsPagedResultTelephonyCallJob>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-========
         void IJsonModel<AgentsPagedResultResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -136,27 +83,21 @@ namespace Azure.AI.AgentServer.Responses.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultTelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
-            {
-                throw new FormatException($"The model {nameof(AgentsPagedResultTelephonyCallJob)} does not support writing '{format}' format.");
-========
             string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
                 throw new FormatException($"The model {nameof(AgentsPagedResultResult)} does not support writing '{format}' format.");
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
             }
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
             writer.WritePropertyName("data"u8);
             writer.WriteStartArray();
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-            foreach (TelephonyCallJob item in Data)
-========
             foreach (ResponseObject item in Data)
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
             {
+                if (item == null)
+                {
+                    writer.WriteNullValue();
+                    continue;
+                }
                 writer.WriteObjectValue(item, options);
             }
             writer.WriteEndArray();
@@ -192,21 +133,6 @@ namespace Azure.AI.AgentServer.Responses.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-        AgentsPagedResultTelephonyCallJob IJsonModel<AgentsPagedResultTelephonyCallJob>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
-
-        /// <param name="reader"> The JSON reader. </param>
-        /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AgentsPagedResultTelephonyCallJob JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentsPagedResultTelephonyCallJob>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
-            {
-                throw new FormatException($"The model {nameof(AgentsPagedResultTelephonyCallJob)} does not support reading '{format}' format.");
-            }
-            using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentsPagedResultTelephonyCallJob(document.RootElement, options);
-========
         AgentsPagedResultResult IJsonModel<AgentsPagedResultResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
@@ -220,27 +146,18 @@ namespace Azure.AI.AgentServer.Responses.Models
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeAgentsPagedResultResult(document.RootElement, options);
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-        internal static AgentsPagedResultTelephonyCallJob DeserializeAgentsPagedResultTelephonyCallJob(JsonElement element, ModelReaderWriterOptions options)
-========
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
         internal static AgentsPagedResultResult DeserializeAgentsPagedResultResult(JsonElement element, ModelReaderWriterOptions options)
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-            IList<TelephonyCallJob> data = default;
-========
             IList<ResponseObject> data = default;
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
             string firstId = default;
             string lastId = default;
             bool hasMore = default;
@@ -249,12 +166,6 @@ namespace Azure.AI.AgentServer.Responses.Models
             {
                 if (prop.NameEquals("data"u8))
                 {
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-                    List<TelephonyCallJob> array = new List<TelephonyCallJob>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        array.Add(TelephonyCallJob.DeserializeTelephonyCallJob(item, options));
-========
                     List<ResponseObject> array = new List<ResponseObject>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
@@ -266,7 +177,6 @@ namespace Azure.AI.AgentServer.Responses.Models
                         {
                             array.Add(ModelReaderWriter.Read<ResponseObject>(item.GetUtf8Bytes(), options, AzureAIAgentServerResponsesContext.Default));
                         }
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
                     }
                     data = array;
                     continue;
@@ -291,11 +201,7 @@ namespace Azure.AI.AgentServer.Responses.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-<<<<<<<< HEAD:sdk/ai/Azure.AI.Projects.Agents/src/Generated/Models/AgentsPagedResultTelephonyCallJob.Serialization.cs
-            return new AgentsPagedResultTelephonyCallJob(data ?? new ChangeTrackingList<TelephonyCallJob>(), firstId, lastId, hasMore, additionalBinaryDataProperties);
-========
             return new AgentsPagedResultResult(data ?? new ChangeTrackingList<ResponseObject>(), firstId, lastId, hasMore, additionalBinaryDataProperties);
->>>>>>>> 270c1e0621a1eb4e238e63c938b28677957386a6:sdk/agentserver/Azure.AI.AgentServer.Responses/src/Generated/Models/AgentsPagedResultResult.Serialization.cs
         }
 #pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
     }
