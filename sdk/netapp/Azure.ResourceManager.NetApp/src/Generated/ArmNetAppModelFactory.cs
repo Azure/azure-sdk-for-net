@@ -90,177 +90,6 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppVolumePlacementRule(key, value, default);
         }
 
-        /// <param name="id"> Resource Id. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="zones"> Availability Zone. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="acceptGrowCapacityPoolForShortTermCloneSplit"> While auto splitting the short term clone volume, if the parent pool does not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as accepted. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="smbOplocks"> Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="ldapServerType"> Specifies the type of LDAP server for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="asyncDirectoryDelete"> Async Directory Delete configuration for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="largeVolumeType">
-        /// Specifies the type of the Large Volume. When set to 'LargeVolume', the large volume is created with standard configuration.
-        /// If it is set to 'ExtraLargeVolume7Dot2PiB', the extra large volume is created with higher capacity limit 7.2PiB with cool access enabled,
-        /// delivering higher capacity limit with lower costs.
-        /// </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <param name="inheritedSizeInBytes"> Space shared by short term clone volume with parent volume in bytes. </param>
-        /// <param name="language"> Language supported for volume. </param>
-        /// <param name="breakthroughMode"> Specifies whether the volume operates in Breakthrough Mode. </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="geoNamespaceOriginVolume"> Indicates whether this volume is designated as an origin for cache volumes. </param>
-        /// <returns> A new <see cref="Models.NetAppVolumeGroupVolume"/> instance for mocking. </returns>
-        public static NetAppVolumeGroupVolume NetAppVolumeGroupVolume(ResourceIdentifier id, string name, ResourceType? resourceType, IDictionary<string, string> tags, IEnumerable<string> zones, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, AcceptGrowCapacityPoolForShortTermCloneSplit? acceptGrowCapacityPoolForShortTermCloneSplit, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, SmbOplocks? smbOplocks, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, NetAppLdapServerType? ldapServerType, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, AsyncDirectoryDelete asyncDirectoryDelete, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, LargeVolumeType? largeVolumeType, ResourceIdentifier originatingResourceId, long? inheritedSizeInBytes, NetAppVolumeLanguage? language, BreakthroughMode? breakthroughMode, IEnumerable<NetAppVolumeExportPolicyRule> exportRules = default, OriginVolume? geoNamespaceOriginVolume = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-            zones ??= new ChangeTrackingList<string>();
-
-            return new NetAppVolumeGroupVolume(
-                id,
-                name,
-                resourceType,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    acceptGrowCapacityPoolForShortTermCloneSplit,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    smbOplocks,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    ldapServerType,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    coolAccessTieringPolicy,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    asyncDirectoryDelete,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    largeVolumeType,
-                    originatingResourceId,
-                    inheritedSizeInBytes,
-                    language,
-                    breakthroughMode,
-                    geoNamespaceOriginVolume is null ? default : new VolumeNamespaceProperties(geoNamespaceOriginVolume, default),
-                    default),
-                default);
-        }
-
         /// <summary> Volume Export Policy Rule. </summary>
         /// <param name="ruleIndex"> Order index. </param>
         /// <param name="isUnixReadOnly"> Read only access. </param>
@@ -450,183 +279,6 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="acceptGrowCapacityPoolForShortTermCloneSplit"> While auto splitting the short term clone volume, if the parent pool does not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as accepted. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="smbOplocks"> Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="ldapServerType"> Specifies the type of LDAP server for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="asyncDirectoryDelete"> Async Directory Delete configuration for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="largeVolumeType">
-        /// Specifies the type of the Large Volume. When set to 'LargeVolume', the large volume is created with standard configuration.
-        /// If it is set to 'ExtraLargeVolume7Dot2PiB', the extra large volume is created with higher capacity limit 7.2PiB with cool access enabled,
-        /// delivering higher capacity limit with lower costs.
-        /// </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <param name="inheritedSizeInBytes"> Space shared by short term clone volume with parent volume in bytes. </param>
-        /// <param name="language"> Language supported for volume. </param>
-        /// <param name="breakthroughMode"> Specifies whether the volume operates in Breakthrough Mode. </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="geoNamespaceOriginVolume"> Indicates whether this volume is designated as an origin for cache volumes. </param>
-        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
-        /// <param name="zones"> The availability zones. </param>
-        /// <returns> A new <see cref="NetApp.NetAppVolumeData"/> instance for mocking. </returns>
-        public static NetAppVolumeData NetAppVolumeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, AcceptGrowCapacityPoolForShortTermCloneSplit? acceptGrowCapacityPoolForShortTermCloneSplit, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, SmbOplocks? smbOplocks, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, NetAppLdapServerType? ldapServerType, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, AsyncDirectoryDelete asyncDirectoryDelete, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, LargeVolumeType? largeVolumeType, ResourceIdentifier originatingResourceId, long? inheritedSizeInBytes, NetAppVolumeLanguage? language, BreakthroughMode? breakthroughMode, IEnumerable<NetAppVolumeExportPolicyRule> exportRules, OriginVolume? geoNamespaceOriginVolume, ETag? eTag = default, IEnumerable<string> zones = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-            zones ??= new ChangeTrackingList<string>();
-
-            return new NetAppVolumeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    acceptGrowCapacityPoolForShortTermCloneSplit,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    smbOplocks,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    ldapServerType,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    coolAccessTieringPolicy,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    asyncDirectoryDelete,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    largeVolumeType,
-                    originatingResourceId,
-                    inheritedSizeInBytes,
-                    language,
-                    breakthroughMode,
-                    geoNamespaceOriginVolume is null ? default : new VolumeNamespaceProperties(geoNamespaceOriginVolume, default),
-                    default),
-                eTag,
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                default);
-        }
-
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="serviceLevel"> The service level of the file system. </param>
         /// <param name="usageThreshold">
         /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
@@ -660,7 +312,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="exportRules"> Export policy rule. </param>
         /// <param name="geoNamespaceOriginVolume"> Indicates whether this volume is designated as an origin for cache volumes. </param>
         /// <returns> A new <see cref="Models.NetAppVolumePatch"/> instance for mocking. </returns>
-        public static NetAppVolumePatch NetAppVolumePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NetAppFileServiceLevel? serviceLevel, long? usageThreshold, IEnumerable<string> protocolTypes, float? throughputMibps, NetAppVolumePatchDataProtection dataProtection, bool? isDefaultQuotaEnabled, AsyncDirectoryDelete asyncDirectoryDelete, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, string unixPermissions, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, bool? isSnapshotDirectoryVisible, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable = default, SmbOplocks? smbOplocks = default, IEnumerable<NetAppVolumeExportPolicyRule> exportRules = default, OriginVolume? geoNamespaceOriginVolume = default)
+        public static NetAppVolumePatch NetAppVolumePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NetAppFileServiceLevel? serviceLevel, long? usageThreshold, IEnumerable<string> protocolTypes, float? throughputMibps, NetAppVolumePatchDataProtection dataProtection, bool? isDefaultQuotaEnabled, AsyncDirectoryDelete asyncDirectoryDelete, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, string unixPermissions, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, bool? isSnapshotDirectoryVisible, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, SmbOplocks? smbOplocks, IEnumerable<NetAppVolumeExportPolicyRule> exportRules = default, OriginVolume? geoNamespaceOriginVolume = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1696,12 +1348,12 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="NetApp.ExternalClusterData"/> instance for mocking. </returns>
-        public static ExternalClusterData ExternalClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ExternalClusterProperties properties = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="NetApp.NetAppExternalClusterData"/> instance for mocking. </returns>
+        public static NetAppExternalClusterData NetAppExternalClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetAppExternalClusterProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ExternalClusterData(
+            return new NetAppExternalClusterData(
                 id,
                 name,
                 resourceType,
@@ -1717,55 +1369,55 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="provisioningState"> Azure lifecycle management. </param>
         /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
         /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
-        /// <returns> A new <see cref="Models.ExternalClusterProperties"/> instance for mocking. </returns>
-        public static ExternalClusterProperties ExternalClusterProperties(NetAppProvisioningState? provisioningState = default, IEnumerable<IPAddress> interclusterLifsIPAddresses = default, KeyVaultClusterPeerPassphraseProperties clusterPeerPassphraseKeyVault = default)
+        /// <returns> A new <see cref="Models.NetAppExternalClusterProperties"/> instance for mocking. </returns>
+        public static NetAppExternalClusterProperties NetAppExternalClusterProperties(NetAppProvisioningState? provisioningState = default, IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphraseProperties clusterPeerPassphraseKeyVault = default)
         {
             interclusterLifsIPAddresses ??= new ChangeTrackingList<IPAddress>();
 
-            return new ExternalClusterProperties(provisioningState, (interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
+            return new NetAppExternalClusterProperties(provisioningState, (interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
         }
 
         /// <summary> Key Vault authentication properties. </summary>
         /// <param name="keyVaultUri"> The Azure Key Vault URI where the passphrase for cluster peering handshake is stored. </param>
         /// <param name="secretName"> The name of the secret in Azure Key Vault. Passphrase for cluster peering handshake is stored in this secret. </param>
         /// <param name="userAssignedIdentityResourceId"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </param>
-        /// <returns> A new <see cref="Models.KeyVaultClusterPeerPassphraseProperties"/> instance for mocking. </returns>
-        public static KeyVaultClusterPeerPassphraseProperties KeyVaultClusterPeerPassphraseProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
+        /// <returns> A new <see cref="Models.NetAppKeyVaultClusterPeerPassphraseProperties"/> instance for mocking. </returns>
+        public static NetAppKeyVaultClusterPeerPassphraseProperties NetAppKeyVaultClusterPeerPassphraseProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
         {
-            return new KeyVaultClusterPeerPassphraseProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
+            return new NetAppKeyVaultClusterPeerPassphraseProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
         }
 
         /// <summary> The type used for update operations of the ExternalCluster. </summary>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.ExternalClusterPatch"/> instance for mocking. </returns>
-        public static ExternalClusterPatch ExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, ExternalClusterUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.NetAppExternalClusterPatch"/> instance for mocking. </returns>
+        public static NetAppExternalClusterPatch NetAppExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, NetAppExternalClusterUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ExternalClusterPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new NetAppExternalClusterPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <summary> The updatable properties of the ExternalCluster. </summary>
         /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
         /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
-        /// <returns> A new <see cref="Models.ExternalClusterUpdateProperties"/> instance for mocking. </returns>
-        public static ExternalClusterUpdateProperties ExternalClusterUpdateProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, KeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
+        /// <returns> A new <see cref="Models.NetAppExternalClusterUpdateProperties"/> instance for mocking. </returns>
+        public static NetAppExternalClusterUpdateProperties NetAppExternalClusterUpdateProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
         {
             interclusterLifsIPAddresses ??= new ChangeTrackingList<IPAddress>();
 
-            return new ExternalClusterUpdateProperties((interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
+            return new NetAppExternalClusterUpdateProperties((interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
         }
 
         /// <summary> Key Vault authentication properties for PATCH operations. </summary>
         /// <param name="keyVaultUri"> The Azure Key Vault URI where the passphrase for cluster peering handshake is stored. </param>
         /// <param name="secretName"> The name of the secret in Azure Key Vault. Passphrase for cluster peering handshake is stored in this secret. </param>
         /// <param name="userAssignedIdentityResourceId"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </param>
-        /// <returns> A new <see cref="Models.KeyVaultClusterPeerPassphrasePatchProperties"/> instance for mocking. </returns>
-        public static KeyVaultClusterPeerPassphrasePatchProperties KeyVaultClusterPeerPassphrasePatchProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
+        /// <returns> A new <see cref="Models.NetAppKeyVaultClusterPeerPassphrasePatchProperties"/> instance for mocking. </returns>
+        public static NetAppKeyVaultClusterPeerPassphrasePatchProperties NetAppKeyVaultClusterPeerPassphrasePatchProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
         {
-            return new KeyVaultClusterPeerPassphrasePatchProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
+            return new NetAppKeyVaultClusterPeerPassphrasePatchProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
         }
 
         /// <summary> Cluster Peer resource, represents a peer relationship between an external cluster and an Azure NetApp Files cluster. </summary>
@@ -1774,10 +1426,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="NetApp.ClusterPeerData"/> instance for mocking. </returns>
-        public static ClusterPeerData ClusterPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ClusterPeerProperties properties = default)
+        /// <returns> A new <see cref="NetApp.NetAppClusterPeerData"/> instance for mocking. </returns>
+        public static NetAppClusterPeerData NetAppClusterPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetAppClusterPeerProperties properties = default)
         {
-            return new ClusterPeerData(
+            return new NetAppClusterPeerData(
                 id,
                 name,
                 resourceType,
@@ -1797,14 +1449,14 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="command"> Command to execute to create the peer relationship. </param>
         /// <param name="networkInterfaces"> Network interfaces created that allow communications between the clusters. </param>
         /// <param name="clusterPeerSubnetResourceId"> Cluster Peer Subnet Resource ID. </param>
-        /// <returns> A new <see cref="Models.ClusterPeerProperties"/> instance for mocking. </returns>
-        public static ClusterPeerProperties ClusterPeerProperties(NetAppProvisioningState? provisioningState = default, string anfClusterName = default, string ontapClusterName = default, string ontapVersion = default, ClusterPeerStatus? status = default, IEnumerable<ResourceIdentifier> hybridReplicationResourceIds = default, IEnumerable<ResourceIdentifier> externalCacheConnectionResourceIds = default, string command = default, IEnumerable<ExternalResourceNetworkInterfaces> networkInterfaces = default, ResourceIdentifier clusterPeerSubnetResourceId = default)
+        /// <returns> A new <see cref="Models.NetAppClusterPeerProperties"/> instance for mocking. </returns>
+        public static NetAppClusterPeerProperties NetAppClusterPeerProperties(NetAppProvisioningState? provisioningState = default, string anfClusterName = default, string ontapClusterName = default, string ontapVersion = default, NetAppClusterPeerStatus? status = default, IEnumerable<ResourceIdentifier> hybridReplicationResourceIds = default, IEnumerable<ResourceIdentifier> externalCacheConnectionResourceIds = default, string command = default, IEnumerable<NetAppExternalNetworkInterface> networkInterfaces = default, ResourceIdentifier clusterPeerSubnetResourceId = default)
         {
             hybridReplicationResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
             externalCacheConnectionResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
-            networkInterfaces ??= new ChangeTrackingList<ExternalResourceNetworkInterfaces>();
+            networkInterfaces ??= new ChangeTrackingList<NetAppExternalNetworkInterface>();
 
-            return new ClusterPeerProperties(
+            return new NetAppClusterPeerProperties(
                 provisioningState,
                 anfClusterName,
                 ontapClusterName,
@@ -1813,7 +1465,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 (hybridReplicationResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 (externalCacheConnectionResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 command,
-                (networkInterfaces ?? new ChangeTrackingList<ExternalResourceNetworkInterfaces>()).ToList(),
+                (networkInterfaces ?? new ChangeTrackingList<NetAppExternalNetworkInterface>()).ToList(),
                 clusterPeerSubnetResourceId,
                 default);
         }
@@ -1821,10 +1473,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <summary> External Resource Network Interfaces. </summary>
         /// <param name="networkInterfaceResourceId"> Network Interface Resource ID. </param>
         /// <param name="peerIPAddress"> Peer IP address used for peering. </param>
-        /// <returns> A new <see cref="Models.ExternalResourceNetworkInterfaces"/> instance for mocking. </returns>
-        public static ExternalResourceNetworkInterfaces ExternalResourceNetworkInterfaces(ResourceIdentifier networkInterfaceResourceId = default, IPAddress peerIPAddress = default)
+        /// <returns> A new <see cref="Models.NetAppExternalNetworkInterface"/> instance for mocking. </returns>
+        public static NetAppExternalNetworkInterface NetAppExternalNetworkInterface(ResourceIdentifier networkInterfaceResourceId = default, IPAddress peerIPAddress = default)
         {
-            return new ExternalResourceNetworkInterfaces(networkInterfaceResourceId, peerIPAddress, default);
+            return new NetAppExternalNetworkInterface(networkInterfaceResourceId, peerIPAddress, default);
         }
 
         /// <summary> External SVM (Storage Virtual Machine, Vserver) resource, representing an SVM on an external NetApp ONTAP system. </summary>
@@ -1925,10 +1577,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="NetApp.ExternalCacheData"/> instance for mocking. </returns>
-        public static ExternalCacheData ExternalCacheData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExternalCacheProperties properties = default)
+        /// <returns> A new <see cref="NetApp.NetAppExternalCacheData"/> instance for mocking. </returns>
+        public static NetAppExternalCacheData NetAppExternalCacheData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetAppExternalCacheProperties properties = default)
         {
-            return new ExternalCacheData(
+            return new NetAppExternalCacheData(
                 id,
                 name,
                 resourceType,
@@ -1947,10 +1599,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="state"> State of the remote cache volume. </param>
         /// <param name="createCommand"> The ONTAP CLI command to create this cache. </param>
         /// <param name="connectionStatus"> Connection status of the external cache. </param>
-        /// <returns> A new <see cref="Models.ExternalCacheProperties"/> instance for mocking. </returns>
-        public static ExternalCacheProperties ExternalCacheProperties(NetAppProvisioningState? provisioningState = default, string externalCacheName = default, ResourceIdentifier originVolumeResourceId = default, string originVolumeName = default, string originSvmName = default, long? sizeInBytes = default, ExternalCacheState? state = default, string createCommand = default, ExternalCacheConnectionStatus? connectionStatus = default)
+        /// <returns> A new <see cref="Models.NetAppExternalCacheProperties"/> instance for mocking. </returns>
+        public static NetAppExternalCacheProperties NetAppExternalCacheProperties(NetAppProvisioningState? provisioningState = default, string externalCacheName = default, ResourceIdentifier originVolumeResourceId = default, string originVolumeName = default, string originSvmName = default, long? sizeInBytes = default, NetAppExternalCacheState? state = default, string createCommand = default, NetAppExternalCacheConnectionStatus? connectionStatus = default)
         {
-            return new ExternalCacheProperties(
+            return new NetAppExternalCacheProperties(
                 provisioningState,
                 externalCacheName,
                 originVolumeResourceId,
@@ -1971,12 +1623,12 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="NetApp.ExternalCacheConnectionData"/> instance for mocking. </returns>
-        public static ExternalCacheConnectionData ExternalCacheConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ExternalCacheConnectionProperties properties = default)
+        /// <returns> A new <see cref="NetApp.NetAppExternalCacheConnectionData"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionData NetAppExternalCacheConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetAppExternalCacheConnectionProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ExternalCacheConnectionData(
+            return new NetAppExternalCacheConnectionData(
                 id,
                 name,
                 resourceType,
@@ -1996,10 +1648,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="clusterPeerResourceId"> Resource ID of the cluster peer. </param>
         /// <param name="svmPeerResourceId"> Resource ID of the SVM peer. </param>
         /// <param name="setupInformation"> Setup information for the external cache connection. </param>
-        /// <returns> A new <see cref="Models.ExternalCacheConnectionProperties"/> instance for mocking. </returns>
-        public static ExternalCacheConnectionProperties ExternalCacheConnectionProperties(NetAppProvisioningState? provisioningState = default, ResourceIdentifier originVolumeResourceId = default, string externalCacheName = default, ResourceIdentifier externalSvmResourceId = default, ResourceIdentifier clusterPeerSubnetResourceId = default, ResourceIdentifier clusterPeerResourceId = default, ResourceIdentifier svmPeerResourceId = default, SetupInformation setupInformation = default)
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionProperties"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionProperties NetAppExternalCacheConnectionProperties(NetAppProvisioningState? provisioningState = default, ResourceIdentifier originVolumeResourceId = default, string externalCacheName = default, ResourceIdentifier externalSvmResourceId = default, ResourceIdentifier clusterPeerSubnetResourceId = default, ResourceIdentifier clusterPeerResourceId = default, ResourceIdentifier svmPeerResourceId = default, NetAppExternalCacheConnectionSetupInfo setupInformation = default)
         {
-            return new ExternalCacheConnectionProperties(
+            return new NetAppExternalCacheConnectionProperties(
                 provisioningState,
                 originVolumeResourceId,
                 externalCacheName,
@@ -2015,20 +1667,20 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="setupStatus"> Setup status indicating the current step in the setup process. </param>
         /// <param name="statusInformation"> Additional status information. </param>
         /// <param name="command"> Command to execute. </param>
-        /// <returns> A new <see cref="Models.SetupInformation"/> instance for mocking. </returns>
-        public static SetupInformation SetupInformation(ExternalConnectionSetupState? setupStatus = default, string statusInformation = default, string command = default)
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionSetupInfo"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionSetupInfo NetAppExternalCacheConnectionSetupInfo(NetAppExternalCacheConnectionSetupState? setupStatus = default, string statusInformation = default, string command = default)
         {
-            return new SetupInformation(setupStatus, statusInformation, command, default);
+            return new NetAppExternalCacheConnectionSetupInfo(setupStatus, statusInformation, command, default);
         }
 
         /// <summary> The type used for updating tags in ExternalCacheConnection resources. </summary>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.ExternalCacheConnectionPatch"/> instance for mocking. </returns>
-        public static ExternalCacheConnectionPatch ExternalCacheConnectionPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionPatch"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionPatch NetAppExternalCacheConnectionPatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ExternalCacheConnectionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new NetAppExternalCacheConnectionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -2190,7 +1842,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="bindDN"> The distinguished name (DN) to bind as when performing LDAP operations. </param>
         /// <param name="bindPasswordAkvConfig"> The Azure Key Vault configuration where the Bind DN (Distinguished Name) user password is stored. </param>
         /// <returns> A new <see cref="Models.LdapConfiguration"/> instance for mocking. </returns>
-        public static LdapConfiguration LdapConfiguration(string domain, IEnumerable<IPAddress> ldapServers, SecureLdapType? secureLdapType, string serverCACertificate, string certificateCNHost, IEnumerable<IPAddress> dnsServers, int? ldapPort = default, string userDN = default, string groupDN = default, string netGroupDN = default, BindAuthenticationLevel? bindAuthenticationLevel = default, string bindDN = default, BindPasswordKeyVaultConfig bindPasswordAkvConfig = default)
+        public static LdapConfiguration LdapConfiguration(string domain = default, IEnumerable<IPAddress> ldapServers = default, SecureLdapType? secureLdapType = default, string serverCACertificate = default, string certificateCNHost = default, IEnumerable<IPAddress> dnsServers = default, int? ldapPort = default, string userDN = default, string groupDN = default, string netGroupDN = default, BindAuthenticationLevel? bindAuthenticationLevel = default, string bindDN = default, BindPasswordKeyVaultConfig bindPasswordAkvConfig = default)
         {
             ldapServers ??= new ChangeTrackingList<IPAddress>();
             dnsServers ??= new ChangeTrackingList<IPAddress>();
@@ -2220,41 +1872,6 @@ namespace Azure.ResourceManager.NetApp.Models
         public static BindPasswordKeyVaultConfig BindPasswordKeyVaultConfig(Uri azureKeyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentity = default)
         {
             return new BindPasswordKeyVaultConfig(azureKeyVaultUri, secretName, userAssignedIdentity, default);
-        }
-
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="activeDirectories"> Active Directories. </param>
-        /// <param name="encryption"> Encryption settings. </param>
-        /// <param name="nfsV4IdDomain"> Domain for NFSv4 user ID mapping. This property will be set for all NetApp accounts in the subscription and region and only affect non ldap NFSv4 volumes. </param>
-        /// <param name="entraIdConfig"> Entra ID configuration for the account. </param>
-        /// <param name="ldapConfiguration"> LDAP Configuration for the account. </param>
-        /// <returns> A new <see cref="Models.NetAppAccountPatch"/> instance for mocking. </returns>
-        public static NetAppAccountPatch NetAppAccountPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, IEnumerable<NetAppAccountActiveDirectory> activeDirectories, NetAppAccountEncryption encryption, string nfsV4IdDomain, EntraIdConfigPatch entraIdConfig, LdapConfigurationPatch ldapConfiguration)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new NetAppAccountPatch(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                identity,
-                activeDirectories is null && encryption is null && nfsV4IdDomain is null && entraIdConfig is null && ldapConfiguration is null ? default : new AccountPropertiesPatch(
-                    (activeDirectories ?? new ChangeTrackingList<NetAppAccountActiveDirectory>()).ToList(),
-                    encryption,
-                    nfsV4IdDomain,
-                    entraIdConfig,
-                    ldapConfiguration,
-                    default),
-                default);
         }
 
         /// <summary> LDAP configuration for PATCH operations (no default values). </summary>
@@ -2436,71 +2053,6 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppVolumeBackupBackupRestoreFilesContent((fileList ?? new ChangeTrackingList<string>()).ToList(), restoreFilePath, destinationVolumeId, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="path"> Path to the subvolume. </param>
-        /// <param name="size"> Truncate subvolume to the provided size in bytes. </param>
-        /// <param name="parentPath"> parent path to the subvolume. </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <returns> A new <see cref="NetApp.NetAppSubvolumeInfoData"/> instance for mocking. </returns>
-        public static NetAppSubvolumeInfoData NetAppSubvolumeInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string path = default, long? size = default, string parentPath = default, string provisioningState = default)
-        {
-            return new NetAppSubvolumeInfoData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                path is null && size is null && parentPath is null && provisioningState is null ? default : new SubvolumeProperties(path, size, parentPath, provisioningState, default),
-                default);
-        }
-
-        /// <param name="size"> Truncate subvolume to the provided size in bytes. </param>
-        /// <param name="path"> path to the subvolume. </param>
-        /// <returns> A new <see cref="Models.NetAppSubvolumeInfoPatch"/> instance for mocking. </returns>
-        public static NetAppSubvolumeInfoPatch NetAppSubvolumeInfoPatch(long? size = default, string path = default)
-        {
-            return new NetAppSubvolumeInfoPatch(size is null && path is null ? default : new SubvolumePatchParams(size, path, default), default);
-        }
-
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="path"> Path to the subvolume. </param>
-        /// <param name="parentPath"> Path to the parent subvolume. </param>
-        /// <param name="size"> Size of subvolume. </param>
-        /// <param name="bytesUsed"> Bytes used. </param>
-        /// <param name="permissions"> Permissions of the subvolume. </param>
-        /// <param name="createdOn"> Creation time and date. </param>
-        /// <param name="accessedOn"> Most recent access time and date. </param>
-        /// <param name="modifiedOn"> Most recent modification time and date. </param>
-        /// <param name="changedOn"> Most recent change time and date. </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <returns> A new <see cref="Models.NetAppSubvolumeMetadata"/> instance for mocking. </returns>
-        public static NetAppSubvolumeMetadata NetAppSubvolumeMetadata(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string path = default, string parentPath = default, long? size = default, long? bytesUsed = default, string permissions = default, DateTimeOffset? createdOn = default, DateTimeOffset? accessedOn = default, DateTimeOffset? modifiedOn = default, DateTimeOffset? changedOn = default, string provisioningState = default)
-        {
-            return new NetAppSubvolumeMetadata(
-                id,
-                name,
-                resourceType,
-                systemData,
-                path is null && parentPath is null && size is null && bytesUsed is null && permissions is null && createdOn is null && accessedOn is null && modifiedOn is null && changedOn is null && provisioningState is null ? default : new SubvolumeModelProperties(
-                    path,
-                    parentPath,
-                    size,
-                    bytesUsed,
-                    permissions,
-                    createdOn,
-                    accessedOn,
-                    modifiedOn,
-                    changedOn,
-                    provisioningState,
-                    default),
-                default);
-        }
-
         /// <summary> Resource name availability request content. </summary>
         /// <param name="name"> Resource name to verify. </param>
         /// <param name="resourceType"> Resource type used for verification. </param>
@@ -2614,332 +2166,6 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppUsageName(value, localizedValue, default);
         }
 
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Resource Id. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="zones"> Availability Zone. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="acceptGrowCapacityPoolForShortTermCloneSplit"> While auto splitting the short term clone volume, if the parent pool does not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as accepted. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <param name="inheritedSizeInBytes"> Space shared by short term clone volume with parent volume in bytes. </param>
-        /// <param name="breakthroughMode"> Specifies whether the volume operates in Breakthrough Mode. </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <returns> A new <see cref="Models.NetAppVolumeGroupVolume"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeGroupVolume NetAppVolumeGroupVolume(ResourceIdentifier id, string name, ResourceType? resourceType, IDictionary<string, string> tags, IEnumerable<string> zones, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, AcceptGrowCapacityPoolForShortTermCloneSplit? acceptGrowCapacityPoolForShortTermCloneSplit, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId, long? inheritedSizeInBytes, BreakthroughMode? breakthroughMode, IEnumerable<NetAppVolumeExportPolicyRule> exportRules)
-        {
-            return new NetAppVolumeGroupVolume(
-                id,
-                name,
-                resourceType,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    acceptGrowCapacityPoolForShortTermCloneSplit,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    coolAccessTieringPolicy,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    inheritedSizeInBytes,
-                    default,
-                    breakthroughMode,
-                    default,
-                    default),
-                default);
-        }
-
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="acceptGrowCapacityPoolForShortTermCloneSplit"> While auto splitting the short term clone volume, if the parent pool does not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as accepted. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <param name="inheritedSizeInBytes"> Space shared by short term clone volume with parent volume in bytes. </param>
-        /// <param name="breakthroughMode"> Specifies whether the volume operates in Breakthrough Mode. </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
-        /// <param name="zones"> The availability zones. </param>
-        /// <returns> A new <see cref="NetApp.NetAppVolumeData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeData NetAppVolumeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, AcceptGrowCapacityPoolForShortTermCloneSplit? acceptGrowCapacityPoolForShortTermCloneSplit, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId, long? inheritedSizeInBytes, BreakthroughMode? breakthroughMode, IEnumerable<NetAppVolumeExportPolicyRule> exportRules, ETag? eTag, IEnumerable<string> zones)
-        {
-            return new NetAppVolumeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    acceptGrowCapacityPoolForShortTermCloneSplit,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    coolAccessTieringPolicy,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    inheritedSizeInBytes,
-                    default,
-                    breakthroughMode,
-                    default,
-                    default),
-                eTag,
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                default);
-        }
-
         /// <summary> Volume patch resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -2975,10 +2201,11 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots. </param>
         /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
         /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
+        /// <param name="smbOplocks"> Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
         /// <param name="exportRules"> Export policy rule. </param>
         /// <returns> A new <see cref="Models.NetAppVolumePatch"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumePatch NetAppVolumePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NetAppFileServiceLevel? serviceLevel, long? usageThreshold, IEnumerable<string> protocolTypes, float? throughputMibps, NetAppVolumePatchDataProtection dataProtection, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, string unixPermissions, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, bool? isSnapshotDirectoryVisible, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, IEnumerable<NetAppVolumeExportPolicyRule> exportRules)
+        public static NetAppVolumePatch NetAppVolumePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NetAppFileServiceLevel? serviceLevel, long? usageThreshold, IEnumerable<string> protocolTypes, float? throughputMibps, NetAppVolumePatchDataProtection dataProtection, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, string unixPermissions, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, bool? isSnapshotDirectoryVisible, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, SmbOplocks? smbOplocks, IEnumerable<NetAppVolumeExportPolicyRule> exportRules)
         {
             return new NetAppVolumePatch(
                 id,
@@ -2987,7 +2214,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                serviceLevel is null && usageThreshold is null && exportRules is null && protocolTypes is null && throughputMibps is null && dataProtection is null && isDefaultQuotaEnabled is null && defaultUserQuotaInKiBs is null && defaultGroupQuotaInKiBs is null && unixPermissions is null && isCoolAccessEnabled is null && coolnessPeriod is null && coolAccessRetrievalPolicy is null && coolAccessTieringPolicy is null && isSnapshotDirectoryVisible is null && smbAccessBasedEnumeration is null && smbNonBrowsable is null ? default : new VolumePatchProperties(
+                serviceLevel is null && usageThreshold is null && exportRules is null && protocolTypes is null && throughputMibps is null && dataProtection is null && isDefaultQuotaEnabled is null && defaultUserQuotaInKiBs is null && defaultGroupQuotaInKiBs is null && unixPermissions is null && isCoolAccessEnabled is null && coolnessPeriod is null && coolAccessRetrievalPolicy is null && coolAccessTieringPolicy is null && isSnapshotDirectoryVisible is null && smbAccessBasedEnumeration is null && smbNonBrowsable is null && smbOplocks is null ? default : new VolumePatchProperties(
                     serviceLevel,
                     usageThreshold,
                     exportRules is null ? default : new VolumePatchPropertiesExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
@@ -3006,7 +2233,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     isSnapshotDirectoryVisible,
                     smbAccessBasedEnumeration,
                     smbNonBrowsable,
-                    default,
+                    smbOplocks,
                     default,
                     default),
                 default);
@@ -3266,330 +2493,6 @@ namespace Azure.ResourceManager.NetApp.Models
                     default,
                     default,
                     default),
-                default);
-        }
-
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Resource Id. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="zones"> Availability Zone. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="acceptGrowCapacityPoolForShortTermCloneSplit"> While auto splitting the short term clone volume, if the parent pool does not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as accepted. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <param name="inheritedSizeInBytes"> Space shared by short term clone volume with parent volume in bytes. </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <returns> A new <see cref="Models.NetAppVolumeGroupVolume"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeGroupVolume NetAppVolumeGroupVolume(ResourceIdentifier id, string name, ResourceType? resourceType, IDictionary<string, string> tags, IEnumerable<string> zones, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, AcceptGrowCapacityPoolForShortTermCloneSplit? acceptGrowCapacityPoolForShortTermCloneSplit, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId, long? inheritedSizeInBytes, IEnumerable<NetAppVolumeExportPolicyRule> exportRules)
-        {
-            return new NetAppVolumeGroupVolume(
-                id,
-                name,
-                resourceType,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    acceptGrowCapacityPoolForShortTermCloneSplit,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    coolAccessTieringPolicy,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    inheritedSizeInBytes,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
-        }
-
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="acceptGrowCapacityPoolForShortTermCloneSplit"> While auto splitting the short term clone volume, if the parent pool does not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as accepted. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <param name="inheritedSizeInBytes"> Space shared by short term clone volume with parent volume in bytes. </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="eTag"> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </param>
-        /// <param name="zones"> The availability zones. </param>
-        /// <returns> A new <see cref="NetApp.NetAppVolumeData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeData NetAppVolumeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, AcceptGrowCapacityPoolForShortTermCloneSplit? acceptGrowCapacityPoolForShortTermCloneSplit, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId, long? inheritedSizeInBytes, IEnumerable<NetAppVolumeExportPolicyRule> exportRules, ETag? eTag, IEnumerable<string> zones)
-        {
-            return new NetAppVolumeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    acceptGrowCapacityPoolForShortTermCloneSplit,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    coolAccessTieringPolicy,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    inheritedSizeInBytes,
-                    default,
-                    default,
-                    default,
-                    default),
-                eTag,
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 
@@ -3934,165 +2837,6 @@ namespace Azure.ResourceManager.NetApp.Models
                 default);
         }
 
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Resource Id. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="zones"> Availability Zone. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="acceptGrowCapacityPoolForShortTermCloneSplit"> While auto splitting the short term clone volume, if the parent pool does not have enough space to accommodate the volume after split, it will be automatically resized, which will lead to increased billing. To accept capacity pool size auto grow and create a short term clone volume, set the property as accepted. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <param name="inheritedSizeInBytes"> Space shared by short term clone volume with parent volume in bytes. </param>
-        /// <returns> A new <see cref="Models.NetAppVolumeGroupVolume"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeGroupVolume NetAppVolumeGroupVolume(ResourceIdentifier id, string name, ResourceType? resourceType, IDictionary<string, string> tags, IEnumerable<string> zones, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<NetAppVolumeExportPolicyRule> exportRules, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, AcceptGrowCapacityPoolForShortTermCloneSplit? acceptGrowCapacityPoolForShortTermCloneSplit, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId, long? inheritedSizeInBytes)
-        {
-            return new NetAppVolumeGroupVolume(
-                id,
-                name,
-                resourceType,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    acceptGrowCapacityPoolForShortTermCloneSplit,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    coolAccessTieringPolicy,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    inheritedSizeInBytes,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
-        }
-
         /// <summary> Replication properties. </summary>
         /// <param name="replicationId"> Id. </param>
         /// <param name="endpointType"> Indicates whether the local volume is the source or destination for the Volume Replication. </param>
@@ -4164,163 +2908,6 @@ namespace Azure.ResourceManager.NetApp.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 size is null && qosType is null && isCoolAccessEnabled is null ? default : new PoolPatchProperties(size, qosType, isCoolAccessEnabled, default, default),
-                default);
-        }
-
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Resource Id. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="zones"> Availability Zone. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <returns> A new <see cref="Models.NetAppVolumeGroupVolume"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeGroupVolume NetAppVolumeGroupVolume(ResourceIdentifier id, string name, ResourceType? resourceType, IDictionary<string, string> tags, IEnumerable<string> zones, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<NetAppVolumeExportPolicyRule> exportRules, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId)
-        {
-            return new NetAppVolumeGroupVolume(
-                id,
-                name,
-                resourceType,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    default,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    coolAccessTieringPolicy,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
                 default);
         }
 
@@ -4396,465 +2983,6 @@ namespace Azure.ResourceManager.NetApp.Models
                 default,
                 default,
                 default,
-                default);
-        }
-
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Resource Id. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <returns> A new <see cref="Models.NetAppVolumeGroupVolume"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeGroupVolume NetAppVolumeGroupVolume(ResourceIdentifier id, string name, ResourceType? resourceType, IDictionary<string, string> tags, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<NetAppVolumeExportPolicyRule> exportRules, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId)
-        {
-            return new NetAppVolumeGroupVolume(
-                id,
-                name,
-                resourceType,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default,
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    default,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    default,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    default,
-                    default,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
-        }
-
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Resource Id. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="zones"> Availability Zone. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <returns> A new <see cref="Models.NetAppVolumeGroupVolume"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeGroupVolume NetAppVolumeGroupVolume(ResourceIdentifier id, string name, ResourceType? resourceType, IDictionary<string, string> tags, IEnumerable<string> zones, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<NetAppVolumeExportPolicyRule> exportRules, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId)
-        {
-            return new NetAppVolumeGroupVolume(
-                id,
-                name,
-                resourceType,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    default,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    default,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    default,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
-        }
-
-        /// <summary> Volume resource. </summary>
-        /// <param name="id"> Resource Id. </param>
-        /// <param name="name"> Resource name. </param>
-        /// <param name="resourceType"> Resource type. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="zones"> Availability Zone. </param>
-        /// <param name="fileSystemId"> Unique FileSystem Identifier. </param>
-        /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
-        /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold">
-        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
-        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
-        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
-        /// </param>
-        /// <param name="exportRules"> Export policy rule. </param>
-        /// <param name="protocolTypes">
-        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
-        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
-        /// </param>
-        /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <param name="snapshotId"> Resource identifier used to identify the Snapshot. </param>
-        /// <param name="deleteBaseSnapshot"> If enabled (true) the snapshot the volume was created from will be automatically deleted after the volume create operation has finished.  Defaults to false. </param>
-        /// <param name="backupId"> Resource identifier used to identify the Backup. </param>
-        /// <param name="baremetalTenantId"> Unique Baremetal Tenant Identifier. </param>
-        /// <param name="subnetId"> The Azure Resource URI for a delegated subnet. Must have the delegation Microsoft.NetApp/volumes. </param>
-        /// <param name="networkFeatures"> The original value of the network features type available to the volume at the time it was created. </param>
-        /// <param name="effectiveNetworkFeatures"> The effective value of the network features type available to the volume, or current effective state of update. </param>
-        /// <param name="networkSiblingSetId"> Network Sibling Set ID for the the group of volumes sharing networking resources. </param>
-        /// <param name="storageToNetworkProximity"> Provides storage to network proximity information for the volume. </param>
-        /// <param name="mountTargets"> List of mount targets. </param>
-        /// <param name="volumeType"> What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating clone volume, set type to ShortTermClone. </param>
-        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
-        /// <param name="isRestoring"> Restoring. </param>
-        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots (defaults to true). </param>
-        /// <param name="isKerberosEnabled"> Describe if a volume is KerberosEnabled. To be use with swagger version 2020-05-01 or later. </param>
-        /// <param name="securityStyle"> The security style of volume, default unix, defaults to ntfs for dual protocol or CIFS protocol. </param>
-        /// <param name="isSmbEncryptionEnabled"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol volume. To be used with swagger version 2020-08-01 or later. </param>
-        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
-        /// <param name="isSmbContinuouslyAvailable"> Enables continuously available share property for smb volume. Only applicable for SMB volume. </param>
-        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
-        /// <param name="actualThroughputMibps"> Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel. </param>
-        /// <param name="encryptionKeySource"> Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'. Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'. </param>
-        /// <param name="keyVaultPrivateEndpointResourceId"> The resource ID of private endpoint for KeyVault. It must reside in the same VNET as the volume. Only applicable if encryptionKeySource = 'Microsoft.KeyVault'. </param>
-        /// <param name="isLdapEnabled"> Specifies whether LDAP is enabled or not for a given NFS volume. </param>
-        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
-        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
-        /// <param name="coolAccessRetrievalPolicy">
-        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
-        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
-        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
-        /// Never - No client-driven data is pulled from cool tier to standard storage.
-        /// </param>
-        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
-        /// <param name="cloneProgress"> When a volume is being restored from another volume's snapshot, will show the percentage completion of this cloning process. When this value is empty/null there is no cloning process currently happening on this volume. This value will update every 5 minutes during cloning. </param>
-        /// <param name="fileAccessLogs"> Flag indicating whether file access logs are enabled for the volume, based on active diagnostic settings present on the volume. </param>
-        /// <param name="avsDataStore"> Specifies whether the volume is enabled for Azure VMware Solution (AVS) datastore purpose. </param>
-        /// <param name="dataStoreResourceId"> Data store resource unique identifier. </param>
-        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
-        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
-        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
-        /// <param name="maximumNumberOfFiles"> Maximum number of files allowed. Needs a service request in order to be changed. Only allowed to be changed if volume quota is more than 4TiB. </param>
-        /// <param name="volumeGroupName"> Volume Group Name. </param>
-        /// <param name="capacityPoolResourceId"> Pool Resource Id used in case of creating a volume through volume group. </param>
-        /// <param name="proximityPlacementGroupId"> Proximity placement group associated with the volume. </param>
-        /// <param name="t2Network"> T2 network information. </param>
-        /// <param name="volumeSpecName"> Volume spec name is the application specific designation or identifier for the particular volume in a volume group for e.g. data, log. </param>
-        /// <param name="isEncrypted"> Specifies if the volume is encrypted or not. Only available on volumes created or updated after 2022-01-01. </param>
-        /// <param name="placementRules"> Application specific placement rules for the particular volume. </param>
-        /// <param name="enableSubvolumes">
-        /// Flag indicating whether subvolume operations are enabled on the volume
-        /// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-        /// </param>
-        /// <param name="provisionedAvailabilityZone"> The availability zone where the volume is provisioned. This refers to the logical availability zone where the volume resides. </param>
-        /// <param name="isLargeVolume"> Specifies whether volume is a Large Volume or Regular Volume. </param>
-        /// <param name="originatingResourceId"> Id of the snapshot or backup that the volume is restored from. </param>
-        /// <returns> A new <see cref="Models.NetAppVolumeGroupVolume"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NetAppVolumeGroupVolume NetAppVolumeGroupVolume(ResourceIdentifier id, string name, ResourceType? resourceType, IDictionary<string, string> tags, IEnumerable<string> zones, Guid? fileSystemId, string creationToken, NetAppFileServiceLevel? serviceLevel, long usageThreshold, IEnumerable<NetAppVolumeExportPolicyRule> exportRules, IEnumerable<string> protocolTypes, string provisioningState, string snapshotId, bool? deleteBaseSnapshot, string backupId, string baremetalTenantId, ResourceIdentifier subnetId, NetAppNetworkFeature? networkFeatures, NetAppNetworkFeature? effectiveNetworkFeatures, Guid? networkSiblingSetId, NetAppVolumeStorageToNetworkProximity? storageToNetworkProximity, IEnumerable<NetAppVolumeMountTarget> mountTargets, string volumeType, NetAppVolumeDataProtection dataProtection, bool? isRestoring, bool? isSnapshotDirectoryVisible, bool? isKerberosEnabled, NetAppVolumeSecurityStyle? securityStyle, bool? isSmbEncryptionEnabled, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, bool? isSmbContinuouslyAvailable, float? throughputMibps, float? actualThroughputMibps, NetAppEncryptionKeySource? encryptionKeySource, ResourceIdentifier keyVaultPrivateEndpointResourceId, bool? isLdapEnabled, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, string unixPermissions, int? cloneProgress, NetAppFileAccessLog? fileAccessLogs, NetAppAvsDataStore? avsDataStore, IEnumerable<ResourceIdentifier> dataStoreResourceId, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, long? maximumNumberOfFiles, string volumeGroupName, ResourceIdentifier capacityPoolResourceId, ResourceIdentifier proximityPlacementGroupId, string t2Network, string volumeSpecName, bool? isEncrypted, IEnumerable<NetAppVolumePlacementRule> placementRules, EnableNetAppSubvolume? enableSubvolumes, string provisionedAvailabilityZone, bool? isLargeVolume, ResourceIdentifier originatingResourceId)
-        {
-            return new NetAppVolumeGroupVolume(
-                id,
-                name,
-                resourceType,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                (zones ?? new ChangeTrackingList<string>()).ToList(),
-                new VolumeProperties(
-                    fileSystemId,
-                    creationToken,
-                    serviceLevel,
-                    usageThreshold,
-                    exportRules is null ? default : new NetAppVolumeExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
-                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
-                    provisioningState,
-                    snapshotId,
-                    deleteBaseSnapshot,
-                    backupId,
-                    baremetalTenantId,
-                    subnetId,
-                    networkFeatures,
-                    effectiveNetworkFeatures,
-                    networkSiblingSetId,
-                    storageToNetworkProximity,
-                    (mountTargets ?? new ChangeTrackingList<NetAppVolumeMountTarget>()).ToList(),
-                    volumeType,
-                    dataProtection,
-                    default,
-                    isRestoring,
-                    isSnapshotDirectoryVisible,
-                    isKerberosEnabled,
-                    securityStyle,
-                    isSmbEncryptionEnabled,
-                    smbAccessBasedEnumeration,
-                    smbNonBrowsable,
-                    isSmbContinuouslyAvailable,
-                    default,
-                    throughputMibps,
-                    actualThroughputMibps,
-                    encryptionKeySource,
-                    keyVaultPrivateEndpointResourceId,
-                    isLdapEnabled,
-                    default,
-                    isCoolAccessEnabled,
-                    coolnessPeriod,
-                    coolAccessRetrievalPolicy,
-                    default,
-                    unixPermissions,
-                    cloneProgress,
-                    fileAccessLogs,
-                    avsDataStore,
-                    (dataStoreResourceId ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    isDefaultQuotaEnabled,
-                    default,
-                    defaultUserQuotaInKiBs,
-                    defaultGroupQuotaInKiBs,
-                    maximumNumberOfFiles,
-                    volumeGroupName,
-                    capacityPoolResourceId,
-                    proximityPlacementGroupId,
-                    t2Network,
-                    volumeSpecName,
-                    isEncrypted,
-                    (placementRules ?? new ChangeTrackingList<NetAppVolumePlacementRule>()).ToList(),
-                    enableSubvolumes,
-                    provisionedAvailabilityZone,
-                    isLargeVolume,
-                    default,
-                    originatingResourceId,
-                    default,
-                    default,
-                    default,
-                    default,
-                    default),
                 default);
         }
 

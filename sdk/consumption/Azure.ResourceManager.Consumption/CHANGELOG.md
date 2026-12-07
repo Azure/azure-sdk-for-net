@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added support for management group scoped reservation recommendations, including management group and tenant identifiers and projected usage details.
+
 ### Breaking Changes
 
 - Obsoleted `BillingAccountConsumptionResource`, `BillingCustomerConsumptionResource`, `BillingProfileConsumptionResource`, `ManagementGroupBillingPeriodConsumptionResource`, `ReservationConsumptionResource`, `ReservationOrderConsumptionResource`, `SubscriptionBillingPeriodConsumptionResource`, `TenantBillingPeriodConsumptionResource` as they are no longer supported in the TypeSpec-based SDK. The signatures are preserved for source/binary compatibility, but invoking any of their members now throws `NotSupportedException`. Use the corresponding extension methods on the parent scopes instead.
@@ -11,9 +13,12 @@
 
 ### Bugs Fixed
 
+- Preserved optional argument compatibility for the reservation recommendation details model factory.
+
 ### Other Changes
 
 - Migrated from AutoRest to TypeSpec-based code generation.
+- Updated to service API version `2026-06-01`.
 
 ## 1.1.0 (2026-04-21)
 
