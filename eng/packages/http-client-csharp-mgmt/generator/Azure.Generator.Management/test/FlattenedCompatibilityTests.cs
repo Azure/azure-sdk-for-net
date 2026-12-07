@@ -1779,6 +1779,78 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(populatedJson.RootElement.GetProperty("configurationTags").GetProperty("k").GetString(), Is.EqualTo("v"));
         }
 
+        [Test]
+        public void HiddenFactoryOverloadDropsRedundantPreambleAfterRebuild()
+        {
+            // Regression for #65411: when a hidden compatibility overload still carries the
+            // upstream `param ??= new ChangeTrackingList<T>()` preamble, the rebuild must drop
+            // it together with the rebuilt return. Otherwise the preamble makes the list
+            // non-null before the null-preserving ternary runs, so an omitted list would
+            // materialize with ToList() and serialize as [] instead of being omitted.
+            var (plugin, model, nested) = CreateAccountPropertiesPlugin();
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var endpoint = new ParameterProvider("endpoint", $"", typeof(string), Default,
+                property: model.Properties.Single(p => p.Name == "Endpoint"));
+            var configurations = new ParameterProvider("agentHostingConfigurations", $"", typeof(IEnumerable<string>), Default,
+                property: model.Properties.Single(p => p.Name == "AgentHostingConfigurations"));
+            var tags = new ParameterProvider("configurationTags", $"", typeof(IDictionary<string, string>), Default,
+                property: model.Properties.Single(p => p.Name == "ConfigurationTags"));
+            var nestedParameter = new ParameterProvider("nested", $"", nested.Type, Default,
+                property: model.Properties.Single(p => p.Name == "Nested"));
+            var signature = new MethodSignature("AccountProperties", null, MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
+                model.Type, null, [endpoint, configurations, tags, nestedParameter],
+                Attributes: [new AttributeStatement(typeof(EditorBrowsableAttribute), FrameworkEnumValue(EditorBrowsableState.Never))]);
+            var method = new MethodProvider(signature,
+                new MethodBodyStatement[]
+                {
+                    configurations.Assign(
+                        New.Instance(plugin.Object.TypeFactory.ListInitializationType.MakeGenericType(configurations.Type.Arguments)),
+                        nullCoalesce: true).Terminate(),
+                    Return(New.Instance(model.Type, [endpoint, configurations, tags, nestedParameter]))
+                }, factory);
+            factory.Update(methods: [method]);
+            using var diagnostics = CaptureDiagnostics(plugin);
+            _ = plugin.Object.GetWriter(factory).Write();
+            Assert.That(Encoding.UTF8.GetString(diagnostics.ToArray()), Does.Not.Contain("\"severity\":\"error\""));
+
+            var body = method.BodyStatements!.ToDisplayString();
+            Assert.That(body, Does.Not.Contain("??= new ChangeTrackingList"),
+                "The rebuilt return handles null itself; the preamble would defeat its null check.");
+            Assert.That(body, Does.Contain("ToList()"));
+        }
+
+        [Test]
+        public void DefaultFilledFactoryOverloadInitializesNewGetOnlyCollections()
+        {
+            // Regression for #65411: a same-arity direct construction containing only `default`
+            // arguments and no matching historical inputs for the new collections must still be
+            // repaired to empty collections. The fallback used to report no change for an
+            // already-default slot and discard the new collection instances, leaving the model
+            // with null collections.
+            var (plugin, model, _) = CreateAccountPropertiesPlugin();
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var signature = new MethodSignature("AccountProperties", null, MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
+                model.Type, null,
+                [
+                    new ParameterProvider("endpoint", $"", typeof(string), Default,
+                        property: model.Properties.Single(p => p.Name == "Endpoint")),
+                    new ParameterProvider("legacyValue", $"", typeof(string), Default)
+                ],
+                Attributes: [new AttributeStatement(typeof(EditorBrowsableAttribute), FrameworkEnumValue(EditorBrowsableState.Never))]);
+            var method = new MethodProvider(signature,
+                Return(New.Instance(model.Type, [Default, Default, Default, Default])), factory);
+            factory.Update(methods: [method]);
+            using var diagnostics = CaptureDiagnostics(plugin);
+            _ = plugin.Object.GetWriter(factory).Write();
+            Assert.That(Encoding.UTF8.GetString(diagnostics.ToArray()), Does.Not.Contain("\"severity\":\"error\""));
+
+            var body = method.BodyStatements!.ToDisplayString();
+            Assert.That(body, Does.Contain("ChangeTrackingList<string>()"),
+                "Newly added get-only list properties must start as an empty collection, not default.");
+            Assert.That(body, Does.Contain("ChangeTrackingDictionary<string, string>()"),
+                "Newly added get-only dictionary properties must start as an empty collection, not default.");
+        }
+
         private static (Moq.Mock<ManagementClientGenerator> Plugin, ModelProvider Model, ModelProvider Nested) CreateAccountPropertiesPlugin()
         {
             const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Json;

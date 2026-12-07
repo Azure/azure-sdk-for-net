@@ -162,10 +162,22 @@ namespace Azure.Generator.Management.Visitors
                     continue;
                 }
 
+                // Rebuilt list arguments preserve omission (null stays an undefined change-tracking
+                // list), so the upstream `param ??= new ChangeTrackingList<T>()` preambles for those
+                // parameters are redundant and would defeat the null check. Collect them first so
+                // the preambles can be dropped together with the rebuilt return, same as for the
+                // primary overloads in FixModelFactoryConstructorCalls.
+                var nullAwareListParameters = GetNullAwareListParameters(method);
+
                 var updatedBodyStatements = new List<MethodBodyStatement>();
                 var bodyUpdated = false;
                 foreach (var statement in method.BodyStatements)
                 {
+                    if (IsRedundantNullCoalescingAssignment(statement, method, nullAwareListParameters))
+                    {
+                        bodyUpdated = true;
+                        continue;
+                    }
                     if (TryUpdatePrimaryMethodInvocation(statement, primaryMethods, out var updatedInvocation))
                     {
                         updatedBodyStatements.Add(updatedInvocation);
@@ -316,13 +328,12 @@ namespace Azure.Generator.Management.Visitors
                 }
                 else
                 {
-                    arguments.Add(GetDefaultArgumentForConstructorParameter(constructorParameter));
-                    var index = arguments.Count - 1;
-                    if (!changed && !IsDefaultExpression(newInstanceExpression.Parameters[index]))
-                    {
-                        changed = true;
-                    }
-                    continue;
+                    // No matching input and no initializer: fall back to the default for this slot,
+                    // which is an empty change-tracking collection for a newly added get-only
+                    // collection property. Route it through the common change detection below so a
+                    // same-arity all-default call still picks up the new collection instance instead
+                    // of discarding it by reporting no change.
+                    rebuiltArgument = GetDefaultArgumentForConstructorParameter(constructorParameter);
                 }
 
                 arguments.Add(rebuiltArgument);
