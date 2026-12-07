@@ -10,7 +10,7 @@ namespace Azure.Storage.Blobs.Models
     /// The result of a GetLayout operation, containing the blob's layout
     /// information along with properties from the response headers.
     /// </summary>
-    internal class BlobLayoutInfo
+    public class BlobLayoutInfo
     {
         internal BlobLayoutInfo() { }
 
