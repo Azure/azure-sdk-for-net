@@ -1,6 +1,6 @@
 directory: specification/confidentialledger/data-plane/ConfidentialLedger
-commit: bdfeaba392665c9025a0ff90c2e7123f4f39c2ee
+commit: 6b4ca6ed06cc700a24e9ad015c9b4da9c15a881c
 repo: Azure/azure-rest-api-specs
-additionalDirectories:
+additionalDirectories: 
 
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json
