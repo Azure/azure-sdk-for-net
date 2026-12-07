@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.MongoCluster.Models
 
         /// <summary> Converts a string to a <see cref="MongoClusterServiceManagedFailoverMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MongoClusterServiceManagedFailoverMode?(string value) => value == null ? null : new MongoClusterServiceManagedFailoverMode(value);
+        public static implicit operator MongoClusterServiceManagedFailoverMode?(string value) => value == null ? (MongoClusterServiceManagedFailoverMode?)null : new MongoClusterServiceManagedFailoverMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
