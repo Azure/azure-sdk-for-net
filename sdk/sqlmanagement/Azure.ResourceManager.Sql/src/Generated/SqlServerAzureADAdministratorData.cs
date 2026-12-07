@@ -125,5 +125,15 @@ namespace Azure.ResourceManager.Sql
                 return Properties is null ? default : Properties.IsAzureADOnlyAuthenticationEnabled;
             }
         }
+
+        /// <summary> The status of the external administrator. </summary>
+        [WirePath("properties.status")]
+        public ExternalAdminStatus? Status
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Status;
+            }
+        }
     }
 }

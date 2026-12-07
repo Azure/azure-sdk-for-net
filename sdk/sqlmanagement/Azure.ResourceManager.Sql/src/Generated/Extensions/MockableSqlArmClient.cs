@@ -323,6 +323,14 @@ namespace Azure.ResourceManager.Sql.Mocking
             return new ManagedInstanceResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="DistributedAvailabilityGroupDatabaseOperationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DistributedAvailabilityGroupDatabaseOperationResource"/> object. </returns>
+        public virtual DistributedAvailabilityGroupDatabaseOperationResource GetDistributedAvailabilityGroupDatabaseOperationResource(ResourceIdentifier id)
+        {
+            return new DistributedAvailabilityGroupDatabaseOperationResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="ElasticPoolResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="ElasticPoolResource"/> object. </returns>
@@ -353,6 +361,14 @@ namespace Azure.ResourceManager.Sql.Mocking
         public virtual FailoverGroupResource GetFailoverGroupResource(ResourceIdentifier id)
         {
             return new FailoverGroupResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ReaderEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ReaderEndpointResource"/> object. </returns>
+        public virtual ReaderEndpointResource GetReaderEndpointResource(ResourceIdentifier id)
+        {
+            return new ReaderEndpointResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="GeoBackupPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -531,6 +547,38 @@ namespace Azure.ResourceManager.Sql.Mocking
             return new ManagedRestorableDroppedDbBackupShortTermRetentionPolicyResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="ManagedBackupShortTermRetentionPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ManagedBackupShortTermRetentionPolicyResource"/> object. </returns>
+        public virtual ManagedBackupShortTermRetentionPolicyResource GetManagedBackupShortTermRetentionPolicyResource(ResourceIdentifier id)
+        {
+            return new ManagedBackupShortTermRetentionPolicyResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> object. </returns>
+        public virtual RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource GetRestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource(ResourceIdentifier id)
+        {
+            return new RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="RestorableDroppedManagedDatabaseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="RestorableDroppedManagedDatabaseResource"/> object. </returns>
+        public virtual RestorableDroppedManagedDatabaseResource GetRestorableDroppedManagedDatabaseResource(ResourceIdentifier id)
+        {
+            return new RestorableDroppedManagedDatabaseResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> object. </returns>
+        public virtual RestorableDroppedManagedInstanceByLocationResource GetRestorableDroppedManagedInstanceByLocationResource(ResourceIdentifier id)
+        {
+            return new RestorableDroppedManagedInstanceByLocationResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="ManagedDatabaseSecurityAlertPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="ManagedDatabaseSecurityAlertPolicyResource"/> object. </returns>
@@ -601,6 +649,14 @@ namespace Azure.ResourceManager.Sql.Mocking
         public virtual ManagedInstancePrivateEndpointConnectionResource GetManagedInstancePrivateEndpointConnectionResource(ResourceIdentifier id)
         {
             return new ManagedInstancePrivateEndpointConnectionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ManagedInstanceServerProtectionSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ManagedInstanceServerProtectionSettingsResource"/> object. </returns>
+        public virtual ManagedInstanceServerProtectionSettingsResource GetManagedInstanceServerProtectionSettingsResource(ResourceIdentifier id)
+        {
+            return new ManagedInstanceServerProtectionSettingsResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ManagedInstanceVulnerabilityAssessmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -683,14 +739,6 @@ namespace Azure.ResourceManager.Sql.Mocking
             return new RestorableDroppedDatabaseResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="RestorableDroppedManagedDatabaseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="RestorableDroppedManagedDatabaseResource"/> object. </returns>
-        public virtual RestorableDroppedManagedDatabaseResource GetRestorableDroppedManagedDatabaseResource(ResourceIdentifier id)
-        {
-            return new RestorableDroppedManagedDatabaseResource(Client, id);
-        }
-
         /// <summary> Gets an object representing a <see cref="SqlServerAzureADAdministratorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="SqlServerAzureADAdministratorResource"/> object. </returns>
@@ -745,6 +793,14 @@ namespace Azure.ResourceManager.Sql.Mocking
         public virtual SqlServerKeyResource GetSqlServerKeyResource(ResourceIdentifier id)
         {
             return new SqlServerKeyResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ServerProtectionSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ServerProtectionSettingsResource"/> object. </returns>
+        public virtual ServerProtectionSettingsResource GetServerProtectionSettingsResource(ResourceIdentifier id)
+        {
+            return new ServerProtectionSettingsResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SqlServerSecurityAlertPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>

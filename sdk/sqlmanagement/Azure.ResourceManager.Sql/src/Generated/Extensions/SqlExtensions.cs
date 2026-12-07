@@ -707,6 +707,24 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
+        /// Gets an object representing a <see cref="DistributedAvailabilityGroupDatabaseOperationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetDistributedAvailabilityGroupDatabaseOperationResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="DistributedAvailabilityGroupDatabaseOperationResource"/> object. </returns>
+        public static DistributedAvailabilityGroupDatabaseOperationResource GetDistributedAvailabilityGroupDatabaseOperationResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableSqlArmClient(client).GetDistributedAvailabilityGroupDatabaseOperationResource(id);
+        }
+
+        /// <summary>
         /// Gets an object representing a <see cref="ElasticPoolResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
@@ -776,6 +794,24 @@ namespace Azure.ResourceManager.Sql
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockableSqlArmClient(client).GetFailoverGroupResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="ReaderEndpointResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetReaderEndpointResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="ReaderEndpointResource"/> object. </returns>
+        public static ReaderEndpointResource GetReaderEndpointResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableSqlArmClient(client).GetReaderEndpointResource(id);
         }
 
         /// <summary>
@@ -1175,6 +1211,78 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
+        /// Gets an object representing a <see cref="ManagedBackupShortTermRetentionPolicyResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetManagedBackupShortTermRetentionPolicyResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="ManagedBackupShortTermRetentionPolicyResource"/> object. </returns>
+        public static ManagedBackupShortTermRetentionPolicyResource GetManagedBackupShortTermRetentionPolicyResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableSqlArmClient(client).GetManagedBackupShortTermRetentionPolicyResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetRestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> object. </returns>
+        public static RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource GetRestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableSqlArmClient(client).GetRestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="RestorableDroppedManagedDatabaseResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetRestorableDroppedManagedDatabaseResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="RestorableDroppedManagedDatabaseResource"/> object. </returns>
+        public static RestorableDroppedManagedDatabaseResource GetRestorableDroppedManagedDatabaseResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableSqlArmClient(client).GetRestorableDroppedManagedDatabaseResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetRestorableDroppedManagedInstanceByLocationResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="RestorableDroppedManagedInstanceByLocationResource"/> object. </returns>
+        public static RestorableDroppedManagedInstanceByLocationResource GetRestorableDroppedManagedInstanceByLocationResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableSqlArmClient(client).GetRestorableDroppedManagedInstanceByLocationResource(id);
+        }
+
+        /// <summary>
         /// Gets an object representing a <see cref="ManagedDatabaseSecurityAlertPolicyResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
@@ -1334,6 +1442,24 @@ namespace Azure.ResourceManager.Sql
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockableSqlArmClient(client).GetManagedInstancePrivateEndpointConnectionResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="ManagedInstanceServerProtectionSettingsResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetManagedInstanceServerProtectionSettingsResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="ManagedInstanceServerProtectionSettingsResource"/> object. </returns>
+        public static ManagedInstanceServerProtectionSettingsResource GetManagedInstanceServerProtectionSettingsResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableSqlArmClient(client).GetManagedInstanceServerProtectionSettingsResource(id);
         }
 
         /// <summary>
@@ -1517,24 +1643,6 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="RestorableDroppedManagedDatabaseResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetRestorableDroppedManagedDatabaseResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="RestorableDroppedManagedDatabaseResource"/> object. </returns>
-        public static RestorableDroppedManagedDatabaseResource GetRestorableDroppedManagedDatabaseResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableSqlArmClient(client).GetRestorableDroppedManagedDatabaseResource(id);
-        }
-
-        /// <summary>
         /// Gets an object representing a <see cref="SqlServerAzureADAdministratorResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
@@ -1658,6 +1766,24 @@ namespace Azure.ResourceManager.Sql
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockableSqlArmClient(client).GetSqlServerKeyResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="ServerProtectionSettingsResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetServerProtectionSettingsResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="ServerProtectionSettingsResource"/> object. </returns>
+        public static ServerProtectionSettingsResource GetServerProtectionSettingsResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableSqlArmClient(client).GetServerProtectionSettingsResource(id);
         }
 
         /// <summary>
@@ -3164,6 +3290,70 @@ namespace Azure.ResourceManager.Sql
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
             return GetMockableSqlSubscriptionResource(subscriptionResource).GetSubscriptionLongTermRetentionManagedInstanceBackup(locationName, managedInstanceName, databaseName, backupName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a collection of RestorableDroppedManagedInstanceByLocations in the <see cref="SubscriptionResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstanceByLocations(AzureLocation)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="locationName"> The locationName for the resource. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> An object representing collection of RestorableDroppedManagedInstanceByLocations and their operations over a RestorableDroppedManagedInstanceByLocationResource. </returns>
+        public static RestorableDroppedManagedInstanceByLocationCollection GetRestorableDroppedManagedInstanceByLocations(this SubscriptionResource subscriptionResource, AzureLocation locationName)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstanceByLocations(locationName);
+        }
+
+        /// <summary>
+        /// Gets a restorable dropped managed instance in a location.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstanceByLocationAsync(AzureLocation, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="locationName"> The locationName for the resource. </param>
+        /// <param name="restorableDroppedManagedInstanceId">
+        /// The dropped managed instance identifier, in the format 'instanceName,deletionTime',
+        /// where deletionTime is a Windows FILETIME value.
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<RestorableDroppedManagedInstanceByLocationResource>> GetRestorableDroppedManagedInstanceByLocationAsync(this SubscriptionResource subscriptionResource, AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return await GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstanceByLocationAsync(locationName, restorableDroppedManagedInstanceId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets a restorable dropped managed instance in a location.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableSqlSubscriptionResource.GetRestorableDroppedManagedInstanceByLocation(AzureLocation, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="locationName"> The locationName for the resource. </param>
+        /// <param name="restorableDroppedManagedInstanceId">
+        /// The dropped managed instance identifier, in the format 'instanceName,deletionTime',
+        /// where deletionTime is a Windows FILETIME value.
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<RestorableDroppedManagedInstanceByLocationResource> GetRestorableDroppedManagedInstanceByLocation(this SubscriptionResource subscriptionResource, AzureLocation locationName, string restorableDroppedManagedInstanceId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableSqlSubscriptionResource(subscriptionResource).GetRestorableDroppedManagedInstanceByLocation(locationName, restorableDroppedManagedInstanceId, cancellationToken);
         }
 
         /// <summary>

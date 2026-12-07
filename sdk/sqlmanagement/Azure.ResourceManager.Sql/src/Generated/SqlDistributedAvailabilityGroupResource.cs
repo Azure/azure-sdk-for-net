@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Sql
         {
             TryGetApiVersion(ResourceType, out string sqlDistributedAvailabilityGroupApiVersion);
             _distributedAvailabilityGroupsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ResourceType.Namespace, Diagnostics);
-            _distributedAvailabilityGroupsRestClient = new DistributedAvailabilityGroups(_distributedAvailabilityGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDistributedAvailabilityGroupApiVersion ?? "2026-08-01-preview");
+            _distributedAvailabilityGroupsRestClient = new DistributedAvailabilityGroups(_distributedAvailabilityGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, sqlDistributedAvailabilityGroupApiVersion ?? "2026-11-01-preview");
             ValidateResourceId(id);
         }
 
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -368,7 +368,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -417,7 +417,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -476,7 +476,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -535,7 +535,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -594,7 +594,7 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-08-01-preview. </description>
+        /// <description> 2026-11-01-preview. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -638,6 +638,31 @@ namespace Azure.ResourceManager.Sql
                 scope.Failed(e);
                 throw;
             }
+        }
+
+        /// <summary> Gets a collection of DistributedAvailabilityGroupDatabaseOperations in the <see cref="SqlDistributedAvailabilityGroupResource"/>. </summary>
+        /// <returns> An object representing collection of DistributedAvailabilityGroupDatabaseOperations and their operations over a DistributedAvailabilityGroupDatabaseOperationResource. </returns>
+        public virtual DistributedAvailabilityGroupDatabaseOperationCollection GetDistributedAvailabilityGroupDatabaseOperations()
+        {
+            return GetCachedClient(client => new DistributedAvailabilityGroupDatabaseOperationCollection(client, Id));
+        }
+
+        /// <summary> Gets a database operation of the distributed availability group. </summary>
+        /// <param name="operationId"> The database operation identifier. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<DistributedAvailabilityGroupDatabaseOperationResource>> GetDistributedAvailabilityGroupDatabaseOperationAsync(Guid operationId, CancellationToken cancellationToken = default)
+        {
+            return await GetDistributedAvailabilityGroupDatabaseOperations().GetAsync(operationId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets a database operation of the distributed availability group. </summary>
+        /// <param name="operationId"> The database operation identifier. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual Response<DistributedAvailabilityGroupDatabaseOperationResource> GetDistributedAvailabilityGroupDatabaseOperation(Guid operationId, CancellationToken cancellationToken = default)
+        {
+            return GetDistributedAvailabilityGroupDatabaseOperations().Get(operationId, cancellationToken);
         }
     }
 }
