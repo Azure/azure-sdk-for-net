@@ -88,6 +88,7 @@
 - Added Voice Agent REST administration, read-only telephony inspection, and campaign inspection samples, including typed address configuration without dispatching calls.
 
 ### Other Changes
+- Removed the Voice Agent pagination-validation and method-body rewrite customizations. Pagination now relies on the standard generator rather than generated constructor, variable, field, or model names.
 
 ## 3.0.0 (2026-11-12)
 

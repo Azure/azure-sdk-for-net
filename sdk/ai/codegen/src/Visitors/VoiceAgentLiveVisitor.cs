@@ -28,7 +28,6 @@ namespace Extensions.Plugin.Visitors;
 public class VoiceAgentLiveVisitor : ScmLibraryVisitor
 {
     private const string LiveClientName = "BetaVoiceAgentsLiveConversations";
-    private const string CursorMethodName = "GetLiveContinuationCursor";
     private static readonly string[] RealtimeFactoryParameters =
     [
         "contentFilterConfiguration", "modelType", "model", "conversationEngine", "instructions", "greeting", "audio",
@@ -114,10 +113,14 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
         {
             MarkExperimental(type);
         }
-        if (IsLivePager(type))
+        if (type is CollectionResultDefinition
+            {
+                ScopeName: "BetaVoiceAgentsLiveConversations.GetLiveAgentConversations" or
+                    "BetaVoiceAgentsLiveConversations.GetLiveAgentConversationItems" or
+                    "TelephonyCampaigns.GetAll" or "TelephonyCampaigns.GetValidationErrors"
+            })
         {
             MarkExperimental(type);
-            type.Update(methods: [.. type.Methods, BuildCursorMethod(type)]);
         }
         if (type is ClientProvider && type.Name == "AgentAdministrationClient" && _liveClient != null)
         {
@@ -170,16 +173,6 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
             UpdateVoiceFactory(method);
         }
         return base.VisitMethod(method);
-    }
-
-    protected override ValueExpression VisitMemberExpression(MemberExpression expression, MethodProvider method)
-    {
-        if (IsLivePager(method.EnclosingType) && method.Signature.Name != CursorMethodName &&
-            expression.MemberName == "LastId" && expression.Inner != null)
-        {
-            return Static().Invoke(CursorMethodName, expression.Inner);
-        }
-        return base.VisitMemberExpression(expression, method);
     }
 
     protected override ValueExpression VisitInvokeMethodExpression(InvokeMethodExpression expression, MethodProvider method)
@@ -262,27 +255,6 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
             .OfType<PortableExecutableReference>()
             .Single(candidate => string.Equals(Path.GetFileName(candidate.FilePath), "OpenAI.dll", StringComparison.OrdinalIgnoreCase));
         return new CSharpType(Assembly.LoadFrom(reference.FilePath).GetType(name, throwOnError: true));
-    }
-
-    private MethodProvider BuildCursorMethod(TypeProvider pager)
-    {
-        string responseName = pager.Name.Contains("ConversationItems", StringComparison.Ordinal)
-            ? "AgentsPagedResultVoiceAgentLiveConversationItem"
-            : "AgentsPagedResultVoiceAgentLiveConversation";
-        ParameterProvider page = new("page", $"The current Live history page.", _models[responseName].Type);
-        ValueExpression value = page.AsVariable();
-        return new MethodProvider(
-            new MethodSignature(CursorMethodName, $"Gets the next cursor only when more results exist.",
-                MethodSignatureModifiers.Private | MethodSignatureModifiers.Static, typeof(string), null, [page]),
-            new MethodBodyStatement[]
-            {
-                new IfStatement(Not(value.Property("HasMore"))) { Return(Null) },
-                new IfStatement(Static<string>().Invoke(nameof(string.IsNullOrEmpty), value.Property("LastId")))
-                {
-                    Throw(New.Instance<JsonException>(Literal("A Live conversation page with has_more=true must include a non-empty last_id.")))
-                },
-                Return(value.Property("LastId"))
-            }, pager);
     }
 
     private MethodBodyStatement[] BuildVoiceDefinitionDispatch(MethodProvider method)
@@ -576,9 +548,6 @@ public class VoiceAgentLiveVisitor : ScmLibraryVisitor
         }
         return false;
     }
-
-    private static bool IsLivePager(TypeProvider type)
-        => type is CollectionResultDefinition && type.Name.StartsWith(LiveClientName, StringComparison.Ordinal);
 
     private static AttributeStatement ExperimentalAttribute()
         => new(typeof(ExperimentalAttribute), new LiteralExpression("AAIP001"));
