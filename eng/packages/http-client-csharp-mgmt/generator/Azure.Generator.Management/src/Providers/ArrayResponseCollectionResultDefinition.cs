@@ -38,8 +38,6 @@ namespace Azure.Generator.Management.Providers
         private readonly CSharpType _itemType;
         private readonly bool _isAsync;
         private readonly IReadOnlyList<ParameterProvider> _constructorParameters;
-        private readonly TypeProvider _backCompatProvider;
-        private readonly string _name;
 
         internal ClientProvider RestClient => _restClient;
 
@@ -63,17 +61,13 @@ namespace Azure.Generator.Management.Providers
             InputServiceMethod serviceMethod,
             CSharpType itemType,
             bool isAsync,
-            IReadOnlyList<ParameterProvider> constructorParameters,
-            TypeProvider backCompatProvider)
+            IReadOnlyList<ParameterProvider> constructorParameters)
         {
             _restClient = restClient;
             _serviceMethod = serviceMethod;
             _itemType = itemType;
             _isAsync = isAsync;
             _constructorParameters = constructorParameters;
-            _backCompatProvider = backCompatProvider;
-            var baseName = $"{_serviceMethod.Operation.Name.ToIdentifierName()}{(_isAsync ? "Async" : "")}CollectionResultOfT";
-            _name = ((ManagementClientProvider)_restClient).AllocateNestedCollectionResultName(baseName);
 
             _clientField = new FieldProvider(
                 FieldModifiers.Private | FieldModifiers.ReadOnly,
@@ -97,6 +91,11 @@ namespace Azure.Generator.Management.Providers
                 this);
         }
 
+        internal static bool IsArrayResponseMethod(InputServiceMethod method) =>
+            method is not InputPagingServiceMethod &&
+            !method.IsLongRunningOperation() &&
+            method.GetResponseBodyType()?.IsList == true;
+
         protected override string BuildRelativeFilePath() =>
             Path.Combine("src", "Generated", $"{_restClient.Name}.Collections.cs");
 
@@ -106,7 +105,67 @@ namespace Azure.Generator.Management.Providers
 
         protected override string BuildNamespace() => _restClient.Type.Namespace;
 
-        protected override string BuildName() => _name;
+        protected override string BuildName()
+        {
+            var inputClient = ManagementClientGenerator.Instance.InputLibrary.GetClientByMethod(_serviceMethod);
+            var operations = inputClient is not null
+                ? inputClient.Methods
+                    .Where(IsArrayResponseMethod)
+                    .Select(m => m.Operation)
+                    .Distinct()
+                    .ToList()
+                : new List<InputOperation>();
+            if (!operations.Contains(_serviceMethod.Operation))
+            {
+                operations.Add(_serviceMethod.Operation);
+            }
+
+            var name = GetName(_serviceMethod.Operation, _isAsync);
+            var reservedNames = (inputClient?.Methods.SelectMany(m => new[] { m.Name, $"{m.Name}Async" }) ?? [])
+                .Concat(_restClient.RestClient.Methods.Select(m => m.Signature.Name))
+                .Concat(_restClient.Fields.Select(f => f.Name))
+                .Concat(_restClient.Properties.Select(p => p.Name))
+                .Concat(_restClient.NestedTypes.Where(t => t is not ArrayResponseCollectionResultDefinition).Select(t => t.Name))
+                .Concat(_restClient.CollectionResultProviders.NestedTypes.Where(t => t is not ArrayResponseCollectionResultDefinition).Select(t => t.Name))
+                .ToHashSet(StringComparer.Ordinal);
+            reservedNames.Add(_restClient.Name);
+
+            if (_restClient.CustomCodeView is { } customCodeView)
+            {
+                var customType = ManagementClientGenerator.Instance.SourceInputModel.Customization?
+                    .GetTypeByMetadataName(customCodeView.Type.FullyQualifiedName.TrimStart('.'));
+                reservedNames.UnionWith(customType?.GetMembers().Select(m => m.Name) ?? []);
+            }
+
+            // Allocate in input operation order, skipping client members and previously assigned helpers.
+            var candidate = name;
+            var suffix = 2;
+            foreach (var operation in operations)
+            {
+                foreach (var isAsync in new[] { false, true })
+                {
+                    if (GetName(operation, isAsync) != name)
+                    {
+                        continue;
+                    }
+
+                    while (!reservedNames.Add(candidate))
+                    {
+                        candidate = $"{name}{suffix++}";
+                    }
+
+                    if (operation == _serviceMethod.Operation && isAsync == _isAsync)
+                    {
+                        return candidate;
+                    }
+                }
+            }
+
+            return name;
+        }
+
+        private static string GetName(InputOperation operation, bool isAsync)
+            => $"{operation.Name.ToIdentifierName()}{(isAsync ? "Async" : "")}CollectionResultOfT";
 
         protected override TypeSignatureModifiers BuildDeclarationModifiers() =>
             TypeSignatureModifiers.Internal | TypeSignatureModifiers.Partial | TypeSignatureModifiers.Class;
@@ -243,13 +302,7 @@ namespace Azure.Generator.Management.Providers
 
         private MethodBodyStatement[] BuildGetNextResponseMethodBody()
         {
-            // Since we're generating collection result, we just need to call the Create*Request method on the client
-            // The method name is derived from the original convenience method name from the REST client, not the potentially customized _methodName
-            // (e.g., operation "listDependencies" -> convenience method "GetDependencies" -> request method "CreateGetDependenciesRequest")
-            var convenienceMethod = _restClient.GetConvenienceMethodByOperation(_serviceMethod.Operation, _isAsync, _backCompatProvider);
-            var originalMethodName = convenienceMethod.Signature.Name;
-            var baseName = originalMethodName.EndsWith("Async") ? originalMethodName.Substring(0, originalMethodName.Length - 5) : originalMethodName;
-            var createRequestMethodName = $"Create{baseName}Request";
+            var createRequestMethodName = _restClient.GetRequestMethodByOperation(_serviceMethod.Operation).Signature.Name;
 
             var requestArgs = new List<ValueExpression>();
 

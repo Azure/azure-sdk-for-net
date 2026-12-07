@@ -53,8 +53,31 @@ namespace Azure.Generator.Management
         private ExtensionProvider? _extensionProvider;
 
         private IReadOnlyDictionary<CSharpType, OperationSourceProvider>? _operationSourceDict;
+        private readonly Dictionary<(ClientProvider Client, InputOperation Operation, bool IsAsync), ArrayResponseCollectionResultDefinition> _arrayResponseCollectionResults = new();
 
         internal IReadOnlyDictionary<CSharpType, OperationSourceProvider> OperationSourceDict => _operationSourceDict ??= BuildOperationSources();
+
+        internal ArrayResponseCollectionResultDefinition GetOrCreateArrayResponseCollectionResultDefinition(
+            ClientProvider restClient,
+            InputServiceMethod serviceMethod,
+            CSharpType itemType,
+            bool isAsync,
+            IReadOnlyList<ParameterProvider> constructorParameters)
+        {
+            var key = (restClient, serviceMethod.Operation, isAsync);
+            if (!_arrayResponseCollectionResults.TryGetValue(key, out var collectionResult))
+            {
+                collectionResult = new ArrayResponseCollectionResultDefinition(
+                    restClient,
+                    serviceMethod,
+                    itemType,
+                    isAsync,
+                    constructorParameters);
+                _arrayResponseCollectionResults.Add(key, collectionResult);
+            }
+
+            return collectionResult;
+        }
 
         internal OperationSourceProvider GetOperationSource(ResourceClientProvider resource)
         {
