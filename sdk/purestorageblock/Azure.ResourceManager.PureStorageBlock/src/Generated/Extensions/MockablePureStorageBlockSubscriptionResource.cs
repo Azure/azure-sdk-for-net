@@ -185,11 +185,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<PureStorageBlockSaaSResourceDetailsResponseResult>> ActivateResourceAsync(WaitUntil waitUntil, PureStorageBlockActivateSaaSRequestContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<PureStorageBlockSaaSResourceDetailsResult>> ActivatePureStorageSaaSResourceAsync(WaitUntil waitUntil, PureStorageBlockActivateSaaSContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SaaSOperationGroupClientDiagnostics.CreateScope("MockablePureStorageBlockSubscriptionResource.ActivateResource");
+            using DiagnosticScope scope = SaaSOperationGroupClientDiagnostics.CreateScope("MockablePureStorageBlockSubscriptionResource.ActivatePureStorageSaaSResource");
             scope.Start();
             try
             {
@@ -197,10 +197,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SaaSOperationGroupRestClient.CreateActivateResourceRequest(Guid.Parse(Id.SubscriptionId), PureStorageBlockActivateSaaSRequestContent.ToRequestContent(content), context);
+                HttpMessage message = SaaSOperationGroupRestClient.CreateActivatePureStorageSaaSResourceRequest(Guid.Parse(Id.SubscriptionId), PureStorageBlockActivateSaaSContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                PureStorageBlockArmOperation<PureStorageBlockSaaSResourceDetailsResponseResult> operation = new PureStorageBlockArmOperation<PureStorageBlockSaaSResourceDetailsResponseResult>(
-                    new PureStorageBlockSaaSResourceDetailsResponseResultOperationSource(),
+                PureStorageBlockArmOperation<PureStorageBlockSaaSResourceDetailsResult> operation = new PureStorageBlockArmOperation<PureStorageBlockSaaSResourceDetailsResult>(
+                    new PureStorageBlockSaaSResourceDetailsResultOperationSource(),
                     SaaSOperationGroupClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -240,11 +240,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<PureStorageBlockSaaSResourceDetailsResponseResult> ActivateResource(WaitUntil waitUntil, PureStorageBlockActivateSaaSRequestContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<PureStorageBlockSaaSResourceDetailsResult> ActivatePureStorageSaaSResource(WaitUntil waitUntil, PureStorageBlockActivateSaaSContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SaaSOperationGroupClientDiagnostics.CreateScope("MockablePureStorageBlockSubscriptionResource.ActivateResource");
+            using DiagnosticScope scope = SaaSOperationGroupClientDiagnostics.CreateScope("MockablePureStorageBlockSubscriptionResource.ActivatePureStorageSaaSResource");
             scope.Start();
             try
             {
@@ -252,10 +252,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SaaSOperationGroupRestClient.CreateActivateResourceRequest(Guid.Parse(Id.SubscriptionId), PureStorageBlockActivateSaaSRequestContent.ToRequestContent(content), context);
+                HttpMessage message = SaaSOperationGroupRestClient.CreateActivatePureStorageSaaSResourceRequest(Guid.Parse(Id.SubscriptionId), PureStorageBlockActivateSaaSContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                PureStorageBlockArmOperation<PureStorageBlockSaaSResourceDetailsResponseResult> operation = new PureStorageBlockArmOperation<PureStorageBlockSaaSResourceDetailsResponseResult>(
-                    new PureStorageBlockSaaSResourceDetailsResponseResultOperationSource(),
+                PureStorageBlockArmOperation<PureStorageBlockSaaSResourceDetailsResult> operation = new PureStorageBlockArmOperation<PureStorageBlockSaaSResourceDetailsResult>(
+                    new PureStorageBlockSaaSResourceDetailsResultOperationSource(),
                     SaaSOperationGroupClientDiagnostics,
                     Pipeline,
                     message.Request,

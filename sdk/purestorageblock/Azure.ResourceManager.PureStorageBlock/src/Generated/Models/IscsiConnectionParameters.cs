@@ -8,11 +8,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
-    /// <summary> ISCSI connection parameters. </summary>
     internal partial class IscsiConnectionParameters
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -20,7 +18,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Initializes a new instance of <see cref="IscsiConnectionParameters"/>. </summary>
         /// <param name="endpoints"> List of ISCSI endpoints for connection. </param>
-        internal IscsiConnectionParameters(IEnumerable<IscsiEndpoint> endpoints)
+        internal IscsiConnectionParameters(IEnumerable<PureStorageIscsiEndpoint> endpoints)
         {
             Endpoints = endpoints.ToList();
         }
@@ -28,13 +26,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <summary> Initializes a new instance of <see cref="IscsiConnectionParameters"/>. </summary>
         /// <param name="endpoints"> List of ISCSI endpoints for connection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal IscsiConnectionParameters(IList<IscsiEndpoint> endpoints, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal IscsiConnectionParameters(IReadOnlyList<PureStorageIscsiEndpoint> endpoints, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Endpoints = endpoints;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> List of ISCSI endpoints for connection. </summary>
-        public IList<IscsiEndpoint> Endpoints { get; } = new ChangeTrackingList<IscsiEndpoint>();
     }
 }

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (VolumeGroupSnapshotData item in Value)
+            foreach (PureStorageVolumeGroupSnapshotData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            IList<VolumeGroupSnapshotData> value = default;
+            IList<PureStorageVolumeGroupSnapshotData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<VolumeGroupSnapshotData> array = new List<VolumeGroupSnapshotData>();
+                    List<PureStorageVolumeGroupSnapshotData> array = new List<PureStorageVolumeGroupSnapshotData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VolumeGroupSnapshotData.DeserializeVolumeGroupSnapshotData(item, options));
+                        array.Add(PureStorageVolumeGroupSnapshotData.DeserializePureStorageVolumeGroupSnapshotData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VolumeGroupSnapshotListResult(value ?? new ChangeTrackingList<VolumeGroupSnapshotData>(), nextLink, additionalBinaryDataProperties);
+            return new VolumeGroupSnapshotListResult(value ?? new ChangeTrackingList<PureStorageVolumeGroupSnapshotData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

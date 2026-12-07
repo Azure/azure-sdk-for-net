@@ -87,11 +87,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 writer.WritePropertyName("managementIpAddress"u8);
                 writer.WriteStringValue(ManagementIPAddress);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ServiceBackendIps))
+            if (options.Format != "W" && Optional.IsCollectionDefined(ServiceBackendIPs))
             {
                 writer.WritePropertyName("serviceBackendIps"u8);
                 writer.WriteStartArray();
-                foreach (string item in ServiceBackendIps)
+                foreach (string item in ServiceBackendIPs)
                 {
                     if (item == null)
                     {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             ResourceIdentifier id = default;
             string managementIPAddress = default;
-            IReadOnlyList<string> serviceBackendIps = default;
+            IReadOnlyList<string> serviceBackendIPs = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                             array.Add(item.GetString());
                         }
                     }
-                    serviceBackendIps = array;
+                    serviceBackendIPs = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PlatformConsoleSubnet(id, managementIPAddress, serviceBackendIps ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new PlatformConsoleSubnet(id, managementIPAddress, serviceBackendIPs ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
         }
     }
 }

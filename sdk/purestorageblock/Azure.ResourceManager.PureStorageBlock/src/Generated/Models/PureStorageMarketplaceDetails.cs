@@ -7,6 +7,8 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
+using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
 {
@@ -27,7 +29,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="offerDetails"> Offer details of the marketplace subscription. </param>
         /// <param name="saaSResourceId"> ARM ID of the Marketplace SaaS resource. Only used in Create operations. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PureStorageMarketplaceDetails(string subscriptionId, PureStorageMarketplaceSubscriptionStatus? subscriptionStatus, PureStorageOfferDetails offerDetails, string saaSResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PureStorageMarketplaceDetails(string subscriptionId, PureStorageMarketplaceSubscriptionStatus? subscriptionStatus, PureStorageOfferDetails offerDetails, ResourceIdentifier saaSResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SubscriptionId = subscriptionId;
             SubscriptionStatus = subscriptionStatus;
@@ -38,8 +40,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Initializes a new instance of <see cref="PureStorageMarketplaceDetails"/>. </summary>
         /// <param name="offerDetails"> Offer details of the marketplace subscription. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="offerDetails"/> is null. </exception>
         public PureStorageMarketplaceDetails(PureStorageOfferDetails offerDetails) : this()
         {
+            Argument.AssertNotNull(offerDetails, nameof(offerDetails));
+
             OfferDetails = offerDetails;
         }
 
@@ -53,6 +58,6 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         public PureStorageOfferDetails OfferDetails { get; set; }
 
         /// <summary> ARM ID of the Marketplace SaaS resource. Only used in Create operations. </summary>
-        public string SaaSResourceId { get; set; }
+        public ResourceIdentifier SaaSResourceId { get; set; }
     }
 }

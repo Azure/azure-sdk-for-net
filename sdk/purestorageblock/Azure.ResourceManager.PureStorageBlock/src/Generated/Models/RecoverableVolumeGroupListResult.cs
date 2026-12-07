@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
 
         /// <summary> Initializes a new instance of <see cref="RecoverableVolumeGroupListResult"/>. </summary>
         /// <param name="value"> The RecoverableVolumeGroup items on this page. </param>
-        internal RecoverableVolumeGroupListResult(IEnumerable<RecoverableVolumeGroupData> value)
+        internal RecoverableVolumeGroupListResult(IEnumerable<PureStorageRecoverableVolumeGroupData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         /// <param name="value"> The RecoverableVolumeGroup items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoverableVolumeGroupListResult(IList<RecoverableVolumeGroupData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoverableVolumeGroupListResult(IList<PureStorageRecoverableVolumeGroupData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
         }
 
         /// <summary> The RecoverableVolumeGroup items on this page. </summary>
-        public IList<RecoverableVolumeGroupData> Value { get; }
+        public IList<PureStorageRecoverableVolumeGroupData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

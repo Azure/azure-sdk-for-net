@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             return message;
         }
 
-        internal HttpMessage CreateLatestLinkedSaaSRequest(Guid subscriptionId, string resourceGroupName, string reservationName, RequestContext context)
+        internal HttpMessage CreateGetLatestLinkedSaaSRequest(Guid subscriptionId, string resourceGroupName, string reservationName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

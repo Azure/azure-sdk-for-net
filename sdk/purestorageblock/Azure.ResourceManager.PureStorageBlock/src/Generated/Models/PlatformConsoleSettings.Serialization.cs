@@ -74,25 +74,25 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 throw new FormatException($"The model {nameof(PlatformConsoleSettings)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Enabled))
+            if (Optional.IsDefined(IsEnabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(Enabled.Value);
+                writer.WriteBooleanValue(IsEnabled.Value);
             }
-            if (Optional.IsDefined(Gui))
+            if (Optional.IsDefined(IsGui))
             {
                 writer.WritePropertyName("gui"u8);
-                writer.WriteObjectValue(Gui, options);
+                writer.WriteObjectValue(IsGui, options);
             }
-            if (Optional.IsDefined(Api))
+            if (Optional.IsDefined(IsApi))
             {
                 writer.WritePropertyName("api"u8);
-                writer.WriteObjectValue(Api, options);
+                writer.WriteObjectValue(IsApi, options);
             }
-            if (Optional.IsDefined(Cli))
+            if (Optional.IsDefined(IsCli))
             {
                 writer.WritePropertyName("cli"u8);
-                writer.WriteObjectValue(Cli, options);
+                writer.WriteObjectValue(IsCli, options);
             }
             if (Optional.IsCollectionDefined(Subnets))
             {
@@ -151,10 +151,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             {
                 return null;
             }
-            bool? enabled = default;
-            PlatformConsoleAccessSettings gui = default;
-            PlatformConsoleAccessSettings api = default;
-            PlatformConsoleAccessSettings cli = default;
+            bool? isEnabled = default;
+            PlatformConsoleAccessSettings isGui = default;
+            PlatformConsoleAccessSettings isApi = default;
+            PlatformConsoleAccessSettings isCli = default;
             IList<PlatformConsoleSubnet> subnets = default;
             string defaultUsername = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    enabled = prop.Value.GetBoolean();
+                    isEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("gui"u8))
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    gui = PlatformConsoleAccessSettings.DeserializePlatformConsoleAccessSettings(prop.Value, options);
+                    isGui = PlatformConsoleAccessSettings.DeserializePlatformConsoleAccessSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("api"u8))
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    api = PlatformConsoleAccessSettings.DeserializePlatformConsoleAccessSettings(prop.Value, options);
+                    isApi = PlatformConsoleAccessSettings.DeserializePlatformConsoleAccessSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cli"u8))
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    cli = PlatformConsoleAccessSettings.DeserializePlatformConsoleAccessSettings(prop.Value, options);
+                    isCli = PlatformConsoleAccessSettings.DeserializePlatformConsoleAccessSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("subnets"u8))
@@ -221,10 +221,10 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 }
             }
             return new PlatformConsoleSettings(
-                enabled,
-                gui,
-                api,
-                cli,
+                isEnabled,
+                isGui,
+                isApi,
+                isCli,
                 subnets ?? new ChangeTrackingList<PlatformConsoleSubnet>(),
                 defaultUsername,
                 additionalBinaryDataProperties);

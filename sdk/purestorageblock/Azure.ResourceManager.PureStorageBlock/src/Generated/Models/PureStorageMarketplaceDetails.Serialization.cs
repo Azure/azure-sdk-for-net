@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.PureStorageBlock;
 
 namespace Azure.ResourceManager.PureStorageBlock.Models
@@ -139,7 +140,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             string subscriptionId = default;
             PureStorageMarketplaceSubscriptionStatus? subscriptionStatus = default;
             PureStorageOfferDetails offerDetails = default;
-            string saaSResourceId = default;
+            ResourceIdentifier saaSResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -168,7 +169,11 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                 }
                 if (prop.NameEquals("saaSResourceId"u8))
                 {
-                    saaSResourceId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    saaSResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

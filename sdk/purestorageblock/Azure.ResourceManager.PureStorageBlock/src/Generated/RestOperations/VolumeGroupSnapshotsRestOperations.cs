@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             return message;
         }
 
-        internal HttpMessage CreateGetByVolumeGroupRequest(Guid subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName, string filter, string @orderby, int? maxCount, int? skip, RequestContext context)
+        internal HttpMessage CreateGetByVolumeGroupRequest(Guid subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName, string filter, string orderBy, int? maxCount, int? skip, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.PureStorageBlock
             {
                 uri.AppendQuery("$filter", filter, true);
             }
-            if (@orderby != null)
+            if (orderBy != null)
             {
-                uri.AppendQuery("$orderby", @orderby, true);
+                uri.AppendQuery("$orderby", orderBy, true);
             }
             if (maxCount != null)
             {
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             return message;
         }
 
-        internal HttpMessage CreateNextGetByVolumeGroupRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName, string filter, string @orderby, int? maxCount, int? skip, RequestContext context)
+        internal HttpMessage CreateNextGetByVolumeGroupRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string storagePoolName, string volumeGroupName, string filter, string orderBy, int? maxCount, int? skip, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

@@ -373,7 +373,7 @@ namespace Azure.ResourceManager.PureStorageBlock
             return message;
         }
 
-        internal HttpMessage CreateConfigurePlatformConsoleAuthRequest(Guid subscriptionId, string resourceGroupName, string storagePoolName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateConfigurePlatformConsoleAuthenticationRequest(Guid subscriptionId, string resourceGroupName, string storagePoolName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

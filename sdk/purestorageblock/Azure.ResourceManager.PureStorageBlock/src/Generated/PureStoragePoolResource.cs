@@ -426,14 +426,14 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="config"> Platform console authentication configuration. </param>
+        /// <param name="configuration"> Platform console authentication configuration. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="config"/> is null. </exception>
-        public virtual async Task<Response<PlatformConsoleAuthResult>> ConfigurePlatformConsoleAuthAsync(PlatformConsoleAuthConfig config, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="configuration"/> is null. </exception>
+        public virtual async Task<Response<PlatformConsoleAuthenticationResult>> ConfigurePlatformConsoleAuthenticationAsync(PlatformConsoleAuthenticationConfiguration configuration, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(config, nameof(config));
+            Argument.AssertNotNull(configuration, nameof(configuration));
 
-            using DiagnosticScope scope = _storagePoolsClientDiagnostics.CreateScope("PureStoragePoolResource.ConfigurePlatformConsoleAuth");
+            using DiagnosticScope scope = _storagePoolsClientDiagnostics.CreateScope("PureStoragePoolResource.ConfigurePlatformConsoleAuthentication");
             scope.Start();
             try
             {
@@ -441,9 +441,9 @@ namespace Azure.ResourceManager.PureStorageBlock
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _storagePoolsRestClient.CreateConfigurePlatformConsoleAuthRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PlatformConsoleAuthConfig.ToRequestContent(config), context);
+                HttpMessage message = _storagePoolsRestClient.CreateConfigurePlatformConsoleAuthenticationRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PlatformConsoleAuthenticationConfiguration.ToRequestContent(configuration), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PlatformConsoleAuthResult> response = Response.FromValue(PlatformConsoleAuthResult.FromResponse(result), result);
+                Response<PlatformConsoleAuthenticationResult> response = Response.FromValue(PlatformConsoleAuthenticationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -478,14 +478,14 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="config"> Platform console authentication configuration. </param>
+        /// <param name="configuration"> Platform console authentication configuration. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="config"/> is null. </exception>
-        public virtual Response<PlatformConsoleAuthResult> ConfigurePlatformConsoleAuth(PlatformConsoleAuthConfig config, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="configuration"/> is null. </exception>
+        public virtual Response<PlatformConsoleAuthenticationResult> ConfigurePlatformConsoleAuthentication(PlatformConsoleAuthenticationConfiguration configuration, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(config, nameof(config));
+            Argument.AssertNotNull(configuration, nameof(configuration));
 
-            using DiagnosticScope scope = _storagePoolsClientDiagnostics.CreateScope("PureStoragePoolResource.ConfigurePlatformConsoleAuth");
+            using DiagnosticScope scope = _storagePoolsClientDiagnostics.CreateScope("PureStoragePoolResource.ConfigurePlatformConsoleAuthentication");
             scope.Start();
             try
             {
@@ -493,9 +493,9 @@ namespace Azure.ResourceManager.PureStorageBlock
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _storagePoolsRestClient.CreateConfigurePlatformConsoleAuthRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PlatformConsoleAuthConfig.ToRequestContent(config), context);
+                HttpMessage message = _storagePoolsRestClient.CreateConfigurePlatformConsoleAuthenticationRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, PlatformConsoleAuthenticationConfiguration.ToRequestContent(configuration), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PlatformConsoleAuthResult> response = Response.FromValue(PlatformConsoleAuthResult.FromResponse(result), result);
+                Response<PlatformConsoleAuthenticationResult> response = Response.FromValue(PlatformConsoleAuthenticationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1639,11 +1639,11 @@ namespace Azure.ResourceManager.PureStorageBlock
             return GetPureStorageAvsVms().Get(avsVmId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of VolumeGroups in the <see cref="PureStoragePoolResource"/>. </summary>
-        /// <returns> An object representing collection of VolumeGroups and their operations over a VolumeGroupResource. </returns>
-        public virtual VolumeGroupCollection GetVolumeGroups()
+        /// <summary> Gets a collection of PureStorageVolumeGroups in the <see cref="PureStoragePoolResource"/>. </summary>
+        /// <returns> An object representing collection of PureStorageVolumeGroups and their operations over a PureStorageVolumeGroupResource. </returns>
+        public virtual PureStorageVolumeGroupCollection GetPureStorageVolumeGroups()
         {
-            return GetCachedClient(client => new VolumeGroupCollection(client, Id));
+            return GetCachedClient(client => new PureStorageVolumeGroupCollection(client, Id));
         }
 
         /// <summary> Get a volume group. </summary>
@@ -1652,11 +1652,11 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <exception cref="ArgumentNullException"> <paramref name="volumeGroupName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="volumeGroupName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<VolumeGroupResource>> GetVolumeGroupAsync(string volumeGroupName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PureStorageVolumeGroupResource>> GetPureStorageVolumeGroupAsync(string volumeGroupName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(volumeGroupName, nameof(volumeGroupName));
 
-            return await GetVolumeGroups().GetAsync(volumeGroupName, cancellationToken).ConfigureAwait(false);
+            return await GetPureStorageVolumeGroups().GetAsync(volumeGroupName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a volume group. </summary>
@@ -1665,31 +1665,18 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <exception cref="ArgumentNullException"> <paramref name="volumeGroupName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="volumeGroupName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<VolumeGroupResource> GetVolumeGroup(string volumeGroupName, CancellationToken cancellationToken = default)
+        public virtual Response<PureStorageVolumeGroupResource> GetPureStorageVolumeGroup(string volumeGroupName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(volumeGroupName, nameof(volumeGroupName));
 
-            return GetVolumeGroups().Get(volumeGroupName, cancellationToken);
+            return GetPureStorageVolumeGroups().Get(volumeGroupName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of RecoverableVolumeGroups in the <see cref="PureStoragePoolResource"/>. </summary>
-        /// <returns> An object representing collection of RecoverableVolumeGroups and their operations over a RecoverableVolumeGroupResource. </returns>
-        public virtual RecoverableVolumeGroupCollection GetRecoverableVolumeGroups()
+        /// <summary> Gets a collection of PureStorageRecoverableVolumeGroups in the <see cref="PureStoragePoolResource"/>. </summary>
+        /// <returns> An object representing collection of PureStorageRecoverableVolumeGroups and their operations over a PureStorageRecoverableVolumeGroupResource. </returns>
+        public virtual PureStorageRecoverableVolumeGroupCollection GetPureStorageRecoverableVolumeGroups()
         {
-            return GetCachedClient(client => new RecoverableVolumeGroupCollection(client, Id));
-        }
-
-        /// <summary> Get a recoverable volume group. </summary>
-        /// <param name="recoverableVolumeGroupName"> Name of the recoverable volume group. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="recoverableVolumeGroupName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="recoverableVolumeGroupName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<RecoverableVolumeGroupResource>> GetRecoverableVolumeGroupAsync(string recoverableVolumeGroupName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(recoverableVolumeGroupName, nameof(recoverableVolumeGroupName));
-
-            return await GetRecoverableVolumeGroups().GetAsync(recoverableVolumeGroupName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new PureStorageRecoverableVolumeGroupCollection(client, Id));
         }
 
         /// <summary> Get a recoverable volume group. </summary>
@@ -1698,11 +1685,24 @@ namespace Azure.ResourceManager.PureStorageBlock
         /// <exception cref="ArgumentNullException"> <paramref name="recoverableVolumeGroupName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recoverableVolumeGroupName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<RecoverableVolumeGroupResource> GetRecoverableVolumeGroup(string recoverableVolumeGroupName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PureStorageRecoverableVolumeGroupResource>> GetPureStorageRecoverableVolumeGroupAsync(string recoverableVolumeGroupName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoverableVolumeGroupName, nameof(recoverableVolumeGroupName));
 
-            return GetRecoverableVolumeGroups().Get(recoverableVolumeGroupName, cancellationToken);
+            return await GetPureStorageRecoverableVolumeGroups().GetAsync(recoverableVolumeGroupName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Get a recoverable volume group. </summary>
+        /// <param name="recoverableVolumeGroupName"> Name of the recoverable volume group. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoverableVolumeGroupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoverableVolumeGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<PureStorageRecoverableVolumeGroupResource> GetPureStorageRecoverableVolumeGroup(string recoverableVolumeGroupName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(recoverableVolumeGroupName, nameof(recoverableVolumeGroupName));
+
+            return GetPureStorageRecoverableVolumeGroups().Get(recoverableVolumeGroupName, cancellationToken);
         }
     }
 }

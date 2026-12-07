@@ -1,6 +1,6 @@
 directory: specification/purestorage/resource-manager/PureStorage.Block/PureStorageBlock
-commit: 9f6be8eef74780cdc69a88a4d6f634b9afdb4445
-repo: Azure/azure-rest-api-specs
+commit: 2a4bfefe9578da2cbc355779219ca64cedb12ec1
+repo: ArcturusZhang/azure-rest-api-specs
 additionalDirectories: 
 
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
