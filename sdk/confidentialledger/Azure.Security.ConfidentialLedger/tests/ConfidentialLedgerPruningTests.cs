@@ -863,7 +863,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
                         await client.GetConstitutionAsync(new RequestContext());
                         break;
                     default:
-                        await foreach (BinaryData _ in client.GetLedgerEntriesAsync("c1", null, null, null, new RequestContext()))
+                        await foreach (BinaryData _ in client.GetLedgerEntriesAsync("c1", null, null, null, null, new RequestContext()))
                         {
                         }
                         break;
@@ -941,7 +941,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
                     await client.PostLedgerEntryAsync(WaitUntil.Started, RequestContent.Create(new { contents = "x" }), "c1", new RequestContext());
                     break;
                 case "range":
-                    await foreach (BinaryData _ in client.GetLedgerEntriesAsync("c1", null, null, null, new RequestContext()))
+                    await foreach (BinaryData _ in client.GetLedgerEntriesAsync("c1", null, null, null, null, new RequestContext()))
                     {
                     }
                     break;

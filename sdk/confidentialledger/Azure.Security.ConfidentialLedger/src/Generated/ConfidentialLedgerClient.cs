@@ -384,10 +384,14 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="fromTransactionId"> Specify the first transaction ID in a range. </param>
         /// <param name="toTransactionId"> Specify the last transaction ID in a range. </param>
         /// <param name="tag"> Single tag. </param>
+        /// <param name="includePending">
+        /// If true, pending entries are included in the result. If omitted or false,
+        /// only committed entries are returned.
+        /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Pageable<BinaryData> GetLedgerEntries(string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context)
+        public virtual Pageable<BinaryData> GetLedgerEntries(string collectionId, string fromTransactionId, string toTransactionId, string tag, bool? includePending, RequestContext context)
         {
             return new GetLedgerEntriesCollectionResult(
                 this,
@@ -395,6 +399,7 @@ namespace Azure.Security.ConfidentialLedger
                 fromTransactionId,
                 toTransactionId,
                 tag,
+                includePending,
                 context,
                 "ConfidentialLedgerClient.GetLedgerEntries");
         }
@@ -412,10 +417,14 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="fromTransactionId"> Specify the first transaction ID in a range. </param>
         /// <param name="toTransactionId"> Specify the last transaction ID in a range. </param>
         /// <param name="tag"> Single tag. </param>
+        /// <param name="includePending">
+        /// If true, pending entries are included in the result. If omitted or false,
+        /// only committed entries are returned.
+        /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual AsyncPageable<BinaryData> GetLedgerEntriesAsync(string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context)
+        public virtual AsyncPageable<BinaryData> GetLedgerEntriesAsync(string collectionId, string fromTransactionId, string toTransactionId, string tag, bool? includePending, RequestContext context)
         {
             return new GetLedgerEntriesAsyncCollectionResult(
                 this,
@@ -423,6 +432,7 @@ namespace Azure.Security.ConfidentialLedger
                 fromTransactionId,
                 toTransactionId,
                 tag,
+                includePending,
                 context,
                 "ConfidentialLedgerClient.GetLedgerEntries");
         }
@@ -435,9 +445,13 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="fromTransactionId"> Specify the first transaction ID in a range. </param>
         /// <param name="toTransactionId"> Specify the last transaction ID in a range. </param>
         /// <param name="tag"> Single tag. </param>
+        /// <param name="includePending">
+        /// If true, pending entries are included in the result. If omitted or false,
+        /// only committed entries are returned.
+        /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Pageable<LedgerEntry> GetLedgerEntries(string collectionId = default, string fromTransactionId = default, string toTransactionId = default, string tag = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<LedgerEntry> GetLedgerEntries(string collectionId = default, string fromTransactionId = default, string toTransactionId = default, string tag = default, bool? includePending = default, CancellationToken cancellationToken = default)
         {
             return new GetLedgerEntriesCollectionResultOfT(
                 this,
@@ -445,6 +459,7 @@ namespace Azure.Security.ConfidentialLedger
                 fromTransactionId,
                 toTransactionId,
                 tag,
+                includePending,
                 cancellationToken.ToRequestContext(),
                 "ConfidentialLedgerClient.GetLedgerEntries");
         }
@@ -457,9 +472,13 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="fromTransactionId"> Specify the first transaction ID in a range. </param>
         /// <param name="toTransactionId"> Specify the last transaction ID in a range. </param>
         /// <param name="tag"> Single tag. </param>
+        /// <param name="includePending">
+        /// If true, pending entries are included in the result. If omitted or false,
+        /// only committed entries are returned.
+        /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual AsyncPageable<LedgerEntry> GetLedgerEntriesAsync(string collectionId = default, string fromTransactionId = default, string toTransactionId = default, string tag = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<LedgerEntry> GetLedgerEntriesAsync(string collectionId = default, string fromTransactionId = default, string toTransactionId = default, string tag = default, bool? includePending = default, CancellationToken cancellationToken = default)
         {
             return new GetLedgerEntriesAsyncCollectionResultOfT(
                 this,
@@ -467,6 +486,7 @@ namespace Azure.Security.ConfidentialLedger
                 fromTransactionId,
                 toTransactionId,
                 tag,
+                includePending,
                 cancellationToken.ToRequestContext(),
                 "ConfidentialLedgerClient.GetLedgerEntries");
         }

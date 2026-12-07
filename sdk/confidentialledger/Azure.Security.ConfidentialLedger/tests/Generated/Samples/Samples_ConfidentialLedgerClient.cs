@@ -1581,7 +1581,7 @@ roleActions = new object[]
             TokenCredential credential = new DefaultAzureCredential();
             ConfidentialLedgerClient client = new ConfidentialLedgerClient(null, credential);
 
-            foreach (BinaryData item in client.GetLedgerEntries(null, "2.15", "2.20", null, null))
+            foreach (BinaryData item in client.GetLedgerEntries(null, "2.15", "2.20", null, true, new RequestContext()))
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("contents").ToString());
@@ -1595,7 +1595,7 @@ roleActions = new object[]
             TokenCredential credential = new DefaultAzureCredential();
             ConfidentialLedgerClient client = new ConfidentialLedgerClient(null, credential);
 
-            await foreach (BinaryData item in client.GetLedgerEntriesAsync(null, "2.15", "2.20", null, null))
+            await foreach (BinaryData item in client.GetLedgerEntriesAsync(null, "2.15", "2.20", null, true, new RequestContext()))
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("contents").ToString());

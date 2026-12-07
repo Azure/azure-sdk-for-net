@@ -916,6 +916,7 @@ namespace Azure.Security.ConfidentialLedger
             private readonly string _fromTransactionId;
             private readonly string _toTransactionId;
             private readonly string _tag;
+            private readonly bool? _includePending;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -925,15 +926,20 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="fromTransactionId"> Specify the first transaction ID in a range. </param>
             /// <param name="toTransactionId"> Specify the last transaction ID in a range. </param>
             /// <param name="tag"> Single tag. </param>
+            /// <param name="includePending">
+            /// If true, pending entries are included in the result. If omitted or false,
+            /// only committed entries are returned.
+            /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerEntriesCollectionResult(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetLedgerEntriesCollectionResult(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _collectionId = collectionId;
                 _fromTransactionId = fromTransactionId;
                 _toTransactionId = toTransactionId;
                 _tag = tag;
+                _includePending = includePending;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -973,7 +979,7 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetLedgerEntriesRequest(nextLink, _collectionId, _fromTransactionId, _toTransactionId, _tag, _context) : _client.CreateGetLedgerEntriesRequest(_collectionId, _fromTransactionId, _toTransactionId, _tag, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetLedgerEntriesRequest(nextLink, _collectionId, _fromTransactionId, _toTransactionId, _tag, _includePending, _context) : _client.CreateGetLedgerEntriesRequest(_collectionId, _fromTransactionId, _toTransactionId, _tag, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -995,6 +1001,7 @@ namespace Azure.Security.ConfidentialLedger
             private readonly string _fromTransactionId;
             private readonly string _toTransactionId;
             private readonly string _tag;
+            private readonly bool? _includePending;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1004,15 +1011,20 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="fromTransactionId"> Specify the first transaction ID in a range. </param>
             /// <param name="toTransactionId"> Specify the last transaction ID in a range. </param>
             /// <param name="tag"> Single tag. </param>
+            /// <param name="includePending">
+            /// If true, pending entries are included in the result. If omitted or false,
+            /// only committed entries are returned.
+            /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerEntriesAsyncCollectionResult(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetLedgerEntriesAsyncCollectionResult(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _collectionId = collectionId;
                 _fromTransactionId = fromTransactionId;
                 _toTransactionId = toTransactionId;
                 _tag = tag;
+                _includePending = includePending;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1061,7 +1073,7 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetLedgerEntriesRequest(nextLink, _collectionId, _fromTransactionId, _toTransactionId, _tag, _context) : _client.CreateGetLedgerEntriesRequest(_collectionId, _fromTransactionId, _toTransactionId, _tag, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetLedgerEntriesRequest(nextLink, _collectionId, _fromTransactionId, _toTransactionId, _tag, _includePending, _context) : _client.CreateGetLedgerEntriesRequest(_collectionId, _fromTransactionId, _toTransactionId, _tag, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1091,6 +1103,7 @@ namespace Azure.Security.ConfidentialLedger
             private readonly string _fromTransactionId;
             private readonly string _toTransactionId;
             private readonly string _tag;
+            private readonly bool? _includePending;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1100,15 +1113,20 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="fromTransactionId"> Specify the first transaction ID in a range. </param>
             /// <param name="toTransactionId"> Specify the last transaction ID in a range. </param>
             /// <param name="tag"> Single tag. </param>
+            /// <param name="includePending">
+            /// If true, pending entries are included in the result. If omitted or false,
+            /// only committed entries are returned.
+            /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerEntriesCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetLedgerEntriesCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _collectionId = collectionId;
                 _fromTransactionId = fromTransactionId;
                 _toTransactionId = toTransactionId;
                 _tag = tag;
+                _includePending = includePending;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1143,7 +1161,7 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetLedgerEntriesRequest(nextLink, _collectionId, _fromTransactionId, _toTransactionId, _tag, _context) : _client.CreateGetLedgerEntriesRequest(_collectionId, _fromTransactionId, _toTransactionId, _tag, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetLedgerEntriesRequest(nextLink, _collectionId, _fromTransactionId, _toTransactionId, _tag, _includePending, _context) : _client.CreateGetLedgerEntriesRequest(_collectionId, _fromTransactionId, _toTransactionId, _tag, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1165,6 +1183,7 @@ namespace Azure.Security.ConfidentialLedger
             private readonly string _fromTransactionId;
             private readonly string _toTransactionId;
             private readonly string _tag;
+            private readonly bool? _includePending;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
@@ -1174,15 +1193,20 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="fromTransactionId"> Specify the first transaction ID in a range. </param>
             /// <param name="toTransactionId"> Specify the last transaction ID in a range. </param>
             /// <param name="tag"> Single tag. </param>
+            /// <param name="includePending">
+            /// If true, pending entries are included in the result. If omitted or false,
+            /// only committed entries are returned.
+            /// </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetLedgerEntriesAsyncCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetLedgerEntriesAsyncCollectionResultOfT(ConfidentialLedgerClient client, string collectionId, string fromTransactionId, string toTransactionId, string tag, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _collectionId = collectionId;
                 _fromTransactionId = fromTransactionId;
                 _toTransactionId = toTransactionId;
                 _tag = tag;
+                _includePending = includePending;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -1226,7 +1250,7 @@ namespace Azure.Security.ConfidentialLedger
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetLedgerEntriesRequest(nextLink, _collectionId, _fromTransactionId, _toTransactionId, _tag, _context) : _client.CreateGetLedgerEntriesRequest(_collectionId, _fromTransactionId, _toTransactionId, _tag, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetLedgerEntriesRequest(nextLink, _collectionId, _fromTransactionId, _toTransactionId, _tag, _includePending, _context) : _client.CreateGetLedgerEntriesRequest(_collectionId, _fromTransactionId, _toTransactionId, _tag, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

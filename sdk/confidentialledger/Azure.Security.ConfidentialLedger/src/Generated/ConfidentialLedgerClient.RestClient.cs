@@ -185,7 +185,7 @@ namespace Azure.Security.ConfidentialLedger
             return message;
         }
 
-        internal HttpMessage CreateGetLedgerEntriesRequest(string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context)
+        internal HttpMessage CreateGetLedgerEntriesRequest(string collectionId, string fromTransactionId, string toTransactionId, string tag, bool? includePending, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -210,6 +210,10 @@ namespace Azure.Security.ConfidentialLedger
             {
                 uri.AppendQuery("tag", tag, true);
             }
+            if (includePending != null)
+            {
+                uri.AppendQuery("includePending", TypeFormatters.ConvertToString(includePending), true);
+            }
             HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200);
             Request request = message.Request;
             request.Uri = uri;
@@ -218,7 +222,7 @@ namespace Azure.Security.ConfidentialLedger
             return message;
         }
 
-        internal HttpMessage CreateNextGetLedgerEntriesRequest(Uri nextPage, string collectionId, string fromTransactionId, string toTransactionId, string tag, RequestContext context)
+        internal HttpMessage CreateNextGetLedgerEntriesRequest(Uri nextPage, string collectionId, string fromTransactionId, string toTransactionId, string tag, bool? includePending, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
