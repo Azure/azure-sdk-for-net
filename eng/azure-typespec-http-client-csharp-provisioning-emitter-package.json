@@ -15,5 +15,8 @@
     "@typespec/openapi": "1.18.0",
     "@typespec/rest": "0.88.0",
     "@typespec/versioning": "0.88.0"
+  },
+  "overrides": {
+    "@azure-tools/typespec-azure-resource-manager": "$@azure-tools/typespec-azure-resource-manager"
   }
 }
