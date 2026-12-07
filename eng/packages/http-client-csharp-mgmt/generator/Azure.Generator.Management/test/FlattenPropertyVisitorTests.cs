@@ -1103,7 +1103,7 @@ namespace Azure.Generator.Mgmt.Tests
         }
 
         [Test]
-        public void TestBackwardCompatDirectListArgumentIsNullCoalesced()
+        public void TestBackwardCompatDirectListArgumentPreservesOmittedList()
         {
             var requiredFeaturesProperty = InputFactory.Property("requiredFeatures", InputFactory.Array(InputPrimitiveType.String), serializedName: "requiredFeatures");
             var parentModel = InputFactory.Model(
@@ -1139,9 +1139,13 @@ namespace Azure.Generator.Mgmt.Tests
             var keywordExpression = statement!.Expression as KeywordExpression;
             var newInstance = keywordExpression!.Expression as NewInstanceExpression;
             var requiredFeaturesArgument = newInstance!.Parameters[requiredFeaturesIndex].ToDisplayString();
-            Assert.That(requiredFeaturesArgument, Does.Contain("requiredFeatures ??"));
+            // A null factory input stays an undefined (omitted) collection on the wire instead of
+            // materializing an empty list, so the argument is a null-preserving ternary, not a
+            // null-coalescing expression.
+            Assert.That(requiredFeaturesArgument, Does.Contain("requiredFeatures is null"));
             Assert.That(requiredFeaturesArgument, Does.Contain("ChangeTrackingList<string>"));
             Assert.That(requiredFeaturesArgument, Does.Contain("ToList()"));
+            Assert.That(requiredFeaturesArgument, Does.Not.Contain("requiredFeatures ??"));
         }
 
         [Test]

@@ -1814,7 +1814,7 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(Encoding.UTF8.GetString(diagnostics.ToArray()), Does.Not.Contain("\"severity\":\"error\""));
 
             var body = method.BodyStatements!.ToDisplayString();
-            Assert.That(body, Does.Not.Contain("??= new ChangeTrackingList"),
+            Assert.That(body, Does.Not.Contain("agentHostingConfigurations ??="),
                 "The rebuilt return handles null itself; the preamble would defeat its null check.");
             Assert.That(body, Does.Contain("ToList()"));
         }
@@ -1823,22 +1823,21 @@ namespace Azure.Generator.Mgmt.Tests
         public void DefaultFilledFactoryOverloadInitializesNewGetOnlyCollections()
         {
             // Regression for #65411: a same-arity direct construction containing only `default`
-            // arguments and no matching historical inputs for the new collections must still be
-            // repaired to empty collections. The fallback used to report no change for an
+            // arguments must still be repaired to empty collections when none of the old overload's
+            // parameters match any constructor slot. The fallback used to report no change for an
             // already-default slot and discard the new collection instances, leaving the model
-            // with null collections.
+            // with null collections. The old signature deliberately carries only an unrelated
+            // legacy parameter so no slot matches and every slot falls through to the default path.
             var (plugin, model, _) = CreateAccountPropertiesPlugin();
             var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
             var signature = new MethodSignature("AccountProperties", null, MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
                 model.Type, null,
                 [
-                    new ParameterProvider("endpoint", $"", typeof(string), Default,
-                        property: model.Properties.Single(p => p.Name == "Endpoint")),
                     new ParameterProvider("legacyValue", $"", typeof(string), Default)
                 ],
                 Attributes: [new AttributeStatement(typeof(EditorBrowsableAttribute), FrameworkEnumValue(EditorBrowsableState.Never))]);
             var method = new MethodProvider(signature,
-                Return(New.Instance(model.Type, [Default, Default, Default, Default])), factory);
+                Return(New.Instance(model.Type, [Default, Default, Default, Default, Default])), factory);
             factory.Update(methods: [method]);
             using var diagnostics = CaptureDiagnostics(plugin);
             _ = plugin.Object.GetWriter(factory).Write();
