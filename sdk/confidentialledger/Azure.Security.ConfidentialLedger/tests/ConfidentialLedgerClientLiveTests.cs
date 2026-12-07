@@ -656,7 +656,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
         private async Task<(string TransactionId, string StringResult)> GetFirstTransactionIdFromGetEntries()
         {
             string stringResult = "Loading";
-            var result = Client.GetLedgerEntriesAsync(null, null, null, null, new RequestContext());
+            var result = Client.GetLedgerEntriesAsync(null, null, null, null, null, new RequestContext());
             bool first = true;
             Response response = null;
 
@@ -677,7 +677,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
             while (stringResult.Contains("Loading"))
             {
                 first = true;
-                result = Client.GetLedgerEntriesAsync(null, null, null, null, new RequestContext());
+                result = Client.GetLedgerEntriesAsync(null, null, null, null, null, new RequestContext());
                 await foreach (var page in result.AsPages())
                 {
                     if (first)
