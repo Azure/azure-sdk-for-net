@@ -715,7 +715,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
         public virtual Azure.Pageable<System.BinaryData> GetLedgerEntries(string collectionId, string fromTransactionId, string toTransactionId, Azure.RequestContext context)
-            => GetLedgerEntries(collectionId: collectionId, fromTransactionId: fromTransactionId, toTransactionId: toTransactionId, tag: null, context: context);
+            => GetLedgerEntries(collectionId: collectionId, fromTransactionId: fromTransactionId, toTransactionId: toTransactionId, tag: null, includePending: null, context: context);
 
         /// <summary>
         /// [Protocol Method] Gets all ledger entries.
@@ -733,7 +733,7 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="context"> The request context, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <returns> The response returned from the service. </returns>
         public virtual Azure.AsyncPageable<System.BinaryData> GetLedgerEntriesAsync(string collectionId, string fromTransactionId, string toTransactionId, Azure.RequestContext context)
-            => GetLedgerEntriesAsync(collectionId: collectionId, fromTransactionId: fromTransactionId, toTransactionId: toTransactionId, tag: null, context: context);
+            => GetLedgerEntriesAsync(collectionId: collectionId, fromTransactionId: fromTransactionId, toTransactionId: toTransactionId, tag: null, includePending: null, context: context);
 
         /// <summary>
         /// [Protocol Method] Gets all ledger entries.
@@ -818,8 +818,8 @@ namespace Azure.Security.ConfidentialLedger
             while (true)
             {
                 using HttpMessage message = nextPage == null
-                    ? CreateGetLedgerEntriesRequest(collectionId, null, null, null, context)
-                    : CreateNextGetLedgerEntriesRequest(nextPage, collectionId, null, null, null, context);
+                    ? CreateGetLedgerEntriesRequest(collectionId, null, null, null, null, context)
+                    : CreateNextGetLedgerEntriesRequest(nextPage, collectionId, null, null, null, null, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 using JsonDocument document = JsonDocument.Parse(response.Content);
                 JsonElement root = document.RootElement;
@@ -857,8 +857,8 @@ namespace Azure.Security.ConfidentialLedger
             while (true)
             {
                 using HttpMessage message = nextPage == null
-                    ? CreateGetLedgerEntriesRequest(collectionId, null, null, null, context)
-                    : CreateNextGetLedgerEntriesRequest(nextPage, collectionId, null, null, null, context);
+                    ? CreateGetLedgerEntriesRequest(collectionId, null, null, null, null, context)
+                    : CreateNextGetLedgerEntriesRequest(nextPage, collectionId, null, null, null, null, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 using JsonDocument document = JsonDocument.Parse(response.Content);
                 JsonElement root = document.RootElement;

@@ -34,7 +34,7 @@ namespace Azure.Security.ConfidentialLedger
         /// A <c>404</c> response with <c>error.code == "OperationNotFound"</c> indicates the operation
         /// status has been evicted after the gateway's operation-record retention period. The underlying
         /// write may or may not have committed and the caller must reconcile out of band (for example via
-        /// <see cref="GetLedgerEntries(string, string, string, string, RequestContext)"/>).
+        /// <see cref="GetLedgerEntries(string, string, string, string, bool?, RequestContext)"/>).
         /// </remarks>
         /// <param name="operationId"> The Ledger Gateway operation id returned on the <c>202 Accepted</c> response. </param>
         /// <param name="context"> The request context, which can override default behaviors of the client pipeline on a per-call basis. </param>
