@@ -131,7 +131,7 @@ internal class SerializationVisitor : ScmLibraryVisitor
             ? "PersistableModelCreateCore"
             : "JsonModelCreateCore";
         var arguments = method.Signature.Parameters.Select(p => p.AsArgument()).ToArray();
-        var body = This.Invoke(createCoreMethodName, arguments).CastTo(returnType);
+        var body = new InvokeMethodExpression(null, createCoreMethodName, arguments).CastTo(returnType);
         method.Update(signature: method.Signature, bodyStatements: new MethodBodyStatement[] { Return(body) });
         return true;
     }
