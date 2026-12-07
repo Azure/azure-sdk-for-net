@@ -735,6 +735,41 @@ Describe 'Export-PrReReviewDependencyReport' {
         $conditional | Should -Match ([regex]::Escape("Microsoft.Bcl.AsyncInterfaces 8.0.0 in ``$path``"))
         $conditional | Should -Match ([regex]::Escape("System.Memory.Data 8.0.1 in ``$path``"))
     }
+
+    It 'looks up every package a changed line pins' {
+        $patch = "@@ -1,2 +1,2 @@`n <Project>`n" +
+            "-    <PackageVersion Include=`"OpenAI`" Version=`"2.14.0`" /><PackageVersion Include=`"Azure.AI.Extensions.OpenAI`" Version=`"3.0.0-alpha.20261027.4`" />`n" +
+            "+    <PackageVersion Include=`"OpenAI`" Version=`"2.15.0`" /><PackageVersion Include=`"Azure.AI.Extensions.OpenAI`" Version=`"3.0.0-alpha.20261110.1`" />"
+
+        $report = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch $patch)
+
+        $report | Should -Match '(?m)^## OpenAI 2\.15\.0$'
+        $report | Should -Match '(?m)^## Azure\.AI\.Extensions\.OpenAI 3\.0\.0-alpha\.20261110\.1$'
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 2 (was 3.0.0-alpha.20261027.4)'))
+    }
+
+    It 'reads a changed line of unfinished package items within seconds' {
+        $patch = "@@ -0,0 +1 @@`n+" + ('<PackageReference ' * 10000)
+
+        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch)
+
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+    }
+
+    It 'reads a file of <Label> within seconds' -ForEach @(
+        @{ Label = 'package items that never close'; Head = '<PackageVersion Include="A" Version="1.0.0" ' * 60000 }
+        @{ Label = 'unclosed comments'; Head = '<!-- ' * 20000 }
+        @{ Label = 'item groups that never close'; Head = '<ItemGroup ' * 6000 }
+    ) {
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $Head }
+
+        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1 -Exactly
+    }
 }
 
 Describe 'Invoke-PrReReviewInputExport.ps1' {
