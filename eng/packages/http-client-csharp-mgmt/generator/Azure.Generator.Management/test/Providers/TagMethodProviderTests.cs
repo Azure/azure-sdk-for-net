@@ -185,6 +185,43 @@ namespace Azure.Generator.Management.Tests.Providers
             Assert.That(bodyStatements.IndexOf("PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags[key] = value;")));
         }
 
+        [TestCase("SetTags", false)]
+        [TestCase("SetTagsAsync", true)]
+        [TestCase("AddTag", false)]
+        [TestCase("AddTagAsync", true)]
+        [TestCase("RemoveTag", false)]
+        [TestCase("RemoveTagAsync", true)]
+        public void Verify_TagPatchHookWithLocalNameIsQualified(string methodName, bool isAsync)
+        {
+            string[] customizationSources =
+            [
+                """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    internal class CodeGenTagPatchHookAttribute : System.Attribute
+                    {
+                        public CodeGenTagPatchHookAttribute(string methodName) { }
+                    }
+                }
+
+                namespace Samples
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    [CodeGenTagPatchHook(nameof(patch))]
+                    public partial class ResponseTypeResource
+                    {
+                        private void patch(ResponseTypeData patch, ResponseTypeData current) { }
+                    }
+                }
+                """
+            ];
+
+            var method = GetTagMethodByName(methodName, isAsync, customizationSources);
+            var body = method.BodyStatements?.ToDisplayString();
+            Assert.That(body, Does.Contain("this.patch(patch, current);"));
+        }
+
         [TestCase]
         public void Verify_NoTagMethods_WhenPatchHasNoBody()
         {

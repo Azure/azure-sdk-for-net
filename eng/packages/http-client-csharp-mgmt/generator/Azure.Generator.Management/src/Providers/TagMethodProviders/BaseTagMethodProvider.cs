@@ -270,7 +270,8 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
 
                 if (_resource.TagPatchHookMethodName is not null)
                 {
-                    statements.Add(new InvokeMethodExpression(null, _resource.TagPatchHookMethodName, [patchVar, resourceDataVar]).Terminate());
+                    // Custom hook names can collide with generated locals or parameters.
+                    statements.Add(This.Invoke(_resource.TagPatchHookMethodName, [patchVar, resourceDataVar]).Terminate());
                 }
 
                 // Apply the specific tag operation to the patch
