@@ -145,9 +145,6 @@ The package uses the Spector test framework for end-to-end testing of generated 
 
 # Get Spector test coverage (outputs to ./generator/artifacts/coverage, not checked in)
 ./eng/scripts/Get-Spector-Coverage.ps1
-
-# Get Spector test coverage without rebuilding the emitter and generator first
-./eng/scripts/Get-Spector-Coverage.ps1 -SkipBuild
 ```
 
 ### Test Project Generation
@@ -163,10 +160,6 @@ Generate test projects to validate the emitter and generator:
 
 # Generate with stubbed mode disabled
 ./eng/scripts/Generate.ps1 -Stubbed $false
-
-# Limit the number of projects generated concurrently (defaults to the
-# CSHARP_GENERATION_PARALLELISM environment variable, or the processor count)
-./eng/scripts/Generate.ps1 -GenerationParallelism 2
 ```
 
 ## Code Generation
