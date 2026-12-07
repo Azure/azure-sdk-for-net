@@ -19,7 +19,7 @@ yield return update;
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 dotnet add package OpenAI
 ```
 

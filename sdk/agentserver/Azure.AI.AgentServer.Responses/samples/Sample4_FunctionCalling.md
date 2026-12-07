@@ -5,7 +5,7 @@ This sample shows the two-turn function calling pattern where the server emits a
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Implement the handler

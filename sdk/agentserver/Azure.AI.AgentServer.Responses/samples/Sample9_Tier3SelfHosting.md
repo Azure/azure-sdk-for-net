@@ -5,7 +5,7 @@ This sample demonstrates the **Tier 3** developer experience for the Responses p
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Add the Responses protocol to your existing app

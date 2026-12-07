@@ -1,6 +1,6 @@
 # Release History
 
-## 1.0.0-beta.10 (Unreleased)
+## 1.0.0 (2026-12-07)
 
 ### Features Added
 - Preserve experimental (`AAAS005`) original-subject context during response handler execution, including active resilient tasks. Queued non-streaming steering turns and recovered tasks do not retain attribution.
@@ -120,7 +120,7 @@
   handoffs ([#63636](https://github.com/Azure/azure-sdk-for-net/issues/63636)).
 
 ### Other Changes
-- The package now depends on `OpenAI` 2.15.0 or later and on `Azure.AI.Extensions.OpenAI`,
+- The package now depends on `OpenAI` 2.15.0 or later and on `Azure.AI.Extensions.OpenAI` 3.0.0 or later,
   because their types appear in its public API. Applications that pin an older `OpenAI` version
   must raise it.
 - Request validation now covers eight more tool types from the Foundry spec (`a2a`,
