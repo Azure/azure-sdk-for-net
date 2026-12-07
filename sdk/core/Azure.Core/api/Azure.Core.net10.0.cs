@@ -396,14 +396,17 @@ namespace Azure.Core
         public static Azure.Core.ClientOptions Default { get { throw null; } }
         public Azure.Core.DiagnosticsOptions Diagnostics { get { throw null; } }
         protected int MaxApplicationIdLength { get { throw null; } set { } }
-        public System.Collections.Generic.IList<System.ClientModel.Primitives.ModelProxy> ModelProxies { get { throw null; } }
         public Azure.Core.RetryOptions Retry { get { throw null; } }
         public Azure.Core.Pipeline.HttpPipelinePolicy? RetryPolicy { get { throw null; } set { } }
         public Azure.Core.Pipeline.HttpPipelineTransport Transport { get { throw null; } set { } }
         public void AddPolicy(Azure.Core.Pipeline.HttpPipelinePolicy policy, Azure.Core.HttpPipelinePosition position) { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public void AddProxy<T>(System.ClientModel.Primitives.PersistableModelProxy<T> proxy) { }
         public override bool Equals(object? obj) { throw null; }
         public override int GetHashCode() { throw null; }
         public override string? ToString() { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public bool TryCreateModelReaderWriterOptions(string format, [System.Diagnostics.CodeAnalysis.NotNullWhenAttribute(true)] out System.ClientModel.Primitives.ModelReaderWriterOptions? options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct ContentType : System.IEquatable<Azure.Core.ContentType>, System.IEquatable<string>

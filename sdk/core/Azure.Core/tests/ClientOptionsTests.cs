@@ -1,10 +1,11 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+#pragma warning disable SCME0007 // Model proxies are experimental
+
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text.Json;
 using Azure.Core.Pipeline;
@@ -18,110 +19,93 @@ namespace Azure.Core.Tests
     public class ClientOptionsTests
     {
         [Test]
-        public void ModelProxies_IsEmptyMutableAndStable()
+        public void AddProxy_RejectsNull()
         {
             var options = new TestClientOptions();
 
-            Assert.That(options.ModelProxies, Is.Empty);
-            Assert.IsFalse(options.ModelProxies.IsReadOnly);
-            Assert.AreSame(options.ModelProxies, options.ModelProxies);
-            Assert.IsNull(typeof(ClientOptions).GetProperty(nameof(ClientOptions.ModelProxies))!.GetSetMethod());
+            Assert.Throws<ArgumentNullException>(() => options.AddProxy<TestJsonModel>(null!));
+            Assert.IsFalse(options.TryCreateModelReaderWriterOptions("W", out _));
         }
 
         [Test]
-        public void ModelProxies_KeepOrderAndSupportListOperations()
+        public void TryCreateModelReaderWriterOptions_WithoutProxies_ReturnsFalse()
         {
             var options = new TestClientOptions();
-            var first = new LabelProxy("first");
-            var second = new LabelProxy("second");
-            var third = new LabelProxy("third");
-            var replacement = new LabelProxy("replacement");
 
-            options.ModelProxies.Add(first);
-            options.ModelProxies.Add(second);
-            options.ModelProxies.Insert(0, third);
-            Assert.That(options.ModelProxies, Is.EqualTo(new ModelProxy[] { third, first, second }));
-            Assert.AreEqual(1, options.ModelProxies.IndexOf(first));
-            Assert.IsTrue(options.ModelProxies.Contains(second));
-
-            options.ModelProxies[1] = replacement;
-            Assert.IsTrue(options.ModelProxies.Remove(third));
-            Assert.IsFalse(options.ModelProxies.Remove(first));
-            var copy = new ModelProxy[2];
-            options.ModelProxies.CopyTo(copy, 0);
-            Assert.That(copy, Is.EqualTo(new ModelProxy[] { replacement, second }));
-
-            options.ModelProxies.RemoveAt(0);
-            Assert.That(options.ModelProxies, Is.EqualTo(new ModelProxy[] { second }));
-
-            options.ModelProxies.Clear();
-            Assert.That(options.ModelProxies, Is.Empty);
+            Assert.IsFalse(options.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions modelOptions));
+            Assert.IsNull(modelOptions);
         }
 
         [Test]
-        public void ModelProxies_RejectNull()
+        public void TryCreateModelReaderWriterOptions_NullFormat_Throws()
         {
             var options = new TestClientOptions();
-            options.ModelProxies.Add(new LabelProxy("existing"));
 
-            Assert.Throws<ArgumentNullException>(() => options.ModelProxies.Add(null!));
-            Assert.Throws<ArgumentNullException>(() => options.ModelProxies.Insert(0, null!));
-            Assert.Throws<ArgumentNullException>(() => options.ModelProxies[0] = null!);
-            Assert.AreEqual(1, options.ModelProxies.Count);
+            Assert.AreEqual("format", Assert.Throws<ArgumentNullException>(() => options.TryCreateModelReaderWriterOptions(null!, out _))!.ParamName);
         }
 
         [Test]
-        public void ModelProxies_AreCopiedIntoAnIndependentCollection()
-        {
-            // Options created with the protected constructors are copied from ClientOptions.Default.
-            var first = new LabelProxy("first");
-            var second = new LabelProxy("second");
-            ClientOptions.Default.ModelProxies.Add(first);
-            ClientOptions.Default.ModelProxies.Add(second);
-
-            var options = new TestClientOptions();
-
-            Assert.AreNotSame(ClientOptions.Default.ModelProxies, options.ModelProxies);
-            Assert.IsFalse(options.ModelProxies.IsReadOnly);
-            Assert.That(options.ModelProxies, Is.EqualTo(new ModelProxy[] { first, second }));
-
-            options.ModelProxies.RemoveAt(0);
-            options.ModelProxies.Add(new LabelProxy("third"));
-            ClientOptions.Default.ModelProxies.Add(new LabelProxy("fourth"));
-
-            Assert.AreEqual(3, ClientOptions.Default.ModelProxies.Count);
-            Assert.AreSame(first, ClientOptions.Default.ModelProxies[0]);
-            Assert.AreEqual(2, options.ModelProxies.Count);
-            Assert.AreSame(second, options.ModelProxies[0]);
-        }
-
-        [Test]
-        public void ModelProxies_ApplyThroughClientModelReaderWriterOptions()
+        public void AddProxy_AppliesToModelReaderWriterOptionsCreatedFromTheOptions()
         {
             var options = new TestClientOptions();
-            options.ModelProxies.Add(new LabelProxy("proxy"));
+            options.AddProxy(new LabelProxy("proxy"));
 
-            ModelReaderWriterOptions clientOptions = CreateModelReaderWriterOptions(options);
-            BinaryData written = ModelReaderWriter.Write(new TestJsonModel { Name = "original", Value = 5 }, clientOptions);
-            TestJsonModel read = ModelReaderWriter.Read<TestJsonModel>(BinaryData.FromString("{\"name\":\"payload\",\"value\":7}"), clientOptions);
+            ModelReaderWriterOptions modelOptions = CreateModelReaderWriterOptions(options);
+            TestJsonModel read = ModelReaderWriter.Read<TestJsonModel>(BinaryData.FromString("{\"name\":\"payload\",\"value\":7}"), modelOptions)!;
 
-            StringAssert.Contains("\"name\":\"proxy:original\"", written.ToString());
+            Assert.AreEqual("proxy:original", WriteName("original", modelOptions));
             Assert.AreEqual("proxy", read.Name);
             Assert.AreEqual(7, read.Value);
-
-            BinaryData unproxied = ModelReaderWriter.Write(new TestJsonModel { Name = "original" }, CreateModelReaderWriterOptions(new TestClientOptions()));
-            StringAssert.Contains("\"name\":\"original\"", unproxied.ToString());
         }
 
-        // Builds the options a client uses to read and write models from the proxies on its client options.
+        [Test]
+        public void TryCreateModelReaderWriterOptions_ReturnsANewCopyEachTime()
+        {
+            var options = new TestClientOptions();
+            options.AddProxy(new LabelProxy("first", handles: "a"));
+
+            Assert.IsTrue(options.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions first));
+            Assert.IsTrue(options.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions second));
+            Assert.AreEqual("W", first.Format);
+            Assert.AreNotSame(first, second);
+
+            // The copy doesn't see proxies added to the client options afterward.
+            options.AddProxy(new LabelProxy("later", handles: "b"));
+            Assert.AreEqual("first:a", WriteName("a", first));
+            Assert.AreEqual("b", WriteName("b", first));
+            Assert.AreEqual("later:b", WriteName("b", CreateModelReaderWriterOptions(options)));
+        }
+
+        [Test]
+        public void AddProxy_OnDefault_IsCopiedIntoOptionsCreatedAfterward()
+        {
+            // Options created with the protected constructors copy the proxies added to ClientOptions.Default so far.
+            var before = new TestClientOptions();
+            ClientOptions.Default.AddProxy(new LabelProxy("default", handles: "a"));
+            var after = new TestClientOptions();
+            after.AddProxy(new LabelProxy("after", handles: "b"));
+
+            Assert.IsFalse(before.TryCreateModelReaderWriterOptions("W", out _));
+            ModelReaderWriterOptions afterOptions = CreateModelReaderWriterOptions(after);
+            Assert.AreEqual("default:a", WriteName("a", afterOptions));
+            Assert.AreEqual("after:b", WriteName("b", afterOptions));
+
+            // Proxies added to the copy don't flow back to ClientOptions.Default.
+            Assert.AreEqual("b", WriteName("b", CreateModelReaderWriterOptions(new TestClientOptions())));
+        }
+
+        // Builds the options a client uses to read and write models from the proxies added to its client options.
         private static ModelReaderWriterOptions CreateModelReaderWriterOptions(ClientOptions clientOptions)
         {
-            var options = new ModelReaderWriterOptions("W");
-            foreach (ModelProxy proxy in clientOptions.ModelProxies)
-            {
-                options.Proxies.Add(proxy);
-            }
+            Assert.IsTrue(clientOptions.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions options));
             return options;
+        }
+
+        private static string WriteName(string name, ModelReaderWriterOptions options)
+        {
+            BinaryData written = ModelReaderWriter.Write(new TestJsonModel { Name = name }, options);
+            using JsonDocument document = JsonDocument.Parse(written);
+            return document.RootElement.GetProperty("name").GetString()!;
         }
 
         [TearDown]
@@ -384,26 +368,23 @@ namespace Azure.Core.Tests
         {
         }
 
-        private sealed class LabelProxy : ModelProxy<TestJsonModel>, IJsonModel<TestJsonModel>
+        // Writes "label:name" and reads models named after the label. When handles is set, it only writes models with
+        // that name.
+        private sealed class LabelProxy : PersistableModelProxy<TestJsonModel>
         {
             private readonly string _label;
+            private readonly string _handles;
 
-            public LabelProxy(string label)
+            public LabelProxy(string label, string handles = null)
             {
                 _label = label;
+                _handles = handles;
             }
 
-            public override BinaryData Write(ModelReaderWriterOptions options)
-            {
-                using var stream = new MemoryStream();
-                using (var writer = new Utf8JsonWriter(stream))
-                {
-                    ((IJsonModel<TestJsonModel>)this).Write(writer, options);
-                }
-                return BinaryData.FromBytes(stream.ToArray());
-            }
+            public override bool CanHandle(TestJsonModel model, ModelReaderWriterOptions options)
+                => _handles is null || model.Name == _handles;
 
-            void IJsonModel<TestJsonModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+            public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
                 var original = (TestJsonModel)options.ProxiedModel!;
                 writer.WriteStartObject();
@@ -412,22 +393,11 @@ namespace Azure.Core.Tests
                 writer.WriteEndObject();
             }
 
-            public override TestJsonModel Create(BinaryData data, ModelReaderWriterOptions options)
-            {
-                using JsonDocument document = JsonDocument.Parse(data);
-                return Create(document.RootElement);
-            }
-
-            TestJsonModel IJsonModel<TestJsonModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+            public override TestJsonModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
             {
                 using JsonDocument document = JsonDocument.ParseValue(ref reader);
-                return Create(document.RootElement);
+                return new TestJsonModel { Name = _label, Value = document.RootElement.GetProperty("value").GetInt32() };
             }
-
-            private TestJsonModel Create(JsonElement element)
-                => new TestJsonModel { Name = _label, Value = element.GetProperty("value").GetInt32() };
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
         private class TestClientOptionsWithCustomMaxApplicationIdLength : ClientOptions

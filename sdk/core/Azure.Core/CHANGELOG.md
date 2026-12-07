@@ -4,7 +4,7 @@
 
 ### Features Added
 
-- Added `ClientOptions.ModelProxies` so model proxies can be registered for clients, mirroring `ClientPipelineOptions.ModelProxies` in System.ClientModel.
+- Added `ClientOptions.AddProxy` so model proxies can be added for clients, and `ClientOptions.TryCreateModelReaderWriterOptions`, which clients call when they're constructed to apply them. These mirror the same methods on `ClientPipelineOptions` in System.ClientModel, are marked experimental (`SCME0007`), and are subject to change or removal in future updates.
 
 ### Breaking Changes
 
