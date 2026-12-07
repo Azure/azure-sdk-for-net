@@ -21,7 +21,7 @@ namespace Azure.Provisioning.SecurityCenter
         private BicepValue<string> _name;
         private SystemData _systemData;
         private SecuritySubAssessmentProperties _properties;
-        private ProvisioningResourceReference<SecurityAssessment> _parent;
+        private ProvisioningResourceReference<ProvisionableResource> _scope;
 
         /// <summary> Creates a new SecuritySubAssessment. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
@@ -75,18 +75,18 @@ namespace Azure.Provisioning.SecurityCenter
             }
         }
 
-        /// <summary> Gets or sets the Parent. </summary>
-        public SecurityAssessment Parent
+        /// <summary> Gets or sets the Scope. </summary>
+        public ProvisionableResource Scope
         {
             get
             {
                 Initialize();
-                return _parent.Value;
+                return _scope.Value;
             }
             set
             {
                 Initialize();
-                _parent.Value = value;
+                _scope.Value = value;
             }
         }
 
@@ -188,7 +188,7 @@ namespace Azure.Provisioning.SecurityCenter
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _properties = DefineModelProperty<SecuritySubAssessmentProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = new ProvisioningResourceReference<SecurityAssessment>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _scope = new ProvisioningResourceReference<ProvisionableResource>(DefineProperty<string>(nameof(Scope), new string[] { "scope" }));
             DefineAdditionalProperties();
         }
 

@@ -50,6 +50,11 @@ emit:
   - '@azure-typespec/http-client-csharp-provisioning'
 ```
 
+Provisioning uses `resolveArmResources` by default, including API-version
+projection and client-name customization. To opt back into legacy resource
+detection, set `use-legacy-resource-detection: true` in the provisioning emitter
+options. The management emitter's default is unchanged.
+
 ## New library scaffolding
 
 When the source project does not exist (or `new-project` is enabled), the
