@@ -13,10 +13,10 @@ namespace Azure.Core.Amqp.Tests
     public class AmqpUtf8StringEncodingTests
     {
         [Test]
-        public void Utf8ValueSample()
+        public void Utf8DescriptorSample()
         {
-            #region Snippet:AmqpUtf8StringValue
-            ReadOnlyMemory<byte> utf8Bytes = "order-created"u8.ToArray();
+            #region Snippet:AmqpUtf8StringDescriptor
+            ReadOnlyMemory<byte> utf8Bytes = Encoding.UTF8.GetBytes("order-created");
             AmqpUtf8String value = AmqpUtf8String.FromBytes(utf8Bytes);
             #endregion
             Assert.AreEqual(utf8Bytes, value.Bytes);
@@ -77,7 +77,6 @@ namespace Azure.Core.Amqp.Tests
             byte[] bytes = { (byte)'a', (byte)'b' };
             var value = AmqpUtf8String.FromBytes(bytes);
             bytes[0] = 0xFF;
-
             Assert.AreEqual("\uFFFDb", value.ToString());
         }
 
