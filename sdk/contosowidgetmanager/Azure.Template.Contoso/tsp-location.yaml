@@ -1,0 +1,7 @@
+directory: specification/contosowidgetmanager/Contoso.WidgetManager
+commit: 8ac99ef72eebcd4352737f5cab31c53db447bc14
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+- specification/contosowidgetmanager/Contoso.WidgetManager.Shared
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json
