@@ -11,6 +11,7 @@ using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.GuestConfiguration;
+using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.GuestConfiguration.Models
 {
@@ -238,6 +239,380 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         public static GuestConfigurationResourceData GuestConfigurationResourceData(ResourceIdentifier id = default, string name = default, AzureLocation? location = default, ResourceType? resourceType = default)
         {
             return new GuestConfigurationResourceData(id, name, location, resourceType, default);
+        }
+
+        /// <summary> An application installed on a machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="GuestConfiguration.InventoryApplicationData"/> instance for mocking. </returns>
+        public static InventoryApplicationData InventoryApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InventoryApplicationProperties properties = default)
+        {
+            return new InventoryApplicationData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Properties of an installed application. </summary>
+        /// <param name="lastObservedOn"> The time the application was last observed. </param>
+        /// <param name="version"> The version of the application. </param>
+        /// <param name="publisher"> The publisher of the application. </param>
+        /// <param name="architecture"> The architecture of the application. </param>
+        /// <param name="applicationType"> The type of the application. </param>
+        /// <param name="displayName"> The display name of the application. </param>
+        /// <param name="productCode"> The product code of the application. </param>
+        /// <param name="packageCode"> The package code of the application. </param>
+        /// <param name="description"> The description of the application. </param>
+        /// <param name="installOn"> The date the application was installed. </param>
+        /// <param name="installLocation"> The location the application is installed to. </param>
+        /// <param name="installSource"> The source the application was installed from. </param>
+        /// <param name="packageSource"> The package source of the application. </param>
+        /// <param name="uri"> The URL of the application. </param>
+        /// <param name="uninstallString"> The command used to uninstall the application. </param>
+        /// <returns> A new <see cref="Models.InventoryApplicationProperties"/> instance for mocking. </returns>
+        public static InventoryApplicationProperties InventoryApplicationProperties(DateTimeOffset? lastObservedOn = default, string version = default, string publisher = default, string architecture = default, string applicationType = default, string displayName = default, string productCode = default, string packageCode = default, string description = default, DateTimeOffset? installOn = default, string installLocation = default, string installSource = default, string packageSource = default, Uri uri = default, string uninstallString = default)
+        {
+            return new InventoryApplicationProperties(
+                lastObservedOn,
+                version,
+                publisher,
+                architecture,
+                applicationType,
+                displayName,
+                productCode,
+                packageCode,
+                description,
+                installOn,
+                installLocation,
+                installSource,
+                packageSource,
+                uri,
+                uninstallString,
+                default);
+        }
+
+        /// <summary> A certificate present on a machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="GuestConfiguration.InventoryCertificateData"/> instance for mocking. </returns>
+        public static InventoryCertificateData InventoryCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InventoryCertificateProperties properties = default)
+        {
+            return new InventoryCertificateData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Properties of a certificate. </summary>
+        /// <param name="lastObservedOn"> The time the certificate was last observed. </param>
+        /// <param name="subject"> The subject of the certificate. </param>
+        /// <param name="issuer"> The issuer of the certificate. </param>
+        /// <param name="notBefore"> The time before which the certificate is not valid. </param>
+        /// <param name="notAfter"> The time after which the certificate is not valid. </param>
+        /// <param name="thumbprint"> The thumbprint of the certificate. </param>
+        /// <param name="serialNumber"> The serial number of the certificate. </param>
+        /// <param name="hasPrivateKey"> Whether the certificate has a private key. </param>
+        /// <param name="keyAlgorithm"> The key algorithm of the certificate. </param>
+        /// <param name="keySize"> The key size of the certificate. </param>
+        /// <param name="keyUsage"> The key usages of the certificate. </param>
+        /// <param name="eku"> The enhanced key usages of the certificate. </param>
+        /// <param name="san"> The subject alternative names of the certificate. </param>
+        /// <returns> A new <see cref="Models.InventoryCertificateProperties"/> instance for mocking. </returns>
+        public static InventoryCertificateProperties InventoryCertificateProperties(DateTimeOffset? lastObservedOn = default, string subject = default, string issuer = default, DateTimeOffset? notBefore = default, DateTimeOffset? notAfter = default, string thumbprint = default, string serialNumber = default, bool? hasPrivateKey = default, string keyAlgorithm = default, int? keySize = default, IEnumerable<string> keyUsage = default, IEnumerable<string> eku = default, IEnumerable<string> san = default)
+        {
+            keyUsage ??= new ChangeTrackingList<string>();
+            eku ??= new ChangeTrackingList<string>();
+            san ??= new ChangeTrackingList<string>();
+
+            return new InventoryCertificateProperties(
+                lastObservedOn,
+                subject,
+                issuer,
+                notBefore,
+                notAfter,
+                thumbprint,
+                serialNumber,
+                hasPrivateKey,
+                keyAlgorithm,
+                keySize,
+                (keyUsage ?? new ChangeTrackingList<string>()).ToList(),
+                (eku ?? new ChangeTrackingList<string>()).ToList(),
+                (san ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> Device information (BIOS and system details) of a machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="GuestConfiguration.InventoryDeviceInfoData"/> instance for mocking. </returns>
+        public static InventoryDeviceInfoData InventoryDeviceInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InventoryDeviceInfoProperties properties = default)
+        {
+            return new InventoryDeviceInfoData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Properties of device information. </summary>
+        /// <param name="lastObservedOn"> The time the device information was last observed. </param>
+        /// <param name="biosVersion"> The BIOS version. </param>
+        /// <param name="biosReleaseOn"> The BIOS release date. </param>
+        /// <param name="systemManufacturer"> The system manufacturer. </param>
+        /// <param name="systemProductName"> The system product name. </param>
+        /// <returns> A new <see cref="Models.InventoryDeviceInfoProperties"/> instance for mocking. </returns>
+        public static InventoryDeviceInfoProperties InventoryDeviceInfoProperties(DateTimeOffset? lastObservedOn = default, string biosVersion = default, DateTimeOffset? biosReleaseOn = default, string systemManufacturer = default, string systemProductName = default)
+        {
+            return new InventoryDeviceInfoProperties(
+                lastObservedOn,
+                biosVersion,
+                biosReleaseOn,
+                systemManufacturer,
+                systemProductName,
+                default);
+        }
+
+        /// <summary> A firmware resource of a machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="GuestConfiguration.InventoryFirmwareResourceData"/> instance for mocking. </returns>
+        public static InventoryFirmwareResourceData InventoryFirmwareResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InventoryFirmwareResourceProperties properties = default)
+        {
+            return new InventoryFirmwareResourceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Properties of a firmware resource. </summary>
+        /// <param name="lastObservedOn"> The time the firmware resource was last observed. </param>
+        /// <param name="firmwareClasses"> The firmware classes. </param>
+        /// <returns> A new <see cref="Models.InventoryFirmwareResourceProperties"/> instance for mocking. </returns>
+        public static InventoryFirmwareResourceProperties InventoryFirmwareResourceProperties(DateTimeOffset? lastObservedOn = default, IEnumerable<string> firmwareClasses = default)
+        {
+            firmwareClasses ??= new ChangeTrackingList<string>();
+
+            return new InventoryFirmwareResourceProperties(lastObservedOn, (firmwareClasses ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> A local group of a machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="GuestConfiguration.InventoryGroupData"/> instance for mocking. </returns>
+        public static InventoryGroupData InventoryGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InventoryGroupProperties properties = default)
+        {
+            return new InventoryGroupData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Properties of a local group. </summary>
+        /// <param name="lastObservedOn"> The time the group was last observed. </param>
+        /// <param name="groupId"> The identifier of the group. </param>
+        /// <param name="localAccount"> Whether the group is a local account. </param>
+        /// <param name="comment"> A comment describing the group. </param>
+        /// <param name="members"> The members of the group. </param>
+        /// <returns> A new <see cref="Models.InventoryGroupProperties"/> instance for mocking. </returns>
+        public static InventoryGroupProperties InventoryGroupProperties(DateTimeOffset? lastObservedOn = default, string groupId = default, bool? localAccount = default, string comment = default, IEnumerable<string> members = default)
+        {
+            members ??= new ChangeTrackingList<string>();
+
+            return new InventoryGroupProperties(
+                lastObservedOn,
+                groupId,
+                localAccount,
+                comment,
+                (members ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> A service of a machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="GuestConfiguration.InventoryServiceData"/> instance for mocking. </returns>
+        public static InventoryServiceData InventoryServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InventoryServiceProperties properties = default)
+        {
+            return new InventoryServiceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Properties of a service. </summary>
+        /// <param name="lastObservedOn"> The time the service was last observed. </param>
+        /// <param name="displayName"> The display name of the service. </param>
+        /// <param name="serviceType"> The type of the service. </param>
+        /// <param name="description"> The description of the service. </param>
+        /// <param name="status"> The status of the service. </param>
+        /// <param name="state"> The state of the service. </param>
+        /// <param name="processId"> The process identifier of the service. </param>
+        /// <param name="startType"> The start type of the service. </param>
+        /// <param name="pathName"> The path name of the service executable. </param>
+        /// <param name="userName"> The name of the user the service runs as. </param>
+        /// <param name="acceptPause"> Whether the service accepts pause. </param>
+        /// <param name="acceptStop"> Whether the service accepts stop. </param>
+        /// <param name="delayedAutoStart"> Whether the service has a delayed automatic start. </param>
+        /// <param name="started"> Whether the service is started. </param>
+        /// <param name="exitCode"> The exit code of the service. </param>
+        /// <param name="errorControl"> The error control of the service. </param>
+        /// <param name="checkPoint"> The check point of the service. </param>
+        /// <param name="desktopInteract"> Whether the service can interact with the desktop. </param>
+        /// <returns> A new <see cref="Models.InventoryServiceProperties"/> instance for mocking. </returns>
+        public static InventoryServiceProperties InventoryServiceProperties(DateTimeOffset? lastObservedOn = default, string displayName = default, string serviceType = default, string description = default, string status = default, string state = default, int? processId = default, string startType = default, string pathName = default, string userName = default, bool? acceptPause = default, bool? acceptStop = default, bool? delayedAutoStart = default, bool? started = default, int? exitCode = default, string errorControl = default, int? checkPoint = default, bool? desktopInteract = default)
+        {
+            return new InventoryServiceProperties(
+                lastObservedOn,
+                displayName,
+                serviceType,
+                description,
+                status,
+                state,
+                processId,
+                startType,
+                pathName,
+                userName,
+                acceptPause,
+                acceptStop,
+                delayedAutoStart,
+                started,
+                exitCode,
+                errorControl,
+                checkPoint,
+                desktopInteract,
+                default);
+        }
+
+        /// <summary> A local user of a machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="GuestConfiguration.InventoryUserData"/> instance for mocking. </returns>
+        public static InventoryUserData InventoryUserData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InventoryUserProperties properties = default)
+        {
+            return new InventoryUserData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Properties of a local user. </summary>
+        /// <param name="lastObservedOn"> The time the user was last observed. </param>
+        /// <param name="fullName"> The full name of the user. </param>
+        /// <param name="description"> The description of the user. </param>
+        /// <param name="sid"> The security identifier of the user. </param>
+        /// <param name="domain"> The domain of the user. </param>
+        /// <param name="enabled"> Whether the user is enabled. </param>
+        /// <param name="lockout"> Whether the user is locked out. </param>
+        /// <param name="userPasswordChangePermission"> Whether the user can change the password. </param>
+        /// <param name="passwordExpires"> Whether the password expires. </param>
+        /// <param name="passwordExpiresInUTC"> The time the password expires, in UTC. </param>
+        /// <param name="passwordLastSet"> The time the password was last set. </param>
+        /// <param name="passwordRequired"> Whether a password is required. </param>
+        /// <param name="accountExpires"> The time the account expires. </param>
+        /// <returns> A new <see cref="Models.InventoryUserProperties"/> instance for mocking. </returns>
+        public static InventoryUserProperties InventoryUserProperties(DateTimeOffset? lastObservedOn = default, string fullName = default, string description = default, string sid = default, string domain = default, bool? enabled = default, bool? lockout = default, bool? userPasswordChangePermission = default, bool? passwordExpires = default, DateTimeOffset? passwordExpiresInUTC = default, DateTimeOffset? passwordLastSet = default, bool? passwordRequired = default, DateTimeOffset? accountExpires = default)
+        {
+            return new InventoryUserProperties(
+                lastObservedOn,
+                fullName,
+                description,
+                sid,
+                domain,
+                enabled,
+                lockout,
+                userPasswordChangePermission,
+                passwordExpires,
+                passwordExpiresInUTC,
+                passwordLastSet,
+                passwordRequired,
+                accountExpires,
+                default);
+        }
+
+        /// <summary> A Windows role or feature of a machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="GuestConfiguration.InventoryWindowsRoleData"/> instance for mocking. </returns>
+        public static InventoryWindowsRoleData InventoryWindowsRoleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, InventoryWindowsRoleProperties properties = default)
+        {
+            return new InventoryWindowsRoleData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Properties of a Windows role or feature. </summary>
+        /// <param name="lastObservedOn"> The time the role was last observed. </param>
+        /// <param name="displayName"> The display name of the role. </param>
+        /// <param name="description"> The description of the role. </param>
+        /// <param name="installedState"> The installed state of the role. </param>
+        /// <param name="path"> The path of the role. </param>
+        /// <param name="parentRole"> The parent role. </param>
+        /// <param name="dependsOn"> The roles this role depends on. </param>
+        /// <param name="subFeatures"> The sub features of the role. </param>
+        /// <returns> A new <see cref="Models.InventoryWindowsRoleProperties"/> instance for mocking. </returns>
+        public static InventoryWindowsRoleProperties InventoryWindowsRoleProperties(DateTimeOffset? lastObservedOn = default, string displayName = default, string description = default, string installedState = default, string path = default, string parentRole = default, IEnumerable<string> dependsOn = default, IEnumerable<string> subFeatures = default)
+        {
+            dependsOn ??= new ChangeTrackingList<string>();
+            subFeatures ??= new ChangeTrackingList<string>();
+
+            return new InventoryWindowsRoleProperties(
+                lastObservedOn,
+                displayName,
+                description,
+                installedState,
+                path,
+                parentRole,
+                (dependsOn ?? new ChangeTrackingList<string>()).ToList(),
+                (subFeatures ?? new ChangeTrackingList<string>()).ToList(),
+                default);
         }
 
         /// <summary> Report for the guest configuration assignment. Report contains information such as compliance status, reason, and more. </summary>

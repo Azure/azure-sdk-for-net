@@ -205,5 +205,709 @@ namespace Azure.ResourceManager.GuestConfiguration.Mocking
 
             return await GetGuestConfigurationVMwarevSphereAssignments(scope).GetAsync(guestConfigurationAssignmentName, cancellationToken).ConfigureAwait(false);
         }
+
+        /// <summary> Gets an object representing a <see cref="VirtualMachineInventoryApplicationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="VirtualMachineInventoryApplicationResource"/> object. </returns>
+        public virtual VirtualMachineInventoryApplicationResource GetVirtualMachineInventoryApplicationResource(ResourceIdentifier id)
+        {
+            return new VirtualMachineInventoryApplicationResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="VirtualMachineInventoryApplicationCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="VirtualMachineInventoryApplicationResource"/> objects. </returns>
+        public virtual VirtualMachineInventoryApplicationCollection GetVirtualMachineInventoryApplications(ResourceIdentifier scope)
+        {
+            return new VirtualMachineInventoryApplicationCollection(Client, scope);
+        }
+
+        /// <summary> Gets an installed application of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="applicationName"> The name of the InventoryApplication. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="applicationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="applicationName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualMachineInventoryApplicationResource> GetVirtualMachineInventoryApplication(ResourceIdentifier scope, string applicationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(applicationName, nameof(applicationName));
+
+            return GetVirtualMachineInventoryApplications(scope).Get(applicationName, cancellationToken);
+        }
+
+        /// <summary> Gets an installed application of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="applicationName"> The name of the InventoryApplication. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="applicationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="applicationName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VirtualMachineInventoryApplicationResource>> GetVirtualMachineInventoryApplicationAsync(ResourceIdentifier scope, string applicationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(applicationName, nameof(applicationName));
+
+            return await GetVirtualMachineInventoryApplications(scope).GetAsync(applicationName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="VirtualMachineInventoryCertificateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="VirtualMachineInventoryCertificateResource"/> object. </returns>
+        public virtual VirtualMachineInventoryCertificateResource GetVirtualMachineInventoryCertificateResource(ResourceIdentifier id)
+        {
+            return new VirtualMachineInventoryCertificateResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="VirtualMachineInventoryCertificateCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="VirtualMachineInventoryCertificateResource"/> objects. </returns>
+        public virtual VirtualMachineInventoryCertificateCollection GetVirtualMachineInventoryCertificates(ResourceIdentifier scope)
+        {
+            return new VirtualMachineInventoryCertificateCollection(Client, scope);
+        }
+
+        /// <summary> Gets a certificate of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="certificateName"> The name of the InventoryCertificate. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="certificateName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="certificateName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualMachineInventoryCertificateResource> GetVirtualMachineInventoryCertificate(ResourceIdentifier scope, string certificateName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(certificateName, nameof(certificateName));
+
+            return GetVirtualMachineInventoryCertificates(scope).Get(certificateName, cancellationToken);
+        }
+
+        /// <summary> Gets a certificate of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="certificateName"> The name of the InventoryCertificate. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="certificateName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="certificateName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VirtualMachineInventoryCertificateResource>> GetVirtualMachineInventoryCertificateAsync(ResourceIdentifier scope, string certificateName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(certificateName, nameof(certificateName));
+
+            return await GetVirtualMachineInventoryCertificates(scope).GetAsync(certificateName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="VirtualMachineInventoryDeviceInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="VirtualMachineInventoryDeviceInfoResource"/> object. </returns>
+        public virtual VirtualMachineInventoryDeviceInfoResource GetVirtualMachineInventoryDeviceInfoResource(ResourceIdentifier id)
+        {
+            return new VirtualMachineInventoryDeviceInfoResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="VirtualMachineInventoryDeviceInfoCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="VirtualMachineInventoryDeviceInfoResource"/> objects. </returns>
+        public virtual VirtualMachineInventoryDeviceInfoCollection GetVirtualMachineInventoryDeviceInfos(ResourceIdentifier scope)
+        {
+            return new VirtualMachineInventoryDeviceInfoCollection(Client, scope);
+        }
+
+        /// <summary> Gets the device information of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="deviceInfoName"> The name of the InventoryDeviceInfo. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualMachineInventoryDeviceInfoResource> GetVirtualMachineInventoryDeviceInfo(ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+
+            return GetVirtualMachineInventoryDeviceInfos(scope).Get(deviceInfoName, cancellationToken);
+        }
+
+        /// <summary> Gets the device information of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="deviceInfoName"> The name of the InventoryDeviceInfo. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VirtualMachineInventoryDeviceInfoResource>> GetVirtualMachineInventoryDeviceInfoAsync(ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+
+            return await GetVirtualMachineInventoryDeviceInfos(scope).GetAsync(deviceInfoName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="VirtualMachineInventoryFirmwareResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="VirtualMachineInventoryFirmwareResource"/> object. </returns>
+        public virtual VirtualMachineInventoryFirmwareResource GetVirtualMachineInventoryFirmwareResource(ResourceIdentifier id)
+        {
+            return new VirtualMachineInventoryFirmwareResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="VirtualMachineInventoryFirmwareResourceCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="VirtualMachineInventoryFirmwareResource"/> objects. </returns>
+        public virtual VirtualMachineInventoryFirmwareResourceCollection GetVirtualMachineInventoryFirmwareResources(ResourceIdentifier scope)
+        {
+            return new VirtualMachineInventoryFirmwareResourceCollection(Client, scope);
+        }
+
+        /// <summary> Gets a firmware resource of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="firmwareResourceName"> The name of the InventoryFirmwareResource. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualMachineInventoryFirmwareResource> GetVirtualMachineInventoryFirmwareResource(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+
+            return GetVirtualMachineInventoryFirmwareResources(scope).Get(firmwareResourceName, cancellationToken);
+        }
+
+        /// <summary> Gets a firmware resource of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="firmwareResourceName"> The name of the InventoryFirmwareResource. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VirtualMachineInventoryFirmwareResource>> GetVirtualMachineInventoryFirmwareResourceAsync(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+
+            return await GetVirtualMachineInventoryFirmwareResources(scope).GetAsync(firmwareResourceName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="VirtualMachineInventoryGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="VirtualMachineInventoryGroupResource"/> object. </returns>
+        public virtual VirtualMachineInventoryGroupResource GetVirtualMachineInventoryGroupResource(ResourceIdentifier id)
+        {
+            return new VirtualMachineInventoryGroupResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="VirtualMachineInventoryGroupCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="VirtualMachineInventoryGroupResource"/> objects. </returns>
+        public virtual VirtualMachineInventoryGroupCollection GetVirtualMachineInventoryGroups(ResourceIdentifier scope)
+        {
+            return new VirtualMachineInventoryGroupCollection(Client, scope);
+        }
+
+        /// <summary> Gets a local group of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="groupName"> The name of the InventoryGroup. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualMachineInventoryGroupResource> GetVirtualMachineInventoryGroup(ResourceIdentifier scope, string groupName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+
+            return GetVirtualMachineInventoryGroups(scope).Get(groupName, cancellationToken);
+        }
+
+        /// <summary> Gets a local group of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="groupName"> The name of the InventoryGroup. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VirtualMachineInventoryGroupResource>> GetVirtualMachineInventoryGroupAsync(ResourceIdentifier scope, string groupName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+
+            return await GetVirtualMachineInventoryGroups(scope).GetAsync(groupName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="VirtualMachineInventoryServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="VirtualMachineInventoryServiceResource"/> object. </returns>
+        public virtual VirtualMachineInventoryServiceResource GetVirtualMachineInventoryServiceResource(ResourceIdentifier id)
+        {
+            return new VirtualMachineInventoryServiceResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="VirtualMachineInventoryServiceCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="VirtualMachineInventoryServiceResource"/> objects. </returns>
+        public virtual VirtualMachineInventoryServiceCollection GetVirtualMachineInventoryServices(ResourceIdentifier scope)
+        {
+            return new VirtualMachineInventoryServiceCollection(Client, scope);
+        }
+
+        /// <summary> Gets a service of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="serviceName"> The name of the InventoryService. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualMachineInventoryServiceResource> GetVirtualMachineInventoryService(ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
+
+            return GetVirtualMachineInventoryServices(scope).Get(serviceName, cancellationToken);
+        }
+
+        /// <summary> Gets a service of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="serviceName"> The name of the InventoryService. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VirtualMachineInventoryServiceResource>> GetVirtualMachineInventoryServiceAsync(ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
+
+            return await GetVirtualMachineInventoryServices(scope).GetAsync(serviceName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="VirtualMachineInventoryUserResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="VirtualMachineInventoryUserResource"/> object. </returns>
+        public virtual VirtualMachineInventoryUserResource GetVirtualMachineInventoryUserResource(ResourceIdentifier id)
+        {
+            return new VirtualMachineInventoryUserResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="VirtualMachineInventoryUserCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="VirtualMachineInventoryUserResource"/> objects. </returns>
+        public virtual VirtualMachineInventoryUserCollection GetVirtualMachineInventoryUsers(ResourceIdentifier scope)
+        {
+            return new VirtualMachineInventoryUserCollection(Client, scope);
+        }
+
+        /// <summary> Gets a local user of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="userName"> The name of the InventoryUser. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="userName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="userName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualMachineInventoryUserResource> GetVirtualMachineInventoryUser(ResourceIdentifier scope, string userName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(userName, nameof(userName));
+
+            return GetVirtualMachineInventoryUsers(scope).Get(userName, cancellationToken);
+        }
+
+        /// <summary> Gets a local user of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="userName"> The name of the InventoryUser. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="userName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="userName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VirtualMachineInventoryUserResource>> GetVirtualMachineInventoryUserAsync(ResourceIdentifier scope, string userName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(userName, nameof(userName));
+
+            return await GetVirtualMachineInventoryUsers(scope).GetAsync(userName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="VirtualMachineInventoryWindowsRoleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="VirtualMachineInventoryWindowsRoleResource"/> object. </returns>
+        public virtual VirtualMachineInventoryWindowsRoleResource GetVirtualMachineInventoryWindowsRoleResource(ResourceIdentifier id)
+        {
+            return new VirtualMachineInventoryWindowsRoleResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="VirtualMachineInventoryWindowsRoleCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="VirtualMachineInventoryWindowsRoleResource"/> objects. </returns>
+        public virtual VirtualMachineInventoryWindowsRoleCollection GetVirtualMachineInventoryWindowsRoles(ResourceIdentifier scope)
+        {
+            return new VirtualMachineInventoryWindowsRoleCollection(Client, scope);
+        }
+
+        /// <summary> Gets a Windows role of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="windowsRoleName"> The name of the InventoryWindowsRole. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="windowsRoleName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="windowsRoleName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<VirtualMachineInventoryWindowsRoleResource> GetVirtualMachineInventoryWindowsRole(ResourceIdentifier scope, string windowsRoleName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(windowsRoleName, nameof(windowsRoleName));
+
+            return GetVirtualMachineInventoryWindowsRoles(scope).Get(windowsRoleName, cancellationToken);
+        }
+
+        /// <summary> Gets a Windows role of a virtual machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="windowsRoleName"> The name of the InventoryWindowsRole. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="windowsRoleName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="windowsRoleName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<VirtualMachineInventoryWindowsRoleResource>> GetVirtualMachineInventoryWindowsRoleAsync(ResourceIdentifier scope, string windowsRoleName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(windowsRoleName, nameof(windowsRoleName));
+
+            return await GetVirtualMachineInventoryWindowsRoles(scope).GetAsync(windowsRoleName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ArcMachineInventoryApplicationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ArcMachineInventoryApplicationResource"/> object. </returns>
+        public virtual ArcMachineInventoryApplicationResource GetArcMachineInventoryApplicationResource(ResourceIdentifier id)
+        {
+            return new ArcMachineInventoryApplicationResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="ArcMachineInventoryApplicationCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="ArcMachineInventoryApplicationResource"/> objects. </returns>
+        public virtual ArcMachineInventoryApplicationCollection GetArcMachineInventoryApplications(ResourceIdentifier scope)
+        {
+            return new ArcMachineInventoryApplicationCollection(Client, scope);
+        }
+
+        /// <summary> Gets an installed application of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="applicationName"> The name of the InventoryApplication. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="applicationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="applicationName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ArcMachineInventoryApplicationResource> GetArcMachineInventoryApplication(ResourceIdentifier scope, string applicationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(applicationName, nameof(applicationName));
+
+            return GetArcMachineInventoryApplications(scope).Get(applicationName, cancellationToken);
+        }
+
+        /// <summary> Gets an installed application of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="applicationName"> The name of the InventoryApplication. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="applicationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="applicationName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcMachineInventoryApplicationResource>> GetArcMachineInventoryApplicationAsync(ResourceIdentifier scope, string applicationName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(applicationName, nameof(applicationName));
+
+            return await GetArcMachineInventoryApplications(scope).GetAsync(applicationName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ArcMachineInventoryCertificateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ArcMachineInventoryCertificateResource"/> object. </returns>
+        public virtual ArcMachineInventoryCertificateResource GetArcMachineInventoryCertificateResource(ResourceIdentifier id)
+        {
+            return new ArcMachineInventoryCertificateResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="ArcMachineInventoryCertificateCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="ArcMachineInventoryCertificateResource"/> objects. </returns>
+        public virtual ArcMachineInventoryCertificateCollection GetArcMachineInventoryCertificates(ResourceIdentifier scope)
+        {
+            return new ArcMachineInventoryCertificateCollection(Client, scope);
+        }
+
+        /// <summary> Gets a certificate of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="certificateName"> The name of the InventoryCertificate. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="certificateName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="certificateName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ArcMachineInventoryCertificateResource> GetArcMachineInventoryCertificate(ResourceIdentifier scope, string certificateName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(certificateName, nameof(certificateName));
+
+            return GetArcMachineInventoryCertificates(scope).Get(certificateName, cancellationToken);
+        }
+
+        /// <summary> Gets a certificate of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="certificateName"> The name of the InventoryCertificate. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="certificateName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="certificateName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcMachineInventoryCertificateResource>> GetArcMachineInventoryCertificateAsync(ResourceIdentifier scope, string certificateName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(certificateName, nameof(certificateName));
+
+            return await GetArcMachineInventoryCertificates(scope).GetAsync(certificateName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ArcMachineInventoryDeviceInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ArcMachineInventoryDeviceInfoResource"/> object. </returns>
+        public virtual ArcMachineInventoryDeviceInfoResource GetArcMachineInventoryDeviceInfoResource(ResourceIdentifier id)
+        {
+            return new ArcMachineInventoryDeviceInfoResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="ArcMachineInventoryDeviceInfoCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="ArcMachineInventoryDeviceInfoResource"/> objects. </returns>
+        public virtual ArcMachineInventoryDeviceInfoCollection GetArcMachineInventoryDeviceInfos(ResourceIdentifier scope)
+        {
+            return new ArcMachineInventoryDeviceInfoCollection(Client, scope);
+        }
+
+        /// <summary> Gets the device information of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="deviceInfoName"> The name of the InventoryDeviceInfo. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ArcMachineInventoryDeviceInfoResource> GetArcMachineInventoryDeviceInfo(ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+
+            return GetArcMachineInventoryDeviceInfos(scope).Get(deviceInfoName, cancellationToken);
+        }
+
+        /// <summary> Gets the device information of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="deviceInfoName"> The name of the InventoryDeviceInfo. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="deviceInfoName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="deviceInfoName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcMachineInventoryDeviceInfoResource>> GetArcMachineInventoryDeviceInfoAsync(ResourceIdentifier scope, string deviceInfoName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(deviceInfoName, nameof(deviceInfoName));
+
+            return await GetArcMachineInventoryDeviceInfos(scope).GetAsync(deviceInfoName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ArcMachineInventoryFirmwareResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ArcMachineInventoryFirmwareResource"/> object. </returns>
+        public virtual ArcMachineInventoryFirmwareResource GetArcMachineInventoryFirmwareResource(ResourceIdentifier id)
+        {
+            return new ArcMachineInventoryFirmwareResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="ArcMachineInventoryFirmwareResourceCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="ArcMachineInventoryFirmwareResource"/> objects. </returns>
+        public virtual ArcMachineInventoryFirmwareResourceCollection GetArcMachineInventoryFirmwareResources(ResourceIdentifier scope)
+        {
+            return new ArcMachineInventoryFirmwareResourceCollection(Client, scope);
+        }
+
+        /// <summary> Gets a firmware resource of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="firmwareResourceName"> The name of the InventoryFirmwareResource. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ArcMachineInventoryFirmwareResource> GetArcMachineInventoryFirmwareResource(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+
+            return GetArcMachineInventoryFirmwareResources(scope).Get(firmwareResourceName, cancellationToken);
+        }
+
+        /// <summary> Gets a firmware resource of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="firmwareResourceName"> The name of the InventoryFirmwareResource. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcMachineInventoryFirmwareResource>> GetArcMachineInventoryFirmwareResourceAsync(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
+
+            return await GetArcMachineInventoryFirmwareResources(scope).GetAsync(firmwareResourceName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ArcMachineInventoryGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ArcMachineInventoryGroupResource"/> object. </returns>
+        public virtual ArcMachineInventoryGroupResource GetArcMachineInventoryGroupResource(ResourceIdentifier id)
+        {
+            return new ArcMachineInventoryGroupResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="ArcMachineInventoryGroupCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="ArcMachineInventoryGroupResource"/> objects. </returns>
+        public virtual ArcMachineInventoryGroupCollection GetArcMachineInventoryGroups(ResourceIdentifier scope)
+        {
+            return new ArcMachineInventoryGroupCollection(Client, scope);
+        }
+
+        /// <summary> Gets a local group of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="groupName"> The name of the InventoryGroup. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ArcMachineInventoryGroupResource> GetArcMachineInventoryGroup(ResourceIdentifier scope, string groupName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+
+            return GetArcMachineInventoryGroups(scope).Get(groupName, cancellationToken);
+        }
+
+        /// <summary> Gets a local group of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="groupName"> The name of the InventoryGroup. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcMachineInventoryGroupResource>> GetArcMachineInventoryGroupAsync(ResourceIdentifier scope, string groupName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+
+            return await GetArcMachineInventoryGroups(scope).GetAsync(groupName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ArcMachineInventoryServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ArcMachineInventoryServiceResource"/> object. </returns>
+        public virtual ArcMachineInventoryServiceResource GetArcMachineInventoryServiceResource(ResourceIdentifier id)
+        {
+            return new ArcMachineInventoryServiceResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="ArcMachineInventoryServiceCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="ArcMachineInventoryServiceResource"/> objects. </returns>
+        public virtual ArcMachineInventoryServiceCollection GetArcMachineInventoryServices(ResourceIdentifier scope)
+        {
+            return new ArcMachineInventoryServiceCollection(Client, scope);
+        }
+
+        /// <summary> Gets a service of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="serviceName"> The name of the InventoryService. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ArcMachineInventoryServiceResource> GetArcMachineInventoryService(ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
+
+            return GetArcMachineInventoryServices(scope).Get(serviceName, cancellationToken);
+        }
+
+        /// <summary> Gets a service of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="serviceName"> The name of the InventoryService. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcMachineInventoryServiceResource>> GetArcMachineInventoryServiceAsync(ResourceIdentifier scope, string serviceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
+
+            return await GetArcMachineInventoryServices(scope).GetAsync(serviceName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ArcMachineInventoryUserResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ArcMachineInventoryUserResource"/> object. </returns>
+        public virtual ArcMachineInventoryUserResource GetArcMachineInventoryUserResource(ResourceIdentifier id)
+        {
+            return new ArcMachineInventoryUserResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="ArcMachineInventoryUserCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="ArcMachineInventoryUserResource"/> objects. </returns>
+        public virtual ArcMachineInventoryUserCollection GetArcMachineInventoryUsers(ResourceIdentifier scope)
+        {
+            return new ArcMachineInventoryUserCollection(Client, scope);
+        }
+
+        /// <summary> Gets a local user of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="userName"> The name of the InventoryUser. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="userName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="userName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ArcMachineInventoryUserResource> GetArcMachineInventoryUser(ResourceIdentifier scope, string userName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(userName, nameof(userName));
+
+            return GetArcMachineInventoryUsers(scope).Get(userName, cancellationToken);
+        }
+
+        /// <summary> Gets a local user of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="userName"> The name of the InventoryUser. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="userName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="userName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcMachineInventoryUserResource>> GetArcMachineInventoryUserAsync(ResourceIdentifier scope, string userName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(userName, nameof(userName));
+
+            return await GetArcMachineInventoryUsers(scope).GetAsync(userName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ArcMachineInventoryWindowsRoleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ArcMachineInventoryWindowsRoleResource"/> object. </returns>
+        public virtual ArcMachineInventoryWindowsRoleResource GetArcMachineInventoryWindowsRoleResource(ResourceIdentifier id)
+        {
+            return new ArcMachineInventoryWindowsRoleResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="ArcMachineInventoryWindowsRoleCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="ArcMachineInventoryWindowsRoleResource"/> objects. </returns>
+        public virtual ArcMachineInventoryWindowsRoleCollection GetArcMachineInventoryWindowsRoles(ResourceIdentifier scope)
+        {
+            return new ArcMachineInventoryWindowsRoleCollection(Client, scope);
+        }
+
+        /// <summary> Gets a Windows role of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="windowsRoleName"> The name of the InventoryWindowsRole. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="windowsRoleName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="windowsRoleName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ArcMachineInventoryWindowsRoleResource> GetArcMachineInventoryWindowsRole(ResourceIdentifier scope, string windowsRoleName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(windowsRoleName, nameof(windowsRoleName));
+
+            return GetArcMachineInventoryWindowsRoles(scope).Get(windowsRoleName, cancellationToken);
+        }
+
+        /// <summary> Gets a Windows role of an Arc-enabled machine. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="windowsRoleName"> The name of the InventoryWindowsRole. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="windowsRoleName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="windowsRoleName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ArcMachineInventoryWindowsRoleResource>> GetArcMachineInventoryWindowsRoleAsync(ResourceIdentifier scope, string windowsRoleName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(windowsRoleName, nameof(windowsRoleName));
+
+            return await GetArcMachineInventoryWindowsRoles(scope).GetAsync(windowsRoleName, cancellationToken).ConfigureAwait(false);
+        }
     }
 }

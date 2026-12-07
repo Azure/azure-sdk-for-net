@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Upgraded api-version to `2026-03-19-preview`.
+- Added read-only inventory operations (list and get) for applications, certificates, device infos, firmware resources, groups, services, users and Windows roles on virtual machines and Arc-enabled machines, exposed through the new `VirtualMachineInventory*` and `ArcMachineInventory*` resources and collections.
+
 ### Breaking Changes
 
 ### Bugs Fixed
