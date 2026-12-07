@@ -685,6 +685,10 @@ EndGlobal
         $content | Should -Match "ServiceDirectory: horizondb"
         $content | Should -Match "name: Azure.ResourceManager.HorizonDb"
         $content | Should -Match "safeName: AzureResourceManagerHorizonDb"
+        $ci = ConvertFrom-Yaml $content
+        ($ci.trigger.branches.include -join ',') | Should -BeExactly 'main,hotfix/*,release/*'
+        $ci.trigger.batch | Should -Not -Be $true
+        @($ci.trigger.paths.include) | Should -Be @('sdk/horizondb/Azure.ResourceManager.HorizonDb')
     }
 
     It "should create Directory.Build.props" {
@@ -856,6 +860,9 @@ EndGlobal
         $content = Get-Content $ciPath -Raw
         $content | Should -Match "Azure\.ResourceManager\.HorizonDb"
         $content | Should -Match "Azure\.ResourceManager\.HorizonDb\.SecondPkg"
+        $ci = ConvertFrom-Yaml $content
+        @($ci.trigger.paths.include) | Should -Contain 'sdk/horizondb/Azure.ResourceManager.HorizonDb'
+        @($ci.trigger.paths.include) | Should -Contain 'sdk/horizondb/Azure.ResourceManager.HorizonDb.SecondPkg'
     }
 }
 
@@ -908,5 +915,217 @@ Describe "New-MgmtPackageScaffolding multi-segment package" -Tag "UnitTest" {
         $content | Should -Match "ServiceDirectory: compute"
         $content | Should -Not -Match "ServiceDirectory: bulkactions"
         $content | Should -Match "name: Azure.ResourceManager.Compute.Bulkactions"
+        $ci = ConvertFrom-Yaml $content
+        @($ci.trigger.paths.include) | Should -Be @('sdk/compute/Azure.ResourceManager.Compute.Bulkactions')
+    }
+}
+
+Describe "Update-MgmtCIYmlFile" -Tag "UnitTest" {
+    BeforeEach {
+        $script:ciPath = Join-Path $TestDrive 'ci.mgmt.yml'
+        $script:artifact = 'Azure.ResourceManager.Test.New'
+        $script:packagePath = "sdk/test/$script:artifact"
+    }
+
+    It "enables a disabled trigger only for the new package" {
+        @'
+# Preserve this comment.
+trigger: none
+
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $content = Get-Content $script:ciPath -Raw
+        $ci = ConvertFrom-Yaml $content
+        ($ci.trigger.branches.include -join ',') | Should -BeExactly 'main,hotfix/*,release/*'
+        @($ci.trigger.paths.include) | Should -Be @($script:packagePath)
+        @($ci.extends.parameters.Artifacts.name) | Should -Contain 'Azure.ResourceManager.Test'
+        @($ci.extends.parameters.Artifacts.name) | Should -Contain $script:artifact
+        $content | Should -Match '# Preserve this comment\.'
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        (Get-Content $script:ciPath -Raw) | Should -BeExactly $content
+    }
+
+    It "adds the package path even when its artifact already exists" {
+        @'
+trigger:
+  branches:
+    include:
+    - main
+    - release/*
+  paths:
+    include: # Keep this comment.
+    - sdk/test/Azure.ResourceManager.Test
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test.New
+      safeName: AzureResourceManagerTestNew
+'@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $content = Get-Content $script:ciPath -Raw
+        $ci = ConvertFrom-Yaml $content
+        ($ci.trigger.branches.include -join ',') | Should -BeExactly 'main,release/*'
+        @($ci.trigger.paths.include) | Should -Contain 'sdk/test/Azure.ResourceManager.Test'
+        @($ci.trigger.paths.include) | Should -Contain $script:packagePath
+        @($ci.extends.parameters.Artifacts).Count | Should -Be 1
+        $content | Should -Match '# Keep this comment\.'
+    }
+
+    It "does not restrict an existing trigger without path filters" {
+        @'
+trigger:
+  branches:
+    include:
+    - main
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $ci = Get-Content $script:ciPath -Raw | ConvertFrom-Yaml
+        $ci.trigger.paths | Should -BeNullOrEmpty
+        @($ci.extends.parameters.Artifacts.name) | Should -Contain $script:artifact
+    }
+
+    It "preserves indented artifact lists when adding a package" {
+        @'
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    include:
+    - sdk/test/Azure.ResourceManager.Test
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+      - name: Azure.ResourceManager.Test
+        safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $ci = Get-Content $script:ciPath -Raw | ConvertFrom-Yaml
+        @($ci.extends.parameters.Artifacts.name) | Should -Contain $script:artifact
+        @($ci.trigger.paths.include) | Should -Contain $script:packagePath
+    }
+
+    It "preserves indented path lists when adding a package" {
+        @'
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    include:
+      - sdk/test/Azure.ResourceManager.Test
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $ci = Get-Content $script:ciPath -Raw | ConvertFrom-Yaml
+        @($ci.trigger.paths.include) | Should -Contain 'sdk/test/Azure.ResourceManager.Test'
+        @($ci.trigger.paths.include) | Should -Contain $script:packagePath
+    }
+
+    It "preserves a shorthand trigger that includes main" {
+        @'
+trigger:
+- main
+- release/*
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $ci = Get-Content $script:ciPath -Raw | ConvertFrom-Yaml
+        ($ci.trigger -join ',') | Should -BeExactly 'main,release/*'
+        @($ci.extends.parameters.Artifacts.name) | Should -Contain $script:artifact
+    }
+
+    It "rejects path exclusions without changing the existing file" {
+        @'
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    include:
+    - sdk/test/Azure.ResourceManager.Test
+    exclude:
+    - sdk/test/Azure.ResourceManager.Test.New
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+        $before = Get-Content $script:ciPath -Raw
+        { Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test } | Should -Throw '*path filters*'
+        (Get-Content $script:ciPath -Raw) | Should -BeExactly $before
+    }
+
+    It "rejects batched or main-excluding triggers without changing the existing file" -TestCases @(
+        @{ Branches = "    - main"; Batch = "  batch: true"; Error = '*batched*' }
+        @{ Branches = "    - release/*"; Batch = ""; Error = '*excludes main*' }
+    ) {
+        param($Branches, $Batch, $Error)
+        @"
+trigger:
+$Batch
+  branches:
+    include:
+$Branches
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+"@ | Set-Content $script:ciPath
+        $before = Get-Content $script:ciPath -Raw
+        { Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test } | Should -Throw $Error
+        (Get-Content $script:ciPath -Raw) | Should -BeExactly $before
+    }
+
+    It "rejects an empty branch include without changing the existing file" {
+        @'
+trigger:
+  branches:
+    include: []
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+        $before = Get-Content $script:ciPath -Raw
+        { Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test } | Should -Throw '*excludes main*'
+        (Get-Content $script:ciPath -Raw) | Should -BeExactly $before
     }
 }

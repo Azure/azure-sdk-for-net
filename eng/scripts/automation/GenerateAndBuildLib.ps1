@@ -179,6 +179,127 @@ function Update-CIYmlFile() {
     }
 }
 
+function Update-MgmtCIYmlFile {
+    param(
+        [string]$ciFilePath,
+        [string]$artifact,
+        [string]$service
+    )
+
+    Import-Module powershell-yaml -MinimumVersion 0.4.1 -ErrorAction Stop
+    if ($artifact -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$' -or $service -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') {
+        throw "Invalid package or service name for $ciFilePath."
+    }
+
+    $content = Get-Content -Path $ciFilePath -Raw -ErrorAction Stop
+    $pipeline = ConvertFrom-Yaml $content -ErrorAction Stop
+    $parameters = $pipeline.extends.parameters
+    if (-not $parameters -or $parameters.ServiceDirectory -cne $service -or $parameters.Artifacts -isnot [System.Collections.IList]) {
+        throw "Cannot update ${ciFilePath}: expected artifacts and ServiceDirectory '$service'."
+    }
+
+    $packagePath = "sdk/$service/$artifact"
+    $newline = if ($content.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $trigger = $pipeline.trigger
+    if ($trigger -is [string] -and $trigger -ceq 'none') {
+        # Do not enable the previously disabled pipeline for existing packages.
+        $disabled = [regex]::Match($content, '(?m)^trigger:[ \t]*none[ \t]*(?<comment>#[^\r\n]*)?(?=\r?$)')
+        if (-not $disabled.Success) {
+            throw "Cannot update the disabled trigger in $ciFilePath; update it manually."
+        }
+        $comment = if ($disabled.Groups['comment'].Success) { " $($disabled.Groups['comment'].Value)" } else { '' }
+        $replacement = @(
+            "trigger:$comment"
+            '  branches:'
+            '    include:'
+            '    - main'
+            '    - hotfix/*'
+            '    - release/*'
+            '  paths:'
+            '    include:'
+            "    - $packagePath"
+        ) -join $newline
+        $content = $content.Remove($disabled.Index, $disabled.Length).Insert($disabled.Index, $replacement)
+    }
+    elseif ($trigger -is [System.Collections.IDictionary]) {
+        if ($trigger.batch -eq $true) {
+            throw "Cannot enable auto-release for $artifact in ${ciFilePath}: the trigger is batched."
+        }
+        $branches = $trigger.branches
+        if ($branches -and $branches -isnot [System.Collections.IDictionary]) {
+            throw "Cannot inspect branch filters in $ciFilePath; update the trigger manually."
+        }
+        if (($branches -and $branches.Contains('include') -and
+             -not @($branches.include | Where-Object { 'main' -like $_ }).Count) -or
+            ($branches.exclude -and @($branches.exclude | Where-Object { 'main' -like $_ }).Count)) {
+            throw "Cannot enable auto-release for $artifact in ${ciFilePath}: the trigger excludes main."
+        }
+
+        $paths = $trigger.paths
+        if ($null -ne $paths) {
+            if ($paths -isnot [System.Collections.IDictionary] -or $paths.exclude) {
+                throw "Cannot safely update path filters in $ciFilePath; update the trigger manually."
+            }
+            if ($paths.Contains('include')) {
+                if ($paths.include -isnot [System.Collections.IList]) {
+                    throw "Cannot safely update path includes in $ciFilePath; update the trigger manually."
+                }
+                if ($packagePath -cnotin $paths.include) {
+                    # Preserve existing YAML comments and formatting rather than reserializing the pipeline.
+                    $triggerBlock = [regex]::Match($content, '(?m)^trigger:[ \t]*(?:#[^\r\n]*)?\r?\n(?<body>(?:(?:[ \t]+[^\r\n]*|[ \t]*#[^\r\n]*|[ \t]*)\r?\n)*)')
+                    $pathsBlock = [regex]::Match($triggerBlock.Groups['body'].Value, '(?m)^  paths:[ \t]*(?:#[^\r\n]*)?\r?\n(?<body>(?:(?: {4,}[^\r\n]*| {2,}#[^\r\n]*|[ \t]*)\r?\n)*)')
+                    $include = [regex]::Match($pathsBlock.Groups['body'].Value, '(?m)^    include:[ \t]*(?:#[^\r\n]*)?(?=\r?$)')
+                    if (-not $triggerBlock.Success -or -not $pathsBlock.Success -or -not $include.Success) {
+                        throw "Cannot safely update path includes in $ciFilePath; update the trigger manually."
+                    }
+                    $following = $pathsBlock.Groups['body'].Value.Substring($include.Index + $include.Length)
+                    $firstPath = [regex]::Match($following, '\A(?:\r?\n[ \t]*(?:#[^\r\n]*)?)*\r?\n(?<indent> {4,})-[ \t]+')
+                    if (-not $firstPath.Success) {
+                        throw "Cannot safely update path includes in $ciFilePath; update the trigger manually."
+                    }
+                    $indent = $firstPath.Groups['indent'].Value
+                    $position = $triggerBlock.Groups['body'].Index + $pathsBlock.Groups['body'].Index + $include.Index + $include.Length
+                    $content = $content.Insert($position, "$newline$indent- $packagePath")
+                }
+            }
+        }
+    }
+    elseif ($trigger -is [System.Collections.IList]) {
+        if (-not @($trigger | Where-Object { 'main' -like $_ }).Count) {
+            throw "Cannot enable auto-release for $artifact in ${ciFilePath}: the trigger excludes main."
+        }
+    }
+    elseif ($null -ne $trigger -or $pipeline.Contains('trigger')) {
+        throw "Cannot inspect the trigger in $ciFilePath; update it manually."
+    }
+
+    $artifacts = @($parameters.Artifacts | ForEach-Object { $_.name })
+    if ($artifact -cnotin $artifacts) {
+        $artifactsLine = [regex]::Match($content, '(?m)^    Artifacts:[ \t]*(?:#[^\r\n]*)?(?=\r?$)')
+        if (-not $artifactsLine.Success) {
+            throw "Cannot safely update artifacts in $ciFilePath; update them manually."
+        }
+        $following = $content.Substring($artifactsLine.Index + $artifactsLine.Length)
+        $firstArtifact = [regex]::Match($following, '\A(?:\r?\n[ \t]*(?:#[^\r\n]*)?)*\r?\n(?<indent> {4,})-[ \t]+name:')
+        if (-not $firstArtifact.Success) {
+            throw "Cannot safely update artifacts in $ciFilePath; update them manually."
+        }
+        $indent = $firstArtifact.Groups['indent'].Value
+        $safeName = $artifact.Replace('.', '')
+        $content = $content.Insert($artifactsLine.Index + $artifactsLine.Length, "$newline$indent- name: $artifact$newline$indent  safeName: $safeName")
+    }
+
+    $updated = ConvertFrom-Yaml $content -ErrorAction Stop
+    if ($artifact -cnotin @($updated.extends.parameters.Artifacts | ForEach-Object { $_.name })) {
+        throw "Failed to add $artifact to $ciFilePath."
+    }
+    if ($updated.trigger -is [System.Collections.IDictionary] -and
+        $null -ne $updated.trigger.paths.include -and $packagePath -cnotin $updated.trigger.paths.include) {
+        throw "Failed to add $packagePath to $ciFilePath."
+    }
+    Set-Content -Path $ciFilePath -Value $content -NoNewline -ErrorAction Stop
+}
+
 function RegisterMgmtSDKToMgmtCoreClient () {
     param(
         [string]$packagesPath
@@ -805,7 +926,7 @@ function New-MgmtPackageScaffolding()
         }
     } else {
         Write-Host "ci.mgmt.yml already exists, updating to include $packageName"
-        Update-CIYmlFile -ciFilePath $ciMgmtPath -artifact $packageName
+        Update-MgmtCIYmlFile -ciFilePath $ciMgmtPath -artifact $packageName -service $lowercaseProviderShortName
     }
 
     # --- Directory.Build.props ---
