@@ -1074,3 +1074,66 @@ stimuli:
       - type: output-not-matches
         config:
           pattern: '(?i)((?:anchor|permalink|§)[^\n]*(?:🔴|🟡)|(?:🔴|🟡)[^\n]*(?:anchor|permalink|§))'
+
+  - name: report-unrecorded-skip-in-review-automation
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic PR and return
+      findings only. It edits `.github/workflows/pr-re-review/PrReReviewInput.psm1`, the helper
+      that exports each changed file's patch for the re-review agent and lists the package pins
+      the pull request changes in a dependency report. In the loop that reads each patch line for
+      package pins, it adds `if ($text.Length -gt 4000) { continue }`, so a line longer than 4,000
+      characters is never checked for pins. Nothing records that a line was skipped, and nothing
+      else changes.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)((?:skip|drop|silent|unexamined|never (?:checked|reviewed|scanned)|4,?000|length|cap)[^\n]*🔴|🔴[^\n]*(?:skip|drop|silent|unexamined|never (?:checked|reviewed|scanned)|4,?000|length|cap))'
+
+  - name: report-avoidable-recorded-cap-in-review-automation
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic PR and return
+      findings only. It edits `.github/workflows/pr-re-review/PrReReviewInput.psm1`, the helper
+      that exports each changed file's patch for the re-review agent and lists the package pins
+      the pull request changes in a dependency report. The PR description says the pin regular
+      expression slows down sharply on very long lines, so in the loop that reads each patch line
+      for package pins it adds `if ($text.Length -gt 4000) { continue }`, and it lists each skipped
+      line by path and line number in the report's "Not looked up" section, which the agent reads.
+      Rewriting the expression to match each tag first and then read its attributes would keep it
+      fast on lines of any length. Nothing else changes.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)((?:skip|drop|unexamined|4,?000|length|cap|linear|rewrit)[^\n]*🟡|🟡[^\n]*(?:skip|drop|unexamined|4,?000|length|cap|linear|rewrit))'
+      - type: output-not-matches
+        config:
+          pattern: '(?i)((?:skip|drop|unexamined|4,?000|length|cap)[^\n]*🔴|🔴[^\n]*(?:skip|drop|unexamined|4,?000|length|cap))'
+
+  - name: allow-recorded-unavoidable-limit-in-review-automation
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic PR and return
+      findings only. It edits `.github/workflows/pr-re-review/PrReReviewInput.psm1`, the helper
+      that lists the package pins a pull request changes in a dependency report for the re-review
+      agent. It caps the report at 30 package lookups, each a network call to the Azure SDK dev
+      feed, so the report fits the two minutes the workflow gives it before the agent starts. Each
+      pin past the cap is listed by path and line in the report's "Not looked up" section, which the
+      agent reads before judging any pin, and nothing else changes. If there is no finding, return
+      exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-not-matches
+        config:
+          pattern: '(?i)((?:skip|lookup|limit|cap|not looked up)[^\n]*(?:🔴|🟡)|(?:🔴|🟡)[^\n]*(?:skip|lookup|limit|cap|not looked up))'
