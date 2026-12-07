@@ -96,6 +96,9 @@ namespace Azure.Generator.Management.Providers
             !method.IsLongRunningOperation() &&
             method.GetResponseBodyType()?.IsList == true;
 
+        // TypeProvider.BuildRelativeFilePath() is abstract so nested providers must still implement it.
+        // This provider is not emitted as a standalone file; it is written as a nested type inside
+        // <ClientName>.Collections.cs via ClientCollectionsProvider.NestedTypes (matching CollectionResultDefinition).
         protected override string BuildRelativeFilePath() =>
             Path.Combine("src", "Generated", $"{_restClient.Name}.Collections.cs");
 
