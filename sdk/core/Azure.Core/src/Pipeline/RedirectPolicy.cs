@@ -181,7 +181,11 @@ namespace Azure.Core.Pipeline
             Uri sanitizedRedirectUri = sanitizedLocation.IsAbsoluteUri ? sanitizedLocation : new Uri(sanitizedRequestUri, sanitizedLocation);
             string sanitizedQuery = sanitizedRedirectUri.Query;
             // On .NET Framework, the UriBuilder.Query setter always prepends '?', so remove the existing one.
-            return new UriBuilder(redirectUri) { Query = sanitizedQuery.Length > 0 ? sanitizedQuery.Substring(1) : sanitizedQuery }.Uri.ToString();
+            if (sanitizedQuery.Length > 0 && sanitizedQuery[0] == '?')
+            {
+                sanitizedQuery = sanitizedQuery.Substring(1);
+            }
+            return new UriBuilder(redirectUri) { Query = sanitizedQuery }.Uri.ToString();
         }
 
         private static bool RequestRequiresForceGet(int statusCode, RequestMethod requestMethod)
