@@ -41,6 +41,7 @@ import "./routedoperations.tsp";
 import "./solutions.tsp";
 import "./acronym-resource.tsp";
 import "./acronymparameters.tsp";
+import "./location-singleton.tsp";
 using TypeSpec.Versioning;
 using Azure.ClientGenerator.Core;
 using Azure.ResourceManager;
@@ -83,7 +84,6 @@ namespace MgmtTypeSpec {
   @@Azure.ClientGenerator.Core.Legacy.flattenProperty(Foo.properties);
   #suppress "deprecated"
   @@Azure.ClientGenerator.Core.Legacy.flattenProperty(MultiFlattenTest.properties);
-  @@Azure.ClientGenerator.Core.Legacy.flattenProperty(MultiFlattenProperties.deepMiddle);
   #suppress "deprecated"
   @@Azure.ClientGenerator.Core.Legacy.flattenProperty(CycleTestConnectionReference.properties);
 

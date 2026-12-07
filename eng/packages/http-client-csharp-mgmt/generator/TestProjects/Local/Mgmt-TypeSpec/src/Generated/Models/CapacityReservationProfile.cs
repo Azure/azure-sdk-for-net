@@ -60,11 +60,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             }
             set
             {
-                if (CapacityReservationGroup is null)
-                {
-                    CapacityReservationGroup = new TestSubResource();
-                }
-                CapacityReservationGroup.Id = value;
+                CapacityReservationGroup = value is null ? default : new TestSubResource(value);
             }
         }
     }

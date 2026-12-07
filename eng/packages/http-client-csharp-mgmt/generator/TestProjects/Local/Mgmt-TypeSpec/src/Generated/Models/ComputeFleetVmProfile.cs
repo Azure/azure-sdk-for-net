@@ -62,6 +62,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             {
                 if (CapacityReservation is null)
                 {
+                    if (value is null)
+                    {
+                        return;
+                    }
                     CapacityReservation = new CapacityReservationProfile();
                 }
                 CapacityReservation.CapacityReservationGroupId = value;

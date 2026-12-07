@@ -16,6 +16,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     /// <summary> Nested configuration model - its properties get flattened. </summary>
     internal partial class IssueTestNestedConfig : IJsonModel<IssueTestNestedConfig>
     {
+        /// <summary> Initializes a new instance of <see cref="IssueTestNestedConfig"/> for deserialization. </summary>
+        internal IssueTestNestedConfig()
+        {
+        }
+
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual IssueTestNestedConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -74,11 +79,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             {
                 throw new FormatException($"The model {nameof(IssueTestNestedConfig)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(InnerValue))
-            {
-                writer.WritePropertyName("innerValue"u8);
-                writer.WriteStringValue(InnerValue);
-            }
+            writer.WritePropertyName("innerValue"u8);
+            writer.WriteStringValue(InnerValue);
             if (Optional.IsDefined(InnerFlag))
             {
                 writer.WritePropertyName("innerFlag"u8);

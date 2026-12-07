@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AIProjectIndexesOperationsGetIndexVersionsCollectionResult(this, name, options);
+                return new GetIndexVersionsCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -93,7 +93,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AIProjectIndexesOperationsGetIndexVersionsAsyncCollectionResult(this, name, options);
+                return new GetIndexVersionsAsyncCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -112,7 +112,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new AIProjectIndexesOperationsGetIndexVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetIndexVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List all versions of the given Index. </summary>
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new AIProjectIndexesOperationsGetIndexVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetIndexVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectIndexesOperationsGetIndexesCollectionResult(this, options);
+                return new GetIndexesCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -171,7 +171,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectIndexesOperationsGetIndexesAsyncCollectionResult(this, options);
+                return new GetIndexesAsyncCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -185,7 +185,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectIndex> GetIndexes(CancellationToken cancellationToken = default)
         {
-            return new AIProjectIndexesOperationsGetIndexesCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetIndexesCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List the latest version of each Index. </summary>
@@ -193,7 +193,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectIndex> GetIndexesAsync(CancellationToken cancellationToken = default)
         {
-            return new AIProjectIndexesOperationsGetIndexesAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetIndexesAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>

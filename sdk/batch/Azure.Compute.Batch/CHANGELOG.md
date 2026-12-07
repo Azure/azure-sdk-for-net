@@ -1,14 +1,27 @@
 # Release History
 
-## 1.1.0-beta.1 (Unreleased)
+## 1.1.0 (2026-12-02)
 
 ### Features Added
 
-### Breaking Changes
+- Added support for service API version `2026-10-01`.
+- Added mixed-VM pool configuration through `VirtualMachineSkuProfile` and the `VmSkuProfile` property on pool models.
+- Added hardware customization, zone placement, and resiliency settings to `VirtualMachineConfiguration`.
+- Exposed the new placement policy model as `ZonePlacement`.
+- Added `BatchNode.PublicIPAddress` and `BatchNode.PublicIPv6Address`.
+- Added `ContainerRegistryReference.RegistryServer` for registry host names while retaining the legacy `RegistryServerUri` property.
+- Added `BatchClientOptions.Audience` to support Microsoft Entra authentication in Azure Government, Azure China, and custom clouds while retaining Azure Public Cloud as the default.
 
 ### Bugs Fixed
 
+- Preserved positional argument ordering in `ComputeBatchModelFactory.BatchNode`, `BatchPool`, `BatchPoolCreateOptions`, and `BatchPoolUpdateOptions` by appending new optional parameters and retaining the original binary-compatible overloads.
+- Fixed registry server serialization to accept host names without requiring an absolute URI.
+- Fixed deserialization of `diskReadIOps` and `diskWriteIOps` to accept both JSON numbers and legacy string-encoded values.
+- Fixed shared-key authentication to include the content length when signing POST requests with an empty body.
+
 ### Other Changes
+
+- `2026-10-01` is now the default service version. The pool usage-metrics APIs, `BatchPoolStatistics.UsageStatistics`, and the `RetainedData` option members are hidden from IntelliSense and work only with `BatchClientOptions.ServiceVersion.V2025_06_01`; with the default version, `GetPoolUsageMetrics` and `GetPoolUsageMetricsAsync` throw `NotSupportedException`.
 
 ## 1.0.0 (2026-03-01)
 

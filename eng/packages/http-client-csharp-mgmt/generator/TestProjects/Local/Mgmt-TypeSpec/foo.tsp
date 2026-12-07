@@ -13,7 +13,7 @@ using LiftrBase;
 
 namespace MgmtTypeSpec;
 
-@TypeSpec.HttpClient.CSharp.dynamicModel
+@dynamicModel("csharp")
 @resource("foos")
 model Foo is TrackedResource<FooProperties, false> {
   ...ResourceNameParameter<Foo, SegmentName = "foos">;
@@ -88,8 +88,10 @@ model VmProfile {
 
 // Test case for multi-layer safe flatten with internal properties
 // This should flatten CapacityReservationGroupId all the way up to ComputeFleetVmProfile
+// `id` is required so the optional capacityReservationGroup wrapper is a safe-flattened required reference leaf;
+// DeepFlattenNullAssignmentTests relies on this for null assignment through the forwarding chain (#63548).
 model TestSubResource {
-  id?: armResourceIdentifier;
+  id: armResourceIdentifier;
 }
 
 model CapacityReservationProfile {
@@ -161,6 +163,16 @@ interface Foos {
     Foo,
     void,
     ArmResponse<FooProvisioningState>
+  >;
+
+  /** Check whether the named configuration exists. */
+  @head
+  @action("checkConfiguration")
+  @responseAsBool("csharp")
+  checkConfiguration is ArmResourceActionSync<
+    Foo,
+    void,
+    OkResponse | NotFoundResponse
   >;
 
   /** Get raw metadata (Record<unknown>) for a Foo resource. */
