@@ -80,7 +80,7 @@ namespace Azure.Generator.Management.Utilities
                 var nullableParameters = parameters.Select((p, i) => p.Type.IsValueType && !p.Type.IsNullable
                     && previous.Any(c => c.Signature.Parameters[i].Type.IsNullable)).ToArray();
                 if (parameters.Where((_, i) => nullableParameters[i]).Any(p => !isRestored
-                    || p.Property is not FlattenedPropertyProvider { Type.IsNullable: true }
+                    || p.Property is not Microsoft.TypeSpec.Generator.Providers.FlattenedPropertyProvider { Type.IsNullable: true }
                     || constructor.Signature.Initializer?.Arguments.OfType<VariableExpression>()
                         .Any(a => a.Declaration.RequestedName == p.Name) == true))
                 {

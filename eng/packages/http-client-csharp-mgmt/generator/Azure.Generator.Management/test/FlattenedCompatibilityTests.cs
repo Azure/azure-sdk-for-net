@@ -29,6 +29,194 @@ namespace Azure.Generator.Mgmt.Tests
 {
     internal class FlattenedCompatibilityTests
     {
+        [TestCase("nullable-enum")]
+        [TestCase("empty-custom-owner")]
+        [TestCase("polymorphic-owner")]
+        public void ManagementProjectionPreservesIndependentWireLeaves(string shape)
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var state = InputFactory.StringEnum("ProjectionState", [("Ready", "ready")], isExtensible: true);
+            var inner = InputFactory.Model("ProjectionProperties", usage: usage, properties:
+                [InputFactory.Property("description", InputPrimitiveType.String),
+                 .. shape == "nullable-enum" ? new[] { InputFactory.Property("state", new InputNullableType(state)),
+                     InputFactory.Property("items", InputFactory.Array(InputPrimitiveType.String)) } : Array.Empty<InputModelProperty>()]);
+            var wrapper = InputFactory.Property("properties", inner);
+            if (shape != "polymorphic-owner")
+            {
+                Flatten(wrapper);
+            }
+            var parent = shape == "polymorphic-owner" ? InputFactory.Model("ProjectionBase", usage: usage,
+                properties: [InputFactory.Property("kind", InputPrimitiveType.String, isRequired: true, isDiscriminator: true)]) : null;
+            var input = InputFactory.Model("Projection", usage: usage, properties: [wrapper], baseModel: parent,
+                discriminatedKind: shape == "polymorphic-owner" ? "projection" : null);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => parent == null ? [input, inner] : [input, inner, parent],
+                inputEnums: () => [state], configurationJson: """{"package-name":"Samples"}""");
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            if (shape == "empty-custom-owner")
+            {
+                ManagementMockHelpers.SetCustomCodeView(model, new ContractView(model.Name));
+            }
+            Visit(model);
+            var projected = model.Properties.OfType<FlattenedPropertyProvider>().Single(p => p.Path[^1].Name == "Description");
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var factory = assembly.GetType("Samples.SamplesModelFactory")!.GetMethods().Single(m => m.Name == "Projection");
+            var values = factory.GetParameters().Select(p => p.Name == projected.AsParameter.Name ? (object)"caller" : null).ToArray();
+            var instance = factory.Invoke(null, values)!;
+            Assert.That(instance.GetType().GetProperty(projected.Name)!.GetValue(instance), Is.EqualTo("caller"));
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(json.RootElement.GetProperty("properties").GetProperty("description").GetString(), Is.EqualTo("caller"));
+            if (shape == "nullable-enum")
+            {
+                var fresh = Activator.CreateInstance(instance.GetType())!;
+                var items = (IList<string>)fresh.GetType().GetProperty("Items")!.GetValue(fresh)!;
+                fresh.GetType().GetProperty(projected.Name)!.SetValue(fresh, "sibling");
+                using var populated = JsonDocument.Parse(ModelReaderWriter.Write(fresh, new ModelReaderWriterOptions("W")));
+                Assert.That(populated.RootElement.GetProperty("properties").GetProperty("description").GetString(), Is.EqualTo("sibling"));
+                Assert.That(items, Is.Empty);
+            }
+        }
+
+        [Test]
+        public void ExplicitMixedInheritedLeavesPreservePublicConstructorAndFactory()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var parent = InputFactory.Model("QuotaBase", usage: usage, properties:
+                [InputFactory.Property("label", InputPrimitiveType.String, isRequired: true),
+                 InputFactory.Property("count", InputPrimitiveType.Int32)]);
+            var inner = InputFactory.Model("QuotaDetails", usage: usage, baseModel: parent, properties:
+                [InputFactory.Property("items", InputFactory.Array(InputPrimitiveType.String), isRequired: true),
+                 InputFactory.Property("status", InputPrimitiveType.String, isReadOnly: true)]);
+            var wrapper = InputFactory.Property("properties", inner, isRequired: true);
+            Flatten(wrapper);
+            var input = InputFactory.Model("Quota", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner, parent], configurationJson: """{"package-name":"Samples"}""");
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            Assert.That(model.Properties.Select(p => p.Name), Is.SupersetOf(new[] { "Label", "Count", "Items", "Status" }));
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var type = assembly.GetType("Samples.Models.Quota")!;
+            var constructor = type.GetConstructor([typeof(IEnumerable<string>), typeof(string)]);
+            Assert.That(constructor, Is.Not.Null, "Required inherited leaves remain public constructor arguments.");
+            var factory = assembly.GetType("Samples.SamplesModelFactory")!.GetMethods().Single(m => m.Name == "Quota");
+            Assert.That(factory.GetParameters().Select(p => p.Name), Is.EquivalentTo(new[] { "items", "status", "label", "count" }));
+            var args = factory.GetParameters().Select(p => p.Name switch
+            {
+                "items" => (object)new[] { "one" }, "label" => "caller", "count" => 7, "status" => "ready", _ => null
+            }).ToArray();
+            var instance = factory.Invoke(null, args)!;
+            Assert.That(type.GetProperty("Label")!.GetValue(instance), Is.EqualTo("caller"));
+            Assert.That(type.GetProperty("Count")!.GetValue(instance), Is.EqualTo(7));
+            Assert.That(type.GetProperty("Status")!.GetValue(instance), Is.EqualTo("ready"));
+            Assert.That((IList<string>)type.GetProperty("Items")!.GetValue(instance)!, Is.EqualTo(new[] { "one" }));
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(json.RootElement.GetProperty("properties").GetProperty("label").GetString(), Is.EqualTo("caller"));
+        }
+
+        [Test]
+        public void ExplicitThreeLevelInheritancePreservesPublicConstructorAndFactory()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            // Faithful BarSettingsResource.flattenedNestedProperty hierarchy from bar.tsp.
+            var deepest = InputFactory.Model("DeepQuotaProperties", usage: usage, properties:
+                [InputFactory.Property("innerProp1", InputPrimitiveType.Int32),
+                 InputFactory.Property("innerProp2", InputPrimitiveType.String, isRequired: true)]);
+            var middle = InputFactory.Model("MiddleQuotaProperties", usage: usage, baseModel: deepest, properties:
+                [InputFactory.Property("middleProp1", InputPrimitiveType.Int32, isRequired: true),
+                 InputFactory.Property("middleProp2", new InputDictionaryType("dictionary", InputPrimitiveType.String, InputPrimitiveType.String), isRequired: true)]);
+            var inner = InputFactory.Model("NestedQuotaProperties", usage: usage, baseModel: middle, properties:
+                [InputFactory.Property("prop1", InputFactory.Array(InputPrimitiveType.String), isRequired: true),
+                 InputFactory.Property("prop2", InputPrimitiveType.Int32, isRequired: true)]);
+            var wrapper = InputFactory.Property("flattenedNestedProperty", inner, isRequired: true);
+            Flatten(wrapper);
+            var input = InputFactory.Model("ThreeLevelQuota", usage: usage, properties:
+                [InputFactory.Property("propertyLeft", InputPrimitiveType.String, isRequired: true),
+                 InputFactory.Property("anotherPropertyLeft", InputPrimitiveType.String, isRequired: true), wrapper,
+                 InputFactory.Property("discriminatorProperty", InputPrimitiveType.String, isRequired: true)]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner, middle, deepest], configurationJson: """{"package-name":"Samples"}""");
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var type = assembly.GetType("Samples.Models.ThreeLevelQuota")!;
+            var constructor = type.GetConstructor([typeof(string), typeof(string), typeof(string), typeof(int),
+                typeof(IDictionary<string, string>), typeof(IEnumerable<string>), typeof(int), typeof(string)]);
+            Assert.That(constructor, Is.Not.Null, "The original three-level flattened constructor's ordered CLR types must survive.");
+            Assert.That(constructor!.GetParameters().Select(p => p.Name), Is.EqualTo(new[]
+                { "propertyLeft", "anotherPropertyLeft", "innerProp2", "middleProp1", "middleProp2", "prop1", "prop2", "discriminatorProperty" }));
+            var dictionary = new Dictionary<string, string> { ["key"] = "dictionary" };
+            var instance = constructor.Invoke(["left", "another", "deep", 17, dictionary, new[] { "list" }, 29, "independent"]);
+            var factory = assembly.GetType("Samples.SamplesModelFactory")!.GetMethods().Single(m => m.Name == "ThreeLevelQuota");
+            Assert.That(factory.GetParameters().Select(p => p.Name), Is.EqualTo(new[]
+                { "propertyLeft", "anotherPropertyLeft", "innerProp1", "innerProp2", "middleProp1", "middleProp2", "prop1", "prop2", "discriminatorProperty" }));
+            Assert.That(factory.GetParameters().All(p => p.HasDefaultValue), Is.True);
+            var factoryInstance = factory.Invoke(null, ["left", "another", 11, "deep", 17, dictionary, new[] { "list" }, 29, "independent"]);
+            foreach (var value in new[] { instance, factoryInstance! })
+            {
+                Assert.That(type.GetProperty("InnerProp2")!.GetValue(value), Is.EqualTo("deep"));
+                Assert.That(type.GetProperty("MiddleProp1")!.GetValue(value), Is.EqualTo(17));
+                Assert.That((IDictionary<string, string>)type.GetProperty("MiddleProp2")!.GetValue(value)!, Is.EqualTo(dictionary));
+                Assert.That((IList<string>)type.GetProperty("Prop1")!.GetValue(value)!, Is.EqualTo(new[] { "list" }));
+                Assert.That(type.GetProperty("Prop2")!.GetValue(value), Is.EqualTo(29));
+                Assert.That(type.GetProperty("DiscriminatorProperty")!.GetValue(value), Is.EqualTo("independent"));
+                using var json = JsonDocument.Parse(ModelReaderWriter.Write(value, new ModelReaderWriterOptions("W")));
+                var nested = json.RootElement.GetProperty("flattenedNestedProperty");
+                Assert.That(nested.GetProperty("innerProp2").GetString(), Is.EqualTo("deep"));
+                Assert.That(nested.GetProperty("middleProp1").GetInt32(), Is.EqualTo(17));
+                Assert.That(nested.GetProperty("middleProp2").GetProperty("key").GetString(), Is.EqualTo("dictionary"));
+                Assert.That(nested.GetProperty("prop1")[0].GetString(), Is.EqualTo("list"));
+                Assert.That(nested.GetProperty("prop2").GetInt32(), Is.EqualTo(29));
+                Assert.That(json.RootElement.TryGetProperty("innerProp2", out _), Is.False);
+            }
+            Assert.That(type.GetProperty("InnerProp1")!.GetValue(factoryInstance), Is.EqualTo(11));
+        }
+
+        [Test]
+        public void SafeReadOnlyCollectionPreservesFactoryAndGetter()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var inner = InputFactory.Model("HistoricalData", usage: usage, properties:
+                [InputFactory.Property("values", InputFactory.Array(InputPrimitiveType.Int64), isReadOnly: true)]);
+            var wrapper = InputFactory.Property("prediction", inner);
+            var input = InputFactory.Model("Forecast", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner], configurationJson: """{"package-name":"Samples"}""");
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            Assert.That(model.Properties.Any(p => p.Name == "PredictionValues"), Is.True);
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var factory = assembly.GetType("Samples.SamplesModelFactory")!.GetMethods().Single(m => m.Name == "Forecast");
+            Assert.That(factory.GetParameters().Select(p => p.Name), Is.EqualTo(new[] { "predictionValues" }));
+            var instance = factory.Invoke(null, [new long[] { 3, 9 }])!;
+            var property = instance.GetType().GetProperty("PredictionValues")!;
+            Assert.That(property.SetMethod, Is.Null);
+            Assert.That((IReadOnlyList<long>)property.GetValue(instance)!, Is.EqualTo(new long[] { 3, 9 }));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void OptionalMutableCollectionGetterPreservesCallerMutation(bool readOnlyWrapper)
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var inner = InputFactory.Model("Applications", usage: usage, properties:
+                [InputFactory.Property("items", InputFactory.Array(InputPrimitiveType.String))]);
+            var input = InputFactory.Model("VirtualMachine", usage: usage, properties:
+                [InputFactory.Property("profile", inner, isReadOnly: readOnlyWrapper)]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner], configurationJson: """{"package-name":"Samples"}""");
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            Assert.That(model.Properties.Any(p => p.Name == "Items"), Is.True);
+            var type = Compile(plugin.Object, includeFactory: true).GetType("Samples.Models.VirtualMachine")!;
+            var instance = Activator.CreateInstance(type)!;
+            using var before = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(before.RootElement.TryGetProperty("profile", out _), Is.False);
+            var property = type.GetProperty("Items")!;
+            var values = (IList<string>?)property.GetValue(instance);
+            Assert.That(values, Is.Not.Null, "The existing public collection getter is usable without assigning wire storage.");
+            Assert.That(property.GetValue(instance), Is.SameAs(values));
+            values!.Add("caller");
+            // Read-only wrapper state is excluded from requests, but retained in persistence.
+            using var after = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions(readOnlyWrapper ? "J" : "W")));
+            Assert.That(after.RootElement.GetProperty("profile").GetProperty("items")[0].GetString(), Is.EqualTo("caller"));
+        }
+
         // Regression for #63717: a required, getter-only outer wrapper must not
         // hide the mutable collection exposed by the inner model's lazy getter.
         [Test]
@@ -704,7 +892,11 @@ namespace Azure.Generator.Mgmt.Tests
         {
             var (plugin, model, _) = CreateCapacityModel(safeFlatten: false, wrapperRequired: false);
             Visit(model);
-            var flattened = model.Properties.OfType<FlattenedPropertyProvider>().Single(p => p.Name == "Size");
+            // Upstream constructs the same scalar projection before visitors. This
+            // assertion tests CLR generic identity, not the retired visitor's provider.
+            var flattened = model.Properties.OfType<Microsoft.TypeSpec.Generator.Providers.FlattenedPropertyProvider>().Single(p => p.Name == "Size");
+            Assert.That(flattened.Path.Select(p => p.WireInfo!.SerializedName), Is.EqualTo(new[] { "capacity", "size" }));
+            Assert.That(flattened.WireInfo, Is.Null, "Wire identity remains on the original path.");
             var previous = new ContractView(model.Name);
             var currentKeyType = new CSharpType(typeof(KeyValuePair<,>), typeof(string), typeof(int));
             var previousKeyType = new CSharpType(typeof(KeyValuePair<,>),
@@ -942,6 +1134,14 @@ namespace Azure.Generator.Mgmt.Tests
             previous.ContractMethods = [new MethodProvider(signature, MethodBodyStatement.Empty, previous)];
             ModelTestHelper.SetLastContractView(factory, previous);
             ManagementMockHelpers.ProcessTypeForBackCompatibility(factory);
+            var linked = factory.Methods.Single(method => ModelFactoryVisitor.HasSameCSharpSignature(method.Signature, signature));
+            var linkedBody = linked.BodyStatements;
+            if (!changedToArray)
+            {
+                ModelFactoryBackwardCompatHelper.FixModelFactoryConstructorCalls(factory.Methods);
+                ModelFactoryBackwardCompatHelper.FixModelFactoryBackwardCompatOverloads(factory.Methods);
+                Assert.That(linked.BodyStatements, Is.SameAs(linkedBody), "MPG must leave the complete upstream nested path body unchanged.");
+            }
             _ = plugin.Object.GetWriter(factory).Write();
 
             var messages = Encoding.UTF8.GetString(diagnostics.ToArray());
@@ -957,7 +1157,14 @@ namespace Azure.Generator.Mgmt.Tests
             else
             {
                 Assert.That(messages, Does.Not.Contain("\"severity\":\"error\""));
-                var compatibility = factory.Methods.Single(ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod);
+                // Upstream preserves this already generated CLR signature as the visible
+                // primary, not a second hidden MPG repair with the same parameter types.
+                var compatibility = factory.Methods.Single(method => ModelFactoryVisitor.HasSameCSharpSignature(method.Signature, signature));
+                Assert.That(factory.Methods.Count(method => method.Signature.Name == signature.Name), Is.EqualTo(1));
+                Assert.That(compatibility.Signature.Parameters.Select(p => p.Name), Is.EqualTo(new[] { "sizeGiB", "managedByResourceId" }));
+                Assert.That(compatibility.Signature.Parameters.All(p => p.DefaultValue is not null), Is.True);
+                Assert.That(ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(compatibility), Is.False);
+                Assert.That(compatibility.BodyStatements, Is.SameAs(linkedBody));
                 var body = compatibility.BodyStatements!.ToDisplayString();
                 Assert.That(body, Does.Contain("managedByResourceId"));
                 Assert.That(body, Does.Contain("new global::Samples.Models.ManagedByInfo(managedByResourceId"));
@@ -1208,8 +1415,15 @@ namespace Azure.Generator.Mgmt.Tests
             previous.ContractMethods = [new MethodProvider(signature, MethodBodyStatement.Empty, previous)];
             ModelTestHelper.SetLastContractView(factory, previous);
             ManagementMockHelpers.ProcessTypeForBackCompatibility(factory);
+            var upstream = factory.Methods.Single(method => ModelFactoryVisitor.HasSameCSharpSignature(method.Signature, signature));
+            var upstreamBody = upstream.BodyStatements;
             _ = plugin.Object.GetWriter(factory).Write();
-            var compatibility = factory.Methods.Single(ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod);
+            var compatibility = factory.Methods.Single(method => ModelFactoryVisitor.HasSameCSharpSignature(method.Signature, signature));
+            Assert.That(factory.Methods.Count(method => method.Signature.Name == signature.Name), Is.EqualTo(1));
+            Assert.That(compatibility.Signature.Parameters.Single().Name, Is.EqualTo("uri"));
+            Assert.That(compatibility.Signature.Parameters.Single().DefaultValue, Is.Not.Null);
+            Assert.That(ModelFactoryBackwardCompatHelper.IsBackwardCompatMethod(compatibility), Is.False);
+            Assert.That(compatibility.BodyStatements, Is.SameAs(upstreamBody), "MPG must not rebuild an upstream-owned path factory.");
             var body = compatibility.BodyStatements!.ToDisplayString();
 
             var messages = Encoding.UTF8.GetString(diagnostics.ToArray());
@@ -1686,7 +1900,7 @@ namespace Azure.Generator.Mgmt.Tests
             return stream;
         }
 
-        private static Assembly Compile(ManagementClientGenerator plugin, bool includeFactory = false, string? customizationSource = null)
+        internal static Assembly Compile(ManagementClientGenerator plugin, bool includeFactory = false, string? customizationSource = null, string? runtimeFixture = null)
         {
             var types = plugin.OutputLibrary.TypeProviders.Where(t => t is ModelProvider or EnumProvider
                 || (includeFactory && t is ModelFactoryProvider)
@@ -1704,7 +1918,9 @@ namespace Azure.Generator.Mgmt.Tests
                         }
                     }
                     """))
-                .Concat(customizationSource is null ? [] : new[] { ("Customization.cs", customizationSource) });
+                .Concat(customizationSource is null ? [] : new[] { ("Customization.cs", customizationSource) })
+                .Concat(runtimeFixture is null ? [] : new[] { (runtimeFixture + ".cs", File.ReadAllText(
+                    Path.Combine(AppContext.BaseDirectory, "TestData", "FlattenPropertyVisitorTests", runtimeFixture + ".cs"))) });
             var compilation = Helpers.BuildCompilation(documents)
                 .WithAssemblyName("FlattenedCompatibility" + Guid.NewGuid().ToString("N"))
                 .AddReferences(((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)

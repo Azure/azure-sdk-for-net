@@ -29,7 +29,7 @@ namespace Azure.Generator.Management.Visitors
         {
             foreach (var method in methods)
             {
-                if (IsBackwardCompatMethod(method) || method.BodyStatements is null)
+                if (IsBackwardCompatMethod(method) || method.BodyStatements is null || IsUpstreamPathFactory(method))
                 {
                     continue;
                 }
@@ -89,7 +89,7 @@ namespace Azure.Generator.Management.Visitors
             // 2. A direct model construction with default arguments where the old overload still has matching inputs.
             foreach (var method in methods)
             {
-                if (!IsBackwardCompatMethod(method) || method.BodyStatements is null)
+                if (!IsBackwardCompatMethod(method) || method.BodyStatements is null || IsUpstreamPathFactory(method))
                 {
                     continue;
                 }
@@ -193,6 +193,24 @@ namespace Azure.Generator.Management.Visitors
             {
                 factory.Update(methods: factory.Methods.Where(method => !unsafeOverloads.Contains(method)));
             }
+        }
+
+        // Upstream constructs these factories from canonical property links and complete
+        // wire paths, including restored signatures. Do not re-route their arguments by
+        // legacy names/types. Unlinked historical/custom shapes still need the conservative
+        // downstream repair and historical-loss validation below.
+        private static bool IsUpstreamPathFactory(MethodProvider method)
+        {
+            if (!method.Signature.Parameters.Any(p => p.Property is Microsoft.TypeSpec.Generator.Providers.FlattenedPropertyProvider)
+                || method.Signature.ReturnType is null
+                || !TryGetModelProvider(method.Signature.ReturnType, out var model))
+            {
+                return false;
+            }
+            return model.FullConstructor.Signature.Parameters
+                .Where(p => p.Property?.FlattenedProperties is { Count: > 0 })
+                .All(p => p.Property!.FlattenedProperties!.All(leaf =>
+                    method.Signature.Parameters.Any(parameter => ReferenceEquals(parameter.Property, leaf))));
         }
 
         private static bool TryRebuildNewInstanceFromMethodSignature(

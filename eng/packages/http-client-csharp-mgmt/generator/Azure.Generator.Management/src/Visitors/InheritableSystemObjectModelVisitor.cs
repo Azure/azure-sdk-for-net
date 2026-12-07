@@ -10,6 +10,7 @@ using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Azure.Generator.Management.Visitors;
 
@@ -64,7 +65,6 @@ internal class InheritableSystemObjectModelVisitor : ScmLibraryVisitor
         RestoreMissingFrameworkWireMetadata(model.BaseModelProvider!);
         var basePropertyNames = EnumerateBaseModelProperties(model.BaseModelProvider!);
         var removedPropertyNames = new HashSet<string>();
-        var remainingProperties = new List<PropertyProvider>();
 
         foreach (var prop in model.Properties)
         {
@@ -77,18 +77,18 @@ internal class InheritableSystemObjectModelVisitor : ScmLibraryVisitor
             {
                 removedPropertyNames.Add(prop.Name);
             }
-            else
-            {
-                remainingProperties.Add(prop);
-            }
         }
 
         StripOrphanedVirtualModifiers(model.BaseModelProvider!, removedPropertyNames);
         // Reset cached constructors, serialization, and model factories so they do not keep
         // references to inherited ARM properties removed from the model surface.
+        // Reset also clears upstream projection state on cached wire properties. Rebuild
+        // properties afterwards, rather than restoring the pre-reset list with projections
+        // whose wrappers are now public and whose constructor links have been erased.
         // Defer rebuilding serialization to GetWriter: during PreVisitModel the factory has not
         // registered this model yet, so unknown discriminator variants can cache a null base type.
-        model.Update(name: model.Name, properties: remainingProperties.ToArray(), reset: true);
+        model.Update(name: model.Name, reset: true);
+        model.Update(properties: model.Properties.Where(p => !removedPropertyNames.Contains(p.Name)).ToArray());
 
         _regularUpdated.Add(model);
     }

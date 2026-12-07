@@ -541,55 +541,6 @@ namespace Azure.Generator.Management
         // our initialization process should guarantee that here we never get a KeyNotFoundException
         internal MockableResourceProvider GetMockableResourceByScope(ResourceScope scope) => GetValue(ref _mockableResourcesByScopeDict)[scope];
 
-        private IReadOnlyDictionary<ModelProvider, HashSet<PropertyProvider>>? _outputFlattenPropertyMap;
-        internal IReadOnlyDictionary<ModelProvider, HashSet<PropertyProvider>> OutputFlattenPropertyMap => _outputFlattenPropertyMap ??= BuildOutputFlattenPropertyMap();
-        private IReadOnlyDictionary<ModelProvider, HashSet<PropertyProvider>> BuildOutputFlattenPropertyMap()
-        {
-            Dictionary<ModelProvider, HashSet<PropertyProvider>> result = [];
-            foreach (var (inputModel, flattenedProperties) in ManagementClientGenerator.Instance.InputLibrary.FlattenPropertyMap)
-            {
-                foreach (var model in ResolveFlattenTargetModels(inputModel))
-                {
-                    result[model] = flattenedProperties
-                        .Select(p => ManagementClientGenerator.Instance.TypeFactory.CreateProperty(p, model)!)
-                        .ToHashSet();
-                }
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// Resolves output model providers that should receive flattenProperty customizations for an input model.
-        /// </summary>
-        /// <param name="inputModel">The input model that owns the decorated flattened properties.</param>
-        /// <returns>The output model providers that represent the input model.</returns>
-        protected virtual IReadOnlyList<ModelProvider> ResolveFlattenTargetModels(InputModelType inputModel)
-        {
-            var model = ManagementClientGenerator.Instance.TypeFactory.CreateModel(inputModel);
-            return model is null ? [] : [model];
-        }
-
-        private HashSet<ModelProvider>? _safeFlattenDisabledModels;
-        /// <summary>
-        /// Set of model providers for which safe-flatten should be disabled, derived from the
-        /// <c>@@clientOption(Model, "disable-safe-flatten", true, "csharp")</c> decorator on the input model.
-        /// </summary>
-        internal HashSet<ModelProvider> SafeFlattenDisabledModels => _safeFlattenDisabledModels ??= BuildSafeFlattenDisabledModels();
-
-        private HashSet<ModelProvider> BuildSafeFlattenDisabledModels()
-        {
-            var result = new HashSet<ModelProvider>();
-            foreach (var inputModel in ManagementClientGenerator.Instance.InputLibrary.SafeFlattenDisabledModels)
-            {
-                var model = ManagementClientGenerator.Instance.TypeFactory.CreateModel(inputModel);
-                if (model != null)
-                {
-                    result.Add(model);
-                }
-            }
-            return result;
-        }
-
         private T GetValue<T>(ref T? field) where T : class
         {
             InitializeResourceClients(

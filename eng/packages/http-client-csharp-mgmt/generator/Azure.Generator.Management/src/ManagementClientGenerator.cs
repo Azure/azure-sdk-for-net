@@ -47,6 +47,10 @@ namespace Azure.Generator.Management
         /// <inheritdoc/>
         public override ManagementTypeFactory TypeFactory { get; }
 
+        // Upstream owns projection; management retains ARM policy and historical repairs.
+        /// <inheritdoc/>
+        protected override bool EnableSafeFlatten() => true;
+
         internal MtgDateTimePropertyMatcher DateTimePropertyMatcher { get; } = new();
 
         private ResourceDataCustomizationResolver? _resourceDataCustomizationResolver;
@@ -99,7 +103,6 @@ namespace Azure.Generator.Management
             AddVisitor(new RawRequestUriBuilderVisitor());
             AddVisitor(new ResourceVisitor());
             AddVisitor(new InheritableSystemObjectModelVisitor());
-            AddVisitor(new FlattenPropertyVisitor());
             AddVisitor(new TypeFilterVisitor());
             AddVisitor(new PaginationVisitor());
             AddVisitor(new ModelFactoryVisitor());

@@ -76,6 +76,13 @@ namespace Azure.Generator.Management.Visitors
                     || IsRemovalAcceptedInBaseline(modelFactory, previousMethod.Signature)
                     || updatedMethods.Any(method => HasSameCSharpSignature(method.Signature, previousMethod.Signature))
                     || customMethods.Any(method => HasSameCSharpSignature(method.Signature, previousMethod.Signature))
+                    // The upstream provider now proves this replacement from its wire
+                    // path and preserves generated enum metadata and published defaults.
+                    // Do not pre-insert a legacy shim for that same bounded shape.
+                    || updatedMethods.Any(method => method.Signature.Parameters.Any(p => p.Property is Microsoft.TypeSpec.Generator.Providers.FlattenedPropertyProvider)
+                        && method.Signature.Parameters.Count == previousMethod.Signature.Parameters.Count
+                        && method.Signature.Parameters.Zip(previousMethod.Signature.Parameters).All(pair => pair.First.Name == pair.Second.Name)
+                        && HasOnlyLiftedValueTypeDifferences(method.Signature, previousMethod.Signature))
                     || !ModelFactoryBackwardCompatHelper.TryCreateBackwardCompatMethod(previousMethod, modelFactory, out var restoredMethod))
                 {
                     continue;

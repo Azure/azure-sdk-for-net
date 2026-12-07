@@ -19,12 +19,273 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
+using UpstreamFlattenedPropertyProvider = Microsoft.TypeSpec.Generator.Providers.FlattenedPropertyProvider;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Mgmt.Tests
 {
     internal class FlattenPropertyVisitorTests
     {
+        [TestCase("Something")]
+        [TestCase("RequiredString")]
+        public void ZooReferenceNullRetainsLegacyAssignmentAndSiblingState(string propertyName)
+        {
+            var model = new Azure.Generator.MgmtTypeSpec.Tests.ZooData(new Azure.Core.AzureLocation("westus2"));
+            var type = model.GetType();
+            var leaf = type.GetProperty(propertyName)!;
+            var storage = type.GetProperty("Properties", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            Assert.That(storage.GetValue(model), Is.Null);
+            leaf.SetValue(model, null);
+            Assert.That(storage.GetValue(model), Is.Not.Null, "HEAD lazily creates the wrapper even for a null reference assignment.");
+            model.RequiredInt = 42;
+            leaf.SetValue(model, "before");
+            var existing = storage.GetValue(model);
+            leaf.SetValue(model, null);
+            Assert.Multiple(() =>
+            {
+                Assert.That(leaf.GetValue(model), Is.Null, "HEAD assigns null to the reference leaf, rather than ignoring it.");
+                Assert.That(storage.GetValue(model), Is.SameAs(existing));
+                Assert.That(model.RequiredInt, Is.EqualTo(42));
+            });
+            model.RequiredInt = null;
+            Assert.That(model.RequiredInt, Is.EqualTo(42), "Lifted value-type null remains a no-op.");
+        }
+
+        [TestCase("EscapedWireVersionTest", false)]
+        [TestCase("EscapedWireVersionTest", true)]
+        [TestCase("OrdinaryWireVersionTest", false)]
+        [TestCase("OrdinaryWireVersionTest", true)]
+        public void SavedOutputOwnerRetainsGetterOnlyProjection(string name, bool constructorsFirst)
+        {
+            // Use the committed save-inputs graph, including the shared Input/Output
+            // properties model, ARM bases, resource schema and operation metadata.
+            var source = GetTestSourceDirectory();
+            var savedInputs = System.IO.Path.GetFullPath(System.IO.Path.Combine(source,
+                "..", "..", "TestProjects", "Local", "Mgmt-ApiVersionOverride"));
+            ManagementMockHelpers.LoadMockPlugin();
+            var library = new ManagementInputLibrary(savedInputs);
+            var ns = library.InputNamespace;
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => ns.Models,
+                inputEnums: () => ns.Enums, clients: () => ns.Clients, primaryNamespace: ns.Name);
+            plugin.SetupGet(p => p.InputLibrary).Returns(library);
+            var input = ns.Models.Single(m => m.Name == name);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Assert.That(model, Is.TypeOf<Azure.Generator.Management.Providers.ResourceDataModelProvider>());
+            Assert.That(input.Usage, Is.EqualTo(InputModelTypeUsage.Output | InputModelTypeUsage.Json));
+            Assert.That(input.Properties.Single(p => p.Name == "properties").IsReadOnly, Is.False);
+            if (constructorsFirst)
+            {
+                _ = model.FullConstructor;
+                _ = model.SerializationProviders.SelectMany(p => p.Methods).ToArray();
+            }
+            var projection = model.CanonicalView.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single();
+            TestContext.WriteLine($"Saved owner={input.Name} usage={input.Usage}; provider={model.GetType().Name}; " +
+                $"wrapperOwner={projection.Path[0].EnclosingType.Name}; wrapperSetter={projection.Path[0].Body.HasSetter}; " +
+                $"wireReadOnly={projection.Path[0].WireInfo!.IsReadOnly}; leafSetter={projection.Path[^1].Body.HasSetter}");
+            Assert.Multiple(() =>
+            {
+                Assert.That(projection.Name, Is.EqualTo("WireVersionTestValue"));
+                Assert.That(((InputModelType)input.Properties.Single(p => p.Name == "properties").Type)
+                    .Usage.HasFlag(InputModelTypeUsage.Input), Is.True);
+                Assert.That(projection.Path[^1].Body.HasSetter, Is.True, "The shared input-capable leaf stays mutable.");
+                Assert.That(projection.Body.HasSetter, Is.False,
+                    "HEAD's output-only resource projection is getter-only, independently of storage setter timing.");
+            });
+        }
+
+        private static string GetTestSourceDirectory([System.Runtime.CompilerServices.CallerFilePath] string file = "")
+            => System.IO.Path.GetDirectoryName(file)!;
+
+        [TestCase("EscapedWireVersionTestData")]
+        [TestCase("OrdinaryWireVersionTestData")]
+        public void OutputOnlyWireVersionWrapperDoesNotGainPublicSetter(string name)
+        {
+            var inner = InputFactory.Model("WireVersionTestProperties", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String)]);
+            var wrapper = InputFactory.Property("properties", inner);
+            var input = InputFactory.Model(name, usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            var projection = model.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single();
+            Assert.Multiple(() =>
+            {
+                Assert.That(projection.Name, Is.EqualTo("WireVersionTestValue"));
+                Assert.That(projection.Body.HasSetter, Is.False,
+                    "HEAD exposes a getter only through the output-only ARM wrapper, even when readOnly is false.");
+                Assert.That(projection.Path[0].WireInfo!.IsReadOnly, Is.False);
+                Assert.That(projection.Path[^1].Body.HasSetter, Is.True);
+            });
+        }
+
+        [TestCase("EscapedWireVersionTestData")]
+        [TestCase("OrdinaryWireVersionTestData")]
+        public void ReadOnlyWireVersionWrapperDoesNotGainPublicSetter(string name)
+        {
+            var inner = InputFactory.Model("WireVersionTestProperties", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String)]);
+            var wrapper = InputFactory.Property("properties", inner, isReadOnly: true);
+            var input = InputFactory.Model(name, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            var projection = model.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single();
+            Assert.Multiple(() =>
+            {
+                Assert.That(projection.Name, Is.EqualTo("WireVersionTestValue"));
+                Assert.That(projection.Body.HasSetter, Is.False, "HEAD exposes a getter only through the read-only ARM wrapper.");
+                Assert.That(projection.Path[0].WireInfo!.IsReadOnly, Is.True);
+                Assert.That(projection.Path[^1].Body.HasSetter, Is.True, "The inner model remains independently mutable.");
+                Assert.That(model.FullConstructor.Signature.Parameters.Any(p => p.Property == projection.Path[0]), Is.True);
+            });
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void RecursiveExplicitFlattenPreservesBoundaryProjection(bool buildWrapperFirst)
+        {
+            var (plugin, owner, properties, nested) = CreateRecursiveFlattenModels(buildWrapperFirst);
+            foreach (var model in new[] { properties, owner })
+            {
+                var projection = model.Properties.OfType<UpstreamFlattenedPropertyProvider>()
+                    .SingleOrDefault(p => p.Name == "NestedPropertyProperties");
+                Assert.That(projection, Is.Not.Null, "The old visitor retains the model-valued leaf at the cycle boundary.");
+                Assert.Multiple(() =>
+                {
+                    Assert.That(projection!.Type.WithNullable(false), Is.EqualTo(properties.Type.WithNullable(false)));
+                    Assert.That(projection.Path.Select(p => p.WireInfo!.SerializedName),
+                        Is.EqualTo(model == owner ? new[] { "properties", "nestedProperty", "properties" } : new[] { "nestedProperty", "properties" }));
+                    Assert.That(model.Constructors.Where(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public))
+                        .Any(c => c.Signature.Parameters.Any(p => p.Name == "nestedPropertyProperties" && p.Type.WithNullable(false).Equals(properties.Type.WithNullable(false)))), Is.True);
+                });
+            }
+            Assert.That(nested.Properties.Single(p => p.Name == "Properties").Modifiers.HasFlag(MethodSignatureModifiers.Public), Is.True);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void RecursiveExplicitFlattenPreservesFactorySignature(bool buildWrapperFirst)
+        {
+            var (plugin, owner, properties, _) = CreateRecursiveFlattenModels(buildWrapperFirst);
+            var factory = plugin.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            foreach (var model in new[] { properties, owner })
+            {
+                var method = factory.Methods.Single(m => m.Signature.Name == model.Name);
+                Assert.That(method.Signature.Parameters.Any(p => p.Name == "nestedPropertyProperties" &&
+                    p.Type.WithNullable(false).Equals(properties.Type.WithNullable(false))), Is.True,
+                    "Published factories must accept the original recursive leaf, not the intermediate wrapper.");
+                Assert.That(method.Signature.Parameters.Select(p => p.Name), Does.Not.Contain("nestedProperty"));
+            }
+        }
+
+        private static (ManagementClientGenerator Plugin, ModelProvider Owner, ModelProvider Properties, ModelProvider Nested)
+            CreateRecursiveFlattenModels(bool buildWrapperFirst)
+        {
+            var usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var properties = InputFactory.Model("RecursiveProperties", usage: usage);
+            var nested = InputFactory.Model("RecursiveNested", usage: usage,
+                properties: [InputFactory.Property("properties", properties, isRequired: true)]);
+            properties.Update(properties: [InputFactory.Property("name", InputPrimitiveType.String, isRequired: true),
+                InputFactory.Property("nestedProperty", nested, isRequired: true)]);
+            var wrapper = InputFactory.Property("properties", properties, isRequired: true);
+            ApplyFlattenDecorator(wrapper);
+            var owner = InputFactory.Model("RecursiveData", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [owner, properties, nested]).Object;
+            var ownerProvider = plugin.TypeFactory.CreateModel(owner)!;
+            var propertiesProvider = plugin.TypeFactory.CreateModel(properties)!;
+            var nestedProvider = plugin.TypeFactory.CreateModel(nested)!;
+            _ = (buildWrapperFirst ? nestedProvider : ownerProvider).Properties;
+            return (plugin, ownerProvider, propertiesProvider, nestedProvider);
+        }
+
+        [TestCase("VirtualMachine", "provisioningState", false, false)]
+        [TestCase("Disk", "provisioningState", false, false)]
+        [TestCase("ManagedIdentityTrackedResource", "provisioningState", true, false)]
+        [TestCase("Collection", "displayName", false, true)]
+        public void UpstreamArmReadOnlyProjectionRetainsGeneratedContract(string name, string leafName, bool requiredLeaf, bool outputOnly)
+        {
+            var usage = InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            if (!outputOnly) usage |= InputModelTypeUsage.Input;
+            var leaf = InputFactory.Property(leafName, InputPrimitiveType.String, isRequired: requiredLeaf, isReadOnly: !outputOnly);
+            var inner = InputFactory.Model(name + "Properties", usage: usage, properties: [leaf]);
+            var wrapper = InputFactory.Property("properties", inner);
+            var input = InputFactory.Model(name, usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            var projection = model.Properties.OfType<UpstreamFlattenedPropertyProvider>().SingleOrDefault();
+            Assert.That(projection, Is.Not.Null, "HEAD generated getter-only ARM projections must not disappear behind Properties.");
+            Assert.Multiple(() =>
+            {
+                Assert.That(projection!.Name, Is.EqualTo(name + char.ToUpperInvariant(leafName[0]) + leafName[1..]));
+                Assert.That(projection.Body.HasSetter, Is.False);
+                Assert.That(projection.Path.Select(p => p.WireInfo!.SerializedName), Is.EqualTo(new[] { "properties", leafName }));
+                Assert.That(model.FullConstructor.Signature.Parameters.Any(p => p.Property == projection.Path[0]), Is.True);
+                Assert.That(model.Constructors.Where(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public))
+                    .SelectMany(c => c.Signature.Parameters), Is.Empty, "A required response-only leaf is not a client initialization argument.");
+                Assert.That(leaf.IsRequired, Is.EqualTo(requiredLeaf));
+                Assert.That(leaf.IsReadOnly, Is.EqualTo(!outputOnly));
+            });
+        }
+
+        [Test]
+        public void UpstreamFlattenIntegrationEnablesHookWithoutLegacyVisitor()
+        {
+            var plugin = ManagementMockHelpers.LoadMockPlugin();
+            var hook = typeof(ManagementClientGenerator).GetMethod("EnableSafeFlatten",
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+            Assert.That(hook, Is.Not.Null, "MPG must explicitly opt in to upstream safe flattening.");
+            Assert.That(hook!.Invoke(plugin.Object, null), Is.True);
+            Assert.That(plugin.Object.Visitors.Any(v => v.GetType().Name == "FlattenPropertyVisitor"), Is.False,
+                "The legacy visitor must not process upstream projections a second time.");
+            Assert.That(typeof(ManagementClientGenerator).Assembly.GetType(
+                "Azure.Generator.Management.Visitors.FlattenPropertyVisitor"), Is.Null,
+                "The superseded projection engine must be removed, not merely unregistered.");
+            Assert.That(typeof(ManagementClientGenerator).Assembly.GetType(
+                "Azure.Generator.Management.Primitives.FlattenedPropertyProvider"), Is.Null,
+                "Only the upstream path-based projection provider should remain.");
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void UpstreamFlattenIntegrationProjectsOnlySingleLeaf(bool independentSibling)
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var name = InputFactory.Property("name", InputPrimitiveType.String, isRequired: true);
+            var inner = InputFactory.Model("Details", usage: usage, properties: independentSibling
+                ? [name, InputFactory.Property("count", InputPrimitiveType.Int32, isRequired: true)]
+                : [name]);
+            var baseModel = InputFactory.Model("BasePayload", usage: usage,
+                properties: [InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true)]);
+            var input = InputFactory.Model("Payload", usage: usage,
+                properties: [InputFactory.Property("details", inner, isRequired: true)], baseModel: baseModel);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner, baseModel]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            var wrapper = model.Properties.Single(p => p.Name == "Details");
+            Assert.That(wrapper.Modifiers, Is.EqualTo(independentSibling
+                ? MethodSignatureModifiers.Public : MethodSignatureModifiers.Internal));
+            Assert.That(model.Properties.Any(p => p.Name == "DetailsName"), Is.EqualTo(!independentSibling));
+            Assert.That(model.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public))
+                .Signature.Parameters.Select(p => p.Name), Is.EqualTo(independentSibling
+                    ? new[] { "details" } : new[] { "detailsName" }));
+            Assert.That(model.FullConstructor.Signature.Parameters.Any(p => p.Property == wrapper), Is.True,
+                "Serialization must continue to receive the original wire wrapper.");
+            // Source-bound leaf metadata must not survive on the public projection:
+            // it describes the old path and may bind to an unresolved attribute type.
+            if (!independentSibling)
+            {
+                var projection = model.Properties.Single(p => p is UpstreamFlattenedPropertyProvider);
+                projection.Update(attributes: [new AttributeStatement(plugin.Object.OutputLibrary.WirePathAttributeDefinition.Type,
+                    [new LiteralExpression("name")])]);
+            }
+            typeof(LibraryVisitor).GetMethod("VisitTypeCore", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .Invoke(new WirePathVisitor(), [model]);
+            foreach (var property in model.Properties)
+            {
+                var expectedPath = property is UpstreamFlattenedPropertyProvider ? "details.name" : property.WireInfo!.SerializedName;
+                Assert.That(property.Attributes.Single(a => a.Type.Name == "WirePathAttribute").Arguments.Single(),
+                    Is.EqualTo(new LiteralExpression(expectedPath)), "Upstream projections must ship their complete wire path for the next contract lookup.");
+            }
+        }
+
         [Test]
         public void GeneratedModelWithIndependentInternalPropertyIsNotSafeFlattened()
         {
@@ -204,16 +465,10 @@ namespace Azure.Generator.Mgmt.Tests
 
             var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [parentModel, propertiesModel]);
             var model = plugin.Object.TypeFactory.CreateModel(parentModel)!;
-            var visitTypeCore = typeof(LibraryVisitor).GetMethod(
-                "VisitTypeCore",
-                BindingFlags.NonPublic | BindingFlags.Instance)!;
-            foreach (var visitor in ManagementClientGenerator.Instance.Visitors)
-            {
-                visitTypeCore.Invoke(visitor, [model]);
-            }
-
-            var rendered = plugin.Object.GetWriter(model).Write().Content;
-            Assert.That(rendered, Does.Contain("? ((int?)default) : Properties.Count;"));
+            var projection = model.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single();
+            Assert.That(projection.Type, Is.EqualTo(new CSharpType(typeof(int?))));
+            Assert.That(projection.Path.Last().Name, Is.EqualTo("Count"));
+            AssertGeneratedRuntime(plugin.Object, "NullableDefaultRuntime");
         }
 
         [Test]
@@ -511,6 +766,7 @@ namespace Azure.Generator.Mgmt.Tests
             var renderedProperties = new TypeProviderWriter(propertiesProvider!).Write().Content;
             Assert.That(renderedProperties, Does.Match(@"set\s*\{"));
             Assert.That(renderedProperties, Does.Contain("Strategy = new global::Samples.Models.TestUpdateRunStrategy(value)"));
+            AssertGeneratedRuntime(plugin.Object, "HistoricalCollectionRuntime");
         }
 
         [Test]
@@ -1079,6 +1335,10 @@ namespace Azure.Generator.Mgmt.Tests
             var plugin = ManagementMockHelpers.LoadMockPlugin(
                 inputModels: () => [parentModel, propertiesModel]);
 
+            // This test exercises the writer's synthesized overload repair, not
+            // the factory already flattened during upstream property construction.
+            // Keep the wire input until that writer seam is reached.
+            plugin.Object.InputLibrary.SafeFlattenDisabledModels.Add(propertiesModel);
             var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
             _ = plugin.Object.TypeFactory.CreateModel(propertiesModel)!;
             var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
@@ -1387,6 +1647,15 @@ namespace Azure.Generator.Mgmt.Tests
             RunVisitors(parentProvider);
 
             AssertSafeFlattenApplied(parentProvider, "dynamic Patch property");
+            Assert.That(wrapperModel.IsDynamicModel, Is.True);
+            var innerProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
+            Assert.That(innerProvider.CanonicalView.Properties.Count(p => p.Name == "Patch"), Is.EqualTo(1));
+            Assert.That(parentProvider.Properties.Single(p => p.Name == "Wrapper").Modifiers,
+                Is.EqualTo(MethodSignatureModifiers.Internal));
+            var generated = new TypeProviderWriter(parentProvider).Write().Content;
+            Assert.That(generated, Does.Not.Contain("System.ClientModel.Primitives.JsonPatch"));
+            TestContext.WriteLine(generated);
+            AssertGeneratedRuntime(plugin.Object, "SafeDynamicRuntime");
         }
 
         [Test]
@@ -1483,7 +1752,7 @@ namespace Azure.Generator.Mgmt.Tests
                 Is.True,
                 "A custom property without wire metadata must contribute to the effective property count regardless of visibility.");
             Assert.That(parentProvider.Properties.Any(p => p.Name == "WrapperValue"), Is.False);
-            Assert.That(parentProvider.Properties.OfType<FlattenedPropertyProvider>(), Is.Empty,
+            Assert.That(parentProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>(), Is.Empty,
                 "Independent custom properties must block outer safe flatten even when the inner wrapper was already flattened.");
         }
 
@@ -1526,13 +1795,16 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(helper.WireInfo, Is.Null);
 
             var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
-            RunVisitors(parentProvider);
-
+            // Projection is automatic upstream; do not invoke the retired flatten visitor
+            // or require its provider/map. Keep the original behavior assertions and cases.
             AssertSafeFlattenApplied(parentProvider, $"{visibility} static property");
-            var flattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            var flattened = parentProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single();
             Assert.That(flattened.Name, Is.EqualTo(nested ? "WrapperValueLeaf" : "WrapperValue"));
-            Assert.That(flattened.OriginalProperty.Modifiers.HasFlag(MethodSignatureModifiers.Static), Is.False);
-            Assert.That(flattened.WireInfo?.SerializedName, Is.EqualTo(nested ? "leaf" : "value"));
+            var original = flattened.Path.Last();
+            Assert.That(original.Modifiers.HasFlag(MethodSignatureModifiers.Static), Is.False);
+            Assert.That(original.WireInfo?.SerializedName, Is.EqualTo(nested ? "leaf" : "value"));
+            Assert.That(flattened.Path.First().Name, Is.EqualTo("Wrapper"));
+            Assert.That(flattened.Path.Count, Is.EqualTo(nested ? 3 : 2));
         }
 
         [TestCase(false)]
@@ -1551,7 +1823,8 @@ namespace Azure.Generator.Mgmt.Tests
             }
             var parentModel = InputFactory.Model("ParentModel", properties: [wrapperProperty]);
 
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [parentModel, wrapperModel]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [parentModel, wrapperModel],
+                configurationJson: """{"library-name":"Samples"}""");
             var wrapperProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
             var helper = wrapperProvider.Properties.Single(p => p.Name == "Helper");
             Assert.That(helper.WireInfo, Is.Not.Null);
@@ -1561,10 +1834,14 @@ namespace Azure.Generator.Mgmt.Tests
             RunVisitors(parentProvider);
 
             AssertSafeFlattenApplied(parentProvider, explicitFlatten ? "explicit flatten" : "safe flatten");
-            var flattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            var flattened = parentProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single();
             Assert.That(flattened.Name, Is.EqualTo(explicitFlatten ? "Value" : "WrapperValue"));
-            Assert.That(flattened.OriginalProperty.Name, Is.EqualTo("Value"));
-            Assert.That(flattened.WireInfo?.SerializedName, Is.EqualTo("value"));
+            Assert.That(flattened.Path.Last().Name, Is.EqualTo("Value"));
+            Assert.That(flattened.Path.Last().WireInfo?.SerializedName, Is.EqualTo("value"));
+            Assert.That(wrapperProvider.CanonicalView.Properties.Single(p => p.Name == "Helper"), Is.SameAs(helper));
+            Assert.That(helper.Modifiers, Is.EqualTo(MethodSignatureModifiers.Internal));
+            Assert.That(wrapperProvider.FullConstructor.Signature.Parameters.Any(p => p.Property == helper), Is.True);
+            AssertGeneratedRuntime(plugin.Object, "StaticWireRuntime");
         }
 
         [Test]
@@ -1601,10 +1878,12 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(helper!.Modifiers.HasFlag(MethodSignatureModifiers.Static), Is.True);
 
             var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
-            RunVisitors(parentProvider);
-
             AssertSafeFlattenApplied(parentProvider, "static explicit interface property");
-            Assert.That(parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single().Name, Is.EqualTo("WrapperValue"));
+            var projected = parentProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single();
+            Assert.That(projected.Name, Is.EqualTo("WrapperValue"));
+            Assert.That(projected.Path.Select(p => p.Name), Is.EqualTo(new[] { "Wrapper", "Value" }));
+            Assert.That(projected.Path.Last().WireInfo!.SerializedName, Is.EqualTo("value"));
+            AssertGeneratedRuntime(plugin.Object, "StaticInterfaceRuntime", customization);
         }
 
         private static void RunVisitors(ModelProvider model)
@@ -1987,27 +2266,11 @@ namespace Azure.Generator.Mgmt.Tests
             var derivedModelProvider = plugin.Object.TypeFactory.CreateModel(derivedModel)!;
             Assert.That(baseModelProvider, Is.Not.Null);
             Assert.That(derivedModelProvider, Is.Not.Null);
+            Assert.That(baseModelProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single().Path
+                .Select(p => p.Name), Is.EqualTo(new[] { "Wrapper", "Value" }));
 
-            // Precondition: before visitors, DerivedModel public ctor has WrapperModel param.
-            var preVisitPublicCtor = derivedModelProvider.Constructors
-                .SingleOrDefault(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
-            Assert.That(preVisitPublicCtor, Is.Not.Null, "DerivedModel should have a public ctor before visitors");
-            Assert.That(
-                preVisitPublicCtor!.Signature.Parameters.Any(p => p.Type.Name == "WrapperModel"),
-                Is.True,
-                "Precondition: DerivedModel ctor should have WrapperModel param before flatten");
-
-            // Run only the FlattenPropertyVisitor on both models (base must be processed first to populate the flatten map).
-            var visitor = new FlattenPropertyVisitor();
-            var visitTypeCore = typeof(LibraryVisitor).GetMethod(
-                "VisitTypeCore",
-                BindingFlags.NonPublic | BindingFlags.Instance);
-            Assert.That(visitTypeCore, Is.Not.Null);
-
-            visitTypeCore!.Invoke(visitor, [derivedModelProvider]);
-            visitTypeCore!.Invoke(visitor, [baseModelProvider]);
-
-            // After visitors: DerivedModel public ctor should use the flattened type (string), not WrapperModel.
+            // Upstream constructs the projected result before visitors. Assert the same
+            // public contract, not a retired visitor's pre-projection intermediate shape.
             var publicCtor = derivedModelProvider.Constructors
                 .SingleOrDefault(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
             Assert.That(publicCtor, Is.Not.Null, "DerivedModel should still have a public ctor after flatten");
@@ -2040,6 +2303,9 @@ namespace Azure.Generator.Mgmt.Tests
                 initializerArgNames.Contains("wrapperValue"),
                 Is.True,
                 $"Base initializer should pass the flattened 'wrapperValue'. Args: [{string.Join(", ", initializerArgNames)}]");
+            Assert.That(publicCtor.Signature.Parameters.Select(p => p.Type),
+                Is.EqualTo(new[] { new CSharpType(typeof(string)), new CSharpType(typeof(string)) }));
+            AssertGeneratedRuntime(plugin.Object, "DerivedConstructorRuntime");
         }
 
         [TestCase(false)]
@@ -2059,15 +2325,8 @@ namespace Azure.Generator.Mgmt.Tests
             var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [common, baseModel, derivedModel], inputEnums: () => [state]);
             var baseProvider = plugin.Object.TypeFactory.CreateModel(baseModel)!;
             var derivedProvider = plugin.Object.TypeFactory.CreateModel(derivedModel)!;
-            _ = baseProvider.Constructors;
-            var before = derivedProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
-            Assert.That(before.Signature.Parameters.Any(p => p.Name == "alerts" && p.Type.Name == "DataConnectorDataTypeCommon"), Is.True,
-                "The reproduction must start with the inherited wrapper parameter.");
-
-            var visitor = new FlattenPropertyVisitor();
-            var visit = typeof(LibraryVisitor).GetMethod("VisitTypeCore", BindingFlags.NonPublic | BindingFlags.Instance)!;
-            visit.Invoke(visitor, [derivedProvider]);
-
+            Assert.That(baseProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single().Path
+                .Select(p => p.Name), Is.EqualTo(new[] { "Alerts", "State" }));
             var baseConstructor = baseProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
             var constructor = derivedProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
             Assert.That(baseConstructor.Signature.Parameters.Any(p => p.Name == "alertsState" && p.Type.Name == "DataTypeState"), Is.True);
@@ -2082,7 +2341,10 @@ namespace Azure.Generator.Mgmt.Tests
             if (flattenDerivedProperty)
             {
                 Assert.That(derivedProvider.Properties.Any(p => p.Name == "DiscoveryLogsState"), Is.True);
+                Assert.That(derivedProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single().Path
+                    .Select(p => p.Name), Is.EqualTo(new[] { "DiscoveryLogs", "State" }));
             }
+            AssertGeneratedRuntime(plugin.Object, flattenDerivedProperty ? "DerivedOwnEnumRuntime" : "DerivedEnumRuntime");
         }
 
         [Test]
@@ -2100,7 +2362,7 @@ namespace Azure.Generator.Mgmt.Tests
             var childProvider = plugin.Object.TypeFactory.CreateModel(child)!;
             _ = parentProvider.Constructors;
             _ = childProvider.Constructors;
-            var visitor = new FlattenPropertyVisitor();
+            var visitor = new WirePathVisitor();
             var visit = typeof(LibraryVisitor).GetMethod("VisitTypeCore", BindingFlags.NonPublic | BindingFlags.Instance)!;
             visit.Invoke(visitor, [childProvider]);
 
@@ -2115,7 +2377,7 @@ namespace Azure.Generator.Mgmt.Tests
         }
 
         /// <summary>
-        /// Verifies that <see cref="FlattenPropertyVisitor.FilterAttributesForFlatten"/> drops any
+        /// Verifies that <see cref="WirePathVisitor.FilterAttributesForFlatten"/> drops any
         /// WirePath attribute attached to the inner property while preserving other attributes.
         /// When a property is flattened, its wire path changes (e.g., "left" -> "properties.left"),
         /// so any WirePath attribute copied from the inner property is stale and must be omitted;
@@ -2138,12 +2400,12 @@ namespace Azure.Generator.Mgmt.Tests
             var wirePathAttribute = new AttributeStatement(wirePathType, Literal("left"));
             var obsoleteAttribute = new AttributeStatement(typeof(ObsoleteAttribute), Literal("use something else"));
 
-            var filtered = FlattenPropertyVisitor.FilterAttributesForFlatten([wirePathAttribute, obsoleteAttribute]);
+            var filtered = WirePathVisitor.FilterAttributesForFlatten([wirePathAttribute, obsoleteAttribute]);
 
             Assert.That(filtered.Count, Is.EqualTo(1), "WirePath attribute should be filtered out");
             Assert.That(filtered[0], Is.SameAs(obsoleteAttribute), "Non-WirePath attributes should be preserved");
             Assert.That(
-                filtered.Any(a => FlattenPropertyVisitor.IsWirePathAttribute(a, wirePathType)),
+                filtered.Any(a => WirePathVisitor.IsWirePathAttribute(a, wirePathType)),
                 Is.False,
                 "Filtered list should contain no WirePath attribute");
         }
@@ -2152,7 +2414,7 @@ namespace Azure.Generator.Mgmt.Tests
         /// Verifies the fix for https://github.com/microsoft/typespec/issues/7380.
         ///
         /// When SafeFlatten chains across 3+ levels of single-property models the immediate
-        /// `innerProperty` on a parent is itself a <see cref="FlattenedPropertyProvider"/>.
+        /// `innerProperty` on a parent is itself a <see cref="UpstreamFlattenedPropertyProvider"/>.
         /// Previously the generator emitted `internalProperty = new InnerModel(value)` for the
         /// flattened setter, but the value's type does not match any constructor on InnerModel
         /// (its only ctor takes the deeper inner model). The fix detects the chained case and
@@ -2204,40 +2466,12 @@ namespace Azure.Generator.Mgmt.Tests
                 Is.False,
                 "Precondition: LevelTwoModel should have no public parameterless constructor");
 
-            var visitTypeCore = typeof(LibraryVisitor).GetMethod(
-                "VisitTypeCore",
-                BindingFlags.NonPublic | BindingFlags.Instance);
-            Assert.That(visitTypeCore, Is.Not.Null);
-
-            // Visit child models first so SafeFlatten on LevelOneModel sees the already-flattened
-            // FlattenedPropertyProvider as the inner property.
-            foreach (var model in new[] { levelThree, levelTwo, levelOne })
-            {
-                foreach (var visitor in ManagementClientGenerator.Instance.Visitors)
-                {
-                    visitTypeCore!.Invoke(visitor, [model!]);
-                }
-            }
-
-            var rendered = new TypeProviderWriter(levelOne!).Write().Content;
-
-            // The buggy form would be: `LevelTwo = new LevelTwoModel(value);` — which doesn't
-            // compile because LevelTwoModel only has a (LevelThreeModel) constructor.
-            Assert.That(
-                rendered,
-                Does.Not.Match(@"LevelTwo\s*=\s*new\s+[\w\.:]*LevelTwoModel\s*\(\s*value\s*\)"),
-                "Chained safe-flatten setter must not call a non-existent `new LevelTwoModel(value)` constructor");
-
-            // The fixed form delegates through the flattened inner setter, with a parameterless
-            // construction of the intermediate model.
-            Assert.That(
-                rendered,
-                Does.Match(@"LevelTwo\s*=\s*new\s+[\w\.:]*LevelTwoModel\s*\(\s*\)"),
-                "Chained safe-flatten setter should construct the intermediate model with the parameterless ctor");
-            Assert.That(
-                rendered,
-                Does.Match(@"LevelTwo\.LevelThreeValue\s*=\s*value"),
-                "Chained safe-flatten setter should delegate assignment through the inner flattened property");
+            var projected = levelOne!.Properties.OfType<UpstreamFlattenedPropertyProvider>().Single();
+            Assert.That(projected.Path.Select(p => p.Name),
+                Is.EqualTo(new[] { "LevelTwo", "LevelThree", "Value" }));
+            // Compile and execute the actual setter with missing/null intermediate wire
+            // models. A different constructor spelling must not hide a lost assignment.
+            AssertGeneratedRuntime(plugin.Object, "ChainedSetterRuntime");
         }
 
         /// <summary>
@@ -2268,9 +2502,12 @@ namespace Azure.Generator.Mgmt.Tests
         {
             var (parentModelProvider, _) = SetupSafeFlattenScenario(
                 wrapperDecorators: [BuildClientOptionDecorator("disable-safe-flatten", BinaryData.FromObjectAsJson(true))],
-                runVisitors: true);
+                runVisitors: false);
 
             AssertSafeFlattenSkipped(parentModelProvider, "disable-safe-flatten=true");
+            Assert.That(parentModelProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>(), Is.Empty);
+            Assert.That(parentModelProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public))
+                .Signature.Parameters.Single().Type.Name, Is.EqualTo("WrapperModel"));
         }
 
         /// <summary>
@@ -2336,9 +2573,9 @@ namespace Azure.Generator.Mgmt.Tests
             var wrapperOutput = ManagementClientGenerator.Instance.TypeFactory.CreateModel(wrapperInputModel);
             Assert.That(wrapperOutput, Is.Not.Null);
             Assert.That(
-                ManagementClientGenerator.Instance.OutputLibrary.SafeFlattenDisabledModels,
-                Has.Member(wrapperOutput!),
-                "OutputLibrary.SafeFlattenDisabledModels should mirror the input library's set");
+                wrapperOutput!.Properties.OfType<UpstreamFlattenedPropertyProvider>(),
+                Is.Empty,
+                "The opt-out must be honored by upstream projection without a parallel output map.");
         }
 
         // After safe-flatten on a wrapper-shape parent (`Wrapper -> WrapperModel { value }`):
@@ -2415,9 +2652,20 @@ namespace Azure.Generator.Mgmt.Tests
         {
             var (parentModelProvider, _) = SetupSafeFlattenScenario(
                 wrapperDecorators: [BuildClientOptionDecorator("disable-safe-flatten", BinaryData.FromObjectAsJson(true), scope: null)],
-                runVisitors: true);
+                runVisitors: false);
 
             AssertSafeFlattenSkipped(parentModelProvider, "disable-safe-flatten=true with no scope (all languages)");
+            Assert.That(parentModelProvider.Properties.OfType<UpstreamFlattenedPropertyProvider>(), Is.Empty);
+            Assert.That(parentModelProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public))
+                .Signature.Parameters.Single().Type.Name, Is.EqualTo("WrapperModel"));
+        }
+
+        private static void AssertGeneratedRuntime(ManagementClientGenerator plugin, string fixture, string? customization = null)
+        {
+            var assembly = FlattenedCompatibilityTests.Compile(plugin, includeFactory: fixture == "StaticWireRuntime",
+                customizationSource: customization, runtimeFixture: fixture);
+            var run = assembly.GetType("Samples." + fixture)!.GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!;
+            Assert.DoesNotThrow(() => run.Invoke(null, null), "Generated runtime contract: " + fixture);
         }
 
         private static InputDecoratorInfo BuildClientOptionDecorator(string optionName, BinaryData value, string? scope = "csharp")
