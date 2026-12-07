@@ -106,9 +106,7 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
         {
             var canUseTagResourceMethod = isAsync ? "CanUseTagResourceAsync" : "CanUseTagResource";
 
-            var invocation = new InvokeMethodExpression(null, canUseTagResourceMethod, [cancellationTokenParam]);
-            invocation.Update(callAsAsync: isAsync);
-            return invocation;
+            return Static().Invoke(canUseTagResourceMethod, [cancellationTokenParam], isAsync);
         }
 
         protected List<MethodBodyStatement> CreateRequestContextAndProcessMessage(
@@ -270,8 +268,9 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
 
                 if (_resource.TagPatchHookMethodName is not null)
                 {
-                    // Custom hook names can collide with generated locals or parameters.
-                    statements.Add(This.Invoke(_resource.TagPatchHookMethodName, [patchVar, resourceDataVar]).Terminate());
+                    // Only qualify with `this.` when the custom hook name collides with a generated local or parameter.
+                    ValueExpression? receiver = IsShadowedInTagPatchScope(_resource.TagPatchHookMethodName, copyExistingTags) ? This : null;
+                    statements.Add(new InvokeMethodExpression(receiver, _resource.TagPatchHookMethodName, [patchVar, resourceDataVar]).Terminate());
                 }
 
                 // Apply the specific tag operation to the patch
@@ -341,6 +340,25 @@ namespace Azure.Generator.Management.Providers.TagMethodProviders
                 tagMethodProvider._signature,
                 tagMethodProvider._bodyStatements,
                 tagMethodProvider._enclosingType);
+        }
+
+        private bool IsShadowedInTagPatchScope(string methodName, bool copyExistingTags)
+        {
+            var identifier = methodName.Length > 0 && methodName[0] == '@' ? methodName.Substring(1) : methodName;
+            if (identifier is "scope" or "current" or "patch" or "result" || (copyExistingTags && identifier == "tag"))
+            {
+                return true;
+            }
+
+            foreach (var parameter in _signature.Parameters)
+            {
+                if (parameter.Name == identifier)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
