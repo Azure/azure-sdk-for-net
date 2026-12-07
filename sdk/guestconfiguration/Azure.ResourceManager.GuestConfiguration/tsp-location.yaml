@@ -1,4 +1,4 @@
 directory: specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Assignments
-commit: 78ec29e1a58da818d135a1f419fb8182b5a83506
+commit: 986a06c86a8254b058997754c35c7b986e4136c0
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
