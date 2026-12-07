@@ -122,6 +122,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 writer.WritePropertyName("firewallMode"u8);
                 writer.WriteStringValue(FirewallMode.Value.ToString());
             }
+            if (Optional.IsDefined(AigwConfig))
+            {
+                writer.WritePropertyName("aigwConfig"u8);
+                writer.WriteObjectValue(AigwConfig, options);
+            }
             if (Optional.IsDefined(AssociatedRulestack))
             {
                 writer.WritePropertyName("associatedRulestack"u8);
@@ -199,6 +204,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             FirewallPanoramaConfiguration panoramaConfig = default;
             StrataCloudManagerConfig strataCloudManagerConfig = default;
             FirewallMode? firewallMode = default;
+            AiGatewayConfig aigwConfig = default;
             RulestackDetails associatedRulestack = default;
             FirewallDnsSettings dnsSettings = default;
             IList<FirewallFrontendSetting> frontEndSettings = default;
@@ -281,6 +287,15 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     firewallMode = new FirewallMode(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("aigwConfig"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    aigwConfig = AiGatewayConfig.DeserializeAiGatewayConfig(prop.Value, options);
+                    continue;
+                }
                 if (prop.NameEquals("associatedRulestack"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -343,6 +358,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 panoramaConfig,
                 strataCloudManagerConfig,
                 firewallMode,
+                aigwConfig,
                 associatedRulestack,
                 dnsSettings,
                 frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>(),

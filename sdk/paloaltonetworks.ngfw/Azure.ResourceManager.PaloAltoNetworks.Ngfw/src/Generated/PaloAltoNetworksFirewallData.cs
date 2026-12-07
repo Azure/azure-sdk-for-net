@@ -210,6 +210,23 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             }
         }
 
+        /// <summary> AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls. </summary>
+        public AiGatewayConfig AigwConfig
+        {
+            get
+            {
+                return Properties is null ? default : Properties.AigwConfig;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new FirewallDeploymentProperties();
+                }
+                Properties.AigwConfig = value;
+            }
+        }
+
         /// <summary> Associated Rulestack. </summary>
         public RulestackDetails AssociatedRulestack
         {

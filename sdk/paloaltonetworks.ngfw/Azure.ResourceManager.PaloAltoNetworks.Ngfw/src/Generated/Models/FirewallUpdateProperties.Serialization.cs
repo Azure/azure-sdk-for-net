@@ -135,6 +135,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 writer.WritePropertyName("marketplaceDetails"u8);
                 writer.WriteObjectValue(MarketplaceDetails, options);
             }
+            if (Optional.IsDefined(AigwConfig))
+            {
+                writer.WritePropertyName("aigwConfig"u8);
+                writer.WriteObjectValue(AigwConfig, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -188,6 +193,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             IList<FirewallFrontendSetting> frontEndSettings = default;
             FirewallBillingPlanInfo planData = default;
             PanFirewallMarketplaceDetails marketplaceDetails = default;
+            AiGatewayConfigUpdate aigwConfig = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -295,6 +301,15 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     marketplaceDetails = PanFirewallMarketplaceDetails.DeserializePanFirewallMarketplaceDetails(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("aigwConfig"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    aigwConfig = AiGatewayConfigUpdate.DeserializeAiGatewayConfigUpdate(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -312,6 +327,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>(),
                 planData,
                 marketplaceDetails,
+                aigwConfig,
                 additionalBinaryDataProperties);
         }
     }

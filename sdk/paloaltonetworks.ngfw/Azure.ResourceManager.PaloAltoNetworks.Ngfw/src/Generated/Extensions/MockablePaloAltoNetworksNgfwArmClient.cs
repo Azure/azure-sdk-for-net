@@ -44,6 +44,15 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             return new LogIngestionSettingsResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="AiGatewayLogSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="AiGatewayLogSettingsResource"/> object. </returns>
+        public virtual AiGatewayLogSettingsResource GetAiGatewayLogSettingsResource(ResourceIdentifier id)
+        {
+            AiGatewayLogSettingsResource.ValidateResourceId(id);
+            return new AiGatewayLogSettingsResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="OfferPlanGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="OfferPlanGroupResource"/> object. </returns>
