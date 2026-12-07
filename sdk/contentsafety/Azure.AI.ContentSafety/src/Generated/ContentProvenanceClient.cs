@@ -98,7 +98,7 @@ namespace Azure.AI.ContentSafety
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied media for Microsoft-issued C2PA and imperceptible watermark signals indicating the content was created or modified using AI. </summary>
+        /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied image, audio, video, or text content for signals indicating the content was created or modified using AI: Microsoft-issued C2PA credentials, imperceptible watermarks in media, and AI declarations in metadata. </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> The content to send as the body of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
@@ -122,7 +122,7 @@ namespace Azure.AI.ContentSafety
             }
         }
 
-        /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied media for Microsoft-issued C2PA and imperceptible watermark signals indicating the content was created or modified using AI. </summary>
+        /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied image, audio, video, or text content for signals indicating the content was created or modified using AI: Microsoft-issued C2PA credentials, imperceptible watermarks in media, and AI declarations in metadata. </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> The content to send as the body of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
@@ -146,9 +146,9 @@ namespace Azure.AI.ContentSafety
             }
         }
 
-        /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied media for Microsoft-issued C2PA and imperceptible watermark signals indicating the content was created or modified using AI. </summary>
+        /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied image, audio, video, or text content for signals indicating the content was created or modified using AI: Microsoft-issued C2PA credentials, imperceptible watermarks in media, and AI declarations in metadata. </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="options"> Options describing the media to inspect using Content Provenance Detection. </param>
+        /// <param name="options"> Options describing the content to inspect using Content Provenance Detection. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="options"/> is null. </exception>
         public virtual Operation<DetectProvenanceResult> Detect(WaitUntil waitUntil, DetectProvenanceOptions options, CancellationToken cancellationToken = default)
@@ -159,9 +159,9 @@ namespace Azure.AI.ContentSafety
             return ProtocolOperationHelpers.Convert(result, response => DetectProvenanceResult.FromLroResponse(response), ClientDiagnostics, "ContentProvenanceClient.Detect");
         }
 
-        /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied media for Microsoft-issued C2PA and imperceptible watermark signals indicating the content was created or modified using AI. </summary>
+        /// <summary> Starts an asynchronous Content Provenance Detection operation that inspects the supplied image, audio, video, or text content for signals indicating the content was created or modified using AI: Microsoft-issued C2PA credentials, imperceptible watermarks in media, and AI declarations in metadata. </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="options"> Options describing the media to inspect using Content Provenance Detection. </param>
+        /// <param name="options"> Options describing the content to inspect using Content Provenance Detection. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="options"/> is null. </exception>
         public virtual async Task<Operation<DetectProvenanceResult>> DetectAsync(WaitUntil waitUntil, DetectProvenanceOptions options, CancellationToken cancellationToken = default)

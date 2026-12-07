@@ -4,7 +4,14 @@
 
 ### Features Added
 
+- Added service version `2027-02-01-preview` (`ContentSafetyClientOptions.ServiceVersion.V2027_02_01_Preview`), now the default.
+- Added `AnalyzeTextOptions.IncludeCategoryDescriptions` to request category descriptions in text analysis results.
+- Added `TextCategoriesAnalysis.Description`, returned when `IncludeCategoryDescriptions` is `true`.
+- Added service version `2026-10-15-preview` and Agent Hooks context evaluation models (for example `AgentContext` and `AgentEvaluationResult`) used by `UnifiedModerate`.
+
 ### Breaking Changes
+
+- `UnifiedModerate` now accepts `AgentContext` and returns `AgentEvaluationResult`. The previous `UnifiedModerateConfig`, `UnifiedModerateResult`, and related `Acs*` and `UnifiedModerate*` types were removed.
 
 ### Bugs Fixed
 

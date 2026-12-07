@@ -18,6 +18,8 @@ namespace Azure.AI.ContentSafety
         private const string C2PAValue = "C2PA";
         /// <summary> Provenance came from an imperceptible watermark. </summary>
         private const string WatermarkValue = "Watermark";
+        /// <summary> Provenance came from an AI declaration in metadata. </summary>
+        private const string MetadataValue = "Metadata";
 
         /// <summary> Initializes a new instance of <see cref="DetectedProvenanceType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -34,6 +36,9 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> Provenance came from an imperceptible watermark. </summary>
         public static DetectedProvenanceType Watermark { get; } = new DetectedProvenanceType(WatermarkValue);
+
+        /// <summary> Provenance came from an AI declaration in metadata. </summary>
+        public static DetectedProvenanceType Metadata { get; } = new DetectedProvenanceType(MetadataValue);
 
         /// <summary> Determines if two <see cref="DetectedProvenanceType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

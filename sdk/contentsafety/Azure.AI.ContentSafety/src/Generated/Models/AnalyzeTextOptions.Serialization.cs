@@ -126,6 +126,11 @@ namespace Azure.AI.ContentSafety
                 writer.WritePropertyName("outputType"u8);
                 writer.WriteStringValue(OutputType.Value.ToString());
             }
+            if (Optional.IsDefined(IncludeCategoryDescriptions))
+            {
+                writer.WritePropertyName("includeCategoryDescriptions"u8);
+                writer.WriteBooleanValue(IncludeCategoryDescriptions.Value);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -173,6 +178,7 @@ namespace Azure.AI.ContentSafety
             IList<string> blocklistNames = default;
             bool? haltOnBlocklistHit = default;
             AnalyzeTextOutputType? outputType = default;
+            bool? includeCategoryDescriptions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -234,6 +240,15 @@ namespace Azure.AI.ContentSafety
                     outputType = new AnalyzeTextOutputType(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("includeCategoryDescriptions"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    includeCategoryDescriptions = prop.Value.GetBoolean();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -245,6 +260,7 @@ namespace Azure.AI.ContentSafety
                 blocklistNames ?? new ChangeTrackingList<string>(),
                 haltOnBlocklistHit,
                 outputType,
+                includeCategoryDescriptions,
                 additionalBinaryDataProperties);
         }
     }

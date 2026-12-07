@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.AI.ContentSafety
 {
-    /// <summary> Input describing the media to inspect using Content Provenance Detection. </summary>
+    /// <summary> Input describing the content to inspect using Content Provenance Detection. </summary>
     public partial class DetectProvenanceOptions
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

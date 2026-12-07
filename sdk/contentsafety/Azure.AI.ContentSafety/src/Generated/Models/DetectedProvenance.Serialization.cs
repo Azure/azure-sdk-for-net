@@ -12,7 +12,7 @@ using System.Text.Json;
 
 namespace Azure.AI.ContentSafety
 {
-    /// <summary> A Microsoft-issued provenance signal indicating the media was created or modified using AI. </summary>
+    /// <summary> A provenance signal indicating the content was created or modified using AI. </summary>
     public partial class DetectedProvenance : IJsonModel<DetectedProvenance>
     {
         /// <param name="data"> The data to parse. </param>

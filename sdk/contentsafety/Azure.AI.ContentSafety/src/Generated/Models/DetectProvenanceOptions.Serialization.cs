@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace Azure.AI.ContentSafety
 {
-    /// <summary> Input describing the media to inspect using Content Provenance Detection. </summary>
+    /// <summary> Input describing the content to inspect using Content Provenance Detection. </summary>
     public partial class DetectProvenanceOptions : IJsonModel<DetectProvenanceOptions>
     {
         /// <summary> Initializes a new instance of <see cref="DetectProvenanceOptions"/> for deserialization. </summary>

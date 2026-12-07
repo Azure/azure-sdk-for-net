@@ -85,6 +85,11 @@ namespace Azure.AI.ContentSafety
                 writer.WritePropertyName("severity"u8);
                 writer.WriteNumberValue(Severity.Value);
             }
+            if (Optional.IsDefined(Description))
+            {
+                writer.WritePropertyName("description"u8);
+                writer.WriteStringValue(Description);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -129,6 +134,7 @@ namespace Azure.AI.ContentSafety
             }
             TextCategory category = default;
             int? severity = default;
+            string description = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,12 +152,17 @@ namespace Azure.AI.ContentSafety
                     severity = prop.Value.GetInt32();
                     continue;
                 }
+                if (prop.NameEquals("description"u8))
+                {
+                    description = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TextCategoriesAnalysis(category, severity, additionalBinaryDataProperties);
+            return new TextCategoriesAnalysis(category, severity, description, additionalBinaryDataProperties);
         }
     }
 }

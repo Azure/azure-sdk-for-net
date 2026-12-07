@@ -15,11 +15,11 @@ namespace Azure.AI.ContentSafety
     {
         private readonly string _value;
         /// <summary>
-        /// No supported Microsoft-issued C2PA or imperceptible watermark signal was detected.
+        /// No supported Microsoft-issued C2PA, imperceptible watermark signal, or AI declaration in metadata was detected.
         /// This doesn't necessarily mean the content wasn't AI-generated; it means no supported signal was found.
         /// </summary>
         private const string NoProvenanceDetectedValue = "NoProvenanceDetected";
-        /// <summary> At least one supported Microsoft-issued C2PA or imperceptible watermark signal was detected. </summary>
+        /// <summary> At least one supported Microsoft-issued C2PA, imperceptible watermark signal, or AI declaration in metadata was detected. </summary>
         private const string ProvenanceDetectedValue = "ProvenanceDetected";
 
         /// <summary> Initializes a new instance of <see cref="DetectOutcome"/>. </summary>
@@ -33,12 +33,12 @@ namespace Azure.AI.ContentSafety
         }
 
         /// <summary>
-        /// No supported Microsoft-issued C2PA or imperceptible watermark signal was detected.
+        /// No supported Microsoft-issued C2PA, imperceptible watermark signal, or AI declaration in metadata was detected.
         /// This doesn't necessarily mean the content wasn't AI-generated; it means no supported signal was found.
         /// </summary>
         public static DetectOutcome NoProvenanceDetected { get; } = new DetectOutcome(NoProvenanceDetectedValue);
 
-        /// <summary> At least one supported Microsoft-issued C2PA or imperceptible watermark signal was detected. </summary>
+        /// <summary> At least one supported Microsoft-issued C2PA, imperceptible watermark signal, or AI declaration in metadata was detected. </summary>
         public static DetectOutcome ProvenanceDetected { get; } = new DetectOutcome(ProvenanceDetectedValue);
 
         /// <summary> Determines if two <see cref="DetectOutcome"/> values are the same. </summary>
