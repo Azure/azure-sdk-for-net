@@ -12,7 +12,7 @@ using Azure.Provisioning.Primitives;
 namespace Azure.Provisioning.Cdn
 {
     /// <summary> Reference to another resource. </summary>
-    internal partial class CdnResourceReference : ProvisionableConstruct
+    public partial class CdnResourceReference : ProvisionableConstruct
     {
         private BicepValue<ResourceIdentifier> _id;
 

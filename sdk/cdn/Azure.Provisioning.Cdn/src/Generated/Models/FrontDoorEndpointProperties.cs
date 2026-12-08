@@ -15,6 +15,7 @@ namespace Azure.Provisioning.Cdn
     {
         private BicepValue<string> _profileName;
         private BicepValue<EnabledState> _enabledState;
+        private BicepValue<EnforceMtlsEnabledState> _enforceMtls;
         private BicepValue<FrontDoorProvisioningState> _provisioningState;
         private BicepValue<FrontDoorDeploymentStatus> _deploymentStatus;
         private BicepValue<string> _hostName;
@@ -47,6 +48,21 @@ namespace Azure.Provisioning.Cdn
             {
                 Initialize();
                 _enabledState.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the EnforceMtls. </summary>
+        public BicepValue<EnforceMtlsEnabledState> EnforceMtls
+        {
+            get
+            {
+                Initialize();
+                return _enforceMtls;
+            }
+            set
+            {
+                Initialize();
+                _enforceMtls.Assign(value);
             }
         }
 
@@ -101,6 +117,7 @@ namespace Azure.Provisioning.Cdn
             base.DefineProvisionableProperties();
             _profileName = DefineProperty<string>(nameof(ProfileName), new string[] { "profileName" }, isOutput: true);
             _enabledState = DefineProperty<EnabledState>(nameof(EnabledState), new string[] { "enabledState" });
+            _enforceMtls = DefineProperty<EnforceMtlsEnabledState>(nameof(EnforceMtls), new string[] { "enforceMtls" });
             _provisioningState = DefineProperty<FrontDoorProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _deploymentStatus = DefineProperty<FrontDoorDeploymentStatus>(nameof(DeploymentStatus), new string[] { "deploymentStatus" }, isOutput: true);
             _hostName = DefineProperty<string>(nameof(HostName), new string[] { "hostName" }, isOutput: true);
