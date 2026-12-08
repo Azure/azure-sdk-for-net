@@ -52,8 +52,11 @@ namespace Azure.ResourceManager.HorizonDB
     [ModelReaderWriterBuildable(typeof(HorizonDBReplicaData))]
     [ModelReaderWriterBuildable(typeof(HorizonDBReplicaPatch))]
     [ModelReaderWriterBuildable(typeof(HorizonDBReplicaProperties))]
+    [ModelReaderWriterBuildable(typeof(HorizonDBReplicaPropertiesForPatchUpdate))]
     [ModelReaderWriterBuildable(typeof(HorizonDBReplicaResource))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
+    [ModelReaderWriterBuildable(typeof(Network))]
+    [ModelReaderWriterBuildable(typeof(PrivateEndpoint))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerHorizonDBContext : ModelReaderWriterContext
