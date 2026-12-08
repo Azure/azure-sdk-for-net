@@ -10,7 +10,6 @@
 
 ### Breaking Changes
 
-- Changed the preview `VirtualApplicationGroupData.DeploymentScope` property and its model-factory parameter from `DesktopVirtualizationDeploymentScope` to `ReadOnlyDeploymentScope`.
 - Replaced the preview `DesktopVirtualizationDiffDiskPlacement.ResourceDisk` value with `TempDisk`, matching the service's updated wire value.
 - Changed the preview `vmPath` parameter on `SessionHostCollection.GetAll` and `GetAllAsync` from `string` to `ResourceIdentifier`.
 - Added the optional `putShortcutOnDesktop` parameter to the preview `ArmDesktopVirtualizationModelFactory.VirtualApplicationPatch` method. Applications compiled against the previous preview signature must be recompiled.
