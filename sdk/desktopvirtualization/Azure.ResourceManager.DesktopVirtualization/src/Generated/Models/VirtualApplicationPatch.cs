@@ -235,11 +235,11 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
 
         /// <summary> Indicates whether to create a desktop shortcut for the remote application. </summary>
         [WirePath("properties.shortcutsExtension.putShortcutOnDesktop")]
-        public bool? PutShortcutOnDesktop
+        public bool? ShouldPutShortcutOnDesktop
         {
             get
             {
-                return Properties is null ? default : Properties.PutShortcutOnDesktop;
+                return Properties is null ? default : Properties.ShouldPutShortcutOnDesktop;
             }
             set
             {
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
                 {
                     Properties = new ApplicationPatchProperties();
                 }
-                Properties.PutShortcutOnDesktop = value;
+                Properties.ShouldPutShortcutOnDesktop = value;
             }
         }
     }

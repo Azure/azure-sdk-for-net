@@ -5,14 +5,13 @@
 ### Features Added
 
 - Upgraded API version to `2026-08-01-preview`.
-- Added `PutShortcutOnDesktop` to `VirtualApplicationData` and `VirtualApplicationPatch` for configuring remote-application desktop shortcuts.
+- Added `ShouldPutShortcutOnDesktop` to `VirtualApplicationData` and `VirtualApplicationPatch` for configuring remote-application desktop shortcuts.
 - Added continuation-token support to `GetRegistrationTokens` and `GetSingleSessionHostRegistrationTokens`, including their asynchronous counterparts.
 
 ### Breaking Changes
 
 - Replaced the preview `DesktopVirtualizationDiffDiskPlacement.ResourceDisk` value with `TempDisk`, matching the service's updated wire value.
 - Changed the preview `vmPath` parameter on `SessionHostCollection.GetAll` and `GetAllAsync` from `string` to `ResourceIdentifier`.
-- Added the optional `putShortcutOnDesktop` parameter to the preview `ArmDesktopVirtualizationModelFactory.VirtualApplicationPatch` method. Applications compiled against the previous preview signature must be recompiled.
 
 ### Bugs Fixed
 

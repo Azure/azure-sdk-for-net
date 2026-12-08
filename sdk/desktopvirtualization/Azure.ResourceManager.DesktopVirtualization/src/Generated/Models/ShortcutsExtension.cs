@@ -23,16 +23,16 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ShortcutsExtension"/>. </summary>
-        /// <param name="putShortcutOnDesktop"> Indicates whether to create a desktop shortcut for the remote application. </param>
+        /// <param name="shouldPutShortcutOnDesktop"> Indicates whether to create a desktop shortcut for the remote application. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ShortcutsExtension(bool? putShortcutOnDesktop, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ShortcutsExtension(bool? shouldPutShortcutOnDesktop, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            PutShortcutOnDesktop = putShortcutOnDesktop;
+            ShouldPutShortcutOnDesktop = shouldPutShortcutOnDesktop;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Indicates whether to create a desktop shortcut for the remote application. </summary>
         [WirePath("putShortcutOnDesktop")]
-        public bool? PutShortcutOnDesktop { get; set; }
+        public bool? ShouldPutShortcutOnDesktop { get; set; }
     }
 }

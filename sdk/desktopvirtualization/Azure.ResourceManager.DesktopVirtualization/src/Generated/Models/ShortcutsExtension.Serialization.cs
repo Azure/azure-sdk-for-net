@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             {
                 throw new FormatException($"The model {nameof(ShortcutsExtension)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(PutShortcutOnDesktop))
+            if (Optional.IsDefined(ShouldPutShortcutOnDesktop))
             {
                 writer.WritePropertyName("putShortcutOnDesktop"u8);
-                writer.WriteBooleanValue(PutShortcutOnDesktop.Value);
+                writer.WriteBooleanValue(ShouldPutShortcutOnDesktop.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             {
                 return null;
             }
-            bool? putShortcutOnDesktop = default;
+            bool? shouldPutShortcutOnDesktop = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
                     {
                         continue;
                     }
-                    putShortcutOnDesktop = prop.Value.GetBoolean();
+                    shouldPutShortcutOnDesktop = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ShortcutsExtension(putShortcutOnDesktop, additionalBinaryDataProperties);
+            return new ShortcutsExtension(shouldPutShortcutOnDesktop, additionalBinaryDataProperties);
         }
     }
 }

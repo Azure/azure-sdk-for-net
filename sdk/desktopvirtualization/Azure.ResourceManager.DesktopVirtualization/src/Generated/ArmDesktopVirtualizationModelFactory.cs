@@ -853,9 +853,9 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         /// <param name="iconIndex"> Index of the icon. </param>
         /// <param name="iconHash"> Hash of the icon. </param>
         /// <param name="iconContent"> the icon a 64 bit string as a byte array. </param>
-        /// <param name="putShortcutOnDesktop"> Indicates whether to create a desktop shortcut for the remote application. </param>
+        /// <param name="shouldPutShortcutOnDesktop"> Indicates whether to create a desktop shortcut for the remote application. </param>
         /// <returns> A new <see cref="DesktopVirtualization.VirtualApplicationData"/> instance for mocking. </returns>
-        public static VirtualApplicationData VirtualApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string objectId = default, string description = default, string friendlyName = default, string filePath = default, string msixPackageFamilyName = default, string msixPackageApplicationId = default, RemoteApplicationType? applicationType = default, VirtualApplicationCommandLineSetting commandLineSetting = default, string commandLineArguments = default, bool? showInPortal = default, string iconPath = default, int? iconIndex = default, string iconHash = default, BinaryData iconContent = default, bool? putShortcutOnDesktop = default)
+        public static VirtualApplicationData VirtualApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string objectId = default, string description = default, string friendlyName = default, string filePath = default, string msixPackageFamilyName = default, string msixPackageApplicationId = default, RemoteApplicationType? applicationType = default, VirtualApplicationCommandLineSetting commandLineSetting = default, string commandLineArguments = default, bool? showInPortal = default, string iconPath = default, int? iconIndex = default, string iconHash = default, BinaryData iconContent = default, bool? shouldPutShortcutOnDesktop = default)
         {
             return new VirtualApplicationData(
                 id,
@@ -870,7 +870,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
                     msixPackageFamilyName,
                     msixPackageApplicationId,
                     applicationType,
-                    putShortcutOnDesktop is null ? default : new ShortcutsExtension(putShortcutOnDesktop, default),
+                    shouldPutShortcutOnDesktop is null ? default : new ShortcutsExtension(shouldPutShortcutOnDesktop, default),
                     commandLineSetting,
                     commandLineArguments,
                     showInPortal,
@@ -893,11 +893,11 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         /// <param name="msixPackageFamilyName"> Specifies the package family name for MSIX applications. </param>
         /// <param name="msixPackageApplicationId"> Specifies the package application Id for MSIX applications. </param>
         /// <param name="applicationType"> Resource Type of Application. </param>
-        /// <param name="putShortcutOnDesktop"> Indicates whether to create a desktop shortcut for the remote application. </param>
+        /// <param name="shouldPutShortcutOnDesktop"> Indicates whether to create a desktop shortcut for the remote application. </param>
         /// <returns> A new <see cref="Models.VirtualApplicationPatch"/> instance for mocking. </returns>
-        public static VirtualApplicationPatch VirtualApplicationPatch(string description = default, string friendlyName = default, string filePath = default, VirtualApplicationCommandLineSetting? commandLineSetting = default, string commandLineArguments = default, bool? showInPortal = default, string iconPath = default, int? iconIndex = default, string msixPackageFamilyName = default, string msixPackageApplicationId = default, RemoteApplicationType? applicationType = default, bool? putShortcutOnDesktop = default)
+        public static VirtualApplicationPatch VirtualApplicationPatch(string description = default, string friendlyName = default, string filePath = default, VirtualApplicationCommandLineSetting? commandLineSetting = default, string commandLineArguments = default, bool? showInPortal = default, string iconPath = default, int? iconIndex = default, string msixPackageFamilyName = default, string msixPackageApplicationId = default, RemoteApplicationType? applicationType = default, bool? shouldPutShortcutOnDesktop = default)
         {
-            return new VirtualApplicationPatch(description is null && friendlyName is null && filePath is null && commandLineSetting is null && commandLineArguments is null && showInPortal is null && iconPath is null && iconIndex is null && msixPackageFamilyName is null && msixPackageApplicationId is null && applicationType is null && putShortcutOnDesktop is null ? default : new ApplicationPatchProperties(
+            return new VirtualApplicationPatch(description is null && friendlyName is null && filePath is null && commandLineSetting is null && commandLineArguments is null && showInPortal is null && iconPath is null && iconIndex is null && msixPackageFamilyName is null && msixPackageApplicationId is null && applicationType is null && shouldPutShortcutOnDesktop is null ? default : new ApplicationPatchProperties(
                 description,
                 friendlyName,
                 filePath,
@@ -909,7 +909,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
                 msixPackageFamilyName,
                 msixPackageApplicationId,
                 applicationType,
-                putShortcutOnDesktop is null ? default : new ShortcutsExtension(putShortcutOnDesktop, default),
+                shouldPutShortcutOnDesktop is null ? default : new ShortcutsExtension(shouldPutShortcutOnDesktop, default),
                 default), default);
         }
 

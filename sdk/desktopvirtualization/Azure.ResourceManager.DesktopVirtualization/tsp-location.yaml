@@ -1,5 +1,5 @@
 directory: specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization
-commit: d5457b8a672f7901f90ae1b0a477fe2ea321a855
+commit: adbb66f30f24d7fd22e76dd00009c1fc1f22455b
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
