@@ -13,7 +13,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Base type for character filters.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="MappingCharFilter"/> and <see cref="PatternReplaceCharFilter"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.MappingCharFilter"/> and <see cref="Azure.Search.Documents.Indexes.Models.PatternReplaceCharFilter"/>.
     /// </summary>
     public partial class CharFilter
     {

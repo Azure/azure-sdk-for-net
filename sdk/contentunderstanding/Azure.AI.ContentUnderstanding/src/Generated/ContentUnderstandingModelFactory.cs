@@ -66,7 +66,7 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary>
         /// Media content base class.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContentUnderstanding.AudioVisualContent"/> and <see cref="ContentUnderstanding.DocumentContent"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.ContentUnderstanding.AudioVisualContent"/> and <see cref="Azure.AI.ContentUnderstanding.DocumentContent"/>.
         /// </summary>
         /// <param name="kind"> Content kind. </param>
         /// <param name="mimeType"> Detected MIME type of the content.  Ex. application/pdf, image/jpeg, etc. </param>
@@ -96,7 +96,7 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary>
         /// Field extracted from the content.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContentUnderstanding.ContentArrayField"/>, <see cref="ContentUnderstanding.ContentBooleanField"/>, <see cref="ContentUnderstanding.ContentDateTimeOffsetField"/>, <see cref="ContentUnderstanding.ContentIntegerField"/>, <see cref="ContentUnderstanding.ContentJsonField"/>, <see cref="ContentUnderstanding.ContentNumberField"/>, <see cref="ContentUnderstanding.ContentObjectField"/>, <see cref="ContentUnderstanding.ContentStringField"/>, and <see cref="ContentUnderstanding.ContentTimeField"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.ContentUnderstanding.ContentArrayField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentBooleanField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentDateTimeOffsetField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentIntegerField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentJsonField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentNumberField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentObjectField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentStringField"/>, and <see cref="Azure.AI.ContentUnderstanding.ContentTimeField"/>.
         /// </summary>
         /// <param name="type"> Semantic data type of the field value. </param>
         /// <param name="spans"> Span(s) associated with the field value in the markdown content. </param>
@@ -389,7 +389,7 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary>
         /// Figure in a document.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContentUnderstanding.DocumentChartFigure"/> and <see cref="ContentUnderstanding.DocumentMermaidFigure"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.ContentUnderstanding.DocumentChartFigure"/> and <see cref="Azure.AI.ContentUnderstanding.DocumentMermaidFigure"/>.
         /// </summary>
         /// <param name="kind"> Figure kind. </param>
         /// <param name="id"> Figure identifier. </param>
@@ -862,7 +862,7 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary>
         /// Strategy for chunking document content. The `kind` property serves as the discriminator.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContentUnderstanding.SemanticChunkingStrategy"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.ContentUnderstanding.SemanticChunkingStrategy"/>.
         /// </summary>
         /// <param name="kind"> The chunking strategy kind. </param>
         /// <returns> A new <see cref="ContentUnderstanding.ChunkingStrategy"/> instance for mocking. </returns>
@@ -928,7 +928,7 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary>
         /// Knowledge source.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContentUnderstanding.LabeledDataKnowledgeSource"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.ContentUnderstanding.LabeledDataKnowledgeSource"/>.
         /// </summary>
         /// <param name="kind"> The kind of knowledge source. </param>
         /// <returns> A new <see cref="ContentUnderstanding.KnowledgeSource"/> instance for mocking. </returns>
@@ -989,8 +989,8 @@ namespace Azure.AI.ContentUnderstanding
         ///               Possible values are 'codePoint', 'utf16', and `utf8`.  Default is `codePoint`.")
         /// </param>
         /// <param name="contents"> The extracted content. </param>
-        /// <returns> A new <see cref="ContentUnderstanding.AnalysisResult"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.ContentUnderstanding.AnalysisResult"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AnalysisResult AnalysisResult(string analyzerId, string apiVersion, DateTimeOffset? createdAt, IEnumerable<ResponseError> warnings, string stringEncoding, IEnumerable<AnalysisContent> contents)
         {
             return AnalysisResult(analyzerId: analyzerId, apiVersion: apiVersion, createdAt: createdAt, warnings: warnings, infos: default, stringEncoding: stringEncoding, contents: contents);
@@ -1017,8 +1017,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="annotations"> List of annotations in the document.  Only if enableAnnotations and returnDetails are true. </param>
         /// <param name="hyperlinks"> List of hyperlinks in the document.  Only if returnDetails are true. </param>
         /// <param name="segments"> List of detected content segments.  Only if enableSegment is true. </param>
-        /// <returns> A new <see cref="ContentUnderstanding.DocumentContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.ContentUnderstanding.DocumentContent"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static DocumentContent DocumentContent(string mimeType, string analyzerId, string category, string path, string markdown, IDictionary<string, ContentField> fields, int startPageNumber, int endPageNumber, LengthUnit? unit, IEnumerable<DocumentPage> pages, IEnumerable<DocumentParagraph> paragraphs, IEnumerable<DocumentSection> sections, IEnumerable<DocumentTable> tables, IEnumerable<DocumentFigure> figures, IEnumerable<DocumentAnnotation> annotations, IEnumerable<DocumentHyperlink> hyperlinks, IEnumerable<DocumentContentSegment> segments)
         {
             return DocumentContent(mimeType: mimeType, analyzerId: analyzerId, category: category, path: path, markdown: markdown, fields: fields, metadata: default, startPageNumber: startPageNumber, endPageNumber: endPageNumber, unit: unit, pages: pages, paragraphs: paragraphs, sections: sections, tables: tables, figures: figures, annotations: annotations, signatures: default, hyperlinks: hyperlinks, segments: segments, chunks: default);
@@ -1030,8 +1030,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="span"> Span of the segment in the markdown content. </param>
         /// <param name="startPageNumber"> Start page number (1-indexed) of the segment. </param>
         /// <param name="endPageNumber"> End page number (1-indexed) of the segment. </param>
-        /// <returns> A new <see cref="ContentUnderstanding.DocumentContentSegment"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.ContentUnderstanding.DocumentContentSegment"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static DocumentContentSegment DocumentContentSegment(string segmentId, string category, ContentSpan span, int startPageNumber, int endPageNumber)
         {
             return DocumentContentSegment(segmentId: segmentId, category: category, span: span, startPageNumber: startPageNumber, endPageNumber: endPageNumber, confidence: default, source: default);
@@ -1052,8 +1052,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="keyFrameTimesMsValues"> List of key frames in the video, represented by its timestamp in milliseconds.  Only if returnDetails is true. </param>
         /// <param name="transcriptPhrases"> List of transcript phrases.  Only if returnDetails is true. </param>
         /// <param name="segments"> List of detected content segments.  Only if enableSegment is true. </param>
-        /// <returns> A new <see cref="ContentUnderstanding.AudioVisualContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.ContentUnderstanding.AudioVisualContent"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static AudioVisualContent AudioVisualContent(string mimeType, string analyzerId, string category, string path, string markdown, IDictionary<string, ContentField> fields, long startTimeMsValue, long endTimeMsValue, int? width, int? height, IEnumerable<long> cameraShotTimesMsValues, IEnumerable<long> keyFrameTimesMsValues, IEnumerable<TranscriptPhrase> transcriptPhrases, IEnumerable<AudioVisualContentSegment> segments)
         {
             return AudioVisualContent(mimeType: mimeType, analyzerId: analyzerId, category: category, path: path, markdown: markdown, fields: fields, metadata: default, startTimeMsValue: startTimeMsValue, endTimeMsValue: endTimeMsValue, width: width, height: height, cameraShotTimesMsValues: cameraShotTimesMsValues, keyFrameTimesMsValues: keyFrameTimesMsValues, transcriptPhrases: transcriptPhrases, segments: segments);
@@ -1079,8 +1079,8 @@ namespace Azure.AI.ContentUnderstanding
         /// Omit the content for this analyzer from analyze result.
         ///             Only return content(s) from additional analyzers specified in contentCategories, if any.
         /// </param>
-        /// <returns> A new <see cref="ContentUnderstanding.ContentAnalyzerConfig"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.AI.ContentUnderstanding.ContentAnalyzerConfig"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static ContentAnalyzerConfig ContentAnalyzerConfig(bool? shouldReturnDetails, IEnumerable<string> locales, bool? enableOcr, bool? enableLayout, bool? enableFigureDescription, bool? enableFigureAnalysis, bool? enableFormula, TableFormat? tableFormat, ChartFormat? chartFormat, AnnotationFormat? annotationFormat, bool? disableFaceBlurring, bool? estimateFieldSourceAndConfidence, IDictionary<string, ContentCategoryDefinition> contentCategories, bool? enableSegment, bool? segmentPerPage, bool? shouldOmitContent)
         {
             return ContentAnalyzerConfig(shouldReturnDetails: shouldReturnDetails, locales: locales, enableOcr: enableOcr, enableLayout: enableLayout, enableFigureDescription: enableFigureDescription, enableFigureAnalysis: enableFigureAnalysis, enableFormula: enableFormula, tableFormat: tableFormat, chartFormat: chartFormat, annotationFormat: annotationFormat, disableFaceBlurring: disableFaceBlurring, estimateFieldSourceAndConfidence: estimateFieldSourceAndConfidence, contentCategories: contentCategories, enableSegment: enableSegment, segmentPerPage: segmentPerPage, shouldOmitContent: shouldOmitContent, workflow: default, allowInputTruncation: default, allowInPageSegments: default, chunkingStrategy: default);

@@ -14,19 +14,19 @@ namespace Azure.Storage.Blobs
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(BlobAccessPolicy))]
-    [ModelReaderWriterBuildable(typeof(BlobAnalyticsLogging))]
-    [ModelReaderWriterBuildable(typeof(BlobBlock))]
-    [ModelReaderWriterBuildable(typeof(BlobCorsRule))]
-    [ModelReaderWriterBuildable(typeof(BlobGeoReplication))]
-    [ModelReaderWriterBuildable(typeof(BlobMetrics))]
-    [ModelReaderWriterBuildable(typeof(BlobRetentionPolicy))]
-    [ModelReaderWriterBuildable(typeof(BlobServiceProperties))]
-    [ModelReaderWriterBuildable(typeof(BlobServiceStatistics))]
-    [ModelReaderWriterBuildable(typeof(BlobSignedIdentifier))]
-    [ModelReaderWriterBuildable(typeof(BlobStaticWebsite))]
-    [ModelReaderWriterBuildable(typeof(BlockList))]
-    [ModelReaderWriterBuildable(typeof(UserDelegationKey))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobAccessPolicy))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobAnalyticsLogging))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobBlock))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobCorsRule))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobGeoReplication))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobMetrics))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobRetentionPolicy))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobServiceProperties))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobServiceStatistics))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobSignedIdentifier))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlobStaticWebsite))]
+    [ModelReaderWriterBuildableAttribute(typeof(BlockList))]
+    [ModelReaderWriterBuildableAttribute(typeof(UserDelegationKey))]
     public partial class AzureStorageBlobsContext : ModelReaderWriterContext
     {
     }

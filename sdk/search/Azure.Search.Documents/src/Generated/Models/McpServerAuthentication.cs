@@ -12,7 +12,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Authentication configuration for an MCP server knowledge source.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="McpServerFoundryConnectionAuthentication"/> and <see cref="McpServerStoredHeadersAuthentication"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.McpServerFoundryConnectionAuthentication"/> and <see cref="Azure.Search.Documents.Indexes.Models.McpServerStoredHeadersAuthentication"/>.
     /// </summary>
     public abstract partial class McpServerAuthentication
     {

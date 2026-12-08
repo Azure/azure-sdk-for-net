@@ -11,7 +11,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Daily recurrence schedule. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class DailyRecurrenceSchedule : RecurrenceSchedule
     {
         /// <summary> Initializes a new instance of <see cref="DailyRecurrenceSchedule"/>. </summary>

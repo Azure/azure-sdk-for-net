@@ -19,13 +19,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RegisterMosaic PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RegisterMosaic>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RegisterMosaic>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRegisterMosaic(document.RootElement, options);
+                        return RegisterMosaic.DeserializeRegisterMosaic(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(RegisterMosaic)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RegisterMosaic>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RegisterMosaic>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RegisterMosaic>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RegisterMosaic>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RegisterMosaic IPersistableModel<RegisterMosaic>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RegisterMosaic IPersistableModel<RegisterMosaic>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<RegisterMosaic>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<RegisterMosaic>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RegisterMosaic>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RegisterMosaic>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RegisterMosaic)} does not support writing '{format}' format.");
             }
@@ -79,7 +79,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteStartArray();
                 foreach (string item in Collections)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -94,7 +94,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteStartArray();
                 foreach (string item in Ids)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -116,7 +116,7 @@ namespace Azure.Analytics.PlanetaryComputer
             if (Optional.IsDefined(Intersects))
             {
                 writer.WritePropertyName("intersects"u8);
-                writer.WriteObjectValue(Intersects, options);
+                writer.WriteObjectValue<GeoJsonGeometry>(Intersects, options);
             }
             if (Optional.IsCollectionDefined(Query))
             {
@@ -125,7 +125,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 foreach (var item in Query)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -148,7 +148,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 foreach (var item in Filter)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -175,7 +175,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteStartArray();
                 foreach (StacSortExtension item in SortBy)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<StacSortExtension>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -187,9 +187,9 @@ namespace Azure.Analytics.PlanetaryComputer
             if (Optional.IsDefined(Metadata))
             {
                 writer.WritePropertyName("metadata"u8);
-                writer.WriteObjectValue(Metadata, options);
+                writer.WriteObjectValue<MosaicMetadata>(Metadata, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -208,26 +208,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RegisterMosaic IJsonModel<RegisterMosaic>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RegisterMosaic IJsonModel<RegisterMosaic>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RegisterMosaic JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RegisterMosaic>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RegisterMosaic>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RegisterMosaic)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRegisterMosaic(document.RootElement, options);
+            return RegisterMosaic.DeserializeRegisterMosaic(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static RegisterMosaic DeserializeRegisterMosaic(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -246,14 +246,14 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 if (prop.NameEquals("collections"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -267,14 +267,14 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("ids"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -288,7 +288,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("boundingBox"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -302,7 +302,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("intersects"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -311,14 +311,14 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("query"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -332,14 +332,14 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("filter"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -358,7 +358,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("sortBy"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -372,7 +372,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("filterLanguage"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -381,27 +381,27 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("metadata"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     metadata = MosaicMetadata.DeserializeMosaicMetadata(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new RegisterMosaic(
-                collections ?? new ChangeTrackingList<string>(),
-                ids ?? new ChangeTrackingList<string>(),
-                boundingBox ?? new ChangeTrackingList<float>(),
+                (collections ?? new ChangeTrackingList<string>()),
+                (ids ?? new ChangeTrackingList<string>()),
+                (boundingBox ?? new ChangeTrackingList<float>()),
                 intersects,
-                query ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                filter ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                (query ?? new ChangeTrackingDictionary<string, BinaryData>()),
+                (filter ?? new ChangeTrackingDictionary<string, BinaryData>()),
                 datetime,
-                sortBy ?? new ChangeTrackingList<StacSortExtension>(),
+                (sortBy ?? new ChangeTrackingList<StacSortExtension>()),
                 filterLanguage,
                 metadata,
                 additionalBinaryDataProperties);

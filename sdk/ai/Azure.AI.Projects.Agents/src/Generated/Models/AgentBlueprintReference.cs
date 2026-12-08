@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The AgentBlueprintReference.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ManagedAgentIdentityBlueprintReference"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.ManagedAgentIdentityBlueprintReference"/>.
     /// </summary>
     public abstract partial class AgentBlueprintReference
     {

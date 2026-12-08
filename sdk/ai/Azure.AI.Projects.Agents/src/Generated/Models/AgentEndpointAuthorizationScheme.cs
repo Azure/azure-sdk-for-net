@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// The AgentEndpointAuthorizationScheme.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BotServiceAuthorizationScheme"/>, <see cref="BotServiceRbacAuthorizationScheme"/>, <see cref="BotServiceTenantAuthorizationScheme"/>, and <see cref="EntraAuthorizationScheme"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.BotServiceAuthorizationScheme"/>, <see cref="Azure.AI.Projects.Agents.BotServiceRbacAuthorizationScheme"/>, <see cref="Azure.AI.Projects.Agents.BotServiceTenantAuthorizationScheme"/>, and <see cref="Azure.AI.Projects.Agents.EntraAuthorizationScheme"/>.
     /// </summary>
     public abstract partial class AgentEndpointAuthorizationScheme
     {

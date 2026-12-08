@@ -10,7 +10,7 @@ namespace Azure.AI.Projects.Evaluation
 {
     /// <summary>
     /// The base source model for evaluator generation jobs. Polymorphic over `type`.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentEvaluatorGenerationJobSource"/>, <see cref="DatasetEvaluatorGenerationJobSource"/>, <see cref="PromptEvaluatorGenerationJobSource"/>, and <see cref="TracesEvaluatorGenerationJobSource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.AgentEvaluatorGenerationJobSource"/>, <see cref="Azure.AI.Projects.DatasetEvaluatorGenerationJobSource"/>, <see cref="Azure.AI.Projects.PromptEvaluatorGenerationJobSource"/>, and <see cref="Azure.AI.Projects.Evaluation.TracesEvaluatorGenerationJobSource"/>.
     /// </summary>
     public abstract partial class EvaluatorGenerationJobSource
     {

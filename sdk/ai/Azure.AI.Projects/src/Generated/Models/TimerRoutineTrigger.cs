@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> A one-shot timer routine trigger. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class TimerRoutineTrigger : RoutineTrigger
     {
         /// <summary> Initializes a new instance of <see cref="TimerRoutineTrigger"/>. </summary>

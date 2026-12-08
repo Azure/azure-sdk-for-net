@@ -20,13 +20,13 @@ namespace Azure.Communication.Identity
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CommunicationUserIdentifierAndToken PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CommunicationUserIdentifierAndToken>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CommunicationUserIdentifierAndToken>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCommunicationUserIdentifierAndToken(document.RootElement, options);
+                        return CommunicationUserIdentifierAndToken.DeserializeCommunicationUserIdentifierAndToken(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(CommunicationUserIdentifierAndToken)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Communication.Identity
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CommunicationUserIdentifierAndToken>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<CommunicationUserIdentifierAndToken>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Communication.Identity
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CommunicationUserIdentifierAndToken>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CommunicationUserIdentifierAndToken>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CommunicationUserIdentifierAndToken IPersistableModel<CommunicationUserIdentifierAndToken>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        CommunicationUserIdentifierAndToken IPersistableModel<CommunicationUserIdentifierAndToken>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CommunicationUserIdentifierAndToken>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Communication.Identity
         public static explicit operator CommunicationUserIdentifierAndToken(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeCommunicationUserIdentifierAndToken(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return CommunicationUserIdentifierAndToken.DeserializeCommunicationUserIdentifierAndToken(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -68,7 +68,7 @@ namespace Azure.Communication.Identity
         void IJsonModel<CommunicationUserIdentifierAndToken>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,19 +76,19 @@ namespace Azure.Communication.Identity
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CommunicationUserIdentifierAndToken>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CommunicationUserIdentifierAndToken>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CommunicationUserIdentifierAndToken)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("identity"u8);
-            writer.WriteObjectValue(Identity, options);
+            writer.WriteObjectValue<CommunicationIdentity>(Identity, options);
             if (Optional.IsDefined(InternalAccessToken))
             {
                 writer.WritePropertyName("accessToken"u8);
-                writer.WriteObjectValue(InternalAccessToken, options);
+                writer.WriteObjectValue<CommunicationIdentityAccessToken>(InternalAccessToken, options);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -107,26 +107,26 @@ namespace Azure.Communication.Identity
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CommunicationUserIdentifierAndToken IJsonModel<CommunicationUserIdentifierAndToken>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        CommunicationUserIdentifierAndToken IJsonModel<CommunicationUserIdentifierAndToken>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual CommunicationUserIdentifierAndToken JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CommunicationUserIdentifierAndToken>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<CommunicationUserIdentifierAndToken>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(CommunicationUserIdentifierAndToken)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCommunicationUserIdentifierAndToken(document.RootElement, options);
+            return CommunicationUserIdentifierAndToken.DeserializeCommunicationUserIdentifierAndToken(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static CommunicationUserIdentifierAndToken DeserializeCommunicationUserIdentifierAndToken(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -142,14 +142,14 @@ namespace Azure.Communication.Identity
                 }
                 if (prop.NameEquals("accessToken"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     internalAccessToken = CommunicationIdentityAccessToken.DeserializeCommunicationIdentityAccessToken(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

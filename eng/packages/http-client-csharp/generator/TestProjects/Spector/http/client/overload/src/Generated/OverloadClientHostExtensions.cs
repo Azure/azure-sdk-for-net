@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.Overload
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class OverloadClientHostExtensions
     {
         public static IClientBuilder AddOverloadClient(this IHostApplicationBuilder host, string sectionName) => throw null;

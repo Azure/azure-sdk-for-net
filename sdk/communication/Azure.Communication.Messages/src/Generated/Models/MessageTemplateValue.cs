@@ -12,7 +12,7 @@ namespace Azure.Communication.Messages
 {
     /// <summary>
     /// The class describes a parameter of a template.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageTemplateDocument"/>, <see cref="MessageTemplateImage"/>, <see cref="MessageTemplateLocation"/>, <see cref="MessageTemplateQuickAction"/>, <see cref="MessageTemplateText"/>, and <see cref="MessageTemplateVideo"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.MessageTemplateDocument"/>, <see cref="Azure.Communication.Messages.MessageTemplateImage"/>, <see cref="Azure.Communication.Messages.MessageTemplateLocation"/>, <see cref="Azure.Communication.Messages.MessageTemplateQuickAction"/>, <see cref="Azure.Communication.Messages.MessageTemplateText"/>, and <see cref="Azure.Communication.Messages.MessageTemplateVideo"/>.
     /// </summary>
     public abstract partial class MessageTemplateValue
     {

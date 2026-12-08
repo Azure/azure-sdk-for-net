@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.Core.Authentication.Configurations
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ConfigurationsClientHostExtensions
     {
         public static IClientBuilder AddConfigurationsClient(this IHostApplicationBuilder host, string sectionName) => throw null;

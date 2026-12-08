@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetDeploymentRequest(name, options);
+                using PipelineMessage message = this.CreateGetDeploymentRequest(name, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -94,7 +94,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using PipelineMessage message = CreateGetDeploymentRequest(name, options);
+                using PipelineMessage message = this.CreateGetDeploymentRequest(name, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -114,8 +114,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = GetDeployment(name, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AIProjectDeployment)result, result.GetRawResponse());
+            ClientResult result = this.GetDeployment(name, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AIProjectDeployment)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves a deployed model. </summary>
@@ -128,8 +128,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            ClientResult result = await GetDeploymentAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AIProjectDeployment)result, result.GetRawResponse());
+            ClientResult result = await this.GetDeploymentAsync(name, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AIProjectDeployment)result), result.GetRawResponse());
         }
 
         /// <summary>

@@ -12,7 +12,7 @@ namespace Azure.Data.AI
 {
     /// <summary>
     /// Common metadata for one embedding result item, in request order.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MultimodalDenseAndMultiVectorEmbedding"/>, <see cref="MultimodalDenseEmbedding"/>, and <see cref="MultimodalMultiVectorEmbedding"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Data.AI.MultimodalDenseAndMultiVectorEmbedding"/>, <see cref="Azure.Data.AI.MultimodalDenseEmbedding"/>, and <see cref="Azure.Data.AI.MultimodalMultiVectorEmbedding"/>.
     /// </summary>
     public abstract partial class EmbeddingItem
     {

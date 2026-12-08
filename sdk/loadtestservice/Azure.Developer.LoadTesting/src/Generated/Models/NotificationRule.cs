@@ -12,7 +12,7 @@ namespace Azure.Developer.LoadTesting
 {
     /// <summary>
     /// Notification rule model.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="TestsNotificationRule"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.TestsNotificationRule"/>.
     /// </summary>
     public abstract partial class NotificationRule
     {

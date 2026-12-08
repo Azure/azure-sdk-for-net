@@ -327,18 +327,18 @@ namespace Azure.Storage.Queues.Models
 
         /// <summary> Converts a string to a <see cref="QueueErrorCode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator QueueErrorCode?(string value) => value == null ? (QueueErrorCode?)null : new QueueErrorCode(value);
+        public static implicit operator QueueErrorCode?(string value) => (value == null) ? ((QueueErrorCode?)null) : new QueueErrorCode(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is QueueErrorCode other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is QueueErrorCode other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(QueueErrorCode other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

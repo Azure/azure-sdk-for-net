@@ -9,7 +9,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// A base class for connection credentials
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AIProjectConnectionApiKeyCredential"/>, <see cref="AIProjectConnectionCustomCredential"/>, <see cref="AIProjectConnectionEntraIdCredential"/>, <see cref="AIProjectConnectionSasCredential"/>, <see cref="AgenticIdentityPreviewCredentials"/>, and <see cref="NoAuthenticationCredentials"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.AIProjectConnectionApiKeyCredential"/>, <see cref="Azure.AI.Projects.AIProjectConnectionCustomCredential"/>, <see cref="Azure.AI.Projects.AIProjectConnectionEntraIdCredential"/>, <see cref="Azure.AI.Projects.AIProjectConnectionSasCredential"/>, <see cref="Azure.AI.Projects.AgenticIdentityPreviewCredentials"/>, and <see cref="Azure.AI.Projects.NoAuthenticationCredentials"/>.
     /// </summary>
     public abstract partial class AIProjectConnectionBaseCredential
     {

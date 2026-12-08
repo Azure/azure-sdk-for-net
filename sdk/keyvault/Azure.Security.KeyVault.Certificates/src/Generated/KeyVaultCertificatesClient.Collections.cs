@@ -34,7 +34,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificatesCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificatesCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -49,15 +49,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificatesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = ((CertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -65,8 +65,8 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultCertificatesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -78,7 +78,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetCertificatesRequest(_maxresults, _includePending, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetCertificatesRequest(_maxresults, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -107,7 +107,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificatesAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificatesAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -122,23 +122,23 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificatesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = ((CertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -146,8 +146,8 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultCertificatesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -160,15 +160,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetCertificatesRequest(_maxresults, _includePending, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetCertificatesRequest(_maxresults, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -197,7 +197,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificatesCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificatesCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -212,19 +212,19 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificatesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<CertificateItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = ((CertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CertificateItem>.FromValues((IReadOnlyList<CertificateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CertificateItem>.FromValues(((IReadOnlyList<CertificateItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -236,7 +236,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetCertificatesRequest(_maxresults, _includePending, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetCertificatesRequest(_maxresults, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -265,7 +265,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificatesAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificatesAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -280,27 +280,27 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificatesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<CertificateItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CertificateItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CertificateItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = ((CertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CertificateItem>.FromValues((IReadOnlyList<CertificateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CertificateItem>.FromValues(((IReadOnlyList<CertificateItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -313,15 +313,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetCertificatesRequest(_maxresults, _includePending, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetCertificatesRequest(_maxresults, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -348,7 +348,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateIssuersCollectionResult(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateIssuersCollectionResult(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -362,15 +362,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificateIssuersCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateIssuerListResult result = (CertificateIssuerListResult)response;
+                    CertificateIssuerListResult result = ((CertificateIssuerListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -378,8 +378,8 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultCertificatesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -391,7 +391,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificateIssuersRequest(nextLink, _maxresults, _context) : _client.CreateGetCertificateIssuersRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificateIssuersRequest(nextLink, _maxresults, _context) : _client.CreateGetCertificateIssuersRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -418,7 +418,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateIssuersAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateIssuersAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -432,23 +432,23 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificateIssuersAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateIssuerListResult result = (CertificateIssuerListResult)response;
+                    CertificateIssuerListResult result = ((CertificateIssuerListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -456,8 +456,8 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultCertificatesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -470,15 +470,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificateIssuersRequest(nextLink, _maxresults, _context) : _client.CreateGetCertificateIssuersRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificateIssuersRequest(nextLink, _maxresults, _context) : _client.CreateGetCertificateIssuersRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -505,7 +505,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateIssuersCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateIssuersCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -519,19 +519,19 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificateIssuersCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<CertificateIssuerItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateIssuerListResult result = (CertificateIssuerListResult)response;
+                    CertificateIssuerListResult result = ((CertificateIssuerListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CertificateIssuerItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CertificateIssuerItem>.FromValues(((IReadOnlyList<CertificateIssuerItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -543,7 +543,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificateIssuersRequest(nextLink, _maxresults, _context) : _client.CreateGetCertificateIssuersRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificateIssuersRequest(nextLink, _maxresults, _context) : _client.CreateGetCertificateIssuersRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -570,7 +570,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateIssuersAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateIssuersAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -584,27 +584,27 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificateIssuersAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<CertificateIssuerItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CertificateIssuerItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CertificateIssuerItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateIssuerListResult result = (CertificateIssuerListResult)response;
+                    CertificateIssuerListResult result = ((CertificateIssuerListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CertificateIssuerItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CertificateIssuerItem>.FromValues(((IReadOnlyList<CertificateIssuerItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -617,15 +617,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificateIssuersRequest(nextLink, _maxresults, _context) : _client.CreateGetCertificateIssuersRequest(_maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificateIssuersRequest(nextLink, _maxresults, _context) : _client.CreateGetCertificateIssuersRequest(_maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -654,7 +654,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateVersionsCollectionResult(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateVersionsCollectionResult(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _certificateName = certificateName;
@@ -669,15 +669,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificateVersionsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = ((CertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -685,8 +685,8 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultCertificatesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -698,7 +698,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificateVersionsRequest(nextLink, _certificateName, _maxresults, _context) : _client.CreateGetCertificateVersionsRequest(_certificateName, _maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificateVersionsRequest(nextLink, _certificateName, _maxresults, _context) : _client.CreateGetCertificateVersionsRequest(_certificateName, _maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -727,7 +727,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateVersionsAsyncCollectionResult(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateVersionsAsyncCollectionResult(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _certificateName = certificateName;
@@ -742,23 +742,23 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificateVersionsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = ((CertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -766,8 +766,8 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultCertificatesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -780,15 +780,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificateVersionsRequest(nextLink, _certificateName, _maxresults, _context) : _client.CreateGetCertificateVersionsRequest(_certificateName, _maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificateVersionsRequest(nextLink, _certificateName, _maxresults, _context) : _client.CreateGetCertificateVersionsRequest(_certificateName, _maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -817,7 +817,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateVersionsCollectionResultOfT(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateVersionsCollectionResultOfT(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _certificateName = certificateName;
@@ -832,19 +832,19 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificateVersionsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<CertificateItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = ((CertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CertificateItem>.FromValues((IReadOnlyList<CertificateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CertificateItem>.FromValues(((IReadOnlyList<CertificateItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -856,7 +856,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificateVersionsRequest(nextLink, _certificateName, _maxresults, _context) : _client.CreateGetCertificateVersionsRequest(_certificateName, _maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificateVersionsRequest(nextLink, _certificateName, _maxresults, _context) : _client.CreateGetCertificateVersionsRequest(_certificateName, _maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -885,7 +885,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="maxresults"> Maximum number of results to return in a page. If not specified the service will return up to 25 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCertificateVersionsAsyncCollectionResultOfT(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCertificateVersionsAsyncCollectionResultOfT(KeyVaultCertificatesClient client, string certificateName, int? maxresults, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _certificateName = certificateName;
@@ -900,27 +900,27 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetCertificateVersionsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<CertificateItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CertificateItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CertificateItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    CertificateListResult result = (CertificateListResult)response;
+                    CertificateListResult result = ((CertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CertificateItem>.FromValues((IReadOnlyList<CertificateItem>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CertificateItem>.FromValues(((IReadOnlyList<CertificateItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -933,15 +933,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCertificateVersionsRequest(nextLink, _certificateName, _maxresults, _context) : _client.CreateGetCertificateVersionsRequest(_certificateName, _maxresults, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCertificateVersionsRequest(nextLink, _certificateName, _maxresults, _context) : _client.CreateGetCertificateVersionsRequest(_certificateName, _maxresults, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -970,7 +970,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedCertificatesCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedCertificatesCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -985,15 +985,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetDeletedCertificatesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeletedCertificateListResult result = (DeletedCertificateListResult)response;
+                    DeletedCertificateListResult result = ((DeletedCertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1001,8 +1001,8 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultCertificatesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1014,7 +1014,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeletedCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetDeletedCertificatesRequest(_maxresults, _includePending, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeletedCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetDeletedCertificatesRequest(_maxresults, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1043,7 +1043,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedCertificatesAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedCertificatesAsyncCollectionResult(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -1058,23 +1058,23 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetDeletedCertificatesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeletedCertificateListResult result = (DeletedCertificateListResult)response;
+                    DeletedCertificateListResult result = ((DeletedCertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1082,8 +1082,8 @@ namespace Azure.Security.KeyVault.Certificates
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureSecurityKeyVaultCertificatesContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1096,15 +1096,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeletedCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetDeletedCertificatesRequest(_maxresults, _includePending, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeletedCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetDeletedCertificatesRequest(_maxresults, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1133,7 +1133,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedCertificatesCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedCertificatesCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -1148,19 +1148,19 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetDeletedCertificatesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DeletedCertificateItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeletedCertificateListResult result = (DeletedCertificateListResult)response;
+                    DeletedCertificateListResult result = ((DeletedCertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DeletedCertificateItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DeletedCertificateItem>.FromValues(((IReadOnlyList<DeletedCertificateItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1172,7 +1172,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeletedCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetDeletedCertificatesRequest(_maxresults, _includePending, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeletedCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetDeletedCertificatesRequest(_maxresults, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1201,7 +1201,7 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="includePending"> Specifies whether to include certificates which are not completely provisioned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeletedCertificatesAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeletedCertificatesAsyncCollectionResultOfT(KeyVaultCertificatesClient client, int? maxresults, bool? includePending, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxresults = maxresults;
@@ -1216,27 +1216,27 @@ namespace Azure.Security.KeyVault.Certificates
             /// <returns> The pages of GetDeletedCertificatesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DeletedCertificateItem>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DeletedCertificateItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DeletedCertificateItem>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeletedCertificateListResult result = (DeletedCertificateListResult)response;
+                    DeletedCertificateListResult result = ((DeletedCertificateListResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DeletedCertificateItem>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DeletedCertificateItem>.FromValues(((IReadOnlyList<DeletedCertificateItem>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1249,15 +1249,15 @@ namespace Azure.Security.KeyVault.Certificates
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeletedCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetDeletedCertificatesRequest(_maxresults, _includePending, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeletedCertificatesRequest(nextLink, _maxresults, _includePending, _context) : _client.CreateGetDeletedCertificatesRequest(_maxresults, _includePending, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

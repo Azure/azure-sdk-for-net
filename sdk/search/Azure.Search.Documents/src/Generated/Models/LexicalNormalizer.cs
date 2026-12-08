@@ -13,7 +13,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Base type for normalizers.
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="CustomNormalizer"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.CustomNormalizer"/>.
     /// </summary>
     public partial class LexicalNormalizer
     {

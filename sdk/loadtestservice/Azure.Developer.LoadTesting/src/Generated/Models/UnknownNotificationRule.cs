@@ -22,7 +22,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
         /// <param name="lastModifiedBy"> The user that last modified. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownNotificationRule(string notificationRuleId, string displayName, IList<string> actionGroupIds, NotificationScopeType scope, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(notificationRuleId, displayName, actionGroupIds, scope != default ? scope : "unknown", createdOn, createdBy, lastModifiedOn, lastModifiedBy, additionalBinaryDataProperties)
+        internal UnknownNotificationRule(string notificationRuleId, string displayName, IList<string> actionGroupIds, NotificationScopeType scope, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(notificationRuleId, displayName, actionGroupIds, (scope != default) ? scope : "unknown", createdOn, createdBy, lastModifiedOn, lastModifiedBy, additionalBinaryDataProperties)
         {
         }
     }

@@ -20,13 +20,13 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual QueryResultDocumentInnerHit PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QueryResultDocumentInnerHit>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<QueryResultDocumentInnerHit>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeQueryResultDocumentInnerHit(document.RootElement, options);
+                        return QueryResultDocumentInnerHit.DeserializeQueryResultDocumentInnerHit(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(QueryResultDocumentInnerHit)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QueryResultDocumentInnerHit>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<QueryResultDocumentInnerHit>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.Search.Documents.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<QueryResultDocumentInnerHit>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<QueryResultDocumentInnerHit>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        QueryResultDocumentInnerHit IPersistableModel<QueryResultDocumentInnerHit>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        QueryResultDocumentInnerHit IPersistableModel<QueryResultDocumentInnerHit>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<QueryResultDocumentInnerHit>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.Search.Documents.Models
         void IJsonModel<QueryResultDocumentInnerHit>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,23 +69,23 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QueryResultDocumentInnerHit>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<QueryResultDocumentInnerHit>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(QueryResultDocumentInnerHit)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(Ordinal))
+            if (((options.Format != "W") && Optional.IsDefined(Ordinal)))
             {
                 writer.WritePropertyName("ordinal"u8);
                 writer.WriteNumberValue(Ordinal.Value);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(Vectors))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(Vectors)))
             {
                 writer.WritePropertyName("vectors"u8);
                 writer.WriteStartArray();
                 foreach (IDictionary<string, SingleVectorFieldResult> item in Vectors)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -94,13 +94,13 @@ namespace Azure.Search.Documents.Models
                     foreach (var item0 in item)
                     {
                         writer.WritePropertyName(item0.Key);
-                        writer.WriteObjectValue(item0.Value, options);
+                        writer.WriteObjectValue<SingleVectorFieldResult>(item0.Value, options);
                     }
                     writer.WriteEndObject();
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -119,26 +119,26 @@ namespace Azure.Search.Documents.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        QueryResultDocumentInnerHit IJsonModel<QueryResultDocumentInnerHit>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        QueryResultDocumentInnerHit IJsonModel<QueryResultDocumentInnerHit>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual QueryResultDocumentInnerHit JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<QueryResultDocumentInnerHit>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<QueryResultDocumentInnerHit>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(QueryResultDocumentInnerHit)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeQueryResultDocumentInnerHit(document.RootElement, options);
+            return QueryResultDocumentInnerHit.DeserializeQueryResultDocumentInnerHit(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static QueryResultDocumentInnerHit DeserializeQueryResultDocumentInnerHit(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -149,7 +149,7 @@ namespace Azure.Search.Documents.Models
             {
                 if (prop.NameEquals("ordinal"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -158,14 +158,14 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("vectors"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<IDictionary<string, SingleVectorFieldResult>> array = new List<IDictionary<string, SingleVectorFieldResult>>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -182,12 +182,12 @@ namespace Azure.Search.Documents.Models
                     vectors = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new QueryResultDocumentInnerHit(ordinal, vectors ?? new ChangeTrackingList<IDictionary<string, SingleVectorFieldResult>>(), additionalBinaryDataProperties);
+            return new QueryResultDocumentInnerHit(ordinal, (vectors ?? new ChangeTrackingList<IDictionary<string, SingleVectorFieldResult>>()), additionalBinaryDataProperties);
         }
     }
 }

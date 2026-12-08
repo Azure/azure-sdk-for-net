@@ -46,7 +46,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="recentOnly"> If it's recent only. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssetResourcesCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssetResourcesCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -67,23 +67,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetAssetResourcesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedAssetResource result = (PagedAssetResource)response;
+                    PagedAssetResource result = ((PagedAssetResource)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -96,7 +96,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssetResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetAssetResourcesRequest(_filter, _orderby, _skip, pageSize, _mark, _responseType, _responseIncludes, _recentOnly, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAssetResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetAssetResourcesRequest(_filter, _orderby, _skip, pageSize, _mark, _responseType, _responseIncludes, _recentOnly, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -137,7 +137,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="recentOnly"> If it's recent only. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssetResourcesAsyncCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssetResourcesAsyncCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -158,31 +158,31 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetAssetResourcesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedAssetResource result = (PagedAssetResource)response;
+                    PagedAssetResource result = ((PagedAssetResource)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -196,15 +196,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssetResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetAssetResourcesRequest(_filter, _orderby, _skip, pageSize, _mark, _responseType, _responseIncludes, _recentOnly, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAssetResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetAssetResourcesRequest(_filter, _orderby, _skip, pageSize, _mark, _responseType, _responseIncludes, _recentOnly, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -245,7 +245,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="recentOnly"> If it's recent only. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssetResourcesCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssetResourcesCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -266,18 +266,18 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetAssetResourcesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<AssetResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedAssetResource result = (PagedAssetResource)response;
+                    PagedAssetResource result = ((PagedAssetResource)response);
                     nextPage = result.NextLink;
-                    yield return Page<AssetResource>.FromValues((IReadOnlyList<AssetResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<AssetResource>.FromValues(((IReadOnlyList<AssetResource>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -290,7 +290,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssetResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetAssetResourcesRequest(_filter, _orderby, _skip, pageSize, _mark, _responseType, _responseIncludes, _recentOnly, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAssetResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetAssetResourcesRequest(_filter, _orderby, _skip, pageSize, _mark, _responseType, _responseIncludes, _recentOnly, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -331,7 +331,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="recentOnly"> If it's recent only. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssetResourcesAsyncCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAssetResourcesAsyncCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, string mark, string responseType, IEnumerable<string> responseIncludes, bool? recentOnly, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -352,26 +352,26 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetAssetResourcesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<AssetResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AssetResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<AssetResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedAssetResource result = (PagedAssetResource)response;
+                    PagedAssetResource result = ((PagedAssetResource)response);
                     nextPage = result.NextLink;
-                    yield return Page<AssetResource>.FromValues((IReadOnlyList<AssetResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<AssetResource>.FromValues(((IReadOnlyList<AssetResource>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -385,15 +385,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssetResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetAssetResourcesRequest(_filter, _orderby, _skip, pageSize, _mark, _responseType, _responseIncludes, _recentOnly, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetAssetResourcesRequest(nextLink, pageSize, _context) : _client.CreateGetAssetResourcesRequest(_filter, _orderby, _skip, pageSize, _mark, _responseType, _responseIncludes, _recentOnly, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -424,7 +424,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeltaDetailsCollectionResult(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeltaDetailsCollectionResult(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _content = content;
@@ -440,15 +440,15 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDeltaDetailsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeltaPageResult result = (DeltaPageResult)response;
+                    DeltaPageResult result = ((DeltaPageResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -456,8 +456,8 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -469,7 +469,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeltaDetailsRequest(nextLink, _content, _skip, _maxpagesize, _context) : _client.CreateGetDeltaDetailsRequest(_content, _skip, _maxpagesize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeltaDetailsRequest(nextLink, _content, _skip, _maxpagesize, _context) : _client.CreateGetDeltaDetailsRequest(_content, _skip, _maxpagesize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -500,7 +500,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeltaDetailsAsyncCollectionResult(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeltaDetailsAsyncCollectionResult(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _content = content;
@@ -516,23 +516,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDeltaDetailsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeltaPageResult result = (DeltaPageResult)response;
+                    DeltaPageResult result = ((DeltaPageResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -540,8 +540,8 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -554,15 +554,15 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeltaDetailsRequest(nextLink, _content, _skip, _maxpagesize, _context) : _client.CreateGetDeltaDetailsRequest(_content, _skip, _maxpagesize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeltaDetailsRequest(nextLink, _content, _skip, _maxpagesize, _context) : _client.CreateGetDeltaDetailsRequest(_content, _skip, _maxpagesize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -593,7 +593,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeltaDetailsCollectionResultOfT(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeltaDetailsCollectionResultOfT(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _content = content;
@@ -609,19 +609,19 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDeltaDetailsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DeltaResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeltaPageResult result = (DeltaPageResult)response;
+                    DeltaPageResult result = ((DeltaPageResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DeltaResult>.FromValues((IReadOnlyList<DeltaResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DeltaResult>.FromValues(((IReadOnlyList<DeltaResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -633,7 +633,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeltaDetailsRequest(nextLink, _content, _skip, _maxpagesize, _context) : _client.CreateGetDeltaDetailsRequest(_content, _skip, _maxpagesize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeltaDetailsRequest(nextLink, _content, _skip, _maxpagesize, _context) : _client.CreateGetDeltaDetailsRequest(_content, _skip, _maxpagesize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -664,7 +664,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxpagesize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDeltaDetailsAsyncCollectionResultOfT(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDeltaDetailsAsyncCollectionResultOfT(EasmClient client, RequestContent content, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _content = content;
@@ -680,27 +680,27 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDeltaDetailsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DeltaResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DeltaResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DeltaResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DeltaPageResult result = (DeltaPageResult)response;
+                    DeltaPageResult result = ((DeltaPageResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DeltaResult>.FromValues((IReadOnlyList<DeltaResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DeltaResult>.FromValues(((IReadOnlyList<DeltaResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -713,15 +713,15 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDeltaDetailsRequest(nextLink, _content, _skip, _maxpagesize, _context) : _client.CreateGetDeltaDetailsRequest(_content, _skip, _maxpagesize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDeltaDetailsRequest(nextLink, _content, _skip, _maxpagesize, _context) : _client.CreateGetDeltaDetailsRequest(_content, _skip, _maxpagesize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -750,7 +750,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataConnectionsCollectionResult(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataConnectionsCollectionResult(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _skip = skip;
@@ -765,23 +765,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDataConnectionsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDataConnection result = (PagedDataConnection)response;
+                    PagedDataConnection result = ((PagedDataConnection)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -794,7 +794,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDataConnectionsRequest(nextLink, pageSize, _context) : _client.CreateGetDataConnectionsRequest(_skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDataConnectionsRequest(nextLink, pageSize, _context) : _client.CreateGetDataConnectionsRequest(_skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -823,7 +823,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataConnectionsAsyncCollectionResult(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataConnectionsAsyncCollectionResult(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _skip = skip;
@@ -838,31 +838,31 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDataConnectionsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDataConnection result = (PagedDataConnection)response;
+                    PagedDataConnection result = ((PagedDataConnection)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -876,15 +876,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDataConnectionsRequest(nextLink, pageSize, _context) : _client.CreateGetDataConnectionsRequest(_skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDataConnectionsRequest(nextLink, pageSize, _context) : _client.CreateGetDataConnectionsRequest(_skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -913,7 +913,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataConnectionsCollectionResultOfT(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataConnectionsCollectionResultOfT(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _skip = skip;
@@ -928,18 +928,18 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDataConnectionsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DataConnection>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDataConnection result = (PagedDataConnection)response;
+                    PagedDataConnection result = ((PagedDataConnection)response);
                     nextPage = result.NextLink;
-                    yield return Page<DataConnection>.FromValues((IReadOnlyList<DataConnection>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DataConnection>.FromValues(((IReadOnlyList<DataConnection>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -952,7 +952,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDataConnectionsRequest(nextLink, pageSize, _context) : _client.CreateGetDataConnectionsRequest(_skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDataConnectionsRequest(nextLink, pageSize, _context) : _client.CreateGetDataConnectionsRequest(_skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -981,7 +981,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataConnectionsAsyncCollectionResultOfT(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataConnectionsAsyncCollectionResultOfT(EasmClient client, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _skip = skip;
@@ -996,26 +996,26 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDataConnectionsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DataConnection>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DataConnection>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DataConnection>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDataConnection result = (PagedDataConnection)response;
+                    PagedDataConnection result = ((PagedDataConnection)response);
                     nextPage = result.NextLink;
-                    yield return Page<DataConnection>.FromValues((IReadOnlyList<DataConnection>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DataConnection>.FromValues(((IReadOnlyList<DataConnection>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1029,15 +1029,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDataConnectionsRequest(nextLink, pageSize, _context) : _client.CreateGetDataConnectionsRequest(_skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDataConnectionsRequest(nextLink, pageSize, _context) : _client.CreateGetDataConnectionsRequest(_skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1068,7 +1068,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupsCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupsCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1084,23 +1084,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryGroupsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDiscoGroup result = (PagedDiscoGroup)response;
+                    PagedDiscoGroup result = ((PagedDiscoGroup)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1113,7 +1113,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryGroupsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupsRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryGroupsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupsRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1144,7 +1144,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupsAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupsAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1160,31 +1160,31 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryGroupsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDiscoGroup result = (PagedDiscoGroup)response;
+                    PagedDiscoGroup result = ((PagedDiscoGroup)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1198,15 +1198,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryGroupsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupsRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryGroupsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupsRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1237,7 +1237,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupsCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupsCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1253,18 +1253,18 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryGroupsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DiscoveryGroup>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDiscoGroup result = (PagedDiscoGroup)response;
+                    PagedDiscoGroup result = ((PagedDiscoGroup)response);
                     nextPage = result.NextLink;
-                    yield return Page<DiscoveryGroup>.FromValues((IReadOnlyList<DiscoveryGroup>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DiscoveryGroup>.FromValues(((IReadOnlyList<DiscoveryGroup>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1277,7 +1277,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryGroupsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupsRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryGroupsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupsRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1308,7 +1308,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupsAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupsAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1324,26 +1324,26 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryGroupsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DiscoveryGroup>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DiscoveryGroup>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DiscoveryGroup>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDiscoGroup result = (PagedDiscoGroup)response;
+                    PagedDiscoGroup result = ((PagedDiscoGroup)response);
                     nextPage = result.NextLink;
-                    yield return Page<DiscoveryGroup>.FromValues((IReadOnlyList<DiscoveryGroup>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DiscoveryGroup>.FromValues(((IReadOnlyList<DiscoveryGroup>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1357,15 +1357,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryGroupsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupsRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryGroupsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupsRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1398,7 +1398,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupRunsCollectionResult(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupRunsCollectionResult(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _groupName = groupName;
@@ -1415,15 +1415,15 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryGroupRunsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DiscoveryRunPageResult result = (DiscoveryRunPageResult)response;
+                    DiscoveryRunPageResult result = ((DiscoveryRunPageResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1431,8 +1431,8 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1445,7 +1445,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryGroupRunsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupRunsRequest(_groupName, _filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryGroupRunsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupRunsRequest(_groupName, _filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1478,7 +1478,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupRunsAsyncCollectionResult(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupRunsAsyncCollectionResult(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _groupName = groupName;
@@ -1495,23 +1495,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryGroupRunsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DiscoveryRunPageResult result = (DiscoveryRunPageResult)response;
+                    DiscoveryRunPageResult result = ((DiscoveryRunPageResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -1519,8 +1519,8 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1534,15 +1534,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryGroupRunsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupRunsRequest(_groupName, _filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryGroupRunsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupRunsRequest(_groupName, _filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1575,7 +1575,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupRunsCollectionResultOfT(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupRunsCollectionResultOfT(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _groupName = groupName;
@@ -1592,19 +1592,19 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryGroupRunsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DiscoveryRunResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DiscoveryRunPageResult result = (DiscoveryRunPageResult)response;
+                    DiscoveryRunPageResult result = ((DiscoveryRunPageResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DiscoveryRunResult>.FromValues((IReadOnlyList<DiscoveryRunResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DiscoveryRunResult>.FromValues(((IReadOnlyList<DiscoveryRunResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1617,7 +1617,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryGroupRunsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupRunsRequest(_groupName, _filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryGroupRunsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupRunsRequest(_groupName, _filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1650,7 +1650,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryGroupRunsAsyncCollectionResultOfT(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryGroupRunsAsyncCollectionResultOfT(EasmClient client, string groupName, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _groupName = groupName;
@@ -1667,27 +1667,27 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryGroupRunsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DiscoveryRunResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DiscoveryRunResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DiscoveryRunResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DiscoveryRunPageResult result = (DiscoveryRunPageResult)response;
+                    DiscoveryRunPageResult result = ((DiscoveryRunPageResult)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<DiscoveryRunResult>.FromValues((IReadOnlyList<DiscoveryRunResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DiscoveryRunResult>.FromValues(((IReadOnlyList<DiscoveryRunResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1701,15 +1701,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryGroupRunsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupRunsRequest(_groupName, _filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryGroupRunsRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryGroupRunsRequest(_groupName, _filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1740,7 +1740,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryTemplatesCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryTemplatesCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1756,23 +1756,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryTemplatesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDiscoTemplate result = (PagedDiscoTemplate)response;
+                    PagedDiscoTemplate result = ((PagedDiscoTemplate)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1785,7 +1785,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryTemplatesRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryTemplatesRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryTemplatesRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryTemplatesRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1816,7 +1816,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryTemplatesAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryTemplatesAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1832,31 +1832,31 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryTemplatesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDiscoTemplate result = (PagedDiscoTemplate)response;
+                    PagedDiscoTemplate result = ((PagedDiscoTemplate)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1870,15 +1870,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryTemplatesRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryTemplatesRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryTemplatesRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryTemplatesRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1909,7 +1909,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryTemplatesCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryTemplatesCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1925,18 +1925,18 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryTemplatesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DiscoveryTemplate>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDiscoTemplate result = (PagedDiscoTemplate)response;
+                    PagedDiscoTemplate result = ((PagedDiscoTemplate)response);
                     nextPage = result.NextLink;
-                    yield return Page<DiscoveryTemplate>.FromValues((IReadOnlyList<DiscoveryTemplate>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DiscoveryTemplate>.FromValues(((IReadOnlyList<DiscoveryTemplate>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1949,7 +1949,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryTemplatesRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryTemplatesRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryTemplatesRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryTemplatesRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1980,7 +1980,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscoveryTemplatesAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDiscoveryTemplatesAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -1996,26 +1996,26 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetDiscoveryTemplatesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DiscoveryTemplate>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DiscoveryTemplate>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DiscoveryTemplate>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedDiscoTemplate result = (PagedDiscoTemplate)response;
+                    PagedDiscoTemplate result = ((PagedDiscoTemplate)response);
                     nextPage = result.NextLink;
-                    yield return Page<DiscoveryTemplate>.FromValues((IReadOnlyList<DiscoveryTemplate>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<DiscoveryTemplate>.FromValues(((IReadOnlyList<DiscoveryTemplate>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2029,15 +2029,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscoveryTemplatesRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryTemplatesRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetDiscoveryTemplatesRequest(nextLink, pageSize, _context) : _client.CreateGetDiscoveryTemplatesRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2068,7 +2068,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSavedFiltersCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSavedFiltersCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -2084,23 +2084,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetSavedFiltersCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedSavedFilter result = (PagedSavedFilter)response;
+                    PagedSavedFilter result = ((PagedSavedFilter)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2113,7 +2113,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSavedFiltersRequest(nextLink, pageSize, _context) : _client.CreateGetSavedFiltersRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSavedFiltersRequest(nextLink, pageSize, _context) : _client.CreateGetSavedFiltersRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2144,7 +2144,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSavedFiltersAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSavedFiltersAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -2160,31 +2160,31 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetSavedFiltersAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedSavedFilter result = (PagedSavedFilter)response;
+                    PagedSavedFilter result = ((PagedSavedFilter)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2198,15 +2198,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSavedFiltersRequest(nextLink, pageSize, _context) : _client.CreateGetSavedFiltersRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSavedFiltersRequest(nextLink, pageSize, _context) : _client.CreateGetSavedFiltersRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2237,7 +2237,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSavedFiltersCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSavedFiltersCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -2253,18 +2253,18 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetSavedFiltersCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<SavedFilter>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedSavedFilter result = (PagedSavedFilter)response;
+                    PagedSavedFilter result = ((PagedSavedFilter)response);
                     nextPage = result.NextLink;
-                    yield return Page<SavedFilter>.FromValues((IReadOnlyList<SavedFilter>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SavedFilter>.FromValues(((IReadOnlyList<SavedFilter>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2277,7 +2277,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSavedFiltersRequest(nextLink, pageSize, _context) : _client.CreateGetSavedFiltersRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSavedFiltersRequest(nextLink, pageSize, _context) : _client.CreateGetSavedFiltersRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2308,7 +2308,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSavedFiltersAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSavedFiltersAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -2324,26 +2324,26 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetSavedFiltersAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<SavedFilter>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SavedFilter>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SavedFilter>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedSavedFilter result = (PagedSavedFilter)response;
+                    PagedSavedFilter result = ((PagedSavedFilter)response);
                     nextPage = result.NextLink;
-                    yield return Page<SavedFilter>.FromValues((IReadOnlyList<SavedFilter>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<SavedFilter>.FromValues(((IReadOnlyList<SavedFilter>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2357,15 +2357,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSavedFiltersRequest(nextLink, pageSize, _context) : _client.CreateGetSavedFiltersRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetSavedFiltersRequest(nextLink, pageSize, _context) : _client.CreateGetSavedFiltersRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2398,7 +2398,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -2415,23 +2415,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetTasksCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedTask result = ((PagedTask)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2444,7 +2444,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTasksRequest(nextLink, pageSize, _context) : _client.CreateGetTasksRequest(_filter, _orderby, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTasksRequest(nextLink, pageSize, _context) : _client.CreateGetTasksRequest(_filter, _orderby, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2477,7 +2477,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksAsyncCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksAsyncCollectionResult(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -2494,31 +2494,31 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetTasksAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedTask result = ((PagedTask)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2532,15 +2532,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTasksRequest(nextLink, pageSize, _context) : _client.CreateGetTasksRequest(_filter, _orderby, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTasksRequest(nextLink, pageSize, _context) : _client.CreateGetTasksRequest(_filter, _orderby, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2573,7 +2573,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -2590,18 +2590,18 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetTasksCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TaskResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedTask result = ((PagedTask)response);
                     nextPage = result.NextLink;
-                    yield return Page<TaskResource>.FromValues((IReadOnlyList<TaskResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TaskResource>.FromValues(((IReadOnlyList<TaskResource>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2614,7 +2614,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTasksRequest(nextLink, pageSize, _context) : _client.CreateGetTasksRequest(_filter, _orderby, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTasksRequest(nextLink, pageSize, _context) : _client.CreateGetTasksRequest(_filter, _orderby, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2647,7 +2647,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTasksAsyncCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTasksAsyncCollectionResultOfT(EasmClient client, string filter, string @orderby, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -2664,26 +2664,26 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetTasksAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TaskResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TaskResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TaskResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTask result = (PagedTask)response;
+                    PagedTask result = ((PagedTask)response);
                     nextPage = result.NextLink;
-                    yield return Page<TaskResource>.FromValues((IReadOnlyList<TaskResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TaskResource>.FromValues(((IReadOnlyList<TaskResource>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2697,15 +2697,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTasksRequest(nextLink, pageSize, _context) : _client.CreateGetTasksRequest(_filter, _orderby, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTasksRequest(nextLink, pageSize, _context) : _client.CreateGetTasksRequest(_filter, _orderby, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2730,7 +2730,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="client"> The EasmClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCisaCvesCollectionResult(EasmClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCisaCvesCollectionResult(EasmClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2743,23 +2743,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetCisaCvesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedCisaCveResult result = (PagedCisaCveResult)response;
+                    PagedCisaCveResult result = ((PagedCisaCveResult)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2771,7 +2771,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCisaCvesRequest(nextLink, _context) : _client.CreateGetCisaCvesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCisaCvesRequest(nextLink, _context) : _client.CreateGetCisaCvesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2796,7 +2796,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="client"> The EasmClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCisaCvesAsyncCollectionResult(EasmClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCisaCvesAsyncCollectionResult(EasmClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2809,31 +2809,31 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetCisaCvesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedCisaCveResult result = (PagedCisaCveResult)response;
+                    PagedCisaCveResult result = ((PagedCisaCveResult)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2846,15 +2846,15 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCisaCvesRequest(nextLink, _context) : _client.CreateGetCisaCvesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCisaCvesRequest(nextLink, _context) : _client.CreateGetCisaCvesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -2879,7 +2879,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="client"> The EasmClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCisaCvesCollectionResultOfT(EasmClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCisaCvesCollectionResultOfT(EasmClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2892,18 +2892,18 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetCisaCvesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<CisaCveResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedCisaCveResult result = (PagedCisaCveResult)response;
+                    PagedCisaCveResult result = ((PagedCisaCveResult)response);
                     nextPage = result.NextLink;
-                    yield return Page<CisaCveResult>.FromValues((IReadOnlyList<CisaCveResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CisaCveResult>.FromValues(((IReadOnlyList<CisaCveResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2915,7 +2915,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCisaCvesRequest(nextLink, _context) : _client.CreateGetCisaCvesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCisaCvesRequest(nextLink, _context) : _client.CreateGetCisaCvesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -2940,7 +2940,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="client"> The EasmClient client used to send requests. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetCisaCvesAsyncCollectionResultOfT(EasmClient client, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetCisaCvesAsyncCollectionResultOfT(EasmClient client, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _context = context;
@@ -2953,26 +2953,26 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetCisaCvesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<CisaCveResult>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CisaCveResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CisaCveResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedCisaCveResult result = (PagedCisaCveResult)response;
+                    PagedCisaCveResult result = ((PagedCisaCveResult)response);
                     nextPage = result.NextLink;
-                    yield return Page<CisaCveResult>.FromValues((IReadOnlyList<CisaCveResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<CisaCveResult>.FromValues(((IReadOnlyList<CisaCveResult>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -2985,15 +2985,15 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetCisaCvesRequest(nextLink, _context) : _client.CreateGetCisaCvesRequest(_context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetCisaCvesRequest(nextLink, _context) : _client.CreateGetCisaCvesRequest(_context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3024,7 +3024,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoliciesCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoliciesCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -3040,23 +3040,23 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetPoliciesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedPolicy result = (PagedPolicy)response;
+                    PagedPolicy result = ((PagedPolicy)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3069,7 +3069,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetPoliciesRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetPoliciesRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3100,7 +3100,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoliciesAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoliciesAsyncCollectionResult(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -3116,31 +3116,31 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetPoliciesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedPolicy result = (PagedPolicy)response;
+                    PagedPolicy result = ((PagedPolicy)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAnalyticsDefenderEasmContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3154,15 +3154,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetPoliciesRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetPoliciesRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -3193,7 +3193,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoliciesCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoliciesCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -3209,18 +3209,18 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetPoliciesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<EasmPolicy>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedPolicy result = (PagedPolicy)response;
+                    PagedPolicy result = ((PagedPolicy)response);
                     nextPage = result.NextLink;
-                    yield return Page<EasmPolicy>.FromValues((IReadOnlyList<EasmPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<EasmPolicy>.FromValues(((IReadOnlyList<EasmPolicy>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3233,7 +3233,7 @@ namespace Azure.Analytics.Defender.Easm
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetPoliciesRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetPoliciesRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -3264,7 +3264,7 @@ namespace Azure.Analytics.Defender.Easm
             /// <param name="maxPageSize"> The maximum number of result items per page. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPoliciesAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetPoliciesAsyncCollectionResultOfT(EasmClient client, string filter, int? skip, int? maxPageSize, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _filter = filter;
@@ -3280,26 +3280,26 @@ namespace Azure.Analytics.Defender.Easm
             /// <returns> The pages of GetPoliciesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<EasmPolicy>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<EasmPolicy>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<EasmPolicy>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedPolicy result = (PagedPolicy)response;
+                    PagedPolicy result = ((PagedPolicy)response);
                     nextPage = result.NextLink;
-                    yield return Page<EasmPolicy>.FromValues((IReadOnlyList<EasmPolicy>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<EasmPolicy>.FromValues(((IReadOnlyList<EasmPolicy>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -3313,15 +3313,15 @@ namespace Azure.Analytics.Defender.Easm
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetPoliciesRequest(_filter, _skip, pageSize, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetPoliciesRequest(nextLink, pageSize, _context) : _client.CreateGetPoliciesRequest(_filter, _skip, pageSize, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

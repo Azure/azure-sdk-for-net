@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Evaluation
 {
     /// <summary>
     /// Base class for targets with discriminator support.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureAIAgentTarget"/> and <see cref="AzureAIModelTarget"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Evaluation.AzureAIAgentTarget"/> and <see cref="Azure.AI.Projects.Evaluation.AzureAIModelTarget"/>.
     /// </summary>
     public abstract partial class EvaluationTarget
     {

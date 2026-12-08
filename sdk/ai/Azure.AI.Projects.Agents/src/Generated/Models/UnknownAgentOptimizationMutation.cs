@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="UnknownAgentOptimizationMutation"/>. </summary>
         /// <param name="type"> Attribute changed by this mutation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAgentOptimizationMutation(TargetAttribute @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(@type != default ? @type : "unknown", additionalBinaryDataProperties)
+        internal UnknownAgentOptimizationMutation(TargetAttribute @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((@type != default) ? @type : "unknown", additionalBinaryDataProperties)
         {
         }
     }

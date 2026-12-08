@@ -22,7 +22,7 @@ namespace Azure.Security.Attestation
             uri.Reset(_endpoint);
             uri.AppendPath("/policies/", false);
             uri.AppendPath(attestationType, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -40,7 +40,7 @@ namespace Azure.Security.Attestation
             uri.Reset(_endpoint);
             uri.AppendPath("/policies/", false);
             uri.AppendPath(attestationType, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -61,7 +61,7 @@ namespace Azure.Security.Attestation
             uri.AppendPath("/policies/", false);
             uri.AppendPath(attestationType, true);
             uri.AppendPath(":reset", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

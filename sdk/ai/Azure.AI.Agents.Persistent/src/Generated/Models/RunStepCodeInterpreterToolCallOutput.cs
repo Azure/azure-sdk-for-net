@@ -12,7 +12,7 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// An abstract representation of an emitted output from a code interpreter tool.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="RunStepCodeInterpreterImageOutput"/> and <see cref="RunStepCodeInterpreterLogOutput"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Agents.Persistent.RunStepCodeInterpreterImageOutput"/> and <see cref="Azure.AI.Agents.Persistent.RunStepCodeInterpreterLogOutput"/>.
     /// </summary>
     public abstract partial class RunStepCodeInterpreterToolCallOutput
     {

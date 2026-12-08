@@ -14,9 +14,9 @@ namespace Azure.AI.Language.Text
 {
     /// <summary>
     /// Collection of documents to analyze and a single task to execute.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="TextEntityLinkingInput"/>, <see cref="TextEntityRecognitionInput"/>, <see cref="TextKeyPhraseExtractionInput"/>, <see cref="TextLanguageDetectionInput"/>, <see cref="TextPiiEntitiesRecognitionInput"/>, and <see cref="TextSentimentAnalysisInput"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.TextEntityLinkingInput"/>, <see cref="Azure.AI.Language.Text.TextEntityRecognitionInput"/>, <see cref="Azure.AI.Language.Text.TextKeyPhraseExtractionInput"/>, <see cref="Azure.AI.Language.Text.TextLanguageDetectionInput"/>, <see cref="Azure.AI.Language.Text.TextPiiEntitiesRecognitionInput"/>, and <see cref="Azure.AI.Language.Text.TextSentimentAnalysisInput"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownAnalyzeTextInput))]
+    [PersistableModelProxyAttribute(typeof(UnknownAnalyzeTextInput))]
     public abstract partial class AnalyzeTextInput : IJsonModel<AnalyzeTextInput>
     {
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextInput"/> for deserialization. </summary>
@@ -28,13 +28,13 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnalyzeTextInput PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeTextInput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeTextInput>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAnalyzeTextInput(document.RootElement, options);
+                        return AnalyzeTextInput.DeserializeAnalyzeTextInput(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AnalyzeTextInput)} does not support reading '{options.Format}' format.");
@@ -44,7 +44,7 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeTextInput>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeTextInput>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -55,11 +55,11 @@ namespace Azure.AI.Language.Text
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AnalyzeTextInput>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AnalyzeTextInput>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnalyzeTextInput IPersistableModel<AnalyzeTextInput>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AnalyzeTextInput IPersistableModel<AnalyzeTextInput>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AnalyzeTextInput>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.AI.Language.Text
         /// <param name="analyzeTextInput"> The <see cref="AnalyzeTextInput"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(AnalyzeTextInput analyzeTextInput)
         {
-            if (analyzeTextInput == null)
+            if ((analyzeTextInput == null))
             {
                 return null;
             }
@@ -79,7 +79,7 @@ namespace Azure.AI.Language.Text
         void IJsonModel<AnalyzeTextInput>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -87,14 +87,14 @@ namespace Azure.AI.Language.Text
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeTextInput>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeTextInput>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnalyzeTextInput)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("kind"u8);
             writer.WriteStringValue(Kind.ToString());
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -113,26 +113,26 @@ namespace Azure.AI.Language.Text
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AnalyzeTextInput IJsonModel<AnalyzeTextInput>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AnalyzeTextInput IJsonModel<AnalyzeTextInput>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual AnalyzeTextInput JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AnalyzeTextInput>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AnalyzeTextInput>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AnalyzeTextInput)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAnalyzeTextInput(document.RootElement, options);
+            return AnalyzeTextInput.DeserializeAnalyzeTextInput(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AnalyzeTextInput DeserializeAnalyzeTextInput(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }

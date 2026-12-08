@@ -411,7 +411,7 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <summary>
         /// Represents the assets of an exported project.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.CustomTextSentimentProjectAssets"/>, <see cref="Authoring.ExportedCustomAbstractiveSummarizationProjectAsset"/>, <see cref="Authoring.ExportedCustomEntityRecognitionProjectAsset"/>, <see cref="Authoring.ExportedCustomHealthcareProjectAsset"/>, <see cref="Authoring.ExportedCustomMultiLabelClassificationProjectAsset"/>, and <see cref="Authoring.ExportedCustomSingleLabelClassificationProjectAsset"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.Authoring.CustomTextSentimentProjectAssets"/>, <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomAbstractiveSummarizationProjectAsset"/>, <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomEntityRecognitionProjectAsset"/>, <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomHealthcareProjectAsset"/>, <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomMultiLabelClassificationProjectAsset"/>, and <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomSingleLabelClassificationProjectAsset"/>.
         /// </summary>
         /// <param name="projectKind"></param>
         /// <returns> A new <see cref="Authoring.TextAuthoringExportedProjectAsset"/> instance for mocking. </returns>
@@ -988,7 +988,7 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <summary>
         /// Represents the evaluation result of a document.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.CustomEntityRecognitionDocumentEvalResult"/>, <see cref="Authoring.CustomHealthcareDocumentEvalResult"/>, <see cref="Authoring.CustomMultiLabelClassificationDocumentEvalResult"/>, <see cref="Authoring.CustomSingleLabelClassificationDocumentEvalResult"/>, and <see cref="Authoring.CustomTextSentimentDocumentEvalResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.Authoring.CustomEntityRecognitionDocumentEvalResult"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomHealthcareDocumentEvalResult"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomMultiLabelClassificationDocumentEvalResult"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomSingleLabelClassificationDocumentEvalResult"/>, and <see cref="Azure.AI.Language.Text.Authoring.CustomTextSentimentDocumentEvalResult"/>.
         /// </summary>
         /// <param name="projectKind"> Represents the project kind. </param>
         /// <param name="location"> Represents the document path. </param>
@@ -1138,7 +1138,7 @@ namespace Azure.AI.Language.Text.Authoring
 
         /// <summary>
         /// Represents the summary for an evaluation operation.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.CustomEntityRecognitionEvalSummary"/>, <see cref="Authoring.CustomHealthcareEvalSummary"/>, <see cref="Authoring.CustomMultiLabelClassificationEvalSummary"/>, <see cref="Authoring.CustomSingleLabelClassificationEvalSummary"/>, and <see cref="Authoring.CustomTextSentimentEvalSummary"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.Authoring.CustomEntityRecognitionEvalSummary"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomHealthcareEvalSummary"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomMultiLabelClassificationEvalSummary"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomSingleLabelClassificationEvalSummary"/>, and <see cref="Azure.AI.Language.Text.Authoring.CustomTextSentimentEvalSummary"/>.
         /// </summary>
         /// <param name="projectKind"> Represents the project type that the evaluation ran on. </param>
         /// <param name="evaluationOptions"> Represents the options used running the evaluation. </param>

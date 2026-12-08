@@ -81,18 +81,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="SelMethod"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SelMethod?(string value) => value == null ? (SelMethod?)null : new SelMethod(value);
+        public static implicit operator SelMethod?(string value) => (value == null) ? ((SelMethod?)null) : new SelMethod(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is SelMethod other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is SelMethod other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(SelMethod other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

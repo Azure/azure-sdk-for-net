@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Analytics.Defender.Easm
 {
     /// <summary> Represents the settings used to configure a <see cref="EasmClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class EasmClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -28,12 +28,12 @@ namespace Azure.Analytics.Defender.Easm
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new EasmClientOptions(optionsSection);
+                this.Options = new EasmClientOptions(optionsSection);
             }
         }
     }

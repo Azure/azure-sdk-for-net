@@ -30,8 +30,8 @@ namespace Azure.Search.Documents
 
         /// <summary> Initializes a new instance of SearchClient from a <see cref="SearchClientSettings"/>. </summary>
         /// <param name="settings"> The settings for SearchClient. </param>
-        [Experimental("SCME0002")]
-        public SearchClient(SearchClientSettings settings) : this(null, settings?.Endpoint, settings?.IndexName, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public SearchClient(SearchClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.IndexName, settings?.Options)
         {
         }
 
@@ -64,7 +64,7 @@ namespace Azure.Search.Documents
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGraphRequest(content, querySourceAuthorization, enableElevatedRead, context);
+                using HttpMessage message = this.CreateGraphRequest(content, querySourceAuthorization, enableElevatedRead, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -97,7 +97,7 @@ namespace Azure.Search.Documents
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateGraphRequest(content, querySourceAuthorization, enableElevatedRead, context);
+                using HttpMessage message = this.CreateGraphRequest(content, querySourceAuthorization, enableElevatedRead, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -131,15 +131,15 @@ namespace Azure.Search.Documents
                 gql,
                 search,
                 filter,
-                vectorQueries?.ToList() as IList<VectorQuery> ?? new ChangeTrackingList<VectorQuery>(),
+                (vectorQueries?.ToList() as IList<VectorQuery> ?? new ChangeTrackingList<VectorQuery>()),
                 executionMode,
-                explain?.ToList() as IList<GraphQueryExplainStage> ?? new ChangeTrackingList<GraphQueryExplainStage>(),
+                (explain?.ToList() as IList<GraphQueryExplainStage> ?? new ChangeTrackingList<GraphQueryExplainStage>()),
                 includeStatistics,
                 includeDiagnostics,
                 provenance,
                 default);
-            Response result = Graph(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext());
-            return Response.FromValue((GraphQueryResult)result, result);
+            Response result = this.Graph(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext());
+            return Response.FromValue(((GraphQueryResult)result), result);
         }
 
         /// <summary> Executes a graph query over an index with an edge-list graph profile. </summary>
@@ -166,15 +166,15 @@ namespace Azure.Search.Documents
                 gql,
                 search,
                 filter,
-                vectorQueries?.ToList() as IList<VectorQuery> ?? new ChangeTrackingList<VectorQuery>(),
+                (vectorQueries?.ToList() as IList<VectorQuery> ?? new ChangeTrackingList<VectorQuery>()),
                 executionMode,
-                explain?.ToList() as IList<GraphQueryExplainStage> ?? new ChangeTrackingList<GraphQueryExplainStage>(),
+                (explain?.ToList() as IList<GraphQueryExplainStage> ?? new ChangeTrackingList<GraphQueryExplainStage>()),
                 includeStatistics,
                 includeDiagnostics,
                 provenance,
                 default);
-            Response result = await GraphAsync(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((GraphQueryResult)result, result);
+            Response result = await this.GraphAsync(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((GraphQueryResult)result), result);
         }
 
         /// <summary> Queries the number of documents in the index. </summary>
@@ -182,7 +182,7 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<long> GetDocumentCount(CancellationToken cancellationToken = default)
         {
-            Response result = GetDocumentCount(cancellationToken.ToRequestContext());
+            Response result = this.GetDocumentCount(cancellationToken.ToRequestContext());
             long value = long.Parse(result.Content.ToString(), CultureInfo.InvariantCulture);
             return Response.FromValue(value, result);
         }
@@ -192,7 +192,7 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<long>> GetDocumentCountAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetDocumentCountAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetDocumentCountAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
             long value = long.Parse(result.Content.ToString(), CultureInfo.InvariantCulture);
             return Response.FromValue(value, result);
         }
@@ -248,7 +248,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSearchGetRequest(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType, scoringParameters, scoringProfile, searchFields, searchMode, scoringStatistics, sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling, semanticMaxWaitInMilliseconds, answers, captions, semanticQuery, queryRewrites, debug, queryLanguage, speller, semanticFields, agenticMaxRuntimeInSeconds, context);
+                using HttpMessage message = this.CreateSearchGetRequest(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType, scoringParameters, scoringProfile, searchFields, searchMode, scoringStatistics, sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling, semanticMaxWaitInMilliseconds, answers, captions, semanticQuery, queryRewrites, debug, queryLanguage, speller, semanticFields, agenticMaxRuntimeInSeconds, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -309,7 +309,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSearchGetRequest(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType, scoringParameters, scoringProfile, searchFields, searchMode, scoringStatistics, sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling, semanticMaxWaitInMilliseconds, answers, captions, semanticQuery, queryRewrites, debug, queryLanguage, speller, semanticFields, agenticMaxRuntimeInSeconds, context);
+                using HttpMessage message = this.CreateSearchGetRequest(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType, scoringParameters, scoringProfile, searchFields, searchMode, scoringStatistics, sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling, semanticMaxWaitInMilliseconds, answers, captions, semanticQuery, queryRewrites, debug, queryLanguage, speller, semanticFields, agenticMaxRuntimeInSeconds, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -358,8 +358,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SearchDocumentsResult> SearchGet(string querySourceAuthorization = default, bool? enableElevatedRead = default, string searchText = default, bool? includeTotalResultCount = default, IEnumerable<string> facets = default, string filter = default, IEnumerable<string> highlightFields = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, string moreLikeThis = default, IEnumerable<string> orderBy = default, SearchQueryType? queryType = default, IEnumerable<string> scoringParameters = default, string scoringProfile = default, IEnumerable<string> searchFields = default, SearchMode? searchMode = default, ScoringStatistics? scoringStatistics = default, string sessionId = default, IEnumerable<string> @select = default, int? skip = default, int? top = default, string semanticConfiguration = default, SemanticErrorMode? semanticErrorHandling = default, int? semanticMaxWaitInMilliseconds = default, QueryAnswerType? answers = default, QueryCaptionType? captions = default, string semanticQuery = default, QueryRewritesType? queryRewrites = default, QueryDebugMode? debug = default, QueryLanguage? queryLanguage = default, QuerySpellerType? speller = default, IEnumerable<string> semanticFields = default, int? agenticMaxRuntimeInSeconds = default, CancellationToken cancellationToken = default)
         {
-            Response result = SearchGet(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType?.ToSerialString(), scoringParameters, scoringProfile, searchFields, searchMode?.ToSerialString(), scoringStatistics?.ToSerialString(), sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling?.ToString(), semanticMaxWaitInMilliseconds, answers?.ToString(), captions?.ToString(), semanticQuery, queryRewrites?.ToString(), debug?.ToString(), queryLanguage?.ToString(), speller?.ToString(), semanticFields, agenticMaxRuntimeInSeconds, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchDocumentsResult)result, result);
+            Response result = this.SearchGet(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType?.ToSerialString(), scoringParameters, scoringProfile, searchFields, searchMode?.ToSerialString(), scoringStatistics?.ToSerialString(), sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling?.ToString(), semanticMaxWaitInMilliseconds, answers?.ToString(), captions?.ToString(), semanticQuery, queryRewrites?.ToString(), debug?.ToString(), queryLanguage?.ToString(), speller?.ToString(), semanticFields, agenticMaxRuntimeInSeconds, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchDocumentsResult)result), result);
         }
 
         /// <summary> Searches for documents in the index. </summary>
@@ -401,8 +401,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SearchDocumentsResult>> SearchGetAsync(string querySourceAuthorization = default, bool? enableElevatedRead = default, string searchText = default, bool? includeTotalResultCount = default, IEnumerable<string> facets = default, string filter = default, IEnumerable<string> highlightFields = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, string moreLikeThis = default, IEnumerable<string> orderBy = default, SearchQueryType? queryType = default, IEnumerable<string> scoringParameters = default, string scoringProfile = default, IEnumerable<string> searchFields = default, SearchMode? searchMode = default, ScoringStatistics? scoringStatistics = default, string sessionId = default, IEnumerable<string> @select = default, int? skip = default, int? top = default, string semanticConfiguration = default, SemanticErrorMode? semanticErrorHandling = default, int? semanticMaxWaitInMilliseconds = default, QueryAnswerType? answers = default, QueryCaptionType? captions = default, string semanticQuery = default, QueryRewritesType? queryRewrites = default, QueryDebugMode? debug = default, QueryLanguage? queryLanguage = default, QuerySpellerType? speller = default, IEnumerable<string> semanticFields = default, int? agenticMaxRuntimeInSeconds = default, CancellationToken cancellationToken = default)
         {
-            Response result = await SearchGetAsync(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType?.ToSerialString(), scoringParameters, scoringProfile, searchFields, searchMode?.ToSerialString(), scoringStatistics?.ToSerialString(), sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling?.ToString(), semanticMaxWaitInMilliseconds, answers?.ToString(), captions?.ToString(), semanticQuery, queryRewrites?.ToString(), debug?.ToString(), queryLanguage?.ToString(), speller?.ToString(), semanticFields, agenticMaxRuntimeInSeconds, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchDocumentsResult)result, result);
+            Response result = await this.SearchGetAsync(querySourceAuthorization, enableElevatedRead, searchText, includeTotalResultCount, facets, filter, highlightFields, highlightPostTag, highlightPreTag, minimumCoverage, moreLikeThis, orderBy, queryType?.ToSerialString(), scoringParameters, scoringProfile, searchFields, searchMode?.ToSerialString(), scoringStatistics?.ToSerialString(), sessionId, @select, skip, top, semanticConfiguration, semanticErrorHandling?.ToString(), semanticMaxWaitInMilliseconds, answers?.ToString(), captions?.ToString(), semanticQuery, queryRewrites?.ToString(), debug?.ToString(), queryLanguage?.ToString(), speller?.ToString(), semanticFields, agenticMaxRuntimeInSeconds, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchDocumentsResult)result), result);
         }
 
         /// <summary>
@@ -425,7 +425,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSearchPostRequest(content, querySourceAuthorization, enableElevatedRead, context);
+                using HttpMessage message = this.CreateSearchPostRequest(content, querySourceAuthorization, enableElevatedRead, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -455,7 +455,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSearchPostRequest(content, querySourceAuthorization, enableElevatedRead, context);
+                using HttpMessage message = this.CreateSearchPostRequest(content, querySourceAuthorization, enableElevatedRead, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -509,27 +509,27 @@ namespace Azure.Search.Documents
         {
             SearchPostContent spreadModel = new SearchPostContent(
                 includeTotalCount,
-                facets?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (facets?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 filter,
-                highlightFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (highlightFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 highlightPostTag,
                 highlightPreTag,
                 minimumCoverage,
                 moreLikeThis,
-                orderBy?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (orderBy?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 queryType,
                 agenticOptions,
                 scoringStatistics,
                 sessionId,
-                scoringParameters?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (scoringParameters?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 scoringProfile,
                 debug,
                 searchText,
-                searchFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (searchFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 searchMode,
                 queryLanguage,
                 querySpeller,
-                @select?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (@select?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 skip,
                 top,
                 semanticConfigurationName,
@@ -539,13 +539,13 @@ namespace Azure.Search.Documents
                 answers,
                 captions,
                 queryRewrites,
-                semanticFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
-                vectorQueries?.ToList() as IList<VectorQuery> ?? new ChangeTrackingList<VectorQuery>(),
+                (semanticFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
+                (vectorQueries?.ToList() as IList<VectorQuery> ?? new ChangeTrackingList<VectorQuery>()),
                 vectorFilterMode,
                 hybridSearch,
                 default);
-            Response result = SearchPost(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchDocumentsResult)result, result);
+            Response result = this.SearchPost(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchDocumentsResult)result), result);
         }
 
         /// <summary> Searches for documents in the index. </summary>
@@ -592,27 +592,27 @@ namespace Azure.Search.Documents
         {
             SearchPostContent spreadModel = new SearchPostContent(
                 includeTotalCount,
-                facets?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (facets?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 filter,
-                highlightFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (highlightFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 highlightPostTag,
                 highlightPreTag,
                 minimumCoverage,
                 moreLikeThis,
-                orderBy?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (orderBy?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 queryType,
                 agenticOptions,
                 scoringStatistics,
                 sessionId,
-                scoringParameters?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (scoringParameters?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 scoringProfile,
                 debug,
                 searchText,
-                searchFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (searchFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 searchMode,
                 queryLanguage,
                 querySpeller,
-                @select?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
+                (@select?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
                 skip,
                 top,
                 semanticConfigurationName,
@@ -622,13 +622,13 @@ namespace Azure.Search.Documents
                 answers,
                 captions,
                 queryRewrites,
-                semanticFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>(),
-                vectorQueries?.ToList() as IList<VectorQuery> ?? new ChangeTrackingList<VectorQuery>(),
+                (semanticFields?.ToList() as IList<string> ?? new ChangeTrackingList<string>()),
+                (vectorQueries?.ToList() as IList<VectorQuery> ?? new ChangeTrackingList<VectorQuery>()),
                 vectorFilterMode,
                 hybridSearch,
                 default);
-            Response result = await SearchPostAsync(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchDocumentsResult)result, result);
+            Response result = await this.SearchPostAsync(spreadModel, querySourceAuthorization, enableElevatedRead, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchDocumentsResult)result), result);
         }
 
         /// <summary>
@@ -652,7 +652,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDocumentRequest(key, querySourceAuthorization, enableElevatedRead, selectedFields, context);
+                using HttpMessage message = this.CreateGetDocumentRequest(key, querySourceAuthorization, enableElevatedRead, selectedFields, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -683,7 +683,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetDocumentRequest(key, querySourceAuthorization, enableElevatedRead, selectedFields, context);
+                using HttpMessage message = this.CreateGetDocumentRequest(key, querySourceAuthorization, enableElevatedRead, selectedFields, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -721,7 +721,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSuggestGetRequest(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, context);
+                using HttpMessage message = this.CreateSuggestGetRequest(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -759,7 +759,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSuggestGetRequest(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, context);
+                using HttpMessage message = this.CreateSuggestGetRequest(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -785,8 +785,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SuggestDocumentsResult> SuggestGet(string searchText, string suggesterName, string filter = default, bool? useFuzzyMatching = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, IEnumerable<string> orderBy = default, IEnumerable<string> searchFields = default, IEnumerable<string> @select = default, int? top = default, CancellationToken cancellationToken = default)
         {
-            Response result = SuggestGet(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, cancellationToken.ToRequestContext());
-            return Response.FromValue((SuggestDocumentsResult)result, result);
+            Response result = this.SuggestGet(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SuggestDocumentsResult)result), result);
         }
 
         /// <summary> Suggests documents in the index that match the given partial query text. </summary>
@@ -805,8 +805,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SuggestDocumentsResult>> SuggestGetAsync(string searchText, string suggesterName, string filter = default, bool? useFuzzyMatching = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, IEnumerable<string> orderBy = default, IEnumerable<string> searchFields = default, IEnumerable<string> @select = default, int? top = default, CancellationToken cancellationToken = default)
         {
-            Response result = await SuggestGetAsync(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SuggestDocumentsResult)result, result);
+            Response result = await this.SuggestGetAsync(searchText, suggesterName, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, orderBy, searchFields, @select, top, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SuggestDocumentsResult)result), result);
         }
 
         /// <summary>
@@ -827,7 +827,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSuggestPostRequest(content, context);
+                using HttpMessage message = this.CreateSuggestPostRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -855,7 +855,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSuggestPostRequest(content, context);
+                using HttpMessage message = this.CreateSuggestPostRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -883,7 +883,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateIndexRequest(content, context);
+                using HttpMessage message = this.CreateIndexRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -911,7 +911,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateIndexRequest(content, context);
+                using HttpMessage message = this.CreateIndexRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -927,8 +927,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<IndexDocumentsResult> Index(IndexBatch batch, CancellationToken cancellationToken = default)
         {
-            Response result = Index(batch, cancellationToken.ToRequestContext());
-            return Response.FromValue((IndexDocumentsResult)result, result);
+            Response result = this.Index(batch, cancellationToken.ToRequestContext());
+            return Response.FromValue(((IndexDocumentsResult)result), result);
         }
 
         /// <summary> Sends a batch of document write actions to the index. </summary>
@@ -937,8 +937,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<IndexDocumentsResult>> IndexAsync(IndexBatch batch, CancellationToken cancellationToken = default)
         {
-            Response result = await IndexAsync(batch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((IndexDocumentsResult)result, result);
+            Response result = await this.IndexAsync(batch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((IndexDocumentsResult)result), result);
         }
 
         /// <summary>
@@ -968,7 +968,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAutocompleteGetRequest(searchText, suggesterName, autocompleteMode, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, context);
+                using HttpMessage message = this.CreateAutocompleteGetRequest(searchText, suggesterName, autocompleteMode, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1005,7 +1005,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAutocompleteGetRequest(searchText, suggesterName, autocompleteMode, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, context);
+                using HttpMessage message = this.CreateAutocompleteGetRequest(searchText, suggesterName, autocompleteMode, filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1030,8 +1030,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<AutocompleteResults> AutocompleteGet(string searchText, string suggesterName, AutocompleteMode? autocompleteMode = default, string filter = default, bool? useFuzzyMatching = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, IEnumerable<string> searchFields = default, int? top = default, CancellationToken cancellationToken = default)
         {
-            Response result = AutocompleteGet(searchText, suggesterName, autocompleteMode?.ToSerialString(), filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, cancellationToken.ToRequestContext());
-            return Response.FromValue((AutocompleteResults)result, result);
+            Response result = this.AutocompleteGet(searchText, suggesterName, autocompleteMode?.ToSerialString(), filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AutocompleteResults)result), result);
         }
 
         /// <summary> Autocompletes incomplete query terms based on input text and matching terms in the index. </summary>
@@ -1049,8 +1049,8 @@ namespace Azure.Search.Documents
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<AutocompleteResults>> AutocompleteGetAsync(string searchText, string suggesterName, AutocompleteMode? autocompleteMode = default, string filter = default, bool? useFuzzyMatching = default, string highlightPostTag = default, string highlightPreTag = default, double? minimumCoverage = default, IEnumerable<string> searchFields = default, int? top = default, CancellationToken cancellationToken = default)
         {
-            Response result = await AutocompleteGetAsync(searchText, suggesterName, autocompleteMode?.ToSerialString(), filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AutocompleteResults)result, result);
+            Response result = await this.AutocompleteGetAsync(searchText, suggesterName, autocompleteMode?.ToSerialString(), filter, useFuzzyMatching, highlightPostTag, highlightPreTag, minimumCoverage, searchFields, top, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AutocompleteResults)result), result);
         }
 
         /// <summary>
@@ -1071,7 +1071,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAutocompletePostRequest(content, context);
+                using HttpMessage message = this.CreateAutocompletePostRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1099,7 +1099,7 @@ namespace Azure.Search.Documents
             scope.Start();
             try
             {
-                using HttpMessage message = CreateAutocompletePostRequest(content, context);
+                using HttpMessage message = this.CreateAutocompletePostRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

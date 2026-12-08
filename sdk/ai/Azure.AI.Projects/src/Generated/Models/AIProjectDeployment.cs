@@ -9,7 +9,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Model Deployment Definition
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ModelDeployment"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.ModelDeployment"/>.
     /// </summary>
     public abstract partial class AIProjectDeployment
     {

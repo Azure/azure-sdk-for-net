@@ -15,7 +15,7 @@ namespace Azure.AI.Projects.Agents
     /// Please use BrowserAutomationToolboxTool instead.
     /// See https://aka.ms/bat/docs for more information on Browser automation tool.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class BrowserAutomationPreviewToolboxTool : ToolboxTool
     {
         /// <summary> Initializes a new instance of <see cref="BrowserAutomationPreviewToolboxTool"/>. </summary>

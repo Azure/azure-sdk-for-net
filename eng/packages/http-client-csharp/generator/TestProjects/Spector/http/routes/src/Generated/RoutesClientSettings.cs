@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Routes
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class RoutesClientSettings : ClientSettings
     {
         public Uri Endpoint

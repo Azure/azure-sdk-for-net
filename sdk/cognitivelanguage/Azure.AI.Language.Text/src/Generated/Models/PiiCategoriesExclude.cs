@@ -1026,18 +1026,18 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Converts a string to a <see cref="PiiCategoriesExclude"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PiiCategoriesExclude?(string value) => value == null ? (PiiCategoriesExclude?)null : new PiiCategoriesExclude(value);
+        public static implicit operator PiiCategoriesExclude?(string value) => (value == null) ? ((PiiCategoriesExclude?)null) : new PiiCategoriesExclude(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is PiiCategoriesExclude other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is PiiCategoriesExclude other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(PiiCategoriesExclude other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

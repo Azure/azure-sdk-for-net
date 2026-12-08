@@ -56,18 +56,18 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Converts a string to a <see cref="ImageDetailLevel"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ImageDetailLevel?(string value) => value == null ? (ImageDetailLevel?)null : new ImageDetailLevel(value);
+        public static implicit operator ImageDetailLevel?(string value) => (value == null) ? ((ImageDetailLevel?)null) : new ImageDetailLevel(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ImageDetailLevel other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ImageDetailLevel other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ImageDetailLevel other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

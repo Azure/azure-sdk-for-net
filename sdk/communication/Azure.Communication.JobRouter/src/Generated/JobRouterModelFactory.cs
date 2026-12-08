@@ -35,7 +35,7 @@ namespace Azure.Communication.JobRouter
 
         /// <summary>
         /// Abstract base class for defining a distribution mode.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.BestWorkerMode"/>, <see cref="JobRouter.LongestIdleMode"/>, and <see cref="JobRouter.RoundRobinMode"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.BestWorkerMode"/>, <see cref="Azure.Communication.JobRouter.LongestIdleMode"/>, and <see cref="Azure.Communication.JobRouter.RoundRobinMode"/>.
         /// </summary>
         /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
         /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
@@ -73,7 +73,7 @@ namespace Azure.Communication.JobRouter
         /// ExpressionRule: A rule providing inline expression rules.
         /// FunctionRule: A rule providing a binding to an HTTP Triggered Azure Function.
         /// WebhookRule: A rule providing a binding to a webserver following OAuth2.0 authentication protocol.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.DirectMapRouterRule"/>, <see cref="JobRouter.ExpressionRouterRule"/>, <see cref="JobRouter.FunctionRouterRule"/>, <see cref="JobRouter.StaticRouterRule"/>, and <see cref="JobRouter.WebhookRouterRule"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.DirectMapRouterRule"/>, <see cref="Azure.Communication.JobRouter.ExpressionRouterRule"/>, <see cref="Azure.Communication.JobRouter.FunctionRouterRule"/>, <see cref="Azure.Communication.JobRouter.StaticRouterRule"/>, and <see cref="Azure.Communication.JobRouter.WebhookRouterRule"/>.
         /// </summary>
         /// <param name="kind"> The type discriminator describing a sub-type of RouterRule. </param>
         /// <returns> A new <see cref="JobRouter.RouterRule"/> instance for mocking. </returns>
@@ -204,7 +204,7 @@ namespace Azure.Communication.JobRouter
 
         /// <summary>
         /// An attachment of queue selectors to resolve a queue to a job from a classification policy.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.ConditionalQueueSelectorAttachment"/>, <see cref="JobRouter.PassThroughQueueSelectorAttachment"/>, <see cref="JobRouter.RuleEngineQueueSelectorAttachment"/>, <see cref="JobRouter.StaticQueueSelectorAttachment"/>, and <see cref="JobRouter.WeightedAllocationQueueSelectorAttachment"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.ConditionalQueueSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.PassThroughQueueSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.RuleEngineQueueSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.StaticQueueSelectorAttachment"/>, and <see cref="Azure.Communication.JobRouter.WeightedAllocationQueueSelectorAttachment"/>.
         /// </summary>
         /// <param name="kind"> The type discriminator describing a sub-type of QueueSelectorAttachment. </param>
         /// <returns> A new <see cref="JobRouter.QueueSelectorAttachment"/> instance for mocking. </returns>
@@ -282,7 +282,7 @@ namespace Azure.Communication.JobRouter
 
         /// <summary>
         /// An attachment which attaches worker selectors to a job.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.ConditionalWorkerSelectorAttachment"/>, <see cref="JobRouter.PassThroughWorkerSelectorAttachment"/>, <see cref="JobRouter.RuleEngineWorkerSelectorAttachment"/>, <see cref="JobRouter.StaticWorkerSelectorAttachment"/>, and <see cref="JobRouter.WeightedAllocationWorkerSelectorAttachment"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.ConditionalWorkerSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.PassThroughWorkerSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.RuleEngineWorkerSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.StaticWorkerSelectorAttachment"/>, and <see cref="Azure.Communication.JobRouter.WeightedAllocationWorkerSelectorAttachment"/>.
         /// </summary>
         /// <param name="kind"> The type discriminator describing a sub-type of WorkerSelectorAttachment. </param>
         /// <returns> A new <see cref="JobRouter.WorkerSelectorAttachment"/> instance for mocking. </returns>
@@ -398,7 +398,7 @@ namespace Azure.Communication.JobRouter
 
         /// <summary>
         /// Abstract base class for defining a trigger for exception rules.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.QueueLengthExceptionTrigger"/> and <see cref="WaitTimeExceptionTrigger"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.QueueLengthExceptionTrigger"/> and <see cref="Azure.Communication.JobRouter.WaitTimeExceptionTrigger"/>.
         /// </summary>
         /// <param name="kind"> The type discriminator describing a sub-type of ExceptionTrigger. </param>
         /// <returns> A new <see cref="JobRouter.ExceptionTrigger"/> instance for mocking. </returns>
@@ -417,7 +417,7 @@ namespace Azure.Communication.JobRouter
 
         /// <summary>
         /// The action to take when the exception is triggered.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.CancelExceptionAction"/>, <see cref="JobRouter.ManualReclassifyExceptionAction"/>, and <see cref="JobRouter.ReclassifyExceptionAction"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.CancelExceptionAction"/>, <see cref="Azure.Communication.JobRouter.ManualReclassifyExceptionAction"/>, and <see cref="Azure.Communication.JobRouter.ReclassifyExceptionAction"/>.
         /// </summary>
         /// <param name="id"> Unique Id of the exception action. </param>
         /// <param name="kind"> The type discriminator describing a sub-type of ExceptionAction. </param>
@@ -573,7 +573,7 @@ namespace Azure.Communication.JobRouter
         /// QueueAndMatchMode: Used when matching worker to a job is required to be done right after job is queued.
         /// ScheduleAndSuspendMode: Used for scheduling jobs to be queued at a future time. At specified time, matching of a worker to the job will not start automatically.
         /// SuspendMode: Used when matching workers to a job needs to be suspended.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.QueueAndMatchMode"/>, <see cref="JobRouter.ScheduleAndSuspendMode"/>, and <see cref="JobRouter.SuspendMode"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.QueueAndMatchMode"/>, <see cref="Azure.Communication.JobRouter.ScheduleAndSuspendMode"/>, and <see cref="Azure.Communication.JobRouter.SuspendMode"/>.
         /// </summary>
         /// <param name="kind"> The type discriminator describing a sub-type of JobMatchingMode. </param>
         /// <returns> A new <see cref="JobRouter.JobMatchingMode"/> instance for mocking. </returns>

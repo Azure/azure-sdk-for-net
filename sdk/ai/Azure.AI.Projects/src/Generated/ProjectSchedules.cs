@@ -63,7 +63,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateDeleteRequest(id, options);
+                using PipelineMessage message = this.CreateDeleteRequest(id, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -95,7 +95,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateDeleteRequest(id, options);
+                using PipelineMessage message = this.CreateDeleteRequest(id, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -115,7 +115,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            return Delete(id, cancellationToken.ToRequestOptions());
+            return this.Delete(id, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Deletes the specified schedule resource. </summary>
@@ -128,7 +128,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            return await DeleteAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -153,7 +153,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateGetRequest(id, options);
+                using PipelineMessage message = this.CreateGetRequest(id, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -185,7 +185,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-                using PipelineMessage message = CreateGetRequest(id, options);
+                using PipelineMessage message = this.CreateGetRequest(id, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -205,8 +205,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            ClientResult result = Get(id, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsSchedule)result, result.GetRawResponse());
+            ClientResult result = this.Get(id, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsSchedule)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified schedule resource. </summary>
@@ -219,8 +219,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
-            ClientResult result = await GetAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsSchedule)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(id, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsSchedule)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateOrUpdateRequest(id, content, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(id, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -357,7 +357,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(id, nameof(id));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateOrUpdateRequest(id, content, options);
+                using PipelineMessage message = this.CreateCreateOrUpdateRequest(id, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -379,8 +379,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(id, nameof(id));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            ClientResult result = CreateOrUpdate(id, resource, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ProjectsSchedule)result, result.GetRawResponse());
+            ClientResult result = this.CreateOrUpdate(id, resource, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ProjectsSchedule)result), result.GetRawResponse());
         }
 
         /// <summary> Creates a new schedule or updates an existing schedule with the supplied definition. </summary>
@@ -395,8 +395,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(id, nameof(id));
             Argument.AssertNotNull(resource, nameof(resource));
 
-            ClientResult result = await CreateOrUpdateAsync(id, resource, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ProjectsSchedule)result, result.GetRawResponse());
+            ClientResult result = await this.CreateOrUpdateAsync(id, resource, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ProjectsSchedule)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -423,7 +423,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(scheduleId, nameof(scheduleId));
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-                using PipelineMessage message = CreateGetRunRequest(scheduleId, runId, options);
+                using PipelineMessage message = this.CreateGetRunRequest(scheduleId, runId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -457,7 +457,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(scheduleId, nameof(scheduleId));
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-                using PipelineMessage message = CreateGetRunRequest(scheduleId, runId, options);
+                using PipelineMessage message = this.CreateGetRunRequest(scheduleId, runId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -479,8 +479,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(scheduleId, nameof(scheduleId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            ClientResult result = GetRun(scheduleId, runId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((ScheduleRun)result, result.GetRawResponse());
+            ClientResult result = this.GetRun(scheduleId, runId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((ScheduleRun)result), result.GetRawResponse());
         }
 
         /// <summary> Retrieves the specified run for a schedule. </summary>
@@ -495,8 +495,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(scheduleId, nameof(scheduleId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            ClientResult result = await GetRunAsync(scheduleId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((ScheduleRun)result, result.GetRawResponse());
+            ClientResult result = await this.GetRunAsync(scheduleId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((ScheduleRun)result), result.GetRawResponse());
         }
 
         /// <summary>

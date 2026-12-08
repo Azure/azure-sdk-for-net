@@ -21,13 +21,13 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override OpenApiAuthenticationDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeOpenApiProjectConnectionAuthenticationDetails(document.RootElement, options);
+                        return OpenApiProjectConnectionAuthenticationDetails.DeserializeOpenApiProjectConnectionAuthenticationDetails(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(OpenApiProjectConnectionAuthenticationDetails)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Extensions.OpenAI
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        OpenApiProjectConnectionAuthenticationDetails IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => (OpenApiProjectConnectionAuthenticationDetails)PersistableModelCreateCore(data, options);
+        OpenApiProjectConnectionAuthenticationDetails IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>.Create(BinaryData data, ModelReaderWriterOptions options) => ((OpenApiProjectConnectionAuthenticationDetails)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Extensions.OpenAI
         void IJsonModel<OpenApiProjectConnectionAuthenticationDetails>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,38 +70,38 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(OpenApiProjectConnectionAuthenticationDetails)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("security_scheme"u8);
-            writer.WriteObjectValue(SecurityScheme, options);
+            writer.WriteObjectValue<OpenApiProjectConnectionSecurityScheme>(SecurityScheme, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        OpenApiProjectConnectionAuthenticationDetails IJsonModel<OpenApiProjectConnectionAuthenticationDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (OpenApiProjectConnectionAuthenticationDetails)JsonModelCreateCore(ref reader, options);
+        OpenApiProjectConnectionAuthenticationDetails IJsonModel<OpenApiProjectConnectionAuthenticationDetails>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((OpenApiProjectConnectionAuthenticationDetails)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override OpenApiAuthenticationDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<OpenApiProjectConnectionAuthenticationDetails>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(OpenApiProjectConnectionAuthenticationDetails)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeOpenApiProjectConnectionAuthenticationDetails(document.RootElement, options);
+            return OpenApiProjectConnectionAuthenticationDetails.DeserializeOpenApiProjectConnectionAuthenticationDetails(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static OpenApiProjectConnectionAuthenticationDetails DeserializeOpenApiProjectConnectionAuthenticationDetails(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -120,7 +120,7 @@ namespace Azure.AI.Extensions.OpenAI
                     securityScheme = OpenApiProjectConnectionSecurityScheme.DeserializeOpenApiProjectConnectionSecurityScheme(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

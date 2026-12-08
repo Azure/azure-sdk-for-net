@@ -68,7 +68,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(tileMatrixSetId, nameof(tileMatrixSetId));
 
-                using HttpMessage message = CreateGetTileMatrixDefinitionsRequest(tileMatrixSetId, context);
+                using HttpMessage message = this.CreateGetTileMatrixDefinitionsRequest(tileMatrixSetId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -100,7 +100,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(tileMatrixSetId, nameof(tileMatrixSetId));
 
-                using HttpMessage message = CreateGetTileMatrixDefinitionsRequest(tileMatrixSetId, context);
+                using HttpMessage message = this.CreateGetTileMatrixDefinitionsRequest(tileMatrixSetId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -120,8 +120,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(tileMatrixSetId, nameof(tileMatrixSetId));
 
-            Response result = GetTileMatrixDefinitions(tileMatrixSetId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileMatrixSet)result, result);
+            Response result = this.GetTileMatrixDefinitions(tileMatrixSetId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileMatrixSet)result), result);
         }
 
         /// <summary> Return Matrix Definition. </summary>
@@ -134,8 +134,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(tileMatrixSetId, nameof(tileMatrixSetId));
 
-            Response result = await GetTileMatrixDefinitionsAsync(tileMatrixSetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileMatrixSet)result, result);
+            Response result = await this.GetTileMatrixDefinitionsAsync(tileMatrixSetId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileMatrixSet)result), result);
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTileMatricesRequest(context);
+                using HttpMessage message = this.CreateGetTileMatricesRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -182,7 +182,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTileMatricesRequest(context);
+                using HttpMessage message = this.CreateGetTileMatricesRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -216,7 +216,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
-                using HttpMessage message = CreateGetClassMapLegendRequest(classmapName, trimStart, trimEnd, context);
+                using HttpMessage message = this.CreateGetClassMapLegendRequest(classmapName, trimStart, trimEnd, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -250,7 +250,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
-                using HttpMessage message = CreateGetClassMapLegendRequest(classmapName, trimStart, trimEnd, context);
+                using HttpMessage message = this.CreateGetClassMapLegendRequest(classmapName, trimStart, trimEnd, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -272,8 +272,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
-            Response result = GetClassMapLegend(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext());
-            return Response.FromValue((ClassMapLegendResult)result, result);
+            Response result = this.GetClassMapLegend(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ClassMapLegendResult)result), result);
         }
 
         /// <summary> Generate values and color swatches mapping for a given classmap. </summary>
@@ -288,8 +288,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
-            Response result = await GetClassMapLegendAsync(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ClassMapLegendResult)result, result);
+            Response result = await this.GetClassMapLegendAsync(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ClassMapLegendResult)result), result);
         }
 
         /// <summary>
@@ -324,7 +324,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
-                using HttpMessage message = CreateGetIntervalLegendRequest(classmapName, trimStart, trimEnd, context);
+                using HttpMessage message = this.CreateGetIntervalLegendRequest(classmapName, trimStart, trimEnd, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -366,7 +366,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
-                using HttpMessage message = CreateGetIntervalLegendRequest(classmapName, trimStart, trimEnd, context);
+                using HttpMessage message = this.CreateGetIntervalLegendRequest(classmapName, trimStart, trimEnd, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -398,10 +398,10 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
-            Response result = GetIntervalLegend(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext());
+            Response result = this.GetIntervalLegend(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext());
             List<IList<IList<long>>> value = new List<IList<IList<long>>>();
             BinaryData data = result.Content;
-            return Response.FromValue((IReadOnlyList<IList<IList<long>>>)value, result);
+            return Response.FromValue(((IReadOnlyList<IList<IList<long>>>)value), result);
         }
 
         /// <summary>
@@ -426,10 +426,10 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(classmapName, nameof(classmapName));
 
-            Response result = await GetIntervalLegendAsync(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetIntervalLegendAsync(classmapName, trimStart, trimEnd, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<IList<IList<long>>> value = new List<IList<IList<long>>>();
             BinaryData data = result.Content;
-            return Response.FromValue((IReadOnlyList<IList<IList<long>>>)value, result);
+            return Response.FromValue(((IReadOnlyList<IList<IList<long>>>)value), result);
         }
 
         /// <summary>
@@ -456,7 +456,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetLegendRequest(options.ColorMapName, options.Height, options.Width, options.TrimStart, options.TrimEnd, context);
+                using HttpMessage message = this.CreateGetLegendRequest(options.ColorMapName, options.Height, options.Width, options.TrimStart, options.TrimEnd, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -490,7 +490,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetLegendRequest(options.ColorMapName, options.Height, options.Width, options.TrimStart, options.TrimEnd, context);
+                using HttpMessage message = this.CreateGetLegendRequest(options.ColorMapName, options.Height, options.Width, options.TrimStart, options.TrimEnd, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -521,7 +521,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRegisterMosaicsSearchRequest(content, context);
+                using HttpMessage message = this.CreateRegisterMosaicsSearchRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -552,7 +552,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateRegisterMosaicsSearchRequest(content, context);
+                using HttpMessage message = this.CreateRegisterMosaicsSearchRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -580,7 +580,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTilesetsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTilesetsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -608,7 +608,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTilesetsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTilesetsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -627,8 +627,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetTilesets(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetList)result, result);
+            Response result = this.GetTilesets(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileSetList)result), result);
         }
 
         /// <summary> Return a list of available tilesets for a STAC item. </summary>
@@ -640,8 +640,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetList)result, result);
+            Response result = await this.GetTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileSetList)result), result);
         }
 
         /// <summary>
@@ -662,7 +662,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTilesetMetadataRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTilesetMetadataRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -690,7 +690,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTilesetMetadataRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTilesetMetadataRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -709,8 +709,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetTilesetMetadata(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetMetadata)result, result);
+            Response result = this.GetTilesetMetadata(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileSetMetadata)result), result);
         }
 
         /// <summary> Return metadata for a specific tileset of a STAC item. </summary>
@@ -722,8 +722,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetMetadata)result, result);
+            Response result = await this.GetTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileSetMetadata)result), result);
         }
 
         /// <summary>
@@ -747,7 +747,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -778,7 +778,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -809,7 +809,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileByFormatRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileByFormatRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -840,7 +840,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileByFormatRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileByFormatRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -871,7 +871,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileByScaleRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileByScaleRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -902,7 +902,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileByScaleRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileByScaleRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -933,7 +933,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileByScaleAndFormatRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileByScaleAndFormatRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -964,7 +964,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileByScaleAndFormatRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileByScaleAndFormatRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -995,7 +995,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileNoTmsRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileNoTmsRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1026,7 +1026,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileNoTmsRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileNoTmsRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1057,7 +1057,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileNoTmsByFormatRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileNoTmsByFormatRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1088,7 +1088,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileNoTmsByFormatRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileNoTmsByFormatRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1119,7 +1119,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileNoTmsByScaleRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileNoTmsByScaleRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1150,7 +1150,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileNoTmsByScaleRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileNoTmsByScaleRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1181,7 +1181,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileNoTmsByScaleAndFormatRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileNoTmsByScaleAndFormatRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1212,7 +1212,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetTileNoTmsByScaleAndFormatRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetTileNoTmsByScaleAndFormatRequest(options.CollectionId, options.ItemId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1245,7 +1245,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropFeatureRequest(options.CollectionId, options.ItemId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Format?.ToString(), context);
+                using HttpMessage message = this.CreateCropFeatureRequest(options.CollectionId, options.ItemId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Format?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1278,7 +1278,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropFeatureRequest(options.CollectionId, options.ItemId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Format?.ToString(), context);
+                using HttpMessage message = this.CreateCropFeatureRequest(options.CollectionId, options.ItemId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Format?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1311,7 +1311,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropFeatureByFormatRequest(options.CollectionId, options.ItemId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateCropFeatureByFormatRequest(options.CollectionId, options.ItemId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1344,7 +1344,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropFeatureByFormatRequest(options.CollectionId, options.ItemId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateCropFeatureByFormatRequest(options.CollectionId, options.ItemId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1377,7 +1377,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropFeatureWidthByHeightRequest(options.CollectionId, options.ItemId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateCropFeatureWidthByHeightRequest(options.CollectionId, options.ItemId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1410,7 +1410,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropFeatureWidthByHeightRequest(options.CollectionId, options.ItemId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateCropFeatureWidthByHeightRequest(options.CollectionId, options.ItemId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1438,7 +1438,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemBoundsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemBoundsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1466,7 +1466,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemBoundsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemBoundsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1485,8 +1485,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemBounds(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItemBounds)result, result);
+            Response result = this.GetItemBounds(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacItemBounds)result), result);
         }
 
         /// <summary> Return the bounds for a STAC item. </summary>
@@ -1498,8 +1498,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemBoundsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItemBounds)result, result);
+            Response result = await this.GetItemBoundsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacItemBounds)result), result);
         }
 
         /// <summary>
@@ -1520,7 +1520,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemInfoRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Assets, context);
+                using HttpMessage message = this.CreateGetItemInfoRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Assets, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1548,7 +1548,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemInfoRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Assets, context);
+                using HttpMessage message = this.CreateGetItemInfoRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Assets, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1567,8 +1567,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemInfo(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerInfoMapResult)result, result);
+            Response result = this.GetItemInfo(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TilerInfoMapResult)result), result);
         }
 
         /// <summary> Return dataset's basic info for a STAC item. </summary>
@@ -1580,8 +1580,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemInfoAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerInfoMapResult)result, result);
+            Response result = await this.GetItemInfoAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TilerInfoMapResult)result), result);
         }
 
         /// <summary>
@@ -1602,7 +1602,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemInfoGeoJsonRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Assets, context);
+                using HttpMessage message = this.CreateGetItemInfoGeoJsonRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Assets, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1630,7 +1630,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemInfoGeoJsonRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Assets, context);
+                using HttpMessage message = this.CreateGetItemInfoGeoJsonRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Assets, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1649,8 +1649,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemInfoGeoJson(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerInfoGeoJsonFeature)result, result);
+            Response result = this.GetItemInfoGeoJson(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TilerInfoGeoJsonFeature)result), result);
         }
 
         /// <summary> Return info as GeoJSON for a STAC item. </summary>
@@ -1662,8 +1662,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemInfoGeoJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerInfoGeoJsonFeature)result, result);
+            Response result = await this.GetItemInfoGeoJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TilerInfoGeoJsonFeature)result), result);
         }
 
         /// <summary>
@@ -1687,7 +1687,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemAvailableAssetsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemAvailableAssetsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1718,7 +1718,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemAvailableAssetsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemAvailableAssetsRequest(options.CollectionId, options.ItemId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1737,20 +1737,20 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemAvailableAssets(options, cancellationToken.ToRequestContext());
+            Response result = this.GetItemAvailableAssets(options, cancellationToken.ToRequestContext());
             List<string> value = new List<string>();
             BinaryData data = result.Content;
             Utf8JsonReader jsonReader = new Utf8JsonReader(data.ToMemory().Span);
             jsonReader.Read();
             while (jsonReader.Read())
             {
-                if (jsonReader.TokenType == JsonTokenType.EndArray)
+                if ((jsonReader.TokenType == JsonTokenType.EndArray))
                 {
                     break;
                 }
                 value.Add(jsonReader.GetString());
             }
-            return Response.FromValue((IReadOnlyList<string>)value, result);
+            return Response.FromValue(((IReadOnlyList<string>)value), result);
         }
 
         /// <summary> Return a list of supported assets for a STAC item. </summary>
@@ -1762,20 +1762,20 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemAvailableAssetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetItemAvailableAssetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<string> value = new List<string>();
             BinaryData data = result.Content;
             Utf8JsonReader jsonReader = new Utf8JsonReader(data.ToMemory().Span);
             jsonReader.Read();
             while (jsonReader.Read())
             {
-                if (jsonReader.TokenType == JsonTokenType.EndArray)
+                if ((jsonReader.TokenType == JsonTokenType.EndArray))
                 {
                     break;
                 }
                 value.Add(jsonReader.GetString());
             }
-            return Response.FromValue((IReadOnlyList<string>)value, result);
+            return Response.FromValue(((IReadOnlyList<string>)value), result);
         }
 
         /// <summary>
@@ -1796,7 +1796,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemAssetStatisticsRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.AssetBandIndices, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.AssetExpression, options.Height, options.Width, context);
+                using HttpMessage message = this.CreateGetItemAssetStatisticsRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.AssetBandIndices, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.AssetExpression, options.Height, options.Width, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1824,7 +1824,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemAssetStatisticsRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.AssetBandIndices, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.AssetExpression, options.Height, options.Width, context);
+                using HttpMessage message = this.CreateGetItemAssetStatisticsRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.AssetBandIndices, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.AssetExpression, options.Height, options.Width, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1843,8 +1843,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemAssetStatistics(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((AssetStatisticsResult)result, result);
+            Response result = this.GetItemAssetStatistics(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AssetStatisticsResult)result), result);
         }
 
         /// <summary> Per asset statistics for a STAC item. </summary>
@@ -1856,8 +1856,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemAssetStatisticsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AssetStatisticsResult)result, result);
+            Response result = await this.GetItemAssetStatisticsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AssetStatisticsResult)result), result);
         }
 
         /// <summary>
@@ -1878,7 +1878,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemStatisticsRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm, options.AlgorithmParams, options.Height, options.Width, context);
+                using HttpMessage message = this.CreateGetItemStatisticsRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm, options.AlgorithmParams, options.Height, options.Width, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1906,7 +1906,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemStatisticsRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm, options.AlgorithmParams, options.Height, options.Width, context);
+                using HttpMessage message = this.CreateGetItemStatisticsRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm, options.AlgorithmParams, options.Height, options.Width, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1925,8 +1925,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemStatistics(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerStacItemStatistics)result, result);
+            Response result = this.GetItemStatistics(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TilerStacItemStatistics)result), result);
         }
 
         /// <summary> Merged assets statistics for a STAC item. </summary>
@@ -1938,8 +1938,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemStatisticsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerStacItemStatistics)result, result);
+            Response result = await this.GetItemStatisticsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TilerStacItemStatistics)result), result);
         }
 
         /// <summary>
@@ -1961,7 +1961,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemFeatureStatisticsRequest(options.CollectionId, options.ItemId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm, options.AlgorithmParams, options.Height, options.Width, context);
+                using HttpMessage message = this.CreateGetItemFeatureStatisticsRequest(options.CollectionId, options.ItemId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm, options.AlgorithmParams, options.Height, options.Width, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1990,7 +1990,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemFeatureStatisticsRequest(options.CollectionId, options.ItemId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm, options.AlgorithmParams, options.Height, options.Width, context);
+                using HttpMessage message = this.CreateGetItemFeatureStatisticsRequest(options.CollectionId, options.ItemId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), options.MaxSize, options.Categorical, options.CategoriesPixels, options.Percentiles, options.HistogramBins, options.HistogramRange, options.DestinationCrs, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm, options.AlgorithmParams, options.Height, options.Width, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2011,8 +2011,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(body, nameof(body));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemFeatureStatistics(body, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((StacItemStatisticsGeoJson)result, result);
+            Response result = this.GetItemFeatureStatistics(body, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((StacItemStatisticsGeoJson)result), result);
         }
 
         /// <summary> Get statistics from a GeoJSON feature for a STAC item. </summary>
@@ -2026,8 +2026,8 @@ namespace Azure.Analytics.PlanetaryComputer
             Argument.AssertNotNull(body, nameof(body));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemFeatureStatisticsAsync(body, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((StacItemStatisticsGeoJson)result, result);
+            Response result = await this.GetItemFeatureStatisticsAsync(body, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((StacItemStatisticsGeoJson)result), result);
         }
 
         /// <summary>
@@ -2048,7 +2048,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemTileJsonRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemTileJsonRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2076,7 +2076,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemTileJsonRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemTileJsonRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2095,8 +2095,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemTileJson(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = this.GetItemTileJson(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary> Return TileJSON document for a STAC item. </summary>
@@ -2108,8 +2108,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = await this.GetItemTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary>
@@ -2130,7 +2130,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemTileJsonByTmsRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemTileJsonByTmsRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2158,7 +2158,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemTileJsonByTmsRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemTileJsonByTmsRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2177,8 +2177,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemTileJsonByTms(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = this.GetItemTileJsonByTms(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary> Return TileJSON document for a STAC item with TileMatrixSetId as path. </summary>
@@ -2190,8 +2190,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = await this.GetItemTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary>
@@ -2215,7 +2215,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemWmtsCapabilitiesRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemWmtsCapabilitiesRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2246,7 +2246,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemWmtsCapabilitiesRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemWmtsCapabilitiesRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2277,7 +2277,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemWmtsCapabilitiesByTmsRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemWmtsCapabilitiesByTmsRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2308,7 +2308,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemWmtsCapabilitiesByTmsRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemWmtsCapabilitiesByTmsRequest(options.CollectionId, options.ItemId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Resampling?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2336,7 +2336,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemPointRequest(options.CollectionId, options.ItemId, options.Longitude, options.Latitude, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemPointRequest(options.CollectionId, options.ItemId, options.Longitude, options.Latitude, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2364,7 +2364,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetItemPointRequest(options.CollectionId, options.ItemId, options.Longitude, options.Latitude, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemPointRequest(options.CollectionId, options.ItemId, options.Longitude, options.Latitude, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2383,8 +2383,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetItemPoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            Response result = this.GetItemPoint(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TilerCoreModelsResponsesPoint)result), result);
         }
 
         /// <summary> Get point value for a STAC item dataset. </summary>
@@ -2396,8 +2396,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetItemPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            Response result = await this.GetItemPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TilerCoreModelsResponsesPoint)result), result);
         }
 
         /// <summary>
@@ -2421,7 +2421,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemPreviewRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.ColorFormula, options.DstCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemPreviewRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.ColorFormula, options.DstCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2452,7 +2452,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemPreviewRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.ColorFormula, options.DstCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemPreviewRequest(options.CollectionId, options.ItemId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.ColorFormula, options.DstCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2483,7 +2483,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemPreviewWithFormatRequest(options.CollectionId, options.ItemId, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.DstCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemPreviewWithFormatRequest(options.CollectionId, options.ItemId, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.DstCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2514,7 +2514,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemPreviewWithFormatRequest(options.CollectionId, options.ItemId, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.DstCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemPreviewWithFormatRequest(options.CollectionId, options.ItemId, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.DstCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2545,7 +2545,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemBboxCropRequest(options.CollectionId, options.ItemId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.DestinationCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemBboxCropRequest(options.CollectionId, options.ItemId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.DestinationCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2576,7 +2576,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemBboxCropRequest(options.CollectionId, options.ItemId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.DestinationCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemBboxCropRequest(options.CollectionId, options.ItemId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.DestinationCrs, options.Resampling?.ToString(), options.MaxSize, options.Height, options.Width, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2607,7 +2607,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemBboxCropWithDimensionsRequest(options.CollectionId, options.ItemId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.DestinationCrs, options.Resampling?.ToString(), options.MaxSize, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemBboxCropWithDimensionsRequest(options.CollectionId, options.ItemId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.DestinationCrs, options.Resampling?.ToString(), options.MaxSize, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2638,7 +2638,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetItemBboxCropWithDimensionsRequest(options.CollectionId, options.ItemId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.DestinationCrs, options.Resampling?.ToString(), options.MaxSize, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetItemBboxCropWithDimensionsRequest(options.CollectionId, options.ItemId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.ColorFormula, options.CoordinateReferenceSystem, options.DestinationCrs, options.Resampling?.ToString(), options.MaxSize, options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2666,7 +2666,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionTilesetsRequest(options.CollectionId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionTilesetsRequest(options.CollectionId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2694,7 +2694,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionTilesetsRequest(options.CollectionId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionTilesetsRequest(options.CollectionId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2713,8 +2713,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionTilesets(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetList)result, result);
+            Response result = this.GetCollectionTilesets(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileSetList)result), result);
         }
 
         /// <summary> Return a list of available tilesets for a STAC collection. </summary>
@@ -2726,8 +2726,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetList)result, result);
+            Response result = await this.GetCollectionTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileSetList)result), result);
         }
 
         /// <summary>
@@ -2748,7 +2748,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionTilesetMetadataRequest(options.CollectionId, options.TileMatrixSetId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionTilesetMetadataRequest(options.CollectionId, options.TileMatrixSetId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2776,7 +2776,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionTilesetMetadataRequest(options.CollectionId, options.TileMatrixSetId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionTilesetMetadataRequest(options.CollectionId, options.TileMatrixSetId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2795,8 +2795,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionTilesetMetadata(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetMetadata)result, result);
+            Response result = this.GetCollectionTilesetMetadata(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileSetMetadata)result), result);
         }
 
         /// <summary> Return metadata for a specific tileset of a STAC collection. </summary>
@@ -2808,8 +2808,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetMetadata)result, result);
+            Response result = await this.GetCollectionTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileSetMetadata)result), result);
         }
 
         /// <summary>
@@ -2833,7 +2833,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileByScaleAndFormatRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileByScaleAndFormatRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2864,7 +2864,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileByScaleAndFormatRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileByScaleAndFormatRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2895,7 +2895,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2926,7 +2926,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2957,7 +2957,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileByFormatRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileByFormatRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2988,7 +2988,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileByFormatRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileByFormatRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3019,7 +3019,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileByScaleRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileByScaleRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3050,7 +3050,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileByScaleRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileByScaleRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3081,7 +3081,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileNoTmsByScaleAndFormatRequest(options.CollectionId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileNoTmsByScaleAndFormatRequest(options.CollectionId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3112,7 +3112,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileNoTmsByScaleAndFormatRequest(options.CollectionId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileNoTmsByScaleAndFormatRequest(options.CollectionId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3143,7 +3143,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileNoTmsRequest(options.CollectionId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileNoTmsRequest(options.CollectionId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3174,7 +3174,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileNoTmsRequest(options.CollectionId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileNoTmsRequest(options.CollectionId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3205,7 +3205,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileNoTmsByFormatRequest(options.CollectionId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileNoTmsByFormatRequest(options.CollectionId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3236,7 +3236,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileNoTmsByFormatRequest(options.CollectionId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileNoTmsByFormatRequest(options.CollectionId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3267,7 +3267,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileNoTmsByScaleRequest(options.CollectionId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileNoTmsByScaleRequest(options.CollectionId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3298,7 +3298,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionTileNoTmsByScaleRequest(options.CollectionId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileNoTmsByScaleRequest(options.CollectionId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3326,7 +3326,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionTileJsonRequest(options.CollectionId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileJsonRequest(options.CollectionId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3354,7 +3354,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionTileJsonRequest(options.CollectionId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileJsonRequest(options.CollectionId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3373,8 +3373,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionTileJson(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = this.GetCollectionTileJson(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary> Return TileJSON document for a STAC collection. </summary>
@@ -3386,8 +3386,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = await this.GetCollectionTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary>
@@ -3408,7 +3408,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionTileJsonByTmsRequest(options.CollectionId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileJsonByTmsRequest(options.CollectionId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3436,7 +3436,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionTileJsonByTmsRequest(options.CollectionId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetCollectionTileJsonByTmsRequest(options.CollectionId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3455,8 +3455,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionTileJsonByTms(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = this.GetCollectionTileJsonByTms(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary> Return TileJSON document for a STAC collection with TileMatrixSetId as path. </summary>
@@ -3468,8 +3468,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = await this.GetCollectionTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary>
@@ -3493,7 +3493,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionWmtsCapabilitiesRequest(options.CollectionId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionWmtsCapabilitiesRequest(options.CollectionId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3524,7 +3524,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionWmtsCapabilitiesRequest(options.CollectionId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionWmtsCapabilitiesRequest(options.CollectionId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3555,7 +3555,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionWmtsCapabilitiesByTmsRequest(options.CollectionId, options.TileMatrixSetId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionWmtsCapabilitiesByTmsRequest(options.CollectionId, options.TileMatrixSetId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3586,7 +3586,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionWmtsCapabilitiesByTmsRequest(options.CollectionId, options.TileMatrixSetId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionWmtsCapabilitiesByTmsRequest(options.CollectionId, options.TileMatrixSetId, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3617,7 +3617,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionAssetsForTileRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionAssetsForTileRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3648,7 +3648,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionAssetsForTileRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionAssetsForTileRequest(options.CollectionId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3667,7 +3667,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionAssetsForTile(options, cancellationToken.ToRequestContext());
+            Response result = this.GetCollectionAssetsForTile(options, cancellationToken.ToRequestContext());
             List<TilerAssetGeoJson> value = new List<TilerAssetGeoJson>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -3675,7 +3675,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<TilerAssetGeoJson>)value, result);
+            return Response.FromValue(((IReadOnlyList<TilerAssetGeoJson>)value), result);
         }
 
         /// <summary> Return assets overlapping a tile for a collection using the route with TileMatrixSetId in the path (/tiles/{tileMatrixSetId}/{z}/{x}/{y}/assets). Use this operation when you need an explicit tile matrix set in the URL. </summary>
@@ -3687,7 +3687,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionAssetsForTileAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetCollectionAssetsForTileAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<TilerAssetGeoJson> value = new List<TilerAssetGeoJson>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -3695,7 +3695,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<TilerAssetGeoJson>)value, result);
+            return Response.FromValue(((IReadOnlyList<TilerAssetGeoJson>)value), result);
         }
 
         /// <summary>
@@ -3719,7 +3719,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionAssetsForTileNoTmsRequest(options.CollectionId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionAssetsForTileNoTmsRequest(options.CollectionId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3750,7 +3750,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionAssetsForTileNoTmsRequest(options.CollectionId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionAssetsForTileNoTmsRequest(options.CollectionId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3769,13 +3769,13 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionAssetsForTileNoTms(options, cancellationToken.ToRequestContext());
+            Response result = this.GetCollectionAssetsForTileNoTms(options, cancellationToken.ToRequestContext());
             List<BinaryData> value = new List<BinaryData>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Null)
+                if ((item.ValueKind == JsonValueKind.Null))
                 {
                     value.Add(null);
                 }
@@ -3784,7 +3784,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     value.Add(item.GetUtf8Bytes());
                 }
             }
-            return Response.FromValue((IReadOnlyList<BinaryData>)value, result);
+            return Response.FromValue(((IReadOnlyList<BinaryData>)value), result);
         }
 
         /// <summary> Return assets overlapping a tile for a collection using the route without TileMatrixSetId in the path (/tiles/{z}/{x}/{y}/assets). This operation uses the default tile matrix set when none is specified. </summary>
@@ -3796,13 +3796,13 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionAssetsForTileNoTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetCollectionAssetsForTileNoTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<BinaryData> value = new List<BinaryData>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Null)
+                if ((item.ValueKind == JsonValueKind.Null))
                 {
                     value.Add(null);
                 }
@@ -3811,7 +3811,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     value.Add(item.GetUtf8Bytes());
                 }
             }
-            return Response.FromValue((IReadOnlyList<BinaryData>)value, result);
+            return Response.FromValue(((IReadOnlyList<BinaryData>)value), result);
         }
 
         /// <summary>
@@ -3835,7 +3835,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionAssetsForBboxRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
+                using HttpMessage message = this.CreateGetCollectionAssetsForBboxRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3866,7 +3866,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionAssetsForBboxRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
+                using HttpMessage message = this.CreateGetCollectionAssetsForBboxRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3885,13 +3885,13 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionAssetsForBbox(options, cancellationToken.ToRequestContext());
+            Response result = this.GetCollectionAssetsForBbox(options, cancellationToken.ToRequestContext());
             List<BinaryData> value = new List<BinaryData>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Null)
+                if ((item.ValueKind == JsonValueKind.Null))
                 {
                     value.Add(null);
                 }
@@ -3900,7 +3900,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     value.Add(item.GetUtf8Bytes());
                 }
             }
-            return Response.FromValue((IReadOnlyList<BinaryData>)value, result);
+            return Response.FromValue(((IReadOnlyList<BinaryData>)value), result);
         }
 
         /// <summary> Return a list of assets which overlap a given bounding box for a STAC collection. </summary>
@@ -3912,13 +3912,13 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionAssetsForBboxAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetCollectionAssetsForBboxAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<BinaryData> value = new List<BinaryData>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Null)
+                if ((item.ValueKind == JsonValueKind.Null))
                 {
                     value.Add(null);
                 }
@@ -3927,7 +3927,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     value.Add(item.GetUtf8Bytes());
                 }
             }
-            return Response.FromValue((IReadOnlyList<BinaryData>)value, result);
+            return Response.FromValue(((IReadOnlyList<BinaryData>)value), result);
         }
 
         /// <summary>
@@ -3952,7 +3952,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetCollectionInfoRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetCollectionInfoRequest(collectionId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3984,7 +3984,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-                using HttpMessage message = CreateGetCollectionInfoRequest(collectionId, context);
+                using HttpMessage message = this.CreateGetCollectionInfoRequest(collectionId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4004,8 +4004,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = GetCollectionInfo(collectionId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerStacSearchRegistration)result, result);
+            Response result = this.GetCollectionInfo(collectionId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TilerStacSearchRegistration)result), result);
         }
 
         /// <summary> Return search query info from a STAC collection identifier. </summary>
@@ -4018,8 +4018,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
 
-            Response result = await GetCollectionInfoAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerStacSearchRegistration)result, result);
+            Response result = await this.GetCollectionInfoAsync(collectionId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TilerStacSearchRegistration)result), result);
         }
 
         /// <summary>
@@ -4043,7 +4043,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionBboxCropRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetCollectionBboxCropRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4074,7 +4074,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionBboxCropRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetCollectionBboxCropRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4105,7 +4105,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionBboxCropWithDimensionsRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetCollectionBboxCropWithDimensionsRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4136,7 +4136,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionBboxCropWithDimensionsRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetCollectionBboxCropWithDimensionsRequest(options.CollectionId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4169,7 +4169,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropCollectionFeatureRequest(options.CollectionId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.Format?.ToString(), context);
+                using HttpMessage message = this.CreateCropCollectionFeatureRequest(options.CollectionId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.Format?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4202,7 +4202,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropCollectionFeatureRequest(options.CollectionId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.Format?.ToString(), context);
+                using HttpMessage message = this.CreateCropCollectionFeatureRequest(options.CollectionId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.Format?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4235,7 +4235,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropCollectionFeatureByFormatRequest(options.CollectionId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
+                using HttpMessage message = this.CreateCropCollectionFeatureByFormatRequest(options.CollectionId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4268,7 +4268,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropCollectionFeatureByFormatRequest(options.CollectionId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
+                using HttpMessage message = this.CreateCropCollectionFeatureByFormatRequest(options.CollectionId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4301,7 +4301,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropCollectionFeatureWidthByHeightRequest(options.CollectionId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
+                using HttpMessage message = this.CreateCropCollectionFeatureWidthByHeightRequest(options.CollectionId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4334,7 +4334,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropCollectionFeatureWidthByHeightRequest(options.CollectionId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
+                using HttpMessage message = this.CreateCropCollectionFeatureWidthByHeightRequest(options.CollectionId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4362,7 +4362,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionPointRequest(options.CollectionId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionPointRequest(options.CollectionId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4390,7 +4390,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetCollectionPointRequest(options.CollectionId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
+                using HttpMessage message = this.CreateGetCollectionPointRequest(options.CollectionId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4409,8 +4409,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionPoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            Response result = this.GetCollectionPoint(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TilerCoreModelsResponsesPoint)result), result);
         }
 
         /// <summary> Get Point value for a collection dataset. </summary>
@@ -4422,8 +4422,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            Response result = await this.GetCollectionPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TilerCoreModelsResponsesPoint)result), result);
         }
 
         /// <summary>
@@ -4447,7 +4447,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionPointAssetsRequest(options.CollectionId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
+                using HttpMessage message = this.CreateGetCollectionPointAssetsRequest(options.CollectionId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4478,7 +4478,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetCollectionPointAssetsRequest(options.CollectionId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
+                using HttpMessage message = this.CreateGetCollectionPointAssetsRequest(options.CollectionId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.Ids, options.Bbox, options.Query, options.SortBy, options.Datetime, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4497,7 +4497,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetCollectionPointAssets(options, cancellationToken.ToRequestContext());
+            Response result = this.GetCollectionPointAssets(options, cancellationToken.ToRequestContext());
             List<StacItemPointAsset> value = new List<StacItemPointAsset>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -4505,7 +4505,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(StacItemPointAsset.DeserializeStacItemPointAsset(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<StacItemPointAsset>)value, result);
+            return Response.FromValue(((IReadOnlyList<StacItemPointAsset>)value), result);
         }
 
         /// <summary> Return a list of assets for a given point in a collection. </summary>
@@ -4517,7 +4517,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetCollectionPointAssetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetCollectionPointAssetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<StacItemPointAsset> value = new List<StacItemPointAsset>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -4525,7 +4525,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(StacItemPointAsset.DeserializeStacItemPointAsset(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<StacItemPointAsset>)value, result);
+            return Response.FromValue(((IReadOnlyList<StacItemPointAsset>)value), result);
         }
 
         /// <summary>
@@ -4546,7 +4546,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchTilesetsRequest(options.SearchId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchTilesetsRequest(options.SearchId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4574,7 +4574,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchTilesetsRequest(options.SearchId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchTilesetsRequest(options.SearchId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4593,8 +4593,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchTilesets(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetList)result, result);
+            Response result = this.GetSearchTilesets(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileSetList)result), result);
         }
 
         /// <summary> Return a list of available tilesets for a mosaic search. </summary>
@@ -4606,8 +4606,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetList)result, result);
+            Response result = await this.GetSearchTilesetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileSetList)result), result);
         }
 
         /// <summary>
@@ -4628,7 +4628,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchTilesetMetadataRequest(options.SearchId, options.TileMatrixSetId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchTilesetMetadataRequest(options.SearchId, options.TileMatrixSetId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4656,7 +4656,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchTilesetMetadataRequest(options.SearchId, options.TileMatrixSetId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchTilesetMetadataRequest(options.SearchId, options.TileMatrixSetId, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4675,8 +4675,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchTilesetMetadata(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileSetMetadata)result, result);
+            Response result = this.GetSearchTilesetMetadata(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileSetMetadata)result), result);
         }
 
         /// <summary> Return metadata for a specific tileset of a mosaic search. </summary>
@@ -4688,8 +4688,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileSetMetadata)result, result);
+            Response result = await this.GetSearchTilesetMetadataAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileSetMetadata)result), result);
         }
 
         /// <summary>
@@ -4713,7 +4713,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileByScaleAndFormatRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileByScaleAndFormatRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4744,7 +4744,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileByScaleAndFormatRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileByScaleAndFormatRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4775,7 +4775,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4806,7 +4806,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4837,7 +4837,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileByFormatRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileByFormatRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4868,7 +4868,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileByFormatRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileByFormatRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4899,7 +4899,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileByScaleRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileByScaleRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4930,7 +4930,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileByScaleRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileByScaleRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -4961,7 +4961,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchAssetsForTileRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.CollectionId, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchAssetsForTileRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.CollectionId, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -4992,7 +4992,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchAssetsForTileRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.CollectionId, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchAssetsForTileRequest(options.SearchId, options.TileMatrixSetId, options.Z, options.X, options.Y, options.CollectionId, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5011,7 +5011,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchAssetsForTile(options, cancellationToken.ToRequestContext());
+            Response result = this.GetSearchAssetsForTile(options, cancellationToken.ToRequestContext());
             List<TilerAssetGeoJson> value = new List<TilerAssetGeoJson>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -5019,7 +5019,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<TilerAssetGeoJson>)value, result);
+            return Response.FromValue(((IReadOnlyList<TilerAssetGeoJson>)value), result);
         }
 
         /// <summary> Return a list of assets which overlap a given tile. </summary>
@@ -5031,7 +5031,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchAssetsForTileAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetSearchAssetsForTileAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<TilerAssetGeoJson> value = new List<TilerAssetGeoJson>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -5039,7 +5039,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(TilerAssetGeoJson.DeserializeTilerAssetGeoJson(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<TilerAssetGeoJson>)value, result);
+            return Response.FromValue(((IReadOnlyList<TilerAssetGeoJson>)value), result);
         }
 
         /// <summary>
@@ -5060,7 +5060,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchTileJsonByTmsRequest(options.SearchId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.MinZoom, options.MaxZoom, options.TileFormat?.ToString(), options.TileScale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileJsonByTmsRequest(options.SearchId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.MinZoom, options.MaxZoom, options.TileFormat?.ToString(), options.TileScale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5088,7 +5088,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchTileJsonByTmsRequest(options.SearchId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.MinZoom, options.MaxZoom, options.TileFormat?.ToString(), options.TileScale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileJsonByTmsRequest(options.SearchId, options.TileMatrixSetId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.MinZoom, options.MaxZoom, options.TileFormat?.ToString(), options.TileScale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5107,8 +5107,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchTileJsonByTms(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = this.GetSearchTileJsonByTms(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary> Return TileJSON document for a search with TileMatrixSetId as path. </summary>
@@ -5120,8 +5120,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = await this.GetSearchTileJsonByTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary>
@@ -5145,7 +5145,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchWmtsCapabilitiesByTmsRequest(options.SearchId, options.TileMatrixSetId, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchWmtsCapabilitiesByTmsRequest(options.SearchId, options.TileMatrixSetId, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5176,7 +5176,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchWmtsCapabilitiesByTmsRequest(options.SearchId, options.TileMatrixSetId, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchWmtsCapabilitiesByTmsRequest(options.SearchId, options.TileMatrixSetId, options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5208,7 +5208,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(searchId, nameof(searchId));
 
-                using HttpMessage message = CreateGetSearchInfoRequest(searchId, context);
+                using HttpMessage message = this.CreateGetSearchInfoRequest(searchId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5240,7 +5240,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNullOrEmpty(searchId, nameof(searchId));
 
-                using HttpMessage message = CreateGetSearchInfoRequest(searchId, context);
+                using HttpMessage message = this.CreateGetSearchInfoRequest(searchId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5260,8 +5260,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(searchId, nameof(searchId));
 
-            Response result = GetSearchInfo(searchId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerStacSearchRegistration)result, result);
+            Response result = this.GetSearchInfo(searchId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TilerStacSearchRegistration)result), result);
         }
 
         /// <summary> Get Search query metadata. </summary>
@@ -5274,8 +5274,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNullOrEmpty(searchId, nameof(searchId));
 
-            Response result = await GetSearchInfoAsync(searchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerStacSearchRegistration)result, result);
+            Response result = await this.GetSearchInfoAsync(searchId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TilerStacSearchRegistration)result), result);
         }
 
         /// <summary>
@@ -5299,7 +5299,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchBboxCropRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetSearchBboxCropRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5330,7 +5330,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchBboxCropRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetSearchBboxCropRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5361,7 +5361,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchBboxCropWithDimensionsRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetSearchBboxCropWithDimensionsRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5392,7 +5392,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchBboxCropWithDimensionsRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetSearchBboxCropWithDimensionsRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.Width, options.Height, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.DestinationCrs, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5423,7 +5423,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchBboxAssetsRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
+                using HttpMessage message = this.CreateGetSearchBboxAssetsRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5454,7 +5454,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchBboxAssetsRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
+                using HttpMessage message = this.CreateGetSearchBboxAssetsRequest(options.SearchId, options.MinX, options.MinY, options.MaxX, options.MaxY, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5473,13 +5473,13 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchBboxAssets(options, cancellationToken.ToRequestContext());
+            Response result = this.GetSearchBboxAssets(options, cancellationToken.ToRequestContext());
             List<BinaryData> value = new List<BinaryData>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Null)
+                if ((item.ValueKind == JsonValueKind.Null))
                 {
                     value.Add(null);
                 }
@@ -5488,7 +5488,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     value.Add(item.GetUtf8Bytes());
                 }
             }
-            return Response.FromValue((IReadOnlyList<BinaryData>)value, result);
+            return Response.FromValue(((IReadOnlyList<BinaryData>)value), result);
         }
 
         /// <summary> Return a list of assets which overlap a given bounding box for a search. </summary>
@@ -5500,13 +5500,13 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchBboxAssetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetSearchBboxAssetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<BinaryData> value = new List<BinaryData>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Null)
+                if ((item.ValueKind == JsonValueKind.Null))
                 {
                     value.Add(null);
                 }
@@ -5515,7 +5515,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     value.Add(item.GetUtf8Bytes());
                 }
             }
-            return Response.FromValue((IReadOnlyList<BinaryData>)value, result);
+            return Response.FromValue(((IReadOnlyList<BinaryData>)value), result);
         }
 
         /// <summary>
@@ -5541,7 +5541,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropSearchFeatureRequest(options.SearchId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.Format?.ToString(), context);
+                using HttpMessage message = this.CreateCropSearchFeatureRequest(options.SearchId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.Format?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5574,7 +5574,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropSearchFeatureRequest(options.SearchId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.Format?.ToString(), context);
+                using HttpMessage message = this.CreateCropSearchFeatureRequest(options.SearchId, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, options.Format?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5607,7 +5607,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropSearchFeatureByFormatRequest(options.SearchId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
+                using HttpMessage message = this.CreateCropSearchFeatureByFormatRequest(options.SearchId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5640,7 +5640,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropSearchFeatureByFormatRequest(options.SearchId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
+                using HttpMessage message = this.CreateCropSearchFeatureByFormatRequest(options.SearchId, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.Height, options.Width, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5673,7 +5673,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropSearchFeatureWidthByHeightRequest(options.SearchId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
+                using HttpMessage message = this.CreateCropSearchFeatureWidthByHeightRequest(options.SearchId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5706,7 +5706,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateCropSearchFeatureWidthByHeightRequest(options.SearchId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
+                using HttpMessage message = this.CreateCropSearchFeatureWidthByHeightRequest(options.SearchId, options.Width, options.Height, options.Format, content, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.CoordinateReferenceSystem, options.MaxSize, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.DestinationCrs, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5737,7 +5737,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchWmtsCapabilitiesRequest(options.SearchId, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchWmtsCapabilitiesRequest(options.SearchId, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5768,7 +5768,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchWmtsCapabilitiesRequest(options.SearchId, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchWmtsCapabilitiesRequest(options.SearchId, options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5796,7 +5796,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchTileJsonRequest(options.SearchId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Padding, options.Buffer, options.ColorFormula, options.CollectionId, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Rescale, options.ColormapName?.ToString(), options.Colormap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetSearchTileJsonRequest(options.SearchId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Padding, options.Buffer, options.ColorFormula, options.CollectionId, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Rescale, options.ColormapName?.ToString(), options.Colormap, options.ReturnMask, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5824,7 +5824,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchTileJsonRequest(options.SearchId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Padding, options.Buffer, options.ColorFormula, options.CollectionId, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Rescale, options.ColormapName?.ToString(), options.Colormap, options.ReturnMask, context);
+                using HttpMessage message = this.CreateGetSearchTileJsonRequest(options.SearchId, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), options.TileFormat?.ToString(), options.TileScale, options.MinZoom, options.MaxZoom, options.Padding, options.Buffer, options.ColorFormula, options.CollectionId, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.Rescale, options.ColormapName?.ToString(), options.Colormap, options.ReturnMask, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5843,8 +5843,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchTileJson(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = this.GetSearchTileJson(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary> Return TileJSON document for a search. </summary>
@@ -5856,8 +5856,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TileJsonMetadata)result, result);
+            Response result = await this.GetSearchTileJsonAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TileJsonMetadata)result), result);
         }
 
         /// <summary>
@@ -5881,7 +5881,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileNoTmsRequest(options.SearchId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileNoTmsRequest(options.SearchId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5912,7 +5912,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileNoTmsRequest(options.SearchId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileNoTmsRequest(options.SearchId, options.Z, options.X, options.Y, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -5943,7 +5943,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileNoTmsByFormatRequest(options.SearchId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileNoTmsByFormatRequest(options.SearchId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -5974,7 +5974,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileNoTmsByFormatRequest(options.SearchId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileNoTmsByFormatRequest(options.SearchId, options.Z, options.X, options.Y, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Scale, options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6005,7 +6005,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileNoTmsByScaleRequest(options.SearchId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileNoTmsByScaleRequest(options.SearchId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6036,7 +6036,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileNoTmsByScaleRequest(options.SearchId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileNoTmsByScaleRequest(options.SearchId, options.Z, options.X, options.Y, options.Scale, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Format?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6067,7 +6067,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileNoTmsByScaleAndFormatRequest(options.SearchId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileNoTmsByScaleAndFormatRequest(options.SearchId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6098,7 +6098,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchTileNoTmsByScaleAndFormatRequest(options.SearchId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
+                using HttpMessage message = this.CreateGetSearchTileNoTmsByScaleAndFormatRequest(options.SearchId, options.Z, options.X, options.Y, options.Scale, options.Format, options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Algorithm?.ToString(), options.AlgorithmParams, options.TileMatrixSetId?.ToString(), options.Buffer, options.ColorFormula, options.Collection, options.Resampling?.ToString(), options.PixelSelection?.ToString(), options.Rescale, options.ColorMapName?.ToString(), options.ColorMap, options.ReturnMask, options.Padding, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6129,7 +6129,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchAssetsForTileNoTmsRequest(options.SearchId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchAssetsForTileNoTmsRequest(options.SearchId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6160,7 +6160,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchAssetsForTileNoTmsRequest(options.SearchId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchAssetsForTileNoTmsRequest(options.SearchId, options.Z, options.X, options.Y, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.TileMatrixSetId?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6179,13 +6179,13 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchAssetsForTileNoTms(options, cancellationToken.ToRequestContext());
+            Response result = this.GetSearchAssetsForTileNoTms(options, cancellationToken.ToRequestContext());
             List<BinaryData> value = new List<BinaryData>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Null)
+                if ((item.ValueKind == JsonValueKind.Null))
                 {
                     value.Add(null);
                 }
@@ -6194,7 +6194,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     value.Add(item.GetUtf8Bytes());
                 }
             }
-            return Response.FromValue((IReadOnlyList<BinaryData>)value, result);
+            return Response.FromValue(((IReadOnlyList<BinaryData>)value), result);
         }
 
         /// <summary> Return a list of assets which overlap a given tile for a mosaic search. </summary>
@@ -6206,13 +6206,13 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchAssetsForTileNoTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetSearchAssetsForTileNoTmsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<BinaryData> value = new List<BinaryData>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
             foreach (var item in document.RootElement.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Null)
+                if ((item.ValueKind == JsonValueKind.Null))
                 {
                     value.Add(null);
                 }
@@ -6221,7 +6221,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     value.Add(item.GetUtf8Bytes());
                 }
             }
-            return Response.FromValue((IReadOnlyList<BinaryData>)value, result);
+            return Response.FromValue(((IReadOnlyList<BinaryData>)value), result);
         }
 
         /// <summary>
@@ -6242,7 +6242,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchPointRequest(options.SearchId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchPointRequest(options.SearchId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6270,7 +6270,7 @@ namespace Azure.Analytics.PlanetaryComputer
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetSearchPointRequest(options.SearchId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
+                using HttpMessage message = this.CreateGetSearchPointRequest(options.SearchId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.Bidx, options.Assets, options.Expression, options.AssetBandIndices, options.AssetAsBand, options.NoData, options.Unscale, options.Reproject?.ToString(), options.CoordinateReferenceSystem, options.Resampling?.ToString(), context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6289,8 +6289,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchPoint(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            Response result = this.GetSearchPoint(options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TilerCoreModelsResponsesPoint)result), result);
         }
 
         /// <summary> Get Point value for a search dataset. </summary>
@@ -6302,8 +6302,8 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TilerCoreModelsResponsesPoint)result, result);
+            Response result = await this.GetSearchPointAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TilerCoreModelsResponsesPoint)result), result);
         }
 
         /// <summary>
@@ -6327,7 +6327,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchPointWithAssetsRequest(options.SearchId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
+                using HttpMessage message = this.CreateGetSearchPointWithAssetsRequest(options.SearchId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -6358,7 +6358,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 Argument.AssertNotNull(options, nameof(options));
 
-                using HttpMessage message = CreateGetSearchPointWithAssetsRequest(options.SearchId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
+                using HttpMessage message = this.CreateGetSearchPointWithAssetsRequest(options.SearchId, options.Longitude, options.Latitude, options.ScanLimit, options.ItemsLimit, options.TimeLimit, options.ExitWhenFull, options.SkipCovered, options.SubdatasetName, options.SubdatasetBands, options.Crs, options.Datetime, options.Sel, options.SelMethod?.ToString(), options.CoordinateReferenceSystem, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -6377,7 +6377,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = GetSearchPointWithAssets(options, cancellationToken.ToRequestContext());
+            Response result = this.GetSearchPointWithAssets(options, cancellationToken.ToRequestContext());
             List<StacItemPointAsset> value = new List<StacItemPointAsset>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -6385,7 +6385,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(StacItemPointAsset.DeserializeStacItemPointAsset(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<StacItemPointAsset>)value, result);
+            return Response.FromValue(((IReadOnlyList<StacItemPointAsset>)value), result);
         }
 
         /// <summary> Return a list of assets for a given point in a search. </summary>
@@ -6397,7 +6397,7 @@ namespace Azure.Analytics.PlanetaryComputer
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await GetSearchPointWithAssetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetSearchPointWithAssetsAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<StacItemPointAsset> value = new List<StacItemPointAsset>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -6405,7 +6405,7 @@ namespace Azure.Analytics.PlanetaryComputer
             {
                 value.Add(StacItemPointAsset.DeserializeStacItemPointAsset(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<StacItemPointAsset>)value, result);
+            return Response.FromValue(((IReadOnlyList<StacItemPointAsset>)value), result);
         }
     }
 }

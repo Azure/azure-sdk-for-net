@@ -26,13 +26,13 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RenderConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RenderConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RenderConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeRenderConfiguration(document.RootElement, options);
+                        return RenderConfiguration.DeserializeRenderConfiguration(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(RenderConfiguration)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RenderConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<RenderConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<RenderConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RenderConfiguration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RenderConfiguration IPersistableModel<RenderConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RenderConfiguration IPersistableModel<RenderConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<RenderConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="renderConfiguration"> The <see cref="RenderConfiguration"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(RenderConfiguration renderConfiguration)
         {
-            if (renderConfiguration == null)
+            if ((renderConfiguration == null))
             {
                 return null;
             }
@@ -76,7 +76,7 @@ namespace Azure.Analytics.PlanetaryComputer
         public static explicit operator RenderConfiguration(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeRenderConfiguration(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return RenderConfiguration.DeserializeRenderConfiguration(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -84,7 +84,7 @@ namespace Azure.Analytics.PlanetaryComputer
         void IJsonModel<RenderConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -92,8 +92,8 @@ namespace Azure.Analytics.PlanetaryComputer
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RenderConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RenderConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RenderConfiguration)} does not support writing '{format}' format.");
             }
@@ -119,7 +119,7 @@ namespace Azure.Analytics.PlanetaryComputer
             if (Optional.IsDefined(VectorOptions))
             {
                 writer.WritePropertyName("vectorOptions"u8);
-                writer.WriteObjectValue(VectorOptions, options);
+                writer.WriteObjectValue<RenderOptionVectorOptions>(VectorOptions, options);
             }
             if (Optional.IsDefined(MinZoom))
             {
@@ -129,7 +129,7 @@ namespace Azure.Analytics.PlanetaryComputer
             if (Optional.IsDefined(Legend))
             {
                 writer.WritePropertyName("legend"u8);
-                writer.WriteObjectValue(Legend, options);
+                writer.WriteObjectValue<RenderOptionLegend>(Legend, options);
             }
             if (Optional.IsCollectionDefined(Conditions))
             {
@@ -137,11 +137,11 @@ namespace Azure.Analytics.PlanetaryComputer
                 writer.WriteStartArray();
                 foreach (RenderOptionCondition item in Conditions)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<RenderOptionCondition>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -160,26 +160,26 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        RenderConfiguration IJsonModel<RenderConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RenderConfiguration IJsonModel<RenderConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RenderConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<RenderConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<RenderConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(RenderConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeRenderConfiguration(document.RootElement, options);
+            return RenderConfiguration.DeserializeRenderConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static RenderConfiguration DeserializeRenderConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -212,7 +212,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("type"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -226,7 +226,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("vectorOptions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -235,7 +235,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("minZoom"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -244,7 +244,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("legend"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -253,7 +253,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 }
                 if (prop.NameEquals("conditions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -265,7 +265,7 @@ namespace Azure.Analytics.PlanetaryComputer
                     conditions = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -279,7 +279,7 @@ namespace Azure.Analytics.PlanetaryComputer
                 vectorOptions,
                 minZoom,
                 legend,
-                conditions ?? new ChangeTrackingList<RenderOptionCondition>(),
+                (conditions ?? new ChangeTrackingList<RenderOptionCondition>()),
                 additionalBinaryDataProperties);
         }
     }

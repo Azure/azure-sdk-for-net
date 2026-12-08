@@ -17,13 +17,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override AgentOptimizationMutation PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationToolsMutation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationToolsMutation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAgentOptimizationToolsMutation(document.RootElement, options);
+                        return AgentOptimizationToolsMutation.DeserializeAgentOptimizationToolsMutation(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(AgentOptimizationToolsMutation)} does not support reading '{options.Format}' format.");
@@ -33,7 +33,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationToolsMutation>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationToolsMutation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -44,11 +44,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AgentOptimizationToolsMutation>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AgentOptimizationToolsMutation>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentOptimizationToolsMutation IPersistableModel<AgentOptimizationToolsMutation>.Create(BinaryData data, ModelReaderWriterOptions options) => (AgentOptimizationToolsMutation)PersistableModelCreateCore(data, options);
+        AgentOptimizationToolsMutation IPersistableModel<AgentOptimizationToolsMutation>.Create(BinaryData data, ModelReaderWriterOptions options) => ((AgentOptimizationToolsMutation)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentOptimizationToolsMutation>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<AgentOptimizationToolsMutation>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -66,8 +66,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationToolsMutation>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationToolsMutation>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentOptimizationToolsMutation)} does not support writing '{format}' format.");
             }
@@ -78,12 +78,12 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (ChatTool item in Value)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
                     }
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ChatTool>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -91,26 +91,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AgentOptimizationToolsMutation IJsonModel<AgentOptimizationToolsMutation>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (AgentOptimizationToolsMutation)JsonModelCreateCore(ref reader, options);
+        AgentOptimizationToolsMutation IJsonModel<AgentOptimizationToolsMutation>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((AgentOptimizationToolsMutation)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override AgentOptimizationMutation JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AgentOptimizationToolsMutation>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<AgentOptimizationToolsMutation>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(AgentOptimizationToolsMutation)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAgentOptimizationToolsMutation(document.RootElement, options);
+            return AgentOptimizationToolsMutation.DeserializeAgentOptimizationToolsMutation(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static AgentOptimizationToolsMutation DeserializeAgentOptimizationToolsMutation(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -126,14 +126,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("value"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<ChatTool> array = new List<ChatTool>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -145,12 +145,12 @@ namespace Azure.AI.Projects.Agents
                     value = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentOptimizationToolsMutation(@type, additionalBinaryDataProperties, value ?? new ChangeTrackingList<ChatTool>());
+            return new AgentOptimizationToolsMutation(@type, additionalBinaryDataProperties, (value ?? new ChangeTrackingList<ChatTool>()));
         }
     }
 }

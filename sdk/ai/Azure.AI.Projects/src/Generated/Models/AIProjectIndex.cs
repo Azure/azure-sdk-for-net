@@ -9,7 +9,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Index resource Definition
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AIProjectCosmosDBIndex"/>, <see cref="AzureAISearchIndex"/>, and <see cref="ManagedAzureAISearchIndex"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.AIProjectCosmosDBIndex"/>, <see cref="Azure.AI.Projects.AzureAISearchIndex"/>, and <see cref="Azure.AI.Projects.ManagedAzureAISearchIndex"/>.
     /// </summary>
     public abstract partial class AIProjectIndex
     {

@@ -21,13 +21,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TelephonyBindingListItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeTwilioTelephonyBindingListItem(document.RootElement, options);
+                        return TwilioTelephonyBindingListItem.DeserializeTwilioTelephonyBindingListItem(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(TwilioTelephonyBindingListItem)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<TwilioTelephonyBindingListItem>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<TwilioTelephonyBindingListItem>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TwilioTelephonyBindingListItem IPersistableModel<TwilioTelephonyBindingListItem>.Create(BinaryData data, ModelReaderWriterOptions options) => (TwilioTelephonyBindingListItem)PersistableModelCreateCore(data, options);
+        TwilioTelephonyBindingListItem IPersistableModel<TwilioTelephonyBindingListItem>.Create(BinaryData data, ModelReaderWriterOptions options) => ((TwilioTelephonyBindingListItem)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TwilioTelephonyBindingListItem>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<TwilioTelephonyBindingListItem>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -70,8 +70,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TwilioTelephonyBindingListItem)} does not support writing '{format}' format.");
             }
@@ -82,26 +82,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TwilioTelephonyBindingListItem IJsonModel<TwilioTelephonyBindingListItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (TwilioTelephonyBindingListItem)JsonModelCreateCore(ref reader, options);
+        TwilioTelephonyBindingListItem IJsonModel<TwilioTelephonyBindingListItem>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((TwilioTelephonyBindingListItem)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TelephonyBindingListItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<TwilioTelephonyBindingListItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(TwilioTelephonyBindingListItem)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeTwilioTelephonyBindingListItem(document.RootElement, options);
+            return TwilioTelephonyBindingListItem.DeserializeTwilioTelephonyBindingListItem(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static TwilioTelephonyBindingListItem DeserializeTwilioTelephonyBindingListItem(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -156,7 +156,7 @@ namespace Azure.AI.Projects.Agents
                     phoneNumber = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

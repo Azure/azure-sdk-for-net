@@ -12,7 +12,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 {
     /// <summary>
     /// Specify parameters for query matching
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="PrebuiltQueryMatchingPolicy"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.QuestionAnswering.Inference.PrebuiltQueryMatchingPolicy"/>.
     /// </summary>
     public abstract partial class MatchingPolicy
     {

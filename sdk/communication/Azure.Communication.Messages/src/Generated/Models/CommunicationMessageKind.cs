@@ -91,18 +91,18 @@ namespace Azure.Communication.Messages
 
         /// <summary> Converts a string to a <see cref="CommunicationMessageKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CommunicationMessageKind?(string value) => value == null ? (CommunicationMessageKind?)null : new CommunicationMessageKind(value);
+        public static implicit operator CommunicationMessageKind?(string value) => (value == null) ? ((CommunicationMessageKind?)null) : new CommunicationMessageKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is CommunicationMessageKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is CommunicationMessageKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(CommunicationMessageKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

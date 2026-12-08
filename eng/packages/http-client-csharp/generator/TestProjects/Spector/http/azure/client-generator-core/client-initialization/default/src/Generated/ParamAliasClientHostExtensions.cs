@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.ClientInitialization.DefaultClient
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ParamAliasClientHostExtensions
     {
         public static IClientBuilder AddParamAliasClient(this IHostApplicationBuilder host, string sectionName) => throw null;

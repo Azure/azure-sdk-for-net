@@ -11,7 +11,7 @@ using OpenAI.Responses;
 namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary> The output of a Fabric data agent tool call. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class FabricDataAgentToolCallOutput : ResponseItem
     {
         /// <summary> Initializes a new instance of <see cref="FabricDataAgentToolCallOutput"/>. </summary>

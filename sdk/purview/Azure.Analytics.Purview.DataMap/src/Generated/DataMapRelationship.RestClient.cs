@@ -59,7 +59,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/relationship/guid/", false);
             uri.AppendPath(guid, true);
-            if (extendedInfo != null)
+            if ((extendedInfo != null))
             {
                 uri.AppendQuery("extendedInfo", TypeFormatters.ConvertToString(extendedInfo), true);
             }

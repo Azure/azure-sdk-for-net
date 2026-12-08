@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Model.Inheritance.Recursive
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class RecursiveClientHostExtensions
     {
         public static IClientBuilder AddRecursiveClient(this IHostApplicationBuilder host, string sectionName) => throw null;

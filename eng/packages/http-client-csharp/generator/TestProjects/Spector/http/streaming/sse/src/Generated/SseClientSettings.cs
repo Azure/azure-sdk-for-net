@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Streaming.Sse
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class SseClientSettings : ClientSettings
     {
         public Uri Endpoint

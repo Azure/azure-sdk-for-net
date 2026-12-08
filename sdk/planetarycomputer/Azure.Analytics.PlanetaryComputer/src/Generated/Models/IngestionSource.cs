@@ -12,7 +12,7 @@ namespace Azure.Analytics.PlanetaryComputer
 {
     /// <summary>
     /// Ingestion Source
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ManagedIdentityIngestionSource"/> and <see cref="SharedAccessSignatureTokenIngestionSource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.PlanetaryComputer.ManagedIdentityIngestionSource"/> and <see cref="Azure.Analytics.PlanetaryComputer.SharedAccessSignatureTokenIngestionSource"/>.
     /// </summary>
     public abstract partial class IngestionSource
     {

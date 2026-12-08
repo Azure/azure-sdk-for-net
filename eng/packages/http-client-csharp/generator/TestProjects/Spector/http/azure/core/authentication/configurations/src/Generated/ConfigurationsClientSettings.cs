@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Specs.Azure.Core.Authentication.Configurations
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ConfigurationsClientSettings : ClientSettings
     {
         public Uri Endpoint

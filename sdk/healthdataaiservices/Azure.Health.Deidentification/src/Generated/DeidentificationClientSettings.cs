@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Health.Deidentification
 {
     /// <summary> Represents the settings used to configure a <see cref="DeidentificationClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class DeidentificationClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -28,12 +28,12 @@ namespace Azure.Health.Deidentification
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new DeidentificationClientOptions(optionsSection);
+                this.Options = new DeidentificationClientOptions(optionsSection);
             }
         }
     }

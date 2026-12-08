@@ -68,7 +68,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetBusinessMetadataByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetBusinessMetadataByIdRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -100,7 +100,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetBusinessMetadataByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetBusinessMetadataByIdRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -120,8 +120,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetBusinessMetadataById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasBusinessMetadataDef)result, result);
+            Response result = this.GetBusinessMetadataById(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasBusinessMetadataDef)result), result);
         }
 
         /// <summary> Get the businessMetadata definition for the given guid. </summary>
@@ -134,8 +134,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetBusinessMetadataByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasBusinessMetadataDef)result, result);
+            Response result = await this.GetBusinessMetadataByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasBusinessMetadataDef)result), result);
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetBusinessMetadataByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetBusinessMetadataByNameRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -192,7 +192,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetBusinessMetadataByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetBusinessMetadataByNameRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -212,8 +212,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetBusinessMetadataByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasBusinessMetadataDef)result, result);
+            Response result = this.GetBusinessMetadataByName(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasBusinessMetadataDef)result), result);
         }
 
         /// <summary> Get the businessMetadata definition by it's name (unique). </summary>
@@ -226,8 +226,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetBusinessMetadataByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasBusinessMetadataDef)result, result);
+            Response result = await this.GetBusinessMetadataByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasBusinessMetadataDef)result), result);
         }
 
         /// <summary>
@@ -252,7 +252,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetClassificationByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetClassificationByIdRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -284,7 +284,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetClassificationByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetClassificationByIdRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -304,8 +304,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetClassificationById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasClassificationDef)result, result);
+            Response result = this.GetClassificationById(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasClassificationDef)result), result);
         }
 
         /// <summary> Get the classification definition for the given GUID. </summary>
@@ -318,8 +318,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetClassificationByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasClassificationDef)result, result);
+            Response result = await this.GetClassificationByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasClassificationDef)result), result);
         }
 
         /// <summary>
@@ -344,7 +344,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetClassificationByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetClassificationByNameRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -376,7 +376,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetClassificationByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetClassificationByNameRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -396,8 +396,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetClassificationByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasClassificationDef)result, result);
+            Response result = this.GetClassificationByName(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasClassificationDef)result), result);
         }
 
         /// <summary> Get the classification definition by its name (unique). </summary>
@@ -410,8 +410,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetClassificationByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasClassificationDef)result, result);
+            Response result = await this.GetClassificationByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasClassificationDef)result), result);
         }
 
         /// <summary>
@@ -436,7 +436,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetEntityByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetEntityByIdRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -468,7 +468,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetEntityByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetEntityByIdRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -488,8 +488,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetEntityById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityDef)result, result);
+            Response result = this.GetEntityById(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEntityDef)result), result);
         }
 
         /// <summary> Get the Entity definition for the given GUID. </summary>
@@ -502,8 +502,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetEntityByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityDef)result, result);
+            Response result = await this.GetEntityByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEntityDef)result), result);
         }
 
         /// <summary>
@@ -528,7 +528,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetEntityByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetEntityByNameRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -560,7 +560,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetEntityByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetEntityByNameRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -580,8 +580,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetEntityByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEntityDef)result, result);
+            Response result = this.GetEntityByName(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEntityDef)result), result);
         }
 
         /// <summary> Get the entity definition by its name (unique). </summary>
@@ -594,8 +594,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetEntityByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEntityDef)result, result);
+            Response result = await this.GetEntityByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEntityDef)result), result);
         }
 
         /// <summary>
@@ -620,7 +620,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetEnumByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetEnumByIdRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -652,7 +652,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetEnumByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetEnumByIdRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -672,8 +672,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetEnumById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEnumDef)result, result);
+            Response result = this.GetEnumById(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEnumDef)result), result);
         }
 
         /// <summary> Get the enum definition for the given GUID. </summary>
@@ -686,8 +686,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetEnumByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEnumDef)result, result);
+            Response result = await this.GetEnumByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEnumDef)result), result);
         }
 
         /// <summary>
@@ -712,7 +712,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetEnumByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetEnumByNameRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -744,7 +744,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetEnumByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetEnumByNameRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -764,8 +764,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetEnumByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasEnumDef)result, result);
+            Response result = this.GetEnumByName(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasEnumDef)result), result);
         }
 
         /// <summary> Get the enum definition by its name (unique). </summary>
@@ -778,8 +778,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetEnumByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasEnumDef)result, result);
+            Response result = await this.GetEnumByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasEnumDef)result), result);
         }
 
         /// <summary>
@@ -804,7 +804,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetRelationshipByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetRelationshipByIdRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -836,7 +836,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetRelationshipByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetRelationshipByIdRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -856,8 +856,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetRelationshipById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationshipDef)result, result);
+            Response result = this.GetRelationshipById(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasRelationshipDef)result), result);
         }
 
         /// <summary> Get the relationship definition for the given GUID. </summary>
@@ -870,8 +870,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetRelationshipByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationshipDef)result, result);
+            Response result = await this.GetRelationshipByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasRelationshipDef)result), result);
         }
 
         /// <summary>
@@ -896,7 +896,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetRelationshipByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetRelationshipByNameRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -928,7 +928,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetRelationshipByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetRelationshipByNameRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -948,8 +948,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetRelationshipByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasRelationshipDef)result, result);
+            Response result = this.GetRelationshipByName(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasRelationshipDef)result), result);
         }
 
         /// <summary> Get the relationship definition by its name (unique). </summary>
@@ -962,8 +962,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetRelationshipByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasRelationshipDef)result, result);
+            Response result = await this.GetRelationshipByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasRelationshipDef)result), result);
         }
 
         /// <summary>
@@ -988,7 +988,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetStructByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetStructByIdRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1020,7 +1020,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetStructByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetStructByIdRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1040,8 +1040,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetStructById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasStructDef)result, result);
+            Response result = this.GetStructById(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasStructDef)result), result);
         }
 
         /// <summary> Get the struct definition for the given GUID. </summary>
@@ -1054,8 +1054,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetStructByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasStructDef)result, result);
+            Response result = await this.GetStructByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasStructDef)result), result);
         }
 
         /// <summary>
@@ -1080,7 +1080,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetStructByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetStructByNameRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1112,7 +1112,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetStructByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetStructByNameRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1132,8 +1132,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetStructByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasStructDef)result, result);
+            Response result = this.GetStructByName(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasStructDef)result), result);
         }
 
         /// <summary> Get the struct definition by its name (unique). </summary>
@@ -1146,8 +1146,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetStructByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasStructDef)result, result);
+            Response result = await this.GetStructByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasStructDef)result), result);
         }
 
         /// <summary>
@@ -1172,7 +1172,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetByIdRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1204,7 +1204,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetByIdRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1224,8 +1224,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypeDef)result, result);
+            Response result = this.GetById(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasTypeDef)result), result);
         }
 
         /// <summary> Get the type definition for the given GUID. </summary>
@@ -1238,8 +1238,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypeDef)result, result);
+            Response result = await this.GetByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasTypeDef)result), result);
         }
 
         /// <summary>
@@ -1264,7 +1264,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetByNameRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1296,7 +1296,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetByNameRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1316,8 +1316,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypeDef)result, result);
+            Response result = this.GetByName(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasTypeDef)result), result);
         }
 
         /// <summary> Get the type definition by its name (unique). </summary>
@@ -1330,8 +1330,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypeDef)result, result);
+            Response result = await this.GetByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasTypeDef)result), result);
         }
 
         /// <summary>
@@ -1356,7 +1356,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateDeleteRequest(name, context);
+                using HttpMessage message = this.CreateDeleteRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1388,7 +1388,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateDeleteRequest(name, context);
+                using HttpMessage message = this.CreateDeleteRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1408,7 +1408,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return Delete(name, cancellationToken.ToRequestContext());
+            return this.Delete(name, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete API for type identified by its name. </summary>
@@ -1421,7 +1421,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return await DeleteAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1447,7 +1447,7 @@ namespace Azure.Analytics.Purview.DataMap
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTypeDefinitionRequest(includeTermTemplate, @type, context);
+                using HttpMessage message = this.CreateGetTypeDefinitionRequest(includeTermTemplate, @type, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1480,7 +1480,7 @@ namespace Azure.Analytics.Purview.DataMap
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetTypeDefinitionRequest(includeTermTemplate, @type, context);
+                using HttpMessage message = this.CreateGetTypeDefinitionRequest(includeTermTemplate, @type, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1501,8 +1501,8 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<AtlasTypesDef> GetTypeDefinition(bool? includeTermTemplate = default, TypeCategory? @type = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetTypeDefinition(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = this.GetTypeDefinition(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasTypesDef)result), result);
         }
 
         /// <summary> List all type definitions in bulk. </summary>
@@ -1516,8 +1516,8 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<AtlasTypesDef>> GetTypeDefinitionAsync(bool? includeTermTemplate = default, TypeCategory? @type = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetTypeDefinitionAsync(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = await this.GetTypeDefinitionAsync(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasTypesDef)result), result);
         }
 
         /// <summary>
@@ -1541,7 +1541,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchCreateRequest(content, context);
+                using HttpMessage message = this.CreateBatchCreateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1572,7 +1572,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchCreateRequest(content, context);
+                using HttpMessage message = this.CreateBatchCreateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1591,8 +1591,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchCreate(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = this.BatchCreate(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasTypesDef)result), result);
         }
 
         /// <summary> Create all atlas type definitions in bulk. Please avoid recreating existing types. </summary>
@@ -1604,8 +1604,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchCreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = await this.BatchCreateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasTypesDef)result), result);
         }
 
         /// <summary>
@@ -1630,7 +1630,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchUpdateRequest(content, context);
+                using HttpMessage message = this.CreateBatchUpdateRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1662,7 +1662,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchUpdateRequest(content, context);
+                using HttpMessage message = this.CreateBatchUpdateRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1684,8 +1684,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchUpdate(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = this.BatchUpdate(body, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AtlasTypesDef)result), result);
         }
 
         /// <summary>
@@ -1700,8 +1700,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchUpdateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AtlasTypesDef)result, result);
+            Response result = await this.BatchUpdateAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AtlasTypesDef)result), result);
         }
 
         /// <summary>
@@ -1725,7 +1725,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchDeleteRequest(content, context);
+                using HttpMessage message = this.CreateBatchDeleteRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1756,7 +1756,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchDeleteRequest(content, context);
+                using HttpMessage message = this.CreateBatchDeleteRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1775,7 +1775,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return BatchDelete(body, cancellationToken.ToRequestContext());
+            return this.BatchDelete(body, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete API for all types in bulk. </summary>
@@ -1787,7 +1787,7 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            return await BatchDeleteAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.BatchDeleteAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1813,7 +1813,7 @@ namespace Azure.Analytics.Purview.DataMap
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetHeadersRequest(includeTermTemplate, @type, context);
+                using HttpMessage message = this.CreateGetHeadersRequest(includeTermTemplate, @type, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1846,7 +1846,7 @@ namespace Azure.Analytics.Purview.DataMap
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetHeadersRequest(includeTermTemplate, @type, context);
+                using HttpMessage message = this.CreateGetHeadersRequest(includeTermTemplate, @type, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1867,7 +1867,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<IReadOnlyList<AtlasTypeDefHeader>> GetHeaders(bool? includeTermTemplate = default, TypeCategory? @type = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetHeaders(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext());
+            Response result = this.GetHeaders(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext());
             List<AtlasTypeDefHeader> value = new List<AtlasTypeDefHeader>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -1875,7 +1875,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasTypeDefHeader.DeserializeAtlasTypeDefHeader(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasTypeDefHeader>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasTypeDefHeader>)value), result);
         }
 
         /// <summary> List all type definitions returned as a list of minimal information header. </summary>
@@ -1889,7 +1889,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<IReadOnlyList<AtlasTypeDefHeader>>> GetHeadersAsync(bool? includeTermTemplate = default, TypeCategory? @type = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetHeadersAsync(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetHeadersAsync(includeTermTemplate, @type?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<AtlasTypeDefHeader> value = new List<AtlasTypeDefHeader>();
             BinaryData data = result.Content;
             using JsonDocument document = JsonDocument.Parse(data);
@@ -1897,7 +1897,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 value.Add(AtlasTypeDefHeader.DeserializeAtlasTypeDefHeader(item, ModelSerializationExtensions.WireOptions));
             }
-            return Response.FromValue((IReadOnlyList<AtlasTypeDefHeader>)value, result);
+            return Response.FromValue(((IReadOnlyList<AtlasTypeDefHeader>)value), result);
         }
 
         /// <summary>
@@ -1922,7 +1922,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetTermTemplateByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetTermTemplateByIdRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1954,7 +1954,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetTermTemplateByIdRequest(guid, context);
+                using HttpMessage message = this.CreateGetTermTemplateByIdRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1974,8 +1974,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetTermTemplateById(guid, cancellationToken.ToRequestContext());
-            return Response.FromValue((TermTemplateDef)result, result);
+            Response result = this.GetTermTemplateById(guid, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TermTemplateDef)result), result);
         }
 
         /// <summary> Get the term template definition for the given GUID. </summary>
@@ -1988,8 +1988,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetTermTemplateByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TermTemplateDef)result, result);
+            Response result = await this.GetTermTemplateByIdAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TermTemplateDef)result), result);
         }
 
         /// <summary>
@@ -2014,7 +2014,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetTermTemplateByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetTermTemplateByNameRequest(name, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2046,7 +2046,7 @@ namespace Azure.Analytics.Purview.DataMap
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                using HttpMessage message = CreateGetTermTemplateByNameRequest(name, context);
+                using HttpMessage message = this.CreateGetTermTemplateByNameRequest(name, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2066,8 +2066,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = GetTermTemplateByName(name, cancellationToken.ToRequestContext());
-            return Response.FromValue((TermTemplateDef)result, result);
+            Response result = this.GetTermTemplateByName(name, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TermTemplateDef)result), result);
         }
 
         /// <summary> Get the term template definition by its name (unique). </summary>
@@ -2080,8 +2080,8 @@ namespace Azure.Analytics.Purview.DataMap
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            Response result = await GetTermTemplateByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TermTemplateDef)result, result);
+            Response result = await this.GetTermTemplateByNameAsync(name, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TermTemplateDef)result), result);
         }
     }
 }

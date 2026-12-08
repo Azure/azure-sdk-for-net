@@ -26,13 +26,13 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchIndexResponse PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexResponse>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexResponse>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchIndexResponse(document.RootElement, options);
+                        return SearchIndexResponse.DeserializeSearchIndexResponse(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SearchIndexResponse)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexResponse>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexResponse>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -53,11 +53,11 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchIndexResponse>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchIndexResponse>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexResponse IPersistableModel<SearchIndexResponse>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SearchIndexResponse IPersistableModel<SearchIndexResponse>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchIndexResponse>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -67,7 +67,7 @@ namespace Azure.Search.Documents.Indexes.Models
         void IJsonModel<SearchIndexResponse>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -75,8 +75,8 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexResponse>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexResponse>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchIndexResponse)} does not support writing '{format}' format.");
             }
@@ -93,14 +93,14 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (SearchField item in Fields)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchField>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(GraphProfile))
             {
                 writer.WritePropertyName("graphProfile"u8);
-                writer.WriteObjectValue(GraphProfile, options);
+                writer.WriteObjectValue<GraphProfile>(GraphProfile, options);
             }
             if (Optional.IsCollectionDefined(ScoringProfiles))
             {
@@ -108,7 +108,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (ScoringProfile item in ScoringProfiles)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ScoringProfile>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -119,10 +119,10 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(CorsOptions, _corsOptionsIsDefined))
             {
-                if (CorsOptions != null)
+                if ((CorsOptions != null))
                 {
                     writer.WritePropertyName("corsOptions"u8);
-                    writer.WriteObjectValue(CorsOptions, options);
+                    writer.WriteObjectValue<CorsOptions>(CorsOptions, options);
                 }
                 else
                 {
@@ -135,7 +135,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (SearchSuggester item in Suggesters)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SearchSuggester>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -145,7 +145,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (LexicalAnalyzer item in Analyzers)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<LexicalAnalyzer>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -155,7 +155,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (LexicalTokenizer item in Tokenizers)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<LexicalTokenizer>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -165,7 +165,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (TokenFilter item in TokenFilters)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<TokenFilter>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -175,7 +175,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (CharFilter item in CharFilters)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<CharFilter>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -185,16 +185,16 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WriteStartArray();
                 foreach (LexicalNormalizer item in Normalizers)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<LexicalNormalizer>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(EncryptionKey, _encryptionKeyIsDefined))
             {
-                if (EncryptionKey != null)
+                if ((EncryptionKey != null))
                 {
                     writer.WritePropertyName("encryptionKey"u8);
-                    writer.WriteObjectValue(EncryptionKey, options);
+                    writer.WriteObjectValue<SearchResourceEncryptionKey>(EncryptionKey, options);
                 }
                 else
                 {
@@ -204,14 +204,14 @@ namespace Azure.Search.Documents.Indexes.Models
             if (Optional.IsDefined(Similarity))
             {
                 writer.WritePropertyName("similarity"u8);
-                writer.WriteObjectValue(Similarity, options);
+                writer.WriteObjectValue<SimilarityAlgorithm>(Similarity, options);
             }
             if (Optional.IsDefined(SemanticSearch, _semanticSearchIsDefined))
             {
-                if (SemanticSearch != null)
+                if ((SemanticSearch != null))
                 {
                     writer.WritePropertyName("semantic"u8);
-                    writer.WriteObjectValue(SemanticSearch, options);
+                    writer.WriteObjectValue<SemanticSearch>(SemanticSearch, options);
                 }
                 else
                 {
@@ -220,10 +220,10 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(VectorSearch, _vectorSearchIsDefined))
             {
-                if (VectorSearch != null)
+                if ((VectorSearch != null))
                 {
                     writer.WritePropertyName("vectorSearch"u8);
-                    writer.WriteObjectValue(VectorSearch, options);
+                    writer.WriteObjectValue<VectorSearch>(VectorSearch, options);
                 }
                 else
                 {
@@ -232,7 +232,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(PermissionFilterOption, _permissionFilterOptionIsDefined))
             {
-                if (PermissionFilterOption != null)
+                if ((PermissionFilterOption != null))
                 {
                     writer.WritePropertyName("permissionFilterOption"u8);
                     writer.WriteStringValue(PermissionFilterOption.Value.ToString());
@@ -244,7 +244,7 @@ namespace Azure.Search.Documents.Indexes.Models
             }
             if (Optional.IsDefined(PurviewEnabled, _purviewEnabledIsDefined))
             {
-                if (PurviewEnabled != null)
+                if ((PurviewEnabled != null))
                 {
                     writer.WritePropertyName("purviewEnabled"u8);
                     writer.WriteBooleanValue(PurviewEnabled.Value);
@@ -257,19 +257,19 @@ namespace Azure.Search.Documents.Indexes.Models
             if (Optional.IsDefined(SharePointConnectorAppRegistration))
             {
                 writer.WritePropertyName("sharePointConnectorAppRegistration"u8);
-                writer.WriteObjectValue(SharePointConnectorAppRegistration, options);
+                writer.WriteObjectValue<SharePointConnectorAppRegistration>(SharePointConnectorAppRegistration, options);
             }
             if (Optional.IsDefined(OneLakeSecuritySource))
             {
                 writer.WritePropertyName("oneLakeSecuritySource"u8);
-                writer.WriteObjectValue(OneLakeSecuritySource, options);
+                writer.WriteObjectValue<OneLakeSecuritySource>(OneLakeSecuritySource, options);
             }
             if (Optional.IsDefined(ETag))
             {
                 writer.WritePropertyName("@odata.etag"u8);
                 writer.WriteStringValue(ETag.Value.ToString());
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -288,26 +288,26 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchIndexResponse IJsonModel<SearchIndexResponse>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SearchIndexResponse IJsonModel<SearchIndexResponse>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchIndexResponse JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchIndexResponse>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchIndexResponse>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchIndexResponse)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchIndexResponse(document.RootElement, options);
+            return SearchIndexResponse.DeserializeSearchIndexResponse(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchIndexResponse DeserializeSearchIndexResponse(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -354,7 +354,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("fields"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -368,7 +368,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("graphProfile"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -377,7 +377,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("scoringProfiles"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -397,7 +397,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("corsOptions"u8))
                 {
                     corsOptionsIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         corsOptions = null;
                         continue;
@@ -407,7 +407,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("suggesters"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -421,7 +421,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("analyzers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -435,7 +435,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("tokenizers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -449,7 +449,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("tokenFilters"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -463,7 +463,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("charFilters"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -477,7 +477,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("normalizers"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -492,7 +492,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("encryptionKey"u8))
                 {
                     encryptionKeyIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         encryptionKey = null;
                         continue;
@@ -502,7 +502,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("similarity"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -512,7 +512,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("semantic"u8))
                 {
                     semanticSearchIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         semanticSearch = null;
                         continue;
@@ -523,7 +523,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("vectorSearch"u8))
                 {
                     vectorSearchIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         vectorSearch = null;
                         continue;
@@ -534,7 +534,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("permissionFilterOption"u8))
                 {
                     permissionFilterOptionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         permissionFilterOption = null;
                         continue;
@@ -545,7 +545,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 if (prop.NameEquals("purviewEnabled"u8))
                 {
                     purviewEnabledIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         purviewEnabled = null;
                         continue;
@@ -555,7 +555,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("sharePointConnectorAppRegistration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -564,7 +564,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("oneLakeSecuritySource"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -573,14 +573,14 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("@odata.etag"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     eTag = new ETag(prop.Value.GetString());
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -588,17 +588,17 @@ namespace Azure.Search.Documents.Indexes.Models
             return new SearchIndexResponse(
                 name,
                 description,
-                fields ?? new ChangeTrackingList<SearchField>(),
+                (fields ?? new ChangeTrackingList<SearchField>()),
                 graphProfile,
-                scoringProfiles ?? new ChangeTrackingList<ScoringProfile>(),
+                (scoringProfiles ?? new ChangeTrackingList<ScoringProfile>()),
                 defaultScoringProfile,
                 corsOptions,
-                suggesters ?? new ChangeTrackingList<SearchSuggester>(),
-                analyzers ?? new ChangeTrackingList<LexicalAnalyzer>(),
-                tokenizers ?? new ChangeTrackingList<LexicalTokenizer>(),
-                tokenFilters ?? new ChangeTrackingList<TokenFilter>(),
-                charFilters ?? new ChangeTrackingList<CharFilter>(),
-                normalizers ?? new ChangeTrackingList<LexicalNormalizer>(),
+                (suggesters ?? new ChangeTrackingList<SearchSuggester>()),
+                (analyzers ?? new ChangeTrackingList<LexicalAnalyzer>()),
+                (tokenizers ?? new ChangeTrackingList<LexicalTokenizer>()),
+                (tokenFilters ?? new ChangeTrackingList<TokenFilter>()),
+                (charFilters ?? new ChangeTrackingList<CharFilter>()),
+                (normalizers ?? new ChangeTrackingList<LexicalNormalizer>()),
                 encryptionKey,
                 similarity,
                 semanticSearch,

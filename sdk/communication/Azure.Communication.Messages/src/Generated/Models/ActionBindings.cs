@@ -12,7 +12,7 @@ namespace Azure.Communication.Messages
 {
     /// <summary>
     /// Binding actions to the interactive message.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.Channels.WhatsAppButtonActionBindings"/>, <see cref="Models.Channels.WhatsAppListActionBindings"/>, and <see cref="Models.Channels.WhatsAppUrlActionBindings"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppButtonActionBindings"/>, <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppListActionBindings"/>, and <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppUrlActionBindings"/>.
     /// </summary>
     public abstract partial class ActionBindings
     {

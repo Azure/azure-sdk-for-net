@@ -13,7 +13,7 @@ using Azure.Core;
 
 namespace _Type.Model.Inheritance.SingleDiscriminator
 {
-    [PersistableModelProxy(typeof(UnknownBird))]
+    [PersistableModelProxyAttribute(typeof(UnknownBird))]
     public abstract partial class Bird : IJsonModel<Bird>
     {
         internal Bird() => throw null;

@@ -16,7 +16,7 @@ namespace Azure.Security.KeyVault.Certificates
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PlatformManaged"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Certificates.PlatformManaged"/>. </summary>
         /// <param name="certificateUsage"> The intended usage of the certificate. </param>
         /// <param name="metadata"> JSON-formatted platform managed metadata. The schema is intentionally undefined as this feature is currently intended for internal use only. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>

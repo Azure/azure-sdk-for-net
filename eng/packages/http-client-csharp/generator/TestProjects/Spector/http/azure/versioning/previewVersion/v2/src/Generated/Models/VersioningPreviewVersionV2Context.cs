@@ -10,8 +10,8 @@ using Specs.Azure.Versioning.PreviewVersion;
 
 namespace Versioning.PreviewVersion.V2
 {
-    [ModelReaderWriterBuildable(typeof(ListWidgetsResult))]
-    [ModelReaderWriterBuildable(typeof(Widget))]
+    [ModelReaderWriterBuildableAttribute(typeof(ListWidgetsResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(Widget))]
     public partial class VersioningPreviewVersionV2Context : ModelReaderWriterContext
     {
     }

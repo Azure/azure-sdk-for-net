@@ -15,7 +15,7 @@ namespace Azure.Communication.Messages
         /// <summary> Initializes a new instance of <see cref="UnknownMessageTemplateBindings"/>. </summary>
         /// <param name="kind"> The type discriminator describing a template bindings type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownMessageTemplateBindings(MessageTemplateBindingsKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownMessageTemplateBindings(MessageTemplateBindingsKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

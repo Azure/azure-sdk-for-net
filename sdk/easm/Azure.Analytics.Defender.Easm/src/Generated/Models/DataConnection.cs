@@ -12,7 +12,7 @@ namespace Azure.Analytics.Defender.Easm
 {
     /// <summary>
     /// The DataConnection.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureDataExplorerDataConnection"/> and <see cref="LogAnalyticsDataConnection"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.Defender.Easm.AzureDataExplorerDataConnection"/> and <see cref="Azure.Analytics.Defender.Easm.LogAnalyticsDataConnection"/>.
     /// </summary>
     public abstract partial class DataConnection
     {

@@ -429,7 +429,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary>
         /// Configurations of a target resource. This varies with the kind of resource.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="LoadTesting.FunctionFlexConsumptionTargetResourceConfigurations"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.FunctionFlexConsumptionTargetResourceConfigurations"/>.
         /// </summary>
         /// <param name="kind"> Kind of the resource for which the configurations apply. </param>
         /// <returns> A new <see cref="LoadTesting.TargetResourceConfigurations"/> instance for mocking. </returns>
@@ -459,7 +459,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary>
         /// Trigger model.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="LoadTesting.ScheduleTestsTrigger"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.ScheduleTestsTrigger"/>.
         /// </summary>
         /// <param name="triggerId"> The unique identifier of the trigger. </param>
         /// <param name="displayName"> The name of the trigger. </param>
@@ -546,7 +546,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary>
         /// Recurrence model.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="LoadTesting.DailyRecurrence"/>, <see cref="LoadTesting.HourlyRecurrence"/>, <see cref="LoadTesting.MonthlyRecurrenceByDates"/>, <see cref="LoadTesting.MonthlyRecurrenceByWeekDays"/>, <see cref="LoadTesting.RecurrenceWithCron"/>, and <see cref="LoadTesting.WeeklyRecurrence"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.DailyRecurrence"/>, <see cref="Azure.Developer.LoadTesting.HourlyRecurrence"/>, <see cref="Azure.Developer.LoadTesting.MonthlyRecurrenceByDates"/>, <see cref="Azure.Developer.LoadTesting.MonthlyRecurrenceByWeekDays"/>, <see cref="Azure.Developer.LoadTesting.RecurrenceWithCron"/>, and <see cref="Azure.Developer.LoadTesting.WeeklyRecurrence"/>.
         /// </summary>
         /// <param name="frequency"> Frequency of the recurrence. </param>
         /// <param name="recurrenceEnd"> Recurrence end model. You can specify the end either by providing a numberOfOccurrences (which will end the recurrence after the specified number of occurrences) or by providing an endDateTime (which will end the recurrence after the specified date). If neither value is provided, the recurrence will continue until it is manually ended. However, if both values are provided, an error will be thrown. </param>
@@ -637,7 +637,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary>
         /// Notification rule model.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="LoadTesting.TestsNotificationRule"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.TestsNotificationRule"/>.
         /// </summary>
         /// <param name="notificationRuleId"> The unique identifier of the notification rule. </param>
         /// <param name="displayName"> The name of the notification rule. </param>
@@ -700,7 +700,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary>
         /// The notification event filter for Tests scope.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="LoadTesting.TestRunEndedNotificationEventFilter"/>, <see cref="LoadTesting.TestRunStartedNotificationEventFilter"/>, <see cref="LoadTesting.TriggerCompletedNotificationEventFilter"/>, and <see cref="LoadTesting.TriggerDisabledNotificationEventFilter"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.TestRunEndedNotificationEventFilter"/>, <see cref="Azure.Developer.LoadTesting.TestRunStartedNotificationEventFilter"/>, <see cref="Azure.Developer.LoadTesting.TriggerCompletedNotificationEventFilter"/>, and <see cref="Azure.Developer.LoadTesting.TriggerDisabledNotificationEventFilter"/>.
         /// </summary>
         /// <param name="kind"> The event type. </param>
         /// <returns> A new <see cref="LoadTesting.TestsNotificationEventFilter"/> instance for mocking. </returns>

@@ -72,18 +72,18 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="KnowledgeSourceIngestionPermissionOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KnowledgeSourceIngestionPermissionOption?(string value) => value == null ? (KnowledgeSourceIngestionPermissionOption?)null : new KnowledgeSourceIngestionPermissionOption(value);
+        public static implicit operator KnowledgeSourceIngestionPermissionOption?(string value) => (value == null) ? ((KnowledgeSourceIngestionPermissionOption?)null) : new KnowledgeSourceIngestionPermissionOption(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is KnowledgeSourceIngestionPermissionOption other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is KnowledgeSourceIngestionPermissionOption other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(KnowledgeSourceIngestionPermissionOption other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

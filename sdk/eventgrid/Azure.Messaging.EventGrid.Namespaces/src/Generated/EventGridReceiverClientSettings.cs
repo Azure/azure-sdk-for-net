@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Messaging.EventGrid.Namespaces
 {
     /// <summary> Represents the settings used to configure a <see cref="EventGridReceiverClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class EventGridReceiverClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>

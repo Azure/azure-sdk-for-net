@@ -9,11 +9,11 @@ using System.ClientModel.Primitives;
 
 namespace Specs.Azure.ClientGenerator.Core.Lro.OperationId
 {
-    [ModelReaderWriterBuildable(typeof(DocumentAnalysisResult))]
-    [ModelReaderWriterBuildable(typeof(DocumentAnalysisStatus))]
-    [ModelReaderWriterBuildable(typeof(TranslationResult))]
-    [ModelReaderWriterBuildable(typeof(TranslationStatus))]
-    [ModelReaderWriterBuildable(typeof(TranslationWithPathStatus))]
+    [ModelReaderWriterBuildableAttribute(typeof(DocumentAnalysisResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(DocumentAnalysisStatus))]
+    [ModelReaderWriterBuildableAttribute(typeof(TranslationResult))]
+    [ModelReaderWriterBuildableAttribute(typeof(TranslationStatus))]
+    [ModelReaderWriterBuildableAttribute(typeof(TranslationWithPathStatus))]
     public partial class SpecsAzureClientGeneratorCoreLroOperationIdContext : ModelReaderWriterContext
     {
     }

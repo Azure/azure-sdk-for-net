@@ -9,7 +9,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// DatasetVersion Definition
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="FileDataset"/> and <see cref="FolderDataset"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.FileDataset"/> and <see cref="Azure.AI.Projects.FolderDataset"/>.
     /// </summary>
     public abstract partial class AIProjectDataset
     {

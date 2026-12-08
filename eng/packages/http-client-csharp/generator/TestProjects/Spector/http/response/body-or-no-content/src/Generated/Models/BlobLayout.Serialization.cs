@@ -26,7 +26,7 @@ namespace Response.BodyOrNoContent
 
         string IPersistableModel<BlobLayout>.GetFormatFromOptions(ModelReaderWriterOptions options) => throw null;
 
-        public static explicit operator BlobLayout(Azure.Response response) => throw null;
+        public static explicit operator BlobLayout(global::Azure.Response response) => throw null;
 
         void IJsonModel<BlobLayout>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw null;
 

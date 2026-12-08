@@ -29,20 +29,20 @@ namespace Azure.Health.Deidentification
             {
                 paramStartIndex = 1;
             }
-            if (paramStartIndex == -1)
+            if ((paramStartIndex == -1))
             {
                 string prefixedPattern = string.Concat("&", searchPattern);
                 int prefixedIndex = currentQuery.IndexOf(prefixedPattern);
-                if (prefixedIndex >= 0)
+                if ((prefixedIndex >= 0))
                 {
-                    paramStartIndex = prefixedIndex + 1;
+                    paramStartIndex = (prefixedIndex + 1);
                 }
             }
-            if (paramStartIndex >= 0)
+            if ((paramStartIndex >= 0))
             {
-                int valueStartIndex = paramStartIndex + searchPattern.Length;
+                int valueStartIndex = (paramStartIndex + searchPattern.Length);
                 int valueEndIndex = currentQuery.IndexOf('&', valueStartIndex);
-                if (valueEndIndex == -1)
+                if ((valueEndIndex == -1))
                 {
                     valueEndIndex = currentQuery.Length;
                 }

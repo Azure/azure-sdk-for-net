@@ -28,8 +28,8 @@ namespace Azure.Search.Documents.Indexes
 
         /// <summary> Initializes a new instance of SearchIndexerClient from a <see cref="SearchIndexerClientSettings"/>. </summary>
         /// <param name="settings"> The settings for SearchIndexerClient. </param>
-        [Experimental("SCME0002")]
-        public SearchIndexerClient(SearchIndexerClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public SearchIndexerClient(SearchIndexerClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -60,7 +60,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateDataSourceConnectionRequest(dataSourceConnectionName, content, matchConditions, skipIndexerResetRequirementForCache, context);
+                using HttpMessage message = this.CreateCreateOrUpdateDataSourceConnectionRequest(dataSourceConnectionName, content, matchConditions, skipIndexerResetRequirementForCache, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -91,7 +91,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateDataSourceConnectionRequest(dataSourceConnectionName, content, matchConditions, skipIndexerResetRequirementForCache, context);
+                using HttpMessage message = this.CreateCreateOrUpdateDataSourceConnectionRequest(dataSourceConnectionName, content, matchConditions, skipIndexerResetRequirementForCache, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -110,8 +110,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SearchIndexerDataSourceConnection> CreateOrUpdateDataSourceConnection(string dataSourceConnectionName, SearchIndexerDataSourceConnection dataSource, MatchConditions matchConditions = default, bool? skipIndexerResetRequirementForCache = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateDataSourceConnection(dataSourceConnectionName, dataSource, matchConditions, skipIndexerResetRequirementForCache, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexerDataSourceConnection)result, result);
+            Response result = this.CreateOrUpdateDataSourceConnection(dataSourceConnectionName, dataSource, matchConditions, skipIndexerResetRequirementForCache, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexerDataSourceConnection)result), result);
         }
 
         /// <summary> Creates a new datasource or updates a datasource if it already exists. </summary>
@@ -123,8 +123,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SearchIndexerDataSourceConnection>> CreateOrUpdateDataSourceConnectionAsync(string dataSourceConnectionName, SearchIndexerDataSourceConnection dataSource, MatchConditions matchConditions = default, bool? skipIndexerResetRequirementForCache = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateDataSourceConnectionAsync(dataSourceConnectionName, dataSource, matchConditions, skipIndexerResetRequirementForCache, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexerDataSourceConnection)result, result);
+            Response result = await this.CreateOrUpdateDataSourceConnectionAsync(dataSourceConnectionName, dataSource, matchConditions, skipIndexerResetRequirementForCache, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexerDataSourceConnection)result), result);
         }
 
         /// <summary>
@@ -150,7 +150,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(dataSourceConnectionName, nameof(dataSourceConnectionName));
 
-                using HttpMessage message = CreateDeleteDataSourceConnectionRequest(dataSourceConnectionName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteDataSourceConnectionRequest(dataSourceConnectionName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -183,7 +183,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(dataSourceConnectionName, nameof(dataSourceConnectionName));
 
-                using HttpMessage message = CreateDeleteDataSourceConnectionRequest(dataSourceConnectionName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteDataSourceConnectionRequest(dataSourceConnectionName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -204,7 +204,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(dataSourceConnectionName, nameof(dataSourceConnectionName));
 
-            return DeleteDataSourceConnection(dataSourceConnectionName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteDataSourceConnection(dataSourceConnectionName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a datasource. </summary>
@@ -218,7 +218,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(dataSourceConnectionName, nameof(dataSourceConnectionName));
 
-            return await DeleteDataSourceConnectionAsync(dataSourceConnectionName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteDataSourceConnectionAsync(dataSourceConnectionName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -243,7 +243,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(dataSourceConnectionName, nameof(dataSourceConnectionName));
 
-                using HttpMessage message = CreateGetDataSourceConnectionRequest(dataSourceConnectionName, context);
+                using HttpMessage message = this.CreateGetDataSourceConnectionRequest(dataSourceConnectionName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -275,7 +275,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(dataSourceConnectionName, nameof(dataSourceConnectionName));
 
-                using HttpMessage message = CreateGetDataSourceConnectionRequest(dataSourceConnectionName, context);
+                using HttpMessage message = this.CreateGetDataSourceConnectionRequest(dataSourceConnectionName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -295,8 +295,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(dataSourceConnectionName, nameof(dataSourceConnectionName));
 
-            Response result = GetDataSourceConnection(dataSourceConnectionName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexerDataSourceConnection)result, result);
+            Response result = this.GetDataSourceConnection(dataSourceConnectionName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexerDataSourceConnection)result), result);
         }
 
         /// <summary> Retrieves a datasource definition. </summary>
@@ -309,8 +309,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(dataSourceConnectionName, nameof(dataSourceConnectionName));
 
-            Response result = await GetDataSourceConnectionAsync(dataSourceConnectionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexerDataSourceConnection)result, result);
+            Response result = await this.GetDataSourceConnectionAsync(dataSourceConnectionName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexerDataSourceConnection)result), result);
         }
 
         /// <summary>
@@ -426,7 +426,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateDataSourceConnectionRequest(content, context);
+                using HttpMessage message = this.CreateCreateDataSourceConnectionRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -457,7 +457,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateDataSourceConnectionRequest(content, context);
+                using HttpMessage message = this.CreateCreateDataSourceConnectionRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -476,8 +476,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(dataSourceConnection, nameof(dataSourceConnection));
 
-            Response result = CreateDataSourceConnection(dataSourceConnection, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexerDataSourceConnection)result, result);
+            Response result = this.CreateDataSourceConnection(dataSourceConnection, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexerDataSourceConnection)result), result);
         }
 
         /// <summary> Creates a new datasource. </summary>
@@ -489,8 +489,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(dataSourceConnection, nameof(dataSourceConnection));
 
-            Response result = await CreateDataSourceConnectionAsync(dataSourceConnection, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexerDataSourceConnection)result, result);
+            Response result = await this.CreateDataSourceConnectionAsync(dataSourceConnection, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexerDataSourceConnection)result), result);
         }
 
         /// <summary>
@@ -515,7 +515,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateResetIndexerRequest(indexerName, context);
+                using HttpMessage message = this.CreateResetIndexerRequest(indexerName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -547,7 +547,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateResetIndexerRequest(indexerName, context);
+                using HttpMessage message = this.CreateResetIndexerRequest(indexerName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -567,7 +567,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            return ResetIndexer(indexerName, cancellationToken.ToRequestContext());
+            return this.ResetIndexer(indexerName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Resets the change tracking state associated with an indexer. </summary>
@@ -580,7 +580,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            return await ResetIndexerAsync(indexerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ResetIndexerAsync(indexerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -607,7 +607,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateResyncRequest(indexerName, content, context);
+                using HttpMessage message = this.CreateResyncRequest(indexerName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -641,7 +641,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateResyncRequest(indexerName, content, context);
+                using HttpMessage message = this.CreateResyncRequest(indexerName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -663,7 +663,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
             Argument.AssertNotNull(indexerResync, nameof(indexerResync));
 
-            return Resync(indexerName, indexerResync, cancellationToken.ToRequestContext());
+            return this.Resync(indexerName, indexerResync, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Resync selective options from the datasource to be re-ingested by the indexer.". </summary>
@@ -678,7 +678,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
             Argument.AssertNotNull(indexerResync, nameof(indexerResync));
 
-            return await ResyncAsync(indexerName, indexerResync, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ResyncAsync(indexerName, indexerResync, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -705,7 +705,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateResetDocumentsRequest(indexerName, content, overwrite, context);
+                using HttpMessage message = this.CreateResetDocumentsRequest(indexerName, content, overwrite, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -739,7 +739,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateResetDocumentsRequest(indexerName, content, overwrite, context);
+                using HttpMessage message = this.CreateResetDocumentsRequest(indexerName, content, overwrite, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -761,7 +761,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            return ResetDocuments(indexerName, keysOrIds, overwrite, cancellationToken.ToRequestContext());
+            return this.ResetDocuments(indexerName, keysOrIds, overwrite, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Resets specific documents in the datasource to be selectively re-ingested by the indexer. </summary>
@@ -776,7 +776,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            return await ResetDocumentsAsync(indexerName, keysOrIds, overwrite, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ResetDocumentsAsync(indexerName, keysOrIds, overwrite, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -801,7 +801,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateRunIndexerRequest(indexerName, context);
+                using HttpMessage message = this.CreateRunIndexerRequest(indexerName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -833,7 +833,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateRunIndexerRequest(indexerName, context);
+                using HttpMessage message = this.CreateRunIndexerRequest(indexerName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -853,7 +853,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            return RunIndexer(indexerName, cancellationToken.ToRequestContext());
+            return this.RunIndexer(indexerName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Runs an indexer on-demand. </summary>
@@ -866,7 +866,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            return await RunIndexerAsync(indexerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RunIndexerAsync(indexerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -891,7 +891,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateIndexerRequest(indexerName, content, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, context);
+                using HttpMessage message = this.CreateCreateOrUpdateIndexerRequest(indexerName, content, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -923,7 +923,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateIndexerRequest(indexerName, content, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, context);
+                using HttpMessage message = this.CreateCreateOrUpdateIndexerRequest(indexerName, content, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -943,8 +943,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SearchIndexer> CreateOrUpdateIndexer(string indexerName, SearchIndexer indexer, MatchConditions matchConditions = default, bool? skipIndexerResetRequirementForCache = default, bool? disableCacheReprocessingChangeDetection = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateIndexer(indexerName, indexer, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexer)result, result);
+            Response result = this.CreateOrUpdateIndexer(indexerName, indexer, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexer)result), result);
         }
 
         /// <summary> Creates a new indexer or updates an indexer if it already exists. </summary>
@@ -957,8 +957,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SearchIndexer>> CreateOrUpdateIndexerAsync(string indexerName, SearchIndexer indexer, MatchConditions matchConditions = default, bool? skipIndexerResetRequirementForCache = default, bool? disableCacheReprocessingChangeDetection = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateIndexerAsync(indexerName, indexer, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexer)result, result);
+            Response result = await this.CreateOrUpdateIndexerAsync(indexerName, indexer, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexer)result), result);
         }
 
         /// <summary>
@@ -984,7 +984,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateDeleteIndexerRequest(indexerName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteIndexerRequest(indexerName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1017,7 +1017,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateDeleteIndexerRequest(indexerName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteIndexerRequest(indexerName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1038,7 +1038,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            return DeleteIndexer(indexerName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteIndexer(indexerName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes an indexer. </summary>
@@ -1052,7 +1052,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            return await DeleteIndexerAsync(indexerName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteIndexerAsync(indexerName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1077,7 +1077,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateGetIndexerRequest(indexerName, context);
+                using HttpMessage message = this.CreateGetIndexerRequest(indexerName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1109,7 +1109,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateGetIndexerRequest(indexerName, context);
+                using HttpMessage message = this.CreateGetIndexerRequest(indexerName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1129,8 +1129,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            Response result = GetIndexer(indexerName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexer)result, result);
+            Response result = this.GetIndexer(indexerName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexer)result), result);
         }
 
         /// <summary> Retrieves an indexer definition. </summary>
@@ -1143,8 +1143,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            Response result = await GetIndexerAsync(indexerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexer)result, result);
+            Response result = await this.GetIndexerAsync(indexerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexer)result), result);
         }
 
         /// <summary>
@@ -1260,7 +1260,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateIndexerRequest(content, context);
+                using HttpMessage message = this.CreateCreateIndexerRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1291,7 +1291,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateIndexerRequest(content, context);
+                using HttpMessage message = this.CreateCreateIndexerRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1310,8 +1310,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(indexer, nameof(indexer));
 
-            Response result = CreateIndexer(indexer, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexer)result, result);
+            Response result = this.CreateIndexer(indexer, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexer)result), result);
         }
 
         /// <summary> Creates a new indexer. </summary>
@@ -1323,8 +1323,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(indexer, nameof(indexer));
 
-            Response result = await CreateIndexerAsync(indexer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexer)result, result);
+            Response result = await this.CreateIndexerAsync(indexer, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexer)result), result);
         }
 
         /// <summary>
@@ -1349,7 +1349,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateGetIndexerStatusRequest(indexerName, context);
+                using HttpMessage message = this.CreateGetIndexerStatusRequest(indexerName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1381,7 +1381,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-                using HttpMessage message = CreateGetIndexerStatusRequest(indexerName, context);
+                using HttpMessage message = this.CreateGetIndexerStatusRequest(indexerName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1401,8 +1401,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            Response result = GetIndexerStatus(indexerName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexerStatus)result, result);
+            Response result = this.GetIndexerStatus(indexerName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexerStatus)result), result);
         }
 
         /// <summary> Returns the current status and execution history of an indexer. </summary>
@@ -1415,8 +1415,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(indexerName, nameof(indexerName));
 
-            Response result = await GetIndexerStatusAsync(indexerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexerStatus)result, result);
+            Response result = await this.GetIndexerStatusAsync(indexerName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexerStatus)result), result);
         }
 
         /// <summary>
@@ -1441,7 +1441,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateSkillsetRequest(skillsetName, content, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, context);
+                using HttpMessage message = this.CreateCreateOrUpdateSkillsetRequest(skillsetName, content, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1473,7 +1473,7 @@ namespace Azure.Search.Documents.Indexes
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateOrUpdateSkillsetRequest(skillsetName, content, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, context);
+                using HttpMessage message = this.CreateCreateOrUpdateSkillsetRequest(skillsetName, content, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1493,8 +1493,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<SearchIndexerSkillset> CreateOrUpdateSkillset(string skillsetName, SearchIndexerSkillset skillset, MatchConditions matchConditions = default, bool? skipIndexerResetRequirementForCache = default, bool? disableCacheReprocessingChangeDetection = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateOrUpdateSkillset(skillsetName, skillset, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexerSkillset)result, result);
+            Response result = this.CreateOrUpdateSkillset(skillsetName, skillset, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexerSkillset)result), result);
         }
 
         /// <summary> Creates a new skillset in a search service or updates the skillset if it already exists. </summary>
@@ -1507,8 +1507,8 @@ namespace Azure.Search.Documents.Indexes
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<SearchIndexerSkillset>> CreateOrUpdateSkillsetAsync(string skillsetName, SearchIndexerSkillset skillset, MatchConditions matchConditions = default, bool? skipIndexerResetRequirementForCache = default, bool? disableCacheReprocessingChangeDetection = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateOrUpdateSkillsetAsync(skillsetName, skillset, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexerSkillset)result, result);
+            Response result = await this.CreateOrUpdateSkillsetAsync(skillsetName, skillset, matchConditions, skipIndexerResetRequirementForCache, disableCacheReprocessingChangeDetection, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexerSkillset)result), result);
         }
 
         /// <summary>
@@ -1534,7 +1534,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
 
-                using HttpMessage message = CreateDeleteSkillsetRequest(skillsetName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteSkillsetRequest(skillsetName, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1567,7 +1567,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
 
-                using HttpMessage message = CreateDeleteSkillsetRequest(skillsetName, matchConditions, context);
+                using HttpMessage message = this.CreateDeleteSkillsetRequest(skillsetName, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1588,7 +1588,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
 
-            return DeleteSkillset(skillsetName, matchConditions, cancellationToken.ToRequestContext());
+            return this.DeleteSkillset(skillsetName, matchConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a skillset in a search service. </summary>
@@ -1602,7 +1602,7 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
 
-            return await DeleteSkillsetAsync(skillsetName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteSkillsetAsync(skillsetName, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1627,7 +1627,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
 
-                using HttpMessage message = CreateGetSkillsetRequest(skillsetName, context);
+                using HttpMessage message = this.CreateGetSkillsetRequest(skillsetName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1659,7 +1659,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
 
-                using HttpMessage message = CreateGetSkillsetRequest(skillsetName, context);
+                using HttpMessage message = this.CreateGetSkillsetRequest(skillsetName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1679,8 +1679,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
 
-            Response result = GetSkillset(skillsetName, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexerSkillset)result, result);
+            Response result = this.GetSkillset(skillsetName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexerSkillset)result), result);
         }
 
         /// <summary> Retrieves a skillset in a search service. </summary>
@@ -1693,8 +1693,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
 
-            Response result = await GetSkillsetAsync(skillsetName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexerSkillset)result, result);
+            Response result = await this.GetSkillsetAsync(skillsetName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexerSkillset)result), result);
         }
 
         /// <summary>
@@ -1810,7 +1810,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateSkillsetRequest(content, context);
+                using HttpMessage message = this.CreateCreateSkillsetRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1841,7 +1841,7 @@ namespace Azure.Search.Documents.Indexes
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateSkillsetRequest(content, context);
+                using HttpMessage message = this.CreateCreateSkillsetRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1860,8 +1860,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(skillset, nameof(skillset));
 
-            Response result = CreateSkillset(skillset, cancellationToken.ToRequestContext());
-            return Response.FromValue((SearchIndexerSkillset)result, result);
+            Response result = this.CreateSkillset(skillset, cancellationToken.ToRequestContext());
+            return Response.FromValue(((SearchIndexerSkillset)result), result);
         }
 
         /// <summary> Creates a new skillset in a search service. </summary>
@@ -1873,8 +1873,8 @@ namespace Azure.Search.Documents.Indexes
         {
             Argument.AssertNotNull(skillset, nameof(skillset));
 
-            Response result = await CreateSkillsetAsync(skillset, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((SearchIndexerSkillset)result, result);
+            Response result = await this.CreateSkillsetAsync(skillset, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((SearchIndexerSkillset)result), result);
         }
 
         /// <summary>
@@ -1901,7 +1901,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateResetSkillsRequest(skillsetName, content, context);
+                using HttpMessage message = this.CreateResetSkillsRequest(skillsetName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1935,7 +1935,7 @@ namespace Azure.Search.Documents.Indexes
                 Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateResetSkillsRequest(skillsetName, content, context);
+                using HttpMessage message = this.CreateResetSkillsRequest(skillsetName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1957,7 +1957,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
             Argument.AssertNotNull(skillNames, nameof(skillNames));
 
-            return ResetSkills(skillsetName, skillNames, cancellationToken.ToRequestContext());
+            return this.ResetSkills(skillsetName, skillNames, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Reset an existing skillset in a search service. </summary>
@@ -1972,7 +1972,7 @@ namespace Azure.Search.Documents.Indexes
             Argument.AssertNotNullOrEmpty(skillsetName, nameof(skillsetName));
             Argument.AssertNotNull(skillNames, nameof(skillNames));
 
-            return await ResetSkillsAsync(skillsetName, skillNames, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ResetSkillsAsync(skillsetName, skillNames, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

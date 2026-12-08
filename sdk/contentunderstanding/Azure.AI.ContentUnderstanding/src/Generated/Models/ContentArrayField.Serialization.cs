@@ -19,13 +19,13 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ContentField PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentArrayField>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentArrayField>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeContentArrayField(document.RootElement, options);
+                        return ContentArrayField.DeserializeContentArrayField(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ContentArrayField)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentArrayField>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentArrayField>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ContentArrayField>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ContentArrayField>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContentArrayField IPersistableModel<ContentArrayField>.Create(BinaryData data, ModelReaderWriterOptions options) => (ContentArrayField)PersistableModelCreateCore(data, options);
+        ContentArrayField IPersistableModel<ContentArrayField>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ContentArrayField)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ContentArrayField>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.AI.ContentUnderstanding
         void IJsonModel<ContentArrayField>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.AI.ContentUnderstanding
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentArrayField>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentArrayField>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ContentArrayField)} does not support writing '{format}' format.");
             }
@@ -80,7 +80,7 @@ namespace Azure.AI.ContentUnderstanding
                 writer.WriteStartArray();
                 foreach (ContentField item in ValueArray)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ContentField>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -88,26 +88,26 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ContentArrayField IJsonModel<ContentArrayField>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ContentArrayField)JsonModelCreateCore(ref reader, options);
+        ContentArrayField IJsonModel<ContentArrayField>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ContentArrayField)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ContentField JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ContentArrayField>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ContentArrayField>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ContentArrayField)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeContentArrayField(document.RootElement, options);
+            return ContentArrayField.DeserializeContentArrayField(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ContentArrayField DeserializeContentArrayField(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -126,7 +126,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("spans"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -140,7 +140,7 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("confidence"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -154,30 +154,30 @@ namespace Azure.AI.ContentUnderstanding
                 }
                 if (prop.NameEquals("valueArray"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<ContentField> array = new List<ContentField>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeserializeContentField(item, options));
+                        array.Add(ContentField.DeserializeContentField(item, options));
                     }
                     valueArray = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new ContentArrayField(
                 @type,
-                spans ?? new ChangeTrackingList<ContentSpan>(),
+                (spans ?? new ChangeTrackingList<ContentSpan>()),
                 confidence,
                 sourceValue,
                 additionalBinaryDataProperties,
-                valueArray ?? new ChangeTrackingList<ContentField>());
+                (valueArray ?? new ChangeTrackingList<ContentField>()));
         }
     }
 }

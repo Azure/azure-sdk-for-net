@@ -24,13 +24,13 @@ namespace Azure.AI.Projects.Evaluation
             ClientUriBuilder uri = new ClientUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/insights", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
             PipelineMessage message = Pipeline.CreateMessage(uri.ToUri(), "POST", PipelineMessageClassifier201);
             PipelineRequest request = message.Request;
-            if (foundryFeatures != null)
+            if ((foundryFeatures != null))
             {
                 request.Headers.Set("Foundry-Features", foundryFeatures);
             }
@@ -49,17 +49,17 @@ namespace Azure.AI.Projects.Evaluation
             uri.Reset(_endpoint);
             uri.AppendPath("/insights/", false);
             uri.AppendPath(id, true);
-            if (includeCoordinates != null)
+            if ((includeCoordinates != null))
             {
                 uri.AppendQuery("includeCoordinates", TypeFormatters.ConvertToString(includeCoordinates), true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
             PipelineMessage message = Pipeline.CreateMessage(uri.ToUri(), "GET", PipelineMessageClassifier200);
             PipelineRequest request = message.Request;
-            if (foundryFeatures != null)
+            if ((foundryFeatures != null))
             {
                 request.Headers.Set("Foundry-Features", foundryFeatures);
             }
@@ -73,33 +73,33 @@ namespace Azure.AI.Projects.Evaluation
             ClientUriBuilder uri = new ClientUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/insights", false);
-            if (@type != null)
+            if ((@type != null))
             {
                 uri.AppendQuery("type", @type, true);
             }
-            if (evalId != null)
+            if ((evalId != null))
             {
                 uri.AppendQuery("evalId", evalId, true);
             }
-            if (runId != null)
+            if ((runId != null))
             {
                 uri.AppendQuery("runId", runId, true);
             }
-            if (agentName != null)
+            if ((agentName != null))
             {
                 uri.AppendQuery("agentName", agentName, true);
             }
-            if (includeCoordinates != null)
+            if ((includeCoordinates != null))
             {
                 uri.AppendQuery("includeCoordinates", TypeFormatters.ConvertToString(includeCoordinates), true);
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
             PipelineMessage message = Pipeline.CreateMessage(uri.ToUri(), "GET", PipelineMessageClassifier200);
             PipelineRequest request = message.Request;
-            if (foundryFeatures != null)
+            if ((foundryFeatures != null))
             {
                 request.Headers.Set("Foundry-Features", foundryFeatures);
             }

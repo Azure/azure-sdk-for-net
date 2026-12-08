@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace _Type.Union.Discriminated.Extends
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ExtendsClientSettings : ClientSettings
     {
         public Uri Endpoint

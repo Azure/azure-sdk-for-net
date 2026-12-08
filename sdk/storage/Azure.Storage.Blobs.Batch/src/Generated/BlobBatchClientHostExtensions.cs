@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Azure.Storage.Blobs.Specialized
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     internal static partial class BlobBatchClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="BlobBatchClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

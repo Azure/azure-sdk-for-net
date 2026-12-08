@@ -42,14 +42,14 @@ namespace BasicTypeSpec
         public static implicit operator ThingModelOptionalLiteralFloat(float value) => new ThingModelOptionalLiteralFloat(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ThingModelOptionalLiteralFloat other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ThingModelOptionalLiteralFloat other) && this.Equals(other));
 
         /// <inheritdoc/>
-        public bool Equals(ThingModelOptionalLiteralFloat other) => Equals(_value, other._value);
+        public bool Equals(ThingModelOptionalLiteralFloat other) => float.Equals(_value, other._value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value.GetHashCode();
 
         /// <inheritdoc/>

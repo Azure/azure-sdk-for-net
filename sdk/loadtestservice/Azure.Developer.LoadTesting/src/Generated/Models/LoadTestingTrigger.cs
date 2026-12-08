@@ -12,7 +12,7 @@ namespace Azure.Developer.LoadTesting
 {
     /// <summary>
     /// Trigger model.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ScheduleTestsTrigger"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.ScheduleTestsTrigger"/>.
     /// </summary>
     public abstract partial class LoadTestingTrigger
     {

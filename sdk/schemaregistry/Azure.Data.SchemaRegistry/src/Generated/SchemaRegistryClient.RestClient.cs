@@ -26,7 +26,7 @@ namespace Azure.Data.SchemaRegistry
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/$schemaGroups", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -49,7 +49,7 @@ namespace Azure.Data.SchemaRegistry
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -70,7 +70,7 @@ namespace Azure.Data.SchemaRegistry
             uri.AppendPath("/schemas/", false);
             uri.AppendPath(schemaName, true);
             uri.AppendPath("/versions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -93,7 +93,7 @@ namespace Azure.Data.SchemaRegistry
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -111,7 +111,7 @@ namespace Azure.Data.SchemaRegistry
             uri.Reset(_endpoint);
             uri.AppendPath("/$schemaGroups/$schemas/", false);
             uri.AppendPath(id, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -133,7 +133,7 @@ namespace Azure.Data.SchemaRegistry
             uri.AppendPath(schemaName, true);
             uri.AppendPath("/versions/", false);
             uri.AppendPath(schemaVersion.ToString(), true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -154,7 +154,7 @@ namespace Azure.Data.SchemaRegistry
             uri.AppendPath("/schemas/", false);
             uri.AppendPath(schemaName, true);
             uri.AppendPath(":get-id", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -175,7 +175,7 @@ namespace Azure.Data.SchemaRegistry
             uri.AppendPath(groupName, true);
             uri.AppendPath("/schemas/", false);
             uri.AppendPath(schemaName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.AI.Agents.Persistent
 {
     /// <summary> Represents the settings used to configure a <see cref="PersistentAgentsAdministrationClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class PersistentAgentsAdministrationClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -28,12 +28,12 @@ namespace Azure.AI.Agents.Persistent
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new PersistentAgentsAdministrationClientOptions(optionsSection);
+                this.Options = new PersistentAgentsAdministrationClientOptions(optionsSection);
             }
         }
     }

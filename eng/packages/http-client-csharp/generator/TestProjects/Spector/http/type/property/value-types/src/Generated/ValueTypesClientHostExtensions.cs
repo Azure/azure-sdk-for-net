@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Property.ValueTypes
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ValueTypesClientHostExtensions
     {
         public static IClientBuilder AddValueTypesClient(this IHostApplicationBuilder host, string sectionName) => throw null;

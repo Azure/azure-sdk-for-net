@@ -24,13 +24,13 @@ namespace Azure.Data.AI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EmbeddingItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MultimodalMultiVectorEmbedding>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MultimodalMultiVectorEmbedding>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMultimodalMultiVectorEmbedding(document.RootElement, options);
+                        return MultimodalMultiVectorEmbedding.DeserializeMultimodalMultiVectorEmbedding(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(MultimodalMultiVectorEmbedding)} does not support reading '{options.Format}' format.");
@@ -40,7 +40,7 @@ namespace Azure.Data.AI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MultimodalMultiVectorEmbedding>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<MultimodalMultiVectorEmbedding>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -51,11 +51,11 @@ namespace Azure.Data.AI
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MultimodalMultiVectorEmbedding>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<MultimodalMultiVectorEmbedding>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MultimodalMultiVectorEmbedding IPersistableModel<MultimodalMultiVectorEmbedding>.Create(BinaryData data, ModelReaderWriterOptions options) => (MultimodalMultiVectorEmbedding)PersistableModelCreateCore(data, options);
+        MultimodalMultiVectorEmbedding IPersistableModel<MultimodalMultiVectorEmbedding>.Create(BinaryData data, ModelReaderWriterOptions options) => ((MultimodalMultiVectorEmbedding)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<MultimodalMultiVectorEmbedding>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -65,7 +65,7 @@ namespace Azure.Data.AI
         void IJsonModel<MultimodalMultiVectorEmbedding>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -73,8 +73,8 @@ namespace Azure.Data.AI
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MultimodalMultiVectorEmbedding>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MultimodalMultiVectorEmbedding>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MultimodalMultiVectorEmbedding)} does not support writing '{format}' format.");
             }
@@ -126,31 +126,31 @@ namespace Azure.Data.AI
             }
             writer.WriteEndArray();
             writer.WritePropertyName("multiEmbedding"u8);
-            WriteMultiEmbeddingValue(writer, options);
+            this.WriteMultiEmbeddingValue(writer, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MultimodalMultiVectorEmbedding IJsonModel<MultimodalMultiVectorEmbedding>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (MultimodalMultiVectorEmbedding)JsonModelCreateCore(ref reader, options);
+        MultimodalMultiVectorEmbedding IJsonModel<MultimodalMultiVectorEmbedding>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((MultimodalMultiVectorEmbedding)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override EmbeddingItem JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MultimodalMultiVectorEmbedding>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<MultimodalMultiVectorEmbedding>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(MultimodalMultiVectorEmbedding)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMultimodalMultiVectorEmbedding(document.RootElement, options);
+            return MultimodalMultiVectorEmbedding.DeserializeMultimodalMultiVectorEmbedding(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static MultimodalMultiVectorEmbedding DeserializeMultimodalMultiVectorEmbedding(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -193,7 +193,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("width"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -202,7 +202,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("height"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -211,7 +211,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("format"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -220,7 +220,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("tokens"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -229,7 +229,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("visualTokens"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -238,7 +238,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("truncated"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -247,7 +247,7 @@ namespace Azure.Data.AI
                 }
                 if (prop.NameEquals("inputTokens"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -274,7 +274,7 @@ namespace Azure.Data.AI
                     multiEmbedding = prop.Value.GetUtf8Bytes();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -293,7 +293,7 @@ namespace Azure.Data.AI
                 isTruncated,
                 inputTokens,
                 vectorKind,
-                shape ?? new ChangeTrackingList<int>(),
+                (shape ?? new ChangeTrackingList<int>()),
                 multiEmbedding);
         }
     }

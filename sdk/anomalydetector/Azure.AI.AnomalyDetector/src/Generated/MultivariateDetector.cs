@@ -63,7 +63,7 @@ namespace Azure.AI.AnomalyDetector
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetMultivariateBatchDetectionResultRequest(resultId, context);
+                using HttpMessage message = this.CreateGetMultivariateBatchDetectionResultRequest(resultId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -92,7 +92,7 @@ namespace Azure.AI.AnomalyDetector
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetMultivariateBatchDetectionResultRequest(resultId, context);
+                using HttpMessage message = this.CreateGetMultivariateBatchDetectionResultRequest(resultId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -111,8 +111,8 @@ namespace Azure.AI.AnomalyDetector
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<MultivariateDetectionResult> GetMultivariateBatchDetectionResult(Guid resultId, CancellationToken cancellationToken = default)
         {
-            Response result = GetMultivariateBatchDetectionResult(resultId, cancellationToken.ToRequestContext());
-            return Response.FromValue((MultivariateDetectionResult)result, result);
+            Response result = this.GetMultivariateBatchDetectionResult(resultId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((MultivariateDetectionResult)result), result);
         }
 
         /// <summary>
@@ -124,8 +124,8 @@ namespace Azure.AI.AnomalyDetector
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<MultivariateDetectionResult>> GetMultivariateBatchDetectionResultAsync(Guid resultId, CancellationToken cancellationToken = default)
         {
-            Response result = await GetMultivariateBatchDetectionResultAsync(resultId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MultivariateDetectionResult)result, result);
+            Response result = await this.GetMultivariateBatchDetectionResultAsync(resultId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((MultivariateDetectionResult)result), result);
         }
 
         /// <summary>
@@ -158,7 +158,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateTrainMultivariateModelRequest(content, context);
+                using HttpMessage message = this.CreateTrainMultivariateModelRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -198,7 +198,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateTrainMultivariateModelRequest(content, context);
+                using HttpMessage message = this.CreateTrainMultivariateModelRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -228,8 +228,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(modelInfo, nameof(modelInfo));
 
-            Response result = TrainMultivariateModel(modelInfo, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnomalyDetectionModel)result, result);
+            Response result = this.TrainMultivariateModel(modelInfo, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnomalyDetectionModel)result), result);
         }
 
         /// <summary>
@@ -252,8 +252,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNull(modelInfo, nameof(modelInfo));
 
-            Response result = await TrainMultivariateModelAsync(modelInfo, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnomalyDetectionModel)result, result);
+            Response result = await this.TrainMultivariateModelAsync(modelInfo, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnomalyDetectionModel)result), result);
         }
 
         /// <summary>
@@ -334,7 +334,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-                using HttpMessage message = CreateDeleteMultivariateModelRequest(modelId, context);
+                using HttpMessage message = this.CreateDeleteMultivariateModelRequest(modelId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -366,7 +366,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-                using HttpMessage message = CreateDeleteMultivariateModelRequest(modelId, context);
+                using HttpMessage message = this.CreateDeleteMultivariateModelRequest(modelId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -386,7 +386,7 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return DeleteMultivariateModel(modelId, cancellationToken.ToRequestContext());
+            return this.DeleteMultivariateModel(modelId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete an existing multivariate model according to the modelId value. </summary>
@@ -399,7 +399,7 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return await DeleteMultivariateModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteMultivariateModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -425,7 +425,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-                using HttpMessage message = CreateGetMultivariateModelRequest(modelId, context);
+                using HttpMessage message = this.CreateGetMultivariateModelRequest(modelId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -458,7 +458,7 @@ namespace Azure.AI.AnomalyDetector
             {
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-                using HttpMessage message = CreateGetMultivariateModelRequest(modelId, context);
+                using HttpMessage message = this.CreateGetMultivariateModelRequest(modelId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -481,8 +481,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            Response result = GetMultivariateModel(modelId, cancellationToken.ToRequestContext());
-            return Response.FromValue((AnomalyDetectionModel)result, result);
+            Response result = this.GetMultivariateModel(modelId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((AnomalyDetectionModel)result), result);
         }
 
         /// <summary>
@@ -498,8 +498,8 @@ namespace Azure.AI.AnomalyDetector
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            Response result = await GetMultivariateModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((AnomalyDetectionModel)result, result);
+            Response result = await this.GetMultivariateModelAsync(modelId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((AnomalyDetectionModel)result), result);
         }
 
         /// <summary>
@@ -531,7 +531,7 @@ namespace Azure.AI.AnomalyDetector
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectMultivariateBatchAnomalyRequest(modelId, content, context);
+                using HttpMessage message = this.CreateDetectMultivariateBatchAnomalyRequest(modelId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -570,7 +570,7 @@ namespace Azure.AI.AnomalyDetector
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectMultivariateBatchAnomalyRequest(modelId, content, context);
+                using HttpMessage message = this.CreateDetectMultivariateBatchAnomalyRequest(modelId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -599,8 +599,8 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectMultivariateBatchAnomaly(modelId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((MultivariateDetectionResult)result, result);
+            Response result = this.DetectMultivariateBatchAnomaly(modelId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((MultivariateDetectionResult)result), result);
         }
 
         /// <summary>
@@ -622,8 +622,8 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectMultivariateBatchAnomalyAsync(modelId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MultivariateDetectionResult)result, result);
+            Response result = await this.DetectMultivariateBatchAnomalyAsync(modelId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((MultivariateDetectionResult)result), result);
         }
 
         /// <summary>
@@ -653,7 +653,7 @@ namespace Azure.AI.AnomalyDetector
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectMultivariateLastAnomalyRequest(modelId, content, context);
+                using HttpMessage message = this.CreateDetectMultivariateLastAnomalyRequest(modelId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -690,7 +690,7 @@ namespace Azure.AI.AnomalyDetector
                 Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateDetectMultivariateLastAnomalyRequest(modelId, content, context);
+                using HttpMessage message = this.CreateDetectMultivariateLastAnomalyRequest(modelId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -717,8 +717,8 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = DetectMultivariateLastAnomaly(modelId, options, cancellationToken.ToRequestContext());
-            return Response.FromValue((MultivariateLastDetectionResult)result, result);
+            Response result = this.DetectMultivariateLastAnomaly(modelId, options, cancellationToken.ToRequestContext());
+            return Response.FromValue(((MultivariateLastDetectionResult)result), result);
         }
 
         /// <summary>
@@ -738,8 +738,8 @@ namespace Azure.AI.AnomalyDetector
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await DetectMultivariateLastAnomalyAsync(modelId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((MultivariateLastDetectionResult)result, result);
+            Response result = await this.DetectMultivariateLastAnomalyAsync(modelId, options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((MultivariateLastDetectionResult)result), result);
         }
     }
 }

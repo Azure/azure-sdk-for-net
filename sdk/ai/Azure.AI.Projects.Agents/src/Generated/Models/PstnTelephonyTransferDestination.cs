@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A PSTN destination for a telephony transfer target. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class PstnTelephonyTransferDestination : TelephonyTransferDestination
     {
         /// <summary> Initializes a new instance of <see cref="PstnTelephonyTransferDestination"/>. </summary>

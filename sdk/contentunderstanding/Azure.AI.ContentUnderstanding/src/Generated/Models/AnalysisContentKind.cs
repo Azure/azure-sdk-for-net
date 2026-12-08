@@ -51,18 +51,18 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Converts a string to a <see cref="AnalysisContentKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AnalysisContentKind?(string value) => value == null ? (AnalysisContentKind?)null : new AnalysisContentKind(value);
+        public static implicit operator AnalysisContentKind?(string value) => (value == null) ? ((AnalysisContentKind?)null) : new AnalysisContentKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AnalysisContentKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AnalysisContentKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AnalysisContentKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

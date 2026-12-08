@@ -51,18 +51,18 @@ namespace Azure.Analytics.PlanetaryComputer
 
         /// <summary> Converts a string to a <see cref="IngestionKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IngestionKind?(string value) => value == null ? (IngestionKind?)null : new IngestionKind(value);
+        public static implicit operator IngestionKind?(string value) => (value == null) ? ((IngestionKind?)null) : new IngestionKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is IngestionKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is IngestionKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(IngestionKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary>
     /// The base class of a conversation input task result.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ConversationActionResult"/> and <see cref="ConversationalAITaskResult"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationActionResult"/> and <see cref="Azure.AI.Language.Conversations.Models.ConversationalAITaskResult"/>.
     /// </summary>
     public abstract partial class AnalyzeConversationActionResult
     {

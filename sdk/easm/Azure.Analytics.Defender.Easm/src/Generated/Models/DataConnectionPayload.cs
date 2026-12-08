@@ -12,7 +12,7 @@ namespace Azure.Analytics.Defender.Easm
 {
     /// <summary>
     /// The DataConnectionPayload.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AzureDataExplorerDataConnectionPayload"/> and <see cref="LogAnalyticsDataConnectionPayload"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Analytics.Defender.Easm.AzureDataExplorerDataConnectionPayload"/> and <see cref="Azure.Analytics.Defender.Easm.LogAnalyticsDataConnectionPayload"/>.
     /// </summary>
     public abstract partial class DataConnectionPayload
     {

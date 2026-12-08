@@ -63,18 +63,18 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <summary> Converts a string to a <see cref="AzureAISearchQueryKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureAISearchQueryKind?(string value) => value == null ? (AzureAISearchQueryKind?)null : new AzureAISearchQueryKind(value);
+        public static implicit operator AzureAISearchQueryKind?(string value) => (value == null) ? ((AzureAISearchQueryKind?)null) : new AzureAISearchQueryKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AzureAISearchQueryKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AzureAISearchQueryKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AzureAISearchQueryKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

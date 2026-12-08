@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Payload.MediaType
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class MediaTypeClientSettings : ClientSettings
     {
         public Uri Endpoint

@@ -14,22 +14,22 @@ using _Type.Union.Discriminated.Extends._Recursive;
 
 namespace _Type.Union.Discriminated.Extends
 {
-    [ModelReaderWriterBuildable(typeof(CustomCat))]
-    [ModelReaderWriterBuildable(typeof(CustomDog))]
-    [ModelReaderWriterBuildable(typeof(CustomPet))]
-    [ModelReaderWriterBuildable(typeof(EnumCat))]
-    [ModelReaderWriterBuildable(typeof(EnumDog))]
-    [ModelReaderWriterBuildable(typeof(EnumPet))]
-    [ModelReaderWriterBuildable(typeof(ExplicitCat))]
-    [ModelReaderWriterBuildable(typeof(ExplicitDog))]
-    [ModelReaderWriterBuildable(typeof(ExplicitPet))]
-    [ModelReaderWriterBuildable(typeof(InjectedCat))]
-    [ModelReaderWriterBuildable(typeof(InjectedDog))]
-    [ModelReaderWriterBuildable(typeof(InjectedPet))]
-    [ModelReaderWriterBuildable(typeof(Mammal))]
-    [ModelReaderWriterBuildable(typeof(RecursiveCat))]
-    [ModelReaderWriterBuildable(typeof(RecursiveDog))]
-    [ModelReaderWriterBuildable(typeof(RecursivePet))]
+    [ModelReaderWriterBuildableAttribute(typeof(CustomCat))]
+    [ModelReaderWriterBuildableAttribute(typeof(CustomDog))]
+    [ModelReaderWriterBuildableAttribute(typeof(CustomPet))]
+    [ModelReaderWriterBuildableAttribute(typeof(EnumCat))]
+    [ModelReaderWriterBuildableAttribute(typeof(EnumDog))]
+    [ModelReaderWriterBuildableAttribute(typeof(EnumPet))]
+    [ModelReaderWriterBuildableAttribute(typeof(ExplicitCat))]
+    [ModelReaderWriterBuildableAttribute(typeof(ExplicitDog))]
+    [ModelReaderWriterBuildableAttribute(typeof(ExplicitPet))]
+    [ModelReaderWriterBuildableAttribute(typeof(InjectedCat))]
+    [ModelReaderWriterBuildableAttribute(typeof(InjectedDog))]
+    [ModelReaderWriterBuildableAttribute(typeof(InjectedPet))]
+    [ModelReaderWriterBuildableAttribute(typeof(Mammal))]
+    [ModelReaderWriterBuildableAttribute(typeof(RecursiveCat))]
+    [ModelReaderWriterBuildableAttribute(typeof(RecursiveDog))]
+    [ModelReaderWriterBuildableAttribute(typeof(RecursivePet))]
     public partial class _TypeUnionDiscriminatedExtendsContext : ModelReaderWriterContext
     {
     }

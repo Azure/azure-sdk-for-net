@@ -12,7 +12,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Specifies the vectorization method to be used during query time.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AIServicesVisionVectorizer"/>, <see cref="AzureMachineLearningVectorizer"/>, <see cref="AzureOpenAIVectorizer"/>, <see cref="OpenAICompatibleVectorizer"/>, and <see cref="WebApiVectorizer"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.AIServicesVisionVectorizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.AzureMachineLearningVectorizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.AzureOpenAIVectorizer"/>, <see cref="Azure.Search.Documents.Indexes.Models.OpenAICompatibleVectorizer"/>, and <see cref="Azure.Search.Documents.Indexes.Models.WebApiVectorizer"/>.
     /// </summary>
     public abstract partial class VectorSearchVectorizer
     {

@@ -14,12 +14,12 @@ namespace Azure.AI.Projects.Agents
     public partial class WebSearchToolboxTool : ToolboxTool
     {
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         private WebSearchToolFilters _filters;
 #pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
         private bool _filtersIsDefined;
 #pragma warning disable OPENAI001 // This generated code depends on experimental functionality.
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         private WebSearchToolApproximateLocation _userLocation;
 #pragma warning restore OPENAI001 // This generated code depends on experimental functionality.
         private bool _userLocationIsDefined;
@@ -51,7 +51,7 @@ namespace Azure.AI.Projects.Agents
         /// The project connections attached to this tool. There can be a maximum of 1 connection
         /// resource attached to the tool.
         /// </param>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         internal WebSearchToolboxTool(ToolboxToolType @type, string name, string description, IDictionary<string, ToolConfig> toolConfigs, IDictionary<string, BinaryData> additionalBinaryDataProperties, bool? externalWebAccess, WebSearchToolFilters filters, WebSearchToolApproximateLocation userLocation, WebSearchToolContextSize? searchContextSize, WebSearchConfiguration customSearchConfiguration) : base(@type, name, description, toolConfigs, additionalBinaryDataProperties)
         {
             ExternalWebAccess = externalWebAccess;
@@ -65,7 +65,7 @@ namespace Azure.AI.Projects.Agents
         public bool? ExternalWebAccess { get; set; }
 
         /// <summary> Gets or sets the Filters. </summary>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         public WebSearchToolFilters Filters
         {
             get
@@ -84,7 +84,7 @@ namespace Azure.AI.Projects.Agents
         ///   United States. To avoid this fallback, pass `{"type": "approximate"}` without
         ///   location fields. To localize results, provide the relevant location fields.
         /// </summary>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         public WebSearchToolApproximateLocation UserLocation
         {
             get
@@ -99,7 +99,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or `high`. `medium` is the default. </summary>
-        [Experimental("AAIP002")]
+        [ExperimentalAttribute("AAIP002")]
         public WebSearchToolContextSize? SearchContextSize { get; set; }
 
         /// <summary>

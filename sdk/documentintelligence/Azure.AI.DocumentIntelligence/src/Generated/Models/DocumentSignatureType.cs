@@ -51,18 +51,18 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Converts a string to a <see cref="DocumentSignatureType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DocumentSignatureType?(string value) => value == null ? (DocumentSignatureType?)null : new DocumentSignatureType(value);
+        public static implicit operator DocumentSignatureType?(string value) => (value == null) ? ((DocumentSignatureType?)null) : new DocumentSignatureType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is DocumentSignatureType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is DocumentSignatureType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(DocumentSignatureType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

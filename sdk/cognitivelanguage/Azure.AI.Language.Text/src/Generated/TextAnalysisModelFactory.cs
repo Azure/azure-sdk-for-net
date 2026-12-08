@@ -16,7 +16,7 @@ namespace Azure.AI.Language.Text
     {
         /// <summary>
         /// Collection of documents to analyze and a single task to execute.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.TextEntityLinkingInput"/>, <see cref="Text.TextEntityRecognitionInput"/>, <see cref="Text.TextKeyPhraseExtractionInput"/>, <see cref="Text.TextLanguageDetectionInput"/>, <see cref="Text.TextPiiEntitiesRecognitionInput"/>, and <see cref="Text.TextSentimentAnalysisInput"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.TextEntityLinkingInput"/>, <see cref="Azure.AI.Language.Text.TextEntityRecognitionInput"/>, <see cref="Azure.AI.Language.Text.TextKeyPhraseExtractionInput"/>, <see cref="Azure.AI.Language.Text.TextLanguageDetectionInput"/>, <see cref="Azure.AI.Language.Text.TextPiiEntitiesRecognitionInput"/>, and <see cref="Azure.AI.Language.Text.TextSentimentAnalysisInput"/>.
         /// </summary>
         /// <param name="kind"> The kind of task to perform. </param>
         /// <returns> A new <see cref="Text.AnalyzeTextInput"/> instance for mocking. </returns>
@@ -100,7 +100,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary>
         /// The abstract base class for entity OverlapPolicy.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AllowOverlapEntityPolicyType"/> and <see cref="Text.MatchLongestEntityPolicyType"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.AllowOverlapEntityPolicyType"/> and <see cref="Azure.AI.Language.Text.MatchLongestEntityPolicyType"/>.
         /// </summary>
         /// <param name="policyKind"> The entity OverlapPolicy object kind. </param>
         /// <returns> A new <see cref="Text.EntityOverlapPolicy"/> instance for mocking. </returns>
@@ -264,7 +264,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary>
         /// The abstract base class for RedactionPolicy.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.CharacterMaskPolicyType"/>, <see cref="Text.EntityMaskPolicyType"/>, <see cref="Text.NoMaskPolicyType"/>, and <see cref="Text.SyntheticReplacementPolicyType"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.CharacterMaskPolicyType"/>, <see cref="Azure.AI.Language.Text.EntityMaskPolicyType"/>, <see cref="Azure.AI.Language.Text.NoMaskPolicyType"/>, and <see cref="Azure.AI.Language.Text.SyntheticReplacementPolicyType"/>.
         /// </summary>
         /// <param name="policyKind"> The entity RedactionPolicy object kind. </param>
         /// <param name="entityTypes"> (Optional) describes the PII categories to which the redaction policy will be applied. If not specified, the redaction policy will be applied to all PII categories. </param>
@@ -387,7 +387,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary>
         /// The result object for the analyze task.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AnalyzeTextEntitiesResult"/>, <see cref="Text.AnalyzeTextEntityLinkingResult"/>, <see cref="Text.AnalyzeTextKeyPhraseResult"/>, <see cref="Text.AnalyzeTextLanguageDetectionResult"/>, <see cref="Text.AnalyzeTextPiiResult"/>, and <see cref="Text.AnalyzeTextSentimentResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.AnalyzeTextEntitiesResult"/>, <see cref="Azure.AI.Language.Text.AnalyzeTextEntityLinkingResult"/>, <see cref="Azure.AI.Language.Text.AnalyzeTextKeyPhraseResult"/>, <see cref="Azure.AI.Language.Text.AnalyzeTextLanguageDetectionResult"/>, <see cref="Azure.AI.Language.Text.AnalyzeTextPiiResult"/>, and <see cref="Azure.AI.Language.Text.AnalyzeTextSentimentResult"/>.
         /// </summary>
         /// <param name="kind"> The kind of task result. </param>
         /// <returns> A new <see cref="Text.AnalyzeTextResult"/> instance for mocking. </returns>
@@ -653,7 +653,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary>
         /// The abstract base class for entity Metadata.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AddressMetadata"/>, <see cref="Text.AgeMetadata"/>, <see cref="Text.AreaMetadata"/>, <see cref="Text.CurrencyMetadata"/>, <see cref="Text.DateMetadata"/>, <see cref="Text.DateTimeMetadata"/>, <see cref="Text.InformationMetadata"/>, <see cref="Text.LengthMetadata"/>, <see cref="Text.NumberMetadata"/>, <see cref="Text.NumericRangeMetadata"/>, <see cref="Text.OrdinalMetadata"/>, <see cref="Text.SpeedMetadata"/>, <see cref="Text.TemperatureMetadata"/>, <see cref="Text.TemporalSetMetadata"/>, <see cref="Text.TemporalSpanMetadata"/>, <see cref="Text.TimeMetadata"/>, <see cref="Text.VolumeMetadata"/>, and <see cref="Text.WeightMetadata"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.AddressMetadata"/>, <see cref="Azure.AI.Language.Text.AgeMetadata"/>, <see cref="Azure.AI.Language.Text.AreaMetadata"/>, <see cref="Azure.AI.Language.Text.CurrencyMetadata"/>, <see cref="Azure.AI.Language.Text.DateMetadata"/>, <see cref="Azure.AI.Language.Text.DateTimeMetadata"/>, <see cref="Azure.AI.Language.Text.InformationMetadata"/>, <see cref="Azure.AI.Language.Text.LengthMetadata"/>, <see cref="Azure.AI.Language.Text.NumberMetadata"/>, <see cref="Azure.AI.Language.Text.NumericRangeMetadata"/>, <see cref="Azure.AI.Language.Text.OrdinalMetadata"/>, <see cref="Azure.AI.Language.Text.SpeedMetadata"/>, <see cref="Azure.AI.Language.Text.TemperatureMetadata"/>, <see cref="Azure.AI.Language.Text.TemporalSetMetadata"/>, <see cref="Azure.AI.Language.Text.TemporalSpanMetadata"/>, <see cref="Azure.AI.Language.Text.TimeMetadata"/>, <see cref="Azure.AI.Language.Text.VolumeMetadata"/>, and <see cref="Azure.AI.Language.Text.WeightMetadata"/>.
         /// </summary>
         /// <param name="metadataKind"> The entity Metadata object kind. </param>
         /// <returns> A new <see cref="Text.BaseMetadata"/> instance for mocking. </returns>
@@ -1230,7 +1230,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary>
         /// Contains the AnalyzeText long running operation result object.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AbstractiveSummarizationOperationResult"/>, <see cref="Text.CustomEntityRecognitionOperationResult"/>, <see cref="Text.CustomMultiLabelClassificationOperationResult"/>, <see cref="Text.CustomSingleLabelClassificationOperationResult"/>, <see cref="Text.EntityLinkingOperationResult"/>, <see cref="Text.EntityRecognitionOperationResult"/>, <see cref="Text.ExtractiveSummarizationOperationResult"/>, <see cref="Text.HealthcareOperationResult"/>, <see cref="Text.KeyPhraseExtractionOperationResult"/>, <see cref="Text.PiiEntityRecognitionOperationResult"/>, and <see cref="Text.SentimentOperationResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.AbstractiveSummarizationOperationResult"/>, <see cref="Azure.AI.Language.Text.CustomEntityRecognitionOperationResult"/>, <see cref="Azure.AI.Language.Text.CustomMultiLabelClassificationOperationResult"/>, <see cref="Azure.AI.Language.Text.CustomSingleLabelClassificationOperationResult"/>, <see cref="Azure.AI.Language.Text.EntityLinkingOperationResult"/>, <see cref="Azure.AI.Language.Text.EntityRecognitionOperationResult"/>, <see cref="Azure.AI.Language.Text.ExtractiveSummarizationOperationResult"/>, <see cref="Azure.AI.Language.Text.HealthcareOperationResult"/>, <see cref="Azure.AI.Language.Text.KeyPhraseExtractionOperationResult"/>, <see cref="Azure.AI.Language.Text.PiiEntityRecognitionOperationResult"/>, and <see cref="Azure.AI.Language.Text.SentimentOperationResult"/>.
         /// </summary>
         /// <param name="lastUpdateOn"> The last updated time in UTC for the task. </param>
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
@@ -1792,7 +1792,7 @@ namespace Azure.AI.Language.Text
 
         /// <summary>
         /// The long running task to be performed by the service on the input documents.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AbstractiveSummarizationOperationAction"/>, <see cref="Text.CustomEntitiesOperationAction"/>, <see cref="Text.CustomMultiLabelClassificationOperationAction"/>, <see cref="Text.CustomSingleLabelClassificationOperationAction"/>, <see cref="Text.EntitiesOperationAction"/>, <see cref="Text.EntityLinkingOperationAction"/>, <see cref="Text.ExtractiveSummarizationOperationAction"/>, <see cref="Text.HealthcareOperationAction"/>, <see cref="Text.KeyPhraseOperationAction"/>, <see cref="Text.PiiOperationAction"/>, and <see cref="Text.SentimentAnalysisOperationAction"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.AbstractiveSummarizationOperationAction"/>, <see cref="Azure.AI.Language.Text.CustomEntitiesOperationAction"/>, <see cref="Azure.AI.Language.Text.CustomMultiLabelClassificationOperationAction"/>, <see cref="Azure.AI.Language.Text.CustomSingleLabelClassificationOperationAction"/>, <see cref="Azure.AI.Language.Text.EntitiesOperationAction"/>, <see cref="Azure.AI.Language.Text.EntityLinkingOperationAction"/>, <see cref="Azure.AI.Language.Text.ExtractiveSummarizationOperationAction"/>, <see cref="Azure.AI.Language.Text.HealthcareOperationAction"/>, <see cref="Azure.AI.Language.Text.KeyPhraseOperationAction"/>, <see cref="Azure.AI.Language.Text.PiiOperationAction"/>, and <see cref="Azure.AI.Language.Text.SentimentAnalysisOperationAction"/>.
         /// </summary>
         /// <param name="name"> task name. </param>
         /// <param name="kind"> The kind of task to perform. </param>

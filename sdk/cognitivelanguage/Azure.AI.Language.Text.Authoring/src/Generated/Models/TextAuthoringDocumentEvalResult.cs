@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Text.Authoring
 {
     /// <summary>
     /// Represents the evaluation result of a document.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CustomEntityRecognitionDocumentEvalResult"/>, <see cref="CustomHealthcareDocumentEvalResult"/>, <see cref="CustomMultiLabelClassificationDocumentEvalResult"/>, <see cref="CustomSingleLabelClassificationDocumentEvalResult"/>, and <see cref="CustomTextSentimentDocumentEvalResult"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.Authoring.CustomEntityRecognitionDocumentEvalResult"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomHealthcareDocumentEvalResult"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomMultiLabelClassificationDocumentEvalResult"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomSingleLabelClassificationDocumentEvalResult"/>, and <see cref="Azure.AI.Language.Text.Authoring.CustomTextSentimentDocumentEvalResult"/>.
     /// </summary>
     public abstract partial class TextAuthoringDocumentEvalResult
     {

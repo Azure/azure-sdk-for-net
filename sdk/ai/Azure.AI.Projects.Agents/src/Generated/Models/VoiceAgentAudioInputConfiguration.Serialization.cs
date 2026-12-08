@@ -17,13 +17,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual VoiceAgentAudioInputConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAudioInputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAudioInputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeVoiceAgentAudioInputConfiguration(document.RootElement, options);
+                        return VoiceAgentAudioInputConfiguration.DeserializeVoiceAgentAudioInputConfiguration(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(VoiceAgentAudioInputConfiguration)} does not support reading '{options.Format}' format.");
@@ -33,7 +33,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAudioInputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAudioInputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -44,11 +44,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<VoiceAgentAudioInputConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<VoiceAgentAudioInputConfiguration>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentAudioInputConfiguration IPersistableModel<VoiceAgentAudioInputConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        VoiceAgentAudioInputConfiguration IPersistableModel<VoiceAgentAudioInputConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<VoiceAgentAudioInputConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<VoiceAgentAudioInputConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -66,22 +66,22 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAudioInputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAudioInputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentAudioInputConfiguration)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(Format))
             {
                 writer.WritePropertyName("format"u8);
-                writer.WriteObjectValue(Format, options);
+                writer.WriteObjectValue<RealtimeAudioFormat>(Format, options);
             }
             if (Optional.IsDefined(NoiseReduction, _noiseReductionIsDefined))
             {
-                if (NoiseReduction != null)
+                if ((NoiseReduction != null))
                 {
                     writer.WritePropertyName("noise_reduction"u8);
-                    writer.WriteObjectValue(NoiseReduction, options);
+                    writer.WriteObjectValue<VoiceAgentNoiseReduction>(NoiseReduction, options);
                 }
                 else
                 {
@@ -90,10 +90,10 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsDefined(TurnDetection, _turnDetectionIsDefined))
             {
-                if (TurnDetection != null)
+                if ((TurnDetection != null))
                 {
                     writer.WritePropertyName("turn_detection"u8);
-                    writer.WriteObjectValue(TurnDetection, options);
+                    writer.WriteObjectValue<VoiceAgentTurnDetectionConfiguration>(TurnDetection, options);
                 }
                 else
                 {
@@ -102,10 +102,10 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsDefined(EchoCancellation, _echoCancellationIsDefined))
             {
-                if (EchoCancellation != null)
+                if ((EchoCancellation != null))
                 {
                     writer.WritePropertyName("echo_cancellation"u8);
-                    writer.WriteObjectValue(EchoCancellation, options);
+                    writer.WriteObjectValue<VoiceAgentEchoCancellation>(EchoCancellation, options);
                 }
                 else
                 {
@@ -114,17 +114,17 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsDefined(Transcription, _transcriptionIsDefined))
             {
-                if (Transcription != null)
+                if ((Transcription != null))
                 {
                     writer.WritePropertyName("transcription"u8);
-                    writer.WriteObjectValue(Transcription, options);
+                    writer.WriteObjectValue<VoiceAgentInputTranscription>(Transcription, options);
                 }
                 else
                 {
                     writer.WriteNull("transcription"u8);
                 }
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -143,26 +143,26 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        VoiceAgentAudioInputConfiguration IJsonModel<VoiceAgentAudioInputConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        VoiceAgentAudioInputConfiguration IJsonModel<VoiceAgentAudioInputConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual VoiceAgentAudioInputConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAudioInputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<VoiceAgentAudioInputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(VoiceAgentAudioInputConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeVoiceAgentAudioInputConfiguration(document.RootElement, options);
+            return VoiceAgentAudioInputConfiguration.DeserializeVoiceAgentAudioInputConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static VoiceAgentAudioInputConfiguration DeserializeVoiceAgentAudioInputConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -180,7 +180,7 @@ namespace Azure.AI.Projects.Agents
             {
                 if (prop.NameEquals("format"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -190,7 +190,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("noise_reduction"u8))
                 {
                     noiseReductionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         noiseReduction = null;
                         continue;
@@ -201,7 +201,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("turn_detection"u8))
                 {
                     turnDetectionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         turnDetection = null;
                         continue;
@@ -212,7 +212,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("echo_cancellation"u8))
                 {
                     echoCancellationIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         echoCancellation = null;
                         continue;
@@ -223,7 +223,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("transcription"u8))
                 {
                     transcriptionIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         transcription = null;
                         continue;
@@ -231,7 +231,7 @@ namespace Azure.AI.Projects.Agents
                     transcription = VoiceAgentInputTranscription.DeserializeVoiceAgentInputTranscription(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }

@@ -12,7 +12,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Abstract base type for data identities.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SearchIndexerDataNoneIdentity"/> and <see cref="SearchIndexerDataUserAssignedIdentity"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexerDataNoneIdentity"/> and <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexerDataUserAssignedIdentity"/>.
     /// </summary>
     public abstract partial class SearchIndexerDataIdentity
     {

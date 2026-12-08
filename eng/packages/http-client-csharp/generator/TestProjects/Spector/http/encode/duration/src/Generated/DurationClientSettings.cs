@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Encode.Duration
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class DurationClientSettings : ClientSettings
     {
         public Uri Endpoint

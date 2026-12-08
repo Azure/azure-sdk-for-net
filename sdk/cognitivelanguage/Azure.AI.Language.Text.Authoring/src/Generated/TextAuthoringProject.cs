@@ -66,7 +66,7 @@ namespace Azure.AI.Language.Text.Authoring
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetProjectDeletionStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateGetProjectDeletionStatusRequest(jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -98,7 +98,7 @@ namespace Azure.AI.Language.Text.Authoring
             {
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetProjectDeletionStatusRequest(jobId, context);
+                using HttpMessage message = this.CreateGetProjectDeletionStatusRequest(jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -118,8 +118,8 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetProjectDeletionStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TextAuthoringProjectDeletionState)result, result);
+            Response result = this.GetProjectDeletionStatus(jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TextAuthoringProjectDeletionState)result), result);
         }
 
         /// <summary> Gets the status for a project deletion job. </summary>
@@ -132,8 +132,8 @@ namespace Azure.AI.Language.Text.Authoring
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetProjectDeletionStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TextAuthoringProjectDeletionState)result, result);
+            Response result = await this.GetProjectDeletionStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TextAuthoringProjectDeletionState)result), result);
         }
     }
 }

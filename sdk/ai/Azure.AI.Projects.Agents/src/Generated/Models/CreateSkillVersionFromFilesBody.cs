@@ -11,13 +11,13 @@ using System.Linq;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Multipart request body for creating a skill version from files. Accepts either a single zip file or multiple individual skill files (directory upload). For zip uploads, the server extracts and validates contents. For directory uploads, files are validated as-is. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class CreateSkillVersionFromFilesBody
     {
         /// <summary> Initializes a new instance of <see cref="CreateSkillVersionFromFilesBody"/>. </summary>
         /// <param name="files"> Skill files to upload. Upload a single zip file or multiple individual files with relative paths. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="files"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public CreateSkillVersionFromFilesBody(IEnumerable<FileBinaryContent> files)
         {
             Argument.AssertNotNull(files, nameof(files));
@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
 #pragma warning restore SCME0004 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
         /// <summary> Skill files to upload. Upload a single zip file or multiple individual files with relative paths. </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public IList<FileBinaryContent> Files { get; }
 
         /// <summary> Whether to set this version as the default. Defaults to false. </summary>

@@ -62,7 +62,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalListFilesRequest(purpose, context);
+                using HttpMessage message = this.CreateInternalListFilesRequest(purpose, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -90,7 +90,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalListFilesRequest(purpose, context);
+                using HttpMessage message = this.CreateInternalListFilesRequest(purpose, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -106,8 +106,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<InternalFileListResult> InternalListFiles(PersistentAgentFilePurpose? purpose = default, CancellationToken cancellationToken = default)
         {
-            Response result = InternalListFiles(purpose?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalFileListResult)result, result);
+            Response result = this.InternalListFiles(purpose?.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((InternalFileListResult)result), result);
         }
 
         /// <summary> Gets a list of previously uploaded files. </summary>
@@ -116,8 +116,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<InternalFileListResult>> InternalListFilesAsync(PersistentAgentFilePurpose? purpose = default, CancellationToken cancellationToken = default)
         {
-            Response result = await InternalListFilesAsync(purpose?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalFileListResult)result, result);
+            Response result = await this.InternalListFilesAsync(purpose?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((InternalFileListResult)result), result);
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateUploadFileRequest(content, contentType, context);
+                using HttpMessage message = this.CreateUploadFileRequest(content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -178,7 +178,7 @@ namespace Azure.AI.Agents.Persistent
                 Argument.AssertNotNull(content, nameof(content));
                 Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
 
-                using HttpMessage message = CreateUploadFileRequest(content, contentType, context);
+                using HttpMessage message = this.CreateUploadFileRequest(content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -206,7 +206,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteFileRequest(fileId, context);
+                using HttpMessage message = this.CreateInternalDeleteFileRequest(fileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -234,7 +234,7 @@ namespace Azure.AI.Agents.Persistent
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteFileRequest(fileId, context);
+                using HttpMessage message = this.CreateInternalDeleteFileRequest(fileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -250,8 +250,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<InternalFileDeletionStatus> InternalDeleteFile(string fileId, CancellationToken cancellationToken = default)
         {
-            Response result = InternalDeleteFile(fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((InternalFileDeletionStatus)result, result);
+            Response result = this.InternalDeleteFile(fileId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((InternalFileDeletionStatus)result), result);
         }
 
         /// <summary> Delete a previously uploaded file. </summary>
@@ -260,8 +260,8 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<InternalFileDeletionStatus>> InternalDeleteFileAsync(string fileId, CancellationToken cancellationToken = default)
         {
-            Response result = await InternalDeleteFileAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((InternalFileDeletionStatus)result, result);
+            Response result = await this.InternalDeleteFileAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((InternalFileDeletionStatus)result), result);
         }
 
         /// <summary>
@@ -286,7 +286,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateGetFileRequest(fileId, context);
+                using HttpMessage message = this.CreateGetFileRequest(fileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -318,7 +318,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateGetFileRequest(fileId, context);
+                using HttpMessage message = this.CreateGetFileRequest(fileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -338,8 +338,8 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-            Response result = GetFile(fileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentFileInfo)result, result);
+            Response result = this.GetFile(fileId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PersistentAgentFileInfo)result), result);
         }
 
         /// <summary> Returns information about a specific file. Does not retrieve file content. </summary>
@@ -352,8 +352,8 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-            Response result = await GetFileAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentFileInfo)result, result);
+            Response result = await this.GetFileAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PersistentAgentFileInfo)result), result);
         }
 
         /// <summary>
@@ -378,7 +378,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateGetFileContentRequest(fileId, context);
+                using HttpMessage message = this.CreateGetFileContentRequest(fileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -410,7 +410,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-                using HttpMessage message = CreateGetFileContentRequest(fileId, context);
+                using HttpMessage message = this.CreateGetFileContentRequest(fileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -430,7 +430,7 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-            Response result = GetFileContent(fileId, cancellationToken.ToRequestContext());
+            Response result = this.GetFileContent(fileId, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
@@ -444,7 +444,7 @@ namespace Azure.AI.Agents.Persistent
         {
             Argument.AssertNotNullOrEmpty(fileId, nameof(fileId));
 
-            Response result = await GetFileContentAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await this.GetFileContentAsync(fileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
     }

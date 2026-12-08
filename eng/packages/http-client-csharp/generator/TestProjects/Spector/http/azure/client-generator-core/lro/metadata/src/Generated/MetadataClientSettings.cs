@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Specs.Azure.ClientGenerator.Core.Lro.Metadata
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class MetadataClientSettings : ClientSettings
     {
         public Uri Endpoint

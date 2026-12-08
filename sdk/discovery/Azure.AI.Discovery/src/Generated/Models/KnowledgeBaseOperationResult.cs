@@ -13,7 +13,7 @@ namespace Azure.AI.Discovery
 {
     /// <summary>
     /// Response indicating the KnowledgeBase operation.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="KnowledgeBaseIndexingOperationResult"/> and <see cref="KnowledgeBaseSearchOperationResult"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Discovery.KnowledgeBaseIndexingOperationResult"/> and <see cref="Azure.AI.Discovery.KnowledgeBaseSearchOperationResult"/>.
     /// </summary>
     public abstract partial class KnowledgeBaseOperationResult
     {

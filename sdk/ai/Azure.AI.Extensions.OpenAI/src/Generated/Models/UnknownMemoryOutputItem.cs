@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Extensions.OpenAI
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownMemoryOutputItem : MemoryOutputItem
     {
         /// <summary> Initializes a new instance of <see cref="UnknownMemoryOutputItem"/>. </summary>
@@ -18,7 +18,7 @@ namespace Azure.AI.Extensions.OpenAI
         /// <param name="content"> The content of the memory. </param>
         /// <param name="kind"> The kind of the memory item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownMemoryOutputItem(string memoryId, DateTimeOffset updatedAt, string scope, string content, MemoryItemKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(memoryId, updatedAt, scope, content, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownMemoryOutputItem(string memoryId, DateTimeOffset updatedAt, string scope, string content, MemoryItemKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(memoryId, updatedAt, scope, content, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

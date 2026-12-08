@@ -38,7 +38,7 @@ namespace Azure.Developer.LoadTesting
             options ??= new LoadTestingClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -52,8 +52,8 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Initializes a new instance of LoadTestAdministrationClient from a <see cref="LoadTestAdministrationClientSettings"/>. </summary>
         /// <param name="settings"> The settings for LoadTestAdministrationClient. </param>
-        [Experimental("SCME0002")]
-        public LoadTestAdministrationClient(LoadTestAdministrationClientSettings settings) : this(null, settings?.Endpoint, settings?.Options)
+        [ExperimentalAttribute("SCME0002")]
+        public LoadTestAdministrationClient(LoadTestAdministrationClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -87,7 +87,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateTestRequest(testId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateTestRequest(testId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -121,7 +121,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateTestRequest(testId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateTestRequest(testId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -158,7 +158,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateAppComponentsRequest(testId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateAppComponentsRequest(testId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -195,7 +195,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateAppComponentsRequest(testId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateAppComponentsRequest(testId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -232,7 +232,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateServerMetricsConfigRequest(testId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateServerMetricsConfigRequest(testId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -269,7 +269,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateServerMetricsConfigRequest(testId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateServerMetricsConfigRequest(testId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -304,7 +304,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateGetAppComponentsRequest(testId, context);
+                using HttpMessage message = this.CreateGetAppComponentsRequest(testId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -339,7 +339,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateGetAppComponentsRequest(testId, context);
+                using HttpMessage message = this.CreateGetAppComponentsRequest(testId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -362,8 +362,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            Response result = GetAppComponents(testId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestAppComponents)result, result);
+            Response result = this.GetAppComponents(testId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TestAppComponents)result), result);
         }
 
         /// <summary> Get associated app component (collection of azure resources) for the given test. </summary>
@@ -379,8 +379,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            Response result = await GetAppComponentsAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestAppComponents)result, result);
+            Response result = await this.GetAppComponentsAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TestAppComponents)result), result);
         }
 
         /// <summary>
@@ -408,7 +408,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateGetServerMetricsConfigRequest(testId, context);
+                using HttpMessage message = this.CreateGetServerMetricsConfigRequest(testId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -443,7 +443,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateGetServerMetricsConfigRequest(testId, context);
+                using HttpMessage message = this.CreateGetServerMetricsConfigRequest(testId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -466,8 +466,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            Response result = GetServerMetricsConfig(testId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestServerMetricsConfiguration)result, result);
+            Response result = this.GetServerMetricsConfig(testId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TestServerMetricsConfiguration)result), result);
         }
 
         /// <summary> List server metrics configuration for the given test. </summary>
@@ -483,8 +483,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            Response result = await GetServerMetricsConfigAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestServerMetricsConfiguration)result, result);
+            Response result = await this.GetServerMetricsConfigAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TestServerMetricsConfiguration)result), result);
         }
 
         /// <summary>
@@ -509,7 +509,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateGetTestRequest(testId, context);
+                using HttpMessage message = this.CreateGetTestRequest(testId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -541,7 +541,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateGetTestRequest(testId, context);
+                using HttpMessage message = this.CreateGetTestRequest(testId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -561,8 +561,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            Response result = GetTest(testId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LoadTest)result, result);
+            Response result = this.GetTest(testId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((LoadTest)result), result);
         }
 
         /// <summary> Get load test details by test Id. </summary>
@@ -575,8 +575,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            Response result = await GetTestAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LoadTest)result, result);
+            Response result = await this.GetTestAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((LoadTest)result), result);
         }
 
         /// <summary>
@@ -603,7 +603,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
-                using HttpMessage message = CreateGetTestFileRequest(testId, fileName, context);
+                using HttpMessage message = this.CreateGetTestFileRequest(testId, fileName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -637,7 +637,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
-                using HttpMessage message = CreateGetTestFileRequest(testId, fileName, context);
+                using HttpMessage message = this.CreateGetTestFileRequest(testId, fileName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -659,8 +659,8 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
             Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
-            Response result = GetTestFile(testId, fileName, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestFileInfo)result, result);
+            Response result = this.GetTestFile(testId, fileName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TestFileInfo)result), result);
         }
 
         /// <summary> Get all the files that are associated with a test. </summary>
@@ -675,8 +675,8 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
             Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
-            Response result = await GetTestFileAsync(testId, fileName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestFileInfo)result, result);
+            Response result = await this.GetTestFileAsync(testId, fileName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TestFileInfo)result), result);
         }
 
         /// <summary>
@@ -773,7 +773,7 @@ namespace Azure.Developer.LoadTesting
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUploadTestFileRequest(testId, fileName, content, fileType, context);
+                using HttpMessage message = this.CreateUploadTestFileRequest(testId, fileName, content, fileType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -809,7 +809,7 @@ namespace Azure.Developer.LoadTesting
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUploadTestFileRequest(testId, fileName, content, fileType, context);
+                using HttpMessage message = this.CreateUploadTestFileRequest(testId, fileName, content, fileType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -835,8 +835,8 @@ namespace Azure.Developer.LoadTesting
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<TestFileInfo> UploadTestFile(string testId, string fileName, BinaryData body, LoadTestingFileType? fileType = default, CancellationToken cancellationToken = default)
         {
-            Response result = UploadTestFile(testId, fileName, RequestContent.Create(body), fileType?.ToString(), cancellationToken.ToRequestContext());
-            return Response.FromValue((TestFileInfo)result, result);
+            Response result = this.UploadTestFile(testId, fileName, RequestContent.Create(body), fileType?.ToString(), cancellationToken.ToRequestContext());
+            return Response.FromValue(((TestFileInfo)result), result);
         }
 
         /// <summary>
@@ -855,8 +855,8 @@ namespace Azure.Developer.LoadTesting
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<TestFileInfo>> UploadTestFileAsync(string testId, string fileName, BinaryData body, LoadTestingFileType? fileType = default, CancellationToken cancellationToken = default)
         {
-            Response result = await UploadTestFileAsync(testId, fileName, RequestContent.Create(body), fileType?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestFileInfo)result, result);
+            Response result = await this.UploadTestFileAsync(testId, fileName, RequestContent.Create(body), fileType?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TestFileInfo)result), result);
         }
 
         /// <summary>
@@ -883,7 +883,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
-                using HttpMessage message = CreateDeleteTestFileRequest(testId, fileName, context);
+                using HttpMessage message = this.CreateDeleteTestFileRequest(testId, fileName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -917,7 +917,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
-                using HttpMessage message = CreateDeleteTestFileRequest(testId, fileName, context);
+                using HttpMessage message = this.CreateDeleteTestFileRequest(testId, fileName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -939,7 +939,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
             Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
-            return DeleteTestFile(testId, fileName, cancellationToken.ToRequestContext());
+            return this.DeleteTestFile(testId, fileName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete file by the file name for a test. </summary>
@@ -954,7 +954,7 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
             Argument.AssertNotNullOrEmpty(fileName, nameof(fileName));
 
-            return await DeleteTestFileAsync(testId, fileName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTestFileAsync(testId, fileName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -979,7 +979,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateDeleteTestRequest(testId, context);
+                using HttpMessage message = this.CreateDeleteTestRequest(testId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1011,7 +1011,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateDeleteTestRequest(testId, context);
+                using HttpMessage message = this.CreateDeleteTestRequest(testId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1031,7 +1031,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            return DeleteTest(testId, cancellationToken.ToRequestContext());
+            return this.DeleteTest(testId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a test by its test Id. </summary>
@@ -1044,7 +1044,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            return await DeleteTestAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTestAsync(testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1071,7 +1071,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateTestProfileRequest(testProfileId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateTestProfileRequest(testProfileId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1105,7 +1105,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateTestProfileRequest(testProfileId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateTestProfileRequest(testProfileId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1137,7 +1137,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
-                using HttpMessage message = CreateDeleteTestProfileRequest(testProfileId, context);
+                using HttpMessage message = this.CreateDeleteTestProfileRequest(testProfileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1169,7 +1169,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
-                using HttpMessage message = CreateDeleteTestProfileRequest(testProfileId, context);
+                using HttpMessage message = this.CreateDeleteTestProfileRequest(testProfileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1189,7 +1189,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
-            return DeleteTestProfile(testProfileId, cancellationToken.ToRequestContext());
+            return this.DeleteTestProfile(testProfileId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Delete a test profile by its test profile Id. </summary>
@@ -1202,7 +1202,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
-            return await DeleteTestProfileAsync(testProfileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTestProfileAsync(testProfileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1227,7 +1227,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
-                using HttpMessage message = CreateGetTestProfileRequest(testProfileId, context);
+                using HttpMessage message = this.CreateGetTestProfileRequest(testProfileId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1259,7 +1259,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
-                using HttpMessage message = CreateGetTestProfileRequest(testProfileId, context);
+                using HttpMessage message = this.CreateGetTestProfileRequest(testProfileId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1279,8 +1279,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
-            Response result = GetTestProfile(testProfileId, cancellationToken.ToRequestContext());
-            return Response.FromValue((TestProfile)result, result);
+            Response result = this.GetTestProfile(testProfileId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((TestProfile)result), result);
         }
 
         /// <summary> Get load test profile details by test profile Id. </summary>
@@ -1293,8 +1293,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testProfileId, nameof(testProfileId));
 
-            Response result = await GetTestProfileAsync(testProfileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((TestProfile)result, result);
+            Response result = await this.GetTestProfileAsync(testProfileId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((TestProfile)result), result);
         }
 
         /// <summary>
@@ -1321,7 +1321,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateTriggerRequest(triggerId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateTriggerRequest(triggerId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1355,7 +1355,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateTriggerRequest(triggerId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateTriggerRequest(triggerId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1387,7 +1387,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
-                using HttpMessage message = CreateDeleteTriggerRequest(triggerId, context);
+                using HttpMessage message = this.CreateDeleteTriggerRequest(triggerId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1419,7 +1419,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
-                using HttpMessage message = CreateDeleteTriggerRequest(triggerId, context);
+                using HttpMessage message = this.CreateDeleteTriggerRequest(triggerId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1439,7 +1439,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
-            return DeleteTrigger(triggerId, cancellationToken.ToRequestContext());
+            return this.DeleteTrigger(triggerId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Resource delete operation template. </summary>
@@ -1452,7 +1452,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
-            return await DeleteTriggerAsync(triggerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteTriggerAsync(triggerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1477,7 +1477,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
-                using HttpMessage message = CreateGetTriggerRequest(triggerId, context);
+                using HttpMessage message = this.CreateGetTriggerRequest(triggerId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1509,7 +1509,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
-                using HttpMessage message = CreateGetTriggerRequest(triggerId, context);
+                using HttpMessage message = this.CreateGetTriggerRequest(triggerId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1529,8 +1529,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
-            Response result = GetTrigger(triggerId, cancellationToken.ToRequestContext());
-            return Response.FromValue((LoadTestingTrigger)result, result);
+            Response result = this.GetTrigger(triggerId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((LoadTestingTrigger)result), result);
         }
 
         /// <summary> Resource read operation template. </summary>
@@ -1543,8 +1543,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(triggerId, nameof(triggerId));
 
-            Response result = await GetTriggerAsync(triggerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((LoadTestingTrigger)result, result);
+            Response result = await this.GetTriggerAsync(triggerId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((LoadTestingTrigger)result), result);
         }
 
         /// <summary>
@@ -1671,7 +1671,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateNotificationRuleRequest(notificationRuleId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateNotificationRuleRequest(notificationRuleId, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1705,7 +1705,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateNotificationRuleRequest(notificationRuleId, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateNotificationRuleRequest(notificationRuleId, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1737,7 +1737,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
-                using HttpMessage message = CreateDeleteNotificationRuleRequest(notificationRuleId, context);
+                using HttpMessage message = this.CreateDeleteNotificationRuleRequest(notificationRuleId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1769,7 +1769,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
-                using HttpMessage message = CreateDeleteNotificationRuleRequest(notificationRuleId, context);
+                using HttpMessage message = this.CreateDeleteNotificationRuleRequest(notificationRuleId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1789,7 +1789,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
-            return DeleteNotificationRule(notificationRuleId, cancellationToken.ToRequestContext());
+            return this.DeleteNotificationRule(notificationRuleId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Resource delete operation template. </summary>
@@ -1802,7 +1802,7 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
-            return await DeleteNotificationRuleAsync(notificationRuleId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteNotificationRuleAsync(notificationRuleId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1827,7 +1827,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
-                using HttpMessage message = CreateGetNotificationRuleRequest(notificationRuleId, context);
+                using HttpMessage message = this.CreateGetNotificationRuleRequest(notificationRuleId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1859,7 +1859,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
-                using HttpMessage message = CreateGetNotificationRuleRequest(notificationRuleId, context);
+                using HttpMessage message = this.CreateGetNotificationRuleRequest(notificationRuleId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1879,8 +1879,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
-            Response result = GetNotificationRule(notificationRuleId, cancellationToken.ToRequestContext());
-            return Response.FromValue((NotificationRule)result, result);
+            Response result = this.GetNotificationRule(notificationRuleId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((NotificationRule)result), result);
         }
 
         /// <summary> Resource read operation template. </summary>
@@ -1893,8 +1893,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(notificationRuleId, nameof(notificationRuleId));
 
-            Response result = await GetNotificationRuleAsync(notificationRuleId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((NotificationRule)result, result);
+            Response result = await this.GetNotificationRuleAsync(notificationRuleId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((NotificationRule)result), result);
         }
 
         /// <summary>
@@ -2014,7 +2014,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCloneTestRequest(testId, content, context);
+                using HttpMessage message = this.CreateCloneTestRequest(testId, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "LoadTestAdministrationClient.CloneTest", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -2041,7 +2041,7 @@ namespace Azure.Developer.LoadTesting
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCloneTestRequest(testId, content, context);
+                using HttpMessage message = this.CreateCloneTestRequest(testId, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "LoadTestAdministrationClient.CloneTest", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2066,8 +2066,8 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(newTestId, nameof(newTestId));
 
             CloneTestContent spreadModel = new CloneTestContent(newTestId, displayName, description, default);
-            Operation<BinaryData> result = CloneTest(waitUntil, testId, spreadModel, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (LoadTest)response, ClientDiagnostics, "LoadTestAdministrationClient.CloneTest");
+            Operation<BinaryData> result = this.CloneTest(waitUntil, testId, spreadModel, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((LoadTest)response), ClientDiagnostics, "LoadTestAdministrationClient.CloneTest");
         }
 
         /// <summary> Clone the given test with optional overrides applied to the clone test. </summary>
@@ -2085,8 +2085,8 @@ namespace Azure.Developer.LoadTesting
             Argument.AssertNotNullOrEmpty(newTestId, nameof(newTestId));
 
             CloneTestContent spreadModel = new CloneTestContent(newTestId, displayName, description, default);
-            Operation<BinaryData> result = await CloneTestAsync(waitUntil, testId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (LoadTest)response, ClientDiagnostics, "LoadTestAdministrationClient.CloneTest");
+            Operation<BinaryData> result = await this.CloneTestAsync(waitUntil, testId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((LoadTest)response), ClientDiagnostics, "LoadTestAdministrationClient.CloneTest");
         }
 
         /// <summary> Generate AI Recommendations to author a load test plan using the uploaded browser recording file. </summary>
@@ -2104,7 +2104,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateGenerateTestPlanRecommendationsRequest(testId, context);
+                using HttpMessage message = this.CreateGenerateTestPlanRecommendationsRequest(testId, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -2129,7 +2129,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-                using HttpMessage message = CreateGenerateTestPlanRecommendationsRequest(testId, context);
+                using HttpMessage message = this.CreateGenerateTestPlanRecommendationsRequest(testId, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2149,8 +2149,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            Operation<BinaryData> result = GenerateTestPlanRecommendations(waitUntil, testId, cancellationToken.ToRequestContext());
-            return ProtocolOperationHelpers.Convert(result, response => (LoadTest)response, ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations");
+            Operation<BinaryData> result = this.GenerateTestPlanRecommendations(waitUntil, testId, cancellationToken.ToRequestContext());
+            return ProtocolOperationHelpers.Convert(result, response => ((LoadTest)response), ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations");
         }
 
         /// <summary> Generate AI Recommendations to author a load test plan using the uploaded browser recording file. </summary>
@@ -2163,8 +2163,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(testId, nameof(testId));
 
-            Operation<BinaryData> result = await GenerateTestPlanRecommendationsAsync(waitUntil, testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return ProtocolOperationHelpers.Convert(result, response => (LoadTest)response, ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations");
+            Operation<BinaryData> result = await this.GenerateTestPlanRecommendationsAsync(waitUntil, testId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return ProtocolOperationHelpers.Convert(result, response => ((LoadTest)response), ClientDiagnostics, "LoadTestAdministrationClient.GenerateTestPlanRecommendations");
         }
 
         /// <summary>
@@ -2189,7 +2189,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(operationId, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(operationId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2221,7 +2221,7 @@ namespace Azure.Developer.LoadTesting
             {
                 Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-                using HttpMessage message = CreateGetOperationStatusRequest(operationId, context);
+                using HttpMessage message = this.CreateGetOperationStatusRequest(operationId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2241,8 +2241,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = GetOperationStatus(operationId, cancellationToken.ToRequestContext());
-            return Response.FromValue((OperationStatus)result, result);
+            Response result = this.GetOperationStatus(operationId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((OperationStatus)result), result);
         }
 
         /// <summary> Get the status of a long running operation. </summary>
@@ -2255,8 +2255,8 @@ namespace Azure.Developer.LoadTesting
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            Response result = await GetOperationStatusAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((OperationStatus)result, result);
+            Response result = await this.GetOperationStatusAsync(operationId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((OperationStatus)result), result);
         }
     }
 }

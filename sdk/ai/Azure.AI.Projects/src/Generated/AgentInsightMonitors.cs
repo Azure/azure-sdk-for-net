@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRequest(content, options);
+                using PipelineMessage message = this.CreateCreateRequest(content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -93,7 +93,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRequest(content, options);
+                using PipelineMessage message = this.CreateCreateRequest(content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -112,8 +112,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNull(monitor, nameof(monitor));
 
-            ClientResult result = Create(monitor, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsightMonitor)result, result.GetRawResponse());
+            ClientResult result = this.Create(monitor, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentInsightMonitor)result), result.GetRawResponse());
         }
 
         /// <summary> Create an Agent Insights monitor for an agent. </summary>
@@ -125,8 +125,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNull(monitor, nameof(monitor));
 
-            ClientResult result = await CreateAsync(monitor, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsightMonitor)result, result.GetRawResponse());
+            ClientResult result = await this.CreateAsync(monitor, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentInsightMonitor)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-                using PipelineMessage message = CreateGetRequest(monitorId, options);
+                using PipelineMessage message = this.CreateGetRequest(monitorId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -183,7 +183,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-                using PipelineMessage message = CreateGetRequest(monitorId, options);
+                using PipelineMessage message = this.CreateGetRequest(monitorId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -203,8 +203,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-            ClientResult result = Get(monitorId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsightMonitor)result, result.GetRawResponse());
+            ClientResult result = this.Get(monitorId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentInsightMonitor)result), result.GetRawResponse());
         }
 
         /// <summary> Get an Agent Insights monitor. </summary>
@@ -217,8 +217,8 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-            ClientResult result = await GetAsync(monitorId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsightMonitor)result, result.GetRawResponse());
+            ClientResult result = await this.GetAsync(monitorId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentInsightMonitor)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -243,7 +243,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-                using PipelineMessage message = CreateDeleteRequest(monitorId, options);
+                using PipelineMessage message = this.CreateDeleteRequest(monitorId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -275,7 +275,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-                using PipelineMessage message = CreateDeleteRequest(monitorId, options);
+                using PipelineMessage message = this.CreateDeleteRequest(monitorId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -295,7 +295,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-            return Delete(monitorId, cancellationToken.ToRequestOptions());
+            return this.Delete(monitorId, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Delete an Agent Insights monitor and all of its runs, insights, and state. </summary>
@@ -308,7 +308,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-            return await DeleteAsync(monitorId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.DeleteAsync(monitorId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -335,7 +335,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateRequest(monitorId, content, options);
+                using PipelineMessage message = this.CreateUpdateRequest(monitorId, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -369,7 +369,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateRequest(monitorId, content, options);
+                using PipelineMessage message = this.CreateUpdateRequest(monitorId, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -401,7 +401,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-                using PipelineMessage message = CreateResetRequest(monitorId, options);
+                using PipelineMessage message = this.CreateResetRequest(monitorId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -433,7 +433,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-                using PipelineMessage message = CreateResetRequest(monitorId, options);
+                using PipelineMessage message = this.CreateResetRequest(monitorId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -453,7 +453,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-            return Reset(monitorId, cancellationToken.ToRequestOptions());
+            return this.Reset(monitorId, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Reset an Agent Insights monitor's overview, checkpoint, and active insight state. </summary>
@@ -466,7 +466,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
 
-            return await ResetAsync(monitorId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return await this.ResetAsync(monitorId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
         }
 
         /// <summary> Start an Agent Insights run for a monitor. </summary>
@@ -478,7 +478,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ArgumentNullException"> <paramref name="monitorId"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="monitorId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> The response returned from the service. </returns>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual OperationResult CreateRun(bool waitUntilCompleted, string monitorId, BinaryContent content, string operationId = default, RequestOptions options = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("AgentInsightMonitors.CreateRun");
@@ -488,7 +488,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRunRequest(monitorId, content, operationId, options);
+                using PipelineMessage message = this.CreateCreateRunRequest(monitorId, content, operationId, options);
                 return OperationResultHelpers.ProcessMessage(Pipeline, message, options, OperationFinalStateVia.OperationLocation, waitUntilCompleted);
             }
             catch (Exception e)
@@ -507,7 +507,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ArgumentNullException"> <paramref name="monitorId"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="monitorId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> The response returned from the service. </returns>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual async Task<OperationResult> CreateRunAsync(bool waitUntilCompleted, string monitorId, BinaryContent content, string operationId = default, RequestOptions options = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("AgentInsightMonitors.CreateRun");
@@ -517,7 +517,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateCreateRunRequest(monitorId, content, operationId, options);
+                using PipelineMessage message = this.CreateCreateRunRequest(monitorId, content, operationId, options);
                 return await OperationResultHelpers.ProcessMessageAsync(Pipeline, message, options, OperationFinalStateVia.OperationLocation, waitUntilCompleted).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -535,13 +535,13 @@ namespace Azure.AI.Projects
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="monitorId"/> or <paramref name="run"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="monitorId"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual OperationResult CreateRun(bool waitUntilCompleted, string monitorId, AgentInsightRunCreate run, string operationId = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNull(run, nameof(run));
 
-            OperationResult result = CreateRun(waitUntilCompleted, monitorId, run, operationId, cancellationToken.ToRequestOptions());
+            OperationResult result = this.CreateRun(waitUntilCompleted, monitorId, run, operationId, cancellationToken.ToRequestOptions());
             return result;
         }
 
@@ -553,13 +553,13 @@ namespace Azure.AI.Projects
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="monitorId"/> or <paramref name="run"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="monitorId"/> is an empty string, and was expected to be non-empty. </exception>
-        [Experimental("SCME0006")]
+        [ExperimentalAttribute("SCME0006")]
         public virtual async Task<OperationResult> CreateRunAsync(bool waitUntilCompleted, string monitorId, AgentInsightRunCreate run, string operationId = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNull(run, nameof(run));
 
-            OperationResult result = await CreateRunAsync(waitUntilCompleted, monitorId, run, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            OperationResult result = await this.CreateRunAsync(waitUntilCompleted, monitorId, run, operationId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
             return result;
         }
 
@@ -587,7 +587,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-                using PipelineMessage message = CreateGetRunRequest(monitorId, runId, options);
+                using PipelineMessage message = this.CreateGetRunRequest(monitorId, runId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -621,7 +621,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-                using PipelineMessage message = CreateGetRunRequest(monitorId, runId, options);
+                using PipelineMessage message = this.CreateGetRunRequest(monitorId, runId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -643,8 +643,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            ClientResult result = GetRun(monitorId, runId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsightRun)result, result.GetRawResponse());
+            ClientResult result = this.GetRun(monitorId, runId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentInsightRun)result), result.GetRawResponse());
         }
 
         /// <summary> Get an Agent Insights run. </summary>
@@ -659,8 +659,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            ClientResult result = await GetRunAsync(monitorId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsightRun)result, result.GetRawResponse());
+            ClientResult result = await this.GetRunAsync(monitorId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentInsightRun)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -687,7 +687,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-                using PipelineMessage message = CreateCancelRunRequest(monitorId, runId, options);
+                using PipelineMessage message = this.CreateCancelRunRequest(monitorId, runId, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -721,7 +721,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-                using PipelineMessage message = CreateCancelRunRequest(monitorId, runId, options);
+                using PipelineMessage message = this.CreateCancelRunRequest(monitorId, runId, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -743,8 +743,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            ClientResult result = CancelRun(monitorId, runId, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsightRun)result, result.GetRawResponse());
+            ClientResult result = this.CancelRun(monitorId, runId, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentInsightRun)result), result.GetRawResponse());
         }
 
         /// <summary> Cancel an Agent Insights run. </summary>
@@ -759,8 +759,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNullOrEmpty(runId, nameof(runId));
 
-            ClientResult result = await CancelRunAsync(monitorId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsightRun)result, result.GetRawResponse());
+            ClientResult result = await this.CancelRunAsync(monitorId, runId, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentInsightRun)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -788,7 +788,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNullOrEmpty(insightId, nameof(insightId));
 
-                using PipelineMessage message = CreateGetInsightRequest(monitorId, insightId, includeDetails, options);
+                using PipelineMessage message = this.CreateGetInsightRequest(monitorId, insightId, includeDetails, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -823,7 +823,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
                 Argument.AssertNotNullOrEmpty(insightId, nameof(insightId));
 
-                using PipelineMessage message = CreateGetInsightRequest(monitorId, insightId, includeDetails, options);
+                using PipelineMessage message = this.CreateGetInsightRequest(monitorId, insightId, includeDetails, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)
@@ -846,8 +846,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNullOrEmpty(insightId, nameof(insightId));
 
-            ClientResult result = GetInsight(monitorId, insightId, includeDetails, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((AgentInsight)result, result.GetRawResponse());
+            ClientResult result = this.GetInsight(monitorId, insightId, includeDetails, cancellationToken.ToRequestOptions());
+            return ClientResult.FromValue(((AgentInsight)result), result.GetRawResponse());
         }
 
         /// <summary> Get a full insight for an Agent Insights monitor. </summary>
@@ -863,8 +863,8 @@ namespace Azure.AI.Projects
             Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));
             Argument.AssertNotNullOrEmpty(insightId, nameof(insightId));
 
-            ClientResult result = await GetInsightAsync(monitorId, insightId, includeDetails, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((AgentInsight)result, result.GetRawResponse());
+            ClientResult result = await this.GetInsightAsync(monitorId, insightId, includeDetails, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
+            return ClientResult.FromValue(((AgentInsight)result), result.GetRawResponse());
         }
 
         /// <summary>
@@ -893,7 +893,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(insightId, nameof(insightId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateInsightRequest(monitorId, insightId, content, options);
+                using PipelineMessage message = this.CreateUpdateInsightRequest(monitorId, insightId, content, options);
                 return ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));
             }
             catch (Exception e)
@@ -929,7 +929,7 @@ namespace Azure.AI.Projects
                 Argument.AssertNotNullOrEmpty(insightId, nameof(insightId));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using PipelineMessage message = CreateUpdateInsightRequest(monitorId, insightId, content, options);
+                using PipelineMessage message = this.CreateUpdateInsightRequest(monitorId, insightId, content, options);
                 return ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));
             }
             catch (Exception e)

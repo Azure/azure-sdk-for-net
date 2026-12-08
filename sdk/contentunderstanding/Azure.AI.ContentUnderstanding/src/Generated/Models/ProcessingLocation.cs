@@ -56,18 +56,18 @@ namespace Azure.AI.ContentUnderstanding
 
         /// <summary> Converts a string to a <see cref="ProcessingLocation"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProcessingLocation?(string value) => value == null ? (ProcessingLocation?)null : new ProcessingLocation(value);
+        public static implicit operator ProcessingLocation?(string value) => (value == null) ? ((ProcessingLocation?)null) : new ProcessingLocation(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ProcessingLocation other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is ProcessingLocation other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(ProcessingLocation other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

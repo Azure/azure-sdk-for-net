@@ -9,7 +9,7 @@ namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary>
     /// authentication details for OpenApiFunctionDefinition
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="OpenApiAnonymousAuthenticationDetails"/>, <see cref="OpenApiManagedAuthenticationDetails"/>, and <see cref="OpenApiProjectConnectionAuthenticationDetails"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Extensions.OpenAI.OpenApiAnonymousAuthenticationDetails"/>, <see cref="Azure.AI.Extensions.OpenAI.OpenApiManagedAuthenticationDetails"/>, and <see cref="Azure.AI.Extensions.OpenAI.OpenApiProjectConnectionAuthenticationDetails"/>.
     /// </summary>
     public abstract partial class OpenApiAuthenticationDetails
     {

@@ -32,7 +32,7 @@ namespace Azure.Search.Documents.Models
             Edge = edge;
             Subject = subject;
             Predicate = predicate;
-            Object = @object;
+            this.Object = @object;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 

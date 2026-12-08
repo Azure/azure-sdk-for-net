@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace SpecialHeaders.ConditionalRequest
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ConditionalRequestClientSettings : ClientSettings
     {
         public Uri Endpoint

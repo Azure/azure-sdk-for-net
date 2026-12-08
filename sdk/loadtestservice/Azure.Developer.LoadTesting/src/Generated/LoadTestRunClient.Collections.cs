@@ -45,7 +45,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="interval"> The interval (i.e. timegrain) of the query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricDimensionValuesCollectionResult(LoadTestRunClient client, string testRunId, string name, string metricName, string metricNamespace, string timespan, string interval, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricDimensionValuesCollectionResult(LoadTestRunClient client, string testRunId, string name, string metricName, string metricNamespace, string timespan, string interval, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _testRunId = testRunId;
@@ -64,23 +64,23 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetMetricDimensionValuesCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DimensionValueList result = (DimensionValueList)response;
+                    DimensionValueList result = ((DimensionValueList)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -92,7 +92,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMetricDimensionValuesRequest(nextLink, _testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context) : _client.CreateGetMetricDimensionValuesRequest(_testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMetricDimensionValuesRequest(nextLink, _testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context) : _client.CreateGetMetricDimensionValuesRequest(_testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -132,7 +132,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="interval"> The interval (i.e. timegrain) of the query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricDimensionValuesAsyncCollectionResult(LoadTestRunClient client, string testRunId, string name, string metricName, string metricNamespace, string timespan, string interval, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricDimensionValuesAsyncCollectionResult(LoadTestRunClient client, string testRunId, string name, string metricName, string metricNamespace, string timespan, string interval, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _testRunId = testRunId;
@@ -151,31 +151,31 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetMetricDimensionValuesAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DimensionValueList result = (DimensionValueList)response;
+                    DimensionValueList result = ((DimensionValueList)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -188,15 +188,15 @@ namespace Azure.Developer.LoadTesting
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMetricDimensionValuesRequest(nextLink, _testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context) : _client.CreateGetMetricDimensionValuesRequest(_testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMetricDimensionValuesRequest(nextLink, _testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context) : _client.CreateGetMetricDimensionValuesRequest(_testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -236,7 +236,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="interval"> The interval (i.e. timegrain) of the query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricDimensionValuesCollectionResultOfT(LoadTestRunClient client, string testRunId, string name, string metricName, string metricNamespace, string timespan, string interval, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricDimensionValuesCollectionResultOfT(LoadTestRunClient client, string testRunId, string name, string metricName, string metricNamespace, string timespan, string interval, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _testRunId = testRunId;
@@ -255,18 +255,18 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetMetricDimensionValuesCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DimensionValueList result = (DimensionValueList)response;
+                    DimensionValueList result = ((DimensionValueList)response);
                     nextPage = result.NextLink;
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -278,7 +278,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMetricDimensionValuesRequest(nextLink, _testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context) : _client.CreateGetMetricDimensionValuesRequest(_testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMetricDimensionValuesRequest(nextLink, _testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context) : _client.CreateGetMetricDimensionValuesRequest(_testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -318,7 +318,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="interval"> The interval (i.e. timegrain) of the query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricDimensionValuesAsyncCollectionResultOfT(LoadTestRunClient client, string testRunId, string name, string metricName, string metricNamespace, string timespan, string interval, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricDimensionValuesAsyncCollectionResultOfT(LoadTestRunClient client, string testRunId, string name, string metricName, string metricNamespace, string timespan, string interval, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _testRunId = testRunId;
@@ -337,26 +337,26 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetMetricDimensionValuesAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<string>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    DimensionValueList result = (DimensionValueList)response;
+                    DimensionValueList result = ((DimensionValueList)response);
                     nextPage = result.NextLink;
-                    yield return Page<string>.FromValues((IReadOnlyList<string>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<string>.FromValues(((IReadOnlyList<string>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -369,15 +369,15 @@ namespace Azure.Developer.LoadTesting
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMetricDimensionValuesRequest(nextLink, _testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context) : _client.CreateGetMetricDimensionValuesRequest(_testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMetricDimensionValuesRequest(nextLink, _testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context) : _client.CreateGetMetricDimensionValuesRequest(_testRunId, _name, _metricName, _metricNamespace, _timespan, _interval, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -419,7 +419,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="interval"> The interval (i.e. timegrain) of the query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricsCollectionResult(LoadTestRunClient client, string testRunId, string metricName, string metricNamespace, string timespan, RequestContent content, string aggregation, string interval, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricsCollectionResult(LoadTestRunClient client, string testRunId, string metricName, string metricNamespace, string timespan, RequestContent content, string aggregation, string interval, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _testRunId = testRunId;
@@ -439,23 +439,23 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetMetricsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    Metrics result = (Metrics)response;
+                    Metrics result = ((Metrics)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -467,7 +467,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMetricsRequest(nextLink, _testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context) : _client.CreateGetMetricsRequest(_testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMetricsRequest(nextLink, _testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context) : _client.CreateGetMetricsRequest(_testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -509,7 +509,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="interval"> The interval (i.e. timegrain) of the query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricsAsyncCollectionResult(LoadTestRunClient client, string testRunId, string metricName, string metricNamespace, string timespan, RequestContent content, string aggregation, string interval, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricsAsyncCollectionResult(LoadTestRunClient client, string testRunId, string metricName, string metricNamespace, string timespan, RequestContent content, string aggregation, string interval, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _testRunId = testRunId;
@@ -529,31 +529,31 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetMetricsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    Metrics result = (Metrics)response;
+                    Metrics result = ((Metrics)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -566,15 +566,15 @@ namespace Azure.Developer.LoadTesting
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMetricsRequest(nextLink, _testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context) : _client.CreateGetMetricsRequest(_testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMetricsRequest(nextLink, _testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context) : _client.CreateGetMetricsRequest(_testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -616,7 +616,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="interval"> The interval (i.e. timegrain) of the query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricsCollectionResultOfT(LoadTestRunClient client, string testRunId, string metricName, string metricNamespace, string timespan, RequestContent content, string aggregation, string interval, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricsCollectionResultOfT(LoadTestRunClient client, string testRunId, string metricName, string metricNamespace, string timespan, RequestContent content, string aggregation, string interval, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _testRunId = testRunId;
@@ -636,18 +636,18 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetMetricsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TimeSeriesElement>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    Metrics result = (Metrics)response;
+                    Metrics result = ((Metrics)response);
                     nextPage = result.NextLink;
-                    yield return Page<TimeSeriesElement>.FromValues((IReadOnlyList<TimeSeriesElement>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TimeSeriesElement>.FromValues(((IReadOnlyList<TimeSeriesElement>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -659,7 +659,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMetricsRequest(nextLink, _testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context) : _client.CreateGetMetricsRequest(_testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMetricsRequest(nextLink, _testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context) : _client.CreateGetMetricsRequest(_testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -701,7 +701,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="interval"> The interval (i.e. timegrain) of the query. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMetricsAsyncCollectionResultOfT(LoadTestRunClient client, string testRunId, string metricName, string metricNamespace, string timespan, RequestContent content, string aggregation, string interval, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMetricsAsyncCollectionResultOfT(LoadTestRunClient client, string testRunId, string metricName, string metricNamespace, string timespan, RequestContent content, string aggregation, string interval, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _testRunId = testRunId;
@@ -721,26 +721,26 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetMetricsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TimeSeriesElement>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TimeSeriesElement>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TimeSeriesElement>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    Metrics result = (Metrics)response;
+                    Metrics result = ((Metrics)response);
                     nextPage = result.NextLink;
-                    yield return Page<TimeSeriesElement>.FromValues((IReadOnlyList<TimeSeriesElement>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TimeSeriesElement>.FromValues(((IReadOnlyList<TimeSeriesElement>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -753,15 +753,15 @@ namespace Azure.Developer.LoadTesting
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMetricsRequest(nextLink, _testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context) : _client.CreateGetMetricsRequest(_testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMetricsRequest(nextLink, _testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context) : _client.CreateGetMetricsRequest(_testRunId, _metricName, _metricNamespace, _timespan, _content, _aggregation, _interval, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -811,7 +811,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testIds"> Comma-separated list of test IDs. If you are using testIds, do not send a value for testId. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestRunsCollectionResult(LoadTestRunClient client, string @orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, int? maxPageSize, IEnumerable<string> createdByTypes, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTestRunsCollectionResult(LoadTestRunClient client, string @orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, int? maxPageSize, IEnumerable<string> createdByTypes, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _orderby = @orderby;
@@ -833,23 +833,23 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetTestRunsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTestRun result = (PagedTestRun)response;
+                    PagedTestRun result = ((PagedTestRun)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -862,7 +862,7 @@ namespace Azure.Developer.LoadTesting
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTestRunsRequest(nextLink, pageSize, _context) : _client.CreateGetTestRunsRequest(_orderby, _search, _testId, _executionFrom, _executionTo, _status, pageSize, _createdByTypes, _testIds, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTestRunsRequest(nextLink, pageSize, _context) : _client.CreateGetTestRunsRequest(_orderby, _search, _testId, _executionFrom, _executionTo, _status, pageSize, _createdByTypes, _testIds, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -912,7 +912,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testIds"> Comma-separated list of test IDs. If you are using testIds, do not send a value for testId. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestRunsAsyncCollectionResult(LoadTestRunClient client, string @orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, int? maxPageSize, IEnumerable<string> createdByTypes, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTestRunsAsyncCollectionResult(LoadTestRunClient client, string @orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, int? maxPageSize, IEnumerable<string> createdByTypes, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _orderby = @orderby;
@@ -934,31 +934,31 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetTestRunsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTestRun result = (PagedTestRun)response;
+                    PagedTestRun result = ((PagedTestRun)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -972,15 +972,15 @@ namespace Azure.Developer.LoadTesting
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTestRunsRequest(nextLink, pageSize, _context) : _client.CreateGetTestRunsRequest(_orderby, _search, _testId, _executionFrom, _executionTo, _status, pageSize, _createdByTypes, _testIds, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTestRunsRequest(nextLink, pageSize, _context) : _client.CreateGetTestRunsRequest(_orderby, _search, _testId, _executionFrom, _executionTo, _status, pageSize, _createdByTypes, _testIds, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1030,7 +1030,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testIds"> Comma-separated list of test IDs. If you are using testIds, do not send a value for testId. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestRunsCollectionResultOfT(LoadTestRunClient client, string @orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, int? maxPageSize, IEnumerable<string> createdByTypes, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTestRunsCollectionResultOfT(LoadTestRunClient client, string @orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, int? maxPageSize, IEnumerable<string> createdByTypes, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _orderby = @orderby;
@@ -1052,18 +1052,18 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetTestRunsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<LoadTestRun>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTestRun result = (PagedTestRun)response;
+                    PagedTestRun result = ((PagedTestRun)response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestRun>.FromValues((IReadOnlyList<LoadTestRun>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<LoadTestRun>.FromValues(((IReadOnlyList<LoadTestRun>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1076,7 +1076,7 @@ namespace Azure.Developer.LoadTesting
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTestRunsRequest(nextLink, pageSize, _context) : _client.CreateGetTestRunsRequest(_orderby, _search, _testId, _executionFrom, _executionTo, _status, pageSize, _createdByTypes, _testIds, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTestRunsRequest(nextLink, pageSize, _context) : _client.CreateGetTestRunsRequest(_orderby, _search, _testId, _executionFrom, _executionTo, _status, pageSize, _createdByTypes, _testIds, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1126,7 +1126,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="testIds"> Comma-separated list of test IDs. If you are using testIds, do not send a value for testId. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestRunsAsyncCollectionResultOfT(LoadTestRunClient client, string @orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, int? maxPageSize, IEnumerable<string> createdByTypes, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTestRunsAsyncCollectionResultOfT(LoadTestRunClient client, string @orderby, string search, string testId, DateTimeOffset? executionFrom, DateTimeOffset? executionTo, string status, int? maxPageSize, IEnumerable<string> createdByTypes, IEnumerable<string> testIds, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _orderby = @orderby;
@@ -1148,26 +1148,26 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetTestRunsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<LoadTestRun>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<LoadTestRun>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LoadTestRun>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTestRun result = (PagedTestRun)response;
+                    PagedTestRun result = ((PagedTestRun)response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestRun>.FromValues((IReadOnlyList<LoadTestRun>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<LoadTestRun>.FromValues(((IReadOnlyList<LoadTestRun>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1181,15 +1181,15 @@ namespace Azure.Developer.LoadTesting
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTestRunsRequest(nextLink, pageSize, _context) : _client.CreateGetTestRunsRequest(_orderby, _search, _testId, _executionFrom, _executionTo, _status, pageSize, _createdByTypes, _testIds, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTestRunsRequest(nextLink, pageSize, _context) : _client.CreateGetTestRunsRequest(_orderby, _search, _testId, _executionFrom, _executionTo, _status, pageSize, _createdByTypes, _testIds, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1234,7 +1234,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="statuses"> Comma separated list of Statuses of the test profile runs to filter. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestProfileRunsCollectionResult(LoadTestRunClient client, int? maxpagesize, DateTimeOffset? minStartsOn, DateTimeOffset? maxStartsOn, DateTimeOffset? minEndsOn, DateTimeOffset? maxEndsOn, DateTimeOffset? createdDateStartsOn, DateTimeOffset? createdDateEndsOn, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTestProfileRunsCollectionResult(LoadTestRunClient client, int? maxpagesize, DateTimeOffset? minStartsOn, DateTimeOffset? maxStartsOn, DateTimeOffset? minEndsOn, DateTimeOffset? maxEndsOn, DateTimeOffset? createdDateStartsOn, DateTimeOffset? createdDateEndsOn, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -1257,23 +1257,23 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetTestProfileRunsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTestProfileRun result = (PagedTestProfileRun)response;
+                    PagedTestProfileRun result = ((PagedTestProfileRun)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1285,7 +1285,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTestProfileRunsRequest(nextLink, _maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context) : _client.CreateGetTestProfileRunsRequest(_maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTestProfileRunsRequest(nextLink, _maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context) : _client.CreateGetTestProfileRunsRequest(_maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1330,7 +1330,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="statuses"> Comma separated list of Statuses of the test profile runs to filter. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestProfileRunsAsyncCollectionResult(LoadTestRunClient client, int? maxpagesize, DateTimeOffset? minStartsOn, DateTimeOffset? maxStartsOn, DateTimeOffset? minEndsOn, DateTimeOffset? maxEndsOn, DateTimeOffset? createdDateStartsOn, DateTimeOffset? createdDateEndsOn, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTestProfileRunsAsyncCollectionResult(LoadTestRunClient client, int? maxpagesize, DateTimeOffset? minStartsOn, DateTimeOffset? maxStartsOn, DateTimeOffset? minEndsOn, DateTimeOffset? maxEndsOn, DateTimeOffset? createdDateStartsOn, DateTimeOffset? createdDateEndsOn, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -1353,31 +1353,31 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetTestProfileRunsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTestProfileRun result = (PagedTestProfileRun)response;
+                    PagedTestProfileRun result = ((PagedTestProfileRun)response);
                     nextPage = result.NextLink;
                     List<BinaryData> items = new List<BinaryData>();
                     foreach (var item in result.Value)
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureDeveloperLoadTestingContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1390,15 +1390,15 @@ namespace Azure.Developer.LoadTesting
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTestProfileRunsRequest(nextLink, _maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context) : _client.CreateGetTestProfileRunsRequest(_maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTestProfileRunsRequest(nextLink, _maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context) : _client.CreateGetTestProfileRunsRequest(_maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -1443,7 +1443,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="statuses"> Comma separated list of Statuses of the test profile runs to filter. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestProfileRunsCollectionResultOfT(LoadTestRunClient client, int? maxpagesize, DateTimeOffset? minStartsOn, DateTimeOffset? maxStartsOn, DateTimeOffset? minEndsOn, DateTimeOffset? maxEndsOn, DateTimeOffset? createdDateStartsOn, DateTimeOffset? createdDateEndsOn, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTestProfileRunsCollectionResultOfT(LoadTestRunClient client, int? maxpagesize, DateTimeOffset? minStartsOn, DateTimeOffset? maxStartsOn, DateTimeOffset? minEndsOn, DateTimeOffset? maxEndsOn, DateTimeOffset? createdDateStartsOn, DateTimeOffset? createdDateEndsOn, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -1466,18 +1466,18 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetTestProfileRunsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<TestProfileRun>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTestProfileRun result = (PagedTestProfileRun)response;
+                    PagedTestProfileRun result = ((PagedTestProfileRun)response);
                     nextPage = result.NextLink;
-                    yield return Page<TestProfileRun>.FromValues((IReadOnlyList<TestProfileRun>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TestProfileRun>.FromValues(((IReadOnlyList<TestProfileRun>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1489,7 +1489,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTestProfileRunsRequest(nextLink, _maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context) : _client.CreateGetTestProfileRunsRequest(_maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTestProfileRunsRequest(nextLink, _maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context) : _client.CreateGetTestProfileRunsRequest(_maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -1534,7 +1534,7 @@ namespace Azure.Developer.LoadTesting
             /// <param name="statuses"> Comma separated list of Statuses of the test profile runs to filter. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetTestProfileRunsAsyncCollectionResultOfT(LoadTestRunClient client, int? maxpagesize, DateTimeOffset? minStartsOn, DateTimeOffset? maxStartsOn, DateTimeOffset? minEndsOn, DateTimeOffset? maxEndsOn, DateTimeOffset? createdDateStartsOn, DateTimeOffset? createdDateEndsOn, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetTestProfileRunsAsyncCollectionResultOfT(LoadTestRunClient client, int? maxpagesize, DateTimeOffset? minStartsOn, DateTimeOffset? maxStartsOn, DateTimeOffset? minEndsOn, DateTimeOffset? maxEndsOn, DateTimeOffset? createdDateStartsOn, DateTimeOffset? createdDateEndsOn, IEnumerable<string> testProfileRunIds, IEnumerable<string> testProfileIds, IEnumerable<string> statuses, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _maxpagesize = maxpagesize;
@@ -1557,26 +1557,26 @@ namespace Azure.Developer.LoadTesting
             /// <returns> The pages of GetTestProfileRunsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<TestProfileRun>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<TestProfileRun>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TestProfileRun>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    PagedTestProfileRun result = (PagedTestProfileRun)response;
+                    PagedTestProfileRun result = ((PagedTestProfileRun)response);
                     nextPage = result.NextLink;
-                    yield return Page<TestProfileRun>.FromValues((IReadOnlyList<TestProfileRun>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<TestProfileRun>.FromValues(((IReadOnlyList<TestProfileRun>)result.Value), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -1589,15 +1589,15 @@ namespace Azure.Developer.LoadTesting
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetTestProfileRunsRequest(nextLink, _maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context) : _client.CreateGetTestProfileRunsRequest(_maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetTestProfileRunsRequest(nextLink, _maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context) : _client.CreateGetTestProfileRunsRequest(_maxpagesize, _minStartsOn, _maxStartsOn, _minEndsOn, _maxEndsOn, _createdDateStartsOn, _createdDateEndsOn, _testProfileRunIds, _testProfileIds, _statuses, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

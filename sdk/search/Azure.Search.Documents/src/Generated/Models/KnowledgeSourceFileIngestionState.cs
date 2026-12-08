@@ -67,18 +67,18 @@ namespace Azure.Search.Documents.Models
 
         /// <summary> Converts a string to a <see cref="KnowledgeSourceFileIngestionState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KnowledgeSourceFileIngestionState?(string value) => value == null ? (KnowledgeSourceFileIngestionState?)null : new KnowledgeSourceFileIngestionState(value);
+        public static implicit operator KnowledgeSourceFileIngestionState?(string value) => (value == null) ? ((KnowledgeSourceFileIngestionState?)null) : new KnowledgeSourceFileIngestionState(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is KnowledgeSourceFileIngestionState other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is KnowledgeSourceFileIngestionState other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(KnowledgeSourceFileIngestionState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

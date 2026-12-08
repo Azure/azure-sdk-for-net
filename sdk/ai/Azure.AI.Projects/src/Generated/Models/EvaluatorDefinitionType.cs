@@ -74,18 +74,18 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> Converts a string to a <see cref="EvaluatorDefinitionType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EvaluatorDefinitionType?(string value) => value == null ? (EvaluatorDefinitionType?)null : new EvaluatorDefinitionType(value);
+        public static implicit operator EvaluatorDefinitionType?(string value) => (value == null) ? ((EvaluatorDefinitionType?)null) : new EvaluatorDefinitionType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is EvaluatorDefinitionType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is EvaluatorDefinitionType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(EvaluatorDefinitionType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

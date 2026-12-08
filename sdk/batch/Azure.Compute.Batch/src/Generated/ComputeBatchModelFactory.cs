@@ -2620,8 +2620,8 @@ namespace Azure.Compute.Batch
         /// <param name="metadata"> A list of name-value pairs associated with the Pool as metadata. The Batch service does not assign any meaning to metadata; it is solely for the use of user code. </param>
         /// <param name="mountConfiguration"> Mount storage using specified file system for the entire lifetime of the pool. Mount the storage using Azure fileshare, NFS, CIFS or Blobfuse based file system. </param>
         /// <param name="upgradePolicy"> The upgrade policy for the Pool. Describes an upgrade policy - automatic, manual, or rolling. </param>
-        /// <returns> A new <see cref="Batch.BatchPoolCreateOptions"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Compute.Batch.BatchPoolCreateOptions"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static BatchPoolCreateOptions BatchPoolCreateOptions(string id, string displayName, string vmSize, VirtualMachineConfiguration virtualMachineConfiguration, TimeSpan? resizeTimeout, int? targetDedicatedNodes, int? targetLowPriorityNodes, bool? enableAutoScale, string autoScaleFormula, TimeSpan? autoScaleEvaluationInterval, bool? enableInterNodeCommunication, NetworkConfiguration networkConfiguration, BatchStartTask startTask, IEnumerable<BatchApplicationPackageReference> applicationPackageReferences, int? taskSlotsPerNode, BatchTaskSchedulingPolicy taskSchedulingPolicy, IEnumerable<UserAccount> userAccounts, IEnumerable<BatchMetadataItem> metadata, IEnumerable<MountConfiguration> mountConfiguration, UpgradePolicy upgradePolicy)
         {
             applicationPackageReferences ??= new ChangeTrackingList<BatchApplicationPackageReference>();
@@ -2678,8 +2678,8 @@ namespace Azure.Compute.Batch
         /// <param name="osDisk"> Settings for the operating system disk of the Virtual Machine. </param>
         /// <param name="securityProfile"> Specifies the security profile settings for the virtual machine or virtual machine scale set. </param>
         /// <param name="serviceArtifactReference"> Specifies the service artifact reference id used to set same image version for all virtual machines in the scale set when using 'latest' image version. The service artifact reference id in the form of /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/galleries/{galleryName}/serviceArtifacts/{serviceArtifactName}/vmArtifactsProfiles/{vmArtifactsProfilesName}. </param>
-        /// <returns> A new <see cref="Batch.VirtualMachineConfiguration"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Compute.Batch.VirtualMachineConfiguration"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static VirtualMachineConfiguration VirtualMachineConfiguration(BatchVmImageReference imageReference, string nodeAgentSkuId, WindowsConfiguration windowsConfiguration, IEnumerable<DataDisk> dataDisks, string licenseType, BatchContainerConfiguration containerConfiguration, DiskEncryptionConfiguration diskEncryptionConfiguration, BatchNodePlacementConfiguration nodePlacementConfiguration, IEnumerable<VMExtension> extensions, BatchOsDisk osDisk, SecurityProfile securityProfile, ServiceArtifactReference serviceArtifactReference)
         {
             return VirtualMachineConfiguration(imageReference: imageReference, nodeAgentSkuId: nodeAgentSkuId, windowsConfiguration: windowsConfiguration, dataDisks: dataDisks, licenseType: licenseType, containerConfiguration: containerConfiguration, diskEncryptionConfiguration: diskEncryptionConfiguration, nodePlacementConfiguration: nodePlacementConfiguration, extensions: extensions, osDisk: osDisk, securityProfile: securityProfile, serviceArtifactReference: serviceArtifactReference, hardwareProfile: default, placement: default, resiliencyPolicy: default);
@@ -2720,8 +2720,8 @@ namespace Azure.Compute.Batch
         /// <param name="mountConfiguration"> Mount storage using specified file system for the entire lifetime of the pool. Mount the storage using Azure fileshare, NFS, CIFS or Blobfuse based file system. </param>
         /// <param name="identity"> The identity of the Batch pool, if configured. The list of user identities associated with the Batch pool. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. </param>
         /// <param name="upgradePolicy"> The upgrade policy for the Pool. Describes an upgrade policy - automatic, manual, or rolling. </param>
-        /// <returns> A new <see cref="Batch.BatchPool"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <returns> A new <see cref="Azure.Compute.Batch.BatchPool"/> instance for mocking. </returns>
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public static BatchPool BatchPool(string id, string displayName, Uri uri, ETag eTag, DateTimeOffset lastModified, DateTimeOffset creationTime, BatchPoolState state, DateTimeOffset stateTransitionTime, AllocationState? allocationState, DateTimeOffset? allocationStateTransitionTime, string vmSize, VirtualMachineConfiguration virtualMachineConfiguration, TimeSpan? resizeTimeout, IEnumerable<ResizeError> resizeErrors, int currentDedicatedNodes, int currentLowPriorityNodes, int? targetDedicatedNodes, int? targetLowPriorityNodes, bool? enableAutoScale, string autoScaleFormula, TimeSpan? autoScaleEvaluationInterval, AutoScaleRun autoScaleRun, bool? enableInterNodeCommunication, NetworkConfiguration networkConfiguration, BatchStartTask startTask, IEnumerable<BatchApplicationPackageReference> applicationPackageReferences, int? taskSlotsPerNode, BatchTaskSchedulingPolicy taskSchedulingPolicy, IEnumerable<UserAccount> userAccounts, IEnumerable<BatchMetadataItem> metadata, BatchPoolStatistics poolStatistics, IEnumerable<MountConfiguration> mountConfiguration, BatchPoolIdentity identity, UpgradePolicy upgradePolicy)
         {
             resizeErrors ??= new ChangeTrackingList<ResizeError>();

@@ -12,7 +12,7 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// authentication details for OpenApiFunctionDefinition
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="OpenApiAnonymousAuthDetails"/>, <see cref="OpenApiConnectionAuthDetails"/>, and <see cref="OpenApiManagedAuthDetails"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Agents.Persistent.OpenApiAnonymousAuthDetails"/>, <see cref="Azure.AI.Agents.Persistent.OpenApiConnectionAuthDetails"/>, and <see cref="Azure.AI.Agents.Persistent.OpenApiManagedAuthDetails"/>.
     /// </summary>
     public abstract partial class OpenApiAuthDetails
     {

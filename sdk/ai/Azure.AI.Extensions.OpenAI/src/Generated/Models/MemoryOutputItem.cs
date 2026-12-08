@@ -10,9 +10,9 @@ namespace Azure.AI.Extensions.OpenAI
 {
     /// <summary>
     /// A single memory item stored in the memory store, containing content and metadata.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ChatSummaryMemoryItem"/>, <see cref="ProceduralMemoryItem"/>, and <see cref="UserProfileMemoryItem"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Extensions.OpenAI.ChatSummaryMemoryItem"/>, <see cref="Azure.AI.Extensions.OpenAI.ProceduralMemoryItem"/>, and <see cref="Azure.AI.Extensions.OpenAI.UserProfileMemoryItem"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class MemoryOutputItem
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

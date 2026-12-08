@@ -13,16 +13,16 @@ namespace Azure.Messaging.WebPubSub.Chat
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(ChatTopic))]
-    [ModelReaderWriterBuildable(typeof(ChatUserRoom))]
-    [ModelReaderWriterBuildable(typeof(WebPubSubChatConversation))]
-    [ModelReaderWriterBuildable(typeof(WebPubSubChatMessage))]
-    [ModelReaderWriterBuildable(typeof(WebPubSubChatMessageContent))]
-    [ModelReaderWriterBuildable(typeof(WebPubSubChatRole))]
-    [ModelReaderWriterBuildable(typeof(WebPubSubChatRoom))]
-    [ModelReaderWriterBuildable(typeof(WebPubSubChatRoomMember))]
-    [ModelReaderWriterBuildable(typeof(WebPubSubChatUser))]
-    [ModelReaderWriterBuildable(typeof(WebPubSubHumanChatUser))]
+    [ModelReaderWriterBuildableAttribute(typeof(ChatTopic))]
+    [ModelReaderWriterBuildableAttribute(typeof(ChatUserRoom))]
+    [ModelReaderWriterBuildableAttribute(typeof(WebPubSubChatConversation))]
+    [ModelReaderWriterBuildableAttribute(typeof(WebPubSubChatMessage))]
+    [ModelReaderWriterBuildableAttribute(typeof(WebPubSubChatMessageContent))]
+    [ModelReaderWriterBuildableAttribute(typeof(WebPubSubChatRole))]
+    [ModelReaderWriterBuildableAttribute(typeof(WebPubSubChatRoom))]
+    [ModelReaderWriterBuildableAttribute(typeof(WebPubSubChatRoomMember))]
+    [ModelReaderWriterBuildableAttribute(typeof(WebPubSubChatUser))]
+    [ModelReaderWriterBuildableAttribute(typeof(WebPubSubHumanChatUser))]
     public partial class AzureMessagingWebPubSubChatContext : ModelReaderWriterContext
     {
     }

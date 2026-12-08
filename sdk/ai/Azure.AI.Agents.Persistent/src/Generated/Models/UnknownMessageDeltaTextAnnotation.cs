@@ -16,7 +16,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="index"> The index of the annotation within a text content part. </param>
         /// <param name="type"> The type of the text content annotation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownMessageDeltaTextAnnotation(int index, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(index, @type ?? "unknown", additionalBinaryDataProperties)
+        internal UnknownMessageDeltaTextAnnotation(int index, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(index, (@type ?? "unknown"), additionalBinaryDataProperties)
         {
         }
     }

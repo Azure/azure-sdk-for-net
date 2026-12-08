@@ -30,7 +30,7 @@ namespace Azure.AI.Discovery
             uri.Reset(_endpoint);
             uri.AppendPath("/knowledgeBases/", false);
             uri.AppendPath(knowledgeBaseName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -50,7 +50,7 @@ namespace Azure.AI.Discovery
             uri.Reset(_endpoint);
             uri.AppendPath("/knowledgeBases/", false);
             uri.AppendPath(knowledgeBaseName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -67,7 +67,7 @@ namespace Azure.AI.Discovery
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/knowledgeBases", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -90,7 +90,7 @@ namespace Azure.AI.Discovery
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -110,7 +110,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath(knowledgeBaseName, true);
             uri.AppendPath("/operations/", false);
             uri.AppendPath(operationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -129,7 +129,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/knowledgeBases/", false);
             uri.AppendPath(knowledgeBaseName, true);
             uri.AppendPath(":startIndexing", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -152,7 +152,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/knowledgeBases/", false);
             uri.AppendPath(knowledgeBaseName, true);
             uri.AppendPath(":cancelIndexing", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -173,7 +173,7 @@ namespace Azure.AI.Discovery
             uri.AppendPath("/knowledgeBases/", false);
             uri.AppendPath(knowledgeBaseName, true);
             uri.AppendPath(":search", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -195,7 +195,7 @@ namespace Azure.AI.Discovery
             uri.Reset(_endpoint);
             uri.AppendPath("/knowledgeBases/", false);
             uri.AppendPath(knowledgeBaseName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

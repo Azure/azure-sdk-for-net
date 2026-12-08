@@ -12,7 +12,7 @@ namespace Azure.AI.ContentUnderstanding
 {
     /// <summary>
     /// Field extracted from the content.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContentArrayField"/>, <see cref="ContentBooleanField"/>, <see cref="ContentDateTimeOffsetField"/>, <see cref="ContentIntegerField"/>, <see cref="ContentJsonField"/>, <see cref="ContentNumberField"/>, <see cref="ContentObjectField"/>, <see cref="ContentStringField"/>, and <see cref="ContentTimeField"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.ContentUnderstanding.ContentArrayField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentBooleanField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentDateTimeOffsetField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentIntegerField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentJsonField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentNumberField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentObjectField"/>, <see cref="Azure.AI.ContentUnderstanding.ContentStringField"/>, and <see cref="Azure.AI.ContentUnderstanding.ContentTimeField"/>.
     /// </summary>
     public abstract partial class ContentField
     {

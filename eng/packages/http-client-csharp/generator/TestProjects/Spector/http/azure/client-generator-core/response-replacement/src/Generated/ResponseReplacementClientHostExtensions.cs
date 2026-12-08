@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Specs.Azure.ClientGenerator.Core.ResponseReplacement
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ResponseReplacementClientHostExtensions
     {
         public static IClientBuilder AddResponseReplacementClient(this IHostApplicationBuilder host, string sectionName) => throw null;

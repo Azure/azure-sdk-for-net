@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects
 {
     /// <summary> The customer-renderable kind of an agent insight's proposed fix. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public readonly partial struct AgentInsightProposedFixKind : IEquatable<AgentInsightProposedFixKind>
     {
         private readonly string _value;
@@ -55,18 +55,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="AgentInsightProposedFixKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentInsightProposedFixKind?(string value) => value == null ? (AgentInsightProposedFixKind?)null : new AgentInsightProposedFixKind(value);
+        public static implicit operator AgentInsightProposedFixKind?(string value) => (value == null) ? ((AgentInsightProposedFixKind?)null) : new AgentInsightProposedFixKind(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AgentInsightProposedFixKind other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is AgentInsightProposedFixKind other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(AgentInsightProposedFixKind other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

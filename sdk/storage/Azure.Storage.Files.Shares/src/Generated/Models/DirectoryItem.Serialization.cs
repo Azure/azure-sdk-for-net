@@ -26,13 +26,13 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual DirectoryItem PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DirectoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DirectoryItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
                     using (Stream dataStream = data.ToStream())
                     {
-                        return DeserializeDirectoryItem(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
+                        return DirectoryItem.DeserializeDirectoryItem(XElement.Load(dataStream, LoadOptions.PreserveWhitespace), options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(DirectoryItem)} does not support reading '{options.Format}' format.");
@@ -42,7 +42,7 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DirectoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<DirectoryItem>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "X":
@@ -50,15 +50,15 @@ namespace Azure.Storage.Files.Shares.Models
                     {
                         using (XmlWriter writer = XmlWriter.Create(stream, ModelSerializationExtensions.XmlWriterSettings))
                         {
-                            WriteXml(writer, options, "Directory");
+                            this.WriteXml(writer, options, "Directory");
                         }
-                        if (stream.Position > int.MaxValue)
+                        if ((stream.Position > int.MaxValue))
                         {
                             return BinaryData.FromStream(stream);
                         }
                         else
                         {
-                            return new BinaryData(stream.GetBuffer().AsMemory(0, (int)stream.Position));
+                            return new BinaryData(stream.GetBuffer().AsMemory(0, ((int)stream.Position)));
                         }
                     }
                 default:
@@ -67,11 +67,11 @@ namespace Azure.Storage.Files.Shares.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DirectoryItem>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DirectoryItem>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DirectoryItem IPersistableModel<DirectoryItem>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DirectoryItem IPersistableModel<DirectoryItem>.Create(BinaryData data, ModelReaderWriterOptions options) => ((DirectoryItem)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DirectoryItem>.GetFormatFromOptions(ModelReaderWriterOptions options) => "X";
@@ -81,14 +81,14 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="nameHint"> An optional name hint. </param>
         private void WriteXml(XmlWriter writer, ModelReaderWriterOptions options, string nameHint)
         {
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteStartElement(nameHint);
             }
 
-            XmlModelWriteCore(writer, options);
+            this.XmlModelWriteCore(writer, options);
 
-            if (nameHint != null)
+            if ((nameHint != null))
             {
                 writer.WriteEndElement();
             }
@@ -98,14 +98,14 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal virtual void XmlModelWriteCore(XmlWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DirectoryItem>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "X")
+            string format = (options.Format == "W") ? ((IPersistableModel<DirectoryItem>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "X"))
             {
                 throw new FormatException($"The model {nameof(DirectoryItem)} does not support writing '{format}' format.");
             }
 
             writer.WriteStartElement("Name");
-            writer.WriteObjectValue(Name, options);
+            writer.WriteObjectValue<StringEncoded>(Name, options);
             writer.WriteEndElement();
             if (Optional.IsDefined(FileId))
             {
@@ -116,7 +116,7 @@ namespace Azure.Storage.Files.Shares.Models
             if (Optional.IsDefined(Properties))
             {
                 writer.WriteStartElement("Properties");
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue<FileProperty>(Properties, options);
                 writer.WriteEndElement();
             }
             if (Optional.IsDefined(Attributes))
@@ -143,7 +143,7 @@ namespace Azure.Storage.Files.Shares.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static DirectoryItem DeserializeDirectoryItem(XElement element, ModelReaderWriterOptions options)
         {
-            if (element == null)
+            if ((element == null))
             {
                 return null;
             }
@@ -158,34 +158,34 @@ namespace Azure.Storage.Files.Shares.Models
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
-                if (localName == "Name")
+                if ((localName == "Name"))
                 {
                     name = StringEncoded.DeserializeStringEncoded(child, options);
                     continue;
                 }
-                if (localName == "FileId")
+                if ((localName == "FileId"))
                 {
-                    fileId = (string)child;
+                    fileId = ((string)child);
                     continue;
                 }
-                if (localName == "Properties")
+                if ((localName == "Properties"))
                 {
                     properties = FileProperty.DeserializeFileProperty(child, options);
                     continue;
                 }
-                if (localName == "Attributes")
+                if ((localName == "Attributes"))
                 {
-                    attributes = (string)child;
+                    attributes = ((string)child);
                     continue;
                 }
-                if (localName == "PermissionKey")
+                if ((localName == "PermissionKey"))
                 {
-                    permissionKey = (string)child;
+                    permissionKey = ((string)child);
                     continue;
                 }
-                if (localName == "LinkCount")
+                if ((localName == "LinkCount"))
                 {
-                    linkCount = (long?)child;
+                    linkCount = ((long?)child);
                     continue;
                 }
             }
@@ -200,6 +200,6 @@ namespace Azure.Storage.Files.Shares.Models
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => this.WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
     }
 }

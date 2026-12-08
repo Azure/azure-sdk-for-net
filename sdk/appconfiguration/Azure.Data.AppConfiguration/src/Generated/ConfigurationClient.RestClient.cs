@@ -30,15 +30,15 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/keys", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (name != null)
+            if ((name != null))
             {
                 uri.AppendQuery("name", name, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
@@ -46,11 +46,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }
@@ -69,7 +69,7 @@ namespace Azure.Data.AppConfiguration
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -86,15 +86,15 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/keys", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (name != null)
+            if ((name != null))
             {
                 uri.AppendQuery("name", name, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
@@ -102,11 +102,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }
@@ -118,31 +118,31 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/kv", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (key != null)
+            if ((key != null))
             {
                 uri.AppendQuery("key", key, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
-            if (snapshot != null)
+            if ((snapshot != null))
             {
                 uri.AppendQuery("snapshot", snapshot, true);
             }
-            if (tags != null && !(tags is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((tags != null) && !((tags is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in tags)
                 {
@@ -153,15 +153,15 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -180,7 +180,7 @@ namespace Azure.Data.AppConfiguration
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -197,31 +197,31 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/kv", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (key != null)
+            if ((key != null))
             {
                 uri.AppendQuery("key", key, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
-            if (snapshot != null)
+            if ((snapshot != null))
             {
                 uri.AppendQuery("snapshot", snapshot, true);
             }
-            if (tags != null && !(tags is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((tags != null) && !((tags is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in tags)
                 {
@@ -232,15 +232,15 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -253,19 +253,19 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/kv/", false);
             uri.AppendPath(key, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<SettingFields> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<SettingFields> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
-            if (tags != null && !(tags is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((tags != null) && !((tags is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in tags)
                 {
@@ -276,15 +276,15 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDateTime != null)
+            if ((acceptDateTime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDateTime);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -298,11 +298,11 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/kv/", false);
             uri.AppendPath(key, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
@@ -310,15 +310,15 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", contentType);
             }
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -333,11 +333,11 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/kv/", false);
             uri.AppendPath(key, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
@@ -345,11 +345,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (ifMatch != null)
+            if ((ifMatch != null))
             {
                 request.Headers.Add("If-Match", ifMatch.Value);
             }
@@ -363,19 +363,19 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/kv/", false);
             uri.AppendPath(key, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<SettingFields> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<SettingFields> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
-            if (tags != null && !(tags is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((tags != null) && !((tags is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in tags)
                 {
@@ -386,15 +386,15 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -406,23 +406,23 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/snapshots", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (name != null)
+            if ((name != null))
             {
                 uri.AppendQuery("name", name, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<SnapshotFields> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<SnapshotFields> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
-            if (status != null && !(status is ChangeTrackingList<ConfigurationSnapshotStatus> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((status != null) && !((status is ChangeTrackingList<ConfigurationSnapshotStatus> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 uri.AppendQueryDelimited("status", status, ",", escape: true);
             }
@@ -430,7 +430,7 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
@@ -449,7 +449,7 @@ namespace Azure.Data.AppConfiguration
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -466,11 +466,11 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/snapshots", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
@@ -478,7 +478,7 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
@@ -491,11 +491,11 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/snapshots/", false);
             uri.AppendPath(name, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<SnapshotFields> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<SnapshotFields> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
@@ -503,11 +503,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -520,7 +520,7 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/operations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -539,7 +539,7 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/snapshots/", false);
             uri.AppendPath(name, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -548,7 +548,7 @@ namespace Azure.Data.AppConfiguration
             request.Uri = uri;
             request.Method = RequestMethod.Put;
             request.Headers.SetValue("Content-Type", contentType);
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
@@ -563,7 +563,7 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/snapshots/", false);
             uri.AppendPath(name, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -572,11 +572,11 @@ namespace Azure.Data.AppConfiguration
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
             request.Headers.SetValue("Content-Type", contentType);
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -591,7 +591,7 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/snapshots/", false);
             uri.AppendPath(name, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -599,11 +599,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -615,19 +615,19 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/labels", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (name != null)
+            if ((name != null))
             {
                 uri.AppendQuery("name", name, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<SettingLabelFields> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<SettingLabelFields> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
@@ -635,11 +635,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }
@@ -658,7 +658,7 @@ namespace Azure.Data.AppConfiguration
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -675,19 +675,19 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/labels", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (name != null)
+            if ((name != null))
             {
                 uri.AppendQuery("name", name, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<SettingLabelFields> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<SettingLabelFields> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
@@ -695,11 +695,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }
@@ -712,11 +712,11 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/locks/", false);
             uri.AppendPath(key, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
@@ -724,11 +724,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -742,11 +742,11 @@ namespace Azure.Data.AppConfiguration
             uri.Reset(_endpoint);
             uri.AppendPath("/locks/", false);
             uri.AppendPath(key, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
@@ -754,11 +754,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (matchConditions != null)
+            if ((matchConditions != null))
             {
                 request.Headers.Add(matchConditions);
             }
@@ -771,27 +771,27 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/revisions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (key != null)
+            if ((key != null))
             {
                 uri.AppendQuery("key", key, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
-            if (tags != null && !(tags is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((tags != null) && !((tags is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in tags)
                 {
@@ -802,11 +802,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Get;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }
@@ -825,7 +825,7 @@ namespace Azure.Data.AppConfiguration
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -842,27 +842,27 @@ namespace Azure.Data.AppConfiguration
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/revisions", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (key != null)
+            if ((key != null))
             {
                 uri.AppendQuery("key", key, true);
             }
-            if (label != null)
+            if ((label != null))
             {
                 uri.AppendQuery("label", label, true);
             }
-            if (after != null)
+            if ((after != null))
             {
                 uri.AppendQuery("After", after, true);
             }
-            if (@select != null && !(@select is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((@select != null) && !((@select is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 uri.AppendQueryDelimited("$Select", @select, ",", escape: true);
             }
-            if (tags != null && !(tags is ChangeTrackingList<string> changeTrackingList0 && changeTrackingList0.IsUndefined))
+            if (((tags != null) && !((tags is ChangeTrackingList<string> changeTrackingList0) && changeTrackingList0.IsUndefined)))
             {
                 foreach (var @param in tags)
                 {
@@ -873,11 +873,11 @@ namespace Azure.Data.AppConfiguration
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Head;
-            if (syncToken != null)
+            if ((syncToken != null))
             {
                 request.Headers.SetValue("Sync-Token", syncToken);
             }
-            if (acceptDatetime != null)
+            if ((acceptDatetime != null))
             {
                 request.Headers.SetValue("Accept-Datetime", acceptDatetime);
             }

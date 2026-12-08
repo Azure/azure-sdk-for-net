@@ -846,18 +846,18 @@ namespace Azure.Messaging.EventGrid.SystemEvents
 
         /// <summary> Converts a string to a <see cref="HealthcareFhirResourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HealthcareFhirResourceType?(string value) => value == null ? (HealthcareFhirResourceType?)null : new HealthcareFhirResourceType(value);
+        public static implicit operator HealthcareFhirResourceType?(string value) => (value == null) ? ((HealthcareFhirResourceType?)null) : new HealthcareFhirResourceType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is HealthcareFhirResourceType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is HealthcareFhirResourceType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(HealthcareFhirResourceType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

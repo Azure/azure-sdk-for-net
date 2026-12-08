@@ -44,11 +44,11 @@ namespace Azure.AI.Projects
                 Uri nextPageUri = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextPageUri = ((PagedDeployment)result).NextLink;
-                    if (nextPageUri == null)
+                    if ((nextPageUri == null))
                     {
                         yield break;
                     }
@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
                 Uri nextPage = ((PagedDeployment)page).NextLink;
-                if (nextPage != null)
+                if ((nextPage != null))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
                 }
@@ -121,11 +121,11 @@ namespace Azure.AI.Projects
                 Uri nextPageUri = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextPageUri = ((PagedDeployment)result).NextLink;
-                    if (nextPageUri == null)
+                    if ((nextPageUri == null))
                     {
                         yield break;
                     }
@@ -139,7 +139,7 @@ namespace Azure.AI.Projects
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
                 Uri nextPage = ((PagedDeployment)page).NextLink;
-                if (nextPage != null)
+                if ((nextPage != null))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
                 }
@@ -198,11 +198,11 @@ namespace Azure.AI.Projects
                 Uri nextPageUri = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextPageUri = ((PagedDeployment)result).NextLink;
-                    if (nextPageUri == null)
+                    if ((nextPageUri == null))
                     {
                         yield break;
                     }
@@ -216,7 +216,7 @@ namespace Azure.AI.Projects
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
                 Uri nextPage = ((PagedDeployment)page).NextLink;
-                if (nextPage != null)
+                if ((nextPage != null))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
                 }
@@ -283,11 +283,11 @@ namespace Azure.AI.Projects
                 Uri nextPageUri = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextPageUri = ((PagedDeployment)result).NextLink;
-                    if (nextPageUri == null)
+                    if ((nextPageUri == null))
                     {
                         yield break;
                     }
@@ -301,7 +301,7 @@ namespace Azure.AI.Projects
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
                 Uri nextPage = ((PagedDeployment)page).NextLink;
-                if (nextPage != null)
+                if ((nextPage != null))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
                 }

@@ -21,13 +21,13 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual KeyVaultEkmConnection PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KeyVaultEkmConnection>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KeyVaultEkmConnection>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeKeyVaultEkmConnection(document.RootElement, options);
+                        return KeyVaultEkmConnection.DeserializeKeyVaultEkmConnection(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(KeyVaultEkmConnection)} does not support reading '{options.Format}' format.");
@@ -37,7 +37,7 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KeyVaultEkmConnection>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<KeyVaultEkmConnection>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -48,11 +48,11 @@ namespace Azure.Security.KeyVault.Administration
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<KeyVaultEkmConnection>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<KeyVaultEkmConnection>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KeyVaultEkmConnection IPersistableModel<KeyVaultEkmConnection>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        KeyVaultEkmConnection IPersistableModel<KeyVaultEkmConnection>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<KeyVaultEkmConnection>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="keyVaultEkmConnection"> The <see cref="KeyVaultEkmConnection"/> to serialize into <see cref="RequestContent"/>. </param>
         public static implicit operator RequestContent(KeyVaultEkmConnection keyVaultEkmConnection)
         {
-            if (keyVaultEkmConnection == null)
+            if ((keyVaultEkmConnection == null))
             {
                 return null;
             }
@@ -71,7 +71,7 @@ namespace Azure.Security.KeyVault.Administration
         public static explicit operator KeyVaultEkmConnection(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeKeyVaultEkmConnection(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return KeyVaultEkmConnection.DeserializeKeyVaultEkmConnection(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -79,7 +79,7 @@ namespace Azure.Security.KeyVault.Administration
         void IJsonModel<KeyVaultEkmConnection>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -87,8 +87,8 @@ namespace Azure.Security.KeyVault.Administration
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KeyVaultEkmConnection>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KeyVaultEkmConnection>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(KeyVaultEkmConnection)} does not support writing '{format}' format.");
             }
@@ -103,7 +103,7 @@ namespace Azure.Security.KeyVault.Administration
             writer.WriteStartArray();
             foreach (BinaryData item in ServerCaCertificates)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -116,7 +116,7 @@ namespace Azure.Security.KeyVault.Administration
                 writer.WritePropertyName("server_subject_common_name"u8);
                 writer.WriteStringValue(ServerSubjectCommonName);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -135,26 +135,26 @@ namespace Azure.Security.KeyVault.Administration
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        KeyVaultEkmConnection IJsonModel<KeyVaultEkmConnection>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        KeyVaultEkmConnection IJsonModel<KeyVaultEkmConnection>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual KeyVaultEkmConnection JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<KeyVaultEkmConnection>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<KeyVaultEkmConnection>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(KeyVaultEkmConnection)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeKeyVaultEkmConnection(document.RootElement, options);
+            return KeyVaultEkmConnection.DeserializeKeyVaultEkmConnection(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static KeyVaultEkmConnection DeserializeKeyVaultEkmConnection(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -180,7 +180,7 @@ namespace Azure.Security.KeyVault.Administration
                     List<BinaryData> array = new List<BinaryData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -197,12 +197,12 @@ namespace Azure.Security.KeyVault.Administration
                     serverSubjectCommonName = prop.Value.GetString();
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new KeyVaultEkmConnection(hostName, pathPrefix, serverCaCertificates ?? new ChangeTrackingList<BinaryData>(), serverSubjectCommonName, additionalBinaryDataProperties);
+            return new KeyVaultEkmConnection(hostName, pathPrefix, (serverCaCertificates ?? new ChangeTrackingList<BinaryData>()), serverSubjectCommonName, additionalBinaryDataProperties);
         }
     }
 }

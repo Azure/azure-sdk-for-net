@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Model.Inheritance.EnumDiscriminator
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class EnumDiscriminatorClientHostExtensions
     {
         public static IClientBuilder AddEnumDiscriminatorClient(this IHostApplicationBuilder host, string sectionName) => throw null;

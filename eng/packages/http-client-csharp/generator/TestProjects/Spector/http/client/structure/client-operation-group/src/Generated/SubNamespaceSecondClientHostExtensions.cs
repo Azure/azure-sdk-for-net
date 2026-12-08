@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Client.Structure.AnotherClientOperationGroup
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class SubNamespaceSecondClientHostExtensions
     {
         public static IClientBuilder AddSubNamespaceSecondClient(this IHostApplicationBuilder host, string sectionName) => throw null;

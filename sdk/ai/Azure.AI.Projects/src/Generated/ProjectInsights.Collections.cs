@@ -55,11 +55,11 @@ namespace Azure.AI.Projects.Evaluation
                 Uri nextPageUri = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextPageUri = ((PagedInsight)result).NextLink;
-                    if (nextPageUri == null)
+                    if ((nextPageUri == null))
                     {
                         yield break;
                     }
@@ -73,7 +73,7 @@ namespace Azure.AI.Projects.Evaluation
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
                 Uri nextPage = ((PagedInsight)page).NextLink;
-                if (nextPage != null)
+                if ((nextPage != null))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
                 }
@@ -141,11 +141,11 @@ namespace Azure.AI.Projects.Evaluation
                 Uri nextPageUri = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextPageUri = ((PagedInsight)result).NextLink;
-                    if (nextPageUri == null)
+                    if ((nextPageUri == null))
                     {
                         yield break;
                     }
@@ -159,7 +159,7 @@ namespace Azure.AI.Projects.Evaluation
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
                 Uri nextPage = ((PagedInsight)page).NextLink;
-                if (nextPage != null)
+                if ((nextPage != null))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
                 }
@@ -187,7 +187,7 @@ namespace Azure.AI.Projects.Evaluation
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetAllCollectionResultOfT : CollectionResult<ProjectsInsight>
         {
             private readonly ProjectInsights _client;
@@ -228,11 +228,11 @@ namespace Azure.AI.Projects.Evaluation
                 Uri nextPageUri = null;
                 while (true)
                 {
-                    ClientResult result = GetNextResponse(message);
+                    ClientResult result = this.GetNextResponse(message);
                     yield return result;
 
                     nextPageUri = ((PagedInsight)result).NextLink;
-                    if (nextPageUri == null)
+                    if ((nextPageUri == null))
                     {
                         yield break;
                     }
@@ -246,7 +246,7 @@ namespace Azure.AI.Projects.Evaluation
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
                 Uri nextPage = ((PagedInsight)page).NextLink;
-                if (nextPage != null)
+                if ((nextPage != null))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
                 }
@@ -282,7 +282,7 @@ namespace Azure.AI.Projects.Evaluation
             }
         }
 
-        [Experimental("AAIP001")]
+        [ExperimentalAttribute("AAIP001")]
         internal partial class GetAllAsyncCollectionResultOfT : AsyncCollectionResult<ProjectsInsight>
         {
             private readonly ProjectInsights _client;
@@ -323,11 +323,11 @@ namespace Azure.AI.Projects.Evaluation
                 Uri nextPageUri = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextPageUri = ((PagedInsight)result).NextLink;
-                    if (nextPageUri == null)
+                    if ((nextPageUri == null))
                     {
                         yield break;
                     }
@@ -341,7 +341,7 @@ namespace Azure.AI.Projects.Evaluation
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
                 Uri nextPage = ((PagedInsight)page).NextLink;
-                if (nextPage != null)
+                if ((nextPage != null))
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
                 }

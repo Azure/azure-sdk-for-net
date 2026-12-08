@@ -114,7 +114,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-                using HttpMessage message = CreateGetDeviceClassRequest(deviceClassId, context);
+                using HttpMessage message = this.CreateGetDeviceClassRequest(deviceClassId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -146,7 +146,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-                using HttpMessage message = CreateGetDeviceClassRequest(deviceClassId, context);
+                using HttpMessage message = this.CreateGetDeviceClassRequest(deviceClassId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -166,8 +166,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-            Response result = GetDeviceClass(deviceClassId, cancellationToken.ToRequestContext());
-            return Response.FromValue((DeviceClass)result, result);
+            Response result = this.GetDeviceClass(deviceClassId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((DeviceClass)result), result);
         }
 
         /// <summary> Gets the properties of a device class. </summary>
@@ -180,8 +180,8 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-            Response result = await GetDeviceClassAsync(deviceClassId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DeviceClass)result, result);
+            Response result = await this.GetDeviceClassAsync(deviceClassId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((DeviceClass)result), result);
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-                using HttpMessage message = CreateDeleteRequest(deviceClassId, context);
+                using HttpMessage message = this.CreateDeleteRequest(deviceClassId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -238,7 +238,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             {
                 Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-                using HttpMessage message = CreateDeleteRequest(deviceClassId, context);
+                using HttpMessage message = this.CreateDeleteRequest(deviceClassId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -258,7 +258,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-            return Delete(deviceClassId, cancellationToken.ToRequestContext());
+            return this.Delete(deviceClassId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes a device class. </summary>
@@ -271,7 +271,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         {
             Argument.AssertNotNullOrEmpty(deviceClassId, nameof(deviceClassId));
 
-            return await DeleteAsync(deviceClassId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(deviceClassId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

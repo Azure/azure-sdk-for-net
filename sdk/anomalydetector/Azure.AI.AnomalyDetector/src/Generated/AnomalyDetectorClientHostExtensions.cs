@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.AnomalyDetector
 {
     /// <summary> Extension methods to add <see cref="AnomalyDetectorClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class AnomalyDetectorClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="AnomalyDetectorClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

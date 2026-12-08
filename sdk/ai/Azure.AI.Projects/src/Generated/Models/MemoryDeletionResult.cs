@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> Response for deleting a memory item from a memory store. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryDeletionResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -31,7 +31,7 @@ namespace Azure.AI.Projects.Memory
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal MemoryDeletionResult(MemoryStoreObjectType @object, string memoryId, bool deleted, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Object = @object;
+            this.Object = @object;
             MemoryId = memoryId;
             Deleted = deleted;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

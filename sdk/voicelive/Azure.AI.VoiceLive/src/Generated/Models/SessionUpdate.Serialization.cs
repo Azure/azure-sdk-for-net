@@ -13,9 +13,9 @@ namespace Azure.AI.VoiceLive
 {
     /// <summary>
     /// A voicelive server event.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ServerEventOutputAudioBufferCleared"/>, <see cref="ServerEventResponseAudioTranscriptAnnotationAdded"/>, <see cref="ServerEventResponseFileSearchCallCompleted"/>, <see cref="ServerEventResponseFileSearchCallInProgress"/>, <see cref="ServerEventResponseFileSearchCallSearching"/>, <see cref="ServerEventResponseInvocationDelta"/>, <see cref="ServerEventResponseVideoDelta"/>, <see cref="ServerEventResponseWebSearchCallCompleted"/>, <see cref="ServerEventResponseWebSearchCallInProgress"/>, <see cref="ServerEventResponseWebSearchCallSearching"/>, <see cref="ServerEventSessionAvatarSwitchToIdle"/>, <see cref="ServerEventSessionAvatarSwitchToSpeaking"/>, <see cref="ServerEventWarning"/>, <see cref="SessionUpdateAvatarConnecting"/>, <see cref="SessionUpdateConversationItemCreated"/>, <see cref="SessionUpdateConversationItemDeleted"/>, <see cref="SessionUpdateConversationItemInputAudioTranscriptionCompleted"/>, <see cref="SessionUpdateConversationItemInputAudioTranscriptionDelta"/>, <see cref="SessionUpdateConversationItemInputAudioTranscriptionFailed"/>, <see cref="SessionUpdateConversationItemRetrieved"/>, <see cref="SessionUpdateConversationItemTruncated"/>, <see cref="SessionUpdateError"/>, <see cref="SessionUpdateInputAudioBufferCleared"/>, <see cref="SessionUpdateInputAudioBufferCommitted"/>, <see cref="SessionUpdateInputAudioBufferSpeechStarted"/>, <see cref="SessionUpdateInputAudioBufferSpeechStopped"/>, <see cref="SessionUpdateMcpListToolsCompleted"/>, <see cref="SessionUpdateMcpListToolsFailed"/>, <see cref="SessionUpdateMcpListToolsInProgress"/>, <see cref="SessionUpdateResponseAnimationBlendshapeDelta"/>, <see cref="SessionUpdateResponseAnimationBlendshapeDone"/>, <see cref="SessionUpdateResponseAnimationVisemeDelta"/>, <see cref="SessionUpdateResponseAnimationVisemeDone"/>, <see cref="SessionUpdateResponseAudioDelta"/>, <see cref="SessionUpdateResponseAudioDone"/>, <see cref="SessionUpdateResponseAudioTimestampDelta"/>, <see cref="SessionUpdateResponseAudioTimestampDone"/>, <see cref="SessionUpdateResponseAudioTranscriptDelta"/>, <see cref="SessionUpdateResponseAudioTranscriptDone"/>, <see cref="SessionUpdateResponseContentPartAdded"/>, <see cref="SessionUpdateResponseContentPartDone"/>, <see cref="SessionUpdateResponseCreated"/>, <see cref="SessionUpdateResponseDone"/>, <see cref="SessionUpdateResponseFunctionCallArgumentsDelta"/>, <see cref="SessionUpdateResponseFunctionCallArgumentsDone"/>, <see cref="SessionUpdateResponseMcpCallArgumentsDelta"/>, <see cref="SessionUpdateResponseMcpCallArgumentsDone"/>, <see cref="SessionUpdateResponseMcpCallCompleted"/>, <see cref="SessionUpdateResponseMcpCallFailed"/>, <see cref="SessionUpdateResponseMcpCallInProgress"/>, <see cref="SessionUpdateResponseOutputItemAdded"/>, <see cref="SessionUpdateResponseOutputItemDone"/>, <see cref="SessionUpdateResponseTextDelta"/>, <see cref="SessionUpdateResponseTextDone"/>, <see cref="SessionUpdateSessionCreated"/>, and <see cref="SessionUpdateSessionUpdated"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.VoiceLive.ServerEventOutputAudioBufferCleared"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseAudioTranscriptAnnotationAdded"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseFileSearchCallCompleted"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseFileSearchCallInProgress"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseFileSearchCallSearching"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseInvocationDelta"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseVideoDelta"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseWebSearchCallCompleted"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseWebSearchCallInProgress"/>, <see cref="Azure.AI.VoiceLive.ServerEventResponseWebSearchCallSearching"/>, <see cref="Azure.AI.VoiceLive.ServerEventSessionAvatarSwitchToIdle"/>, <see cref="Azure.AI.VoiceLive.ServerEventSessionAvatarSwitchToSpeaking"/>, <see cref="Azure.AI.VoiceLive.ServerEventWarning"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateAvatarConnecting"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemCreated"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemDeleted"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemInputAudioTranscriptionCompleted"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemInputAudioTranscriptionDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemInputAudioTranscriptionFailed"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemRetrieved"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateConversationItemTruncated"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateError"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateInputAudioBufferCleared"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateInputAudioBufferCommitted"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateInputAudioBufferSpeechStarted"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateInputAudioBufferSpeechStopped"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateMcpListToolsCompleted"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateMcpListToolsFailed"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateMcpListToolsInProgress"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAnimationBlendshapeDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAnimationBlendshapeDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAnimationVisemeDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAnimationVisemeDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAudioDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAudioDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAudioTimestampDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAudioTimestampDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAudioTranscriptDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseAudioTranscriptDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseContentPartAdded"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseContentPartDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseCreated"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseFunctionCallArgumentsDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseFunctionCallArgumentsDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseMcpCallArgumentsDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseMcpCallArgumentsDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseMcpCallCompleted"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseMcpCallFailed"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseMcpCallInProgress"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseOutputItemAdded"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseOutputItemDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseTextDelta"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateResponseTextDone"/>, <see cref="Azure.AI.VoiceLive.SessionUpdateSessionCreated"/>, and <see cref="Azure.AI.VoiceLive.SessionUpdateSessionUpdated"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownSessionUpdate))]
+    [PersistableModelProxyAttribute(typeof(UnknownSessionUpdate))]
     public abstract partial class SessionUpdate : IJsonModel<SessionUpdate>
     {
         /// <summary> Initializes a new instance of <see cref="SessionUpdate"/> for deserialization. </summary>
@@ -27,13 +27,13 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SessionUpdate PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdate>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdate>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSessionUpdate(document.RootElement, options);
+                        return SessionUpdate.DeserializeSessionUpdate(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SessionUpdate)} does not support reading '{options.Format}' format.");
@@ -43,7 +43,7 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdate>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdate>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -54,11 +54,11 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SessionUpdate>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SessionUpdate>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SessionUpdate IPersistableModel<SessionUpdate>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SessionUpdate IPersistableModel<SessionUpdate>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SessionUpdate>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -68,7 +68,7 @@ namespace Azure.AI.VoiceLive
         void IJsonModel<SessionUpdate>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -76,8 +76,8 @@ namespace Azure.AI.VoiceLive
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdate>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdate>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SessionUpdate)} does not support writing '{format}' format.");
             }
@@ -88,7 +88,7 @@ namespace Azure.AI.VoiceLive
                 writer.WritePropertyName("event_id"u8);
                 writer.WriteStringValue(EventId);
             }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            if (((options.Format != "W") && (_additionalBinaryDataProperties != null)))
             {
                 foreach (var item in _additionalBinaryDataProperties)
                 {
@@ -107,26 +107,26 @@ namespace Azure.AI.VoiceLive
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SessionUpdate IJsonModel<SessionUpdate>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SessionUpdate IJsonModel<SessionUpdate>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SessionUpdate JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SessionUpdate>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SessionUpdate>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SessionUpdate)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSessionUpdate(document.RootElement, options);
+            return SessionUpdate.DeserializeSessionUpdate(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SessionUpdate DeserializeSessionUpdate(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }

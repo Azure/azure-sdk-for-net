@@ -46,7 +46,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
             options ??= new DeviceRegistrySoftwareUpdateClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -69,7 +69,7 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
 
         /// <summary> Initializes a new instance of DeviceRegistrySoftwareUpdateClient from a <see cref="DeviceRegistrySoftwareUpdateClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DeviceRegistrySoftwareUpdateClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public DeviceRegistrySoftwareUpdateClient(DeviceRegistrySoftwareUpdateClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
@@ -83,13 +83,13 @@ namespace Azure.IoT.DeviceRegistry._SoftwareUpdate
         /// <summary> Initializes a new instance of DeviceClasses. </summary>
         public virtual DeviceClasses GetDeviceClassesClient()
         {
-            return Volatile.Read(ref _cachedDeviceClasses) ?? Interlocked.CompareExchange(ref _cachedDeviceClasses, new DeviceClasses(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDeviceClasses;
+            return (Volatile.Read(ref _cachedDeviceClasses) ?? (Interlocked.CompareExchange(ref _cachedDeviceClasses, new DeviceClasses(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDeviceClasses));
         }
 
         /// <summary> Initializes a new instance of SoftwareUpdate. </summary>
         public virtual SoftwareUpdate GetSoftwareUpdateClient()
         {
-            return Volatile.Read(ref _cachedSoftwareUpdate) ?? Interlocked.CompareExchange(ref _cachedSoftwareUpdate, new SoftwareUpdate(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedSoftwareUpdate;
+            return (Volatile.Read(ref _cachedSoftwareUpdate) ?? (Interlocked.CompareExchange(ref _cachedSoftwareUpdate, new SoftwareUpdate(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedSoftwareUpdate));
         }
     }
 }

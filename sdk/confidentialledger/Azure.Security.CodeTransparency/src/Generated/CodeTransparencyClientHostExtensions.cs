@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Security.CodeTransparency
 {
     /// <summary> Extension methods to add <see cref="CodeTransparencyClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class CodeTransparencyClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="CodeTransparencyClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

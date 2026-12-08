@@ -27,7 +27,7 @@ namespace Azure.AI.Discovery
             uri.Reset(_endpoint);
             uri.AppendPath("/conversations/", false);
             uri.AppendPath(conversationName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -44,7 +44,7 @@ namespace Azure.AI.Discovery
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/conversations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -64,7 +64,7 @@ namespace Azure.AI.Discovery
             uri.Reset(_endpoint);
             uri.AppendPath("/conversations/", false);
             uri.AppendPath(conversationName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -84,7 +84,7 @@ namespace Azure.AI.Discovery
             uri.Reset(_endpoint);
             uri.AppendPath("/conversations/", false);
             uri.AppendPath(conversationName, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -100,31 +100,31 @@ namespace Azure.AI.Discovery
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/conversations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (investigationName != null)
+            if ((investigationName != null))
             {
                 uri.AppendQuery("investigationName", investigationName, true);
             }
-            if (projectName != null)
+            if ((projectName != null))
             {
                 uri.AppendQuery("projectName", projectName, true);
             }
-            if (createdSince != null)
+            if ((createdSince != null))
             {
                 uri.AppendQuery("createdSince", TypeFormatters.ConvertToString(createdSince, SerializationFormat.DateTime_RFC3339), true);
             }
-            if (top != null)
+            if ((top != null))
             {
                 uri.AppendQuery("top", TypeFormatters.ConvertToString(top), true);
             }
-            if (skip != null)
+            if ((skip != null))
             {
                 uri.AppendQuery("skip", TypeFormatters.ConvertToString(skip), true);
             }
-            if (maxpagesize != null)
+            if ((maxpagesize != null))
             {
                 uri.AppendQuery("maxpagesize", TypeFormatters.ConvertToString(maxpagesize), true);
             }

@@ -53,18 +53,18 @@ namespace Azure.AI.Projects
 
         /// <summary> Converts a string to a <see cref="IndexType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IndexType?(string value) => value == null ? (IndexType?)null : new IndexType(value);
+        public static implicit operator IndexType?(string value) => (value == null) ? ((IndexType?)null) : new IndexType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is IndexType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is IndexType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(IndexType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

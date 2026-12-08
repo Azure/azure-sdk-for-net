@@ -54,7 +54,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSendRequest(topicName, content, context);
+                using HttpMessage message = this.CreateSendRequest(topicName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -83,7 +83,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSendRequest(topicName, content, context);
+                using HttpMessage message = this.CreateSendRequest(topicName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -100,8 +100,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual Response<PublishResult> Send(string topicName, CloudEventInternal @event, CancellationToken cancellationToken = default)
         {
-            Response result = Send(topicName, @event, cancellationToken.ToRequestContext());
-            return Response.FromValue((PublishResult)result, result);
+            Response result = this.Send(topicName, @event, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PublishResult)result), result);
         }
 
         /// <summary> Publish a single Cloud Event to a namespace topic. </summary>
@@ -111,8 +111,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         internal virtual async Task<Response<PublishResult>> SendAsync(string topicName, CloudEventInternal @event, CancellationToken cancellationToken = default)
         {
-            Response result = await SendAsync(topicName, @event, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PublishResult)result, result);
+            Response result = await this.SendAsync(topicName, @event, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PublishResult)result), result);
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSendEventsRequest(topicName, content, context);
+                using HttpMessage message = this.CreateSendEventsRequest(topicName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -163,7 +163,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSendEventsRequest(topicName, content, context);
+                using HttpMessage message = this.CreateSendEventsRequest(topicName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -181,8 +181,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual Response<PublishResult> SendEvents(string topicName, IEnumerable<CloudEventInternal> events, CancellationToken cancellationToken = default)
         {
             using RequestContent content = BinaryContentHelper.FromEnumerable(events);
-            Response result = SendEvents(topicName, content, cancellationToken.ToRequestContext());
-            return Response.FromValue((PublishResult)result, result);
+            Response result = this.SendEvents(topicName, content, cancellationToken.ToRequestContext());
+            return Response.FromValue(((PublishResult)result), result);
         }
 
         /// <summary> Publish a batch of Cloud Events to a namespace topic. </summary>
@@ -193,8 +193,8 @@ namespace Azure.Messaging.EventGrid.Namespaces
         internal virtual async Task<Response<PublishResult>> SendEventsAsync(string topicName, IEnumerable<CloudEventInternal> events, CancellationToken cancellationToken = default)
         {
             using RequestContent content = BinaryContentHelper.FromEnumerable(events);
-            Response result = await SendEventsAsync(topicName, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PublishResult)result, result);
+            Response result = await this.SendEventsAsync(topicName, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((PublishResult)result), result);
         }
     }
 }

@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Memory
 {
     /// <summary> Default memory store implementation. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class MemoryStoreDefaultDefinition : MemoryStoreDefinition
     {
         /// <summary> Initializes a new instance of <see cref="MemoryStoreDefaultDefinition"/>. </summary>

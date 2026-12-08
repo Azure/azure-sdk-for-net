@@ -72,18 +72,18 @@ namespace Azure.Developer.DevCenter.Models
 
         /// <summary> Converts a string to a <see cref="EnvironmentDefinitionParameterType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EnvironmentDefinitionParameterType?(string value) => value == null ? (EnvironmentDefinitionParameterType?)null : new EnvironmentDefinitionParameterType(value);
+        public static implicit operator EnvironmentDefinitionParameterType?(string value) => (value == null) ? ((EnvironmentDefinitionParameterType?)null) : new EnvironmentDefinitionParameterType(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is EnvironmentDefinitionParameterType other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is EnvironmentDefinitionParameterType other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(EnvironmentDefinitionParameterType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

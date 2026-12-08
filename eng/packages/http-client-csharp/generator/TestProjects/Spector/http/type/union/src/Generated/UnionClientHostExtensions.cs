@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace _Type.Union
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class UnionClientHostExtensions
     {
         public static IClientBuilder AddUnionClient(this IHostApplicationBuilder host, string sectionName) => throw null;

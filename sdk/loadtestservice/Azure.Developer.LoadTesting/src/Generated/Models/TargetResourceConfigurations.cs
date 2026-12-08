@@ -12,7 +12,7 @@ namespace Azure.Developer.LoadTesting
 {
     /// <summary>
     /// Configurations of a target resource. This varies with the kind of resource.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="FunctionFlexConsumptionTargetResourceConfigurations"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Developer.LoadTesting.FunctionFlexConsumptionTargetResourceConfigurations"/>.
     /// </summary>
     public abstract partial class TargetResourceConfigurations
     {

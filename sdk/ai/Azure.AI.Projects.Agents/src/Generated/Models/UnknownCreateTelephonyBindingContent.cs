@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownCreateTelephonyBindingContent : CreateTelephonyBindingContent
     {
         /// <summary> Initializes a new instance of <see cref="UnknownCreateTelephonyBindingContent"/>. </summary>
@@ -16,7 +16,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="connectionName"> The Foundry connection name for the telephony provider. </param>
         /// <param name="label"> An optional display label for the binding. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownCreateTelephonyBindingContent(TelephonyProvider provider, string connectionName, string label, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(provider != default ? provider : "unknown", connectionName, label, additionalBinaryDataProperties)
+        internal UnknownCreateTelephonyBindingContent(TelephonyProvider provider, string connectionName, string label, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((provider != default) ? provider : "unknown", connectionName, label, additionalBinaryDataProperties)
         {
         }
     }

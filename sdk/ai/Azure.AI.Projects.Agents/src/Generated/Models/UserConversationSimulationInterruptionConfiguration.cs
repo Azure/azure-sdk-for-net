@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Configuration for simulated user interruption behavior.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="UserConversationSimulationDefaultInterruptionConfiguration"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.UserConversationSimulationDefaultInterruptionConfiguration"/>.
     /// </summary>
     public abstract partial class UserConversationSimulationInterruptionConfiguration
     {

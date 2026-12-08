@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Translation.Text
 {
     /// <summary> Extension methods to add <see cref="TextTranslationClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class TextTranslationClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="TextTranslationClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

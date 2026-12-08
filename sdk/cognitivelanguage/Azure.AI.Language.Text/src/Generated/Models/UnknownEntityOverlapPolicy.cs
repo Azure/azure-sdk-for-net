@@ -15,7 +15,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Initializes a new instance of <see cref="UnknownEntityOverlapPolicy"/>. </summary>
         /// <param name="policyKind"> The entity OverlapPolicy object kind. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownEntityOverlapPolicy(PolicyKind policyKind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(policyKind != default ? policyKind : "unknown", additionalBinaryDataProperties)
+        internal UnknownEntityOverlapPolicy(PolicyKind policyKind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((policyKind != default) ? policyKind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

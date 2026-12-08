@@ -12,7 +12,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// Contains configuration options specific to the compression method used during indexing or querying.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BinaryQuantizationCompression"/> and <see cref="ScalarQuantizationCompression"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.BinaryQuantizationCompression"/> and <see cref="Azure.Search.Documents.Indexes.Models.ScalarQuantizationCompression"/>.
     /// </summary>
     public abstract partial class VectorSearchCompression
     {

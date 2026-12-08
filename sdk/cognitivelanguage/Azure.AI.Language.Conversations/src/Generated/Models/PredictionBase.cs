@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary>
     /// This is the base class of prediction
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ConversationPrediction"/> and <see cref="OrchestrationPrediction"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Models.ConversationPrediction"/> and <see cref="Azure.AI.Language.Conversations.Models.OrchestrationPrediction"/>.
     /// </summary>
     public abstract partial class PredictionBase
     {

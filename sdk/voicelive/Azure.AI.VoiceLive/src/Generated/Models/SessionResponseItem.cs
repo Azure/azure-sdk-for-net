@@ -12,7 +12,7 @@ namespace Azure.AI.VoiceLive
 {
     /// <summary>
     /// Base for any response item; discriminated by `type`.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ResponseFileSearchCallItem"/>, <see cref="ResponseFunctionCallItem"/>, <see cref="ResponseFunctionCallOutputItem"/>, <see cref="ResponseWebSearchCallItem"/>, <see cref="SessionResponseMcpApprovalRequestItem"/>, <see cref="SessionResponseMcpApprovalResponseItem"/>, <see cref="SessionResponseMcpCallItem"/>, <see cref="SessionResponseMcpListToolItem"/>, and <see cref="SessionResponseMessageItem"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.VoiceLive.ResponseFileSearchCallItem"/>, <see cref="Azure.AI.VoiceLive.ResponseFunctionCallItem"/>, <see cref="Azure.AI.VoiceLive.ResponseFunctionCallOutputItem"/>, <see cref="Azure.AI.VoiceLive.ResponseWebSearchCallItem"/>, <see cref="Azure.AI.VoiceLive.SessionResponseMcpApprovalRequestItem"/>, <see cref="Azure.AI.VoiceLive.SessionResponseMcpApprovalResponseItem"/>, <see cref="Azure.AI.VoiceLive.SessionResponseMcpCallItem"/>, <see cref="Azure.AI.VoiceLive.SessionResponseMcpListToolItem"/>, and <see cref="Azure.AI.VoiceLive.SessionResponseMessageItem"/>.
     /// </summary>
     public abstract partial class SessionResponseItem
     {
@@ -35,7 +35,7 @@ namespace Azure.AI.VoiceLive
         {
             Type = @type;
             Id = id;
-            Object = @object;
+            this.Object = @object;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 

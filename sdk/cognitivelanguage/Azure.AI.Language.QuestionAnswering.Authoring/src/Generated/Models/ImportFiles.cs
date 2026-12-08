@@ -19,7 +19,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <summary> Initializes a new instance of <see cref="ImportFiles"/>. </summary>
         /// <param name="files"> Collection of files where the fileName is required. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="files"/> is null. </exception>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public ImportFiles(IEnumerable<FileBinaryContent> files)
         {
             Argument.AssertNotNull(files, nameof(files));
@@ -37,7 +37,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
 #pragma warning restore SCME0004 // Type is for evaluation purposes only and is subject to change or removal in future updates.
 
         /// <summary> Collection of files where the fileName is required. </summary>
-        [Experimental("SCME0004")]
+        [ExperimentalAttribute("SCME0004")]
         public IList<FileBinaryContent> Files { get; }
     }
 }

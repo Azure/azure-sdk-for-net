@@ -12,7 +12,7 @@ namespace Azure.Communication.JobRouter
 {
     /// <summary>
     /// An attachment of queue selectors to resolve a queue to a job from a classification policy.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ConditionalQueueSelectorAttachment"/>, <see cref="PassThroughQueueSelectorAttachment"/>, <see cref="RuleEngineQueueSelectorAttachment"/>, <see cref="StaticQueueSelectorAttachment"/>, and <see cref="WeightedAllocationQueueSelectorAttachment"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.ConditionalQueueSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.PassThroughQueueSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.RuleEngineQueueSelectorAttachment"/>, <see cref="Azure.Communication.JobRouter.StaticQueueSelectorAttachment"/>, and <see cref="Azure.Communication.JobRouter.WeightedAllocationQueueSelectorAttachment"/>.
     /// </summary>
     public abstract partial class QueueSelectorAttachment
     {

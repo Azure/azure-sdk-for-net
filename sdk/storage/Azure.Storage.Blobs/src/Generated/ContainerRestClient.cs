@@ -67,7 +67,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(timeout, metadata, access, defaultEncryptionScope, preventEncryptionScopeOverride, context);
+                using HttpMessage message = this.CreateCreateRequest(timeout, metadata, access, defaultEncryptionScope, preventEncryptionScopeOverride, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -99,7 +99,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateRequest(timeout, metadata, access, defaultEncryptionScope, preventEncryptionScopeOverride, context);
+                using HttpMessage message = this.CreateCreateRequest(timeout, metadata, access, defaultEncryptionScope, preventEncryptionScopeOverride, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -119,7 +119,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Create(int? timeout = default, IDictionary<string, string> metadata = default, PublicAccessType? access = default, string defaultEncryptionScope = default, bool? preventEncryptionScopeOverride = default, CancellationToken cancellationToken = default)
         {
-            return Create(timeout, metadata, access?.ToSerialString(), defaultEncryptionScope, preventEncryptionScopeOverride, cancellationToken.ToRequestContext());
+            return this.Create(timeout, metadata, access?.ToSerialString(), defaultEncryptionScope, preventEncryptionScopeOverride, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a new container in the specified account. If the container with the same name already exists, the operation fails. </summary>
@@ -132,7 +132,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> CreateAsync(int? timeout = default, IDictionary<string, string> metadata = default, PublicAccessType? access = default, string defaultEncryptionScope = default, bool? preventEncryptionScopeOverride = default, CancellationToken cancellationToken = default)
         {
-            return await CreateAsync(timeout, metadata, access?.ToSerialString(), defaultEncryptionScope, preventEncryptionScopeOverride, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateAsync(timeout, metadata, access?.ToSerialString(), defaultEncryptionScope, preventEncryptionScopeOverride, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -154,7 +154,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(timeout, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -183,7 +183,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetPropertiesRequest(timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetPropertiesRequest(timeout, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -200,7 +200,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response GetProperties(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return GetProperties(timeout, leaseId, cancellationToken.ToRequestContext());
+            return this.GetProperties(timeout, leaseId, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Returns all user-defined metadata and system properties for the specified container. The data returned does not include the container's list of blobs. </summary>
@@ -210,7 +210,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> GetPropertiesAsync(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            return await GetPropertiesAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetPropertiesAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -233,16 +233,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateDeleteRequest(timeout, leaseId, requestConditions, context);
+                using HttpMessage message = this.CreateDeleteRequest(timeout, leaseId, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -272,16 +272,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateDeleteRequest(timeout, leaseId, requestConditions, context);
+                using HttpMessage message = this.CreateDeleteRequest(timeout, leaseId, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -299,7 +299,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Delete(int? timeout = default, string leaseId = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return Delete(timeout, leaseId, requestConditions, cancellationToken.ToRequestContext());
+            return this.Delete(timeout, leaseId, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes the specified container. </summary>
@@ -310,7 +310,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> DeleteAsync(int? timeout = default, string leaseId = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await DeleteAsync(timeout, leaseId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteAsync(timeout, leaseId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -334,20 +334,20 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfUnmodifiedSince != null)
+                if ((requestConditions?.IfUnmodifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Unmodified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateSetMetadataRequest(timeout, leaseId, metadata, requestConditions, context);
+                using HttpMessage message = this.CreateSetMetadataRequest(timeout, leaseId, metadata, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -378,20 +378,20 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
-                if (requestConditions?.IfUnmodifiedSince != null)
+                if ((requestConditions?.IfUnmodifiedSince != null))
                 {
                     throw new ArgumentException("Service does not support the If-Unmodified-Since header for this operation.");
                 }
 
-                using HttpMessage message = CreateSetMetadataRequest(timeout, leaseId, metadata, requestConditions, context);
+                using HttpMessage message = this.CreateSetMetadataRequest(timeout, leaseId, metadata, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -410,7 +410,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetMetadata(int? timeout = default, string leaseId = default, IDictionary<string, string> metadata = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return SetMetadata(timeout, leaseId, metadata, requestConditions, cancellationToken.ToRequestContext());
+            return this.SetMetadata(timeout, leaseId, metadata, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets user-defined metadata for the specified container. </summary>
@@ -422,7 +422,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetMetadataAsync(int? timeout = default, string leaseId = default, IDictionary<string, string> metadata = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await SetMetadataAsync(timeout, leaseId, metadata, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetMetadataAsync(timeout, leaseId, metadata, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -444,7 +444,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAccessPolicyRequest(timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetAccessPolicyRequest(timeout, leaseId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -473,7 +473,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAccessPolicyRequest(timeout, leaseId, context);
+                using HttpMessage message = this.CreateGetAccessPolicyRequest(timeout, leaseId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -490,8 +490,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<BlobSignedIdentifiers> GetAccessPolicy(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetAccessPolicy(timeout, leaseId, cancellationToken.ToRequestContext());
-            return Response.FromValue((BlobSignedIdentifiers)result, result);
+            Response result = this.GetAccessPolicy(timeout, leaseId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((BlobSignedIdentifiers)result), result);
         }
 
         /// <summary> Gets the permissions for the specified container. </summary>
@@ -501,8 +501,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<BlobSignedIdentifiers>> GetAccessPolicyAsync(int? timeout = default, string leaseId = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetAccessPolicyAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((BlobSignedIdentifiers)result, result);
+            Response result = await this.GetAccessPolicyAsync(timeout, leaseId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((BlobSignedIdentifiers)result), result);
         }
 
         /// <summary>
@@ -527,16 +527,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateSetAccessPolicyRequest(content, timeout, leaseId, access, requestConditions, context);
+                using HttpMessage message = this.CreateSetAccessPolicyRequest(content, timeout, leaseId, access, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -568,16 +568,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateSetAccessPolicyRequest(content, timeout, leaseId, access, requestConditions, context);
+                using HttpMessage message = this.CreateSetAccessPolicyRequest(content, timeout, leaseId, access, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -597,7 +597,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response SetAccessPolicy(BlobSignedIdentifiers containerAcl = default, int? timeout = default, string leaseId = default, PublicAccessType? access = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return SetAccessPolicy(containerAcl, timeout, leaseId, access?.ToSerialString(), requestConditions, cancellationToken.ToRequestContext());
+            return this.SetAccessPolicy(containerAcl, timeout, leaseId, access?.ToSerialString(), requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Sets the permissions for the specified container. </summary>
@@ -610,7 +610,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> SetAccessPolicyAsync(BlobSignedIdentifiers containerAcl = default, int? timeout = default, string leaseId = default, PublicAccessType? access = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await SetAccessPolicyAsync(containerAcl, timeout, leaseId, access?.ToSerialString(), requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.SetAccessPolicyAsync(containerAcl, timeout, leaseId, access?.ToSerialString(), requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -633,7 +633,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreRequest(deletedContainerName, deletedContainerVersion, timeout, context);
+                using HttpMessage message = this.CreateRestoreRequest(deletedContainerName, deletedContainerVersion, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -663,7 +663,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRestoreRequest(deletedContainerName, deletedContainerVersion, timeout, context);
+                using HttpMessage message = this.CreateRestoreRequest(deletedContainerName, deletedContainerVersion, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -681,7 +681,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Restore(string deletedContainerName = default, string deletedContainerVersion = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Restore(deletedContainerName, deletedContainerVersion, timeout, cancellationToken.ToRequestContext());
+            return this.Restore(deletedContainerName, deletedContainerVersion, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Restores the specified previously-deleted container. </summary>
@@ -692,7 +692,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> RestoreAsync(string deletedContainerName = default, string deletedContainerVersion = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await RestoreAsync(deletedContainerName, deletedContainerVersion, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RestoreAsync(deletedContainerName, deletedContainerVersion, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -715,7 +715,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRenameRequest(sourceContainerName, sourceLeaseId, timeout, context);
+                using HttpMessage message = this.CreateRenameRequest(sourceContainerName, sourceLeaseId, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -745,7 +745,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateRenameRequest(sourceContainerName, sourceLeaseId, timeout, context);
+                using HttpMessage message = this.CreateRenameRequest(sourceContainerName, sourceLeaseId, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -763,7 +763,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response Rename(string sourceContainerName, string sourceLeaseId = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return Rename(sourceContainerName, sourceLeaseId, timeout, cancellationToken.ToRequestContext());
+            return this.Rename(sourceContainerName, sourceLeaseId, timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Renames the specified existing container. </summary>
@@ -774,7 +774,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> RenameAsync(string sourceContainerName, string sourceLeaseId = default, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await RenameAsync(sourceContainerName, sourceLeaseId, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RenameAsync(sourceContainerName, sourceLeaseId, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -796,7 +796,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateSessionRequest(content, timeout, context);
+                using HttpMessage message = this.CreateCreateSessionRequest(content, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -825,7 +825,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateSessionRequest(content, timeout, context);
+                using HttpMessage message = this.CreateCreateSessionRequest(content, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -842,8 +842,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<CreateSessionResponse> CreateSession(CreateSessionConfiguration createSessionConfiguration, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = CreateSession(createSessionConfiguration, timeout, cancellationToken.ToRequestContext());
-            return Response.FromValue((CreateSessionResponse)result, result);
+            Response result = this.CreateSession(createSessionConfiguration, timeout, cancellationToken.ToRequestContext());
+            return Response.FromValue(((CreateSessionResponse)result), result);
         }
 
         /// <summary> The Create Session operation enables users to create a session scoped to a container. </summary>
@@ -853,8 +853,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<CreateSessionResponse>> CreateSessionAsync(CreateSessionConfiguration createSessionConfiguration, int? timeout = default, CancellationToken cancellationToken = default)
         {
-            Response result = await CreateSessionAsync(createSessionConfiguration, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((CreateSessionResponse)result, result);
+            Response result = await this.CreateSessionAsync(createSessionConfiguration, timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((CreateSessionResponse)result), result);
         }
 
         /// <summary>
@@ -878,7 +878,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSubmitBatchRequest(contentLength, content, contentType, timeout, context);
+                using HttpMessage message = this.CreateSubmitBatchRequest(contentLength, content, contentType, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -909,7 +909,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSubmitBatchRequest(contentLength, content, contentType, timeout, context);
+                using HttpMessage message = this.CreateSubmitBatchRequest(contentLength, content, contentType, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -941,7 +941,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFilterBlobsRequest(filterExpression, timeout, marker, maxresults, include, context);
+                using HttpMessage message = this.CreateFilterBlobsRequest(filterExpression, timeout, marker, maxresults, include, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -973,7 +973,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateFilterBlobsRequest(filterExpression, timeout, marker, maxresults, include, context);
+                using HttpMessage message = this.CreateFilterBlobsRequest(filterExpression, timeout, marker, maxresults, include, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -993,8 +993,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<FilterBlobSegment> FilterBlobs(string filterExpression, int? timeout = default, string marker = default, int? maxresults = default, IEnumerable<FilterBlobsIncludeItem> include = default, CancellationToken cancellationToken = default)
         {
-            Response result = FilterBlobs(filterExpression, timeout, marker, maxresults, include, cancellationToken.ToRequestContext());
-            return Response.FromValue((FilterBlobSegment)result, result);
+            Response result = this.FilterBlobs(filterExpression, timeout, marker, maxresults, include, cancellationToken.ToRequestContext());
+            return Response.FromValue(((FilterBlobSegment)result), result);
         }
 
         /// <summary> Lists blobs in the specified container whose tags match a given search expression. </summary>
@@ -1007,8 +1007,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<FilterBlobSegment>> FilterBlobsAsync(string filterExpression, int? timeout = default, string marker = default, int? maxresults = default, IEnumerable<FilterBlobsIncludeItem> include = default, CancellationToken cancellationToken = default)
         {
-            Response result = await FilterBlobsAsync(filterExpression, timeout, marker, maxresults, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((FilterBlobSegment)result, result);
+            Response result = await this.FilterBlobsAsync(filterExpression, timeout, marker, maxresults, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((FilterBlobSegment)result), result);
         }
 
         /// <summary>
@@ -1032,16 +1032,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateAcquireLeaseRequest(duration, timeout, proposedLeaseId, requestConditions, context);
+                using HttpMessage message = this.CreateAcquireLeaseRequest(duration, timeout, proposedLeaseId, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1072,16 +1072,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateAcquireLeaseRequest(duration, timeout, proposedLeaseId, requestConditions, context);
+                using HttpMessage message = this.CreateAcquireLeaseRequest(duration, timeout, proposedLeaseId, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1100,7 +1100,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response AcquireLease(long duration, int? timeout = default, string proposedLeaseId = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return AcquireLease(duration, timeout, proposedLeaseId, requestConditions, cancellationToken.ToRequestContext());
+            return this.AcquireLease(duration, timeout, proposedLeaseId, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Requests a new lease on the specified container. </summary>
@@ -1112,7 +1112,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> AcquireLeaseAsync(long duration, int? timeout = default, string proposedLeaseId = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await AcquireLeaseAsync(duration, timeout, proposedLeaseId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.AcquireLeaseAsync(duration, timeout, proposedLeaseId, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1135,16 +1135,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateReleaseLeaseRequest(leaseId, timeout, requestConditions, context);
+                using HttpMessage message = this.CreateReleaseLeaseRequest(leaseId, timeout, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1174,16 +1174,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateReleaseLeaseRequest(leaseId, timeout, requestConditions, context);
+                using HttpMessage message = this.CreateReleaseLeaseRequest(leaseId, timeout, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1201,7 +1201,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response ReleaseLease(string leaseId, int? timeout = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return ReleaseLease(leaseId, timeout, requestConditions, cancellationToken.ToRequestContext());
+            return this.ReleaseLease(leaseId, timeout, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Frees the lease if it's no longer needed, so that another client can immediately acquire a lease against the container. </summary>
@@ -1212,7 +1212,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ReleaseLeaseAsync(string leaseId, int? timeout = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await ReleaseLeaseAsync(leaseId, timeout, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ReleaseLeaseAsync(leaseId, timeout, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1235,16 +1235,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateRenewLeaseRequest(leaseId, timeout, requestConditions, context);
+                using HttpMessage message = this.CreateRenewLeaseRequest(leaseId, timeout, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1274,16 +1274,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateRenewLeaseRequest(leaseId, timeout, requestConditions, context);
+                using HttpMessage message = this.CreateRenewLeaseRequest(leaseId, timeout, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1301,7 +1301,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response RenewLease(string leaseId, int? timeout = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return RenewLease(leaseId, timeout, requestConditions, cancellationToken.ToRequestContext());
+            return this.RenewLease(leaseId, timeout, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Renews an existing lease. </summary>
@@ -1312,7 +1312,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> RenewLeaseAsync(string leaseId, int? timeout = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await RenewLeaseAsync(leaseId, timeout, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.RenewLeaseAsync(leaseId, timeout, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1335,16 +1335,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateBreakLeaseRequest(timeout, requestConditions, breakPeriod, context);
+                using HttpMessage message = this.CreateBreakLeaseRequest(timeout, requestConditions, breakPeriod, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1374,16 +1374,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateBreakLeaseRequest(timeout, requestConditions, breakPeriod, context);
+                using HttpMessage message = this.CreateBreakLeaseRequest(timeout, requestConditions, breakPeriod, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1401,7 +1401,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response BreakLease(int? timeout = default, RequestConditions requestConditions = default, long? breakPeriod = default, CancellationToken cancellationToken = default)
         {
-            return BreakLease(timeout, requestConditions, breakPeriod, cancellationToken.ToRequestContext());
+            return this.BreakLease(timeout, requestConditions, breakPeriod, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Ends a lease and ensures that another client can't acquire a new lease until the current lease period has expired. </summary>
@@ -1412,7 +1412,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> BreakLeaseAsync(int? timeout = default, RequestConditions requestConditions = default, long? breakPeriod = default, CancellationToken cancellationToken = default)
         {
-            return await BreakLeaseAsync(timeout, requestConditions, breakPeriod, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.BreakLeaseAsync(timeout, requestConditions, breakPeriod, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1436,16 +1436,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, requestConditions, context);
+                using HttpMessage message = this.CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, requestConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1476,16 +1476,16 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                if (requestConditions?.IfMatch != null)
+                if ((requestConditions?.IfMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-Match header for this operation.");
                 }
-                if (requestConditions?.IfNoneMatch != null)
+                if ((requestConditions?.IfNoneMatch != null))
                 {
                     throw new ArgumentException("Service does not support the If-None-Match header for this operation.");
                 }
 
-                using HttpMessage message = CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, requestConditions, context);
+                using HttpMessage message = this.CreateChangeLeaseRequest(leaseId, proposedLeaseId, timeout, requestConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1504,7 +1504,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response ChangeLease(string leaseId, string proposedLeaseId, int? timeout = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return ChangeLease(leaseId, proposedLeaseId, timeout, requestConditions, cancellationToken.ToRequestContext());
+            return this.ChangeLease(leaseId, proposedLeaseId, timeout, requestConditions, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Change the ID of an existing lease. </summary>
@@ -1516,7 +1516,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> ChangeLeaseAsync(string leaseId, string proposedLeaseId, int? timeout = default, RequestConditions requestConditions = default, CancellationToken cancellationToken = default)
         {
-            return await ChangeLeaseAsync(leaseId, proposedLeaseId, timeout, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.ChangeLeaseAsync(leaseId, proposedLeaseId, timeout, requestConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1542,7 +1542,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobFlatSegmentRequest(prefix, marker, maxresults, include, timeout, startFrom, context);
+                using HttpMessage message = this.CreateGetBlobFlatSegmentRequest(prefix, marker, maxresults, include, timeout, startFrom, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1575,7 +1575,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobFlatSegmentRequest(prefix, marker, maxresults, include, timeout, startFrom, context);
+                using HttpMessage message = this.CreateGetBlobFlatSegmentRequest(prefix, marker, maxresults, include, timeout, startFrom, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1596,8 +1596,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ListBlobsFlatSegmentResult> GetBlobFlatSegment(string prefix = default, string marker = default, int? maxresults = default, IEnumerable<ListBlobsIncludeItem> include = default, int? timeout = default, string startFrom = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetBlobFlatSegment(prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListBlobsFlatSegmentResult)result, result);
+            Response result = this.GetBlobFlatSegment(prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ListBlobsFlatSegmentResult)result), result);
         }
 
         /// <summary> Returns a list of the blobs in the specified container. </summary>
@@ -1611,8 +1611,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ListBlobsFlatSegmentResult>> GetBlobFlatSegmentAsync(string prefix = default, string marker = default, int? maxresults = default, IEnumerable<ListBlobsIncludeItem> include = default, int? timeout = default, string startFrom = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetBlobFlatSegmentAsync(prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListBlobsFlatSegmentResult)result, result);
+            Response result = await this.GetBlobFlatSegmentAsync(prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ListBlobsFlatSegmentResult)result), result);
         }
 
         /// <summary>
@@ -1639,7 +1639,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobFlatSegmentApacheArrowRequest(prefix, marker, maxresults, include, timeout, startFrom, endBefore, context);
+                using HttpMessage message = this.CreateGetBlobFlatSegmentApacheArrowRequest(prefix, marker, maxresults, include, timeout, startFrom, endBefore, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1673,7 +1673,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobFlatSegmentApacheArrowRequest(prefix, marker, maxresults, include, timeout, startFrom, endBefore, context);
+                using HttpMessage message = this.CreateGetBlobFlatSegmentApacheArrowRequest(prefix, marker, maxresults, include, timeout, startFrom, endBefore, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1707,7 +1707,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobHierarchySegmentRequest(delimiter, prefix, marker, maxresults, include, timeout, startFrom, context);
+                using HttpMessage message = this.CreateGetBlobHierarchySegmentRequest(delimiter, prefix, marker, maxresults, include, timeout, startFrom, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1741,7 +1741,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobHierarchySegmentRequest(delimiter, prefix, marker, maxresults, include, timeout, startFrom, context);
+                using HttpMessage message = this.CreateGetBlobHierarchySegmentRequest(delimiter, prefix, marker, maxresults, include, timeout, startFrom, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1763,8 +1763,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response<ListBlobsHierarchySegmentResult> GetBlobHierarchySegment(string delimiter, string prefix = default, string marker = default, int? maxresults = default, IEnumerable<ListBlobsIncludeItem> include = default, int? timeout = default, string startFrom = default, CancellationToken cancellationToken = default)
         {
-            Response result = GetBlobHierarchySegment(delimiter, prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext());
-            return Response.FromValue((ListBlobsHierarchySegmentResult)result, result);
+            Response result = this.GetBlobHierarchySegment(delimiter, prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ListBlobsHierarchySegmentResult)result), result);
         }
 
         /// <summary> Returns a list of the blobs in the specified container. A delimiter can be used to traverse a virtual hierarchy of blobs as though it were a file system. </summary>
@@ -1779,8 +1779,8 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response<ListBlobsHierarchySegmentResult>> GetBlobHierarchySegmentAsync(string delimiter, string prefix = default, string marker = default, int? maxresults = default, IEnumerable<ListBlobsIncludeItem> include = default, int? timeout = default, string startFrom = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetBlobHierarchySegmentAsync(delimiter, prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ListBlobsHierarchySegmentResult)result, result);
+            Response result = await this.GetBlobHierarchySegmentAsync(delimiter, prefix, marker, maxresults, include, timeout, startFrom, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ListBlobsHierarchySegmentResult)result), result);
         }
 
         /// <summary>
@@ -1808,7 +1808,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobHierarchySegmentApacheArrowRequest(delimiter, prefix, marker, maxresults, include, timeout, startFrom, endBefore, context);
+                using HttpMessage message = this.CreateGetBlobHierarchySegmentApacheArrowRequest(delimiter, prefix, marker, maxresults, include, timeout, startFrom, endBefore, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1843,7 +1843,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBlobHierarchySegmentApacheArrowRequest(delimiter, prefix, marker, maxresults, include, timeout, startFrom, endBefore, context);
+                using HttpMessage message = this.CreateGetBlobHierarchySegmentApacheArrowRequest(delimiter, prefix, marker, maxresults, include, timeout, startFrom, endBefore, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1871,7 +1871,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAccountInfoRequest(timeout, context);
+                using HttpMessage message = this.CreateGetAccountInfoRequest(timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1899,7 +1899,7 @@ namespace Azure.Storage.Blobs
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetAccountInfoRequest(timeout, context);
+                using HttpMessage message = this.CreateGetAccountInfoRequest(timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1915,7 +1915,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Response GetAccountInfo(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return GetAccountInfo(timeout, cancellationToken.ToRequestContext());
+            return this.GetAccountInfo(timeout, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Returns information about the storage account. </summary>
@@ -1924,7 +1924,7 @@ namespace Azure.Storage.Blobs
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual async Task<Response> GetAccountInfoAsync(int? timeout = default, CancellationToken cancellationToken = default)
         {
-            return await GetAccountInfoAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.GetAccountInfoAsync(timeout, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }
 }

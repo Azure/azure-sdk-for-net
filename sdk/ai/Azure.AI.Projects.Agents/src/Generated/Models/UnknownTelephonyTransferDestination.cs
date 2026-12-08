@@ -8,13 +8,13 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     internal partial class UnknownTelephonyTransferDestination : TelephonyTransferDestination
     {
         /// <summary> Initializes a new instance of <see cref="UnknownTelephonyTransferDestination"/>. </summary>
         /// <param name="kind"> The telephony transfer destination type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownTelephonyTransferDestination(TelephonyTransferDestinationKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownTelephonyTransferDestination(TelephonyTransferDestinationKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

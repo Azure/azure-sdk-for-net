@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// Session-start greeting configuration for a voice agent.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="VoiceAgentLlmGeneratedGreetingConfiguration"/> and <see cref="VoiceAgentTemplateGreetingConfiguration"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.VoiceAgentLlmGeneratedGreetingConfiguration"/> and <see cref="Azure.AI.Projects.Agents.VoiceAgentTemplateGreetingConfiguration"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class VoiceAgentGreetingConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

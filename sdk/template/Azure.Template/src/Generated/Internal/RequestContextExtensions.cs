@@ -16,7 +16,7 @@ namespace Azure.Template
         /// <param name="context"> The request context, which can override default behaviors of the client pipeline on a per-call basis. </param>
         public static ValueTuple<CancellationToken, ErrorOptions> Parse(this RequestContext context)
         {
-            if (context == null)
+            if ((context == null))
             {
                 return (CancellationToken.None, ErrorOptions.Default);
             }

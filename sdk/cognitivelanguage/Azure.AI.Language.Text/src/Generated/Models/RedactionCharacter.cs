@@ -43,7 +43,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Tilde character. </summary>
         private const string TildeValue = "~";
 
-        /// <summary> Initializes a new instance of <see cref="RedactionCharacter"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Text.RedactionCharacter"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public RedactionCharacter(string value)
@@ -92,34 +92,34 @@ namespace Azure.AI.Language.Text
         /// <summary> Tilde character. </summary>
         public static RedactionCharacter Tilde { get; } = new RedactionCharacter(TildeValue);
 
-        /// <summary> Determines if two <see cref="RedactionCharacter"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="Text.RedactionCharacter"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(RedactionCharacter left, RedactionCharacter right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="RedactionCharacter"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="Text.RedactionCharacter"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(RedactionCharacter left, RedactionCharacter right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="RedactionCharacter"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Text.RedactionCharacter"/>. </summary>
         /// <param name="value"> The value. </param>
         public static implicit operator RedactionCharacter(string value) => new RedactionCharacter(value);
 
-        /// <summary> Converts a string to a <see cref="RedactionCharacter"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Text.RedactionCharacter"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RedactionCharacter?(string value) => value == null ? (RedactionCharacter?)null : new RedactionCharacter(value);
+        public static implicit operator RedactionCharacter?(string value) => (value == null) ? ((Text.RedactionCharacter?)null) : new RedactionCharacter(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is RedactionCharacter other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is RedactionCharacter other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(RedactionCharacter other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

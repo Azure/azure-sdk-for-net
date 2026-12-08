@@ -27,15 +27,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.Reset(_endpoint);
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (businessAttributeUpdateBehavior != null)
+            if ((businessAttributeUpdateBehavior != null))
             {
                 uri.AppendQuery("businessAttributeUpdateBehavior", businessAttributeUpdateBehavior, true);
             }
-            if (collectionId != null)
+            if ((collectionId != null))
             {
                 uri.AppendQuery("collectionId", collectionId, true);
             }
@@ -55,22 +55,22 @@ namespace Azure.Analytics.Purview.DataMap
             uri.Reset(_endpoint);
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity/bulk", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (guid != null && !(guid is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((guid != null) && !((guid is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in guid)
                 {
                     uri.AppendQuery("guid", @param, true);
                 }
             }
-            if (minExtInfo != null)
+            if ((minExtInfo != null))
             {
                 uri.AppendQuery("minExtInfo", TypeFormatters.ConvertToString(minExtInfo), true);
             }
-            if (ignoreRelationships != null)
+            if ((ignoreRelationships != null))
             {
                 uri.AppendQuery("ignoreRelationships", TypeFormatters.ConvertToString(ignoreRelationships), true);
             }
@@ -88,15 +88,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.Reset(_endpoint);
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity/bulk", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (collectionId != null)
+            if ((collectionId != null))
             {
                 uri.AppendQuery("collectionId", collectionId, true);
             }
-            if (businessAttributeUpdateBehavior != null)
+            if ((businessAttributeUpdateBehavior != null))
             {
                 uri.AppendQuery("businessAttributeUpdateBehavior", businessAttributeUpdateBehavior, true);
             }
@@ -116,7 +116,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.Reset(_endpoint);
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity/bulk", false);
-            if (guid != null && !(guid is ChangeTrackingList<string> changeTrackingList && changeTrackingList.IsUndefined))
+            if (((guid != null) && !((guid is ChangeTrackingList<string> changeTrackingList) && changeTrackingList.IsUndefined)))
             {
                 foreach (var @param in guid)
                 {
@@ -153,11 +153,11 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity/guid/", false);
             uri.AppendPath(guid, true);
-            if (minExtInfo != null)
+            if ((minExtInfo != null))
             {
                 uri.AppendQuery("minExtInfo", TypeFormatters.ConvertToString(minExtInfo), true);
             }
-            if (ignoreRelationships != null)
+            if ((ignoreRelationships != null))
             {
                 uri.AppendQuery("ignoreRelationships", TypeFormatters.ConvertToString(ignoreRelationships), true);
             }
@@ -292,15 +292,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
-            if (minExtInfo != null)
+            if ((minExtInfo != null))
             {
                 uri.AppendQuery("minExtInfo", TypeFormatters.ConvertToString(minExtInfo), true);
             }
-            if (ignoreRelationships != null)
+            if ((ignoreRelationships != null))
             {
                 uri.AppendQuery("ignoreRelationships", TypeFormatters.ConvertToString(ignoreRelationships), true);
             }
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -319,7 +319,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -340,7 +340,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -361,7 +361,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath(typeName, true);
             uri.AppendPath("/classification/", false);
             uri.AppendPath(classificationName, true);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -380,7 +380,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/entity/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
             uri.AppendPath("/classifications", false);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -401,7 +401,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/entity/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
             uri.AppendPath("/classifications", false);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -437,15 +437,15 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/atlas/v2/entity/bulk/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
-            if (minExtInfo != null)
+            if ((minExtInfo != null))
             {
                 uri.AppendQuery("minExtInfo", TypeFormatters.ConvertToString(minExtInfo), true);
             }
-            if (ignoreRelationships != null)
+            if ((ignoreRelationships != null))
             {
                 uri.AppendQuery("ignoreRelationships", TypeFormatters.ConvertToString(ignoreRelationships), true);
             }
-            if (attrNQualifiedName != null)
+            if ((attrNQualifiedName != null))
             {
                 uri.AppendQuery("attr_N:qualifiedName", attrNQualifiedName, true);
             }
@@ -498,7 +498,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/entity/guid/", false);
             uri.AppendPath(guid, true);
             uri.AppendPath("/businessmetadata", false);
-            if (overwrite != null)
+            if ((overwrite != null))
             {
                 uri.AppendQuery("isOverwrite", TypeFormatters.ConvertToString(overwrite), true);
             }
@@ -589,7 +589,7 @@ namespace Azure.Analytics.Purview.DataMap
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -609,7 +609,7 @@ namespace Azure.Analytics.Purview.DataMap
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -629,7 +629,7 @@ namespace Azure.Analytics.Purview.DataMap
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -645,7 +645,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/entity/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
             uri.AppendPath("/labels", false);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -653,7 +653,7 @@ namespace Azure.Analytics.Purview.DataMap
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -669,7 +669,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/entity/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
             uri.AppendPath("/labels", false);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -677,7 +677,7 @@ namespace Azure.Analytics.Purview.DataMap
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Post;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -693,7 +693,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.AppendPath("/atlas/v2/entity/uniqueAttribute/type/", false);
             uri.AppendPath(typeName, true);
             uri.AppendPath("/labels", false);
-            if (attribute != null)
+            if ((attribute != null))
             {
                 uri.AppendQuery("attr:qualifiedName", attribute, true);
             }
@@ -701,7 +701,7 @@ namespace Azure.Analytics.Purview.DataMap
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (content != null)
+            if ((content != null))
             {
                 request.Headers.SetValue("Content-Type", "application/json");
             }
@@ -715,7 +715,7 @@ namespace Azure.Analytics.Purview.DataMap
             uri.Reset(_endpoint);
             uri.AppendPath("/datamap/api", false);
             uri.AppendPath("/entity/moveTo", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

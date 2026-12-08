@@ -12,7 +12,7 @@ namespace Azure.Search.Documents.Indexes.Models
 {
     /// <summary>
     /// A hint that identifies a condition the query planner can use to influence document ranking.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SearchIndexKnowledgeSourceFieldValueBoost"/> and <see cref="SearchIndexKnowledgeSourceMultiWordExpressionBoost"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFieldValueBoost"/> and <see cref="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceMultiWordExpressionBoost"/>.
     /// </summary>
     public abstract partial class SearchIndexKnowledgeSourceBoost
     {

@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Text
 {
     /// <summary>
     /// The result object for the analyze task.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AnalyzeTextEntitiesResult"/>, <see cref="AnalyzeTextEntityLinkingResult"/>, <see cref="AnalyzeTextKeyPhraseResult"/>, <see cref="AnalyzeTextLanguageDetectionResult"/>, <see cref="AnalyzeTextPiiResult"/>, and <see cref="AnalyzeTextSentimentResult"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.AnalyzeTextEntitiesResult"/>, <see cref="Azure.AI.Language.Text.AnalyzeTextEntityLinkingResult"/>, <see cref="Azure.AI.Language.Text.AnalyzeTextKeyPhraseResult"/>, <see cref="Azure.AI.Language.Text.AnalyzeTextLanguageDetectionResult"/>, <see cref="Azure.AI.Language.Text.AnalyzeTextPiiResult"/>, and <see cref="Azure.AI.Language.Text.AnalyzeTextSentimentResult"/>.
     /// </summary>
     public abstract partial class AnalyzeTextResult
     {

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Parameters.BodyOptionality
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class BodyOptionalityClientHostExtensions
     {
         public static IClientBuilder AddBodyOptionalityClient(this IHostApplicationBuilder host, string sectionName) => throw null;

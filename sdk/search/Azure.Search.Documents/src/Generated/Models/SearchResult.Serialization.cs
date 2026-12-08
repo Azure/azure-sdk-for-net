@@ -19,13 +19,13 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSearchResult(document.RootElement, options);
+                        return SearchResult.DeserializeSearchResult(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(SearchResult)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Search.Documents.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SearchResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SearchResult>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchResult IPersistableModel<SearchResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SearchResult IPersistableModel<SearchResult>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<SearchResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Search.Documents.Models
         void IJsonModel<SearchResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,19 +68,19 @@ namespace Azure.Search.Documents.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchResult)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W")
+            if ((options.Format != "W"))
             {
                 writer.WritePropertyName("@search.score"u8);
                 writer.WriteNumberValue(Score);
             }
-            if (options.Format != "W" && Optional.IsDefined(RerankerScore, _rerankerScoreIsDefined))
+            if (((options.Format != "W") && Optional.IsDefined(RerankerScore, _rerankerScoreIsDefined)))
             {
-                if (RerankerScore != null)
+                if ((RerankerScore != null))
                 {
                     writer.WritePropertyName("@search.rerankerScore"u8);
                     writer.WriteNumberValue(RerankerScore.Value);
@@ -90,9 +90,9 @@ namespace Azure.Search.Documents.Models
                     writer.WriteNull("@search.rerankerScore"u8);
                 }
             }
-            if (options.Format != "W" && Optional.IsDefined(RerankerBoostedScore, _rerankerBoostedScoreIsDefined))
+            if (((options.Format != "W") && Optional.IsDefined(RerankerBoostedScore, _rerankerBoostedScoreIsDefined)))
             {
-                if (RerankerBoostedScore != null)
+                if ((RerankerBoostedScore != null))
                 {
                     writer.WritePropertyName("@search.rerankerBoostedScore"u8);
                     writer.WriteNumberValue(RerankerBoostedScore.Value);
@@ -102,14 +102,14 @@ namespace Azure.Search.Documents.Models
                     writer.WriteNull("@search.rerankerBoostedScore"u8);
                 }
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(Highlights))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(Highlights)))
             {
                 writer.WritePropertyName("@search.highlights"u8);
                 writer.WriteStartObject();
                 foreach (var item in Highlights)
                 {
                     writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
+                    if ((item.Value == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -117,7 +117,7 @@ namespace Azure.Search.Documents.Models
                     writer.WriteStartArray();
                     foreach (string item0 in item.Value)
                     {
-                        if (item0 == null)
+                        if ((item0 == null))
                         {
                             writer.WriteNullValue();
                             continue;
@@ -128,15 +128,15 @@ namespace Azure.Search.Documents.Models
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(Captions))
+            if (((options.Format != "W") && Optional.IsCollectionDefined(Captions)))
             {
-                if (Captions != null)
+                if ((Captions != null))
                 {
                     writer.WritePropertyName("@search.captions"u8);
                     writer.WriteStartArray();
                     foreach (QueryCaptionResult item in Captions)
                     {
-                        writer.WriteObjectValue(item, options);
+                        writer.WriteObjectValue<QueryCaptionResult>(item, options);
                     }
                     writer.WriteEndArray();
                 }
@@ -145,12 +145,12 @@ namespace Azure.Search.Documents.Models
                     writer.WriteNull("@search.captions"u8);
                 }
             }
-            if (options.Format != "W" && Optional.IsDefined(DocumentDebugInfo, _documentDebugInfoIsDefined))
+            if (((options.Format != "W") && Optional.IsDefined(DocumentDebugInfo, _documentDebugInfoIsDefined)))
             {
-                if (DocumentDebugInfo != null)
+                if ((DocumentDebugInfo != null))
                 {
                     writer.WritePropertyName("@search.documentDebugInfo"u8);
-                    writer.WriteObjectValue(DocumentDebugInfo, options);
+                    writer.WriteObjectValue<DocumentDebugInfo>(DocumentDebugInfo, options);
                 }
                 else
                 {
@@ -173,26 +173,26 @@ namespace Azure.Search.Documents.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SearchResult IJsonModel<SearchResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SearchResult IJsonModel<SearchResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual SearchResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SearchResult>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<SearchResult>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(SearchResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSearchResult(document.RootElement, options);
+            return SearchResult.DeserializeSearchResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static SearchResult DeserializeSearchResult(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -216,7 +216,7 @@ namespace Azure.Search.Documents.Models
                 if (prop.NameEquals("@search.rerankerScore"u8))
                 {
                     rerankerScoreIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         rerankerScore = null;
                         continue;
@@ -227,7 +227,7 @@ namespace Azure.Search.Documents.Models
                 if (prop.NameEquals("@search.rerankerBoostedScore"u8))
                 {
                     rerankerBoostedScoreIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         rerankerBoostedScore = null;
                         continue;
@@ -237,14 +237,14 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("@search.highlights"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     Dictionary<string, IList<string>> dictionary = new Dictionary<string, IList<string>>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        if ((prop0.Value.ValueKind == JsonValueKind.Null))
                         {
                             dictionary.Add(prop0.Name, null);
                         }
@@ -253,7 +253,7 @@ namespace Azure.Search.Documents.Models
                             List<string> array = new List<string>();
                             foreach (var item in prop0.Value.EnumerateArray())
                             {
-                                if (item.ValueKind == JsonValueKind.Null)
+                                if ((item.ValueKind == JsonValueKind.Null))
                                 {
                                     array.Add(null);
                                 }
@@ -270,7 +270,7 @@ namespace Azure.Search.Documents.Models
                 }
                 if (prop.NameEquals("@search.captions"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         captions = null;
                         continue;
@@ -286,7 +286,7 @@ namespace Azure.Search.Documents.Models
                 if (prop.NameEquals("@search.documentDebugInfo"u8))
                 {
                     documentDebugInfoIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         documentDebugInfo = null;
                         continue;
@@ -300,7 +300,7 @@ namespace Azure.Search.Documents.Models
                 score,
                 rerankerScore,
                 rerankerBoostedScore,
-                highlights ?? new ChangeTrackingDictionary<string, IList<string>>(),
+                (highlights ?? new ChangeTrackingDictionary<string, IList<string>>()),
                 captions,
                 documentDebugInfo,
                 additionalProperties)

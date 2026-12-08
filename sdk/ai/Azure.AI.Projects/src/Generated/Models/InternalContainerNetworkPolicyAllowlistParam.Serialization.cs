@@ -20,13 +20,13 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InternalContainerNetworkPolicyParam PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeInternalContainerNetworkPolicyAllowlistParam(document.RootElement, options);
+                        return InternalContainerNetworkPolicyAllowlistParam.DeserializeInternalContainerNetworkPolicyAllowlistParam(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(InternalContainerNetworkPolicyAllowlistParam)} does not support reading '{options.Format}' format.");
@@ -36,7 +36,7 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -47,11 +47,11 @@ namespace Azure.AI.Projects
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        InternalContainerNetworkPolicyAllowlistParam IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>.Create(BinaryData data, ModelReaderWriterOptions options) => (InternalContainerNetworkPolicyAllowlistParam)PersistableModelCreateCore(data, options);
+        InternalContainerNetworkPolicyAllowlistParam IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>.Create(BinaryData data, ModelReaderWriterOptions options) => ((InternalContainerNetworkPolicyAllowlistParam)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -61,7 +61,7 @@ namespace Azure.AI.Projects
         void IJsonModel<InternalContainerNetworkPolicyAllowlistParam>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -69,8 +69,8 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(InternalContainerNetworkPolicyAllowlistParam)} does not support writing '{format}' format.");
             }
@@ -79,7 +79,7 @@ namespace Azure.AI.Projects
             writer.WriteStartArray();
             foreach (string item in AllowedDomains)
             {
-                if (item == null)
+                if ((item == null))
                 {
                     writer.WriteNullValue();
                     continue;
@@ -93,7 +93,7 @@ namespace Azure.AI.Projects
                 writer.WriteStartArray();
                 foreach (InternalContainerNetworkPolicyDomainSecretParam item in DomainSecrets)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<InternalContainerNetworkPolicyDomainSecretParam>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -101,26 +101,26 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        InternalContainerNetworkPolicyAllowlistParam IJsonModel<InternalContainerNetworkPolicyAllowlistParam>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (InternalContainerNetworkPolicyAllowlistParam)JsonModelCreateCore(ref reader, options);
+        InternalContainerNetworkPolicyAllowlistParam IJsonModel<InternalContainerNetworkPolicyAllowlistParam>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((InternalContainerNetworkPolicyAllowlistParam)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override InternalContainerNetworkPolicyParam JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<InternalContainerNetworkPolicyAllowlistParam>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(InternalContainerNetworkPolicyAllowlistParam)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeInternalContainerNetworkPolicyAllowlistParam(document.RootElement, options);
+            return InternalContainerNetworkPolicyAllowlistParam.DeserializeInternalContainerNetworkPolicyAllowlistParam(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static InternalContainerNetworkPolicyAllowlistParam DeserializeInternalContainerNetworkPolicyAllowlistParam(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -140,7 +140,7 @@ namespace Azure.AI.Projects
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -154,7 +154,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("domain_secrets"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -166,12 +166,12 @@ namespace Azure.AI.Projects
                     domainSecrets = array;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new InternalContainerNetworkPolicyAllowlistParam(@type, additionalBinaryDataProperties, allowedDomains ?? new ChangeTrackingList<string>(), domainSecrets ?? new ChangeTrackingList<InternalContainerNetworkPolicyDomainSecretParam>());
+            return new InternalContainerNetworkPolicyAllowlistParam(@type, additionalBinaryDataProperties, (allowedDomains ?? new ChangeTrackingList<string>()), (domainSecrets ?? new ChangeTrackingList<InternalContainerNetworkPolicyDomainSecretParam>()));
         }
     }
 }

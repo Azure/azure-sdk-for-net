@@ -9,7 +9,7 @@ using System.ClientModel.Primitives;
 
 namespace Azure.Communication.Identity
 {
-    [ModelReaderWriterBuildable(typeof(CommunicationUserIdentifierAndToken))]
+    [ModelReaderWriterBuildableAttribute(typeof(CommunicationUserIdentifierAndToken))]
     internal partial class AzureCommunicationIdentityContext : ModelReaderWriterContext
     {
     }

@@ -71,7 +71,7 @@ namespace Azure.AI.Projects.Memory
                 string nextToken = null;
                 while (true)
                 {
-                    ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
+                    ClientResult result = await this.GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
                     nextToken = ((AgentsPagedResultMemoryItem)result).LastId;

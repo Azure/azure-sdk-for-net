@@ -19,7 +19,7 @@ namespace Azure.AI.Discovery
         /// <summary> Blobfuse in file cache mode. </summary>
         private const string BlobfuseCachingValue = "BlobfuseCaching";
 
-        /// <summary> Initializes a new instance of <see cref="StorageMountProtocol"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Discovery.StorageMountProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public StorageMountProtocol(string value)
@@ -32,34 +32,34 @@ namespace Azure.AI.Discovery
         /// <summary> Blobfuse in file cache mode. </summary>
         public static StorageMountProtocol BlobfuseCaching { get; } = new StorageMountProtocol(BlobfuseCachingValue);
 
-        /// <summary> Determines if two <see cref="StorageMountProtocol"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="Discovery.StorageMountProtocol"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(StorageMountProtocol left, StorageMountProtocol right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="StorageMountProtocol"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="Discovery.StorageMountProtocol"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(StorageMountProtocol left, StorageMountProtocol right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="StorageMountProtocol"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Discovery.StorageMountProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
         public static implicit operator StorageMountProtocol(string value) => new StorageMountProtocol(value);
 
-        /// <summary> Converts a string to a <see cref="StorageMountProtocol"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Discovery.StorageMountProtocol"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator StorageMountProtocol?(string value) => value == null ? (StorageMountProtocol?)null : new StorageMountProtocol(value);
+        public static implicit operator StorageMountProtocol?(string value) => (value == null) ? ((Discovery.StorageMountProtocol?)null) : new StorageMountProtocol(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is StorageMountProtocol other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is StorageMountProtocol other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(StorageMountProtocol other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

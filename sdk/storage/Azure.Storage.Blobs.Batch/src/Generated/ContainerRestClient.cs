@@ -64,7 +64,7 @@ namespace Azure.Storage.Blobs.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSubmitBatchRequest(containerName, contentLength, content, contentType, timeout, context);
+                using HttpMessage message = this.CreateSubmitBatchRequest(containerName, contentLength, content, contentType, timeout, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -96,7 +96,7 @@ namespace Azure.Storage.Blobs.Batch
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSubmitBatchRequest(containerName, contentLength, content, contentType, timeout, context);
+                using HttpMessage message = this.CreateSubmitBatchRequest(containerName, contentLength, content, contentType, timeout, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)

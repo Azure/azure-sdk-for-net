@@ -17,7 +17,7 @@ namespace Azure.AI.Projects.Memory
         /// <summary> Return items in descending creation-time order. </summary>
         private const string DescValue = "desc";
 
-        /// <summary> Initializes a new instance of <see cref="MemoryStoreListOrder"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Memory.MemoryStoreListOrder"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public MemoryStoreListOrder(string value)
@@ -27,34 +27,34 @@ namespace Azure.AI.Projects.Memory
             _value = value;
         }
 
-        /// <summary> Determines if two <see cref="MemoryStoreListOrder"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="Memory.MemoryStoreListOrder"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator ==(MemoryStoreListOrder left, MemoryStoreListOrder right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="MemoryStoreListOrder"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="Memory.MemoryStoreListOrder"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
         public static bool operator !=(MemoryStoreListOrder left, MemoryStoreListOrder right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="MemoryStoreListOrder"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Memory.MemoryStoreListOrder"/>. </summary>
         /// <param name="value"> The value. </param>
         public static implicit operator MemoryStoreListOrder(string value) => new MemoryStoreListOrder(value);
 
-        /// <summary> Converts a string to a <see cref="MemoryStoreListOrder"/>. </summary>
+        /// <summary> Converts a string to a <see cref="Memory.MemoryStoreListOrder"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MemoryStoreListOrder?(string value) => value == null ? (MemoryStoreListOrder?)null : new MemoryStoreListOrder(value);
+        public static implicit operator MemoryStoreListOrder?(string value) => (value == null) ? ((Memory.MemoryStoreListOrder?)null) : new MemoryStoreListOrder(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is MemoryStoreListOrder other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is MemoryStoreListOrder other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(MemoryStoreListOrder other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

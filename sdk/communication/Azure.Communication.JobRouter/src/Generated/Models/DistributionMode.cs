@@ -12,7 +12,7 @@ namespace Azure.Communication.JobRouter
 {
     /// <summary>
     /// Abstract base class for defining a distribution mode.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BestWorkerMode"/>, <see cref="LongestIdleMode"/>, and <see cref="RoundRobinMode"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.JobRouter.BestWorkerMode"/>, <see cref="Azure.Communication.JobRouter.LongestIdleMode"/>, and <see cref="Azure.Communication.JobRouter.RoundRobinMode"/>.
     /// </summary>
     public abstract partial class DistributionMode
     {

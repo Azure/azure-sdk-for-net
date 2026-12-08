@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Text.Authoring
 {
     /// <summary>
     /// Represents the summary for an evaluation operation.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CustomEntityRecognitionEvalSummary"/>, <see cref="CustomHealthcareEvalSummary"/>, <see cref="CustomMultiLabelClassificationEvalSummary"/>, <see cref="CustomSingleLabelClassificationEvalSummary"/>, and <see cref="CustomTextSentimentEvalSummary"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.Authoring.CustomEntityRecognitionEvalSummary"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomHealthcareEvalSummary"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomMultiLabelClassificationEvalSummary"/>, <see cref="Azure.AI.Language.Text.Authoring.CustomSingleLabelClassificationEvalSummary"/>, and <see cref="Azure.AI.Language.Text.Authoring.CustomTextSentimentEvalSummary"/>.
     /// </summary>
     public abstract partial class TextAuthoringEvalSummary
     {

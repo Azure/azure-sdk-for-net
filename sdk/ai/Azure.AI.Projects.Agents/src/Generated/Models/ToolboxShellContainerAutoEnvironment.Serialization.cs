@@ -17,13 +17,13 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ToolboxShellEnvironment PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxShellContainerAutoEnvironment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxShellContainerAutoEnvironment>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeToolboxShellContainerAutoEnvironment(document.RootElement, options);
+                        return ToolboxShellContainerAutoEnvironment.DeserializeToolboxShellContainerAutoEnvironment(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(ToolboxShellContainerAutoEnvironment)} does not support reading '{options.Format}' format.");
@@ -33,7 +33,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxShellContainerAutoEnvironment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxShellContainerAutoEnvironment>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -44,11 +44,11 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ToolboxShellContainerAutoEnvironment>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ToolboxShellContainerAutoEnvironment>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ToolboxShellContainerAutoEnvironment IPersistableModel<ToolboxShellContainerAutoEnvironment>.Create(BinaryData data, ModelReaderWriterOptions options) => (ToolboxShellContainerAutoEnvironment)PersistableModelCreateCore(data, options);
+        ToolboxShellContainerAutoEnvironment IPersistableModel<ToolboxShellContainerAutoEnvironment>.Create(BinaryData data, ModelReaderWriterOptions options) => ((ToolboxShellContainerAutoEnvironment)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ToolboxShellContainerAutoEnvironment>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
         void IJsonModel<ToolboxShellContainerAutoEnvironment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -66,8 +66,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxShellContainerAutoEnvironment>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxShellContainerAutoEnvironment>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ToolboxShellContainerAutoEnvironment)} does not support writing '{format}' format.");
             }
@@ -78,7 +78,7 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (string item in FileIds)
                 {
-                    if (item == null)
+                    if ((item == null))
                     {
                         writer.WriteNullValue();
                         continue;
@@ -89,7 +89,7 @@ namespace Azure.AI.Projects.Agents
             }
             if (Optional.IsDefined(MemoryLimit, _memoryLimitIsDefined))
             {
-                if (MemoryLimit != null)
+                if ((MemoryLimit != null))
                 {
                     writer.WritePropertyName("memory_limit"u8);
                     writer.WriteObjectValue<ContainerMemoryLimit?>(MemoryLimit.Value, options);
@@ -105,39 +105,39 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (ContainerSkill item in Skills)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<ContainerSkill>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (Optional.IsDefined(NetworkPolicy))
             {
                 writer.WritePropertyName("network_policy"u8);
-                writer.WriteObjectValue(NetworkPolicy, options);
+                writer.WriteObjectValue<ToolboxShellNetworkPolicy>(NetworkPolicy, options);
             }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ToolboxShellContainerAutoEnvironment IJsonModel<ToolboxShellContainerAutoEnvironment>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ToolboxShellContainerAutoEnvironment)JsonModelCreateCore(ref reader, options);
+        ToolboxShellContainerAutoEnvironment IJsonModel<ToolboxShellContainerAutoEnvironment>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((ToolboxShellContainerAutoEnvironment)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override ToolboxShellEnvironment JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ToolboxShellContainerAutoEnvironment>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<ToolboxShellContainerAutoEnvironment>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(ToolboxShellContainerAutoEnvironment)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeToolboxShellContainerAutoEnvironment(document.RootElement, options);
+            return ToolboxShellContainerAutoEnvironment.DeserializeToolboxShellContainerAutoEnvironment(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static ToolboxShellContainerAutoEnvironment DeserializeToolboxShellContainerAutoEnvironment(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -157,14 +157,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("file_ids"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
+                        if ((item.ValueKind == JsonValueKind.Null))
                         {
                             array.Add(null);
                         }
@@ -179,7 +179,7 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("memory_limit"u8))
                 {
                     memoryLimitIsDefined = true;
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         memoryLimit = null;
                         continue;
@@ -189,7 +189,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("skills"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -203,14 +203,14 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("network_policy"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
                     networkPolicy = ToolboxShellNetworkPolicy.DeserializeToolboxShellNetworkPolicy(prop.Value, options);
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
@@ -218,9 +218,9 @@ namespace Azure.AI.Projects.Agents
             return new ToolboxShellContainerAutoEnvironment(
                 @type,
                 additionalBinaryDataProperties,
-                fileIds ?? new ChangeTrackingList<string>(),
+                (fileIds ?? new ChangeTrackingList<string>()),
                 memoryLimit,
-                skills ?? new ChangeTrackingList<ContainerSkill>(),
+                (skills ?? new ChangeTrackingList<ContainerSkill>()),
                 networkPolicy)
             {
                 _memoryLimitIsDefined = memoryLimitIsDefined

@@ -28,22 +28,22 @@ namespace Azure.AI.Projects
 
         /// <summary> Initializes a new instance of AIProjectClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         internal AIProjectClientOptions(IConfigurationSection section) : base(section)
         {
             Version = "v1";
-            if (section is null || !section.Exists())
+            if (((section is null) || !section.Exists()))
             {
                 return;
             }
-            if (section["Version"] is string version)
+            if ((section["Version"] is string version))
             {
-                Version = version;
+                this.Version = version;
             }
             string userAgentApplicationId = section["UserAgentApplicationId"];
             if (!string.IsNullOrEmpty(userAgentApplicationId))
             {
-                UserAgentApplicationId = userAgentApplicationId;
+                this.UserAgentApplicationId = userAgentApplicationId;
             }
         }
 

@@ -56,18 +56,18 @@ namespace Azure.Compute.Batch
 
         /// <summary> Converts a string to a <see cref="OutputFileUploadCondition"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OutputFileUploadCondition?(string value) => value == null ? (OutputFileUploadCondition?)null : new OutputFileUploadCondition(value);
+        public static implicit operator OutputFileUploadCondition?(string value) => (value == null) ? ((OutputFileUploadCondition?)null) : new OutputFileUploadCondition(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is OutputFileUploadCondition other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is OutputFileUploadCondition other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(OutputFileUploadCondition other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

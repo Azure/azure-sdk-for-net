@@ -114,7 +114,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary>
         /// Represents a user profile in the chat system. This is a discriminated base type;
         /// concrete payloads are selected by the `kind` field (e.g. `HumanChatUser`).
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Chat.WebPubSubHumanChatUser"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Messaging.WebPubSub.Chat.WebPubSubHumanChatUser"/>.
         /// </summary>
         /// <param name="kind"> The kind of user. </param>
         /// <param name="id"> User identifier. </param>

@@ -64,7 +64,7 @@ namespace Azure.AI.AnomalyDetector
             options ??= new AnomalyDetectorClientOptions();
 
             _endpoint = endpoint;
-            if (authenticationPolicy != null)
+            if ((authenticationPolicy != null))
             {
                 Pipeline = HttpPipelineBuilder.Build(options, new HttpPipelinePolicy[] { authenticationPolicy });
             }
@@ -87,7 +87,7 @@ namespace Azure.AI.AnomalyDetector
 
         /// <summary> Initializes a new instance of AnomalyDetectorClient from a <see cref="AnomalyDetectorClientSettings"/>. </summary>
         /// <param name="settings"> The settings for AnomalyDetectorClient. </param>
-        [Experimental("SCME0002")]
+        [ExperimentalAttribute("SCME0002")]
         public AnomalyDetectorClient(AnomalyDetectorClientSettings settings) : this(settings?.Endpoint, string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredential(settings.Credential.Key) : null, settings?.Options)
         {
         }
@@ -101,13 +101,13 @@ namespace Azure.AI.AnomalyDetector
         /// <summary> Initializes a new instance of UnivariateDetector. </summary>
         public virtual UnivariateDetector GetUnivariateDetectorClient()
         {
-            return Volatile.Read(ref _cachedUnivariateDetector) ?? Interlocked.CompareExchange(ref _cachedUnivariateDetector, new UnivariateDetector(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedUnivariateDetector;
+            return (Volatile.Read(ref _cachedUnivariateDetector) ?? (Interlocked.CompareExchange(ref _cachedUnivariateDetector, new UnivariateDetector(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedUnivariateDetector));
         }
 
         /// <summary> Initializes a new instance of MultivariateDetector. </summary>
         public virtual MultivariateDetector GetMultivariateDetectorClient()
         {
-            return Volatile.Read(ref _cachedMultivariateDetector) ?? Interlocked.CompareExchange(ref _cachedMultivariateDetector, new MultivariateDetector(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedMultivariateDetector;
+            return (Volatile.Read(ref _cachedMultivariateDetector) ?? (Interlocked.CompareExchange(ref _cachedMultivariateDetector, new MultivariateDetector(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedMultivariateDetector));
         }
     }
 }

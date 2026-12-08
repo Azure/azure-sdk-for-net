@@ -52,18 +52,18 @@ namespace Azure.Developer.DevCenter.Models
 
         /// <summary> Converts a string to a <see cref="StopOnDisconnectStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator StopOnDisconnectStatus?(string value) => value == null ? (StopOnDisconnectStatus?)null : new StopOnDisconnectStatus(value);
+        public static implicit operator StopOnDisconnectStatus?(string value) => (value == null) ? ((StopOnDisconnectStatus?)null) : new StopOnDisconnectStatus(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is StopOnDisconnectStatus other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is StopOnDisconnectStatus other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(StopOnDisconnectStatus other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

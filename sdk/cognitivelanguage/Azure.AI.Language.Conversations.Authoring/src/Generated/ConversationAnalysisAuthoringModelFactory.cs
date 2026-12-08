@@ -414,7 +414,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary>
         /// Represents the assets of an exported project.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.ConversationExportedProjectAsset"/> and <see cref="Authoring.OrchestrationExportedProjectAsset"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Authoring.ConversationExportedProjectAsset"/> and <see cref="Azure.AI.Language.Conversations.Authoring.OrchestrationExportedProjectAsset"/>.
         /// </summary>
         /// <param name="projectKind"> The type of project containing the assets. </param>
         /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedProjectAsset"/> instance for mocking. </returns>
@@ -596,7 +596,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary>
         /// Represents the options used to define the orchestration behavior of an intent.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.ExportedConversationOrchestrationDetails"/>, <see cref="Authoring.ExportedLuisOrchestrationDetails"/>, and <see cref="Authoring.ExportedQuestionAnsweringOrchestrationDetails"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Conversations.Authoring.ExportedConversationOrchestrationDetails"/>, <see cref="Azure.AI.Language.Conversations.Authoring.ExportedLuisOrchestrationDetails"/>, and <see cref="Azure.AI.Language.Conversations.Authoring.ExportedQuestionAnsweringOrchestrationDetails"/>.
         /// </summary>
         /// <param name="targetProjectKind"></param>
         /// <returns> A new <see cref="Authoring.ExportedOrchestrationDetails"/> instance for mocking. </returns>

@@ -10,7 +10,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Caller-supplied inputs for a data generation job.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="EvaluationDataGenerationJobInputs"/>, <see cref="ReinforcementFineTuningDataGenerationJobInputs"/>, and <see cref="SupervisedFineTuningDataGenerationJobInputs"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.EvaluationDataGenerationJobInputs"/>, <see cref="Azure.AI.Projects.ReinforcementFineTuningDataGenerationJobInputs"/>, and <see cref="Azure.AI.Projects.SupervisedFineTuningDataGenerationJobInputs"/>.
     /// </summary>
     public abstract partial class DataGenerationJobInputs
     {

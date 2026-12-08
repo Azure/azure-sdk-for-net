@@ -595,7 +595,7 @@ namespace Azure.AI.Discovery
 
         /// <summary>
         /// Response indicating the KnowledgeBase operation.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Discovery.KnowledgeBaseIndexingOperationResult"/> and <see cref="Discovery.KnowledgeBaseSearchOperationResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Discovery.KnowledgeBaseIndexingOperationResult"/> and <see cref="Azure.AI.Discovery.KnowledgeBaseSearchOperationResult"/>.
         /// </summary>
         /// <param name="id"> The unique ID of the operation. </param>
         /// <param name="status"> The status of the operation. </param>

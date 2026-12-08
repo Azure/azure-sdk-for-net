@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Evaluation
 {
     /// <summary>
     /// The request of the insights report.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentClusterInsightRequest"/>, <see cref="EvaluationComparisonInsightRequest"/>, and <see cref="EvaluationRunClusterInsightRequest"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Evaluation.AgentClusterInsightRequest"/>, <see cref="Azure.AI.Projects.Evaluation.EvaluationComparisonInsightRequest"/>, and <see cref="Azure.AI.Projects.Evaluation.EvaluationRunClusterInsightRequest"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class InsightRequest
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

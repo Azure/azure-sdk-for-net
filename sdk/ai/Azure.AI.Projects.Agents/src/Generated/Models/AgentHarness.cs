@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// A managed runtime and agent loop used to execute a prompt agent.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="GitHubCopilotHarness"/> and <see cref="MicrosoftCopilotHarness"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.GitHubCopilotHarness"/> and <see cref="Azure.AI.Projects.Agents.MicrosoftCopilotHarness"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class AgentHarness
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

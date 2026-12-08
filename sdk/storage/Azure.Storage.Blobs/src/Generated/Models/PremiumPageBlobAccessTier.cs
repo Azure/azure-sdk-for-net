@@ -97,18 +97,18 @@ namespace Azure.Storage.Blobs.Models
 
         /// <summary> Converts a string to a <see cref="PremiumPageBlobAccessTier"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PremiumPageBlobAccessTier?(string value) => value == null ? (PremiumPageBlobAccessTier?)null : new PremiumPageBlobAccessTier(value);
+        public static implicit operator PremiumPageBlobAccessTier?(string value) => (value == null) ? ((PremiumPageBlobAccessTier?)null) : new PremiumPageBlobAccessTier(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is PremiumPageBlobAccessTier other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is PremiumPageBlobAccessTier other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(PremiumPageBlobAccessTier other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

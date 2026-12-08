@@ -12,7 +12,7 @@ namespace Azure.Communication.Messages
 {
     /// <summary>
     /// Details of an external platform contact.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BotContact"/>, <see cref="CommunicationContact"/>, and <see cref="Models.Channels.WhatsAppContact"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Communication.Messages.BotContact"/>, <see cref="Azure.Communication.Messages.CommunicationContact"/>, and <see cref="Azure.Communication.Messages.Models.Channels.WhatsAppContact"/>.
     /// </summary>
     public abstract partial class ConversationContact
     {

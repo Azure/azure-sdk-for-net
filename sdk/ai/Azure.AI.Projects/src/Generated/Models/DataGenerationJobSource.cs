@@ -9,7 +9,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// The base source model for data generation jobs.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentDataGenerationJobSource"/>, <see cref="FileDataGenerationJobSource"/>, <see cref="PromptDataGenerationJobSource"/>, and <see cref="TracesDataGenerationJobSource"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.AgentDataGenerationJobSource"/>, <see cref="Azure.AI.Projects.FileDataGenerationJobSource"/>, <see cref="Azure.AI.Projects.PromptDataGenerationJobSource"/>, and <see cref="Azure.AI.Projects.TracesDataGenerationJobSource"/>.
     /// </summary>
     public abstract partial class DataGenerationJobSource
     {

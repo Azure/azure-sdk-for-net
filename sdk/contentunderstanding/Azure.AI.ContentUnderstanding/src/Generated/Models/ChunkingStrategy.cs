@@ -12,7 +12,7 @@ namespace Azure.AI.ContentUnderstanding
 {
     /// <summary>
     /// Strategy for chunking document content. The `kind` property serves as the discriminator.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SemanticChunkingStrategy"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.ContentUnderstanding.SemanticChunkingStrategy"/>.
     /// </summary>
     public abstract partial class ChunkingStrategy
     {

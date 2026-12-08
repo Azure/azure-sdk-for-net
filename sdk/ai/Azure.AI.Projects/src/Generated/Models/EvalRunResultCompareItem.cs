@@ -10,7 +10,7 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Metric comparison for a treatment against the baseline. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class EvalRunResultCompareItem
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -17,7 +17,7 @@ namespace Azure.Communication.Messages
         /// <param name="to"> The native external platform user identifiers of the recipient. </param>
         /// <param name="kind"> The type discriminator describing a message type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownNotificationContent(Guid channelRegistrationId, IList<string> to, CommunicationMessageKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(channelRegistrationId, to, kind != default ? kind : "unknown", additionalBinaryDataProperties)
+        internal UnknownNotificationContent(Guid channelRegistrationId, IList<string> to, CommunicationMessageKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(channelRegistrationId, to, (kind != default) ? kind : "unknown", additionalBinaryDataProperties)
         {
         }
     }

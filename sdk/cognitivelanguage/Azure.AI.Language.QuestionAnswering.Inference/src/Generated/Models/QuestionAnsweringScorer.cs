@@ -56,18 +56,18 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> Converts a string to a <see cref="QuestionAnsweringScorer"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator QuestionAnsweringScorer?(string value) => value == null ? (QuestionAnsweringScorer?)null : new QuestionAnsweringScorer(value);
+        public static implicit operator QuestionAnsweringScorer?(string value) => (value == null) ? ((QuestionAnsweringScorer?)null) : new QuestionAnsweringScorer(value);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is QuestionAnsweringScorer other && Equals(other);
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override bool Equals(object obj) => ((obj is QuestionAnsweringScorer other) && this.Equals(other));
 
         /// <inheritdoc/>
         public bool Equals(QuestionAnsweringScorer other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
+        public override int GetHashCode() => (_value != null) ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;
 
         /// <inheritdoc/>
         public override string ToString() => _value;

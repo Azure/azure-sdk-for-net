@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.Developer.DevCenter
 {
     /// <summary> Extension methods to add <see cref="DevCenterClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DevCenterClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="DevCenterClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

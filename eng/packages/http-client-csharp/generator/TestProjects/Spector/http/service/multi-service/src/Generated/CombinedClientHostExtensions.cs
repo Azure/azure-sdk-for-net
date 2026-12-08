@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Service.MultiService.Combined
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class CombinedClientHostExtensions
     {
         public static IClientBuilder AddCombinedClient(this IHostApplicationBuilder host, string sectionName) => throw null;

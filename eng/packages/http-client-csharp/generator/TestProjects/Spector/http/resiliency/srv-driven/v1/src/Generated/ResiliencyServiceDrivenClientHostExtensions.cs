@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Resiliency.ServiceDriven
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class ResiliencyServiceDrivenClientHostExtensions
     {
         public static IClientBuilder AddResiliencyServiceDrivenClient(this IHostApplicationBuilder host, string sectionName) => throw null;

@@ -25,7 +25,7 @@ namespace Azure.Storage.Blobs
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -33,79 +33,79 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (metadata != null && !(metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary && changeTrackingDictionary.IsUndefined))
+            if (((metadata != null) && !((metadata is ChangeTrackingDictionary<string, string> changeTrackingDictionary) && changeTrackingDictionary.IsUndefined)))
             {
                 request.Headers.Add("x-ms-meta-", metadata);
             }
-            if (blobContentType != null)
+            if ((blobContentType != null))
             {
                 request.Headers.SetValue("x-ms-blob-content-type", blobContentType);
             }
-            if (blobContentEncoding != null)
+            if ((blobContentEncoding != null))
             {
                 request.Headers.SetValue("x-ms-blob-content-encoding", blobContentEncoding);
             }
-            if (blobContentLanguage != null)
+            if ((blobContentLanguage != null))
             {
                 request.Headers.SetValue("x-ms-blob-content-language", blobContentLanguage);
             }
-            if (blobContentMd5 != null)
+            if ((blobContentMd5 != null))
             {
                 request.Headers.SetValue("x-ms-blob-content-md5", TypeFormatters.ConvertToString(blobContentMd5, SerializationFormat.Bytes_Base64));
             }
-            if (blobCacheControl != null)
+            if ((blobCacheControl != null))
             {
                 request.Headers.SetValue("x-ms-blob-cache-control", blobCacheControl);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (blobContentDisposition != null)
+            if ((blobContentDisposition != null))
             {
                 request.Headers.SetValue("x-ms-blob-content-disposition", blobContentDisposition);
             }
-            if (encryptionKey != null)
+            if ((encryptionKey != null))
             {
                 request.Headers.SetValue("x-ms-encryption-key", encryptionKey);
             }
-            if (encryptionKeySha256 != null)
+            if ((encryptionKeySha256 != null))
             {
                 request.Headers.SetValue("x-ms-encryption-key-sha256", encryptionKeySha256);
             }
-            if (encryptionAlgorithm != null)
+            if ((encryptionAlgorithm != null))
             {
                 request.Headers.SetValue("x-ms-encryption-algorithm", encryptionAlgorithm);
             }
-            if (encryptionScope != null)
+            if ((encryptionScope != null))
             {
                 request.Headers.SetValue("x-ms-encryption-scope", encryptionScope);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
-            if (ifTags != null)
+            if ((ifTags != null))
             {
                 request.Headers.SetValue("x-ms-if-tags", ifTags);
             }
-            if (blobTagsString != null)
+            if ((blobTagsString != null))
             {
                 request.Headers.SetValue("x-ms-tags", blobTagsString);
             }
-            if (immutabilityPolicyExpiry != null)
+            if ((immutabilityPolicyExpiry != null))
             {
                 request.Headers.SetValue("x-ms-immutability-policy-until-date", TypeFormatters.ConvertToString(immutabilityPolicyExpiry, SerializationFormat.DateTime_RFC7231));
             }
-            if (immutabilityPolicyMode != null)
+            if ((immutabilityPolicyMode != null))
             {
                 request.Headers.SetValue("x-ms-immutability-policy-mode", immutabilityPolicyMode);
             }
-            if (legalHold != null)
+            if ((legalHold != null))
             {
                 request.Headers.SetValue("x-ms-legal-hold", TypeFormatters.ConvertToString(legalHold));
             }
@@ -119,7 +119,7 @@ namespace Azure.Storage.Blobs
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "appendblock", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -127,61 +127,61 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("Content-Type", "application/octet-stream");
             request.Headers.SetValue("Content-Length", TypeFormatters.ConvertToString(contentLength));
-            if (transactionalContentMD5 != null)
+            if ((transactionalContentMD5 != null))
             {
                 request.Headers.SetValue("Content-MD5", TypeFormatters.ConvertToString(transactionalContentMD5, SerializationFormat.Bytes_Base64));
             }
-            if (transactionalContentCrc64 != null)
+            if ((transactionalContentCrc64 != null))
             {
                 request.Headers.SetValue("x-ms-content-crc64", TypeFormatters.ConvertToString(transactionalContentCrc64, SerializationFormat.Bytes_Base64));
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 request.Headers.SetValue("x-ms-blob-condition-maxsize", TypeFormatters.ConvertToString(maxSize));
             }
-            if (appendPosition != null)
+            if ((appendPosition != null))
             {
                 request.Headers.SetValue("x-ms-blob-condition-appendpos", TypeFormatters.ConvertToString(appendPosition));
             }
-            if (encryptionKey != null)
+            if ((encryptionKey != null))
             {
                 request.Headers.SetValue("x-ms-encryption-key", encryptionKey);
             }
-            if (encryptionKeySha256 != null)
+            if ((encryptionKeySha256 != null))
             {
                 request.Headers.SetValue("x-ms-encryption-key-sha256", encryptionKeySha256);
             }
-            if (encryptionAlgorithm != null)
+            if ((encryptionAlgorithm != null))
             {
                 request.Headers.SetValue("x-ms-encryption-algorithm", encryptionAlgorithm);
             }
-            if (encryptionScope != null)
+            if ((encryptionScope != null))
             {
                 request.Headers.SetValue("x-ms-encryption-scope", encryptionScope);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
-            if (ifTags != null)
+            if ((ifTags != null))
             {
                 request.Headers.SetValue("x-ms-if-tags", ifTags);
             }
-            if (structuredBodyType != null)
+            if ((structuredBodyType != null))
             {
                 request.Headers.SetValue("x-ms-structured-body", structuredBodyType);
             }
-            if (structuredContentLength != null)
+            if ((structuredContentLength != null))
             {
                 request.Headers.SetValue("x-ms-structured-content-length", TypeFormatters.ConvertToString(structuredContentLength));
             }
@@ -194,7 +194,7 @@ namespace Azure.Storage.Blobs
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "appendblock", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -202,97 +202,97 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
             request.Headers.SetValue("x-ms-copy-source", sourceUrl);
-            if (sourceRange != null)
+            if ((sourceRange != null))
             {
                 request.Headers.SetValue("x-ms-source-range", sourceRange);
             }
-            if (sourceContentMd5 != null)
+            if ((sourceContentMd5 != null))
             {
                 request.Headers.SetValue("x-ms-source-content-md5", TypeFormatters.ConvertToString(sourceContentMd5, SerializationFormat.Bytes_Base64));
             }
-            if (sourceContentCrc64 != null)
+            if ((sourceContentCrc64 != null))
             {
                 request.Headers.SetValue("x-ms-source-content-crc64", TypeFormatters.ConvertToString(sourceContentCrc64, SerializationFormat.Bytes_Base64));
             }
             request.Headers.SetValue("Content-Length", TypeFormatters.ConvertToString(contentLength));
-            if (transactionalContentMD5 != null)
+            if ((transactionalContentMD5 != null))
             {
                 request.Headers.SetValue("Content-MD5", TypeFormatters.ConvertToString(transactionalContentMD5, SerializationFormat.Bytes_Base64));
             }
-            if (encryptionKey != null)
+            if ((encryptionKey != null))
             {
                 request.Headers.SetValue("x-ms-encryption-key", encryptionKey);
             }
-            if (encryptionKeySha256 != null)
+            if ((encryptionKeySha256 != null))
             {
                 request.Headers.SetValue("x-ms-encryption-key-sha256", encryptionKeySha256);
             }
-            if (encryptionAlgorithm != null)
+            if ((encryptionAlgorithm != null))
             {
                 request.Headers.SetValue("x-ms-encryption-algorithm", encryptionAlgorithm);
             }
-            if (encryptionScope != null)
+            if ((encryptionScope != null))
             {
                 request.Headers.SetValue("x-ms-encryption-scope", encryptionScope);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (maxSize != null)
+            if ((maxSize != null))
             {
                 request.Headers.SetValue("x-ms-blob-condition-maxsize", TypeFormatters.ConvertToString(maxSize));
             }
-            if (appendPosition != null)
+            if ((appendPosition != null))
             {
                 request.Headers.SetValue("x-ms-blob-condition-appendpos", TypeFormatters.ConvertToString(appendPosition));
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
-            if (ifTags != null)
+            if ((ifTags != null))
             {
                 request.Headers.SetValue("x-ms-if-tags", ifTags);
             }
-            if (sourceIfModifiedSince != null)
+            if ((sourceIfModifiedSince != null))
             {
                 request.Headers.SetValue("x-ms-source-if-modified-since", TypeFormatters.ConvertToString(sourceIfModifiedSince, SerializationFormat.DateTime_RFC7231));
             }
-            if (sourceIfUnmodifiedSince != null)
+            if ((sourceIfUnmodifiedSince != null))
             {
                 request.Headers.SetValue("x-ms-source-if-unmodified-since", TypeFormatters.ConvertToString(sourceIfUnmodifiedSince, SerializationFormat.DateTime_RFC7231));
             }
-            if (sourceIfMatch != null)
+            if ((sourceIfMatch != null))
             {
                 request.Headers.SetValue("x-ms-source-if-match", sourceIfMatch);
             }
-            if (sourceIfNoneMatch != null)
+            if ((sourceIfNoneMatch != null))
             {
                 request.Headers.SetValue("x-ms-source-if-none-match", sourceIfNoneMatch);
             }
-            if (copySourceAuthorization != null)
+            if ((copySourceAuthorization != null))
             {
                 request.Headers.SetValue("x-ms-copy-source-authorization", copySourceAuthorization);
             }
-            if (fileRequestIntent != null)
+            if ((fileRequestIntent != null))
             {
                 request.Headers.SetValue("x-ms-file-request-intent", fileRequestIntent);
             }
-            if (sourceEncryptionKey != null)
+            if ((sourceEncryptionKey != null))
             {
                 request.Headers.SetValue("x-ms-source-encryption-key", sourceEncryptionKey);
             }
-            if (sourceEncryptionKeySha256 != null)
+            if ((sourceEncryptionKeySha256 != null))
             {
                 request.Headers.SetValue("x-ms-source-encryption-key-sha256", sourceEncryptionKeySha256);
             }
-            if (sourceEncryptionAlgorithm != null)
+            if ((sourceEncryptionAlgorithm != null))
             {
                 request.Headers.SetValue("x-ms-source-encryption-algorithm", sourceEncryptionAlgorithm);
             }
@@ -304,7 +304,7 @@ namespace Azure.Storage.Blobs
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendQuery("comp", "seal", true);
-            if (timeout != null)
+            if ((timeout != null))
             {
                 uri.AppendQuery("timeout", TypeFormatters.ConvertToString(timeout), true);
             }
@@ -312,19 +312,19 @@ namespace Azure.Storage.Blobs
             Request request = message.Request;
             request.Uri = uri;
             request.Method = RequestMethod.Put;
-            if (_version != null)
+            if ((_version != null))
             {
                 request.Headers.SetValue("x-ms-version", _version);
             }
-            if (leaseId != null)
+            if ((leaseId != null))
             {
                 request.Headers.SetValue("x-ms-lease-id", leaseId);
             }
-            if (requestConditions != null)
+            if ((requestConditions != null))
             {
                 request.Headers.Add(requestConditions, "R");
             }
-            if (appendPosition != null)
+            if ((appendPosition != null))
             {
                 request.Headers.SetValue("x-ms-blob-condition-appendpos", TypeFormatters.ConvertToString(appendPosition));
             }

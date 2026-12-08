@@ -33,7 +33,7 @@ namespace Azure.AI.Agents.Persistent
         {
             Id = id;
             Deleted = deleted;
-            Object = @object;
+            this.Object = @object;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 

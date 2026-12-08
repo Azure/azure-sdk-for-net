@@ -10,9 +10,9 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Base model for a routine trigger.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CustomRoutineTrigger"/>, <see cref="GitHubIssueRoutineTrigger"/>, <see cref="ScheduleRoutineTrigger"/>, and <see cref="TimerRoutineTrigger"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.CustomRoutineTrigger"/>, <see cref="Azure.AI.Projects.GitHubIssueRoutineTrigger"/>, <see cref="Azure.AI.Projects.ScheduleRoutineTrigger"/>, and <see cref="Azure.AI.Projects.TimerRoutineTrigger"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class RoutineTrigger
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

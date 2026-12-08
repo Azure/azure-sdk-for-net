@@ -15,7 +15,7 @@ using Microsoft.Extensions.Hosting;
 namespace Azure.AI.Translation.Document
 {
     /// <summary> Extension methods to add <see cref="DocumentTranslationClient"/> to an <see cref="IHostApplicationBuilder"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public static partial class DocumentTranslationClientHostExtensions
     {
         /// <summary> Adds a singleton <see cref="DocumentTranslationClient"/> to the <see cref="IHostApplicationBuilder"/>'s service collection. </summary>

@@ -12,7 +12,7 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// An abstract representation of the details for a run step.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="RunStepActivityDetails"/>, <see cref="RunStepMessageCreationDetails"/>, and <see cref="RunStepToolCallDetails"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Agents.Persistent.RunStepActivityDetails"/>, <see cref="Azure.AI.Agents.Persistent.RunStepMessageCreationDetails"/>, and <see cref="Azure.AI.Agents.Persistent.RunStepToolCallDetails"/>.
     /// </summary>
     public abstract partial class RunStepDetails
     {

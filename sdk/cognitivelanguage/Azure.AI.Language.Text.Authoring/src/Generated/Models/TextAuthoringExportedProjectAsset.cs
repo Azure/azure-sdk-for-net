@@ -12,7 +12,7 @@ namespace Azure.AI.Language.Text.Authoring
 {
     /// <summary>
     /// Represents the assets of an exported project.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CustomTextSentimentProjectAssets"/>, <see cref="ExportedCustomAbstractiveSummarizationProjectAsset"/>, <see cref="ExportedCustomEntityRecognitionProjectAsset"/>, <see cref="ExportedCustomHealthcareProjectAsset"/>, <see cref="ExportedCustomMultiLabelClassificationProjectAsset"/>, and <see cref="ExportedCustomSingleLabelClassificationProjectAsset"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Language.Text.Authoring.CustomTextSentimentProjectAssets"/>, <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomAbstractiveSummarizationProjectAsset"/>, <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomEntityRecognitionProjectAsset"/>, <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomHealthcareProjectAsset"/>, <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomMultiLabelClassificationProjectAsset"/>, and <see cref="Azure.AI.Language.Text.Authoring.ExportedCustomSingleLabelClassificationProjectAsset"/>.
     /// </summary>
     public abstract partial class TextAuthoringExportedProjectAsset
     {

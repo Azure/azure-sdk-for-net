@@ -12,7 +12,7 @@ namespace Azure.Search.Documents.Models
 {
     /// <summary>
     /// Base type for topic graph vector search options.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BalancedVectorQueryTopicGraph"/>, <see cref="DiverseVectorQueryTopicGraph"/>, and <see cref="NoneVectorQueryTopicGraph"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.Search.Documents.Models.BalancedVectorQueryTopicGraph"/>, <see cref="Azure.Search.Documents.Models.DiverseVectorQueryTopicGraph"/>, and <see cref="Azure.Search.Documents.Models.NoneVectorQueryTopicGraph"/>.
     /// </summary>
     public abstract partial class VectorQueryTopicGraph
     {

@@ -14,7 +14,7 @@ using Microsoft.Extensions.Configuration;
 namespace Azure.Search.Documents.KnowledgeBases
 {
     /// <summary> Represents the settings used to configure a <see cref="KnowledgeBaseRetrievalClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class KnowledgeBaseRetrievalClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
@@ -32,17 +32,17 @@ namespace Azure.Search.Documents.KnowledgeBases
         {
             if (Uri.TryCreate(section["Endpoint"], UriKind.Absolute, out Uri endpoint))
             {
-                Endpoint = endpoint;
+                this.Endpoint = endpoint;
             }
             string knowledgeBaseName = section["KnowledgeBaseName"];
             if (!string.IsNullOrEmpty(knowledgeBaseName))
             {
-                KnowledgeBaseName = knowledgeBaseName;
+                this.KnowledgeBaseName = knowledgeBaseName;
             }
             IConfigurationSection optionsSection = section.GetSection("Options");
             if (optionsSection.Exists())
             {
-                Options = new SearchClientOptions(optionsSection);
+                this.Options = new SearchClientOptions(optionsSection);
             }
         }
     }

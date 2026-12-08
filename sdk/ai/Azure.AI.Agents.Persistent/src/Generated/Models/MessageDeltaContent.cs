@@ -12,7 +12,7 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// The abstract base representation of a partial streamed message content payload.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageDeltaImageFileContent"/> and <see cref="MessageDeltaTextContent"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Agents.Persistent.MessageDeltaImageFileContent"/> and <see cref="Azure.AI.Agents.Persistent.MessageDeltaTextContent"/>.
     /// </summary>
     public abstract partial class MessageDeltaContent
     {

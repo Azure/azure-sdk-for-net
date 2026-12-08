@@ -20,7 +20,7 @@ namespace Azure.AI.Projects
         /// <param name="description"> The asset description text. </param>
         /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownAIProjectDataset(Uri dataUri, DatasetType @type, bool? isReference, string connectionName, string id, string name, string version, string description, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(dataUri, @type != default ? @type : "unknown", isReference, connectionName, id, name, version, description, tags, additionalBinaryDataProperties)
+        internal UnknownAIProjectDataset(Uri dataUri, DatasetType @type, bool? isReference, string connectionName, string id, string name, string version, string description, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(dataUri, (@type != default) ? @type : "unknown", isReference, connectionName, id, name, version, description, tags, additionalBinaryDataProperties)
         {
         }
     }

@@ -19,13 +19,13 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TargetResourceConfigurations PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeFunctionFlexConsumptionTargetResourceConfigurations(document.RootElement, options);
+                        return FunctionFlexConsumptionTargetResourceConfigurations.DeserializeFunctionFlexConsumptionTargetResourceConfigurations(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(FunctionFlexConsumptionTargetResourceConfigurations)} does not support reading '{options.Format}' format.");
@@ -35,7 +35,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>)this).GetFormatFromOptions(options) : options.Format;
+            string format = (options.Format == "W") ? ((IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
@@ -46,11 +46,11 @@ namespace Azure.Developer.LoadTesting
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FunctionFlexConsumptionTargetResourceConfigurations IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>.Create(BinaryData data, ModelReaderWriterOptions options) => (FunctionFlexConsumptionTargetResourceConfigurations)PersistableModelCreateCore(data, options);
+        FunctionFlexConsumptionTargetResourceConfigurations IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>.Create(BinaryData data, ModelReaderWriterOptions options) => ((FunctionFlexConsumptionTargetResourceConfigurations)this.PersistableModelCreateCore(data, options));
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -60,7 +60,7 @@ namespace Azure.Developer.LoadTesting
         void IJsonModel<FunctionFlexConsumptionTargetResourceConfigurations>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
@@ -68,8 +68,8 @@ namespace Azure.Developer.LoadTesting
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(FunctionFlexConsumptionTargetResourceConfigurations)} does not support writing '{format}' format.");
             }
@@ -81,7 +81,7 @@ namespace Azure.Developer.LoadTesting
                 foreach (var item in Configurations)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<FunctionFlexConsumptionResourceConfiguration>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
@@ -89,26 +89,26 @@ namespace Azure.Developer.LoadTesting
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        FunctionFlexConsumptionTargetResourceConfigurations IJsonModel<FunctionFlexConsumptionTargetResourceConfigurations>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FunctionFlexConsumptionTargetResourceConfigurations)JsonModelCreateCore(ref reader, options);
+        FunctionFlexConsumptionTargetResourceConfigurations IJsonModel<FunctionFlexConsumptionTargetResourceConfigurations>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((FunctionFlexConsumptionTargetResourceConfigurations)this.JsonModelCreateCore(ref reader, options));
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override TargetResourceConfigurations JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>)this).GetFormatFromOptions(options) : options.Format;
-            if (format != "J")
+            string format = (options.Format == "W") ? ((IPersistableModel<FunctionFlexConsumptionTargetResourceConfigurations>)this).GetFormatFromOptions(options) : options.Format;
+            if ((format != "J"))
             {
                 throw new FormatException($"The model {nameof(FunctionFlexConsumptionTargetResourceConfigurations)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeFunctionFlexConsumptionTargetResourceConfigurations(document.RootElement, options);
+            return FunctionFlexConsumptionTargetResourceConfigurations.DeserializeFunctionFlexConsumptionTargetResourceConfigurations(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         internal static FunctionFlexConsumptionTargetResourceConfigurations DeserializeFunctionFlexConsumptionTargetResourceConfigurations(JsonElement element, ModelReaderWriterOptions options)
         {
-            if (element.ValueKind == JsonValueKind.Null)
+            if ((element.ValueKind == JsonValueKind.Null))
             {
                 return null;
             }
@@ -124,7 +124,7 @@ namespace Azure.Developer.LoadTesting
                 }
                 if (prop.NameEquals("configurations"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    if ((prop.Value.ValueKind == JsonValueKind.Null))
                     {
                         continue;
                     }
@@ -136,12 +136,12 @@ namespace Azure.Developer.LoadTesting
                     configurations = dictionary;
                     continue;
                 }
-                if (options.Format != "W")
+                if ((options.Format != "W"))
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FunctionFlexConsumptionTargetResourceConfigurations(kind, additionalBinaryDataProperties, configurations ?? new ChangeTrackingDictionary<string, FunctionFlexConsumptionResourceConfiguration>());
+            return new FunctionFlexConsumptionTargetResourceConfigurations(kind, additionalBinaryDataProperties, (configurations ?? new ChangeTrackingDictionary<string, FunctionFlexConsumptionResourceConfiguration>()));
         }
     }
 }

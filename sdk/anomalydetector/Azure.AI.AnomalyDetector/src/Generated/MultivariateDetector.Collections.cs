@@ -34,7 +34,7 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMultivariateModelsCollectionResult(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMultivariateModelsCollectionResult(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _skip = skip;
@@ -49,15 +49,15 @@ namespace Azure.AI.AnomalyDetector
             /// <returns> The pages of GetMultivariateModelsCollectionResult as an enumerable collection. </returns>
             public override IEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ModelList result = (ModelList)response;
+                    ModelList result = ((ModelList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -65,8 +65,8 @@ namespace Azure.AI.AnomalyDetector
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIAnomalyDetectorContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -78,7 +78,7 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMultivariateModelsRequest(nextLink, _skip, _maxCount, _context) : _client.CreateGetMultivariateModelsRequest(_skip, _maxCount, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMultivariateModelsRequest(nextLink, _skip, _maxCount, _context) : _client.CreateGetMultivariateModelsRequest(_skip, _maxCount, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -107,7 +107,7 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMultivariateModelsAsyncCollectionResult(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMultivariateModelsAsyncCollectionResult(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _skip = skip;
@@ -122,23 +122,23 @@ namespace Azure.AI.AnomalyDetector
             /// <returns> The pages of GetMultivariateModelsAsyncCollectionResult as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BinaryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<BinaryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ModelList result = (ModelList)response;
+                    ModelList result = ((ModelList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                     List<BinaryData> items = new List<BinaryData>();
@@ -146,8 +146,8 @@ namespace Azure.AI.AnomalyDetector
                     {
                         items.Add(ModelReaderWriter.Write(item, ModelReaderWriterOptions.Json, AzureAIAnomalyDetectorContext.Default));
                     }
-                    yield return Page<BinaryData>.FromValues(items, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<BinaryData>.FromValues(items, (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -160,15 +160,15 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMultivariateModelsRequest(nextLink, _skip, _maxCount, _context) : _client.CreateGetMultivariateModelsRequest(_skip, _maxCount, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMultivariateModelsRequest(nextLink, _skip, _maxCount, _context) : _client.CreateGetMultivariateModelsRequest(_skip, _maxCount, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }
@@ -197,7 +197,7 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMultivariateModelsCollectionResultOfT(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMultivariateModelsCollectionResultOfT(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _skip = skip;
@@ -212,19 +212,19 @@ namespace Azure.AI.AnomalyDetector
             /// <returns> The pages of GetMultivariateModelsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<AnomalyDetectionModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = GetNextResponse(pageSizeHint, nextPage);
-                    if (response is null)
+                    Response response = this.GetNextResponse(pageSizeHint, nextPage);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ModelList result = (ModelList)response;
+                    ModelList result = ((ModelList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<AnomalyDetectionModel>.FromValues((IReadOnlyList<AnomalyDetectionModel>)result.Models, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<AnomalyDetectionModel>.FromValues(((IReadOnlyList<AnomalyDetectionModel>)result.Models), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -236,7 +236,7 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMultivariateModelsRequest(nextLink, _skip, _maxCount, _context) : _client.CreateGetMultivariateModelsRequest(_skip, _maxCount, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMultivariateModelsRequest(nextLink, _skip, _maxCount, _context) : _client.CreateGetMultivariateModelsRequest(_skip, _maxCount, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -265,7 +265,7 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="maxCount"> The number of result items to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetMultivariateModelsAsyncCollectionResultOfT(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetMultivariateModelsAsyncCollectionResultOfT(MultivariateDetector client, int? skip, int? maxCount, RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
             {
                 _client = client;
                 _skip = skip;
@@ -280,27 +280,27 @@ namespace Azure.AI.AnomalyDetector
             /// <returns> The pages of GetMultivariateModelsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<AnomalyDetectionModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+                return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
             }
 
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AnomalyDetectionModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<AnomalyDetectionModel>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellationAttribute] CancellationToken cancellationToken)
             {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                Uri nextPage = (continuationToken != null) ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
                 {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
+                    Response response = await this.GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if ((response is null))
                     {
                         yield break;
                     }
-                    ModelList result = (ModelList)response;
+                    ModelList result = ((ModelList)response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<AnomalyDetectionModel>.FromValues((IReadOnlyList<AnomalyDetectionModel>)result.Models, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
+                    yield return Page<AnomalyDetectionModel>.FromValues(((IReadOnlyList<AnomalyDetectionModel>)result.Models), (nextPage?.IsAbsoluteUri == true) ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if ((nextPage == null))
                     {
                         yield break;
                     }
@@ -313,15 +313,15 @@ namespace Azure.AI.AnomalyDetector
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetMultivariateModelsRequest(nextLink, _skip, _maxCount, _context) : _client.CreateGetMultivariateModelsRequest(_skip, _maxCount, _context);
+                HttpMessage message = (nextLink != null) ? _client.CreateNextGetMultivariateModelsRequest(nextLink, _skip, _maxCount, _context) : _client.CreateGetMultivariateModelsRequest(_skip, _maxCount, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
                 {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    ErrorOptions errorOptions = (_context?.ErrorOptions ?? ErrorOptions.Default);
                     await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
 
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    if ((message.Response.IsError && ((errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)))
                     {
                         throw new RequestFailedException(message.Response);
                     }

@@ -9,7 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Semantic end-of-utterance detection configuration. </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentEndOfUtteranceDetection
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

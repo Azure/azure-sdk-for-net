@@ -68,7 +68,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
-                using HttpMessage message = CreateGetExportedModelRequest(projectName, exportedModelName, context);
+                using HttpMessage message = this.CreateGetExportedModelRequest(projectName, exportedModelName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -102,7 +102,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
-                using HttpMessage message = CreateGetExportedModelRequest(projectName, exportedModelName, context);
+                using HttpMessage message = this.CreateGetExportedModelRequest(projectName, exportedModelName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -124,8 +124,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
-            Response result = GetExportedModel(projectName, exportedModelName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringExportedTrainedModel)result, result);
+            Response result = this.GetExportedModel(projectName, exportedModelName, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringExportedTrainedModel)result), result);
         }
 
         /// <summary> Gets the details of an exported model. </summary>
@@ -140,8 +140,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
-            Response result = await GetExportedModelAsync(projectName, exportedModelName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringExportedTrainedModel)result, result);
+            Response result = await this.GetExportedModelAsync(projectName, exportedModelName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringExportedTrainedModel)result), result);
         }
 
         /// <summary> Deletes an existing exported model. </summary>
@@ -161,7 +161,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
-                using HttpMessage message = CreateDeleteExportedModelRequest(projectName, exportedModelName, context);
+                using HttpMessage message = this.CreateDeleteExportedModelRequest(projectName, exportedModelName, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringExportedModel.DeleteExportedModel", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -188,7 +188,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
-                using HttpMessage message = CreateDeleteExportedModelRequest(projectName, exportedModelName, context);
+                using HttpMessage message = this.CreateDeleteExportedModelRequest(projectName, exportedModelName, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringExportedModel.DeleteExportedModel", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -210,7 +210,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
-            return DeleteExportedModel(waitUntil, projectName, exportedModelName, cancellationToken.ToRequestContext());
+            return this.DeleteExportedModel(waitUntil, projectName, exportedModelName, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Deletes an existing exported model. </summary>
@@ -225,7 +225,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
 
-            return await DeleteExportedModelAsync(waitUntil, projectName, exportedModelName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.DeleteExportedModelAsync(waitUntil, projectName, exportedModelName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary> Creates a new exported model or replaces an existing one. </summary>
@@ -247,7 +247,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateExportedModelRequest(projectName, exportedModelName, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateExportedModelRequest(projectName, exportedModelName, content, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConversationAuthoringExportedModel.CreateOrUpdateExportedModel", OperationFinalStateVia.OperationLocation, context, waitUntil);
             }
             catch (Exception e)
@@ -276,7 +276,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateCreateOrUpdateExportedModelRequest(projectName, exportedModelName, content, context);
+                using HttpMessage message = this.CreateCreateOrUpdateExportedModelRequest(projectName, exportedModelName, content, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConversationAuthoringExportedModel.CreateOrUpdateExportedModel", OperationFinalStateVia.OperationLocation, context, waitUntil).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -300,7 +300,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return CreateOrUpdateExportedModel(waitUntil, projectName, exportedModelName, details, cancellationToken.ToRequestContext());
+            return this.CreateOrUpdateExportedModel(waitUntil, projectName, exportedModelName, details, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Creates a new exported model or replaces an existing one. </summary>
@@ -317,7 +317,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return await CreateOrUpdateExportedModelAsync(waitUntil, projectName, exportedModelName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await this.CreateOrUpdateExportedModelAsync(waitUntil, projectName, exportedModelName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -346,7 +346,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetExportedModelJobStatusRequest(projectName, exportedModelName, jobId, context);
+                using HttpMessage message = this.CreateGetExportedModelJobStatusRequest(projectName, exportedModelName, jobId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -382,7 +382,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
                 Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-                using HttpMessage message = CreateGetExportedModelJobStatusRequest(projectName, exportedModelName, jobId, context);
+                using HttpMessage message = this.CreateGetExportedModelJobStatusRequest(projectName, exportedModelName, jobId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -406,8 +406,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = GetExportedModelJobStatus(projectName, exportedModelName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringExportedModelState)result, result);
+            Response result = this.GetExportedModelJobStatus(projectName, exportedModelName, jobId, cancellationToken.ToRequestContext());
+            return Response.FromValue(((ConversationAuthoringExportedModelState)result), result);
         }
 
         /// <summary> Gets the status for an existing job to create or update an exported model. </summary>
@@ -424,8 +424,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             Argument.AssertNotNullOrEmpty(exportedModelName, nameof(exportedModelName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            Response result = await GetExportedModelJobStatusAsync(projectName, exportedModelName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringExportedModelState)result, result);
+            Response result = await this.GetExportedModelJobStatusAsync(projectName, exportedModelName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(((ConversationAuthoringExportedModelState)result), result);
         }
     }
 }

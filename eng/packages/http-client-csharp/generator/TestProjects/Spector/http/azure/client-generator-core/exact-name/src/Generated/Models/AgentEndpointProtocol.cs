@@ -34,12 +34,12 @@ namespace Specs.Azure.ClientGenerator.Core.ExactName._EnumValue
         /// <param name="value"> The value. </param>
         public static implicit operator AgentEndpointProtocol?(string value) => throw null;
 
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public override bool Equals(object obj) => throw null;
 
         public bool Equals(AgentEndpointProtocol other) => throw null;
 
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        [EditorBrowsableAttribute(EditorBrowsableState.Never)]
         public override int GetHashCode() => throw null;
 
         public override string ToString() => throw null;

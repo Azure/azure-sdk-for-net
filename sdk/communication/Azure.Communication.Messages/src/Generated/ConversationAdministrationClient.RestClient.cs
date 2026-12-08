@@ -32,7 +32,7 @@ namespace Azure.Communication.Messages
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/messages/conversations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -52,7 +52,7 @@ namespace Azure.Communication.Messages
             uri.Reset(_endpoint);
             uri.AppendPath("/messages/conversations/", false);
             uri.AppendPath(conversationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -70,7 +70,7 @@ namespace Azure.Communication.Messages
             uri.Reset(_endpoint);
             uri.AppendPath("/messages/conversations/", false);
             uri.AppendPath(conversationId, true);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -90,7 +90,7 @@ namespace Azure.Communication.Messages
             uri.AppendPath("/messages/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath(":terminate", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -108,19 +108,19 @@ namespace Azure.Communication.Messages
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/messages/conversations", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxPageSize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
-            if (participantId != null)
+            if ((participantId != null))
             {
                 uri.AppendQuery("participantId", participantId, true);
             }
-            if (channelId != null)
+            if ((channelId != null))
             {
                 uri.AppendQuery("channelId", TypeFormatters.ConvertToString(channelId), true);
             }
@@ -143,7 +143,7 @@ namespace Azure.Communication.Messages
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -162,15 +162,15 @@ namespace Azure.Communication.Messages
             uri.AppendPath("/messages/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/messages", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
-            if (maxPageSize != null)
+            if ((maxPageSize != null))
             {
                 uri.AppendQuery("maxPageSize", TypeFormatters.ConvertToString(maxPageSize), true);
             }
-            if (participantId != null)
+            if ((participantId != null))
             {
                 uri.AppendQuery("participantId", participantId, true);
             }
@@ -193,7 +193,7 @@ namespace Azure.Communication.Messages
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.UpdateQuery("api-version", _apiVersion);
             }
@@ -212,7 +212,7 @@ namespace Azure.Communication.Messages
             uri.AppendPath("/messages/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/participants:add", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -235,7 +235,7 @@ namespace Azure.Communication.Messages
             uri.AppendPath("/messages/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath("/participants:remove", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }
@@ -258,7 +258,7 @@ namespace Azure.Communication.Messages
             uri.AppendPath("/messages/conversations/", false);
             uri.AppendPath(conversationId, true);
             uri.AppendPath(":analyze", false);
-            if (_apiVersion != null)
+            if ((_apiVersion != null))
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
             }

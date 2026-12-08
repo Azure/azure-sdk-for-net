@@ -10,9 +10,9 @@ namespace Azure.AI.Projects.Evaluation
 {
     /// <summary>
     /// Input configuration for the evaluation taxonomy.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="AgentTaxonomyInput"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Evaluation.AgentTaxonomyInput"/>.
     /// </summary>
-    [Experimental("AAIP001")]
+    [ExperimentalAttribute("AAIP001")]
     public abstract partial class EvaluationTaxonomyInput
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

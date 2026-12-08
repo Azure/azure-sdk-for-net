@@ -9,7 +9,7 @@ namespace Azure.AI.Projects.Agents
 {
     /// <summary>
     /// An execution environment for a shell tool stored in a toolbox. This environment model is scoped to toolbox configuration and does not modify the OpenAI shell environment contract.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ToolboxShellContainerAutoEnvironment"/> and <see cref="ToolboxShellContainerReferenceEnvironment"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Azure.AI.Projects.Agents.ToolboxShellContainerAutoEnvironment"/> and <see cref="Azure.AI.Projects.Agents.ToolboxShellContainerReferenceEnvironment"/>.
     /// </summary>
     public abstract partial class ToolboxShellEnvironment
     {

@@ -13,7 +13,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Client.Structure.MultiClient
 {
-    [Experimental("SCME0002")]
+    [ExperimentalAttribute("SCME0002")]
     public partial class ClientBClientSettings : ClientSettings
     {
         public Uri Endpoint

@@ -16,7 +16,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="kind"> The kind of boost hint. </param>
         /// <param name="boostInstructions"> Natural-language instructions that explain when and how to apply the boost. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownSearchIndexKnowledgeSourceBoost(SearchIndexKnowledgeSourceBoostKind kind, string boostInstructions, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(kind != default ? kind : "unknown", boostInstructions, additionalBinaryDataProperties)
+        internal UnknownSearchIndexKnowledgeSourceBoost(SearchIndexKnowledgeSourceBoostKind kind, string boostInstructions, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base((kind != default) ? kind : "unknown", boostInstructions, additionalBinaryDataProperties)
         {
         }
     }

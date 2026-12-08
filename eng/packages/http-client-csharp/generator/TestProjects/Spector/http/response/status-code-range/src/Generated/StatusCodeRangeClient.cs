@@ -22,25 +22,25 @@ namespace Response.StatusCodeRange
 
         public StatusCodeRangeClient(Uri endpoint, StatusCodeRangeClientOptions options) : this(null, endpoint, options) => throw null;
 
-        [Experimental("SCME0002")]
-        public StatusCodeRangeClient(StatusCodeRangeClientSettings settings) : this(null, settings?.Endpoint, settings?.Options) => throw null;
+        [ExperimentalAttribute("SCME0002")]
+        public StatusCodeRangeClient(StatusCodeRangeClientSettings settings) : this(((HttpPipelinePolicy)null), settings?.Endpoint, settings?.Options) => throw null;
 
         public virtual HttpPipeline Pipeline => throw null;
 
-        public virtual Azure.Response ErrorResponseStatusCodeInRange(RequestContext context) => throw null;
+        public virtual global::Azure.Response ErrorResponseStatusCodeInRange(RequestContext context) => throw null;
 
-        public virtual Task<Azure.Response> ErrorResponseStatusCodeInRangeAsync(RequestContext context) => throw null;
+        public virtual Task<global::Azure.Response> ErrorResponseStatusCodeInRangeAsync(RequestContext context) => throw null;
 
-        public virtual Azure.Response ErrorResponseStatusCodeInRange(CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Response ErrorResponseStatusCodeInRange(CancellationToken cancellationToken = default) => throw null;
 
-        public virtual Task<Azure.Response> ErrorResponseStatusCodeInRangeAsync(CancellationToken cancellationToken = default) => throw null;
+        public virtual Task<global::Azure.Response> ErrorResponseStatusCodeInRangeAsync(CancellationToken cancellationToken = default) => throw null;
 
-        public virtual Azure.Response ErrorResponseStatusCode404(RequestContext context) => throw null;
+        public virtual global::Azure.Response ErrorResponseStatusCode404(RequestContext context) => throw null;
 
-        public virtual Task<Azure.Response> ErrorResponseStatusCode404Async(RequestContext context) => throw null;
+        public virtual Task<global::Azure.Response> ErrorResponseStatusCode404Async(RequestContext context) => throw null;
 
-        public virtual Azure.Response ErrorResponseStatusCode404(CancellationToken cancellationToken = default) => throw null;
+        public virtual global::Azure.Response ErrorResponseStatusCode404(CancellationToken cancellationToken = default) => throw null;
 
-        public virtual Task<Azure.Response> ErrorResponseStatusCode404Async(CancellationToken cancellationToken = default) => throw null;
+        public virtual Task<global::Azure.Response> ErrorResponseStatusCode404Async(CancellationToken cancellationToken = default) => throw null;
     }
 }
