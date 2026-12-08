@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
 
         /// <summary> Converts a string to a <see cref="ComponentAzureMonitorWorkspaceIngestionMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ComponentAzureMonitorWorkspaceIngestionMode?(string value) => value == null ? null : new ComponentAzureMonitorWorkspaceIngestionMode(value);
+        public static implicit operator ComponentAzureMonitorWorkspaceIngestionMode?(string value) => value == null ? (ComponentAzureMonitorWorkspaceIngestionMode?)null : new ComponentAzureMonitorWorkspaceIngestionMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

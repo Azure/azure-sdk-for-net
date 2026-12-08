@@ -55,7 +55,6 @@ namespace Azure.ResourceManager.Communication
     [ModelReaderWriterBuildable(typeof(SenderUsernameProperties))]
     [ModelReaderWriterBuildable(typeof(SenderUsernameResource))]
     [ModelReaderWriterBuildable(typeof(SenderUsernameResourceData))]
-    [ModelReaderWriterBuildable(typeof(SenderUsernameResourceListResult))]
     [ModelReaderWriterBuildable(typeof(SmtpUsernameProperties))]
     [ModelReaderWriterBuildable(typeof(SmtpUsernameResourceCollection))]
     [ModelReaderWriterBuildable(typeof(SuppressionListAddressProperties))]

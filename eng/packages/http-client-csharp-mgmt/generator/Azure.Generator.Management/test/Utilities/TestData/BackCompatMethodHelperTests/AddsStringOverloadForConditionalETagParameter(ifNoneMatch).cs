@@ -23,7 +23,7 @@ namespace Samples
         [global::Azure.Core.ForwardsClientCallsAttribute]
         public virtual string Get(string ifNoneMatch, global::System.Threading.CancellationToken cancellationToken = default)
         {
-            return this.Get((ifNoneMatch != null) ? new global::Azure.ETag(ifNoneMatch) : ((global::Azure.ETag?)null), cancellationToken);
+            return Get((ifNoneMatch != null) ? new global::Azure.ETag(ifNoneMatch) : ((global::Azure.ETag?)null), cancellationToken);
         }
     }
 }

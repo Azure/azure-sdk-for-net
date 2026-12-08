@@ -11,16 +11,523 @@ import { TestHost } from "@typespec/compiler/testing";
 import { createModel } from "@typespec/http-client-csharp";
 import { buildArmProviderSchema } from "../src/resource-detection.js";
 import { resolveArmResources } from "../src/resolve-arm-resources-converter.js";
+import { getAllSdkClients } from "../src/sdk-client-utils.js";
 import { ok, strictEqual, deepStrictEqual } from "assert";
 import {
   ArmResourceSchema,
-  ResourceScopeKind
+  ResourceScopeKind,
+  convertArmProviderSchemaToArguments
 } from "../src/resource-metadata.js";
 
 describe("Resource Detection", () => {
   let runner: TestHost;
   beforeEach(async () => {
     runner = await createEmitterTestHost();
+  });
+
+  it.each([
+    undefined,
+    "Widgets.get",
+    "Widgets.createOrUpdate",
+    "Widgets.update",
+    "Widgets.delete",
+    "Widgets.listByResourceGroup",
+    "Widgets.restart",
+    "Operations.list"
+  ])(
+    "excludes operations outside the SDK package: %s",
+    async (excludedOperation) => {
+      const program = await typeSpecCompile(
+        `
+model Widget is TrackedResource<WidgetProperties> {
+  ...ResourceNameParameter<Widget>;
+}
+
+model WidgetProperties {
+  value?: string;
+}
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
+  createOrUpdate is ArmResourceCreateOrReplaceSync<Widget>;
+  update is ArmCustomPatchSync<
+    Widget,
+    Azure.ResourceManager.Foundations.ResourceUpdateModel<Widget, WidgetProperties>
+  >;
+  delete is ArmResourceDeleteSync<Widget>;
+  listByResourceGroup is ArmResourceListByParent<Widget>;
+  restart is ArmResourceActionSync<Widget, void, void>;
+}
+
+interface Operations extends Azure.ResourceManager.Operations {}
+
+${excludedOperation ? `@@scope(${excludedOperation}, "!csharp");` : ""}
+`,
+        runner
+      );
+      const sdkContext = await createCSharpSdkContext(
+        createEmitterContext(program)
+      );
+      createModel(sdkContext);
+
+      const schema = resolveArmResources(program, sdkContext);
+      const actualMethodIds = [
+        ...schema.resources.flatMap((resource) =>
+          resource.metadata.methods.map((method) => method.methodId)
+        ),
+        ...schema.nonResourceMethods.map((method) => method.methodId)
+      ];
+      const expectedMethodIds = getAllSdkClients(sdkContext).flatMap((client) =>
+        client.methods.map((method) => method.crossLanguageDefinitionId)
+      );
+      strictEqual(expectedMethodIds.length, excludedOperation ? 6 : 7);
+      deepStrictEqual(actualMethodIds.sort(), expectedMethodIds.sort());
+      strictEqual(
+        schema.resources.length,
+        excludedOperation === "Widgets.get" ? 0 : 1
+      );
+    }
+  );
+
+  it("excludes resources whose operations are all outside the SDK package", async () => {
+    const program = await typeSpecCompile(
+      `
+model Widget is TrackedResource<{}> {
+  ...ResourceNameParameter<Widget>;
+}
+
+model HiddenWidget is TrackedResource<{}> {
+  ...ResourceNameParameter<HiddenWidget>;
+}
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
+}
+
+@armResourceOperations
+interface HiddenWidgets {
+  @scope("!csharp")
+  get is ArmResourceRead<HiddenWidget>;
+  @scope("!csharp")
+  listByResourceGroup is ArmResourceListByParent<HiddenWidget>;
+}
+`,
+      runner
+    );
+    const sdkContext = await createCSharpSdkContext(
+      createEmitterContext(program)
+    );
+    const [codeModel] = createModel(sdkContext);
+    ok(codeModel);
+    ok(
+      !codeModel.models.some(
+        (model) =>
+          model.crossLanguageDefinitionId ===
+          "Microsoft.ContosoProviderHub.HiddenWidget"
+      )
+    );
+
+    const schema = resolveArmResources(program, sdkContext);
+    deepStrictEqual(
+      schema.resources.map((resource) => resource.resourceModelId),
+      ["Microsoft.ContosoProviderHub.Widget"]
+    );
+    strictEqual(schema.resources[0].metadata.methods.length, 1);
+    deepStrictEqual(schema.nonResourceMethods, []);
+  });
+
+  it.each([
+    { version: "2024-01-01", resources: ["ClientWidget"], widgetMethods: 1 },
+    {
+      version: "2025-01-01",
+      resources: ["ClientGadget", "ClientTemporary", "ClientWidget"],
+      widgetMethods: 3
+    },
+    {
+      version: "2026-01-01",
+      resources: ["ClientGadget", "ClientWidget"],
+      widgetMethods: 2
+    },
+    {
+      version: undefined,
+      resources: ["ClientGadget", "ClientWidget"],
+      widgetMethods: 2
+    },
+    {
+      version: { "Microsoft.ContosoProviderHub": "2025-01-01" },
+      resources: ["ClientGadget", "ClientTemporary", "ClientWidget"],
+      widgetMethods: 3
+    },
+    {
+      version: { Microsoft: { ContosoProviderHub: "2025-01-01" } },
+      resources: ["ClientGadget", "ClientTemporary", "ClientWidget"],
+      widgetMethods: 3
+    },
+    {
+      version: { Microsoft: { ContosoProviderHub: "2026-01-01" } },
+      resources: ["ClientGadget", "ClientWidget"],
+      widgetMethods: 2
+    }
+  ])(
+    "resolves ARM resource client names for API version $version",
+    async ({ version, resources, widgetMethods }) => {
+      const program = await typeSpecCompile(
+        `
+@clientName("ClientWidget", "csharp")
+model Widget is TrackedResource<WidgetProperties> {
+  ...ResourceNameParameter<Widget>;
+}
+
+model WidgetProperties {
+  value?: string;
+}
+
+@added(Versions.\`2025-01-01\`)
+@clientName("ClientGadget", "csharp")
+@parentResource(Widget)
+model Gadget is ProxyResource<{}> {
+  ...ResourceNameParameter<Gadget>;
+}
+
+@added(Versions.\`2025-01-01\`)
+@removed(Versions.\`2026-01-01\`)
+@clientName("ClientTemporary", "csharp")
+model Temporary is ProxyResource<{}> {
+  ...ResourceNameParameter<Temporary>;
+}
+
+@clientName("ClientWidgets", "csharp")
+@armResourceOperations
+interface Widgets {
+  @clientName("fetchWidget", "csharp")
+  get is ArmResourceRead<Widget>;
+  @added(Versions.\`2025-01-01\`)
+  createOrUpdate is ArmResourceCreateOrReplaceSync<Widget>;
+  @added(Versions.\`2025-01-01\`)
+  @removed(Versions.\`2026-01-01\`)
+  update is ArmCustomPatchSync<
+    Widget,
+    Azure.ResourceManager.Foundations.ResourceUpdateModel<Widget, WidgetProperties>
+  >;
+}
+
+@added(Versions.\`2025-01-01\`)
+@armResourceOperations
+interface Gadgets {
+  get is ArmResourceRead<Gadget>;
+}
+
+@added(Versions.\`2025-01-01\`)
+@removed(Versions.\`2026-01-01\`)
+@armResourceOperations
+interface Temporaries {
+  get is ArmResourceRead<Temporary>;
+}
+`,
+        runner,
+        { versions: ["2024-01-01", "2025-01-01", "2026-01-01"] }
+      );
+      const context = createEmitterContext(program);
+      context.options["api-version"] = version;
+      const sdkContext = await createCSharpSdkContext(context);
+      createModel(sdkContext);
+
+      const schema = resolveArmResources(program, sdkContext);
+      deepStrictEqual(
+        schema.resources
+          .map((resource) => resource.metadata.resourceName)
+          .sort(),
+        resources
+      );
+      const widget = schema.resources.find(
+        (resource) => resource.metadata.resourceName === "ClientWidget"
+      );
+      ok(widget);
+      strictEqual(widget.metadata.methods.length, widgetMethods);
+      strictEqual(
+        widget.metadata.resourceType,
+        "Microsoft.ContosoProviderHub/widgets"
+      );
+      const gadget = schema.resources.find(
+        (resource) => resource.metadata.resourceName === "ClientGadget"
+      );
+      if (gadget) {
+        strictEqual(
+          gadget.metadata.parentResourceModelId,
+          widget.resourceModelId
+        );
+      }
+    }
+  );
+
+  it.each([
+    {
+      versions: {
+        "Microsoft.Services.Compute": "2024-01-01",
+        "Microsoft.Services.Network": "2025-01-01"
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      versions: {
+        Microsoft: {
+          Services: {
+            Compute: "2024-01-01",
+            Network: "2025-01-01"
+          }
+        }
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      versions: {
+        "Microsoft.Services.Compute": "2024-01-01",
+        Microsoft: { Services: { Network: "2025-01-01" } }
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Partial map: omitted Network service defaults to latest (2025-01-01) in TCGC
+      versions: {
+        "Microsoft.Services.Compute": "2024-01-01"
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Empty map: both services default to latest (2025-01-01) in TCGC
+      versions: {},
+      expectedResources: [
+        "ComputeGadget",
+        "ComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Overlapping flat + nested keys: TCGC prefers flat key ("2024-01-01") over nested ("2025-01-01")
+      versions: {
+        "Microsoft.Services.Compute": "2024-01-01",
+        Microsoft: {
+          Services: {
+            Compute: "2025-01-01",
+            Network: "2025-01-01"
+          }
+        }
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Overlapping nested + flat keys (reverse insertion order): TCGC still prefers flat key
+      versions: {
+        Microsoft: {
+          Services: {
+            Compute: "2025-01-01",
+            Network: "2025-01-01"
+          }
+        },
+        "Microsoft.Services.Compute": "2024-01-01"
+      },
+      expectedResources: [
+        "LegacyComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    },
+    {
+      // Global exact-version string on multi-service SDK: TCGC ignores it and defaults all services to latest
+      versions: "2024-01-01",
+      expectedResources: [
+        "ComputeGadget",
+        "ComputeWidget",
+        "NetworkGadget",
+        "NetworkWidget"
+      ]
+    }
+  ])(
+    "resolves independently versioned ARM services: $versions",
+    async ({ versions, expectedResources }) => {
+      runner.addTypeSpecFile(
+        "main.tsp",
+        `
+import "@typespec/http";
+import "@typespec/rest";
+import "@typespec/versioning";
+import "@azure-tools/typespec-azure-core";
+import "@azure-tools/typespec-azure-resource-manager";
+import "@azure-tools/typespec-client-generator-core";
+using TypeSpec.Http;
+using TypeSpec.Rest;
+using TypeSpec.Versioning;
+using Azure.ResourceManager;
+using Azure.ClientGenerator.Core;
+
+${["Compute", "Network"]
+  .map(
+    (service) => `
+@service
+@armProviderNamespace
+@versioned(Versions)
+namespace Microsoft.Services.${service} {
+  enum Versions {
+    @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+    v2024: "2024-01-01",
+    @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+    v2025: "2025-01-01",
+  }
+  @renamedFrom(Versions.v2025, "Legacy${service}Widget")
+  model ${service}Widget is TrackedResource<{}> {
+    ...ResourceNameParameter<${service}Widget>;
+  }
+  @added(Versions.v2025)
+  model ${service}Gadget is TrackedResource<{}> {
+    ...ResourceNameParameter<${service}Gadget>;
+  }
+  @armResourceOperations
+  interface Widgets {
+    get is ArmResourceRead<${service}Widget>;
+  }
+  @added(Versions.v2025)
+  @armResourceOperations
+  interface Gadgets {
+    get is ArmResourceRead<${service}Gadget>;
+  }
+}`
+  )
+  .join("\n")}
+
+@client({
+  name: "Combined",
+  service: [Microsoft.Services.Compute, Microsoft.Services.Network],
+  autoMergeService: true
+})
+namespace Combined {}
+`
+      );
+      await runner.compile("main.tsp");
+      const context = createEmitterContext(runner.program);
+      context.options["api-version"] = versions;
+      const sdkContext = await createCSharpSdkContext(context);
+      createModel(sdkContext);
+      const schema = resolveArmResources(runner.program, sdkContext);
+      deepStrictEqual(
+        runner.program.diagnostics.filter((d) => d.severity === "error"),
+        []
+      );
+      deepStrictEqual(
+        schema.resources
+          .map((resource) => resource.metadata.resourceName)
+          .sort(),
+        expectedResources
+      );
+    }
+  );
+
+  it.each([
+    { "Microsoft.Unknown": "2021-10-01-preview" },
+    { Microsoft: { Unknown: "2021-10-01-preview" } },
+    { "Microsoft.ContosoProviderHub": "1900-01-01" },
+    { Microsoft: { ContosoProviderHub: "latest" } }
+  ])(
+    "follows TCGC fallback resolution for non-matching service selections: %j",
+    async (versions) => {
+      const program = await typeSpecCompile(
+        `
+model Widget is TrackedResource<{}> {
+  ...ResourceNameParameter<Widget>;
+}
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
+}
+`,
+        runner
+      );
+      const context = createEmitterContext(program);
+      context.options["api-version"] = versions;
+      const sdkContext = await createCSharpSdkContext(context);
+      createModel(sdkContext);
+      const schema = resolveArmResources(program, sdkContext);
+      deepStrictEqual(
+        program.diagnostics.filter((d) => d.severity === "error"),
+        []
+      );
+      deepStrictEqual(
+        schema.resources.map((resource) => resource.metadata.resourceName),
+        ["Widget"]
+      );
+    }
+  );
+
+  it("composes resource client names and preserves explicit resource names", async () => {
+    const program = await typeSpecCompile(
+      `
+@clientName("ClientWidget", "csharp")
+model Widget is TrackedResource<{}> {
+  ...ResourceNameParameter<Widget>;
+}
+
+model Department is TrackedResource<{}> {
+  ...ResourceNameParameter<Department>;
+}
+
+@clientName("ClientConnection", "csharp")
+model PrivateEndpointConnection is PrivateEndpointConnectionResource;
+alias DefaultPrivateEndpoints = PrivateEndpoints<PrivateEndpointConnection>;
+alias ExplicitPrivateEndpoints = PrivateEndpoints<
+  PrivateEndpointConnection,
+  ResourceName = "DepartmentConnection"
+>;
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
+  getConnection is DefaultPrivateEndpoints.Read<Widget>;
+}
+
+@armResourceOperations
+interface Departments {
+  get is ArmResourceRead<Department>;
+  getConnection is ExplicitPrivateEndpoints.Read<Department>;
+}
+`,
+      runner
+    );
+    const context = createEmitterContext(program);
+    const sdkContext = await createCSharpSdkContext(context);
+    createModel(sdkContext);
+
+    const schema = resolveArmResources(program, sdkContext);
+    deepStrictEqual(
+      schema.resources.map((resource) => resource.metadata.resourceName).sort(),
+      [
+        "ClientWidget",
+        "ClientWidgetClientConnection",
+        "Department",
+        "DepartmentConnection"
+      ]
+    );
   });
 
   it("resource group resource", async () => {
@@ -2347,6 +2854,21 @@ interface SharedConfigs {
       subResource.metadata.resourceName,
       "PublicSharedConfig",
       "Subscription resource should have OverrideResourceName 'PublicSharedConfig'"
+    );
+    strictEqual(rgResource.metadata.resourceNameIsExplicit, false);
+    strictEqual(subResource.metadata.resourceNameIsExplicit, true);
+    const resolvedSchema = resolveArmResources(program, sdkContext);
+    strictEqual(
+      resolvedSchema.resources.find(
+        (r) => r.metadata.scope.kind === ResourceScopeKind.Subscription
+      )?.metadata.resourceNameIsExplicit,
+      true
+    );
+    strictEqual(
+      resolvedSchema.resources.find(
+        (r) => r.metadata.scope.kind === ResourceScopeKind.ResourceGroup
+      )?.metadata.resourceNameIsExplicit,
+      false
     );
 
     // The operation paths are authoritative: both remaining List operations
@@ -4947,7 +5469,7 @@ interface DynamicChildren {
     );
   });
 
-  it("RoutedOperations with dynamic parent type expands into concrete resources", async () => {
+  it.each([false, true])("expanded names (%s)", async (explicit) => {
     // This test validates the fix for resources that use Legacy.RoutedOperations with
     // dynamic parent types (e.g., {parentType}/{parentName}). The emitter should:
     // 1. Reclassify ActionSync operations based on HTTP verb (GET->Read, PUT->Create, DELETE->Delete)
@@ -4987,6 +5509,7 @@ union ParentType {
 }
 
 /** Private endpoint connection model */
+${explicit ? '@clientName("CustomConnection", "csharp")' : ""}
 model PrivateEndpointConnection is ProxyResource<PrivateEndpointConnectionProperties> {
   ...ResourceNameParameter<PrivateEndpointConnection>;
 }
@@ -5089,7 +5612,7 @@ interface PrivateEndpointConnections {
     ok(topicPec, "TopicPrivateEndpointConnection resource should exist");
     strictEqual(
       topicPec.metadata.resourceName,
-      "TopicPrivateEndpointConnection"
+      explicit ? "TopicCustomConnection" : "TopicPrivateEndpointConnection"
     );
 
     const domainPec = armProviderSchema.resources.find(
@@ -5100,7 +5623,7 @@ interface PrivateEndpointConnections {
     ok(domainPec, "DomainPrivateEndpointConnection resource should exist");
     strictEqual(
       domainPec.metadata.resourceName,
-      "DomainPrivateEndpointConnection"
+      explicit ? "DomainCustomConnection" : "DomainPrivateEndpointConnection"
     );
 
     // Verify expanded resources share the same model
@@ -5131,6 +5654,7 @@ interface PrivateEndpointConnections {
 
     // Verify each expanded resource has Read, Create, and Delete operations
     for (const pec of [topicPec, domainPec]) {
+      strictEqual(pec.metadata.resourceNameIsExplicit, explicit);
       const hasRead = pec.metadata.methods.some((m) => m.kind === "Read");
       const hasCreate = pec.metadata.methods.some((m) => m.kind === "Create");
       const hasDelete = pec.metadata.methods.some((m) => m.kind === "Delete");
@@ -5218,9 +5742,18 @@ interface RecordSets {
       armProviderSchema.resources[0].metadata.resourceName,
       "DnsRecordSet"
     );
+    strictEqual(
+      armProviderSchema.resources[0].metadata.resourceNameIsExplicit,
+      true
+    );
+    strictEqual(
+      convertArmProviderSchemaToArguments(armProviderSchema).resources[0]
+        .resourceNameIsExplicit,
+      true
+    );
   });
 
-  it("resource-name override - map for expandable {parentType} resource", async () => {
+  it.each([false, true])("expanded map names (%s)", async (partial) => {
     const program = await typeSpecCompile(
       `
 /** Parent topic resource */
@@ -5307,7 +5840,7 @@ interface PrivateEndpointConnections {
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Custom expanded names"
 @@clientOption(PrivateEndpointConnections.get, "resource-name", #{
   topics: "TopicPrivateEndpointConnectionCustom",
-  domains: "DomainPrivateEndpointConnectionCustom",
+  ${partial ? "" : 'domains: "DomainPrivateEndpointConnectionCustom",'}
 }, "csharp");
 `,
       runner
@@ -5338,8 +5871,12 @@ interface PrivateEndpointConnections {
     );
     strictEqual(
       domainPec.metadata.resourceName,
-      "DomainPrivateEndpointConnectionCustom"
+      partial
+        ? "DomainPrivateEndpointConnection"
+        : "DomainPrivateEndpointConnectionCustom"
     );
+    strictEqual(topicPec.metadata.resourceNameIsExplicit, true);
+    strictEqual(domainPec.metadata.resourceNameIsExplicit, !partial);
 
     // Underlying model unchanged.
     strictEqual(topicPec.resourceModelId, domainPec.resourceModelId);

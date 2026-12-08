@@ -83,7 +83,6 @@ namespace Azure.ResourceManager.HybridContainerService
     [ModelReaderWriterBuildable(typeof(StorageProfileSmbCSIDriver))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(VirtualMachineIPItem))]
-    [ModelReaderWriterBuildable(typeof(VirtualNetworkListResult))]
     [ModelReaderWriterBuildable(typeof(VirtualNetworkPropertiesStatusOperationStatus))]
     [ModelReaderWriterBuildable(typeof(VmSkuProfileProperties))]
     public partial class AzureResourceManagerHybridContainerServiceContext : ModelReaderWriterContext

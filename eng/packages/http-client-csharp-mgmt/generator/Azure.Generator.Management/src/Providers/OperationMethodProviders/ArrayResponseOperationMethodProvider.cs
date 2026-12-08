@@ -155,7 +155,7 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
                 modifiers,
                 returnType,
                 returnDescription,
-                OperationMethodParameterHelper.GetOperationMethodParameters(_serviceMethod, _convenienceMethod, _parameterMapping, _enclosingType, shouldApplyLroHandling: _serviceMethod.IsLongRunningOperation(), scopeParameter: _scopeParameter),
+                OperationMethodParameterHelper.GetOperationMethodParameters(_serviceMethod, _convenienceMethod, _parameterMapping, _enclosingType, shouldApplyLroHandling: _serviceMethod.IsLongRunningOperation(), scopeParameter: _scopeParameter, methodName: _methodName),
                 _convenienceMethod.Signature.Attributes,
                 _convenienceMethod.Signature.GenericArguments,
                 _convenienceMethod.Signature.GenericParameterConstraints,
@@ -247,7 +247,7 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
         {
             // Create a lambda expression: data => new ResourceType(Client, data)
             var parameterDeclaration = new CodeWriterDeclaration("data");
-            var resourceConstructor = New.Instance(toType, This.Property("Client"), new VariableExpression(fromType, parameterDeclaration));
+            var resourceConstructor = New.Instance(toType, new MemberExpression(null, "Client"), new VariableExpression(fromType, parameterDeclaration));
 
             return new FuncExpression([parameterDeclaration], resourceConstructor);
         }

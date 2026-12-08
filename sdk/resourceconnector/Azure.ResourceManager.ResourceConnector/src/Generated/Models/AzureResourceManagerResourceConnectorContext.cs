@@ -20,7 +20,6 @@ namespace Azure.ResourceManager.ResourceConnector
     [ModelReaderWriterBuildable(typeof(ApplianceEvent))]
     [ModelReaderWriterBuildable(typeof(ApplianceListCredentialResult))]
     [ModelReaderWriterBuildable(typeof(ApplianceListKeysResult))]
-    [ModelReaderWriterBuildable(typeof(ApplianceListResult))]
     [ModelReaderWriterBuildable(typeof(ApplianceNetworkProfile))]
     [ModelReaderWriterBuildable(typeof(ApplianceProperties))]
     [ModelReaderWriterBuildable(typeof(AppliancePropertiesInfrastructureConfig))]
