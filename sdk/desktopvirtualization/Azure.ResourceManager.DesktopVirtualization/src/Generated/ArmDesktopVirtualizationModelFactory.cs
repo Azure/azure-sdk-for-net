@@ -1433,7 +1433,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
 
         /// <summary> Specifies the ephemeral disk settings for the operating system disk used by the virtual machine. </summary>
         /// <param name="option"> Specifies the ephemeral disk settings for operating system disk. </param>
-        /// <param name="placement"> Gets or sets specifies the ephemeral disk placement for operating system disk. The defaulting behavior is: CacheDisk if one is configured for the VM size otherwise TempDisk is used. Refer to the VM size documentation for Windows VM at https://docs.microsoft.com/azure/virtual-machines/windows/sizes and Linux VM at https://docs.microsoft.com/azure/virtual-machines/linux/sizes to check which VM sizes exposes a cache disk. Possible values include: 'CacheDisk', 'TempDisk'. </param>
+        /// <param name="placement"> Gets or sets specifies the ephemeral disk placement for operating system disk. The defaulting behavior is: CacheDisk if one is configured for the VM size otherwise TempDisk is used. Refer to the VM size documentation for Windows VM at https://docs.microsoft.com/azure/virtual-machines/windows/sizes and Linux VM at https://docs.microsoft.com/azure/virtual-machines/linux/sizes to check which VM sizes exposes a cache disk. Possible values include: 'CacheDisk', 'TempDisk', 'NvmeDisk'. </param>
         /// <returns> A new <see cref="Models.DesktopVirtualizationDiffDiskProperties"/> instance for mocking. </returns>
         public static DesktopVirtualizationDiffDiskProperties DesktopVirtualizationDiffDiskProperties(DesktopVirtualizationDiffDiskOption? option = default, DesktopVirtualizationDiffDiskPlacement? placement = default)
         {

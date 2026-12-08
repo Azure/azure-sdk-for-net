@@ -1623,6 +1623,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         private readonly int _dummyPrimitive;
         public DesktopVirtualizationDiffDiskPlacement(string value) { throw null; }
         public static Azure.ResourceManager.DesktopVirtualization.Models.DesktopVirtualizationDiffDiskPlacement CacheDisk { get { throw null; } }
+        public static Azure.ResourceManager.DesktopVirtualization.Models.DesktopVirtualizationDiffDiskPlacement NvmeDisk { get { throw null; } }
         public static Azure.ResourceManager.DesktopVirtualization.Models.DesktopVirtualizationDiffDiskPlacement TempDisk { get { throw null; } }
         public bool Equals(Azure.ResourceManager.DesktopVirtualization.Models.DesktopVirtualizationDiffDiskPlacement other) { throw null; }
         public override bool Equals(object obj) { throw null; }

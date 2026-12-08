@@ -4,8 +4,9 @@
 
 ### Features Added
 
-- Upgraded API version to `2026-08-01-preview`.
+- Upgraded API version to `2026-09-01-preview`.
 - Added `ShouldPutShortcutOnDesktop` to `VirtualApplicationData` and `VirtualApplicationPatch` for configuring remote-application desktop shortcuts.
+- Added `DesktopVirtualizationDiffDiskPlacement.NvmeDisk` for NVMe ephemeral OS disk placement.
 - Added continuation-token support to `GetRegistrationTokens` and `GetSingleSessionHostRegistrationTokens`, including their asynchronous counterparts.
 
 ### Breaking Changes
