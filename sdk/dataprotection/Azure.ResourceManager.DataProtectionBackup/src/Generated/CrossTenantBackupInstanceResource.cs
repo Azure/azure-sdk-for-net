@@ -236,11 +236,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<DataProtectionOperationJobExtendedInfo>> GetAsync(string operationId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DataProtectionOperationJobExtendedInfo>> GetOperationResultAsync(string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Get");
+            using DiagnosticScope scope = _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.GetOperationResult");
             scope.Start();
             try
             {
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _backupInstanceOperationResultFromDppCrossTenantVaultRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
+                HttpMessage message = _backupInstanceOperationResultFromDppCrossTenantVaultRestClient.CreateGetOperationResultRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DataProtectionOperationJobExtendedInfo> response = Response.FromValue(DataProtectionOperationJobExtendedInfo.FromResponse(result), result);
                 if (response.Value == null)
@@ -291,11 +291,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<DataProtectionOperationJobExtendedInfo> Get(string operationId, CancellationToken cancellationToken = default)
+        public virtual Response<DataProtectionOperationJobExtendedInfo> GetOperationResult(string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Get");
+            using DiagnosticScope scope = _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.GetOperationResult");
             scope.Start();
             try
             {
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _backupInstanceOperationResultFromDppCrossTenantVaultRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
+                HttpMessage message = _backupInstanceOperationResultFromDppCrossTenantVaultRestClient.CreateGetOperationResultRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DataProtectionOperationJobExtendedInfo> response = Response.FromValue(DataProtectionOperationJobExtendedInfo.FromResponse(result), result);
                 if (response.Value == null)
@@ -344,11 +344,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<OperationResource>> GetAsync(string operationId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DataProtectionOperationStatusResult>> GetOperationStatusAsync(string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Get");
+            using DiagnosticScope scope = _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.GetOperationStatus");
             scope.Start();
             try
             {
@@ -356,9 +356,9 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
+                HttpMessage message = _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient.CreateGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OperationResource> response = Response.FromValue(OperationResource.FromResponse(result), result);
+                Response<DataProtectionOperationStatusResult> response = Response.FromValue(DataProtectionOperationStatusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -397,11 +397,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<OperationResource> Get(string operationId, CancellationToken cancellationToken = default)
+        public virtual Response<DataProtectionOperationStatusResult> GetOperationStatus(string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Get");
+            using DiagnosticScope scope = _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.GetOperationStatus");
             scope.Start();
             try
             {
@@ -409,9 +409,9 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
+                HttpMessage message = _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient.CreateGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<OperationResource> response = Response.FromValue(OperationResource.FromResponse(result), result);
+                Response<DataProtectionOperationStatusResult> response = Response.FromValue(DataProtectionOperationStatusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

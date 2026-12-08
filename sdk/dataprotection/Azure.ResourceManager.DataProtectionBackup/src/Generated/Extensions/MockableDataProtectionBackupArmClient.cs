@@ -73,22 +73,22 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             return new DataProtectionBackupInstanceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AzureBackupRecoveryPointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DataProtectionBackupRecoveryPointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AzureBackupRecoveryPointResource"/> object. </returns>
-        public virtual AzureBackupRecoveryPointResource GetAzureBackupRecoveryPointResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DataProtectionBackupRecoveryPointResource"/> object. </returns>
+        public virtual DataProtectionBackupRecoveryPointResource GetDataProtectionBackupRecoveryPointResource(ResourceIdentifier id)
         {
-            AzureBackupRecoveryPointResource.ValidateResourceId(id);
-            return new AzureBackupRecoveryPointResource(Client, id);
+            DataProtectionBackupRecoveryPointResource.ValidateResourceId(id);
+            return new DataProtectionBackupRecoveryPointResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AzureBackupJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DataProtectionBackupJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AzureBackupJobResource"/> object. </returns>
-        public virtual AzureBackupJobResource GetAzureBackupJobResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DataProtectionBackupJobResource"/> object. </returns>
+        public virtual DataProtectionBackupJobResource GetDataProtectionBackupJobResource(ResourceIdentifier id)
         {
-            AzureBackupJobResource.ValidateResourceId(id);
-            return new AzureBackupJobResource(Client, id);
+            DataProtectionBackupJobResource.ValidateResourceId(id);
+            return new DataProtectionBackupJobResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DeletedDataProtectionBackupInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>

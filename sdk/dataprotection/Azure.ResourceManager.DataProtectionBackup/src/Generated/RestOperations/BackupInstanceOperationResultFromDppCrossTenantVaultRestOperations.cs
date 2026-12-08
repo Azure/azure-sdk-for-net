@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string vaultName, string mappingName, string backupInstanceName, string operationId, RequestContext context)
+        internal HttpMessage CreateGetOperationResultRequest(Guid subscriptionId, string resourceGroupName, string vaultName, string mappingName, string backupInstanceName, string operationId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

@@ -17,40 +17,40 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.DataProtectionBackup
 {
     /// <summary>
-    /// A class representing a AzureBackupJobResource along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AzureBackupJobResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="DataProtectionBackupVaultResource"/> using the GetAzureBackupJobResources method.
+    /// A class representing a DataProtectionBackupJob along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="DataProtectionBackupJobResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="DataProtectionBackupVaultResource"/> using the GetDataProtectionBackupJobs method.
     /// </summary>
-    public partial class AzureBackupJobResource : ArmResource
+    public partial class DataProtectionBackupJobResource : ArmResource
     {
-        private readonly ClientDiagnostics _azureBackupJobResourcesClientDiagnostics;
-        private readonly AzureBackupJobResources _azureBackupJobResourcesRestClient;
+        private readonly ClientDiagnostics _dataProtectionBackupJobsClientDiagnostics;
+        private readonly DataProtectionBackupJobs _dataProtectionBackupJobsRestClient;
         private readonly DataProtectionBackupJobData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DataProtection/backupVaults/backupJobs";
 
-        /// <summary> Initializes a new instance of AzureBackupJobResource for mocking. </summary>
-        protected AzureBackupJobResource()
+        /// <summary> Initializes a new instance of DataProtectionBackupJobResource for mocking. </summary>
+        protected DataProtectionBackupJobResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AzureBackupJobResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataProtectionBackupJobResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal AzureBackupJobResource(ArmClient client, DataProtectionBackupJobData data) : this(client, data.Id)
+        internal DataProtectionBackupJobResource(ArmClient client, DataProtectionBackupJobData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AzureBackupJobResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataProtectionBackupJobResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal AzureBackupJobResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal DataProtectionBackupJobResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string azureBackupJobResourceApiVersion);
-            _azureBackupJobResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _azureBackupJobResourcesRestClient = new AzureBackupJobResources(_azureBackupJobResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, azureBackupJobResourceApiVersion ?? "2026-08-31-preview");
+            TryGetApiVersion(ResourceType, out string dataProtectionBackupJobApiVersion);
+            _dataProtectionBackupJobsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
+            _dataProtectionBackupJobsRestClient = new DataProtectionBackupJobs(_dataProtectionBackupJobsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, dataProtectionBackupJobApiVersion ?? "2026-08-31-preview");
             ValidateResourceId(id);
         }
 
@@ -108,14 +108,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AzureBackupJobResource"/>. </description>
+        /// <description> <see cref="DataProtectionBackupJobResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<AzureBackupJobResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DataProtectionBackupJobResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _azureBackupJobResourcesClientDiagnostics.CreateScope("AzureBackupJobResource.Get");
+            using DiagnosticScope scope = _dataProtectionBackupJobsClientDiagnostics.CreateScope("DataProtectionBackupJobResource.Get");
             scope.Start();
             try
             {
@@ -123,14 +123,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _azureBackupJobResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _dataProtectionBackupJobsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DataProtectionBackupJobData> response = Response.FromValue(DataProtectionBackupJobData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AzureBackupJobResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new DataProtectionBackupJobResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -156,14 +156,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AzureBackupJobResource"/>. </description>
+        /// <description> <see cref="DataProtectionBackupJobResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<AzureBackupJobResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<DataProtectionBackupJobResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _azureBackupJobResourcesClientDiagnostics.CreateScope("AzureBackupJobResource.Get");
+            using DiagnosticScope scope = _dataProtectionBackupJobsClientDiagnostics.CreateScope("DataProtectionBackupJobResource.Get");
             scope.Start();
             try
             {
@@ -171,14 +171,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _azureBackupJobResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _dataProtectionBackupJobsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DataProtectionBackupJobData> response = Response.FromValue(DataProtectionBackupJobData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AzureBackupJobResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new DataProtectionBackupJobResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {

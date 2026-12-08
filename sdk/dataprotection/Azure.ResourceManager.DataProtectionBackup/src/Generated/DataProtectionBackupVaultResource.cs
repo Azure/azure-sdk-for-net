@@ -1062,11 +1062,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
             return GetDataProtectionBackupInstances().Get(backupInstanceName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of AzureBackupJobResources in the <see cref="DataProtectionBackupVaultResource"/>. </summary>
-        /// <returns> An object representing collection of AzureBackupJobResources and their operations over a AzureBackupJobResource. </returns>
-        public virtual AzureBackupJobResourceCollection GetAzureBackupJobResources()
+        /// <summary> Gets a collection of DataProtectionBackupJobs in the <see cref="DataProtectionBackupVaultResource"/>. </summary>
+        /// <returns> An object representing collection of DataProtectionBackupJobs and their operations over a DataProtectionBackupJobResource. </returns>
+        public virtual DataProtectionBackupJobCollection GetDataProtectionBackupJobs()
         {
-            return GetCachedClient(client => new AzureBackupJobResourceCollection(client, Id));
+            return GetCachedClient(client => new DataProtectionBackupJobCollection(client, Id));
         }
 
         /// <summary> Gets a job with id in a backup vault. </summary>
@@ -1075,11 +1075,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AzureBackupJobResource>> GetAzureBackupJobResourceAsync(string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DataProtectionBackupJobResource>> GetDataProtectionBackupJobAsync(string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return await GetAzureBackupJobResources().GetAsync(jobId, cancellationToken).ConfigureAwait(false);
+            return await GetDataProtectionBackupJobs().GetAsync(jobId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a job with id in a backup vault. </summary>
@@ -1088,11 +1088,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AzureBackupJobResource> GetAzureBackupJobResource(string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<DataProtectionBackupJobResource> GetDataProtectionBackupJob(string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return GetAzureBackupJobResources().Get(jobId, cancellationToken);
+            return GetDataProtectionBackupJobs().Get(jobId, cancellationToken);
         }
 
         /// <summary> Gets a collection of DeletedDataProtectionBackupInstances in the <see cref="DataProtectionBackupVaultResource"/>. </summary>

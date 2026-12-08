@@ -11,17 +11,17 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
     /// <summary> Operation Resource. </summary>
-    public partial class OperationResource
+    public partial class DataProtectionOperationStatusResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="OperationResource"/>. </summary>
-        internal OperationResource()
+        /// <summary> Initializes a new instance of <see cref="DataProtectionOperationStatusResult"/>. </summary>
+        internal DataProtectionOperationStatusResult()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="OperationResource"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DataProtectionOperationStatusResult"/>. </summary>
         /// <param name="endsOn"> End time of the operation. </param>
         /// <param name="error">
         /// Required if status == failed or status == canceled. This is the OData v4 error format, used by the RPC and will go into the v2.2 Azure REST API guidelines.
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="startsOn"> Start time of the operation. </param>
         /// <param name="status"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OperationResource(DateTimeOffset? endsOn, Error error, string id, string name, DataProtectionOperationExtendedInfo properties, DateTimeOffset? startsOn, string status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DataProtectionOperationStatusResult(DateTimeOffset? endsOn, Error error, string id, string name, DataProtectionOperationExtendedInfo properties, DateTimeOffset? startsOn, string status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             EndsOn = endsOn;
             Error = error;

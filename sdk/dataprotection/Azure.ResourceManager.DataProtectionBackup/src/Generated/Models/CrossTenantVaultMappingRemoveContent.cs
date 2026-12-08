@@ -25,27 +25,27 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="CrossTenantVaultMappingRemoveContent"/>. </summary>
-        /// <param name="properties"> Properties of the remove cross-tenant vault mapping request. </param>
+        /// <param name="resourceGuardOperations"> Properties of the remove cross-tenant vault mapping request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CrossTenantVaultMappingRemoveContent(CrossTenantVaultMappingRemoveRequestProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CrossTenantVaultMappingRemoveContent(CrossTenantVaultMappingRemoveRequestProperties resourceGuardOperations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Properties = properties;
+            ResourceGuardOperations = resourceGuardOperations;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties of the remove cross-tenant vault mapping request. </summary>
-        internal CrossTenantVaultMappingRemoveRequestProperties Properties { get; set; }
+        internal CrossTenantVaultMappingRemoveRequestProperties ResourceGuardOperations { get; set; }
 
         /// <summary> ResourceGuardOperationRequests on which the MUA (LAC) check will be performed for the remove. </summary>
-        public IList<string> CrossTenantVaultMappingRemoveRequestResourceGuardOperationRequests
+        public IList<string> ResourceGuardOperationRequests
         {
             get
             {
-                if (Properties is null)
+                if (ResourceGuardOperations is null)
                 {
-                    Properties = new CrossTenantVaultMappingRemoveRequestProperties();
+                    ResourceGuardOperations = new CrossTenantVaultMappingRemoveRequestProperties();
                 }
-                return Properties.ResourceGuardOperationRequests;
+                return ResourceGuardOperations.ResourceGuardOperationRequests;
             }
         }
     }

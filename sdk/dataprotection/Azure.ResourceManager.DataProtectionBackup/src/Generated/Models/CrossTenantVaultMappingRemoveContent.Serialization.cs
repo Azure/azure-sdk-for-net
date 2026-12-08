@@ -88,10 +88,10 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             {
                 throw new FormatException($"The model {nameof(CrossTenantVaultMappingRemoveContent)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Properties))
+            if (Optional.IsDefined(ResourceGuardOperations))
             {
                 writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue(ResourceGuardOperations, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             {
                 return null;
             }
-            CrossTenantVaultMappingRemoveRequestProperties properties = default;
+            CrossTenantVaultMappingRemoveRequestProperties resourceGuardOperations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                     {
                         continue;
                     }
-                    properties = CrossTenantVaultMappingRemoveRequestProperties.DeserializeCrossTenantVaultMappingRemoveRequestProperties(prop.Value, options);
+                    resourceGuardOperations = CrossTenantVaultMappingRemoveRequestProperties.DeserializeCrossTenantVaultMappingRemoveRequestProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CrossTenantVaultMappingRemoveContent(properties, additionalBinaryDataProperties);
+            return new CrossTenantVaultMappingRemoveContent(resourceGuardOperations, additionalBinaryDataProperties);
         }
     }
 }

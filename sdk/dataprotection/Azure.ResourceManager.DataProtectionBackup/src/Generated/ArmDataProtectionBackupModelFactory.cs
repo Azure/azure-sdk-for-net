@@ -2029,11 +2029,11 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             return new CrossTenantVaultMappingProperties(sourceVaultId, (resourceGuardOperationRequests ?? new ChangeTrackingList<string>()).ToList(), sourceTenantId, provisioningState, default);
         }
 
-        /// <param name="crossTenantVaultMappingRemoveRequestResourceGuardOperationRequests"> ResourceGuardOperationRequests on which the MUA (LAC) check will be performed for the remove. </param>
+        /// <param name="resourceGuardOperationRequests"> ResourceGuardOperationRequests on which the MUA (LAC) check will be performed for the remove. </param>
         /// <returns> A new <see cref="Models.CrossTenantVaultMappingRemoveContent"/> instance for mocking. </returns>
-        public static CrossTenantVaultMappingRemoveContent CrossTenantVaultMappingRemoveContent(IEnumerable<string> crossTenantVaultMappingRemoveRequestResourceGuardOperationRequests = default)
+        public static CrossTenantVaultMappingRemoveContent CrossTenantVaultMappingRemoveContent(IEnumerable<string> resourceGuardOperationRequests = default)
         {
-            return new CrossTenantVaultMappingRemoveContent(crossTenantVaultMappingRemoveRequestResourceGuardOperationRequests is null ? default : new CrossTenantVaultMappingRemoveRequestProperties((crossTenantVaultMappingRemoveRequestResourceGuardOperationRequests ?? new ChangeTrackingList<string>()).ToList(), default), default);
+            return new CrossTenantVaultMappingRemoveContent(resourceGuardOperationRequests is null ? default : new CrossTenantVaultMappingRemoveRequestProperties((resourceGuardOperationRequests ?? new ChangeTrackingList<string>()).ToList(), default), default);
         }
 
         /// <summary> Response for the cross-tenant vault mapping status check, from the source vault side. </summary>
@@ -2161,10 +2161,10 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="properties"> End time of the operation. </param>
         /// <param name="startsOn"> Start time of the operation. </param>
         /// <param name="status"></param>
-        /// <returns> A new <see cref="Models.OperationResource"/> instance for mocking. </returns>
-        public static OperationResource OperationResource(DateTimeOffset? endsOn = default, Error error = default, string id = default, string name = default, DataProtectionOperationExtendedInfo properties = default, DateTimeOffset? startsOn = default, string status = default)
+        /// <returns> A new <see cref="Models.DataProtectionOperationStatusResult"/> instance for mocking. </returns>
+        public static DataProtectionOperationStatusResult DataProtectionOperationStatusResult(DateTimeOffset? endsOn = default, Error error = default, string id = default, string name = default, DataProtectionOperationExtendedInfo properties = default, DateTimeOffset? startsOn = default, string status = default)
         {
-            return new OperationResource(
+            return new DataProtectionOperationStatusResult(
                 endsOn,
                 error,
                 id,
