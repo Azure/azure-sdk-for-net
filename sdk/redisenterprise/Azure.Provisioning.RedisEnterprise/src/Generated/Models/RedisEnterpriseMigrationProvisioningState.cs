@@ -25,6 +25,12 @@ namespace Azure.Provisioning.RedisEnterprise
         /// <summary> The migration operation has been cancelled. </summary>
         Cancelled = 6,
         /// <summary> The migration operation cancellation has failed. </summary>
-        CancellationFailed = 7
+        CancellationFailed = 7,
+        /// <summary> The migrated endpoint is being unlinked from the cluster. </summary>
+        Unlinking = 8,
+        /// <summary> The migrated endpoint has been unlinked from the cluster. </summary>
+        Unlinked = 9,
+        /// <summary> Unlinking the migrated endpoint from the cluster has failed. </summary>
+        UnlinkFailed = 10
     }
 }

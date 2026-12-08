@@ -12,6 +12,10 @@ namespace Azure.Provisioning.KeyVault
         public static partial class ResourceVersions
         {
             public static readonly string V2025_05_01;
+            public static readonly string V2026_02_01;
+            public static readonly string V2026_05_15;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class DeletedKeyVaultProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -37,6 +41,10 @@ namespace Azure.Provisioning.KeyVault
         public static partial class ResourceVersions
         {
             public static readonly string V2025_05_01;
+            public static readonly string V2026_02_01;
+            public static readonly string V2026_05_15;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class DeletedManagedHsmProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -297,6 +305,10 @@ namespace Azure.Provisioning.KeyVault
             public static readonly string V2023_08_01_PREVIEW;
             public static readonly string V2024_11_01;
             public static readonly string V2025_05_01;
+            public static readonly string V2026_02_01;
+            public static readonly string V2026_05_15;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class KeyVaultPrivateEndpointConnectionItemData : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -338,6 +350,7 @@ namespace Azure.Provisioning.KeyVault
         public KeyVaultProperties() { }
         public Azure.Provisioning.BicepList<Azure.Provisioning.KeyVault.KeyVaultAccessPolicy> AccessPolicies { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.KeyVault.KeyVaultCreateMode> CreateMode { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> EnableCrossTenantAccessProtection { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> EnabledForDeployment { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> EnabledForDiskEncryption { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> EnabledForTemplateDeployment { get { throw null; } set { } }
@@ -347,11 +360,13 @@ namespace Azure.Provisioning.KeyVault
         public Azure.Provisioning.BicepValue<string> HsmPoolResourceId { get { throw null; } }
         public Azure.Provisioning.KeyVault.KeyVaultNetworkRuleSet NetworkRuleSet { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.KeyVault.KeyVaultPrivateEndpointConnectionItemData> PrivateEndpointConnections { get { throw null; } }
+        public Azure.Provisioning.KeyVault.WrappingKeyConfiguration ProtectionKeysWrappingKey { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.KeyVault.KeyVaultProvisioningState> ProvisioningState { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PublicNetworkAccess { get { throw null; } set { } }
         public Azure.Provisioning.KeyVault.KeyVaultSku Sku { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> SoftDeleteRetentionInDays { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.Guid> TenantId { get { throw null; } set { } }
+        public Azure.Provisioning.KeyVault.TokenBindingConfiguration TokenBindingConfiguration { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.Uri> VaultUri { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -387,12 +402,17 @@ namespace Azure.Provisioning.KeyVault
             public static readonly string V2023_08_01_PREVIEW;
             public static readonly string V2024_11_01;
             public static readonly string V2025_05_01;
+            public static readonly string V2026_02_01;
+            public static readonly string V2026_05_15;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class KeyVaultService : Azure.Provisioning.Primitives.ProvisionableResource
     {
         public KeyVaultService(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.KeyVault.KeyVaultProperties Properties { get { throw null; } set { } }
@@ -417,6 +437,10 @@ namespace Azure.Provisioning.KeyVault
             public static readonly string V2023_08_01_PREVIEW;
             public static readonly string V2024_11_01;
             public static readonly string V2025_05_01;
+            public static readonly string V2026_02_01;
+            public static readonly string V2026_05_15;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class KeyVaultSku : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -467,6 +491,10 @@ namespace Azure.Provisioning.KeyVault
             public static readonly string V2023_08_01_PREVIEW;
             public static readonly string V2024_11_01;
             public static readonly string V2025_05_01;
+            public static readonly string V2026_02_01;
+            public static readonly string V2026_05_15;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public enum ManagedHsmActionsRequiredMessage
@@ -550,6 +578,10 @@ namespace Azure.Provisioning.KeyVault
             public static readonly string V2023_08_01_PREVIEW;
             public static readonly string V2024_11_01;
             public static readonly string V2025_05_01;
+            public static readonly string V2026_02_01;
+            public static readonly string V2026_05_15;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class ManagedHsmPrivateEndpointConnectionItemData : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -666,6 +698,16 @@ namespace Azure.Provisioning.KeyVault
         CustomC42 = 3,
         [System.Runtime.Serialization.DataMemberAttribute(Name="Custom_C10")]
         CustomC10 = 4,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="Standard_B1v2")]
+        StandardB1v2 = 5,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="Standard_B5v2")]
+        StandardB5v2 = 6,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="Standard_B10v2")]
+        StandardB10v2 = 7,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="Standard_B15v2")]
+        StandardB15v2 = 8,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="Standard_B20v2")]
+        StandardB20v2 = 9,
     }
     public partial class ManagedHsmVirtualNetworkRule : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -696,6 +738,39 @@ namespace Azure.Provisioning.KeyVault
         public Azure.Provisioning.BicepValue<System.Uri> SecretUri { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> SecretUriWithVersion { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Value { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class TokenBindingConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public TokenBindingConfiguration() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.KeyVault.TokenBindingStrength> MinimumTokenBindingStrength { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.KeyVault.TokenBindingMode> Mode { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum TokenBindingMode
+    {
+        Enforced = 0,
+        NotEnforced = 1,
+    }
+    public enum TokenBindingStrength
+    {
+        NoValidation = 0,
+        Unattested = 1,
+        AttestedTrustedLaunch = 2,
+        AttestedConfidential = 3,
+    }
+    public partial class WrappingKeyConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public WrappingKeyConfiguration() { }
+        public Azure.Provisioning.BicepValue<string> KeyAuthenticationDataAuthType { get { throw null; } set { } }
+        public Azure.Provisioning.KeyVault.WrappingKeyValue KeyValue { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class WrappingKeyValue : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public WrappingKeyValue() { }
+        public Azure.Provisioning.BicepValue<string> KeyType { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.Uri> Uri { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
 }

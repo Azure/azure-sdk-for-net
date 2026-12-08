@@ -1,5 +1,5 @@
 directory: specification/servicefabricmanagedclusters/resource-manager/Microsoft.ServiceFabric/ServiceFabricManagedClusters
-commit: 5b27076daa59c50d778c31afeae6510209d58568
+commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

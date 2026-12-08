@@ -5,8 +5,6 @@
 
 #nullable disable
 
-using System.Runtime.Serialization;
-
 namespace Azure.Provisioning.IotHub
 {
     /// <summary> The name of the SKU. </summary>
@@ -25,9 +23,6 @@ namespace Azure.Provisioning.IotHub
         /// <summary> B2. </summary>
         B2 = 5,
         /// <summary> B3. </summary>
-        B3 = 6,
-        /// <summary> GEN2. </summary>
-        [DataMember(Name = "GEN2")]
-        Gen2 = 7
+        B3 = 6
     }
 }

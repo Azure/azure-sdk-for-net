@@ -18,6 +18,7 @@ namespace Azure.Provisioning.IotHub
         private BicepList<RoutingEventHubProperties> _eventHubs;
         private BicepList<RoutingStorageContainerProperties> _storageContainers;
         private BicepList<RoutingCosmosDBSqlApiProperties> _cosmosDBSqlContainers;
+        private BicepList<RoutingEventStreamProperties> _eventStreams;
 
         /// <summary> Creates a new RoutingEndpoints. </summary>
         public RoutingEndpoints()
@@ -99,6 +100,21 @@ namespace Azure.Provisioning.IotHub
             }
         }
 
+        /// <summary> Gets or sets the EventStreams. </summary>
+        public BicepList<RoutingEventStreamProperties> EventStreams
+        {
+            get
+            {
+                Initialize();
+                return _eventStreams;
+            }
+            set
+            {
+                Initialize();
+                _eventStreams.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for RoutingEndpoints. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -108,6 +124,7 @@ namespace Azure.Provisioning.IotHub
             _eventHubs = DefineListProperty<RoutingEventHubProperties>(nameof(EventHubs), new string[] { "eventHubs" });
             _storageContainers = DefineListProperty<RoutingStorageContainerProperties>(nameof(StorageContainers), new string[] { "storageContainers" });
             _cosmosDBSqlContainers = DefineListProperty<RoutingCosmosDBSqlApiProperties>(nameof(CosmosDBSqlContainers), new string[] { "cosmosDBSqlContainers" });
+            _eventStreams = DefineListProperty<RoutingEventStreamProperties>(nameof(EventStreams), new string[] { "eventStreams" });
             DefineAdditionalProperties();
         }
 

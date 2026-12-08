@@ -25,6 +25,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public partial class LogAnalyticsQueryPack : Azure.Provisioning.Primitives.ProvisionableResource
@@ -47,6 +48,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public partial class LogAnalyticsQueryRelatedMetadata : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -101,6 +103,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public partial class OperationalInsightsClusterAssociatedWorkspace : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -189,6 +192,8 @@ namespace Azure.Provisioning.OperationalInsights
         ArmPath = 2,
         [System.Runtime.Serialization.DataMemberAttribute(Name="ip")]
         IP = 3,
+        [System.Runtime.Serialization.DataMemberAttribute(Name="vector16")]
+        Vector16 = 4,
     }
     public enum OperationalInsightsColumnType
     {
@@ -232,6 +237,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public enum OperationalInsightsDataExportDestinationType
@@ -267,6 +273,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public enum OperationalInsightsDataSourceKind
@@ -341,6 +348,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public enum OperationalInsightsLinkedServiceEntityStatus
@@ -367,6 +375,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public partial class OperationalInsightsPrivateLinkScopedResourceInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -409,6 +418,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public partial class OperationalInsightsSchema : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -440,6 +450,7 @@ namespace Azure.Provisioning.OperationalInsights
         public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> DisplayName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.OperationalInsights.SummaryLogsIdentity Identity { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsActive { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.OperationalInsights.OperationalInsightsWorkspace Parent { get { throw null; } set { } }
@@ -454,6 +465,7 @@ namespace Azure.Provisioning.OperationalInsights
         public static partial class ResourceVersions
         {
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public enum OperationalInsightsSummaryLogsProvisioningState
@@ -499,6 +511,7 @@ namespace Azure.Provisioning.OperationalInsights
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.OperationalInsights.OperationalInsightsWorkspace Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.OperationalInsightsTablePlan> Plan { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.TableProtectionLevelEnum> ProtectionLevel { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.OperationalInsightsTableProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.OperationalInsights.OperationalInsightsTableRestoredLogs RestoredLogs { get { throw null; } set { } }
         public Azure.Provisioning.OperationalInsights.OperationalInsightsTableResultStatistics ResultStatistics { get { throw null; } }
@@ -517,6 +530,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public enum OperationalInsightsTableCreator
@@ -627,6 +641,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public enum OperationalInsightsWorkspaceCapacityReservationLevel
@@ -694,6 +709,7 @@ namespace Azure.Provisioning.OperationalInsights
         public Azure.Provisioning.BicepList<string> Associations { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ClusterResourceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> ImmediatePurgeDataOn30Days { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> IsDataAuthorizationMode { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsDataExportEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsLocalAuthDisabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsLogAccessUsingOnlyResourcePermissionsEnabled { get { throw null; } set { } }
@@ -776,6 +792,7 @@ namespace Azure.Provisioning.OperationalInsights
             public static readonly string V2023_09_01;
             public static readonly string V2025_02_01;
             public static readonly string V2025_07_01;
+            public static readonly string V2026_03_01;
         }
     }
     public enum StorageInsightState
@@ -790,6 +807,32 @@ namespace Azure.Provisioning.OperationalInsights
         public Azure.Provisioning.BicepValue<string> Description { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.StorageInsightState> State { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
+    }
+    public partial class SummaryLogsIdentity : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public SummaryLogsIdentity() { }
+        public Azure.Provisioning.BicepValue<string> PrincipalId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> TenantId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.SummaryLogsIdentityType> Type { get { throw null; } set { } }
+        public Azure.Provisioning.BicepDictionary<Azure.Provisioning.OperationalInsights.SummaryLogsUserIdentityProperties> UserAssignedIdentities { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum SummaryLogsIdentityType
+    {
+        None = 0,
+        UserAssigned = 1,
+    }
+    public partial class SummaryLogsUserIdentityProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public SummaryLogsUserIdentityProperties() { }
+        public Azure.Provisioning.BicepValue<string> ClientId { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> PrincipalId { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum TableProtectionLevelEnum
+    {
+        General = 0,
+        Protected = 1,
     }
     [System.ObsoleteAttribute("This type is deprecated and it will be removed in a future version.")]
     public enum TotalRetentionInDaysAsDefaultState
