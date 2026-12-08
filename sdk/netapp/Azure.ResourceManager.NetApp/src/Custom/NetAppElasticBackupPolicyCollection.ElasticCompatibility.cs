@@ -15,6 +15,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.NetApp.Models;
@@ -22,5 +23,5 @@ using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.NetApp
 {
-    public partial class NetAppElasticBackupPolicyCollection : ArmCollection, IEnumerable<NetAppElasticBackupPolicyResource>, IAsyncEnumerable<NetAppElasticBackupPolicyResource> { protected NetAppElasticBackupPolicyCollection() { } internal NetAppElasticBackupPolicyCollection(ArmClient client, ResourceIdentifier id) : base(client, id) { _elasticBackupPoliciesClientDiagnostics = null; _elasticBackupPoliciesRestClient = null; _ = _elasticBackupPoliciesClientDiagnostics; _ = _elasticBackupPoliciesRestClient; } public IEnumerator<NetAppElasticBackupPolicyResource> GetEnumerator() => throw new NotSupportedException(); IEnumerator IEnumerable.GetEnumerator() => throw new NotSupportedException(); public IAsyncEnumerator<NetAppElasticBackupPolicyResource> GetAsyncEnumerator(CancellationToken cancellationToken = default) => throw new NotSupportedException(); }
+    public partial class NetAppElasticBackupPolicyCollection : ArmCollection, IEnumerable<NetAppElasticBackupPolicyResource>, IAsyncEnumerable<NetAppElasticBackupPolicyResource> { protected NetAppElasticBackupPolicyCollection() { } internal NetAppElasticBackupPolicyCollection(ArmClient client, ResourceIdentifier id) : base(client, id) { TryGetApiVersion(NetAppElasticBackupPolicyResource.ResourceType, out string netAppElasticBackupPolicyApiVersion); _elasticBackupPoliciesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.NetApp", NetAppElasticBackupPolicyResource.ResourceType.Namespace, Diagnostics); _elasticBackupPoliciesRestClient = new ElasticBackupPolicies(_elasticBackupPoliciesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, netAppElasticBackupPolicyApiVersion ?? "2026-09-15-preview"); } public IEnumerator<NetAppElasticBackupPolicyResource> GetEnumerator() => GetAll().GetEnumerator(); IEnumerator IEnumerable.GetEnumerator() => GetAll().GetEnumerator(); public IAsyncEnumerator<NetAppElasticBackupPolicyResource> GetAsyncEnumerator(CancellationToken cancellationToken = default) => GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken); }
 }

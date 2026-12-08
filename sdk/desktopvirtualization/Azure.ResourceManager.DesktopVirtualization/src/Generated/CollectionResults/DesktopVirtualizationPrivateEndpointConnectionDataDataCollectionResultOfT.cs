@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
         /// <returns> The pages of DesktopVirtualizationPrivateEndpointConnectionDataDataCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<DesktopVirtualizationPrivateEndpointConnectionDataData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByHostPoolRequest(nextLink, _subscriptionId, _resourceGroupName, _hostPoolName, _pageSize, _isDescending, _initialSkip, _context) : _client.CreateGetByHostPoolRequest(_subscriptionId, _resourceGroupName, _hostPoolName, _pageSize, _isDescending, _initialSkip, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListByHostPoolRequest(nextLink, _subscriptionId, _resourceGroupName, _hostPoolName, _pageSize, _isDescending, _initialSkip, _context) : _client.CreateListByHostPoolRequest(_subscriptionId, _resourceGroupName, _hostPoolName, _pageSize, _isDescending, _initialSkip, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

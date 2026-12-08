@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Education
         /// <returns> The pages of GrantDetailsData0CollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<GrantDetailsData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Education
                 {
                     yield break;
                 }
-                GrantListResponse result = GrantListResponse.FromResponse(response);
+                GrantListResult result = GrantListResult.FromResponse(response);
                 string nextPageString = result.NextLink;
                 nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
                 yield return Page<GrantDetailsData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.Education
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _includeAllocatedBudget, _context) : _client.CreateGetAllRequest(_includeAllocatedBudget, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListAllRequest(nextLink, _includeAllocatedBudget, _context) : _client.CreateListAllRequest(_includeAllocatedBudget, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

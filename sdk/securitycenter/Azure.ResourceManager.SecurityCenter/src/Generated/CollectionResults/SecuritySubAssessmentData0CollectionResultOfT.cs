@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.SecurityCenter
         /// <returns> The pages of SecuritySubAssessmentData0CollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<SecuritySubAssessmentData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.SecurityCenter
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _scope, _context) : _client.CreateGetAllRequest(_scope, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListAllRequest(nextLink, _scope, _context) : _client.CreateListAllRequest(_scope, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

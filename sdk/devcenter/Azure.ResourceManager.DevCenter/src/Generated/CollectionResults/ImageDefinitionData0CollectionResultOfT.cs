@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <returns> The pages of ImageDefinitionData0CollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<ImageDefinitionData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByProjectCatalogRequest(nextLink, _subscriptionId, _resourceGroupName, _projectName, _catalogName, _top, _context) : _client.CreateGetByProjectCatalogRequest(_subscriptionId, _resourceGroupName, _projectName, _catalogName, _top, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListByProjectCatalogRequest(nextLink, _subscriptionId, _resourceGroupName, _projectName, _catalogName, _top, _context) : _client.CreateListByProjectCatalogRequest(_subscriptionId, _resourceGroupName, _projectName, _catalogName, _top, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

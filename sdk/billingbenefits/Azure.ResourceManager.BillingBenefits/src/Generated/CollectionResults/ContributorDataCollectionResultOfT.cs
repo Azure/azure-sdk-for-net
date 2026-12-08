@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <returns> The pages of ContributorDataCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<ContributorData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetFromPrimaryRequest(nextLink, _subscriptionId, _resourceGroupName, _maccName, _context) : _client.CreateGetFromPrimaryRequest(_subscriptionId, _resourceGroupName, _maccName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListFromPrimaryRequest(nextLink, _subscriptionId, _resourceGroupName, _maccName, _context) : _client.CreateListFromPrimaryRequest(_subscriptionId, _resourceGroupName, _maccName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.Billing
         /// <returns> The pages of BillingRoleAssignmentData4CollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<BillingRoleAssignmentData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Billing
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByEnrollmentAccountRequest(nextLink, _billingAccountName, _enrollmentAccountName, _context) : _client.CreateGetByEnrollmentAccountRequest(_billingAccountName, _enrollmentAccountName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListByEnrollmentAccountRequest(nextLink, _billingAccountName, _enrollmentAccountName, _context) : _client.CreateListByEnrollmentAccountRequest(_billingAccountName, _enrollmentAccountName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

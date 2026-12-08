@@ -116,7 +116,6 @@ namespace Azure.ResourceManager.Kusto
     [ModelReaderWriterBuildable(typeof(ManagedPrivateEndpointProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(MigrationClusterProperties))]
-    [ModelReaderWriterBuildable(typeof(Models.OperationResult))]
     [ModelReaderWriterBuildable(typeof(OperationResultErrorProperties))]
     [ModelReaderWriterBuildable(typeof(OperationResultProperties))]
     [ModelReaderWriterBuildable(typeof(OptimizedAutoscale))]
@@ -138,8 +137,6 @@ namespace Azure.ResourceManager.Kusto
     [ModelReaderWriterBuildable(typeof(SubResource))]
     [ModelReaderWriterBuildable(typeof(SuspensionDetails))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
-    [ModelReaderWriterBuildable(typeof(UnknownKustoDatabase))]
-    [ModelReaderWriterBuildable(typeof(UnknownKustoDataConnection))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerKustoContext : ModelReaderWriterContext
     {

@@ -119,9 +119,13 @@ namespace Azure.Generator.Management.Visitors
         private static bool IsPublicModelProperty(PropertyProvider property)
         {
             return property.Modifiers.HasFlag(MethodSignatureModifiers.Public)
-                && !IsObsoleteProperty(property)
-                && !IsJsonPatchProperty(property);
+                && IsEffectiveModelProperty(property);
         }
+
+        private static bool IsEffectiveModelProperty(PropertyProvider property)
+            => !IsObsoleteProperty(property)
+                && !IsJsonPatchProperty(property)
+                && !property.Modifiers.HasFlag(MethodSignatureModifiers.Static);
 
 #pragma warning disable SCME0001 // JsonPatch is experimental.
         private static bool IsJsonPatchProperty(PropertyProvider property)
@@ -582,10 +586,13 @@ namespace Azure.Generator.Management.Visitors
                         continue;
                     }
 
-                    // Only safe flatten a model with one effective public property. JsonPatch is an
-                    // infrastructure property and does not contribute to the model's public data shape.
-                    var publicProperties = innerProperties.Where(IsPublicModelProperty).ToArray();
-                    if (publicProperties.Length != 1 || !IsFlattenableProperty(publicProperties[0]))
+                    // Count independent instance properties, but do not count a backing wrapper
+                    // again when its data is already represented by flattened properties.
+                    var flattenedWrappers = innerProperties.OfType<FlattenedPropertyProvider>()
+                        .Select(p => p.FlattenedProperty).ToHashSet();
+                    var effectiveProperties = innerProperties
+                        .Where(p => IsEffectiveModelProperty(p) && !flattenedWrappers.Contains(p)).ToArray();
+                    if (effectiveProperties.Length != 1 || !IsFlattenableProperty(effectiveProperties[0]))
                     {
                         continue;
                     }
@@ -621,15 +628,14 @@ namespace Azure.Generator.Management.Visitors
                 var flattenedProperties = propertyMap.Values.SelectMany(x => x.Select(item => item.FlattenedProperty));
                 model.Update(properties: [.. model.Properties, .. flattenedProperties]);
                 _flattenedModelTypes.Add(model.Type, propertyNameMap);
-                UpdatePublicConstructor(model, propertyNameMap);
             }
-            else if (model.BaseModelProvider is ModelProvider flattenedBase && _flattenedModelTypes.TryGetValue(flattenedBase.Type, out var basePropertyNameMap))
+
+            // A derived model can flatten properties of its own while also inheriting a
+            // flattened constructor parameter. Transform both sets together so its base
+            // initializer agrees with the flattened base constructor.
+            if (TryGetFlattenPropertyInfo(model.Type, out var constructorPropertyNameMap))
             {
-                // This model has no flattenable properties of its own, but its base model was
-                // safe-flattened. The base's public constructor signature changed (e.g. an
-                // ExportDeliveryInfo param became ExportDeliveryDestination), so update this
-                // model's public constructor params and base initializer call to match.
-                UpdatePublicConstructor(model, basePropertyNameMap);
+                UpdatePublicConstructor(model, constructorPropertyNameMap);
             }
         }
 
@@ -691,6 +697,7 @@ namespace Azure.Generator.Management.Visitors
             }
             // make the internalized properties internal
             internalProperty.Update(modifiers: internalProperty.Modifiers & ~MethodSignatureModifiers.Public | MethodSignatureModifiers.Internal);
+            ManagementClientGenerator.Instance.OutputLibrary.RegisterFlattenedModel(propertyModel);
         }
 
         private static PropertyWireInformation? ConstructFlattenPropertyWireInfo(PropertyProvider internalProperty, PropertyProvider innerProperty)
@@ -761,6 +768,7 @@ namespace Azure.Generator.Management.Visitors
 
             // make the internalized properties internal
             internalProperty.Update(modifiers: internalProperty.Modifiers & ~MethodSignatureModifiers.Public | MethodSignatureModifiers.Internal);
+            ManagementClientGenerator.Instance.OutputLibrary.RegisterFlattenedModel(modelProvider);
             if (propertyMap.TryGetValue(internalProperty, out var value))
             {
                 value.Add(new(flattenedProperty, internalProperty));
@@ -793,10 +801,8 @@ namespace Azure.Generator.Management.Visitors
 
         private static void PreserveConstructorParameterType(ModelProvider model, PropertyProvider flattenedProperty, PropertyProvider innerProperty, bool lifted)
         {
-            // Constructor restoration clones AsParameter, not the historical parameter. Keep
-            // its exact value-type nullability independently of the property's wrapper lifting.
-            // Mixed T/T? overloads cannot share one type; keep the representable
-            // signature without inventing a mapping for the other overload.
+            // Keep constructor parameter nullability independent of the property's wrapper lifting.
+            // Mixed T/T? overloads are restored separately after upstream compatibility processing.
             var parameter = flattenedProperty.AsParameter;
             var previousTypes = model.LastContractView?.Constructors
                 .Where(c => IsPublicApi(c.Signature.Modifiers)
@@ -1139,6 +1145,24 @@ namespace Azure.Generator.Management.Visitors
                                 {
                                     // Type not found in CSharpTypeMap; emit a safe assignment that does not reference the original parameter
                                     updatedBodyStatements.Add(((MemberExpression)currentInternalProperty).Assign(Default).Terminate());
+                                }
+                            }
+                            else
+                            {
+                                // No required leaves remain to initialize this wrapper in the public
+                                // constructor. A required getter-only collection wrapper must still
+                                // be usable, so initialize it inline without changing optional wrappers.
+                                foreach (var internalProperty in value.Where(x => x.FlattenedProperty.Type.IsCollection)
+                                    .Select(x => x.InternalProperty).Distinct())
+                                {
+                                    if (internalProperty.WireInfo?.IsRequired == true
+                                        && internalProperty.Body is AutoPropertyBody { HasSetter: false, InitializationExpression: null } autoBody
+                                        && TryGetModelProvider(internalProperty.Type, out var nestedModel)
+                                        && nestedModel.Constructors.Any(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public)
+                                            && c.Signature.Parameters.Count == 0))
+                                    {
+                                        internalProperty.Update(body: autoBody with { InitializationExpression = New.Instance(internalProperty.Type) });
+                                    }
                                 }
                             }
                         }

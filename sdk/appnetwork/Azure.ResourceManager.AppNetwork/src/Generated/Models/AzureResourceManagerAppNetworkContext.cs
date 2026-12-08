@@ -20,9 +20,7 @@ namespace Azure.ResourceManager.AppNetwork
     [ModelReaderWriterBuildable(typeof(AppLinkConnectivityProfile))]
     [ModelReaderWriterBuildable(typeof(AppLinkConnectivityProfilePatch))]
     [ModelReaderWriterBuildable(typeof(AppLinkData))]
-    [ModelReaderWriterBuildable(typeof(AppLinkListResult))]
     [ModelReaderWriterBuildable(typeof(AppLinkMemberData))]
-    [ModelReaderWriterBuildable(typeof(AppLinkMemberListResult))]
     [ModelReaderWriterBuildable(typeof(AppLinkMemberPatch))]
     [ModelReaderWriterBuildable(typeof(AppLinkMemberProperties))]
     [ModelReaderWriterBuildable(typeof(AppLinkMemberResource))]
@@ -37,7 +35,6 @@ namespace Azure.ResourceManager.AppNetwork
     [ModelReaderWriterBuildable(typeof(AppLinkUpgradeProfile))]
     [ModelReaderWriterBuildable(typeof(AppLinkVersionInfo))]
     [ModelReaderWriterBuildable(typeof(AppNetworkManagedServiceIdentityPatch))]
-    [ModelReaderWriterBuildable(typeof(AvailableVersionListResult))]
     [ModelReaderWriterBuildable(typeof(EastWestGatewayProfile))]
     [ModelReaderWriterBuildable(typeof(EastWestGatewayProfileUpdate))]
     [ModelReaderWriterBuildable(typeof(FullyManagedUpgradeProfile))]
@@ -52,7 +49,6 @@ namespace Azure.ResourceManager.AppNetwork
     [ModelReaderWriterBuildable(typeof(SelfManagedUpgradeProfileUpdate))]
     [ModelReaderWriterBuildable(typeof(SelfManagedVersions))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
-    [ModelReaderWriterBuildable(typeof(UpgradeHistoryListResult))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerAppNetworkContext : ModelReaderWriterContext
     {

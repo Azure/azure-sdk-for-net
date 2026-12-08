@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.SecurityCenter
         /// <returns> The pages of ApiCollectionDataCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<ApiCollectionData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.SecurityCenter
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByAzureApiManagementServiceRequest(nextLink, _subscriptionId, _resourceGroupName, _serviceName, _context) : _client.CreateGetByAzureApiManagementServiceRequest(_subscriptionId, _resourceGroupName, _serviceName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListByAzureApiManagementServiceRequest(nextLink, _subscriptionId, _resourceGroupName, _serviceName, _context) : _client.CreateListByAzureApiManagementServiceRequest(_subscriptionId, _resourceGroupName, _serviceName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

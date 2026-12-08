@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <returns> The pages of CreditData1CollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<CreditData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetApplicableRequest(nextLink, _scope, _context) : _client.CreateGetApplicableRequest(_scope, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextGetApplicableCreditsRequest(nextLink, _scope, _context) : _client.CreateGetApplicableCreditsRequest(_scope, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

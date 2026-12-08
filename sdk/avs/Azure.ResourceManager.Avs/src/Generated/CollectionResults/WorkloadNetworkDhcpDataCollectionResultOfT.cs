@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Avs
         /// <returns> The pages of WorkloadNetworkDhcpDataCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<WorkloadNetworkDhcpData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.Avs
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetDhcpRequest(nextLink, _subscriptionId, _resourceGroupName, _privateCloudName, _context) : _client.CreateGetDhcpRequest(_subscriptionId, _resourceGroupName, _privateCloudName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListDhcpRequest(nextLink, _subscriptionId, _resourceGroupName, _privateCloudName, _context) : _client.CreateListDhcpRequest(_subscriptionId, _resourceGroupName, _privateCloudName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

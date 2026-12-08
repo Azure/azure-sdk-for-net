@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.Billing
         /// <returns> The pages of BillingEnrollmentAccountDataCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<BillingEnrollmentAccountData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Billing
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByDepartmentRequest(nextLink, _billingAccountName, _departmentName, _filter, _orderBy, _maxCount, _skip, _count, _search, _context) : _client.CreateGetByDepartmentRequest(_billingAccountName, _departmentName, _filter, _orderBy, _maxCount, _skip, _count, _search, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListByDepartmentRequest(nextLink, _billingAccountName, _departmentName, _filter, _orderBy, _maxCount, _skip, _count, _search, _context) : _client.CreateListByDepartmentRequest(_billingAccountName, _departmentName, _filter, _orderBy, _maxCount, _skip, _count, _search, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

@@ -38,10 +38,16 @@ namespace Azure.ResourceManager.MongoCluster.Mocking
 
         private ClientDiagnostics MongoClustersClientDiagnostics => _mongoClustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.MongoCluster.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private MongoClusters MongoClustersRestClient => _mongoClustersRestClient ??= new MongoClusters(MongoClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-06-15-preview");
+        private MongoClusters MongoClustersRestClient => _mongoClustersRestClient ??= new MongoClusters(
+            MongoClustersClientDiagnostics,
+            Pipeline,
+            Diagnostics.ApplicationId,
+            Endpoint,
+            "2026-10-15-preview",
+            resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         /// <summary>
-        /// List all the mongo clusters in a given subscription.
+        /// List all the DocumentDB clusters in a given subscription.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -53,7 +59,7 @@ namespace Azure.ResourceManager.MongoCluster.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -69,7 +75,7 @@ namespace Azure.ResourceManager.MongoCluster.Mocking
         }
 
         /// <summary>
-        /// List all the mongo clusters in a given subscription.
+        /// List all the DocumentDB clusters in a given subscription.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -81,7 +87,7 @@ namespace Azure.ResourceManager.MongoCluster.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -97,7 +103,7 @@ namespace Azure.ResourceManager.MongoCluster.Mocking
         }
 
         /// <summary>
-        /// Check if mongo cluster name is available for use.
+        /// Check if DocumentDB cluster name is available for use.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -109,7 +115,7 @@ namespace Azure.ResourceManager.MongoCluster.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -146,7 +152,7 @@ namespace Azure.ResourceManager.MongoCluster.Mocking
         }
 
         /// <summary>
-        /// Check if mongo cluster name is available for use.
+        /// Check if DocumentDB cluster name is available for use.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -158,7 +164,7 @@ namespace Azure.ResourceManager.MongoCluster.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-15-preview. </description>
+        /// <description> 2026-10-15-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

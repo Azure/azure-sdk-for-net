@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.ServiceLinker
         /// <returns> The pages of LinkerDryrunDataCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<LinkerDryrunData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.ServiceLinker
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetDryrunRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _context) : _client.CreateGetDryrunRequest(_subscriptionId, _resourceGroupName, _location, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListDryrunRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _context) : _client.CreateListDryrunRequest(_subscriptionId, _resourceGroupName, _location, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

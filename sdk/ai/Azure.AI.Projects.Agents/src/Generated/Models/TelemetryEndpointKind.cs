@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelemetryEndpointKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelemetryEndpointKind?(string value) => value == null ? null : new TelemetryEndpointKind(value);
+        public static implicit operator TelemetryEndpointKind?(string value) => value == null ? (TelemetryEndpointKind?)null : new TelemetryEndpointKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

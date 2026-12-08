@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.AppService
         /// <returns> The pages of TriggeredJobHistoryDataCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<TriggeredJobHistoryData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.AppService
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetTriggeredWebJobHistorySlotRequest(nextLink, _subscriptionId, _resourceGroupName, _name, _slot, _webJobName, _context) : _client.CreateGetTriggeredWebJobHistorySlotRequest(_subscriptionId, _resourceGroupName, _name, _slot, _webJobName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListTriggeredWebJobHistorySlotRequest(nextLink, _subscriptionId, _resourceGroupName, _name, _slot, _webJobName, _context) : _client.CreateListTriggeredWebJobHistorySlotRequest(_subscriptionId, _resourceGroupName, _name, _slot, _webJobName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

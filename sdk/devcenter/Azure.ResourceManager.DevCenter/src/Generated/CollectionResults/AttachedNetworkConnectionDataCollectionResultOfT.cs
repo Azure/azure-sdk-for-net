@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <returns> The pages of AttachedNetworkConnectionDataCollectionResultOfT as an enumerable collection. </returns>
         public override IEnumerable<Page<AttachedNetworkConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
+            Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
                 Response response = GetNextResponse(pageSizeHint, nextPage);
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByDevCenterRequest(nextLink, _subscriptionId, _resourceGroupName, _devCenterName, _top, _context) : _client.CreateGetByDevCenterRequest(_subscriptionId, _resourceGroupName, _devCenterName, _top, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextListByDevCenterRequest(nextLink, _subscriptionId, _resourceGroupName, _devCenterName, _top, _context) : _client.CreateListByDevCenterRequest(_subscriptionId, _resourceGroupName, _devCenterName, _top, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try
