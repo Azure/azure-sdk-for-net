@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.KoreAIArtemis.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KoreAIArtemisOrganizationData, KoreAIArtemisOrganizationResource>(new KoreAIArtemisOrganizationDataAsync0CollectionResultOfT(OrganizationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKoreAIArtemisSubscriptionResource.GetKoreAIArtemisOrganizations"), data => new KoreAIArtemisOrganizationResource(Client, data));
+            return new AsyncPageableWrapper<KoreAIArtemisOrganizationData, KoreAIArtemisOrganizationResource>(new Organizations.GetBySubscriptionAsyncCollectionResultOfT(OrganizationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKoreAIArtemisSubscriptionResource.GetKoreAIArtemisOrganizations"), data => new KoreAIArtemisOrganizationResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.KoreAIArtemis.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KoreAIArtemisOrganizationData, KoreAIArtemisOrganizationResource>(new KoreAIArtemisOrganizationData0CollectionResultOfT(OrganizationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKoreAIArtemisSubscriptionResource.GetKoreAIArtemisOrganizations"), data => new KoreAIArtemisOrganizationResource(Client, data));
+            return new PageableWrapper<KoreAIArtemisOrganizationData, KoreAIArtemisOrganizationResource>(new Organizations.GetBySubscriptionCollectionResultOfT(OrganizationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableKoreAIArtemisSubscriptionResource.GetKoreAIArtemisOrganizations"), data => new KoreAIArtemisOrganizationResource(Client, data));
         }
 
         /// <summary>

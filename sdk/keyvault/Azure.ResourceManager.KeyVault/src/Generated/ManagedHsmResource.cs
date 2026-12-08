@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedHsmPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new ManagedHsms.GetMHSMPrivateLinkResourcesByManagedHsmResourceAsyncCollectionResultOfT(
                 _managedHsmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedHsmPrivateLinkResourceDataCollectionResultOfT(
+            return new ManagedHsms.GetMHSMPrivateLinkResourcesByManagedHsmResourceCollectionResultOfT(
                 _managedHsmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -510,7 +510,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedHsmGeoReplicatedRegionAsyncCollectionResultOfT(
+            return new ManagedHsms.GetMHSMRegionsByResourceAsyncCollectionResultOfT(
                 _managedHsmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -548,7 +548,7 @@ namespace Azure.ResourceManager.KeyVault
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedHsmGeoReplicatedRegionCollectionResultOfT(
+            return new ManagedHsms.GetMHSMRegionsByResourceCollectionResultOfT(
                 _managedHsmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
