@@ -63,7 +63,7 @@ namespace Azure.AI.Extensions.OpenAI
 
         /// <summary> Converts a string to a <see cref="AzureAISearchQueryKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureAISearchQueryKind?(string value) => value == null ? null : new AzureAISearchQueryKind(value);
+        public static implicit operator AzureAISearchQueryKind?(string value) => value == null ? (AzureAISearchQueryKind?)null : new AzureAISearchQueryKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

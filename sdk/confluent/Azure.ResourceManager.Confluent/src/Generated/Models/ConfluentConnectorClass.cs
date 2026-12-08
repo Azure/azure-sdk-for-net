@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <summary> Converts a string to a <see cref="ConfluentConnectorClass"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConfluentConnectorClass?(string value) => value == null ? null : new ConfluentConnectorClass(value);
+        public static implicit operator ConfluentConnectorClass?(string value) => value == null ? (ConfluentConnectorClass?)null : new ConfluentConnectorClass(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

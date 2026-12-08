@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Confluent.Models
 
         /// <summary> Converts a string to a <see cref="ConfluentMonitorStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConfluentMonitorStatus?(string value) => value == null ? null : new ConfluentMonitorStatus(value);
+        public static implicit operator ConfluentMonitorStatus?(string value) => value == null ? (ConfluentMonitorStatus?)null : new ConfluentMonitorStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

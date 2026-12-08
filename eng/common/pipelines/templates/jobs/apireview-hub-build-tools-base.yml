@@ -30,6 +30,10 @@ jobs:
       - name: BinOutputDirectory
         value: $(Build.ArtifactStagingDirectory)/bin
     steps:
+      - pwsh: Write-Host 'ARH_WORK_START'
+        name: ARH_WORK_START
+        displayName: ARH_WORK_START
+
       - checkout: self
         path: tools
         fetchDepth: 1
@@ -90,3 +94,8 @@ jobs:
           kind: base
           ref: $(ApiReviewBaseRef)
           condition: and(failed(), ne(variables['ApiReviewBaseRef'], ''))
+
+      - pwsh: Write-Host 'ARH_WORK_END'
+        name: ARH_WORK_END
+        displayName: ARH_WORK_END
+        condition: always()
