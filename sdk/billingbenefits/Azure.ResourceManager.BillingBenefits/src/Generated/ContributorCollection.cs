@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContributorData, ContributorResource>(new ContributorDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContributorData, ContributorResource>(new Contributors.ListFromPrimaryAsyncCollectionResultOfT(
                 _contributorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContributorData, ContributorResource>(new ContributorDataCollectionResultOfT(
+            return new PageableWrapper<ContributorData, ContributorResource>(new Contributors.ListFromPrimaryCollectionResultOfT(
                 _contributorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
