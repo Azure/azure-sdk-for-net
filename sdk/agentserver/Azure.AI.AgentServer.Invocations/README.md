@@ -11,7 +11,7 @@ Azure.AI.AgentServer.Invocations is a .NET library for building ASP.NET Core ser
 Install the library for .NET with [NuGet](https://www.nuget.org/):
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ### Prerequisites

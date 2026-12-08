@@ -18,9 +18,9 @@ using Azure.ResourceManager.DataProtectionBackup.Models;
 namespace Azure.ResourceManager.DataProtectionBackup
 {
     /// <summary>
-    /// A class representing a CrossTenantBackupInstanceResource along with the instance operations that can be performed on it.
+    /// A class representing a CrossTenantBackupInstance along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="CrossTenantBackupInstanceResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="CrossTenantVaultMappingResource"/> using the GetCrossTenantBackupInstanceResources method.
+    /// Otherwise you can get one from its parent resource <see cref="CrossTenantVaultMappingResource"/> using the GetCrossTenantBackupInstances method.
     /// </summary>
     public partial class CrossTenantBackupInstanceResource : ArmResource
     {
@@ -59,19 +59,19 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal CrossTenantBackupInstanceResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string crossTenantBackupInstanceResourceApiVersion);
+            TryGetApiVersion(ResourceType, out string crossTenantBackupInstanceApiVersion);
             _backupInstanceFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _backupInstanceFromDppCrossTenantVaultRestClient = new BackupInstanceFromDppCrossTenantVault(_backupInstanceFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceResourceApiVersion ?? "2026-08-31-preview");
+            _backupInstanceFromDppCrossTenantVaultRestClient = new BackupInstanceFromDppCrossTenantVault(_backupInstanceFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
             _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _backupInstanceOperationResultFromDppCrossTenantVaultRestClient = new BackupInstanceOperationResultFromDppCrossTenantVault(_backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceResourceApiVersion ?? "2026-08-31-preview");
+            _backupInstanceOperationResultFromDppCrossTenantVaultRestClient = new BackupInstanceOperationResultFromDppCrossTenantVault(_backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
             _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient = new BackupInstanceOperationStatusFromDppCrossTenantVault(_backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceResourceApiVersion ?? "2026-08-31-preview");
+            _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient = new BackupInstanceOperationStatusFromDppCrossTenantVault(_backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
             _restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _restorableTimeRangesFromDppCrossTenantVaultRestClient = new RestorableTimeRangesFromDppCrossTenantVault(_restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceResourceApiVersion ?? "2026-08-31-preview");
+            _restorableTimeRangesFromDppCrossTenantVaultRestClient = new RestorableTimeRangesFromDppCrossTenantVault(_restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
             _restoresFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _restoresFromDppCrossTenantVaultRestClient = new RestoresFromDppCrossTenantVault(_restoresFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceResourceApiVersion ?? "2026-08-31-preview");
+            _restoresFromDppCrossTenantVaultRestClient = new RestoresFromDppCrossTenantVault(_restoresFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
             _validateRestoreFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _validateRestoreFromDppCrossTenantVaultRestClient = new ValidateRestoreFromDppCrossTenantVault(_validateRestoreFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceResourceApiVersion ?? "2026-08-31-preview");
+            _validateRestoreFromDppCrossTenantVaultRestClient = new ValidateRestoreFromDppCrossTenantVault(_validateRestoreFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
             ValidateResourceId(id);
         }
 
@@ -110,102 +110,6 @@ namespace Azure.ResourceManager.DataProtectionBackup
             if (id.ResourceType != ResourceType)
             {
                 throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ResourceType), nameof(id));
-            }
-        }
-
-        /// <summary>
-        /// Gets a backup instance of the mapped source vault in a different tenant.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-08-31-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="CrossTenantBackupInstanceResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<CrossTenantBackupInstanceResource>> GetAsync(CancellationToken cancellationToken = default)
-        {
-            using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CrossTenantBackupInstanceResourceData> response = Response.FromValue(CrossTenantBackupInstanceResourceData.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return Response.FromValue(new CrossTenantBackupInstanceResource(Client, response.Value), response.GetRawResponse());
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Gets a backup instance of the mapped source vault in a different tenant.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-08-31-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="CrossTenantBackupInstanceResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<CrossTenantBackupInstanceResource> Get(CancellationToken cancellationToken = default)
-        {
-            using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<CrossTenantBackupInstanceResourceData> response = Response.FromValue(CrossTenantBackupInstanceResourceData.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return Response.FromValue(new CrossTenantBackupInstanceResource(Client, response.Value), response.GetRawResponse());
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
             }
         }
 
@@ -449,11 +353,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="content"> Request body for operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BackupFindRestorableTimeRangeResult>> FindAsync(BackupFindRestorableTimeRangeContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<BackupFindRestorableTimeRangeResult>> FindRestorableTimeRangesAsync(BackupFindRestorableTimeRangeContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = _restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Find");
+            using DiagnosticScope scope = _restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.FindRestorableTimeRanges");
             scope.Start();
             try
             {
@@ -461,7 +365,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _restorableTimeRangesFromDppCrossTenantVaultRestClient.CreateFindRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupFindRestorableTimeRangeContent.ToRequestContent(content), context);
+                HttpMessage message = _restorableTimeRangesFromDppCrossTenantVaultRestClient.CreateFindRestorableTimeRangesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupFindRestorableTimeRangeContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<BackupFindRestorableTimeRangeResult> response = Response.FromValue(BackupFindRestorableTimeRangeResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -501,11 +405,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="content"> Request body for operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BackupFindRestorableTimeRangeResult> Find(BackupFindRestorableTimeRangeContent content, CancellationToken cancellationToken = default)
+        public virtual Response<BackupFindRestorableTimeRangeResult> FindRestorableTimeRanges(BackupFindRestorableTimeRangeContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = _restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Find");
+            using DiagnosticScope scope = _restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.FindRestorableTimeRanges");
             scope.Start();
             try
             {
@@ -513,7 +417,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _restorableTimeRangesFromDppCrossTenantVaultRestClient.CreateFindRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupFindRestorableTimeRangeContent.ToRequestContent(content), context);
+                HttpMessage message = _restorableTimeRangesFromDppCrossTenantVaultRestClient.CreateFindRestorableTimeRangesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupFindRestorableTimeRangeContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<BackupFindRestorableTimeRangeResult> response = Response.FromValue(BackupFindRestorableTimeRangeResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -554,11 +458,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="content"> Request body for operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<DataProtectionOperationJobExtendedInfo>> TriggerAsync(WaitUntil waitUntil, BackupRestoreContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<DataProtectionOperationJobExtendedInfo>> TriggerRestoreAsync(WaitUntil waitUntil, BackupRestoreContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = _restoresFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Trigger");
+            using DiagnosticScope scope = _restoresFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.TriggerRestore");
             scope.Start();
             try
             {
@@ -566,7 +470,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _restoresFromDppCrossTenantVaultRestClient.CreateTriggerRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupRestoreContent.ToRequestContent(content), context);
+                HttpMessage message = _restoresFromDppCrossTenantVaultRestClient.CreateTriggerRestoreRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupRestoreContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 DataProtectionBackupArmOperation<DataProtectionOperationJobExtendedInfo> operation = new DataProtectionBackupArmOperation<DataProtectionOperationJobExtendedInfo>(
                     new DataProtectionOperationJobExtendedInfoOperationSource(),
@@ -613,11 +517,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="content"> Request body for operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<DataProtectionOperationJobExtendedInfo> Trigger(WaitUntil waitUntil, BackupRestoreContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<DataProtectionOperationJobExtendedInfo> TriggerRestore(WaitUntil waitUntil, BackupRestoreContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = _restoresFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Trigger");
+            using DiagnosticScope scope = _restoresFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.TriggerRestore");
             scope.Start();
             try
             {
@@ -625,7 +529,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _restoresFromDppCrossTenantVaultRestClient.CreateTriggerRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupRestoreContent.ToRequestContent(content), context);
+                HttpMessage message = _restoresFromDppCrossTenantVaultRestClient.CreateTriggerRestoreRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupRestoreContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 DataProtectionBackupArmOperation<DataProtectionOperationJobExtendedInfo> operation = new DataProtectionBackupArmOperation<DataProtectionOperationJobExtendedInfo>(
                     new DataProtectionOperationJobExtendedInfoOperationSource(),
@@ -672,11 +576,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="content"> Request body for operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<DataProtectionOperationJobExtendedInfo>> TriggerAsync(WaitUntil waitUntil, BackupValidateRestoreContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<DataProtectionOperationJobExtendedInfo>> ValidateRestoreAsync(WaitUntil waitUntil, BackupValidateRestoreContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = _validateRestoreFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Trigger");
+            using DiagnosticScope scope = _validateRestoreFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.ValidateRestore");
             scope.Start();
             try
             {
@@ -684,7 +588,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _validateRestoreFromDppCrossTenantVaultRestClient.CreateTriggerRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupValidateRestoreContent.ToRequestContent(content), context);
+                HttpMessage message = _validateRestoreFromDppCrossTenantVaultRestClient.CreateValidateRestoreRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupValidateRestoreContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 DataProtectionBackupArmOperation<DataProtectionOperationJobExtendedInfo> operation = new DataProtectionBackupArmOperation<DataProtectionOperationJobExtendedInfo>(
                     new DataProtectionOperationJobExtendedInfoOperationSource(),
@@ -731,11 +635,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="content"> Request body for operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<DataProtectionOperationJobExtendedInfo> Trigger(WaitUntil waitUntil, BackupValidateRestoreContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<DataProtectionOperationJobExtendedInfo> ValidateRestore(WaitUntil waitUntil, BackupValidateRestoreContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = _validateRestoreFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Trigger");
+            using DiagnosticScope scope = _validateRestoreFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.ValidateRestore");
             scope.Start();
             try
             {
@@ -743,7 +647,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _validateRestoreFromDppCrossTenantVaultRestClient.CreateTriggerRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupValidateRestoreContent.ToRequestContent(content), context);
+                HttpMessage message = _validateRestoreFromDppCrossTenantVaultRestClient.CreateValidateRestoreRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, BackupValidateRestoreContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 DataProtectionBackupArmOperation<DataProtectionOperationJobExtendedInfo> operation = new DataProtectionBackupArmOperation<DataProtectionOperationJobExtendedInfo>(
                     new DataProtectionOperationJobExtendedInfoOperationSource(),
@@ -765,11 +669,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
             }
         }
 
-        /// <summary> Gets a collection of RecoveryPointFromDppCrossTenantVaults in the <see cref="CrossTenantBackupInstanceResource"/>. </summary>
-        /// <returns> An object representing collection of RecoveryPointFromDppCrossTenantVaults and their operations over a RecoveryPointFromDppCrossTenantVaultResource. </returns>
-        public virtual RecoveryPointFromDppCrossTenantVaultCollection GetRecoveryPointFromDppCrossTenantVaults()
+        /// <summary> Gets a collection of CrossTenantBackupRecoveryPoints in the <see cref="CrossTenantBackupInstanceResource"/>. </summary>
+        /// <returns> An object representing collection of CrossTenantBackupRecoveryPoints and their operations over a CrossTenantBackupRecoveryPointResource. </returns>
+        public virtual CrossTenantBackupRecoveryPointCollection GetCrossTenantBackupRecoveryPoints()
         {
-            return GetCachedClient(client => new RecoveryPointFromDppCrossTenantVaultCollection(client, Id));
+            return GetCachedClient(client => new CrossTenantBackupRecoveryPointCollection(client, Id));
         }
 
         /// <summary> Gets a vault-tier recovery point for a backup instance of the mapped source vault in a different tenant. </summary>
@@ -778,11 +682,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <exception cref="ArgumentNullException"> <paramref name="recoveryPointId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recoveryPointId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<RecoveryPointFromDppCrossTenantVaultResource>> GetRecoveryPointFromDppCrossTenantVaultAsync(string recoveryPointId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CrossTenantBackupRecoveryPointResource>> GetCrossTenantBackupRecoveryPointAsync(string recoveryPointId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
 
-            return await GetRecoveryPointFromDppCrossTenantVaults().GetAsync(recoveryPointId, cancellationToken).ConfigureAwait(false);
+            return await GetCrossTenantBackupRecoveryPoints().GetAsync(recoveryPointId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a vault-tier recovery point for a backup instance of the mapped source vault in a different tenant. </summary>
@@ -791,11 +695,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <exception cref="ArgumentNullException"> <paramref name="recoveryPointId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="recoveryPointId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<RecoveryPointFromDppCrossTenantVaultResource> GetRecoveryPointFromDppCrossTenantVault(string recoveryPointId, CancellationToken cancellationToken = default)
+        public virtual Response<CrossTenantBackupRecoveryPointResource> GetCrossTenantBackupRecoveryPoint(string recoveryPointId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
 
-            return GetRecoveryPointFromDppCrossTenantVaults().Get(recoveryPointId, cancellationToken);
+            return GetCrossTenantBackupRecoveryPoints().Get(recoveryPointId, cancellationToken);
         }
     }
 }

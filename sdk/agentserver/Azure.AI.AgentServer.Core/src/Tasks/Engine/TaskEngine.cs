@@ -55,6 +55,7 @@ internal sealed partial class TaskEngine : IDisposable
     private int _startAdmissionClosing;
     private int _disposeStarted;
     private int _orphanSweepDone;
+    private int _preserveRecoverableTasks;
 
     // Spec §21 source.server_version: "<sdk_name>/<sdk_version> (<runtime>/<version>)".
     // Built once from this assembly's informational version (mirrors Python's
@@ -90,6 +91,22 @@ internal sealed partial class TaskEngine : IDisposable
     internal bool IsActive(string taskId) => _activeRuns.ContainsKey(taskId);
 
     internal string InstanceId => _lease.InstanceId;
+
+    internal bool RotateLeaseInstanceIfIdle()
+    {
+        lock (_startLifecycleGate)
+        {
+            if (_startsInFlight != 0
+                || !_pendingStarts.IsEmpty
+                || !_activeRuns.IsEmpty)
+            {
+                return false;
+            }
+
+            _lease.RotateInstanceId();
+            return true;
+        }
+    }
 
     internal LeaseManager Lease => _lease;
 
@@ -161,7 +178,7 @@ internal sealed partial class TaskEngine : IDisposable
         CancellationToken cancellationToken)
     {
         TaskRegistration registration = _registry.Get(name);
-        string protocol = TaskEngineAccessor.ActiveProtocol(_enablement) ?? TaskWireKeys.ProtocolCore;
+        string protocol = ResolveCurrentProtocol();
         if (!RegistrationEnabled(registration, protocol))
         {
             throw new ResilientTaskException(
@@ -292,7 +309,7 @@ internal sealed partial class TaskEngine : IDisposable
         bool persistInputId, TInput input, RunOptions? options, CancellationToken cancellationToken)
     {
         EnsureTaskName(existing.Name, registration.Name, taskId);
-        string protocol = TaskEngineAccessor.ActiveProtocol(_enablement) ?? TaskWireKeys.ProtocolCore;
+        string protocol = ResolveCurrentProtocol();
         if (!string.Equals(existing.Protocol, protocol, StringComparison.Ordinal))
         {
             throw new ResilientTaskException(
@@ -556,6 +573,19 @@ internal sealed partial class TaskEngine : IDisposable
             && (registration.Options?.IsEnabled?.Invoke() ?? true);
     }
 
+    private string ResolveCurrentProtocol()
+    {
+        string? activeProtocol = TaskEngineAccessor.ActiveProtocol(_enablement);
+        if (activeProtocol is not null)
+        {
+            return activeProtocol;
+        }
+
+        return TaskEngineAccessor.IsInitializationHandler(this)
+            ? _enablement?.ResolveHostProtocol() ?? TaskWireKeys.ProtocolCore
+            : TaskWireKeys.ProtocolCore;
+    }
+
     private string? PersistedProtocol(TaskRecord record)
     {
         if (record.Payload is not JsonObject payload
@@ -621,7 +651,7 @@ internal sealed partial class TaskEngine : IDisposable
         if (_enablement is not null)
         {
             payload[TaskWireKeys.PayloadProtocolScope] =
-                TaskEngineAccessor.ActiveProtocol(_enablement) ?? TaskWireKeys.ProtocolCore;
+                ResolveCurrentProtocol();
         }
 
         EntryMode entryMode = EntryMode.Fresh;
@@ -655,7 +685,7 @@ internal sealed partial class TaskEngine : IDisposable
             EnsureTaskName(current.Source?.Name, name, taskId);
             EnsureProtocolOwner(
                 current, registration,
-                TaskEngineAccessor.ActiveProtocol(_enablement) ?? TaskWireKeys.ProtocolCore);
+                ResolveCurrentProtocol());
             if (current.Status == TaskWireKeys.StatusCompleted)
             {
                 throw new ResilientTaskException(ResilientTaskErrorCode.Conflict,
@@ -782,7 +812,7 @@ internal sealed partial class TaskEngine : IDisposable
             if (_enablement is not null)
             {
                 payload[TaskWireKeys.PayloadProtocolScope] =
-                    TaskEngineAccessor.ActiveProtocol(_enablement) ?? TaskWireKeys.ProtocolCore;
+                    ResolveCurrentProtocol();
             }
             if (persistInputId)
             {
@@ -817,7 +847,7 @@ internal sealed partial class TaskEngine : IDisposable
                     EnsureTaskName(observed.Source?.Name, name, taskId);
                     EnsureProtocolOwner(
                         observed, registration,
-                        TaskEngineAccessor.ActiveProtocol(_enablement) ?? TaskWireKeys.ProtocolCore);
+                        ResolveCurrentProtocol());
                     CheckInputPrecondition(observed, options?.IfLastInputId);
                 }
 
@@ -846,7 +876,7 @@ internal sealed partial class TaskEngine : IDisposable
             EnsureTaskName(current.Source?.Name, name, taskId);
             EnsureProtocolOwner(
                 current, registration,
-                TaskEngineAccessor.ActiveProtocol(_enablement) ?? TaskWireKeys.ProtocolCore);
+                ResolveCurrentProtocol());
 
             // ifLastInputId precondition (FR-006).
             CheckInputPrecondition(current, options?.IfLastInputId);
@@ -1364,6 +1394,12 @@ internal sealed partial class TaskEngine : IDisposable
         CancellationTokenSource handlerCts,
         bool isSteeredTurn = false)
     {
+        using IDisposable? protocolScope = _enablement is not null
+            ? TaskEngineAccessor.EnterProtocolScope(
+                _enablement,
+                activeRun.Protocol,
+                enabled: true)
+            : null;
         var handler = registration.RequiresServiceScope
             ? null
             : (Func<TaskContext<TInput>, CancellationToken, Task<TOutput>>)registration.Handler;
@@ -1380,9 +1416,8 @@ internal sealed partial class TaskEngine : IDisposable
         EntryMode currentMode = entryMode;
         bool steered = isSteeredTurn;
         CancellationTokenSource currentCts = handlerCts;
-        using IDisposable? recoveryHandlerScope = entryMode == EntryMode.Recovered
-            ? TaskEngineAccessor.EnterRecoveryHandlerScope(this)
-            : null;
+        using IDisposable workerHandlerScope =
+            TaskEngineAccessor.EnterRecoveryHandlerScope(this);
 
         try
         {
@@ -1643,6 +1678,11 @@ internal sealed partial class TaskEngine : IDisposable
         TimeSpan? timeout,
         CancellationTokenSource handlerCts)
     {
+        if (Volatile.Read(ref _preserveRecoverableTasks) != 0)
+        {
+            return new TurnOutcome<TOutput> { Kind = TurnOutcomeKind.Deferred };
+        }
+
         var ctxState = new TaskContextState<TInput>(
             input,
             taskId,
@@ -1680,12 +1720,7 @@ internal sealed partial class TaskEngine : IDisposable
         // Publish causes (C-CAN-2) so a handler waking on the cancelled token always observes
         // a cause (an explicit cancel) or a positive pending-input count (a steering nudge).
         runState.Cancellation.BindCause(() => ctxState.CancelRequested = true);
-        activeRun.PublishPendingInputCount = count => ctxState.PendingInputCount = count;
-
-        // Reconcile any cause that landed between this turn's launch and the publisher wiring:
-        // a steering nudge bumps the count. BindCause reconciles explicit pre-dispatch cancellation
-        // against this exact input's source, rather than the previous turn's cancellation flag.
-        ctxState.PendingInputCount = activeRun.SteeringCount;
+        activeRun.BindPendingInputCount(runState, count => ctxState.PendingInputCount = count);
 
         // Read the persisted turn-start + retry budget so the timeout deadline and retry counter
         // survive crashes (a recovered turn reads the same absolute deadline and resumes at the
@@ -1722,6 +1757,14 @@ internal sealed partial class TaskEngine : IDisposable
                 ctxState.RetryAttempt = attempt;
                 try
                 {
+                    if (Volatile.Read(ref _preserveRecoverableTasks) != 0)
+                    {
+                        return new TurnOutcome<TOutput>
+                        {
+                            Kind = TurnOutcomeKind.Deferred,
+                        };
+                    }
+
                     FoundryAgentRequestContext ambientRequestContext = FoundryAgentRequestContext.Current;
                     FoundryAgentRequestContext? previousRequestContext =
                         FoundryAgentRequestContext.Exchange(new FoundryAgentRequestContext
@@ -3152,6 +3195,37 @@ internal sealed partial class TaskEngine : IDisposable
         CancelActiveHandlers();
     }
 
+    internal async Task ShutdownForRollbackAsync()
+    {
+        Task startsDrained = BeginRollbackShutdown();
+        await startsDrained.ConfigureAwait(false);
+
+        IActiveRun[] retainedRuns = _activeRuns.Values.ToArray();
+        await Task.WhenAll(retainedRuns.Select(run => run.ProducerStopped))
+            .ConfigureAwait(false);
+
+        foreach (IActiveRun run in retainedRuns)
+        {
+            try
+            {
+                await _lease.ReleaseAsync(run.TaskId, _owner, CancellationToken.None)
+                    .ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                _logger.LeaseForceExpireFailed(run.TaskId, ex.GetType().Name);
+            }
+        }
+    }
+
+    internal Task BeginRollbackShutdown()
+    {
+        Volatile.Write(ref _preserveRecoverableTasks, 1);
+        Task startsDrained = BeginShutdown();
+        SignalShutdown();
+        return startsDrained;
+    }
+
     internal Task BeginShutdown()
     {
         Task startsDrained = CloseStartAdmission();
@@ -3224,6 +3298,8 @@ internal sealed partial class TaskEngine : IDisposable
 
         Task RequestDeletionAsync(TaskDeletionState deletion);
 
+        Task ProducerStopped { get; }
+
         void CancelForShutdown();
 
         void StopRenewal();
@@ -3258,6 +3334,8 @@ internal sealed partial class TaskEngine : IDisposable
 
         public string Protocol { get; }
 
+        public Task ProducerStopped => _producerStopped.Task;
+
         /// <summary>The in-process steering coordinator. Lazily created on first access so a
         /// non-steerable task never allocates a steering queue (pay-for-what-you-use, FR-038).
         /// Initialized atomically so concurrent steering starts converge on a single queue
@@ -3287,7 +3365,19 @@ internal sealed partial class TaskEngine : IDisposable
         public int SteeringCount => _steering?.Count ?? 0;
 
         /// <summary>Set by the executor to publish the pending-input count onto the live context state.</summary>
-        public Action<int>? PublishPendingInputCount { get; set; }
+        private Action<int>? PublishPendingInputCount { get; set; }
+
+        public void BindPendingInputCount(TaskRunState<TOutput> state, Action<int> publish)
+        {
+            lock (_gate)
+            {
+                if (ReferenceEquals(_state, state))
+                {
+                    PublishPendingInputCount = publish;
+                    publish(SteeringCount);
+                }
+            }
+        }
 
         private int _deleteRequested;
 
@@ -3352,6 +3442,7 @@ internal sealed partial class TaskEngine : IDisposable
                     _inputs.Remove(_state);
                 }
                 _state = state;
+                PublishPendingInputCount = null;
                 _inputs.Add(state);
                 _promoting = null;
                 _deletion?.Track(state.StreamState, state.InputId, _producerStopped.Task);
@@ -3435,12 +3526,11 @@ internal sealed partial class TaskEngine : IDisposable
         /// </summary>
         public async Task SignalSteeringAsync()
         {
-            PublishPendingInputCount?.Invoke(Steering.Count);
             await CancelCurrentHandlerAsync().ConfigureAwait(false);
         }
 
-        // Only steering follows turn transitions. An explicit handle cancellation always stays
-        // bound to its own input. Both paths pin their source while callbacks run outside locks.
+        // Steering follows turn transitions only while input remains queued. An explicit handle
+        // cancellation stays bound to its own input. Callbacks run outside locks.
         private async Task CancelCurrentHandlerAsync()
         {
             TaskRunCancellation? signalled = null;
@@ -3449,7 +3539,13 @@ internal sealed partial class TaskEngine : IDisposable
                 TaskRunCancellation current;
                 lock (_gate)
                 {
+                    int pending = SteeringCount;
+                    if (pending == 0)
+                    {
+                        return;
+                    }
                     current = _state.Cancellation;
+                    PublishPendingInputCount?.Invoke(pending);
                 }
 
                 if (ReferenceEquals(current, signalled))

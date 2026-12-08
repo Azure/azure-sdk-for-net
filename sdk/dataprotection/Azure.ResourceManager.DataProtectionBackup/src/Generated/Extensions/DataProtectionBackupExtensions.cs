@@ -237,39 +237,39 @@ namespace Azure.ResourceManager.DataProtectionBackup
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="RecoveryPointFromDppCrossTenantVaultResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="CrossTenantBackupRecoveryPointResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataProtectionBackupArmClient.GetRecoveryPointFromDppCrossTenantVaultResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataProtectionBackupArmClient.GetCrossTenantBackupRecoveryPointResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="RecoveryPointFromDppCrossTenantVaultResource"/> object. </returns>
-        public static RecoveryPointFromDppCrossTenantVaultResource GetRecoveryPointFromDppCrossTenantVaultResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CrossTenantBackupRecoveryPointResource"/> object. </returns>
+        public static CrossTenantBackupRecoveryPointResource GetCrossTenantBackupRecoveryPointResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDataProtectionBackupArmClient(client).GetRecoveryPointFromDppCrossTenantVaultResource(id);
+            return GetMockableDataProtectionBackupArmClient(client).GetCrossTenantBackupRecoveryPointResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="JobFromDppCrossTenantVaultResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="CrossTenantBackupJobResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDataProtectionBackupArmClient.GetJobFromDppCrossTenantVaultResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDataProtectionBackupArmClient.GetCrossTenantBackupJobResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="JobFromDppCrossTenantVaultResource"/> object. </returns>
-        public static JobFromDppCrossTenantVaultResource GetJobFromDppCrossTenantVaultResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CrossTenantBackupJobResource"/> object. </returns>
+        public static CrossTenantBackupJobResource GetCrossTenantBackupJobResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDataProtectionBackupArmClient(client).GetJobFromDppCrossTenantVaultResource(id);
+            return GetMockableDataProtectionBackupArmClient(client).GetCrossTenantBackupJobResource(id);
         }
 
         /// <summary>

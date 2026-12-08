@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
 
         /// <summary> Converts a string to a <see cref="VaultMappingState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VaultMappingState?(string value) => value == null ? null : new VaultMappingState(value);
+        public static implicit operator VaultMappingState?(string value) => value == null ? (VaultMappingState?)null : new VaultMappingState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

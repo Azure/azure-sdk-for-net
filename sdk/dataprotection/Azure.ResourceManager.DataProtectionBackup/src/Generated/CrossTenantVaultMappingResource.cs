@@ -388,11 +388,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
             }
         }
 
-        /// <summary> Gets a collection of CrossTenantBackupInstanceResources in the <see cref="CrossTenantVaultMappingResource"/>. </summary>
-        /// <returns> An object representing collection of CrossTenantBackupInstanceResources and their operations over a CrossTenantBackupInstanceResource. </returns>
-        public virtual CrossTenantBackupInstanceResourceCollection GetCrossTenantBackupInstanceResources()
+        /// <summary> Gets a collection of CrossTenantBackupInstances in the <see cref="CrossTenantVaultMappingResource"/>. </summary>
+        /// <returns> An object representing collection of CrossTenantBackupInstances and their operations over a CrossTenantBackupInstanceResource. </returns>
+        public virtual CrossTenantBackupInstanceCollection GetCrossTenantBackupInstances()
         {
-            return GetCachedClient(client => new CrossTenantBackupInstanceResourceCollection(client, Id));
+            return GetCachedClient(client => new CrossTenantBackupInstanceCollection(client, Id));
         }
 
         /// <summary> Gets a backup instance of the mapped source vault in a different tenant. </summary>
@@ -401,11 +401,11 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <exception cref="ArgumentNullException"> <paramref name="backupInstanceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="backupInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CrossTenantBackupInstanceResource>> GetCrossTenantBackupInstanceResourceAsync(string backupInstanceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CrossTenantBackupInstanceResource>> GetCrossTenantBackupInstanceAsync(string backupInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(backupInstanceName, nameof(backupInstanceName));
 
-            return await GetCrossTenantBackupInstanceResources().GetAsync(backupInstanceName, cancellationToken).ConfigureAwait(false);
+            return await GetCrossTenantBackupInstances().GetAsync(backupInstanceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a backup instance of the mapped source vault in a different tenant. </summary>
@@ -414,31 +414,18 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <exception cref="ArgumentNullException"> <paramref name="backupInstanceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="backupInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<CrossTenantBackupInstanceResource> GetCrossTenantBackupInstanceResource(string backupInstanceName, CancellationToken cancellationToken = default)
+        public virtual Response<CrossTenantBackupInstanceResource> GetCrossTenantBackupInstance(string backupInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(backupInstanceName, nameof(backupInstanceName));
 
-            return GetCrossTenantBackupInstanceResources().Get(backupInstanceName, cancellationToken);
+            return GetCrossTenantBackupInstances().Get(backupInstanceName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of JobFromDppCrossTenantVaults in the <see cref="CrossTenantVaultMappingResource"/>. </summary>
-        /// <returns> An object representing collection of JobFromDppCrossTenantVaults and their operations over a JobFromDppCrossTenantVaultResource. </returns>
-        public virtual JobFromDppCrossTenantVaultCollection GetJobFromDppCrossTenantVaults()
+        /// <summary> Gets a collection of CrossTenantBackupJobs in the <see cref="CrossTenantVaultMappingResource"/>. </summary>
+        /// <returns> An object representing collection of CrossTenantBackupJobs and their operations over a CrossTenantBackupJobResource. </returns>
+        public virtual CrossTenantBackupJobCollection GetCrossTenantBackupJobs()
         {
-            return GetCachedClient(client => new JobFromDppCrossTenantVaultCollection(client, Id));
-        }
-
-        /// <summary> Gets a job of the mapped source vault in a different tenant. </summary>
-        /// <param name="jobId"> The name of the AzureBackupJobResource. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<JobFromDppCrossTenantVaultResource>> GetJobFromDppCrossTenantVaultAsync(string jobId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
-
-            return await GetJobFromDppCrossTenantVaults().GetAsync(jobId, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new CrossTenantBackupJobCollection(client, Id));
         }
 
         /// <summary> Gets a job of the mapped source vault in a different tenant. </summary>
@@ -447,11 +434,24 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<JobFromDppCrossTenantVaultResource> GetJobFromDppCrossTenantVault(string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CrossTenantBackupJobResource>> GetCrossTenantBackupJobAsync(string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return GetJobFromDppCrossTenantVaults().Get(jobId, cancellationToken);
+            return await GetCrossTenantBackupJobs().GetAsync(jobId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets a job of the mapped source vault in a different tenant. </summary>
+        /// <param name="jobId"> The name of the AzureBackupJobResource. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<CrossTenantBackupJobResource> GetCrossTenantBackupJob(string jobId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
+
+            return GetCrossTenantBackupJobs().Get(jobId, cancellationToken);
         }
     }
 }

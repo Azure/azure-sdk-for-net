@@ -650,9 +650,9 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<CrossTenantVaultMappingStatusResult>> CheckAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CrossTenantVaultMappingStatusResult>> CheckCrossTenantVaultMappingStatusAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _dppCrossTenantVaultMappingStatusClientDiagnostics.CreateScope("DataProtectionBackupVaultResource.Check");
+            using DiagnosticScope scope = _dppCrossTenantVaultMappingStatusClientDiagnostics.CreateScope("DataProtectionBackupVaultResource.CheckCrossTenantVaultMappingStatus");
             scope.Start();
             try
             {
@@ -660,7 +660,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _dppCrossTenantVaultMappingStatusRestClient.CreateCheckRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _dppCrossTenantVaultMappingStatusRestClient.CreateCheckCrossTenantVaultMappingStatusRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<CrossTenantVaultMappingStatusResult> response = Response.FromValue(CrossTenantVaultMappingStatusResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -698,9 +698,9 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<CrossTenantVaultMappingStatusResult> Check(CancellationToken cancellationToken = default)
+        public virtual Response<CrossTenantVaultMappingStatusResult> CheckCrossTenantVaultMappingStatus(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _dppCrossTenantVaultMappingStatusClientDiagnostics.CreateScope("DataProtectionBackupVaultResource.Check");
+            using DiagnosticScope scope = _dppCrossTenantVaultMappingStatusClientDiagnostics.CreateScope("DataProtectionBackupVaultResource.CheckCrossTenantVaultMappingStatus");
             scope.Start();
             try
             {
@@ -708,7 +708,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _dppCrossTenantVaultMappingStatusRestClient.CreateCheckRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _dppCrossTenantVaultMappingStatusRestClient.CreateCheckCrossTenantVaultMappingStatusRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<CrossTenantVaultMappingStatusResult> response = Response.FromValue(CrossTenantVaultMappingStatusResult.FromResponse(result), result);
                 if (response.Value == null)

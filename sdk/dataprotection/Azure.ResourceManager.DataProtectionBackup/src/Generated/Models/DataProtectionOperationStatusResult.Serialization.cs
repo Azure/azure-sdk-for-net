@@ -8,13 +8,14 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.ResourceManager.DataProtectionBackup;
 
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
-    /// <summary> Operation Resource. </summary>
+    /// <summary> The status of a Data Protection operation. </summary>
     public partial class DataProtectionOperationStatusResult : IJsonModel<DataProtectionOperationStatusResult>
     {
         /// <param name="data"> The data to parse. </param>
@@ -90,7 +91,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             if (Optional.IsDefined(Error))
             {
                 writer.WritePropertyName("error"u8);
-                writer.WriteObjectValue(Error, options);
+                ((IJsonModel<ResponseError>)Error).Write(writer, options);
             }
             if (Optional.IsDefined(Id))
             {
@@ -160,7 +161,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                 return null;
             }
             DateTimeOffset? endsOn = default;
-            Error error = default;
+            ResponseError error = default;
             string id = default;
             string name = default;
             DataProtectionOperationExtendedInfo properties = default;
@@ -184,7 +185,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                     {
                         continue;
                     }
-                    error = Error.DeserializeError(prop.Value, options);
+                    error = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerDataProtectionBackupContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("id"u8))

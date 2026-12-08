@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             }
             string objectType = "SecretStoreBasedAuthCredentials";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            CrossTenantSecretStoreResource secretStoreResource = default;
+            CrossTenantSecretStore secretStoreResource = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("objectType"u8))
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                     {
                         continue;
                     }
-                    secretStoreResource = CrossTenantSecretStoreResource.DeserializeCrossTenantSecretStoreResource(prop.Value, options);
+                    secretStoreResource = CrossTenantSecretStore.DeserializeCrossTenantSecretStore(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

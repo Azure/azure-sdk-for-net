@@ -7,10 +7,11 @@
 
 using System;
 using System.Collections.Generic;
+using Azure;
 
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
-    /// <summary> Operation Resource. </summary>
+    /// <summary> The status of a Data Protection operation. </summary>
     public partial class DataProtectionOperationStatusResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -29,11 +30,11 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// </param>
         /// <param name="id"> It should match what is used to GET the operation result. </param>
         /// <param name="name"> It must match the last segment of the `id` field, and will typically be a GUID / system generated value. </param>
-        /// <param name="properties"> End time of the operation. </param>
+        /// <param name="properties"> Additional information about the operation, including the backup job identifier. </param>
         /// <param name="startsOn"> Start time of the operation. </param>
         /// <param name="status"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DataProtectionOperationStatusResult(DateTimeOffset? endsOn, Error error, string id, string name, DataProtectionOperationExtendedInfo properties, DateTimeOffset? startsOn, string status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DataProtectionOperationStatusResult(DateTimeOffset? endsOn, ResponseError error, string id, string name, DataProtectionOperationExtendedInfo properties, DateTimeOffset? startsOn, string status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             EndsOn = endsOn;
             Error = error;
@@ -52,7 +53,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// Required if status == failed or status == canceled. This is the OData v4 error format, used by the RPC and will go into the v2.2 Azure REST API guidelines.
         /// The full set of optional properties (e.g. inner errors / details) can be found in the `Error Response` section.
         /// </summary>
-        public Error Error { get; }
+        public ResponseError Error { get; }
 
         /// <summary> It should match what is used to GET the operation result. </summary>
         public string Id { get; }
@@ -60,7 +61,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <summary> It must match the last segment of the `id` field, and will typically be a GUID / system generated value. </summary>
         public string Name { get; }
 
-        /// <summary> End time of the operation. </summary>
+        /// <summary> Additional information about the operation, including the backup job identifier. </summary>
         public DataProtectionOperationExtendedInfo Properties { get; }
 
         /// <summary> Start time of the operation. </summary>

@@ -340,7 +340,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="protectionStatusErrorDetails"> Specifies the protection status error of the resource. </param>
         /// <param name="status"> Specifies the protection status of the resource. </param>
         /// <returns> A new <see cref="Models.BackupInstanceProtectionStatusDetails"/> instance for mocking. </returns>
-        public static BackupInstanceProtectionStatusDetails BackupInstanceProtectionStatusDetails(DataProtectionBackupUserFacingError protectionStatusErrorDetails, BackupInstanceProtectionStatus? status)
+        public static BackupInstanceProtectionStatusDetails BackupInstanceProtectionStatusDetails(DataProtectionBackupUserFacingError protectionStatusErrorDetails = default, BackupInstanceProtectionStatus? status = default)
         {
             return new BackupInstanceProtectionStatusDetails(protectionStatusErrorDetails, status, default);
         }
@@ -425,36 +425,6 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             return new DataProtectionIdentityDetails(useSystemAssignedIdentity, userAssignedIdentityId, default);
         }
 
-        /// <summary> The resource management error response. </summary>
-        /// <param name="additionalInfo"> The error additional info. </param>
-        /// <param name="code"> The error code. </param>
-        /// <param name="details"> The error details. </param>
-        /// <param name="message"> The error message. </param>
-        /// <param name="target"> The error target. </param>
-        /// <returns> A new <see cref="Models.Error"/> instance for mocking. </returns>
-        public static Error Error(IEnumerable<ErrorAdditionalInfo> additionalInfo = default, string code = default, IEnumerable<Error> details = default, string message = default, string target = default)
-        {
-            additionalInfo ??= new ChangeTrackingList<ErrorAdditionalInfo>();
-            details ??= new ChangeTrackingList<Error>();
-
-            return new Error(
-                (additionalInfo ?? new ChangeTrackingList<ErrorAdditionalInfo>()).ToList(),
-                code,
-                (details ?? new ChangeTrackingList<Error>()).ToList(),
-                message,
-                target,
-                default);
-        }
-
-        /// <summary> The resource management error additional info. </summary>
-        /// <param name="type"> The additional info type. </param>
-        /// <param name="info"> The additional info. </param>
-        /// <returns> A new <see cref="Models.ErrorAdditionalInfo"/> instance for mocking. </returns>
-        public static ErrorAdditionalInfo ErrorAdditionalInfo(string @type = default, BinaryData info = default)
-        {
-            return new ErrorAdditionalInfo(@type, info, default);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -496,7 +466,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="resourceGuardOperationRequests"> ResourceGuardOperationRequests on which LAC check will be performed. </param>
         /// <param name="replicatedRegions"> List of replicated regions for Backup Vault. </param>
         /// <returns> A new <see cref="Models.DataProtectionBackupVaultProperties"/> instance for mocking. </returns>
-        public static DataProtectionBackupVaultProperties DataProtectionBackupVaultProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures, GranularityLevel? costManagementGranularityLevel, DataProtectionBackupProvisioningState? provisioningState, BackupVaultResourceMoveState? resourceMoveState, BackupVaultResourceMoveDetails resourceMoveDetails, BackupVaultSecuritySettings securitySettings, IEnumerable<DataProtectionBackupStorageSetting> storageSettings, bool? isVaultProtectedByResourceGuard, BackupVaultFeatureSettings featureSettings, BackupVaultSecureScoreLevel? secureScore, BcdrSecurityLevel? bcdrSecurityLevel, IEnumerable<string> resourceGuardOperationRequests, IEnumerable<AzureLocation> replicatedRegions)
+        public static DataProtectionBackupVaultProperties DataProtectionBackupVaultProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures = default, GranularityLevel? costManagementGranularityLevel = default, DataProtectionBackupProvisioningState? provisioningState = default, BackupVaultResourceMoveState? resourceMoveState = default, BackupVaultResourceMoveDetails resourceMoveDetails = default, BackupVaultSecuritySettings securitySettings = default, IEnumerable<DataProtectionBackupStorageSetting> storageSettings = default, bool? isVaultProtectedByResourceGuard = default, BackupVaultFeatureSettings featureSettings = default, BackupVaultSecureScoreLevel? secureScore = default, BcdrSecurityLevel? bcdrSecurityLevel = default, IEnumerable<string> resourceGuardOperationRequests = default, IEnumerable<AzureLocation> replicatedRegions = default)
         {
             storageSettings ??= new ChangeTrackingList<DataProtectionBackupStorageSetting>();
             resourceGuardOperationRequests ??= new ChangeTrackingList<string>();
@@ -631,7 +601,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="costManagementGranularityLevel"> Settings for granularity level. </param>
         /// <param name="resourceGuardOperationRequests"> ResourceGuardOperationRequests on which LAC check will be performed. </param>
         /// <returns> A new <see cref="Models.DataProtectionBackupVaultPatchProperties"/> instance for mocking. </returns>
-        public static DataProtectionBackupVaultPatchProperties DataProtectionBackupVaultPatchProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures, BackupVaultSecuritySettings securitySettings, BackupVaultFeatureSettings featureSettings, GranularityLevel? costManagementGranularityLevel, IEnumerable<string> resourceGuardOperationRequests)
+        public static DataProtectionBackupVaultPatchProperties DataProtectionBackupVaultPatchProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures = default, BackupVaultSecuritySettings securitySettings = default, BackupVaultFeatureSettings featureSettings = default, GranularityLevel? costManagementGranularityLevel = default, IEnumerable<string> resourceGuardOperationRequests = default)
         {
             resourceGuardOperationRequests ??= new ChangeTrackingList<string>();
 
@@ -707,7 +677,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="originalBackupVaultResourcePath"> Resource path of the original backup vault. </param>
         /// <param name="resourceDeletionInfo"> Deletion info for the tracked resource (Backup Vault). </param>
         /// <returns> A new <see cref="Models.DataProtectionDeletedBackupVaultProperties"/> instance for mocking. </returns>
-        public static DataProtectionDeletedBackupVaultProperties DataProtectionDeletedBackupVaultProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures, GranularityLevel? costManagementGranularityLevel, DataProtectionBackupProvisioningState? provisioningState, BackupVaultResourceMoveState? resourceMoveState, BackupVaultResourceMoveDetails resourceMoveDetails, BackupVaultSecuritySettings securitySettings, IEnumerable<DataProtectionBackupStorageSetting> storageSettings, bool? isVaultProtectedByResourceGuard, BackupVaultFeatureSettings featureSettings, BackupVaultSecureScoreLevel? secureScore, BcdrSecurityLevel? bcdrSecurityLevel, IEnumerable<string> resourceGuardOperationRequests, IEnumerable<AzureLocation> replicatedRegions, string originalBackupVaultId, string originalBackupVaultName, string originalBackupVaultResourcePath, DataProtectionResourceDeletionInfo resourceDeletionInfo)
+        public static DataProtectionDeletedBackupVaultProperties DataProtectionDeletedBackupVaultProperties(AzureMonitorAlertsState? monitoringAlertSettingsForAllJobFailures = default, GranularityLevel? costManagementGranularityLevel = default, DataProtectionBackupProvisioningState? provisioningState = default, BackupVaultResourceMoveState? resourceMoveState = default, BackupVaultResourceMoveDetails resourceMoveDetails = default, BackupVaultSecuritySettings securitySettings = default, IEnumerable<DataProtectionBackupStorageSetting> storageSettings = default, bool? isVaultProtectedByResourceGuard = default, BackupVaultFeatureSettings featureSettings = default, BackupVaultSecureScoreLevel? secureScore = default, BcdrSecurityLevel? bcdrSecurityLevel = default, IEnumerable<string> resourceGuardOperationRequests = default, IEnumerable<AzureLocation> replicatedRegions = default, string originalBackupVaultId = default, string originalBackupVaultName = default, string originalBackupVaultResourcePath = default, DataProtectionResourceDeletionInfo resourceDeletionInfo = default)
         {
             storageSettings ??= new ChangeTrackingList<DataProtectionBackupStorageSetting>();
             resourceGuardOperationRequests ??= new ChangeTrackingList<string>();
@@ -1759,7 +1729,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="recoveryPointId"></param>
         /// <param name="recoverOn"></param>
         /// <returns> A new <see cref="Models.RestoreJobRecoveryPointDetails"/> instance for mocking. </returns>
-        public static RestoreJobRecoveryPointDetails RestoreJobRecoveryPointDetails(string recoveryPointId, DateTimeOffset? recoverOn)
+        public static RestoreJobRecoveryPointDetails RestoreJobRecoveryPointDetails(string recoveryPointId = default, DateTimeOffset? recoverOn = default)
         {
             return new RestoreJobRecoveryPointDetails(recoveryPointId, recoverOn, default);
         }
@@ -1788,7 +1758,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="resourceName"> Name of resource for which warning is raised. </param>
         /// <param name="warningDetails"> Error details for the warning. </param>
         /// <returns> A new <see cref="Models.UserFacingWarningDetail"/> instance for mocking. </returns>
-        public static UserFacingWarningDetail UserFacingWarningDetail(string resourceName, DataProtectionBackupUserFacingError warningDetails)
+        public static UserFacingWarningDetail UserFacingWarningDetail(string resourceName = default, DataProtectionBackupUserFacingError warningDetails = default)
         {
             return new UserFacingWarningDetail(resourceName, warningDetails, default);
         }
@@ -2132,7 +2102,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// </summary>
         /// <param name="secretStoreResource"> Secret store resource (cross-tenant read projection, without `value`). </param>
         /// <returns> A new <see cref="Models.CrossTenantSecretStoreBasedAuthCredentials"/> instance for mocking. </returns>
-        public static CrossTenantSecretStoreBasedAuthCredentials CrossTenantSecretStoreBasedAuthCredentials(CrossTenantSecretStoreResource secretStoreResource = default)
+        public static CrossTenantSecretStoreBasedAuthCredentials CrossTenantSecretStoreBasedAuthCredentials(CrossTenantSecretStore secretStoreResource = default)
         {
             return new CrossTenantSecretStoreBasedAuthCredentials("SecretStoreBasedAuthCredentials", default, secretStoreResource);
         }
@@ -2144,13 +2114,13 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// </summary>
         /// <param name="uri"> Uri to get to the resource. </param>
         /// <param name="secretStoreType"> Gets or sets the type of secret store. </param>
-        /// <returns> A new <see cref="Models.CrossTenantSecretStoreResource"/> instance for mocking. </returns>
-        public static CrossTenantSecretStoreResource CrossTenantSecretStoreResource(Uri uri = default, SecretStoreType secretStoreType = default)
+        /// <returns> A new <see cref="Models.CrossTenantSecretStore"/> instance for mocking. </returns>
+        public static CrossTenantSecretStore CrossTenantSecretStore(Uri uri = default, SecretStoreType secretStoreType = default)
         {
-            return new CrossTenantSecretStoreResource(uri, secretStoreType, default);
+            return new CrossTenantSecretStore(uri, secretStoreType, default);
         }
 
-        /// <summary> Operation Resource. </summary>
+        /// <summary> The status of a Data Protection operation. </summary>
         /// <param name="endsOn"> End time of the operation. </param>
         /// <param name="error">
         /// Required if status == failed or status == canceled. This is the OData v4 error format, used by the RPC and will go into the v2.2 Azure REST API guidelines.
@@ -2158,11 +2128,11 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// </param>
         /// <param name="id"> It should match what is used to GET the operation result. </param>
         /// <param name="name"> It must match the last segment of the `id` field, and will typically be a GUID / system generated value. </param>
-        /// <param name="properties"> End time of the operation. </param>
+        /// <param name="properties"> Additional information about the operation, including the backup job identifier. </param>
         /// <param name="startsOn"> Start time of the operation. </param>
         /// <param name="status"></param>
         /// <returns> A new <see cref="Models.DataProtectionOperationStatusResult"/> instance for mocking. </returns>
-        public static DataProtectionOperationStatusResult DataProtectionOperationStatusResult(DateTimeOffset? endsOn = default, Error error = default, string id = default, string name = default, DataProtectionOperationExtendedInfo properties = default, DateTimeOffset? startsOn = default, string status = default)
+        public static DataProtectionOperationStatusResult DataProtectionOperationStatusResult(DateTimeOffset? endsOn = default, ResponseError error = default, string id = default, string name = default, DataProtectionOperationExtendedInfo properties = default, DateTimeOffset? startsOn = default, string status = default)
         {
             return new DataProtectionOperationStatusResult(
                 endsOn,
