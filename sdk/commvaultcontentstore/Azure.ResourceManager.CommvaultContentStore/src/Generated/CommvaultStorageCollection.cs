@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CommvaultStorageData, CommvaultStorageResource>(new CommvaultStorageDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CommvaultStorageData, CommvaultStorageResource>(new Storages.GetByCloudAccountAsyncCollectionResultOfT(
                 _storagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CommvaultContentStore
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CommvaultStorageData, CommvaultStorageResource>(new CommvaultStorageDataCollectionResultOfT(
+            return new PageableWrapper<CommvaultStorageData, CommvaultStorageResource>(new Storages.GetByCloudAccountCollectionResultOfT(
                 _storagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
