@@ -488,7 +488,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesAgentReferenceAsyncCollectionResultOfT(
+            return new AgentApplications.GetAgentsAsyncCollectionResultOfT(
                 _agentApplicationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -528,7 +528,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesAgentReferenceCollectionResultOfT(
+            return new AgentApplications.GetAgentsCollectionResultOfT(
                 _agentApplicationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
