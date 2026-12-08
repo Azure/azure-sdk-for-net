@@ -314,7 +314,7 @@ namespace Azure.Generator.Management.Providers
                     var method = new MethodProvider(
                         signature,
                         // invoke on a MethodSignature would handle the async extra calls and keyword automatically
-                        Return(This.Invoke(collectionGetSignature).Invoke(resourceGetMethod.Signature)),
+                        Return(new InvokeMethodExpression(null, collectionGetSignature, [.. collectionGetSignature.Parameters.Select(p => (ValueExpression)p)]).Invoke(resourceGetMethod.Signature)),
                         enclosingType);
 
                     // Copy the enhanced XML documentation from the collection's Get method
@@ -328,17 +328,10 @@ namespace Azure.Generator.Management.Providers
             }
         }
 
-        internal IEnumerable<ArrayResponseCollectionResultPlan> ArrayCollectionResultPlans =>
-            _resourceMethods.SelectMany(pair => pair.Value
-                .Where(method => ArrayResponseCollectionResultPlan.IsArrayResponse(method.InputMethod))
-                .Select(method => new ArrayResponseCollectionResultPlan(this, method.InputClient, method.InputMethod,
-                    GetResourceMethodNameOverride(pair.Key, method, false), GetResourceMethodNameOverride(pair.Key, method, true))))
-                .Concat(_nonResourceMethods.Where(method => ArrayResponseCollectionResultPlan.IsArrayResponse(method.InputMethod))
-                    .Select(method => new ArrayResponseCollectionResultPlan(this, method.InputClient, method.InputMethod)));
-
         private static string? GetResourceMethodNameOverride(ResourceClientProvider resource, ResourceMethod method, bool isAsync)
         {
-            var name = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync);
+            var name = ResourceHelpers.GetExtensionOperationMethodName(method.Kind, resource.ResourceName, isAsync,
+                resource.PreserveResourceNameCasing ? resource.PluralResourceName : null);
             // Explicit List client names override the synthesized plural extension method name.
             return method.Kind == ResourceOperationKind.List &&
                 ManagementClientGenerator.Instance.InputLibrary.ClientNameOverriddenMethods.Contains(method.InputMethod) ? null : name;

@@ -1,14 +1,22 @@
 # Release History
 
-## 1.19.0-beta.1 (Unreleased)
+## 1.19.1 (2026-12-08)
+
+### Other Changes
+
+- Clarified that VM Agent platform updates are managed by the platform, cannot be modified through the API, and are planned for deprecation.
+- Added optional default parameter values to `ArmComputeModelFactory` methods.
+
+## 1.19.0 (2026-10-30)
 
 ### Features Added
 
-### Breaking Changes
+- Added `FlexPreferredVmSize` to `VirtualMachineData` and `VirtualMachinePatch` to support FlexProfile preferred VM sizes.
+- Added `PrivateIPAddressPrefixLength` to `VirtualMachineNetworkInterfaceIPConfiguration`, `VirtualMachineScaleSetIPConfiguration` and `VirtualMachineScaleSetUpdateIPConfiguration`.
 
 ### Bugs Fixed
 
-### Other Changes
+- Fixed `CapacityReservationGroupResource` delete operations to poll the long-running operation until completion.
 
 ## 1.18.0 (2026-10-12)
 
