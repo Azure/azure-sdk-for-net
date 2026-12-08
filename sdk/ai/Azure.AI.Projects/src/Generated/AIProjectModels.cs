@@ -62,7 +62,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AIProjectModelsGetModelVersionsCollectionResult(this, name, options);
+                return new GetModelVersionsCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -93,7 +93,7 @@ namespace Azure.AI.Projects
             {
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-                return new AIProjectModelsGetModelVersionsAsyncCollectionResult(this, name, options);
+                return new GetModelVersionsAsyncCollectionResult(this, name, options);
             }
             catch (Exception e)
             {
@@ -112,7 +112,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new AIProjectModelsGetModelVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetModelVersionsCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List all versions of the given ModelVersion. </summary>
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return new AIProjectModelsGetModelVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
+            return new GetModelVersionsAsyncCollectionResultOfT(this, name, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectModelsGetLatestModelVersionsCollectionResult(this, options);
+                return new GetLatestModelVersionsCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -171,7 +171,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectModelsGetLatestModelVersionsAsyncCollectionResult(this, options);
+                return new GetLatestModelVersionsAsyncCollectionResult(this, options);
             }
             catch (Exception e)
             {
@@ -185,7 +185,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<ModelVersion> GetLatestModelVersions(CancellationToken cancellationToken = default)
         {
-            return new AIProjectModelsGetLatestModelVersionsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetLatestModelVersionsCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> List the latest version of each ModelVersion. </summary>
@@ -193,7 +193,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<ModelVersion> GetLatestModelVersionsAsync(CancellationToken cancellationToken = default)
         {
-            return new AIProjectModelsGetLatestModelVersionsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
+            return new GetLatestModelVersionsAsyncCollectionResultOfT(this, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>
@@ -752,42 +752,6 @@ namespace Azure.AI.Projects
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        /// <summary> Retrieves temporary credentials for accessing the storage backing the specified model version. </summary>
-        /// <param name="name"> Name of the model. </param>
-        /// <param name="version"> Version of the model. </param>
-        /// <param name="credentialRequest"> The credential request request body. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="name"/>, <paramref name="version"/> or <paramref name="credentialRequest"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="name"/> or <paramref name="version"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        public virtual ClientResult<DatasetCredential> GetModelCredentials(string name, string version, ModelCredentialRequest credentialRequest, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(name, nameof(name));
-            Argument.AssertNotNullOrEmpty(version, nameof(version));
-            Argument.AssertNotNull(credentialRequest, nameof(credentialRequest));
-
-            ClientResult result = GetModelCredentials(name, version, credentialRequest, cancellationToken.ToRequestOptions());
-            return ClientResult.FromValue((DatasetCredential)result, result.GetRawResponse());
-        }
-
-        /// <summary> Retrieves temporary credentials for accessing the storage backing the specified model version. </summary>
-        /// <param name="name"> Name of the model. </param>
-        /// <param name="version"> Version of the model. </param>
-        /// <param name="credentialRequest"> The credential request request body. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="name"/>, <paramref name="version"/> or <paramref name="credentialRequest"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="name"/> or <paramref name="version"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-        public virtual async Task<ClientResult<DatasetCredential>> GetModelCredentialsAsync(string name, string version, ModelCredentialRequest credentialRequest, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(name, nameof(name));
-            Argument.AssertNotNullOrEmpty(version, nameof(version));
-            Argument.AssertNotNull(credentialRequest, nameof(credentialRequest));
-
-            ClientResult result = await GetModelCredentialsAsync(name, version, credentialRequest, cancellationToken.ToRequestOptions()).ConfigureAwait(false);
-            return ClientResult.FromValue((DatasetCredential)result, result.GetRawResponse());
         }
     }
 }

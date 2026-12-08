@@ -1,5 +1,5 @@
 directory: specification/containerservice/resource-manager/Microsoft.ContainerService/aks
-commit: 53c0f6efe9872c971e8c365e3b0d41a6bd6efd3d
+commit: 57baddd8330ff2438bdef76e903932b6fce26df2
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

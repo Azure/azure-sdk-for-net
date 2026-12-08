@@ -28,9 +28,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
             _value = value;
         }
 
-        /// <summary> Gets the PublicIp. </summary>
-        public static MachineLearningLoadBalancerType PublicIp { get; } = new MachineLearningLoadBalancerType(PublicIpValue);
-
         /// <summary> Gets the InternalLoadBalancer. </summary>
         public static MachineLearningLoadBalancerType InternalLoadBalancer { get; } = new MachineLearningLoadBalancerType(InternalLoadBalancerValue);
 
@@ -50,7 +47,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> Converts a string to a <see cref="MachineLearningLoadBalancerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MachineLearningLoadBalancerType?(string value) => value == null ? null : new MachineLearningLoadBalancerType(value);
+        public static implicit operator MachineLearningLoadBalancerType?(string value) => value == null ? (MachineLearningLoadBalancerType?)null : new MachineLearningLoadBalancerType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

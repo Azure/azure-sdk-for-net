@@ -1,5 +1,5 @@
 directory: specification/compute/resource-manager/Microsoft.Compute/Compute
-commit: 3b2df45a0c8383a1c7e5a58113525708bf2a168e
+commit: 7008c2cc8b5b77327e48462429d2091e4ce22425
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

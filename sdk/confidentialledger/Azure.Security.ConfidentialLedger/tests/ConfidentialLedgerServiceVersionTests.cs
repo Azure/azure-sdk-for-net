@@ -15,10 +15,11 @@ using static Azure.Security.ConfidentialLedger.ConfidentialLedgerClientOptions;
 namespace Azure.Security.ConfidentialLedger.Tests
 {
     /// <summary>
-    /// Unit tests covering the "2026-07-31-preview" service version: that it is now the client
-    /// default, that leaving the version unspecified sends "api-version=2026-07-31-preview" while
-    /// explicitly selecting "2026-02-23" still sends "api-version=2026-02-23" on the wire for
-    /// transaction writes and receipt reads, and that
+    /// Unit tests covering service-version selection: that the latest GA "2026-02-23" is the client
+    /// default for the public parameterless constructor (leaving the version unspecified sends
+    /// "api-version=2026-02-23"), that the experimental configuration constructor uses the same
+    /// "2026-02-23" default, that the selected version is sent on the wire for transaction writes and
+    /// receipt reads, and that
     /// <see cref="TransactionReceipt.ApplicationClaims"/> (and the claim kinds it can contain)
     /// deserialize correctly.
     /// </summary>
@@ -54,9 +55,9 @@ namespace Azure.Security.ConfidentialLedger.Tests
         }
 
         [Test]
-        public async Task DefaultServiceVersionIs_2026_07_31_Preview()
+        public async Task DefaultServiceVersionIs_2026_02_23()
         {
-            // The parameterless constructor must resolve to the new "2026-07-31-preview" version.
+            // The parameterless constructor must resolve to the latest GA "2026-02-23" version.
             string capturedQuery = null;
             var transport = new MockTransport(req =>
             {
@@ -70,10 +71,12 @@ namespace Azure.Security.ConfidentialLedger.Tests
             var client = CreateClient(transport);
             await client.GetReceiptAsync("1.1", new RequestContext());
 
-            Assert.AreEqual("?api-version=2026-07-31-preview", capturedQuery);
+            Assert.AreEqual("?api-version=2026-02-23", capturedQuery);
         }
 
         [Test]
+        // The experimental IConfigurationSection constructor is emitter-generated; it must default to
+        // the same GA api-version ("2026-02-23") as the public parameterless constructor.
         public async Task ConfigurationDefault_SendsExactApiVersionQueryParameter()
         {
             string capturedQuery = null;
@@ -91,19 +94,19 @@ namespace Azure.Security.ConfidentialLedger.Tests
 
             await client.GetReceiptAsync("1.1", new RequestContext());
 
-            Assert.AreEqual("?api-version=2026-07-31-preview", capturedQuery);
+            Assert.AreEqual("?api-version=2026-02-23", capturedQuery);
         }
 
         private static string ExpectedApiVersion(ServiceVersion? version) =>
             version switch
             {
-                ServiceVersion.V2026_02_23 => "2026-02-23",
-                _ => "2026-07-31-preview",
+                ServiceVersion.V2024_12_09_Preview => "2024-12-09-preview",
+                _ => "2026-02-23",
             };
 
         [TestCase(null)]
         [TestCase(ServiceVersion.V2026_02_23)]
-        [TestCase(ServiceVersion.V2026_07_31_Preview)]
+        [TestCase(ServiceVersion.V2024_12_09_Preview)]
         public async Task GetReceipt_SendsExactApiVersionQueryParameter(ServiceVersion? version)
         {
             string capturedQuery = null;
@@ -125,7 +128,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
 
         [TestCase(null)]
         [TestCase(ServiceVersion.V2026_02_23)]
-        [TestCase(ServiceVersion.V2026_07_31_Preview)]
+        [TestCase(ServiceVersion.V2024_12_09_Preview)]
         public async Task PostLedgerEntry_SendsExactApiVersionQueryParameter(ServiceVersion? version)
         {
             string capturedQuery = null;
