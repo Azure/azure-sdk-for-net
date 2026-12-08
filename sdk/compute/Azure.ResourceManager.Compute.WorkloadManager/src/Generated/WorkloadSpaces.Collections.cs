@@ -7,9 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Threading;
-using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
@@ -86,90 +83,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<WorkloadSpaceData>
-        {
-            private readonly WorkloadSpaces _client;
-            private readonly Guid _subscriptionId;
-            private readonly string _resourceGroupName;
-            private readonly RequestContext _context;
-            private readonly string _diagnosticScope;
-
-            /// <summary> Initializes a new instance of GetByResourceGroupAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The WorkloadSpaces client used to send requests. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByResourceGroupAsyncCollectionResultOfT(WorkloadSpaces client, Guid subscriptionId, string resourceGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
-            {
-                _client = client;
-                _subscriptionId = subscriptionId;
-                _resourceGroupName = resourceGroupName;
-                _context = context;
-                _diagnosticScope = diagnosticScope;
-            }
-
-            /// <summary> Gets the pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </summary>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<WorkloadSpaceData>> AsPages(string continuationToken, int? pageSizeHint)
-            {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
-            }
-
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<WorkloadSpaceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
-            {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
-                while (true)
-                {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
-                    {
-                        yield break;
-                    }
-                    WorkloadSpaceListResult result = WorkloadSpaceListResult.FromResponse(response);
-                    nextPage = result.NextLink;
-                    yield return Page<WorkloadSpaceData>.FromValues((IReadOnlyList<WorkloadSpaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
-                    {
-                        yield break;
-                    }
-                }
-            }
-
-            /// <summary> Get next page. </summary>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="nextLink"> The next link to use for the next page of results. </param>
-            /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
-            {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByResourceGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _context) : _client.CreateGetByResourceGroupRequest(_subscriptionId, _resourceGroupName, _context);
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
-                scope.Start();
-                try
-                {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
-                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
-
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
-                    {
-                        throw new RequestFailedException(message.Response);
-                    }
-
-                    return message.Response;
-                }
-                catch (Exception e)
-                {
-                    scope.Failed(e);
-                    throw;
-                }
-            }
-        }
-
         internal partial class GetBySubscriptionCollectionResultOfT : Pageable<WorkloadSpaceData>
         {
             private readonly WorkloadSpaces _client;
@@ -225,87 +138,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
                 try
                 {
                     return _client.Pipeline.ProcessMessage(message, _context);
-                }
-                catch (Exception e)
-                {
-                    scope.Failed(e);
-                    throw;
-                }
-            }
-        }
-
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<WorkloadSpaceData>
-        {
-            private readonly WorkloadSpaces _client;
-            private readonly Guid _subscriptionId;
-            private readonly RequestContext _context;
-            private readonly string _diagnosticScope;
-
-            /// <summary> Initializes a new instance of GetBySubscriptionAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The WorkloadSpaces client used to send requests. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
-            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBySubscriptionAsyncCollectionResultOfT(WorkloadSpaces client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
-            {
-                _client = client;
-                _subscriptionId = subscriptionId;
-                _context = context;
-                _diagnosticScope = diagnosticScope;
-            }
-
-            /// <summary> Gets the pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </summary>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<WorkloadSpaceData>> AsPages(string continuationToken, int? pageSizeHint)
-            {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
-            }
-
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<WorkloadSpaceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
-            {
-                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
-                while (true)
-                {
-                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
-                    if (response is null)
-                    {
-                        yield break;
-                    }
-                    WorkloadSpaceListResult result = WorkloadSpaceListResult.FromResponse(response);
-                    nextPage = result.NextLink;
-                    yield return Page<WorkloadSpaceData>.FromValues((IReadOnlyList<WorkloadSpaceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
-                    if (nextPage == null)
-                    {
-                        yield break;
-                    }
-                }
-            }
-
-            /// <summary> Get next page. </summary>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="nextLink"> The next link to use for the next page of results. </param>
-            /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
-            {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBySubscriptionRequest(nextLink, _subscriptionId, _context) : _client.CreateGetBySubscriptionRequest(_subscriptionId, _context);
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
-                scope.Start();
-                try
-                {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
-                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
-
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
-                    {
-                        throw new RequestFailedException(message.Response);
-                    }
-
-                    return message.Response;
                 }
                 catch (Exception e)
                 {
