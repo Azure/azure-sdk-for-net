@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HorizonDBPrivateEndpointConnectionData, HorizonDBPrivateEndpointConnectionResource>(new HorizonDBPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HorizonDBPrivateEndpointConnectionData, HorizonDBPrivateEndpointConnectionResource>(new HorizonDBPrivateEndpointConnections.GetAllAsyncCollectionResultOfT(
                 _horizonDBPrivateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.HorizonDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HorizonDBPrivateEndpointConnectionData, HorizonDBPrivateEndpointConnectionResource>(new HorizonDBPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<HorizonDBPrivateEndpointConnectionData, HorizonDBPrivateEndpointConnectionResource>(new HorizonDBPrivateEndpointConnections.GetAllCollectionResultOfT(
                 _horizonDBPrivateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
