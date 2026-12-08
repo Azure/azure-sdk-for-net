@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBLogFileType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBLogFileType?(string value) => value == null ? null : new HorizonDBLogFileType(value);
+        public static implicit operator HorizonDBLogFileType?(string value) => value == null ? (HorizonDBLogFileType?)null : new HorizonDBLogFileType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

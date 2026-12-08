@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="PoolComputeModelType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PoolComputeModelType?(string value) => value == null ? null : new PoolComputeModelType(value);
+        public static implicit operator PoolComputeModelType?(string value) => value == null ? (PoolComputeModelType?)null : new PoolComputeModelType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="AiModelManagementStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AiModelManagementStatus?(string value) => value == null ? null : new AiModelManagementStatus(value);
+        public static implicit operator AiModelManagementStatus?(string value) => value == null ? (AiModelManagementStatus?)null : new AiModelManagementStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

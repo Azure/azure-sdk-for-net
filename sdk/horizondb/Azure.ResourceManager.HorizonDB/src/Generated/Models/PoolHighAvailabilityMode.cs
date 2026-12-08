@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="PoolHighAvailabilityMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PoolHighAvailabilityMode?(string value) => value == null ? null : new PoolHighAvailabilityMode(value);
+        public static implicit operator PoolHighAvailabilityMode?(string value) => value == null ? (PoolHighAvailabilityMode?)null : new PoolHighAvailabilityMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

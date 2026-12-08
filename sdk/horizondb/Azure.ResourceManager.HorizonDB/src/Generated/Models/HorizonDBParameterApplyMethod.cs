@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBParameterApplyMethod"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBParameterApplyMethod?(string value) => value == null ? null : new HorizonDBParameterApplyMethod(value);
+        public static implicit operator HorizonDBParameterApplyMethod?(string value) => value == null ? (HorizonDBParameterApplyMethod?)null : new HorizonDBParameterApplyMethod(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

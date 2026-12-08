@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBClusterEncryptionKeyStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBClusterEncryptionKeyStatus?(string value) => value == null ? null : new HorizonDBClusterEncryptionKeyStatus(value);
+        public static implicit operator HorizonDBClusterEncryptionKeyStatus?(string value) => value == null ? (HorizonDBClusterEncryptionKeyStatus?)null : new HorizonDBClusterEncryptionKeyStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

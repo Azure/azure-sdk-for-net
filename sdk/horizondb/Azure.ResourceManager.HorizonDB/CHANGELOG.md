@@ -1,6 +1,6 @@
 # Release History
 
-## 1.0.0-beta.3 (Unreleased)
+## 1.0.0-beta.3 (2026-12-08)
 
 ### Features Added
 
@@ -23,10 +23,6 @@ Firewall-rule access is unchanged: continue using `HorizonDBPoolResource.GetHori
 
 ### Bugs Fixed
 
-- Corrected regional capability resource identifiers. Use `subscription.GetHorizonDBCapability(location)` with an explicit `AzureLocation`; the retained parameterless overload now throws an explanatory `InvalidOperationException` instead of returning an invalid resource identifier.
-- Corrected authentication listing to honor the authentication resource's API-version override independently of the cluster's override.
-- Fixed null handling for flattened patch properties and the cluster's designated-pool getter.
-- Corrected the newly introduced change data capture configuration and destination patch members to `DesiredState`, and the Microsoft Entra authentication patch member to `State`, without changing their JSON contracts.
 - Exposed the compute-capability discriminator as a publicly readable property, including unknown service values.
 
 ### Other Changes

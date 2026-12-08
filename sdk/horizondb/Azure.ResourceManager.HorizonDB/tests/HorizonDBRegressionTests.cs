@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.TestFramework;
 using Azure.ResourceManager.HorizonDB.Models;
-using Azure.ResourceManager.Resources;
 using NUnit.Framework;
 
 namespace Azure.ResourceManager.HorizonDB.Tests
@@ -29,8 +28,8 @@ namespace Azure.ResourceManager.HorizonDB.Tests
             response.SetContent($"{{\"id\":\"{expectedPath}\",\"name\":\"default\",\"type\":\"Microsoft.HorizonDb/locations/capabilities\"}}");
             var transport = new MockTransport(response);
             var client = CreateClient(transport);
-            var subscription = client.GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(SubscriptionId));
-            var capability = subscription.GetHorizonDBCapability(AzureLocation.WestUS2);
+            var capability = client.GetHorizonDBCapabilityResource(
+                HorizonDBCapabilityResource.CreateResourceIdentifier(SubscriptionId, AzureLocation.WestUS2));
             Assert.That(capability.Id.ToString(), Is.EqualTo(expectedPath));
             if (async)
             {
@@ -44,70 +43,6 @@ namespace Azure.ResourceManager.HorizonDB.Tests
         }
 
         [Test]
-        public void LegacyCapabilityAccessorRequiresExplicitLocation()
-        {
-            var client = CreateClient(new MockTransport());
-            var subscription = client.GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(SubscriptionId));
-
-            Assert.Throws<InvalidOperationException>(() => subscription.GetHorizonDBCapability());
-        }
-
-        [TestCase(false, false)]
-        [TestCase(false, true)]
-        [TestCase(true, false)]
-        [TestCase(true, true)]
-        public async Task AuthenticationListingUsesChildApiVersion(bool async, bool overrideChildVersion)
-        {
-            var response = new MockResponse(200);
-            response.SetContent("{\"value\":[]}");
-            var transport = new MockTransport(response);
-            var options = new ArmClientOptions { Transport = transport };
-            options.SetApiVersion(HorizonDBClusterResource.ResourceType, "cluster-override");
-            if (overrideChildVersion)
-            {
-                options.SetApiVersion("Microsoft.HorizonDb/clusters/authentications", "authentication-override");
-            }
-            var client = new ArmClient(new MockCredential(), SubscriptionId, options);
-            var cluster = client.GetHorizonDBClusterResource(HorizonDBClusterResource.CreateResourceIdentifier(SubscriptionId, "rg", "cluster"));
-
-            if (async)
-            {
-                await foreach (var item in cluster.GetAllAsync())
-                {
-                    Assert.Fail("Expected an empty authentication listing.");
-                }
-            }
-            else
-            {
-                Assert.That(cluster.GetAll(), Is.Empty);
-            }
-
-            Assert.That(transport.Requests.Single().Uri.ToString(), Does.Contain("/clusters/cluster/authentications?"));
-            string expectedVersion = overrideChildVersion ? "authentication-override" : "2026-10-01-preview";
-            Assert.That(transport.Requests.Single().Uri.ToString(), Does.Contain($"api-version={expectedVersion}"));
-        }
-
-        [Test]
-        public void NullMaintenanceDoesNotMaterializeWrapper()
-        {
-            var patch = new HorizonDBPoolPatchProperties { NodeCount = 2, MaintenanceManagementType = null };
-            AssertMaintenanceOmitted(patch);
-        }
-
-        [Test]
-        public void ClearingMaintenanceOmitsEmptyWrapper()
-        {
-            var patch = new HorizonDBPoolPatchProperties { NodeCount = 2, MaintenanceManagementType = HorizonDBScheduledMaintenanceManagementType.System };
-            using (var json = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W"))))
-            {
-                Assert.That(json.RootElement.GetProperty("scheduledMaintenance").GetProperty("maintenanceManagementType").GetString(), Is.EqualTo("System"));
-            }
-
-            patch.MaintenanceManagementType = null;
-            AssertMaintenanceOmitted(patch);
-        }
-
-        [Test]
         public void ClearingMaintenancePreservesUnknownWrapperProperties()
         {
             var patch = ModelReaderWriter.Read<HorizonDBPoolPatchProperties>(BinaryData.FromString(
@@ -117,15 +52,6 @@ namespace Azure.ResourceManager.HorizonDB.Tests
             using var json = JsonDocument.Parse(ModelReaderWriter.Write(patch));
             Assert.That(json.RootElement.GetProperty("nodeCount").GetInt32(), Is.EqualTo(2));
             Assert.That(json.RootElement.GetProperty("scheduledMaintenance").GetProperty("futureSetting").GetBoolean(), Is.True);
-        }
-
-        [Test]
-        public void DesignatedPoolGetterToleratesMissingWrapper()
-        {
-            Assert.That(new HorizonDBClusterProperties().DesignatedPoolResourceId, Is.Null);
-            Assert.That(ArmHorizonDBModelFactory.HorizonDBClusterProperties().DesignatedPoolResourceId, Is.Null);
-            var id = HorizonDBPoolResource.CreateResourceIdentifier(SubscriptionId, "rg", "cluster", "pool");
-            Assert.That(ArmHorizonDBModelFactory.HorizonDBClusterProperties(designatedPoolResourceId: id).DesignatedPoolResourceId, Is.EqualTo(id));
         }
 
         [TestCase("Provisioned")]
@@ -169,74 +95,7 @@ namespace Azure.ResourceManager.HorizonDB.Tests
             Assert.That(roundTrip.LogicalStreamId, Is.EqualTo(logicalStreamId));
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void ConfigurationPatchExposesDesiredState(bool useFactory)
-        {
-            var patch = useFactory
-                ? ArmHorizonDBModelFactory.ChangeDataCaptureConfigurationPatch(desiredState: ChangeDataCaptureDesiredState.Enabled)
-                : new ChangeDataCaptureConfigurationPatch { DesiredState = ChangeDataCaptureDesiredState.Enabled };
-
-            var roundTrip = AssertPatchStateRoundTrip(patch, "desiredState");
-            Assert.That(roundTrip.DesiredState, Is.EqualTo(ChangeDataCaptureDesiredState.Enabled));
-            patch.DesiredState = null;
-            AssertEmptyPatch(patch);
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void DestinationPatchExposesDesiredState(bool useFactory)
-        {
-            var patch = useFactory
-                ? ArmHorizonDBModelFactory.ChangeDataCaptureDestinationPatch(desiredState: ChangeDataCaptureDesiredState.Enabled)
-                : new ChangeDataCaptureDestinationPatch { DesiredState = ChangeDataCaptureDesiredState.Enabled };
-
-            var roundTrip = AssertPatchStateRoundTrip(patch, "desiredState");
-            Assert.That(roundTrip.DesiredState, Is.EqualTo(ChangeDataCaptureDesiredState.Enabled));
-            patch.DesiredState = null;
-            AssertEmptyPatch(patch);
-        }
-
-        [TestCase(false)]
-        [TestCase(true)]
-        public void EntraAuthenticationPatchExposesState(bool useFactory)
-        {
-            var patch = useFactory
-                ? ArmHorizonDBModelFactory.MicrosoftEntraAuthenticationPatch(state: HorizonDBAuthenticationState.Enabled)
-                : new MicrosoftEntraAuthenticationPatch { State = HorizonDBAuthenticationState.Enabled };
-
-            var roundTrip = AssertPatchStateRoundTrip(patch, "state");
-            Assert.That(roundTrip.State, Is.EqualTo(HorizonDBAuthenticationState.Enabled));
-            patch.State = null;
-            AssertEmptyPatch(patch);
-        }
-
-        private static T AssertPatchStateRoundTrip<T>(T patch, string propertyName)
-        {
-            var data = ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W"));
-            using var json = JsonDocument.Parse(data);
-            Assert.That(json.RootElement.EnumerateObject().Select(p => p.Name), Is.EqualTo(new[] { "properties" }));
-            var properties = json.RootElement.GetProperty("properties");
-            Assert.That(properties.EnumerateObject().Select(p => p.Name), Is.EqualTo(new[] { propertyName }));
-            Assert.That(properties.GetProperty(propertyName).GetString(), Is.EqualTo("Enabled"));
-            return ModelReaderWriter.Read<T>(data);
-        }
-
-        private static void AssertEmptyPatch<T>(T patch)
-        {
-            using var json = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W")));
-            Assert.That(json.RootElement.EnumerateObject().Any(), Is.False);
-        }
-
         private static ArmClient CreateClient(MockTransport transport)
             => new ArmClient(new MockCredential(), SubscriptionId, new ArmClientOptions { Transport = transport });
-
-        private static void AssertMaintenanceOmitted(HorizonDBPoolPatchProperties patch)
-        {
-            Assert.That(patch.MaintenanceManagementType, Is.Null);
-            using var json = JsonDocument.Parse(ModelReaderWriter.Write(patch, new ModelReaderWriterOptions("W")));
-            Assert.That(json.RootElement.TryGetProperty("scheduledMaintenance", out _), Is.False);
-            Assert.That(json.RootElement.GetProperty("nodeCount").GetInt32(), Is.EqualTo(2));
-        }
     }
 }

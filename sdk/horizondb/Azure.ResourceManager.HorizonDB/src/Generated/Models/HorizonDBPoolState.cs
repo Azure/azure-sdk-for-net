@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBPoolState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBPoolState?(string value) => value == null ? null : new HorizonDBPoolState(value);
+        public static implicit operator HorizonDBPoolState?(string value) => value == null ? (HorizonDBPoolState?)null : new HorizonDBPoolState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

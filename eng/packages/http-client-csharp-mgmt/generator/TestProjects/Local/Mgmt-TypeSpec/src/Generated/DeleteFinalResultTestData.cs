@@ -46,7 +46,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
 
         /// <summary> Gets or sets the Marker. </summary>
         [WirePath("properties.marker")]
-        public string Marker
+        public string DeleteFinalResultTestMarker
         {
             get
             {
@@ -54,19 +54,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
-                if (value is null && Properties is null)
-                {
-                    return;
-                }
                 if (Properties is null)
                 {
                     Properties = new DeleteFinalResultTestProperties();
                 }
                 Properties.Marker = value;
-                if (Properties.IsDeleteFinalResultTestPropertiesEmptyForFlattening())
-                {
-                    Properties = null;
-                }
             }
         }
     }

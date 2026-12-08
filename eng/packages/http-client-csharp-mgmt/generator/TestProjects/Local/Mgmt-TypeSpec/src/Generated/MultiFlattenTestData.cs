@@ -53,19 +53,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
-                if (value is null && Properties is null)
-                {
-                    return;
-                }
                 if (Properties is null)
                 {
                     Properties = new MultiFlattenProperties();
                 }
                 Properties.Channel = value;
-                if (Properties.IsMultiFlattenPropertiesEmptyForFlattening())
-                {
-                    Properties = null;
-                }
             }
         }
 
@@ -79,19 +71,29 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
-                if (value is null && Properties is null)
-                {
-                    return;
-                }
                 if (Properties is null)
                 {
                     Properties = new MultiFlattenProperties();
                 }
                 Properties.Disabled = value;
-                if (Properties.IsMultiFlattenPropertiesEmptyForFlattening())
+            }
+        }
+
+        /// <summary> Must not safe-flatten because its model also has an independent internal property. </summary>
+        [WirePath("properties.independentInternal")]
+        public IndependentInternalPropertyModel IndependentInternal
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IndependentInternal;
+            }
+            set
+            {
+                if (Properties is null)
                 {
-                    Properties = null;
+                    Properties = new MultiFlattenProperties();
                 }
+                Properties.IndependentInternal = value;
             }
         }
 
@@ -105,19 +107,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
-                if (value is null && Properties is null)
-                {
-                    return;
-                }
                 if (Properties is null)
                 {
                     Properties = new MultiFlattenProperties();
                 }
                 Properties.InnerSelectionType = value;
-                if (Properties.IsMultiFlattenPropertiesEmptyForFlattening())
-                {
-                    Properties = null;
-                }
             }
         }
     }

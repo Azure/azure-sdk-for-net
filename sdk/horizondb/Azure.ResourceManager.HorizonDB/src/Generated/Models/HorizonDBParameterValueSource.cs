@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBParameterValueSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBParameterValueSource?(string value) => value == null ? null : new HorizonDBParameterValueSource(value);
+        public static implicit operator HorizonDBParameterValueSource?(string value) => value == null ? (HorizonDBParameterValueSource?)null : new HorizonDBParameterValueSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

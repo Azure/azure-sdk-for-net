@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="ChangeDataCaptureUsageProfile"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChangeDataCaptureUsageProfile?(string value) => value == null ? null : new ChangeDataCaptureUsageProfile(value);
+        public static implicit operator ChangeDataCaptureUsageProfile?(string value) => value == null ? (ChangeDataCaptureUsageProfile?)null : new ChangeDataCaptureUsageProfile(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

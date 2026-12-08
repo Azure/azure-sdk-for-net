@@ -139,6 +139,7 @@ $mgmtEmitterPkg    = Join-Path $RepoRoot "eng" "packages" "http-client-csharp-mg
 $provEmitterPkg    = Join-Path $RepoRoot "eng" "packages" "http-client-csharp-provisioning" "package.json"
 $approvedEmitterPkg = Join-Path $RepoRoot "eng" "azure-typespec-http-client-csharp-emitter-package.json"
 $generationPackagesProps = Join-Path $RepoRoot "eng" "centralpackagemanagement" "Directory.Generation.Packages.props"
+$managementPackagesProps = Join-Path $RepoRoot "eng" "centralpackagemanagement" "overrides" "Azure.Generator.Management.Packages.props"
 
 $azureEmitterVersion   = Get-PackageJsonVersion $azureEmitterPkg
 $mgmtEmitterVersion    = Get-PackageJsonVersion $mgmtEmitterPkg
@@ -151,6 +152,10 @@ $approvedAzureVersion = Get-NpmDependencyVersion $approvedEmitterPkg "@azure-typ
 
 [xml]$generationPackages = Get-Content $generationPackagesProps -Raw
 $azureGeneratorVersion = [string]$generationPackages.Project.PropertyGroup.AzureGeneratorVersion
+if (Test-Path $managementPackagesProps) {
+    [xml]$managementPackages = Get-Content $managementPackagesProps -Raw
+    $azureGeneratorVersion = [string]$managementPackages.Project.PropertyGroup.AzureGeneratorVersion
+}
 
 Assert-VersionNotNewerThanApproved `
     "Management emitter dependency" `
@@ -310,6 +315,7 @@ These are the files where versions are defined:
 | [eng/packages/http-client-csharp-mgmt/package.json](https://github.com/Azure/azure-sdk-for-net/blob/main/eng/packages/http-client-csharp-mgmt/package.json) | Mgmt emitter's dependency on ``@azure-typespec/http-client-csharp`` |
 | [eng/packages/http-client-csharp-provisioning/package.json](https://github.com/Azure/azure-sdk-for-net/blob/main/eng/packages/http-client-csharp-provisioning/package.json) | Provisioning emitter's dependency on ``@azure-typespec/http-client-csharp-mgmt`` |
 | [eng/centralpackagemanagement/Directory.Generation.Packages.props](https://github.com/Azure/azure-sdk-for-net/blob/main/eng/centralpackagemanagement/Directory.Generation.Packages.props) | NuGet versions for generator packages |
+| [eng/centralpackagemanagement/overrides/Azure.Generator.Management.Packages.props](https://github.com/Azure/azure-sdk-for-net/blob/main/eng/centralpackagemanagement/overrides/Azure.Generator.Management.Packages.props) | Management generator's pinned NuGet dependencies |
 "@
 
 $md | Out-File -FilePath $OutputPath -Encoding utf8NoBOM -Force

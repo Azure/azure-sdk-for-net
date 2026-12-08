@@ -119,9 +119,13 @@ namespace Azure.Generator.Management.Visitors
         private static bool IsPublicModelProperty(PropertyProvider property)
         {
             return property.Modifiers.HasFlag(MethodSignatureModifiers.Public)
-                && !IsObsoleteProperty(property)
-                && !IsJsonPatchProperty(property);
+                && IsEffectiveModelProperty(property);
         }
+
+        private static bool IsEffectiveModelProperty(PropertyProvider property)
+            => !IsObsoleteProperty(property)
+                && !IsJsonPatchProperty(property)
+                && !property.Modifiers.HasFlag(MethodSignatureModifiers.Static);
 
 #pragma warning disable SCME0001 // JsonPatch is experimental.
         private static bool IsJsonPatchProperty(PropertyProvider property)
@@ -582,10 +586,13 @@ namespace Azure.Generator.Management.Visitors
                         continue;
                     }
 
-                    // Only safe flatten a model with one effective public property. JsonPatch is an
-                    // infrastructure property and does not contribute to the model's public data shape.
-                    var publicProperties = innerProperties.Where(IsPublicModelProperty).ToArray();
-                    if (publicProperties.Length != 1 || !IsFlattenableProperty(publicProperties[0]))
+                    // Count independent instance properties, but do not count a backing wrapper
+                    // again when its data is already represented by flattened properties.
+                    var flattenedWrappers = innerProperties.OfType<FlattenedPropertyProvider>()
+                        .Select(p => p.FlattenedProperty).ToHashSet();
+                    var effectiveProperties = innerProperties
+                        .Where(p => IsEffectiveModelProperty(p) && !flattenedWrappers.Contains(p)).ToArray();
+                    if (effectiveProperties.Length != 1 || !IsFlattenableProperty(effectiveProperties[0]))
                     {
                         continue;
                     }
@@ -621,15 +628,14 @@ namespace Azure.Generator.Management.Visitors
                 var flattenedProperties = propertyMap.Values.SelectMany(x => x.Select(item => item.FlattenedProperty));
                 model.Update(properties: [.. model.Properties, .. flattenedProperties]);
                 _flattenedModelTypes.Add(model.Type, propertyNameMap);
-                UpdatePublicConstructor(model, propertyNameMap);
             }
-            else if (model.BaseModelProvider is ModelProvider flattenedBase && _flattenedModelTypes.TryGetValue(flattenedBase.Type, out var basePropertyNameMap))
+
+            // A derived model can flatten properties of its own while also inheriting a
+            // flattened constructor parameter. Transform both sets together so its base
+            // initializer agrees with the flattened base constructor.
+            if (TryGetFlattenPropertyInfo(model.Type, out var constructorPropertyNameMap))
             {
-                // This model has no flattenable properties of its own, but its base model was
-                // safe-flattened. The base's public constructor signature changed (e.g. an
-                // ExportDeliveryInfo param became ExportDeliveryDestination), so update this
-                // model's public constructor params and base initializer call to match.
-                UpdatePublicConstructor(model, basePropertyNameMap);
+                UpdatePublicConstructor(model, constructorPropertyNameMap);
             }
         }
 
@@ -691,6 +697,7 @@ namespace Azure.Generator.Management.Visitors
             }
             // make the internalized properties internal
             internalProperty.Update(modifiers: internalProperty.Modifiers & ~MethodSignatureModifiers.Public | MethodSignatureModifiers.Internal);
+            ManagementClientGenerator.Instance.OutputLibrary.RegisterFlattenedModel(propertyModel);
         }
 
         private static PropertyWireInformation? ConstructFlattenPropertyWireInfo(PropertyProvider internalProperty, PropertyProvider innerProperty)
@@ -724,9 +731,9 @@ namespace Azure.Generator.Management.Visitors
             var flattenPropertyName = ResolveFlattenedDateTimePropertyName(
                 model,
                 innerProperty,
-                GetSafeFlattenedPropertyName(model, innerProperty, internalProperty, propertyMap),
+                PropertyHelpers.GetCombinedPropertyName(innerProperty, internalProperty),
                 propertyMap,
-                historicalName => GetSafeFlattenedPropertyName(model, innerProperty, internalProperty, propertyMap, historicalName));
+                historicalName => PropertyHelpers.GetCombinedPropertyName(innerProperty, internalProperty, historicalName)); // TODO: handle name conflicts
 
             // Apply the same historical type preservation as explicit property flattening.
             var shouldLiftToNullable = ShouldLiftToNullable(internalProperty);
@@ -761,6 +768,7 @@ namespace Azure.Generator.Management.Visitors
 
             // make the internalized properties internal
             internalProperty.Update(modifiers: internalProperty.Modifiers & ~MethodSignatureModifiers.Public | MethodSignatureModifiers.Internal);
+            ManagementClientGenerator.Instance.OutputLibrary.RegisterFlattenedModel(modelProvider);
             if (propertyMap.TryGetValue(internalProperty, out var value))
             {
                 value.Add(new(flattenedProperty, internalProperty));
@@ -770,46 +778,6 @@ namespace Azure.Generator.Management.Visitors
                 propertyMap.Add(internalProperty, new List<FlattenPropertyInfo> { new(flattenedProperty, internalProperty) });
             }
             return isFlattened;
-        }
-
-        private static string GetSafeFlattenedPropertyName(
-            ModelProvider model,
-            PropertyProvider innerProperty,
-            PropertyProvider wrapperProperty,
-            IReadOnlyDictionary<PropertyProvider, List<FlattenPropertyInfo>> propertyMap,
-            string? innerPropertyName = null)
-        {
-            var combinedName = PropertyHelpers.GetCombinedPropertyName(innerProperty, wrapperProperty, innerPropertyName);
-            if (wrapperProperty.WireInfo?.SerializedName != "properties")
-            {
-                return combinedName;
-            }
-
-            var previous = model.LastContractView?.Properties.FirstOrDefault(p =>
-                p.Name == combinedName && IsPublicApi(p.Modifiers) &&
-                p.Type.HasSamePublicType(innerProperty.Type, ignoreNullable: true));
-            if (previous is not null && !ModelCompatibilityValidator.IsPropertyRemovalAccepted(model, previous))
-            {
-                return combinedName;
-            }
-
-            var leafName = innerPropertyName ?? innerProperty.Name;
-            var conflictsWithExplicitFlatten =
-                ManagementClientGenerator.Instance.OutputLibrary.OutputFlattenPropertyMap.TryGetValue(model, out var propertiesToFlatten) &&
-                propertiesToFlatten.Any(p => p.Name != wrapperProperty.Name &&
-                    TryGetModelProvider(p.Type, out var nestedModel) &&
-                    PropertyHelpers.GetAllProperties(nestedModel).Any(inner => IsFlattenableProperty(inner) && inner.Name == leafName));
-            // A properties bag contributes settings, not a public type-name prefix.
-            // Keep the combined name when promoting the leaf would hide another member.
-            if (leafName == model.Name || conflictsWithExplicitFlatten ||
-                PropertyHelpers.GetAllProperties(model).Any(p => p != wrapperProperty && p.Name == leafName) ||
-                model.CustomCodeView?.Properties.Any(p => p.Name == leafName) == true ||
-                propertyMap.Values.SelectMany(v => v).Any(info => info.FlattenedProperty.Name == leafName))
-            {
-                return combinedName;
-            }
-
-            return leafName;
         }
 
         private static CSharpType GetFlattenedPropertyType(ModelProvider model, string name, PropertyProvider innerProperty, bool lifted)
@@ -833,10 +801,8 @@ namespace Azure.Generator.Management.Visitors
 
         private static void PreserveConstructorParameterType(ModelProvider model, PropertyProvider flattenedProperty, PropertyProvider innerProperty, bool lifted)
         {
-            // Constructor restoration clones AsParameter, not the historical parameter. Keep
-            // its exact value-type nullability independently of the property's wrapper lifting.
-            // Mixed T/T? overloads cannot share one type; keep the representable
-            // signature without inventing a mapping for the other overload.
+            // Keep constructor parameter nullability independent of the property's wrapper lifting.
+            // Mixed T/T? overloads are restored separately after upstream compatibility processing.
             var parameter = flattenedProperty.AsParameter;
             var previousTypes = model.LastContractView?.Constructors
                 .Where(c => IsPublicApi(c.Signature.Modifiers)

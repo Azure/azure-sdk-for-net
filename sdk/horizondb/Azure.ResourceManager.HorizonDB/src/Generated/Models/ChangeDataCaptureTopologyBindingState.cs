@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="ChangeDataCaptureTopologyBindingState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChangeDataCaptureTopologyBindingState?(string value) => value == null ? null : new ChangeDataCaptureTopologyBindingState(value);
+        public static implicit operator ChangeDataCaptureTopologyBindingState?(string value) => value == null ? (ChangeDataCaptureTopologyBindingState?)null : new ChangeDataCaptureTopologyBindingState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBNodeRole"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBNodeRole?(string value) => value == null ? null : new HorizonDBNodeRole(value);
+        public static implicit operator HorizonDBNodeRole?(string value) => value == null ? (HorizonDBNodeRole?)null : new HorizonDBNodeRole(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

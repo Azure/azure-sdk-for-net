@@ -40,7 +40,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
 
         /// <summary> The managed application definition display name. </summary>
         [WirePath("properties.displayName")]
-        public string DisplayName
+        public string SolutionsApplicationDefinitionDisplayName
         {
             get
             {

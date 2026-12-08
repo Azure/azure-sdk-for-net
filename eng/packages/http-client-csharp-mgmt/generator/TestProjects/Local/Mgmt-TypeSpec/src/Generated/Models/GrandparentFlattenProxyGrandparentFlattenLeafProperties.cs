@@ -40,7 +40,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
         /// <summary> Gets the Disclaimer. </summary>
         [WirePath("properties.disclaimer")]
-        public string Disclaimer
+        public string GrandparentFlattenLeafDisclaimer
         {
             get
             {

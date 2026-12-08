@@ -1,6 +1,6 @@
 # Release History
 
-## 2.4.0-beta.1 (Unreleased)
+## 2.5.0-beta.1 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,15 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+- Upgraded `Microsoft.Azure.SignalR.Management`, `Microsoft.Azure.SignalR`, and `Microsoft.Azure.SignalR.Protocols` from 1.32.0 to 1.34.0, and `Microsoft.Azure.SignalR.Serverless.Protocols` from 1.11.1 to 1.11.2.
+
+## 2.4.0 (2026-11-20)
+
+### Bugs Fixed
+
+- SignalR trigger invocation failures now return a generic error message instead of exposing internal exception details to clients.
+- Fixed SignalR trigger dispatch failures exposing internal exception details or throwing when the exception message contains line breaks.
 
 ## 2.3.0 (2026-11-02)
 

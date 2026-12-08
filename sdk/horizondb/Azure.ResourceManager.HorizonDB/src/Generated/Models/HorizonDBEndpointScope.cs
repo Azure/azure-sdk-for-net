@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBEndpointScope"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBEndpointScope?(string value) => value == null ? null : new HorizonDBEndpointScope(value);
+        public static implicit operator HorizonDBEndpointScope?(string value) => value == null ? (HorizonDBEndpointScope?)null : new HorizonDBEndpointScope(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

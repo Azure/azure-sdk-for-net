@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBParameterGroupSyncStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBParameterGroupSyncStatus?(string value) => value == null ? null : new HorizonDBParameterGroupSyncStatus(value);
+        public static implicit operator HorizonDBParameterGroupSyncStatus?(string value) => value == null ? (HorizonDBParameterGroupSyncStatus?)null : new HorizonDBParameterGroupSyncStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

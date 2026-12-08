@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBMaintenanceEventStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBMaintenanceEventStatus?(string value) => value == null ? null : new HorizonDBMaintenanceEventStatus(value);
+        public static implicit operator HorizonDBMaintenanceEventStatus?(string value) => value == null ? (HorizonDBMaintenanceEventStatus?)null : new HorizonDBMaintenanceEventStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

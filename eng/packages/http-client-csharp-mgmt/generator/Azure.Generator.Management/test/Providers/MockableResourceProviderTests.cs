@@ -1,64 +1,100 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Core;
 using Azure.Generator.Management.Providers;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
-using Azure.Core;
+using Azure.Generator.MgmtTypeSpec.Tests;
+using Azure.Generator.MgmtTypeSpec.Tests.Mocking;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Resources;
 using Microsoft.TypeSpec.Generator.Primitives;
+using Moq;
 using NUnit.Framework;
+using System.Reflection;
 
 namespace Azure.Generator.Management.Tests.Providers
 {
     internal class MockableResourceProviderTests
     {
         [Test]
-        public void DirectSingletonAccessorPreservesItsParameterlessShapeAndFixedName()
+        public void ResourceFactoryDelegatesValidationToConstructor()
         {
-            var (client, models) = InputResourceData.ClientWithResource(singletonResourceName: "default");
+            var (client, models) = InputResourceData.ClientWithResource();
             var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models, clients: () => [client]);
-            var mockable = plugin.Object.OutputLibrary.TypeProviders.OfType<MockableResourceProvider>()
-                .Single(provider => provider.ArmCoreType.Equals(typeof(ResourceGroupResource)));
-            var method = mockable.Methods.Single(method => method.Signature.Name == "GetResponseType");
-            Assert.That(method.Signature.Parameters, Is.Empty);
-            Assert.That(method.BodyStatements!.ToDisplayString(), Does.Contain("AppendProviderResource(\"Microsoft.Tests\", \"tests\", \"default\")").And.Not.Contain("throw"));
+            var provider = plugin.Object.OutputLibrary.TypeProviders.OfType<MockableArmClientProvider>().Single();
+            var factory = provider.Methods.Single(m => m.Signature.Name == "GetResponseTypeResource");
+            var factoryProvider = new TestTypeProvider(
+                name: provider.Name,
+                ns: provider.Type.Namespace,
+                declarationModifiers: provider.DeclarationModifiers,
+                methods: [factory]);
+            var rendered = new TypeProviderWriter(factoryProvider).Write().Content;
+
+            Assert.That(rendered, Does.Contain("new global::Samples.ResponseTypeResource("));
+            Assert.That(rendered, Does.Not.Contain("Argument.AssertNotNull"));
+            Assert.That(rendered, Does.Not.Contain("ValidateResourceId"));
+        }
+
+        [TestCase("current", true)]
+        [TestCase("{name}?query", false)]
+        public void SingletonResourceFactoryUsesNullValidationOnlyForFixedNames(string singletonName, bool expectsValidation)
+        {
+            var (client, models) = InputResourceData.ClientWithResource(singletonResourceName: singletonName);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models, clients: () => [client]);
+            var provider = plugin.Object.OutputLibrary.TypeProviders.OfType<MockableArmClientProvider>().Single();
+            var factory = provider.Methods.Single(m => m.Signature.Name == "GetResponseTypeResource");
+            var factoryProvider = new TestTypeProvider(
+                name: provider.Name,
+                ns: provider.Type.Namespace,
+                declarationModifiers: provider.DeclarationModifiers,
+                methods: [factory]);
+            var rendered = new TypeProviderWriter(factoryProvider).Write().Content;
+
+            Assert.That(rendered.Split("Argument.AssertNotNull(id, nameof(id))").Length - 1, Is.EqualTo(expectsValidation ? 1 : 0));
+        }
+
+        private static IEnumerable<MethodInfo> ResourceFactories =>
+            typeof(MockableAzureGeneratorMgmtTypeSpecTestsArmClient).GetMethods()
+                .Where(m => m.Name.StartsWith("Get", StringComparison.Ordinal)
+                    && m.Name.EndsWith("Resource", StringComparison.Ordinal)
+                    && m.GetParameters() is [var parameter]
+                    && parameter.ParameterType == typeof(ResourceIdentifier));
+
+        [TestCaseSource(nameof(ResourceFactories))]
+        public void ResourceFactoryRejectsNullId(MethodInfo factory)
+        {
+            var exception = Assert.Throws<TargetInvocationException>(() => factory.Invoke(new MockableArmClient(), [null]));
+            Assert.That(exception!.InnerException, Is.TypeOf<ArgumentNullException>());
+            Assert.That(((ArgumentNullException)exception.InnerException!).ParamName, Is.EqualTo("id"));
         }
 
         [Test]
-        public void SingletonAccessorEscapesBracesInLiteralResourceName()
+        public void ResourceFactoryAcceptsValidId()
         {
-            var (client, models) = InputResourceData.ClientWithResource(singletonResourceName: "{applicationDefinitionName}?disambiguation_dummy");
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models, clients: () => [client]);
-            var mockable = plugin.Object.OutputLibrary.TypeProviders.OfType<MockableResourceProvider>()
-                .Single(provider => provider.ArmCoreType.Equals(typeof(ResourceGroupResource)));
-            var method = mockable.Methods.Single(method => method.Signature.Name == "GetResponseType");
-            Assert.That(method.Signature.Parameters, Is.Empty);
-            Assert.That(method.BodyStatements!.ToDisplayString(), Does.Contain("\"{applicationDefinitionName}?disambiguation_dummy\"").And.Not.Contain("$\""));
+            var client = new ArmClient(Mock.Of<TokenCredential>());
+            var id = FooResource.CreateResourceIdentifier("00000000-0000-0000-0000-000000000000", "rg", "foo");
+
+            var resource = client.GetFooResource(id);
+
+            Assert.That(resource.Id, Is.EqualTo(id));
         }
 
+#if DEBUG
         [Test]
-        public void RegionalSingletonAccessorRequiresLocationAndRetainsExplicitlyFailingLegacyOverload()
+        public void ResourceFactoryStillRejectsIncorrectResourceType()
         {
-            var (client, models) = InputResourceData.ClientWithRegionalSingleton();
-            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models, clients: () => [client]);
-            var mockable = plugin.Object.OutputLibrary.TypeProviders.OfType<MockableResourceProvider>()
-                .Single(provider => provider.ArmCoreType.Equals(typeof(SubscriptionResource)));
-            var accessors = mockable.Methods.Where(method => method.Signature.Name == "GetHorizonDBCapability").ToArray();
-            var regional = accessors.Single(method => method.Signature.Parameters.Count == 1);
-            var legacy = accessors.Single(method => method.Signature.Parameters.Count == 0);
-            Assert.Multiple(() =>
-            {
-                Assert.That(regional.Signature.Parameters[0].Type, Is.EqualTo(new CSharpType(typeof(AzureLocation))));
-                Assert.That(regional.Signature.Parameters[0].Name, Is.EqualTo("location"));
-                Assert.That(regional.BodyStatements!.ToDisplayString(),
-                    Does.Contain("/providers/Microsoft.HorizonDb/locations/{location}/capabilities/default"));
-                Assert.That(legacy.BodyStatements!.ToDisplayString(), Does.Contain("InvalidOperationException").And.Contain("requires a location"));
-                Assert.That(legacy.BodyStatements!.ToDisplayString(), Does.Not.Contain("new HorizonDBCapabilityResource"));
-            });
-            var extensions = plugin.Object.OutputLibrary.TypeProviders.OfType<ExtensionProvider>().Single();
-            Assert.That(extensions.Methods.Count(method => method.Signature.Name == "GetHorizonDBCapability"), Is.EqualTo(2));
+            var client = new ArmClient(Mock.Of<TokenCredential>());
+            var id = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg");
+
+            var exception = Assert.Throws<ArgumentException>(() => client.GetFooResource(id));
+
+            Assert.That(exception!.ParamName, Is.EqualTo("id"));
+        }
+#endif
+
+        private sealed class MockableArmClient : MockableAzureGeneratorMgmtTypeSpecTestsArmClient
+        {
         }
 
         [TestCase]

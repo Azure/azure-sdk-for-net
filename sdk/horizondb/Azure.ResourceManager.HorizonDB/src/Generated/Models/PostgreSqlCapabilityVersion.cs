@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="PostgreSqlCapabilityVersion"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PostgreSqlCapabilityVersion?(string value) => value == null ? null : new PostgreSqlCapabilityVersion(value);
+        public static implicit operator PostgreSqlCapabilityVersion?(string value) => value == null ? (PostgreSqlCapabilityVersion?)null : new PostgreSqlCapabilityVersion(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

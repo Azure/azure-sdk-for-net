@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBScheduledMaintenanceManagementType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBScheduledMaintenanceManagementType?(string value) => value == null ? null : new HorizonDBScheduledMaintenanceManagementType(value);
+        public static implicit operator HorizonDBScheduledMaintenanceManagementType?(string value) => value == null ? (HorizonDBScheduledMaintenanceManagementType?)null : new HorizonDBScheduledMaintenanceManagementType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

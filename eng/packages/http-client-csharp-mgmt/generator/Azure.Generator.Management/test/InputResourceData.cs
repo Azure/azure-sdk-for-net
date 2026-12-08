@@ -10,78 +10,9 @@ namespace Azure.Generator.Management.Tests.Common
 {
     internal static class InputResourceData
     {
-        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithRegionalSingleton()
-        {
-            const string path = "/subscriptions/{subscriptionId}/providers/Microsoft.HorizonDb/locations/{location}/capabilities/default";
-            var model = InputFactory.Model("HorizonDBCapabilityData", usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
-                properties: [
-                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
-                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
-                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true)]);
-            var locationType = InputFactory.Primitive.String("azureLocation", "Azure.Core.azureLocation");
-            var operation = InputFactory.Operation("get", path: path,
-                responses: [InputFactory.OperationResponse([200], model)],
-                parameters: [
-                    InputFactory.PathParameter("subscriptionId", InputPrimitiveType.String, isRequired: true),
-                    InputFactory.PathParameter("location", locationType, isRequired: true)]);
-            var method = InputFactory.BasicServiceMethod("get", operation, crossLanguageDefinitionId: Guid.NewGuid().ToString(),
-                parameters: [
-                    InputFactory.MethodParameter("subscriptionId", InputPrimitiveType.String, location: InputRequestLocation.Path, isRequired: true),
-                    InputFactory.MethodParameter("location", locationType, location: InputRequestLocation.Path, isRequired: true)]);
-            var resourceMethod = new ResourceMethod(ResourceOperationKind.Read, method, new RequestPathPattern(path),
-                new ArmScopeInfo(ResourceScope.Subscription, RequestPathPattern.Subscription, null), null!);
-            var decorator = BuildArmProviderSchema(model, [resourceMethod], new RequestPathPattern(path),
-                "Microsoft.HorizonDb/locations/capabilities", "default", ResourceScope.Subscription, "HorizonDBCapability", resourceNameIsExplicit: true);
-            return (InputFactory.Client("Capabilities", methods: [method], decorators: [decorator]), [model]);
-        }
-
-        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithChildListOnParentResource(bool separateListClient = false, bool unrelatedListRoute = false, bool pagingAction = false, bool nonListAction = false)
-        {
-            var (client, models) = ClientWithResource();
-            var read = client.Methods.Single(method => method.Name == "get");
-            var pageModel = InputFactory.Model("AuthenticationPage", usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json,
-                properties: [InputFactory.Property("value", InputFactory.Array(models[0])), InputFactory.Property("nextLink", InputPrimitiveType.Url)]);
-            var operation = InputFactory.Operation("getAuthentications",
-                path: unrelatedListRoute
-                    ? "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/authentications"
-                    : read.Operation.Path + "/authentications",
-                responses: [InputFactory.OperationResponse([200], pagingAction ? pageModel : models[0])],
-                parameters: [.. read.Operation.Parameters,
-                    InputFactory.QueryParameter("apiVersion", InputPrimitiveType.String, isRequired: true, isApiVersion: true,
-                        serializedName: "api-version", scope: InputParameterScope.Client,
-                        defaultValue: new InputConstant("2023-01-01", InputPrimitiveType.String))]);
-            InputServiceMethod method = pagingAction
-                ? InputFactory.PagingServiceMethod("getAuthentications", operation, parameters: read.Parameters,
-                    pagingMetadata: InputFactory.NextLinkPagingMetadata("value", "nextLink", InputResponseLocation.Body))
-                : InputFactory.BasicServiceMethod("getAuthentications", operation, parameters: read.Parameters,
-                    crossLanguageDefinitionId: Guid.NewGuid().ToString());
-            var path = new RequestPathPattern(read.Operation.Path);
-            var scope = new ArmScopeInfo(ResourceScope.ResourceGroup, RequestPathPattern.ResourceGroup, null);
-            var resourceMethods = new List<ResourceMethod> {
-                new(ResourceOperationKind.Read, read, path, scope, null!),
-                new(pagingAction || nonListAction ? ResourceOperationKind.Action : ResourceOperationKind.List,
-                    method, new RequestPathPattern(operation.Path), scope, null!)
-            };
-            foreach (var resourceMethod in resourceMethods)
-            {
-                resourceMethod.InputMethod.Operation.Update(parameters: [.. resourceMethod.InputMethod.Operation.Parameters.Where(p => !p.IsApiVersion),
-                    InputFactory.QueryParameter("apiVersion", InputPrimitiveType.String, isRequired: true, isApiVersion: true,
-                        serializedName: "api-version", scope: InputParameterScope.Client,
-                        defaultValue: new InputConstant("2023-01-01", InputPrimitiveType.String))]);
-            }
-            var decorator = BuildArmProviderSchema(models[0], resourceMethods, path, "Microsoft.Tests/tests", null, ResourceScope.ResourceGroup, "ResponseType");
-            if (separateListClient)
-            {
-                var parent = InputFactory.Client("Clusters", methods: [read], decorators: [decorator]);
-                return (InputFactory.Client("Authentications", methods: [method], parent: parent), pagingAction ? [.. models, pageModel] : models);
-            }
-            return (InputFactory.Client("Authentications", methods: [read, method], decorators: [decorator]), pagingAction ? [.. models, pageModel] : models);
-        }
-
-        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithResource(bool includeCheckExistence = false, string resourceName = "ResponseType", bool includeZonesList = false, bool isInputModel = false, bool isTagsReadOnly = false, bool includeGetQueryParameter = false, bool isDynamicModel = false, IReadOnlyList<InputModelProperty>? additionalProperties = null, InputModelType? baseModel = null, bool? resourceNameIsExplicit = null, string? singletonResourceName = null)
+        public static (InputClient InputClient, IReadOnlyList<InputModelType> InputModels) ClientWithResource(bool includeCheckExistence = false, string resourceName = "ResponseType", bool includeZonesList = false, bool isInputModel = false, bool isTagsReadOnly = false, bool includeGetQueryParameter = false, bool isDynamicModel = false, IReadOnlyList<InputModelProperty>? additionalProperties = null, InputModelType? baseModel = null, bool? resourceNameIsExplicit = null, string? singletonResourceName = null, bool includeCheckExistenceQueryParameter = false, bool headResourceGroupIsGuid = false, bool headResourceGroupSkipEncoding = false, bool headNameSkipEncoding = false, bool headIsInternal = false, string resourceModelName = "ResponseType")
         {
             const string TestClientName = "TestClient";
-            const string ResourceModelName = "ResponseType";
             List<InputModelProperty> properties =
             [
                 InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
@@ -104,7 +35,7 @@ namespace Azure.Generator.Management.Tests.Common
                 usage |= InputModelTypeUsage.Input;
             }
 
-            var responseModel = InputFactory.Model(ResourceModelName,
+            var responseModel = InputFactory.Model(resourceModelName,
                         usage: usage,
                         properties: properties,
                         baseModel: baseModel,
@@ -128,7 +59,19 @@ namespace Azure.Generator.Management.Tests.Common
             var getOperation = InputFactory.Operation(name: "get", responses: [responseType], parameters: [.. getOperationParameters], path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/tests/{testName}");
             var createOperation = InputFactory.Operation(name: "createTest", responses: [responseType], parameters: [subsIdOpParameter, rgOpParameter, testNameOpParameter, dataOpParameter], path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/tests/{testName}", httpMethod: "PUT");
             var updateOperation = InputFactory.Operation(name: "update", responses: [responseType], parameters: [subsIdOpParameter, rgOpParameter, testNameOpParameter, dataOpParameter], path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/tests/{testName}", httpMethod: "PATCH");
-            var checkExistenceOperation = InputFactory.Operation(name: "checkExistence", responses: [noContentResponseType], parameters: [subsIdOpParameter, rgOpParameter, testNameOpParameter], path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/tests/{testName}", httpMethod: "HEAD");
+            var headQueryOpParameter = InputFactory.QueryParameter("headToken", InputPrimitiveType.String, isRequired: true);
+            var headResourceGroupOpParameter = headResourceGroupIsGuid || headResourceGroupSkipEncoding
+                ? InputFactory.PathParameter("resourceGroupName", headResourceGroupIsGuid ? uuidType : InputPrimitiveType.String, isRequired: true, skipUrlEncoding: headResourceGroupSkipEncoding)
+                : rgOpParameter;
+            var headNameOpParameter = headNameSkipEncoding
+                ? InputFactory.PathParameter("testName", InputPrimitiveType.String, isRequired: true, skipUrlEncoding: true)
+                : testNameOpParameter;
+            List<InputParameter> headOperationParameters = [subsIdOpParameter, headResourceGroupOpParameter, headNameOpParameter];
+            if (includeCheckExistenceQueryParameter)
+            {
+                headOperationParameters.Add(headQueryOpParameter);
+            }
+            var checkExistenceOperation = InputFactory.Operation(name: "checkExistence", responses: [noContentResponseType], parameters: [.. headOperationParameters], path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/tests/{testName}", httpMethod: "HEAD");
             // the method parameters
             var subscriptionIdParameter = InputFactory.MethodParameter("subscriptionId", uuidType, location: InputRequestLocation.Path);
             var resourceGroupParameter = InputFactory.MethodParameter("resourceGroupName", InputPrimitiveType.String, location: InputRequestLocation.Path);
@@ -143,7 +86,13 @@ namespace Azure.Generator.Management.Tests.Common
             var getMethod = InputFactory.BasicServiceMethod("get", getOperation, parameters: [.. getMethodParameters], crossLanguageDefinitionId: Guid.NewGuid().ToString());
             var createMethod = InputFactory.BasicServiceMethod("createTest", createOperation, parameters: [testNameParameter, subscriptionIdParameter, resourceGroupParameter, dataParameter], crossLanguageDefinitionId: Guid.NewGuid().ToString());
             var updateMethod = InputFactory.BasicServiceMethod("update", updateOperation, parameters: [testNameParameter, subscriptionIdParameter, resourceGroupParameter, dataParameter], crossLanguageDefinitionId: Guid.NewGuid().ToString());
-            var checkExistenceMethod = InputFactory.BasicServiceMethod("checkExistence", checkExistenceOperation, parameters: [testNameParameter, subscriptionIdParameter, resourceGroupParameter], crossLanguageDefinitionId: Guid.NewGuid().ToString());
+            var headResourceGroupParameter = headResourceGroupIsGuid ? InputFactory.MethodParameter("resourceGroupName", uuidType, location: InputRequestLocation.Path) : resourceGroupParameter;
+            List<InputMethodParameter> headMethodParameters = [testNameParameter, subscriptionIdParameter, headResourceGroupParameter];
+            if (includeCheckExistenceQueryParameter)
+            {
+                headMethodParameters.Add(InputFactory.MethodParameter("headToken", InputPrimitiveType.String, location: InputRequestLocation.Query, isRequired: true));
+            }
+            var checkExistenceMethod = InputFactory.BasicServiceMethod("checkExistence", checkExistenceOperation, access: headIsInternal ? "internal" : "public", parameters: [.. headMethodParameters], crossLanguageDefinitionId: Guid.NewGuid().ToString());
 
             var resourceIdPattern = new RequestPathPattern("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Tests/tests/{testName}");
             var resourceMethods = new List<ResourceMethod>

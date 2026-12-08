@@ -961,7 +961,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
         /// <returns> A new <see cref="Models.ActivateChangeDataCaptureIdentityResult"/> instance for mocking. </returns>
         public static ActivateChangeDataCaptureIdentityResult ActivateChangeDataCaptureIdentityResult(ResourceIdentifier targetIdentityAssignmentResourceId = default, ResourceIdentifier previousIdentityAssignmentResourceId = default)
         {
-            return new ActivateChangeDataCaptureIdentityResult(default, targetIdentityAssignmentResourceId, previousIdentityAssignmentResourceId, default);
+            return new ActivateChangeDataCaptureIdentityResult("Succeeded", targetIdentityAssignmentResourceId, previousIdentityAssignmentResourceId, default);
         }
 
         /// <summary> A user-assigned managed identity authorized for a HorizonDB change data capture destination. </summary>

@@ -45,11 +45,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
 
         /// <summary> Gets the Thumbprint. </summary>
         [WirePath("properties.thumbprint")]
-        public string Thumbprint
+        public string TestCertificateThumbprint
         {
             get
             {
-                return Properties is null ? default : Properties.Thumbprint;
+                return Properties.Thumbprint;
             }
         }
     }

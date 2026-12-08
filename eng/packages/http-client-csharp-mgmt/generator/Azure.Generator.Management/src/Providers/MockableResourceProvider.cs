@@ -246,7 +246,7 @@ namespace Azure.Generator.Management.Providers
                     New.Instance(
                         resource.Type,
                         This.As<ArmResource>().Client(),
-                        resource.BuildSingletonResourceIdentifier(This.As<ArmResource>().Id())));
+                        BuildSingletonResourceIdentifier(This.As<ArmResource>().Id(), resource.ResourceTypeValue, resource.SingletonResourceName!)));
                 var method = new MethodProvider(
                     resourceMethodSignature,
                     bodyStatement,
@@ -260,10 +260,6 @@ namespace Azure.Generator.Management.Providers
                 }
 
                 yield return method;
-                if (resource.BuildLegacySingletonAccessor(this) is { } legacyAccessor)
-                {
-                    yield return legacyAccessor;
-                }
             }
             else
             {
@@ -318,7 +314,7 @@ namespace Azure.Generator.Management.Providers
                     var method = new MethodProvider(
                         signature,
                         // invoke on a MethodSignature would handle the async extra calls and keyword automatically
-                        Return(This.Invoke(collectionGetSignature).Invoke(resourceGetMethod.Signature)),
+                        Return(new InvokeMethodExpression(null, collectionGetSignature, [.. collectionGetSignature.Parameters.Select(p => (ValueExpression)p)]).Invoke(resourceGetMethod.Signature)),
                         enclosingType);
 
                     // Copy the enhanced XML documentation from the collection's Get method

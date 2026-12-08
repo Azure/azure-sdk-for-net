@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBClusterIdentityType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBClusterIdentityType?(string value) => value == null ? null : new HorizonDBClusterIdentityType(value);
+        public static implicit operator HorizonDBClusterIdentityType?(string value) => value == null ? (HorizonDBClusterIdentityType?)null : new HorizonDBClusterIdentityType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

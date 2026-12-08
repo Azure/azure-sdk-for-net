@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBClusterBackupGeoRedundancyState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBClusterBackupGeoRedundancyState?(string value) => value == null ? null : new HorizonDBClusterBackupGeoRedundancyState(value);
+        public static implicit operator HorizonDBClusterBackupGeoRedundancyState?(string value) => value == null ? (HorizonDBClusterBackupGeoRedundancyState?)null : new HorizonDBClusterBackupGeoRedundancyState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

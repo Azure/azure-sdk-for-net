@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="ChangeDataCaptureDesiredState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChangeDataCaptureDesiredState?(string value) => value == null ? null : new ChangeDataCaptureDesiredState(value);
+        public static implicit operator ChangeDataCaptureDesiredState?(string value) => value == null ? (ChangeDataCaptureDesiredState?)null : new ChangeDataCaptureDesiredState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

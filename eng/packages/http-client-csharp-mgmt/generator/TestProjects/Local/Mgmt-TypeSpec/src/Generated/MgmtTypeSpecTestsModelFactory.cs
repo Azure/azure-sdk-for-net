@@ -219,12 +219,12 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 default);
         }
 
-        /// <summary> The FooActionRequest. </summary>
+        /// <summary> The FooActionContent. </summary>
         /// <param name="id"></param>
-        /// <returns> A new <see cref="Models.FooActionRequest"/> instance for mocking. </returns>
-        public static FooActionRequest FooActionRequest(string id = default)
+        /// <returns> A new <see cref="Models.FooActionContent"/> instance for mocking. </returns>
+        public static FooActionContent FooActionContent(string id = default)
         {
-            return new FooActionRequest(id, default);
+            return new FooActionContent(id, default);
         }
 
         /// <summary> The FooActionResult. </summary>
@@ -377,8 +377,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="boolValue"> boolean value. </param>
         /// <param name="floatValue"> float value. </param>
         /// <param name="doubleValue"> double value. </param>
+        /// <param name="trackedResource"> Common ARM types used as properties must use framework deserialization. </param>
         /// <returns> A new <see cref="Models.BarProperties"/> instance for mocking. </returns>
-        public static BarProperties BarProperties(Uri serviceUri = default, string something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default)
+        public static BarProperties BarProperties(Uri serviceUri = default, string something = default, bool? boolValue = default, float? floatValue = default, double? doubleValue = default, TrackedResourceData trackedResource = default)
         {
             return new BarProperties(
                 serviceUri,
@@ -386,6 +387,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 boolValue,
                 floatValue,
                 doubleValue,
+                trackedResource,
                 default);
         }
 
@@ -647,16 +649,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="prop"> Gets or sets the Prop. </param>
+        /// <param name="endpointProp"> Gets or sets the Prop. </param>
         /// <returns> A new <see cref="Tests.EndpointResourceData"/> instance for mocking. </returns>
-        public static EndpointResourceData EndpointResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string prop = default)
+        public static EndpointResourceData EndpointResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string endpointProp = default)
         {
             return new EndpointResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                prop is null ? default : new EndpointProperties(prop, default),
+                endpointProp is null ? default : new EndpointProperties(endpointProp, default),
                 default);
         }
 
@@ -680,10 +682,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
         /// <param name="type"> The resource type. </param>
-        /// <returns> A new <see cref="Models.CheckNameAvailabilityRequest"/> instance for mocking. </returns>
-        public static CheckNameAvailabilityRequest CheckNameAvailabilityRequest(string name = default, string @type = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new CheckNameAvailabilityRequest(name, @type, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The CheckNameAvailabilityResult. </summary>
@@ -760,16 +762,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="sku"> Gets the Sku. </param>
+        /// <param name="hciVmInstanceSku"> Gets the Sku. </param>
         /// <returns> A new <see cref="Tests.HciVmInstanceData"/> instance for mocking. </returns>
-        public static HciVmInstanceData HciVmInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string sku = default)
+        public static HciVmInstanceData HciVmInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string hciVmInstanceSku = default)
         {
             return new HciVmInstanceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                sku is null ? default : new HciVmInstanceProperties(sku, default),
+                hciVmInstanceSku is null ? default : new HciVmInstanceProperties(hciVmInstanceSku, default),
                 default);
         }
 
@@ -870,10 +872,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <summary> Request for querying network sibling set. </summary>
         /// <param name="location"> Location to query. </param>
         /// <param name="subscriptionId"> Subscription ID to query. </param>
-        /// <returns> A new <see cref="Models.QueryNetworkSiblingSetRequest"/> instance for mocking. </returns>
-        public static QueryNetworkSiblingSetRequest QueryNetworkSiblingSetRequest(string location = default, string subscriptionId = default)
+        /// <returns> A new <see cref="Models.QueryNetworkSiblingSetContent"/> instance for mocking. </returns>
+        public static QueryNetworkSiblingSetContent QueryNetworkSiblingSetContent(string location = default, string subscriptionId = default)
         {
-            return new QueryNetworkSiblingSetRequest(location, subscriptionId, default);
+            return new QueryNetworkSiblingSetContent(location, subscriptionId, default);
         }
 
         /// <summary>
@@ -966,12 +968,12 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 default);
         }
 
-        /// <summary> The SAPAvailabilityZoneDetailsRequest. </summary>
+        /// <summary> The SAPAvailabilityZoneDetailsContent. </summary>
         /// <param name="preferredAvailabilityZone"> The preferred availability zone. </param>
-        /// <returns> A new <see cref="Models.SAPAvailabilityZoneDetailsRequest"/> instance for mocking. </returns>
-        public static SAPAvailabilityZoneDetailsRequest SAPAvailabilityZoneDetailsRequest(string preferredAvailabilityZone = default)
+        /// <returns> A new <see cref="Models.SAPAvailabilityZoneDetailsContent"/> instance for mocking. </returns>
+        public static SAPAvailabilityZoneDetailsContent SAPAvailabilityZoneDetailsContent(string preferredAvailabilityZone = default)
         {
-            return new SAPAvailabilityZoneDetailsRequest(preferredAvailabilityZone, default);
+            return new SAPAvailabilityZoneDetailsContent(preferredAvailabilityZone, default);
         }
 
         /// <summary> The SAPAvailabilityZoneDetailsResult. </summary>
@@ -1020,11 +1022,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             return new ExtendedLocationOptionalModel(name, @type, default);
         }
 
-        /// <param name="description"> The description of the best practice. </param>
+        /// <param name="bestPracticeUpdateDescription"> The description of the best practice. </param>
         /// <returns> A new <see cref="Models.BestPracticeUpdate"/> instance for mocking. </returns>
-        public static BestPracticeUpdate BestPracticeUpdate(string description = default)
+        public static BestPracticeUpdate BestPracticeUpdate(string bestPracticeUpdateDescription = default)
         {
-            return new BestPracticeUpdate(description is null ? default : new BestPracticeUpdateProperties(description, default), default);
+            return new BestPracticeUpdate(bestPracticeUpdateDescription is null ? default : new BestPracticeUpdateProperties(bestPracticeUpdateDescription, default), default);
         }
 
         /// <summary> Test resource with nullable ResourceType properties. </summary>
@@ -1567,6 +1569,14 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             return new HcrpConfigurationAssignmentProperties(configurationName, machineComplianceStatus, default);
         }
 
+        /// <summary> A public wire property plus independent internal state supplied by customization. </summary>
+        /// <param name="value"> Public value that must remain nested when the model has independent internal state. </param>
+        /// <returns> A new <see cref="Models.IndependentInternalPropertyModel"/> instance for mocking. </returns>
+        public static IndependentInternalPropertyModel IndependentInternalPropertyModel(string value = default)
+        {
+            return new IndependentInternalPropertyModel(value, default);
+        }
+
         /// <summary>
         /// Test resource for verifying explicit ResourceName on ExtensionOperations.
         /// Same model used by two different extension interfaces with different parent paths.
@@ -1604,9 +1614,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="marker"> Gets or sets the Marker. </param>
+        /// <param name="deleteFinalResultTestMarker"> Gets or sets the Marker. </param>
         /// <returns> A new <see cref="Tests.DeleteFinalResultTestData"/> instance for mocking. </returns>
-        public static DeleteFinalResultTestData DeleteFinalResultTestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string marker = default)
+        public static DeleteFinalResultTestData DeleteFinalResultTestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string deleteFinalResultTestMarker = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1617,7 +1627,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                marker is null ? default : new DeleteFinalResultTestProperties(marker, default),
+                deleteFinalResultTestMarker is null ? default : new DeleteFinalResultTestProperties(deleteFinalResultTestMarker, default),
                 default);
         }
 
@@ -1627,9 +1637,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="description"> Gets or sets the Description. </param>
+        /// <param name="customBaseTypeResourceDescription"> Gets or sets the Description. </param>
         /// <returns> A new <see cref="Models.CustomBaseTypeResourceData"/> instance for mocking. </returns>
-        public static CustomBaseTypeResourceData CustomBaseTypeResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string description = default)
+        public static CustomBaseTypeResourceData CustomBaseTypeResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string customBaseTypeResourceDescription = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1640,7 +1650,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                description is null ? default : new CustomBaseTypeResourceProperties(description, default),
+                customBaseTypeResourceDescription is null ? default : new CustomBaseTypeResourceProperties(customBaseTypeResourceDescription, default),
                 default);
         }
 
@@ -1648,16 +1658,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="thumbprint"> Gets the Thumbprint. </param>
+        /// <param name="testCertificateThumbprint"> Gets the Thumbprint. </param>
         /// <returns> A new <see cref="Tests.TestCertificateData"/> instance for mocking. </returns>
-        public static TestCertificateData TestCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string thumbprint = default)
+        public static TestCertificateData TestCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string testCertificateThumbprint = default)
         {
             return new TestCertificateData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                thumbprint is null ? default : new TestCertificateProperties(thumbprint, default),
+                testCertificateThumbprint is null ? default : new TestCertificateProperties(testCertificateThumbprint, default),
                 default);
         }
 
@@ -1728,9 +1738,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="eTag"> Resource Etag. </param>
-        /// <param name="something"> A simple string property. </param>
+        /// <param name="containerItemLikeSomething"> A simple string property. </param>
         /// <returns> A new <see cref="Models.ContainerItemLike"/> instance for mocking. </returns>
-        public static ContainerItemLike ContainerItemLike(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string eTag = default, string something = default)
+        public static ContainerItemLike ContainerItemLike(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string eTag = default, string containerItemLikeSomething = default)
         {
             return new ContainerItemLike(
                 id,
@@ -1739,7 +1749,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 eTag,
                 default,
-                something is null ? default : new ContainerItemLikeProperties(something, default));
+                containerItemLikeSomething is null ? default : new ContainerItemLikeProperties(containerItemLikeSomething, default));
         }
 
         /// <summary> Entity Resource Like. </summary>
@@ -1868,9 +1878,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="description"> Gets or sets the Description. </param>
+        /// <param name="typeAPolyDeviceDescription"> Gets or sets the Description. </param>
         /// <returns> A new <see cref="Models.TypeAPolyDevice"/> instance for mocking. </returns>
-        public static TypeAPolyDevice TypeAPolyDevice(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default)
+        public static TypeAPolyDevice TypeAPolyDevice(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string typeAPolyDeviceDescription = default)
         {
             return new TypeAPolyDevice(
                 id,
@@ -1879,7 +1889,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 "TypeA",
                 default,
-                description is null ? default : new TypeAPolyDeviceProperties(description, default));
+                typeAPolyDeviceDescription is null ? default : new TypeAPolyDeviceProperties(typeAPolyDeviceDescription, default));
         }
 
         /// <summary> Paged collection of GrandparentFlattenLeaf items. </summary>
@@ -1898,9 +1908,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="identifierUniqueId"> Gets the UniqueId. </param>
-        /// <param name="disclaimer"> Gets the Disclaimer. </param>
+        /// <param name="grandparentFlattenLeafDisclaimer"> Gets the Disclaimer. </param>
         /// <returns> A new <see cref="Models.GrandparentFlattenLeaf"/> instance for mocking. </returns>
-        public static GrandparentFlattenLeaf GrandparentFlattenLeaf(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string identifierUniqueId = default, string disclaimer = default)
+        public static GrandparentFlattenLeaf GrandparentFlattenLeaf(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string identifierUniqueId = default, string grandparentFlattenLeafDisclaimer = default)
         {
             return new GrandparentFlattenLeaf(
                 id,
@@ -1909,7 +1919,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 identifierUniqueId is null ? default : new GrandparentFlattenIdentifier(identifierUniqueId, default),
                 default,
-                disclaimer is null ? default : new GrandparentFlattenLeafProperties(disclaimer, default));
+                grandparentFlattenLeafDisclaimer is null ? default : new GrandparentFlattenLeafProperties(grandparentFlattenLeafDisclaimer, default));
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1917,9 +1927,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="identifierUniqueId"> Gets the UniqueId. </param>
-        /// <param name="disclaimer"> Gets the Disclaimer. </param>
+        /// <param name="grandparentFlattenLeafDisclaimer"> Gets the Disclaimer. </param>
         /// <returns> A new <see cref="Models.GrandparentFlattenProxyGrandparentFlattenLeafProperties"/> instance for mocking. </returns>
-        public static GrandparentFlattenProxyGrandparentFlattenLeafProperties GrandparentFlattenProxyGrandparentFlattenLeafProperties(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string identifierUniqueId = default, string disclaimer = default)
+        public static GrandparentFlattenProxyGrandparentFlattenLeafProperties GrandparentFlattenProxyGrandparentFlattenLeafProperties(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string identifierUniqueId = default, string grandparentFlattenLeafDisclaimer = default)
         {
             return new GrandparentFlattenProxyGrandparentFlattenLeafProperties(
                 id,
@@ -1928,7 +1938,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 identifierUniqueId is null ? default : new GrandparentFlattenIdentifier(identifierUniqueId, default),
                 default,
-                disclaimer is null ? default : new GrandparentFlattenLeafProperties(disclaimer, default));
+                grandparentFlattenLeafDisclaimer is null ? default : new GrandparentFlattenLeafProperties(grandparentFlattenLeafDisclaimer, default));
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -2007,9 +2017,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="endpoint"> Topic endpoint. </param>
+        /// <param name="eventGridTopicEndpoint"> Topic endpoint. </param>
         /// <returns> A new <see cref="Tests.EventGridTopicData"/> instance for mocking. </returns>
-        public static EventGridTopicData EventGridTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string endpoint = default)
+        public static EventGridTopicData EventGridTopicData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string eventGridTopicEndpoint = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2020,7 +2030,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                endpoint is null ? default : new EventGridTopicProperties(endpoint, default),
+                eventGridTopicEndpoint is null ? default : new EventGridTopicProperties(eventGridTopicEndpoint, default),
                 default);
         }
 
@@ -2030,9 +2040,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="endpoint"> Domain endpoint. </param>
+        /// <param name="eventGridDomainEndpoint"> Domain endpoint. </param>
         /// <returns> A new <see cref="Tests.EventGridDomainData"/> instance for mocking. </returns>
-        public static EventGridDomainData EventGridDomainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string endpoint = default)
+        public static EventGridDomainData EventGridDomainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string eventGridDomainEndpoint = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2043,7 +2053,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                endpoint is null ? default : new EventGridDomainProperties(endpoint, default),
+                eventGridDomainEndpoint is null ? default : new EventGridDomainProperties(eventGridDomainEndpoint, default),
                 default);
         }
 
@@ -2079,9 +2089,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="type"> Resource type. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="managedBy"> ID of the resource that manages this resource. </param>
-        /// <param name="displayName"> The managed application definition display name. </param>
+        /// <param name="solutionsApplicationDefinitionDisplayName"> The managed application definition display name. </param>
         /// <returns> A new <see cref="Tests.SolutionsApplicationDefinitionData"/> instance for mocking. </returns>
-        public static SolutionsApplicationDefinitionData SolutionsApplicationDefinitionData(ResourceIdentifier id = default, string name = default, string @type = default, IDictionary<string, string> tags = default, string managedBy = default, string displayName = default)
+        public static SolutionsApplicationDefinitionData SolutionsApplicationDefinitionData(ResourceIdentifier id = default, string name = default, string @type = default, IDictionary<string, string> tags = default, string managedBy = default, string solutionsApplicationDefinitionDisplayName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2092,7 +2102,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 managedBy,
-                displayName is null ? default : new SolutionsApplicationDefinitionProperties(displayName, default));
+                solutionsApplicationDefinitionDisplayName is null ? default : new SolutionsApplicationDefinitionProperties(solutionsApplicationDefinitionDisplayName, default));
         }
 
         /// <summary> Reduced Solutions generic resource. </summary>
@@ -2142,16 +2152,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="address"> The address value. </param>
+        /// <param name="ipAddress"> The address value. </param>
         /// <returns> A new <see cref="Tests.IPAddressData"/> instance for mocking. </returns>
-        public static IPAddressData IPAddressData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string address = default)
+        public static IPAddressData IPAddressData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string ipAddress = default)
         {
             return new IPAddressData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                address is null ? default : new IPAddressProperties(address, default),
+                ipAddress is null ? default : new IPAddressProperties(ipAddress, default),
                 default);
         }
 
@@ -2161,9 +2171,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="description"> Gets the Description. </param>
+        /// <param name="acronymWidgetDescription"> Gets the Description. </param>
         /// <returns> A new <see cref="Tests.AcronymWidgetData"/> instance for mocking. </returns>
-        public static AcronymWidgetData AcronymWidgetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string description = default)
+        public static AcronymWidgetData AcronymWidgetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string acronymWidgetDescription = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -2174,7 +2184,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                description is null ? default : new AcronymWidgetProperties(description, default),
+                acronymWidgetDescription is null ? default : new AcronymWidgetProperties(acronymWidgetDescription, default),
                 default);
         }
 
@@ -2192,6 +2202,24 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         public static IPv4Address IPv4Address(string address = default)
         {
             return new IPv4Address(address, default);
+        }
+
+        /// <summary> A fixed singleton under a variable subscription location. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Tests.LocationSingletonData"/> instance for mocking. </returns>
+        public static LocationSingletonData LocationSingletonData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PlaywrightQuotaProperties properties = default)
+        {
+            return new LocationSingletonData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
         }
     }
 }

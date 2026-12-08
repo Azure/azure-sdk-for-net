@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> Converts a string to a <see cref="HorizonDBLogCaptureState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator HorizonDBLogCaptureState?(string value) => value == null ? null : new HorizonDBLogCaptureState(value);
+        public static implicit operator HorizonDBLogCaptureState?(string value) => value == null ? (HorizonDBLogCaptureState?)null : new HorizonDBLogCaptureState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

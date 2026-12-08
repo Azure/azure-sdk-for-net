@@ -202,7 +202,7 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
             // Create a lambda expression: data => new ResourceType(Client, data)
             // This should create a proper Func<fromType, toType> delegate
             var parameterDeclaration = new CodeWriterDeclaration("data");
-            var resourceConstructor = New.Instance(toType, This.Property("Client"), new VariableExpression(fromType, parameterDeclaration));
+            var resourceConstructor = New.Instance(toType, new MemberExpression(null, "Client"), new VariableExpression(fromType, parameterDeclaration));
 
             return new FuncExpression([parameterDeclaration], resourceConstructor);
         }
