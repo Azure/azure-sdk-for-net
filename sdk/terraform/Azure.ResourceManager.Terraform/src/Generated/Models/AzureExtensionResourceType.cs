@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Terraform.Models
 
         /// <summary> Converts a string to a <see cref="AzureExtensionResourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureExtensionResourceType?(string value) => value == null ? null : new AzureExtensionResourceType(value);
+        public static implicit operator AzureExtensionResourceType?(string value) => value == null ? (AzureExtensionResourceType?)null : new AzureExtensionResourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
