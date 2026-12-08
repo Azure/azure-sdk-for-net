@@ -1,14 +1,12 @@
 # Release History
 
-## 1.3.0-beta.1 (Unreleased)
+## 1.3.0-beta.1 (2026-12-07)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Upgraded API version to `2026-10-15-preview`.
+- Added model `MongoClusterServiceManagedFailoverMode` with `Enabled` and `Disabled` values.
+- Added property `ServiceManagedFailoverMode` to `MongoClusterProperties` and `MongoClusterUpdateProperties` to configure service-managed cross-region failover.
 
 ## 1.2.0 (2026-11-20)
 

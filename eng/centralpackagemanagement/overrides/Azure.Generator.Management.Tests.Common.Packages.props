@@ -1,3 +1,0 @@
-<Project>
-  <Import Project="$(MSBuildThisFileDirectory)Azure.Generator.Management.Packages.props" />
-</Project>

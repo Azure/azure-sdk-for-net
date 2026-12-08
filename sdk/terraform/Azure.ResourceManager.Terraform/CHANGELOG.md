@@ -1,14 +1,18 @@
 # Release History
 
-## 1.0.0-beta.4 (Unreleased)
+## 1.0.0-beta.4 (2026-12-08)
 
 ### Features Added
 
+- Updated the default API version for Terraform export operations to `2026-09-01-preview`.
+- Added `AzureExtensionResourceType` extensible enum (`RoleAssignments`, `Locks`, `DiagnosticSettings`) for specifying extension resource types to export.
+- Added `CommonExportProperties.ExtensionsToInclude` (and corresponding `extensionsToInclude` optional parameters on `ArmTerraformModelFactory.CommonExportProperties`, `ExportQueryTerraform`, `ExportResourceTerraform`, and `ExportResourceGroupTerraform`) to include associated extension resource types in exported Terraform configurations.
+- Documented `CommonExportProperties.IncludeRoleAssignment` as deprecated in favor of `ExtensionsToInclude` with `AzureExtensionResourceType.RoleAssignments`.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Renamed `TerraformOperationStatus.StartOn` and `TerraformOperationStatus.EndOn` to `StartsOn` and `EndsOn` (and renamed the corresponding `ArmTerraformModelFactory.TerraformOperationStatus` parameters `startOn` and `endOn` to `startsOn` and `endsOn`).
+- Inserted the optional `extensionsToInclude` parameter after `includeRoleAssignment` on `ArmTerraformModelFactory.CommonExportProperties`, `ExportQueryTerraform`, `ExportResourceTerraform`, and `ExportResourceGroupTerraform`, which affects callers passing subsequent arguments positionally.
 
 ## 1.0.0-beta.3 (2026-04-29)
 
