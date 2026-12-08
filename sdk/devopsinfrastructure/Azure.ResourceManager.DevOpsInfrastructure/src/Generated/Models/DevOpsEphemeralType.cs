@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         private const string CacheDiskValue = "CacheDisk";
         /// <summary> ResourceDisk ephemeral only, requires only that the SKU supports it. </summary>
         private const string ResourceDiskValue = "ResourceDisk";
+        /// <summary> NVMeDisk ephemeral only, requires that the SKU supports the NVMe DiskControllerType. </summary>
+        private const string NVMeDiskValue = "NVMeDisk";
 
         /// <summary> Initializes a new instance of <see cref="DevOpsEphemeralType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -41,6 +43,9 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         /// <summary> ResourceDisk ephemeral only, requires only that the SKU supports it. </summary>
         public static DevOpsEphemeralType ResourceDisk { get; } = new DevOpsEphemeralType(ResourceDiskValue);
 
+        /// <summary> NVMeDisk ephemeral only, requires that the SKU supports the NVMe DiskControllerType. </summary>
+        public static DevOpsEphemeralType NVMeDisk { get; } = new DevOpsEphemeralType(NVMeDiskValue);
+
         /// <summary> Determines if two <see cref="DevOpsEphemeralType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
@@ -57,7 +62,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
 
         /// <summary> Converts a string to a <see cref="DevOpsEphemeralType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DevOpsEphemeralType?(string value) => value == null ? null : new DevOpsEphemeralType(value);
+        public static implicit operator DevOpsEphemeralType?(string value) => value == null ? (DevOpsEphemeralType?)null : new DevOpsEphemeralType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -174,15 +174,168 @@ namespace Azure.Generator.Management.Tests.Providers
             var setTagsMethod = GetTagMethodByName("SetTags", false, customizationSources);
             var bodyStatements = setTagsMethod.BodyStatements?.ToDisplayString();
             Assert.That(bodyStatements, Is.Not.Null);
-            Assert.That(bodyStatements, Does.Contain("this.PrepareTagPatch(patch, current);"));
-            Assert.That(bodyStatements!.IndexOf("this.PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags.ReplaceWith(tags);")));
+            Assert.That(bodyStatements, Does.Contain("PrepareTagPatch(patch, current);"));
+            Assert.That(bodyStatements, Does.Not.Contain("this.PrepareTagPatch("));
+            Assert.That(bodyStatements!.IndexOf("PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags.ReplaceWith(tags);")));
 
             var addTagMethod = GetTagMethodByName("AddTag", false, customizationSources);
             bodyStatements = addTagMethod.BodyStatements?.ToDisplayString();
             Assert.That(bodyStatements, Is.Not.Null);
-            Assert.That(bodyStatements, Does.Contain("this.PrepareTagPatch(patch, current);"));
-            Assert.That(bodyStatements!.IndexOf("patch.Tags.Add(tag);"), Is.LessThan(bodyStatements.IndexOf("this.PrepareTagPatch(patch, current);")));
-            Assert.That(bodyStatements.IndexOf("this.PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags[key] = value;")));
+            Assert.That(bodyStatements, Does.Contain("PrepareTagPatch(patch, current);"));
+            Assert.That(bodyStatements, Does.Not.Contain("this.PrepareTagPatch("));
+            Assert.That(bodyStatements!.IndexOf("patch.Tags.Add(tag);"), Is.LessThan(bodyStatements.IndexOf("PrepareTagPatch(patch, current);")));
+            Assert.That(bodyStatements.IndexOf("PrepareTagPatch(patch, current);"), Is.LessThan(bodyStatements.IndexOf("patch.Tags[key] = value;")));
+        }
+
+        [TestCase("SetTags", false)]
+        [TestCase("SetTagsAsync", true)]
+        [TestCase("AddTag", false)]
+        [TestCase("AddTagAsync", true)]
+        [TestCase("RemoveTag", false)]
+        [TestCase("RemoveTagAsync", true)]
+        public void Verify_TagPatchHookWithLocalNameIsQualified(string methodName, bool isAsync)
+        {
+            string[] customizationSources =
+            [
+                """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    internal class CodeGenTagPatchHookAttribute : System.Attribute
+                    {
+                        public CodeGenTagPatchHookAttribute(string methodName) { }
+                    }
+                }
+
+                namespace Samples
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    [CodeGenTagPatchHook(nameof(patch))]
+                    public partial class ResponseTypeResource
+                    {
+                        private void patch(ResponseTypeData patch, ResponseTypeData current) { }
+                    }
+                }
+                """
+            ];
+
+            var method = GetTagMethodByName(methodName, isAsync, customizationSources);
+            var body = method.BodyStatements?.ToDisplayString();
+            Assert.That(body, Does.Contain("this.patch(patch, current);"));
+        }
+
+        [TestCase("SetTags", false, true)]
+        [TestCase("SetTagsAsync", true, true)]
+        [TestCase("AddTag", false, false)]
+        [TestCase("AddTagAsync", true, false)]
+        [TestCase("RemoveTag", false, false)]
+        [TestCase("RemoveTagAsync", true, false)]
+        public void Verify_TagPatchHookWithParameterNameIsQualifiedOnlyWhenShadowed(string methodName, bool isAsync, bool expectQualified)
+        {
+            string[] customizationSources =
+            [
+                """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    internal class CodeGenTagPatchHookAttribute : System.Attribute
+                    {
+                        public CodeGenTagPatchHookAttribute(string methodName) { }
+                    }
+                }
+
+                namespace Samples
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    [CodeGenTagPatchHook(nameof(tags))]
+                    public partial class ResponseTypeResource
+                    {
+                        private void tags(ResponseTypeData patch, ResponseTypeData current) { }
+                    }
+                }
+                """
+            ];
+
+            var method = GetTagMethodByName(methodName, isAsync, customizationSources);
+            var body = method.BodyStatements?.ToDisplayString();
+            Assert.That(body, Does.Contain(expectQualified ? "this.tags(patch, current);" : "tags(patch, current);"));
+            if (!expectQualified)
+            {
+                Assert.That(body, Does.Not.Contain("this.tags("));
+            }
+        }
+
+        [TestCase("SetTags", false, false)]
+        [TestCase("SetTagsAsync", true, false)]
+        [TestCase("AddTag", false, true)]
+        [TestCase("AddTagAsync", true, true)]
+        [TestCase("RemoveTag", false, true)]
+        [TestCase("RemoveTagAsync", true, true)]
+        public void Verify_TagPatchHookWithForEachLocalNameIsQualifiedOnlyWhenLoopPresent(string methodName, bool isAsync, bool expectQualified)
+        {
+            string[] customizationSources =
+            [
+                """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    internal class CodeGenTagPatchHookAttribute : System.Attribute
+                    {
+                        public CodeGenTagPatchHookAttribute(string methodName) { }
+                    }
+                }
+
+                namespace Samples
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    [CodeGenTagPatchHook(nameof(tag))]
+                    public partial class ResponseTypeResource
+                    {
+                        private void tag(ResponseTypeData patch, ResponseTypeData current) { }
+                    }
+                }
+                """
+            ];
+
+            var method = GetTagMethodByName(methodName, isAsync, customizationSources);
+            var body = method.BodyStatements?.ToDisplayString();
+            Assert.That(body, Does.Contain(expectQualified ? "this.tag(patch, current);" : "tag(patch, current);"));
+            if (!expectQualified)
+            {
+                Assert.That(body, Does.Not.Contain("this.tag("));
+            }
+        }
+
+        [TestCase]
+        public void Verify_TagPatchHookWithVerbatimLocalNameIsQualified()
+        {
+            string[] customizationSources =
+            [
+                """
+                namespace Microsoft.TypeSpec.Generator.Customizations
+                {
+                    internal class CodeGenTagPatchHookAttribute : System.Attribute
+                    {
+                        public CodeGenTagPatchHookAttribute(string methodName) { }
+                    }
+                }
+
+                namespace Samples
+                {
+                    using Microsoft.TypeSpec.Generator.Customizations;
+
+                    [CodeGenTagPatchHook("@patch")]
+                    public partial class ResponseTypeResource
+                    {
+                        private void patch(ResponseTypeData patch, ResponseTypeData current) { }
+                    }
+                }
+                """
+            ];
+
+            var method = GetTagMethodByName("SetTags", false, customizationSources);
+            var body = method.BodyStatements?.ToDisplayString();
+            Assert.That(body, Does.Contain("this.@patch(patch, current);"));
         }
 
         [TestCase]
@@ -255,6 +408,38 @@ namespace Azure.Generator.Management.Tests.Providers
             {
                 var method = resourceClientProvider.Methods.SingleOrDefault(m => m.Signature.Name == tagMethodName);
                 Assert.That(method, Is.Not.Null, $"Tag method '{tagMethodName}' should be generated for non-singleton resource using PUT when no PATCH exists.");
+            }
+        }
+
+        [TestCase]
+        public void Verify_TagMethodsGenerated_WhenPutBodyIsOptionalResourceData()
+        {
+            var (client, models) = InputResourceData.ClientWithResourceNoPatchOnlyPut(isPutBodyRequired: false);
+            _ = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models, clients: () => [client]);
+            var resourceClientProvider = ManagementClientGenerator.Instance.OutputLibrary.TypeProviders.OfType<ResourceClientProvider>().First();
+            Assert.That(resourceClientProvider, Is.Not.Null);
+
+            var tagMethodNames = new[] { "AddTag", "AddTagAsync", "SetTags", "SetTagsAsync", "RemoveTag", "RemoveTagAsync" };
+            foreach (var tagMethodName in tagMethodNames)
+            {
+                var method = resourceClientProvider.Methods.SingleOrDefault(m => m.Signature.Name == tagMethodName);
+                Assert.That(method, Is.Not.Null, $"Tag method '{tagMethodName}' should be generated when the optional PUT body uses the resource data model.");
+            }
+        }
+
+        [TestCase]
+        public void Verify_NoTagMethods_WhenPutBodyDiffersFromResourceData()
+        {
+            var (client, models) = InputResourceData.ClientWithResourceNoPatchOnlyPut(useSeparatePutBody: true);
+            _ = ManagementMockHelpers.LoadMockPlugin(inputModels: () => models, clients: () => [client]);
+            var resourceClientProvider = ManagementClientGenerator.Instance.OutputLibrary.TypeProviders.OfType<ResourceClientProvider>().First();
+            Assert.That(resourceClientProvider, Is.Not.Null);
+
+            var tagMethodNames = new[] { "AddTag", "AddTagAsync", "SetTags", "SetTagsAsync", "RemoveTag", "RemoveTagAsync" };
+            foreach (var tagMethodName in tagMethodNames)
+            {
+                var method = resourceClientProvider.Methods.SingleOrDefault(m => m.Signature.Name == tagMethodName);
+                Assert.That(method, Is.Null, $"Tag method '{tagMethodName}' should not be generated when the PUT body differs from the resource data model.");
             }
         }
 

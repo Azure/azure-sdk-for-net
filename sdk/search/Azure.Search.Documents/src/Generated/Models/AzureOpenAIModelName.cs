@@ -47,6 +47,22 @@ namespace Azure.Search.Documents.Indexes.Models
         private const string Gpt54MiniValue = "gpt-5.4-mini";
         /// <summary> Gpt54Nano model. </summary>
         private const string Gpt54NanoValue = "gpt-5.4-nano";
+        /// <summary> Gpt55 model. </summary>
+        private const string Gpt55Value = "gpt-5.5";
+        /// <summary> Gpt56Sol model. </summary>
+        private const string Gpt56SolValue = "gpt-5.6-sol";
+        /// <summary> Gpt56Terra model. </summary>
+        private const string Gpt56TerraValue = "gpt-5.6-terra";
+        /// <summary> Gpt56Luna model. </summary>
+        private const string Gpt56LunaValue = "gpt-5.6-luna";
+        /// <summary> Gpt6Astra model. </summary>
+        private const string Gpt6AstraValue = "gpt-6-astra";
+        /// <summary> Gpt6Sol model. </summary>
+        private const string Gpt6SolValue = "gpt-6-sol";
+        /// <summary> Gpt6Luna model. </summary>
+        private const string Gpt6LunaValue = "gpt-6-luna";
+        /// <summary> Gpt61Sol model. </summary>
+        private const string Gpt61SolValue = "gpt-6.1-sol";
 
         /// <summary> Initializes a new instance of <see cref="AzureOpenAIModelName"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -106,6 +122,30 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Gpt54Nano model. </summary>
         public static AzureOpenAIModelName Gpt54Nano { get; } = new AzureOpenAIModelName(Gpt54NanoValue);
 
+        /// <summary> Gpt55 model. </summary>
+        public static AzureOpenAIModelName Gpt55 { get; } = new AzureOpenAIModelName(Gpt55Value);
+
+        /// <summary> Gpt56Sol model. </summary>
+        public static AzureOpenAIModelName Gpt56Sol { get; } = new AzureOpenAIModelName(Gpt56SolValue);
+
+        /// <summary> Gpt56Terra model. </summary>
+        public static AzureOpenAIModelName Gpt56Terra { get; } = new AzureOpenAIModelName(Gpt56TerraValue);
+
+        /// <summary> Gpt56Luna model. </summary>
+        public static AzureOpenAIModelName Gpt56Luna { get; } = new AzureOpenAIModelName(Gpt56LunaValue);
+
+        /// <summary> Gpt6Astra model. </summary>
+        public static AzureOpenAIModelName Gpt6Astra { get; } = new AzureOpenAIModelName(Gpt6AstraValue);
+
+        /// <summary> Gpt6Sol model. </summary>
+        public static AzureOpenAIModelName Gpt6Sol { get; } = new AzureOpenAIModelName(Gpt6SolValue);
+
+        /// <summary> Gpt6Luna model. </summary>
+        public static AzureOpenAIModelName Gpt6Luna { get; } = new AzureOpenAIModelName(Gpt6LunaValue);
+
+        /// <summary> Gpt61Sol model. </summary>
+        public static AzureOpenAIModelName Gpt61Sol { get; } = new AzureOpenAIModelName(Gpt61SolValue);
+
         /// <summary> Determines if two <see cref="AzureOpenAIModelName"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
@@ -122,7 +162,7 @@ namespace Azure.Search.Documents.Indexes.Models
 
         /// <summary> Converts a string to a <see cref="AzureOpenAIModelName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AzureOpenAIModelName?(string value) => value == null ? null : new AzureOpenAIModelName(value);
+        public static implicit operator AzureOpenAIModelName?(string value) => value == null ? (AzureOpenAIModelName?)null : new AzureOpenAIModelName(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

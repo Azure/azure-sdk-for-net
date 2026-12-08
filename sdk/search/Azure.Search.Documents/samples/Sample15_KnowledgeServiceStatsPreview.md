@@ -7,6 +7,8 @@ For more information, see the [agentic retrieval documentation](https://learn.mi
 ## Required Namespaces
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample15_ServiceStats_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 ```
@@ -17,14 +19,14 @@ Retrieve service statistics and inspect the knowledge base and knowledge source 
 
 ```C# Snippet:Azure_Search_Tests_Samples_Sample15_ServiceStats_KnowledgeCounts
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-AzureKeyCredential credential = new AzureKeyCredential(
-    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+TokenCredential credential = new DefaultAzureCredential();
 
 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 
 // Get service statistics including knowledge retrieval counters
 SearchServiceStatistics stats = await indexClient.GetServiceStatisticsAsync();
 SearchServiceCounters counters = stats.Counters;
+SearchServiceLimits limits = stats.Limits;
 
 // Display the new knowledge retrieval counters
 Console.WriteLine("=== Knowledge Retrieval Service Statistics ===");
@@ -35,4 +37,15 @@ Console.WriteLine($"Knowledge Sources: {counters.KnowledgeSourceCounter.Usage} /
 Console.WriteLine($"\nIndexes: {counters.IndexCounter.Usage} / {counters.IndexCounter.Quota}");
 Console.WriteLine($"Documents: {counters.DocumentCounter.Usage}");
 Console.WriteLine($"Storage size (bytes): {counters.StorageSizeCounter.Usage}");
+
+// This nullable value is a per-index vector memory limit. It is not
+// current vector usage or a per-partition storage quota.
+if (limits.MaxVectorIndexSizePerIndexInBytes is long maxVectorBytes)
+{
+    Console.WriteLine($"Maximum vector index size per index (bytes): {maxVectorBytes}");
+}
+else
+{
+    Console.WriteLine("The service did not report a per-index vector size limit.");
+}
 ```

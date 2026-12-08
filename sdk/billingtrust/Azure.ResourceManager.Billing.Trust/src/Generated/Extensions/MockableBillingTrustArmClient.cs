@@ -32,10 +32,16 @@ namespace Azure.ResourceManager.Billing.Trust.Mocking
 
         /// <summary> Gets an object representing a <see cref="BillingTrustAssessmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="BillingTrustAssessmentResource"/> object. </returns>
         public virtual BillingTrustAssessmentResource GetBillingTrustAssessmentResource(ResourceIdentifier id)
         {
-            BillingTrustAssessmentResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == BillingTrustAssessmentResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new BillingTrustAssessmentResource(Client, id);
         }
 
@@ -52,7 +58,6 @@ namespace Azure.ResourceManager.Billing.Trust.Mocking
         /// <returns> Returns a <see cref="BillingTrustRuleResource"/> object. </returns>
         public virtual BillingTrustRuleResource GetBillingTrustRuleResource(ResourceIdentifier id)
         {
-            BillingTrustRuleResource.ValidateResourceId(id);
             return new BillingTrustRuleResource(Client, id);
         }
 

@@ -770,8 +770,8 @@ namespace Azure.Generator.Tests.Visitors
                 visitor.VisitCreateRequest(inputServiceMethod, restClient, method as ScmMethodProvider);
             }
 
-            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.FirstOrDefault(
-                t => t is CollectionResultDefinition && t.Name == "CatClientGetCatsCollectionResult");
+            var collectionResultDefinition = AzureClientGenerator.Instance.OutputLibrary.TypeProviders.SelectMany(t => t.NestedTypes).FirstOrDefault(
+                t => t is CollectionResultDefinition && t.Name == "GetCatsCollectionResult");
             Assert.IsNotNull(collectionResultDefinition);
             visitor.TestVisitType(collectionResultDefinition!);
 

@@ -80,6 +80,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Identifies the Azure key vault associated with a Batch account. </summary>
         /// <param name="id"> The resource ID of the Azure key vault associated with the Batch account. </param>
         /// <param name="uri"> The URL of the Azure key vault associated with the Batch account. </param>
         /// <returns> A new <see cref="Models.BatchKeyVaultReference"/> instance for mocking. </returns>
@@ -88,6 +89,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchKeyVaultReference(id, uri, default);
         }
 
+        /// <summary> Network profile for Batch account, which contains network rule settings for each endpoint. </summary>
         /// <param name="accountAccess"> Network access profile for batchAccount endpoint (Batch account data plane API). </param>
         /// <param name="nodeManagementAccess"> Network access profile for nodeManagement endpoint (Batch service managing compute nodes for Batch pools). </param>
         /// <returns> A new <see cref="Models.BatchNetworkProfile"/> instance for mocking. </returns>
@@ -96,6 +98,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchNetworkProfile(accountAccess, nodeManagementAccess, default);
         }
 
+        /// <summary> Network access profile for Batch endpoint. </summary>
         /// <param name="defaultAction"> Default action for endpoint access. It is only applicable when publicNetworkAccess is enabled. </param>
         /// <param name="ipRules"> Array of IP ranges to filter client IP address. </param>
         /// <returns> A new <see cref="Models.BatchEndpointAccessProfile"/> instance for mocking. </returns>
@@ -106,6 +109,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchEndpointAccessProfile(defaultAction, (ipRules ?? new ChangeTrackingList<BatchIPRule>()).ToList(), default);
         }
 
+        /// <summary> Rule to filter client IP address. </summary>
         /// <param name="action"> Action when client IP address is matched. </param>
         /// <param name="value"> IPv4 address, or IPv4 address range in CIDR format. </param>
         /// <returns> A new <see cref="Models.BatchIPRule"/> instance for mocking. </returns>
@@ -134,12 +138,13 @@ namespace Azure.ResourceManager.Batch.Models
                 name,
                 resourceType,
                 systemData,
-                provisioningState is null && privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default),
+                provisioningState is null && privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default),
                 eTag,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
         }
 
+        /// <summary> The private link service connection state of the private endpoint connection. </summary>
         /// <param name="status"> The status of the Batch private endpoint connection. </param>
         /// <param name="description"> Description of the private Connection state. </param>
         /// <param name="actionRequired"> Action required on the private connection state. </param>
@@ -181,6 +186,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountEncryptionConfiguration(keySource, keyIdentifier is null ? default : new KeyVaultProperties(keyIdentifier, default), default);
         }
 
+        /// <summary> A VM Family and its associated core quota for the Batch account. </summary>
         /// <param name="name"> The Virtual Machine family name. </param>
         /// <param name="coreQuota"> The core quota for the VM family for the Batch account. </param>
         /// <returns> A new <see cref="Models.BatchVmFamilyCoreQuota"/> instance for mocking. </returns>
@@ -236,6 +242,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default), identity, default);
         }
 
+        /// <summary> Parameters supplied to the RegenerateKey operation. </summary>
         /// <param name="keyType"> The type of account key to regenerate. </param>
         /// <returns> A new <see cref="Models.BatchAccountRegenerateKeyContent"/> instance for mocking. </returns>
         public static BatchAccountRegenerateKeyContent BatchAccountRegenerateKeyContent(BatchAccountKeyType keyType = default)
@@ -243,6 +250,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountRegenerateKeyContent(keyType, default);
         }
 
+        /// <summary> A set of Azure Batch account keys. </summary>
         /// <param name="accountName"> The Batch account name. </param>
         /// <param name="primary"> The primary key associated with the account. </param>
         /// <param name="secondary"> The secondary key associated with the account. </param>
@@ -252,6 +260,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountKeys(accountName, primary, secondary, default);
         }
 
+        /// <summary> A collection of related endpoints from the same service for which the Batch service requires outbound access. </summary>
         /// <param name="category"> The type of service that the Batch service connects to. </param>
         /// <param name="endpoints"> The endpoints for this service to which the Batch service makes outbound calls. </param>
         /// <returns> A new <see cref="Models.BatchAccountOutboundEnvironmentEndpoint"/> instance for mocking. </returns>
@@ -262,6 +271,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountOutboundEnvironmentEndpoint(category, (endpoints ?? new ChangeTrackingList<BatchAccountEndpointDependency>()).ToList(), default);
         }
 
+        /// <summary> A domain name and connection details used to access a dependency. </summary>
         /// <param name="domainName"> The domain name of the dependency. Domain names may be fully qualified or may contain a * wildcard. </param>
         /// <param name="description"> Human-readable supplemental information about the dependency and when it is applicable. </param>
         /// <param name="endpointDetails"> The list of connection details for this endpoint. </param>
@@ -273,6 +283,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountEndpointDependency(domainName, description, (endpointDetails ?? new ChangeTrackingList<BatchEndpointDetail>()).ToList(), default);
         }
 
+        /// <summary> Details about the connection between the Batch service and the endpoint. </summary>
         /// <param name="port"> The port an endpoint is connected to. </param>
         /// <returns> A new <see cref="Models.BatchEndpointDetail"/> instance for mocking. </returns>
         public static BatchEndpointDetail BatchEndpointDetail(int? port = default)
@@ -280,6 +291,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchEndpointDetail(port, default);
         }
 
+        /// <summary> Parameters for an activating an application package. </summary>
         /// <param name="format"> The format of the application package binary file. </param>
         /// <returns> A new <see cref="Models.BatchApplicationPackageActivateContent"/> instance for mocking. </returns>
         public static BatchApplicationPackageActivateContent BatchApplicationPackageActivateContent(string format = default)
@@ -299,6 +311,7 @@ namespace Azure.ResourceManager.Batch.Models
         /// <param name="allocationState"> Whether the pool is resizing. </param>
         /// <param name="allocationStateTransitionOn"> The time at which the pool entered its current allocation state. </param>
         /// <param name="vmSize"> For information about available VM sizes, see Sizes for Virtual Machines in Azure (https://learn.microsoft.com/azure/virtual-machines/sizes/overview). Batch supports all Azure VM sizes except STANDARD_A0 and those with premium storage (STANDARD_GS, STANDARD_DS, and STANDARD_DSV2 series). </param>
+        /// <param name="vmSkuProfile"> Specifies the profile of VM sizes and the allocation strategy used to allocate compute nodes for an Instance Mix pool. When specified, vmSize must be "Mix". This property can only be changed while the pool has no compute nodes. </param>
         /// <param name="currentDedicatedNodes"> The number of dedicated compute nodes currently in the pool. </param>
         /// <param name="currentLowPriorityNodes"> The number of Spot/low-priority compute nodes currently in the pool. </param>
         /// <param name="scaleSettings"> Defines the desired size of the pool. This can either be 'fixedScale' where the requested targetDedicatedNodes is specified, or 'autoScale' which defines a formula which is periodically reevaluated. If this property is not specified, the pool will have a fixed scale with 0 targetDedicatedNodes. </param>
@@ -319,7 +332,7 @@ namespace Azure.ResourceManager.Batch.Models
         /// <param name="eTag"> The ETag of the resource, used for concurrency statements. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <returns> A new <see cref="Batch.BatchAccountPoolData"/> instance for mocking. </returns>
-        public static BatchAccountPoolData BatchAccountPoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, BatchAccountPoolProvisioningState? provisioningState = default, DateTimeOffset? provisioningStateTransitOn = default, BatchAccountPoolAllocationState? allocationState = default, DateTimeOffset? allocationStateTransitionOn = default, string vmSize = default, int? currentDedicatedNodes = default, int? currentLowPriorityNodes = default, BatchAccountPoolScaleSettings scaleSettings = default, BatchAccountPoolAutoScaleRun autoScaleRun = default, InterNodeCommunicationState? interNodeCommunication = default, BatchNetworkConfiguration networkConfiguration = default, int? taskSlotsPerNode = default, BatchTaskSchedulingPolicy taskSchedulingPolicy = default, IEnumerable<BatchUserAccount> userAccounts = default, IEnumerable<BatchAccountPoolMetadataItem> metadata = default, BatchAccountPoolStartTask startTask = default, IEnumerable<BatchApplicationPackageReference> applicationPackages = default, BatchResizeOperationStatus resizeOperationStatus = default, IEnumerable<BatchMountConfiguration> mountConfiguration = default, UpgradePolicy upgradePolicy = default, BatchVmConfiguration deploymentVmConfiguration = default, ManagedServiceIdentity identity = default, ETag? eTag = default, IDictionary<string, string> tags = default)
+        public static BatchAccountPoolData BatchAccountPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, DateTimeOffset? lastModifiedOn, DateTimeOffset? createdOn, BatchAccountPoolProvisioningState? provisioningState, DateTimeOffset? provisioningStateTransitOn, BatchAccountPoolAllocationState? allocationState, DateTimeOffset? allocationStateTransitionOn, string vmSize, VirtualMachineSkuProfile vmSkuProfile, int? currentDedicatedNodes, int? currentLowPriorityNodes, BatchAccountPoolScaleSettings scaleSettings, BatchAccountPoolAutoScaleRun autoScaleRun, InterNodeCommunicationState? interNodeCommunication, BatchNetworkConfiguration networkConfiguration, int? taskSlotsPerNode, BatchTaskSchedulingPolicy taskSchedulingPolicy, IEnumerable<BatchUserAccount> userAccounts, IEnumerable<BatchAccountPoolMetadataItem> metadata, BatchAccountPoolStartTask startTask, IEnumerable<BatchApplicationPackageReference> applicationPackages, BatchResizeOperationStatus resizeOperationStatus, IEnumerable<BatchMountConfiguration> mountConfiguration, UpgradePolicy upgradePolicy, BatchVmConfiguration deploymentVmConfiguration, ManagedServiceIdentity identity, ETag? eTag, IDictionary<string, string> tags)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -328,7 +341,7 @@ namespace Azure.ResourceManager.Batch.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && lastModifiedOn is null && createdOn is null && provisioningState is null && provisioningStateTransitOn is null && allocationState is null && allocationStateTransitionOn is null && vmSize is null && deploymentVmConfiguration is null && currentDedicatedNodes is null && currentLowPriorityNodes is null && scaleSettings is null && autoScaleRun is null && interNodeCommunication is null && networkConfiguration is null && taskSlotsPerNode is null && taskSchedulingPolicy is null && userAccounts is null && metadata is null && startTask is null && applicationPackages is null && resizeOperationStatus is null && mountConfiguration is null && upgradePolicy is null ? default : new PoolProperties(
+                displayName is null && lastModifiedOn is null && createdOn is null && provisioningState is null && provisioningStateTransitOn is null && allocationState is null && allocationStateTransitionOn is null && vmSize is null && vmSkuProfile is null && deploymentVmConfiguration is null && currentDedicatedNodes is null && currentLowPriorityNodes is null && scaleSettings is null && autoScaleRun is null && interNodeCommunication is null && networkConfiguration is null && taskSlotsPerNode is null && taskSchedulingPolicy is null && userAccounts is null && metadata is null && startTask is null && applicationPackages is null && resizeOperationStatus is null && mountConfiguration is null && upgradePolicy is null ? default : new PoolProperties(
                     displayName,
                     lastModifiedOn,
                     createdOn,
@@ -337,7 +350,8 @@ namespace Azure.ResourceManager.Batch.Models
                     allocationState,
                     allocationStateTransitionOn,
                     vmSize,
-                    new BatchDeploymentConfiguration(deploymentVmConfiguration, default),
+                    vmSkuProfile,
+                    deploymentVmConfiguration is null ? default : new BatchDeploymentConfiguration(deploymentVmConfiguration, default),
                     currentDedicatedNodes,
                     currentLowPriorityNodes,
                     scaleSettings,
@@ -360,6 +374,27 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Specifies the set of VM sizes and the allocation strategy used to allocate compute nodes for an Instance Mix pool. </summary>
+        /// <param name="vmSizes"> The list of VM sizes (up to 5) that may be allocated for the Pool. VM sizes may span the supported A, B, D, E, and F VM families, but must have the same vCPU count and CPU architecture and compatible VM capabilities. This must be specified when the vmSkuProfile is provided during Pool creation. </param>
+        /// <param name="allocationStrategy"> The allocation strategy used to select VM sizes from vmSizes. Defaults to LowestPrice when not specified. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineSkuProfile"/> instance for mocking. </returns>
+        public static VirtualMachineSkuProfile VirtualMachineSkuProfile(IEnumerable<VirtualMachineSkuProfileVmSize> vmSizes = default, VirtualMachineSkuAllocationStrategy? allocationStrategy = default)
+        {
+            vmSizes ??= new ChangeTrackingList<VirtualMachineSkuProfileVmSize>();
+
+            return new VirtualMachineSkuProfile((vmSizes ?? new ChangeTrackingList<VirtualMachineSkuProfileVmSize>()).ToList(), allocationStrategy, default);
+        }
+
+        /// <summary> Specifies a single VM size that may be allocated for an Instance Mix pool. </summary>
+        /// <param name="name"> The name of the VM size (for example, "Standard_D8s_v5"). </param>
+        /// <param name="rank"> The 0-based rank (a.k.a. priority) associated with this VM size. Lower values indicate higher priority. Rank is required only when the allocation strategy is 'Prioritized' and must be omitted otherwise. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineSkuProfileVmSize"/> instance for mocking. </returns>
+        public static VirtualMachineSkuProfileVmSize VirtualMachineSkuProfileVmSize(string name = default, int? rank = default)
+        {
+            return new VirtualMachineSkuProfileVmSize(name, rank, default);
+        }
+
+        /// <summary> Deployment configuration properties. </summary>
         /// <param name="vmConfiguration"> The configuration for compute nodes in a pool based on the Azure Virtual Machines infrastructure. </param>
         /// <returns> A new <see cref="Models.BatchDeploymentConfiguration"/> instance for mocking. </returns>
         public static BatchDeploymentConfiguration BatchDeploymentConfiguration(BatchVmConfiguration vmConfiguration = default)
@@ -383,8 +418,11 @@ namespace Azure.ResourceManager.Batch.Models
         /// <param name="osDisk"> Contains configuration for ephemeral OSDisk settings. </param>
         /// <param name="securityProfile"> Specifies the security profile settings for the virtual machine or virtual machine scale set. </param>
         /// <param name="serviceArtifactReferenceId"> The service artifact reference id in the form of /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/galleries/{galleryName}/serviceArtifacts/{serviceArtifactName}/vmArtifactsProfiles/{vmArtifactsProfilesName}. </param>
+        /// <param name="hardwareVmSizeProperties"> Specifies the properties for customizing the size of the virtual machine. </param>
+        /// <param name="zonePlacementPolicy"> Auto delegates zone selection and balancing to the virtual machine scale set. </param>
+        /// <param name="resiliencyZoneAllocationPolicy"> The policy that controls allocation across availability zones. </param>
         /// <returns> A new <see cref="Models.BatchVmConfiguration"/> instance for mocking. </returns>
-        public static BatchVmConfiguration BatchVmConfiguration(BatchImageReference imageReference = default, string nodeAgentSkuId = default, bool? isAutomaticUpdateEnabled = default, IEnumerable<BatchVmDataDisk> dataDisks = default, string licenseType = default, BatchVmContainerConfiguration containerConfiguration = default, BatchDiskEncryptionConfiguration diskEncryptionConfiguration = default, BatchNodePlacementPolicyType? nodePlacementPolicy = default, IEnumerable<BatchVmExtension> extensions = default, BatchOSDisk osDisk = default, BatchSecurityProfile securityProfile = default, ResourceIdentifier serviceArtifactReferenceId = default)
+        public static BatchVmConfiguration BatchVmConfiguration(BatchImageReference imageReference = default, string nodeAgentSkuId = default, bool? isAutomaticUpdateEnabled = default, IEnumerable<BatchVmDataDisk> dataDisks = default, string licenseType = default, BatchVmContainerConfiguration containerConfiguration = default, BatchDiskEncryptionConfiguration diskEncryptionConfiguration = default, BatchNodePlacementPolicyType? nodePlacementPolicy = default, IEnumerable<BatchVmExtension> extensions = default, BatchOSDisk osDisk = default, BatchSecurityProfile securityProfile = default, ResourceIdentifier serviceArtifactReferenceId = default, VmSizeProperties hardwareVmSizeProperties = default, ZonePlacementPolicyType? zonePlacementPolicy = default, ZoneAllocationPolicy resiliencyZoneAllocationPolicy = default)
         {
             dataDisks ??= new ChangeTrackingList<BatchVmDataDisk>();
             extensions ??= new ChangeTrackingList<BatchVmExtension>();
@@ -402,9 +440,13 @@ namespace Azure.ResourceManager.Batch.Models
                 osDisk,
                 securityProfile,
                 serviceArtifactReferenceId is null ? default : new ServiceArtifactReference(serviceArtifactReferenceId, default),
+                hardwareVmSizeProperties is null ? default : new HardwareProfile(hardwareVmSizeProperties, default),
+                zonePlacementPolicy is null ? default : new Placement(zonePlacementPolicy.GetValueOrDefault(), default),
+                resiliencyZoneAllocationPolicy is null ? default : new ResiliencyPolicy(resiliencyZoneAllocationPolicy, default),
                 default);
         }
 
+        /// <summary> A reference to an Azure Virtual Machines Marketplace image or the Azure Image resource of a custom Virtual Machine. To get the list of all imageReferences verified by Azure Batch, see the 'List supported node agent SKUs' operation. </summary>
         /// <param name="publisher"> For example, Canonical or MicrosoftWindowsServer. </param>
         /// <param name="offer"> For example, UbuntuServer or WindowsServer. </param>
         /// <param name="sku"> For example, 18.04-LTS or 2022-datacenter. </param>
@@ -426,6 +468,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Settings which will be used by the data disks associated to Compute Nodes in the Pool. When using attached data disks, you need to mount and format the disks from within a VM to use them. </summary>
         /// <param name="lun"> The lun is used to uniquely identify each data disk. If attaching multiple disks, each should have a distinct lun. The value must be between 0 and 63, inclusive. </param>
         /// <param name="caching">
         /// Values are:
@@ -459,6 +502,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new VmDiskSecurityProfile(securityEncryptionType, diskEncryptionSetId is null ? default : new DiskEncryptionSetParameters(diskEncryptionSetId, default), default);
         }
 
+        /// <summary> The configuration for container-enabled pools. </summary>
         /// <param name="containerType"> The container technology to be used. </param>
         /// <param name="containerImageNames"> This is the full image reference, as would be specified to "docker pull". An image will be sourced from the default Docker registry unless the image is fully qualified with an alternative registry. </param>
         /// <param name="containerRegistries"> If any images must be downloaded from a private registry which requires credentials, then those credentials must be provided here. </param>
@@ -481,6 +525,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchVmContainerRegistry(userName, password, registryServer, identityResourceId is null ? default : new ComputeNodeIdentityReference(identityResourceId, default), default);
         }
 
+        /// <summary> The disk encryption configuration applied on compute nodes in the pool. Disk encryption configuration is not supported on Linux pool created with Virtual Machine Image or Azure Compute Gallery Image. </summary>
         /// <param name="targets"> On Linux pool, only "TemporaryDisk" is supported; on Windows pool, "OsDisk" and "TemporaryDisk" must be specified. </param>
         /// <param name="customerManagedKey"> Customer Managed Key will encrypt OS Disk by EncryptionAtRest, and by default we will encrypt the data disk as well. It can be used only when the pool is configured with an identity and OsDisk is set as one of the targets of DiskEncryption. </param>
         /// <returns> A new <see cref="Models.BatchDiskEncryptionConfiguration"/> instance for mocking. </returns>
@@ -500,6 +545,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchDiskCustomerManagedKey(keyUri, rotationToLatestKeyVersionEnabled, identityReferenceResourceId is null ? default : new ComputeNodeIdentityReference(identityReferenceResourceId, default), default);
         }
 
+        /// <summary> The configuration for virtual machine extensions. </summary>
         /// <param name="name"> The name of the virtual machine extension. </param>
         /// <param name="publisher"> The name of the extension handler publisher. </param>
         /// <param name="extensionType"> The type of the extensions. </param>
@@ -544,6 +590,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Specifies the security profile settings for the virtual machine or virtual machine scale set. </summary>
         /// <param name="securityType"> Specifies the SecurityType of the virtual machine. It has to be set to any specified value to enable UefiSettings. </param>
         /// <param name="encryptionAtHost"> This property can be used by user in the request to enable or disable the Host Encryption for the virtual machine or virtual machine scale set. This will enable the encryption for all the disks including Resource/Temp disk at host itself. </param>
         /// <param name="uefiSettings"> Specifies the security settings like secure boot and vTPM used while creating the virtual machine. </param>
@@ -554,6 +601,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchSecurityProfile(securityType, encryptionAtHost, uefiSettings, proxyAgentSettings, default);
         }
 
+        /// <summary> Specifies the security settings like secure boot and vTPM used while creating the virtual machine. </summary>
         /// <param name="isSecureBootEnabled"> Specifies whether secure boot should be enabled on the virtual machine. </param>
         /// <param name="isVTpmEnabled"> Specifies whether vTPM should be enabled on the virtual machine. </param>
         /// <returns> A new <see cref="Models.BatchUefiSettings"/> instance for mocking. </returns>
@@ -562,6 +610,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchUefiSettings(isSecureBootEnabled, isVTpmEnabled, default);
         }
 
+        /// <summary> Specifies ProxyAgent settings while creating the virtual machine. </summary>
         /// <param name="enabled"> Specifies whether Metadata Security Protocol feature should be enabled on the virtual machine or virtual machine scale set. Default is False. </param>
         /// <param name="imds"> Settings for the IMDS endpoint. </param>
         /// <param name="wireServer"> Settings for the WireServer endpoint. </param>
@@ -571,6 +620,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchProxyAgentSettings(enabled, imds, wireServer, default);
         }
 
+        /// <summary> Specifies particular host endpoint settings. </summary>
         /// <param name="mode"> Specifies the access control policy execution mode. </param>
         /// <param name="inVmAccessControlProfileReferenceId"> Specifies the reference to the InVMAccessControlProfileVersion resource id in the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
         /// <returns> A new <see cref="Models.BatchHostEndpointSettings"/> instance for mocking. </returns>
@@ -579,6 +629,34 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchHostEndpointSettings(mode, inVmAccessControlProfileReferenceId, default);
         }
 
+        /// <summary> Specifies the properties for customizing the size of the virtual machine. </summary>
+        /// <param name="vcpusAvailable"> Specifies the number of vCPUs available for the VM. When this property is not specified in the request body the default behavior is to set it to the value of vCPUs available for that VM size. </param>
+        /// <param name="vcpusPerCore"> Specifies the vCPU to physical core ratio. When this property is not specified in the request body the default behavior is set to the value of vCPUsPerCore for the VM Size. <b>Setting this property to 1 also means that hyper-threading is disabled.</b>. </param>
+        /// <returns> A new <see cref="Models.VmSizeProperties"/> instance for mocking. </returns>
+        public static VmSizeProperties VmSizeProperties(int? vcpusAvailable = default, int? vcpusPerCore = default)
+        {
+            return new VmSizeProperties(vcpusAvailable, vcpusPerCore, default);
+        }
+
+        /// <summary> The policy that controls allocation across availability zones. </summary>
+        /// <param name="maxZoneCount"> The maximum number of availability zones that may be used. The value cannot exceed the number of zones supported by the region. </param>
+        /// <param name="maxInstancePercentPerZonePolicy"> The policy that limits the percentage of pool instances that may be allocated in a single availability zone. </param>
+        /// <returns> A new <see cref="Models.ZoneAllocationPolicy"/> instance for mocking. </returns>
+        public static ZoneAllocationPolicy ZoneAllocationPolicy(int? maxZoneCount = default, MaxInstancePercentPerZonePolicy maxInstancePercentPerZonePolicy = default)
+        {
+            return new ZoneAllocationPolicy(maxZoneCount, maxInstancePercentPerZonePolicy, default);
+        }
+
+        /// <summary> The policy that limits the percentage of pool instances that may be allocated in a single availability zone. </summary>
+        /// <param name="enabled"> Whether the maximum instance percentage policy is enabled. </param>
+        /// <param name="value"> The maximum percentage of pool instances that may be allocated in a single availability zone. </param>
+        /// <returns> A new <see cref="Models.MaxInstancePercentPerZonePolicy"/> instance for mocking. </returns>
+        public static MaxInstancePercentPerZonePolicy MaxInstancePercentPerZonePolicy(bool? enabled = default, int value = default)
+        {
+            return new MaxInstancePercentPerZonePolicy(enabled, value, default);
+        }
+
+        /// <summary> Scale settings for the pool. </summary>
         /// <param name="fixedScale"> This property and autoScale are mutually exclusive and one of the properties must be specified. </param>
         /// <param name="autoScale"> This property and fixedScale are mutually exclusive and one of the properties must be specified. </param>
         /// <returns> A new <see cref="Models.BatchAccountPoolScaleSettings"/> instance for mocking. </returns>
@@ -587,6 +665,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountPoolScaleSettings(fixedScale, autoScale, default);
         }
 
+        /// <summary> Fixed scale settings for the pool. </summary>
         /// <param name="resizeTimeout"> The default value is 15 minutes. Timeout values use ISO 8601 format. For example, use PT10M for 10 minutes. The minimum value is 5 minutes. If you specify a value less than 5 minutes, the Batch service rejects the request with an error; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request). </param>
         /// <param name="targetDedicatedNodes"> At least one of targetDedicatedNodes, targetLowPriorityNodes must be set. </param>
         /// <param name="targetLowPriorityNodes"> At least one of targetDedicatedNodes, targetLowPriorityNodes must be set. </param>
@@ -597,6 +676,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountFixedScaleSettings(resizeTimeout, targetDedicatedNodes, targetLowPriorityNodes, nodeDeallocationOption, default);
         }
 
+        /// <summary> AutoScale settings for the pool. </summary>
         /// <param name="formula"> A formula for the desired number of compute nodes in the pool. </param>
         /// <param name="evaluationInterval"> If omitted, the default value is 15 minutes (PT15M). </param>
         /// <returns> A new <see cref="Models.BatchAccountAutoScaleSettings"/> instance for mocking. </returns>
@@ -605,6 +685,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountAutoScaleSettings(formula, evaluationInterval, default);
         }
 
+        /// <summary> The results and errors from an execution of a pool autoscale formula. </summary>
         /// <param name="evaluationOn"> The time at which the autoscale formula was last evaluated. </param>
         /// <param name="results"> Each variable value is returned in the form $variable=value, and variables are separated by semicolons. </param>
         /// <param name="error"> An error that occurred when autoscaling a pool. </param>
@@ -631,6 +712,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> A inbound NAT pool that can be used to address specific ports on compute nodes in a Batch pool externally. </summary>
         /// <param name="name"> The name must be unique within a Batch pool, can contain letters, numbers, underscores, periods, and hyphens. Names must start with a letter or number, must end with a letter, number, or underscore, and cannot exceed 77 characters.  If any invalid values are provided the request fails with HTTP status code 400. </param>
         /// <param name="protocol"> The protocol of the endpoint. </param>
         /// <param name="backendPort"> This must be unique within a Batch pool. Acceptable values are between 1 and 65535 except for 29876 and 29877 as these are reserved. If any reserved values are provided the request fails with HTTP status code 400. </param>
@@ -652,6 +734,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> A network security group rule to apply to an inbound endpoint. </summary>
         /// <param name="priority"> Priorities within a pool must be unique and are evaluated in order of priority. The lower the number the higher the priority. For example, rules could be specified with order numbers of 150, 250, and 350. The rule with the order number of 150 takes precedence over the rule that has an order of 250. Allowed priorities are 150 to 4096. If any reserved or duplicate values are provided the request fails with HTTP status code 400. </param>
         /// <param name="access"> The action that should be taken for a specified IP address, subnet range or tag. </param>
         /// <param name="sourceAddressPrefix"> Valid values are a single IP address (i.e. 10.10.10.10), IP subnet (i.e. 192.168.1.0/24), default tag, or * (for all addresses).  If any other values are provided the request fails with HTTP status code 400. </param>
@@ -664,6 +747,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchNetworkSecurityGroupRule(priority, access, sourceAddressPrefix, (sourcePortRanges ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
+        /// <summary> The public IP Address configuration of the networking configuration of a Pool. </summary>
         /// <param name="provision"> The default value is BatchManaged. </param>
         /// <param name="ipAddressIds"> The number of IPs specified here limits the maximum size of the Pool - 100 dedicated nodes or 100 Spot/low-priority nodes can be allocated for each public IP. For example, a pool needing 250 dedicated VMs would need at least 3 public IPs specified. Each element of this collection is of the form: /subscriptions/{subscription}/resourceGroups/{group}/providers/Microsoft.Network/publicIPAddresses/{ip}. </param>
         /// <param name="ipFamilies"> IP families are used to determine single-stack or dual-stack pools. For single-stack, the expected value is IPv4. For dual-stack, the expected values are IPv4 and IPv6. </param>
@@ -678,6 +762,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchPublicIPAddressConfiguration(provision, (ipAddressIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), (ipFamilies ?? new ChangeTrackingList<BatchIPFamily>()).ToList(), (ipTags ?? new ChangeTrackingList<BatchIPTag>()).ToList(), default);
         }
 
+        /// <summary> Specifies how tasks should be distributed across compute nodes. </summary>
         /// <param name="ipTagType"> Example: FirstPartyUsage. </param>
         /// <param name="tag"> Example: SQL. </param>
         /// <returns> A new <see cref="Models.BatchIPTag"/> instance for mocking. </returns>
@@ -686,6 +771,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchIPTag(ipTagType, tag, default);
         }
 
+        /// <summary> Specifies how tasks should be distributed across compute nodes. </summary>
         /// <param name="jobDefaultOrder"> The order for scheduling tasks from different jobs with the same priority. </param>
         /// <param name="nodeFillType"> How tasks should be distributed across compute nodes. </param>
         /// <returns> A new <see cref="Models.BatchTaskSchedulingPolicy"/> instance for mocking. </returns>
@@ -711,6 +797,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Properties used to create a user account on a Linux node. </summary>
         /// <param name="uid"> The uid and gid properties must be specified together or not at all. If not specified the underlying operating system picks the uid. </param>
         /// <param name="gid"> The uid and gid properties must be specified together or not at all. If not specified the underlying operating system picks the gid. </param>
         /// <param name="sshPrivateKey"> The private key must not be password protected. The private key is used to automatically configure asymmetric-key based authentication for SSH between nodes in a Linux pool when the pool's enableInterNodeCommunication property is true (it is ignored if enableInterNodeCommunication is false). It does this by placing the key pair into the user's .ssh directory. If not specified, password-less SSH is not configured between nodes (no modification of the user's .ssh directory is done). </param>
@@ -720,6 +807,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchLinuxUserConfiguration(uid, gid, sshPrivateKey, default);
         }
 
+        /// <summary> A name-value pair associated with a Batch service resource. </summary>
         /// <param name="name"> The name of the metadata item. </param>
         /// <param name="value"> The value of the metadata item. </param>
         /// <returns> A new <see cref="Models.BatchAccountPoolMetadataItem"/> instance for mocking. </returns>
@@ -728,6 +816,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccountPoolMetadataItem(name, value, default);
         }
 
+        /// <summary> A task which is run when a compute node joins a pool in the Azure Batch service, or when the compute node is rebooted or reimaged. </summary>
         /// <param name="commandLine"> The command line does not run under a shell, and therefore cannot take advantage of shell features such as environment variable expansion. If you want to take advantage of such features, you should invoke the shell in the command line, for example using "cmd /c MyCommand" in Windows or "/bin/sh -c MyCommand" in Linux. Required if any other properties of the startTask are specified. </param>
         /// <param name="resourceFiles"> A list of files that the Batch service will download to the compute node before running the command line. </param>
         /// <param name="environmentSettings"> A list of environment variable settings for the start task. </param>
@@ -753,8 +842,8 @@ namespace Azure.ResourceManager.Batch.Models
         }
 
         /// <param name="autoBlobContainerName"> The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. </param>
-        /// <param name="blobContainerUri"> The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. This URL must be readable and listable from compute nodes. There are three ways to get such a URL for a container in Azure storage: include a Shared Access Signature (SAS) granting read and list permissions on the container, use a managed identity with read and list permissions, or set the ACL for the container to allow public access. </param>
-        /// <param name="httpUri"> The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. There are three ways to get such a URL for a blob in Azure storage: include a Shared Access Signature (SAS) granting read permissions on the blob, use a managed identity with read permission, or set the ACL for the blob or its container to allow public access. </param>
+        /// <param name="blobContainerUri"> The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. This URL must be readable and listable from compute nodes. Do not embed credentials in the URL. For Azure Blob Storage, use a managed identity with read and list permissions on the container and specify it using identityReference. </param>
+        /// <param name="httpUri"> The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. Do not embed credentials in the URL. For Azure Blob Storage, use a managed identity with read permission on the blob and specify it using identityReference. </param>
         /// <param name="blobPrefix"> The property is valid only when autoStorageContainerName or storageContainerUrl is used. This prefix can be a partial filename or a subdirectory. If a prefix is not specified, all the files in the container will be downloaded. </param>
         /// <param name="filePath"> If the httpUrl property is specified, the filePath is required and describes the path which the file will be downloaded to, including the filename. Otherwise, if the autoStorageContainerName or storageContainerUrl property is specified, filePath is optional and is the directory to download the files to. In the case where filePath is used as a directory, any directory structure already associated with the input data will be retained in full and appended to the specified filePath directory. The specified relative path cannot break out of the task's working directory (for example by using '..'). </param>
         /// <param name="fileMode"> This property applies only to files being downloaded to Linux compute nodes. It will be ignored if it is specified for a resourceFile which will be downloaded to a Windows node. If this property is not specified for a Linux node, then a default value of 0770 is applied to the file. </param>
@@ -773,6 +862,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> An environment variable to be set on a task process. </summary>
         /// <param name="name"> The name of the environment variable. </param>
         /// <param name="value"> The value of the environment variable. </param>
         /// <returns> A new <see cref="Models.BatchEnvironmentSetting"/> instance for mocking. </returns>
@@ -781,6 +871,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchEnvironmentSetting(name, value, default);
         }
 
+        /// <summary> The definition of the user identity under which the task is run. </summary>
         /// <param name="userName"> The userName and autoUser properties are mutually exclusive; you must specify one but not both. </param>
         /// <param name="autoUser"> The userName and autoUser properties are mutually exclusive; you must specify one but not both. </param>
         /// <returns> A new <see cref="Models.BatchUserIdentity"/> instance for mocking. </returns>
@@ -789,6 +880,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchUserIdentity(userName, autoUser, default);
         }
 
+        /// <summary> Specifies the parameters for the auto user that runs a task on the Batch service. </summary>
         /// <param name="scope"> The default value is Pool. If the pool is running Windows a value of Task should be specified if stricter isolation between tasks is required. For example, if the task mutates the registry in a way which could impact other tasks, or if certificates have been specified on the pool which should not be accessible by normal tasks but should be accessible by start tasks. </param>
         /// <param name="elevationLevel"> The default value is nonAdmin. </param>
         /// <returns> A new <see cref="Models.BatchAutoUserSpecification"/> instance for mocking. </returns>
@@ -797,6 +889,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAutoUserSpecification(scope, elevationLevel, default);
         }
 
+        /// <summary> The container settings for a task. </summary>
         /// <param name="containerRunOptions"> These additional options are supplied as arguments to the "docker create" command, in addition to those controlled by the Batch Service. </param>
         /// <param name="imageName"> This is the full image reference, as would be specified to "docker pull". If no tag is provided as part of the image name, the tag ":latest" is used as a default. </param>
         /// <param name="registry"> This setting can be omitted if was already provided at pool creation. </param>
@@ -816,6 +909,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> The entry of path and mount mode you want to mount into task container. </summary>
         /// <param name="source"> The paths which will be mounted to container task's container. </param>
         /// <param name="isReadOnly"> For Linux, if you mount this path as a read/write mode, this does not mean that all users in container have the read/write access for the path, it depends on the access in host VM. If this path is mounted read-only, all users within the container will not be able to modify the path. </param>
         /// <returns> A new <see cref="Models.ContainerHostBatchBindMountEntry"/> instance for mocking. </returns>
@@ -824,6 +918,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new ContainerHostBatchBindMountEntry(source, isReadOnly, default);
         }
 
+        /// <summary> Link to an application package inside the batch account. </summary>
         /// <param name="id"> The ID of the application package to install. This must be inside the same batch account as the pool. This can either be a reference to a specific version or the default version if one exists. </param>
         /// <param name="version"> If this is omitted, and no default version is specified for this application, the request fails with the error code InvalidApplicationPackageReferences. If you are calling the REST API directly, the HTTP status code is 409. </param>
         /// <returns> A new <see cref="Models.BatchApplicationPackageReference"/> instance for mocking. </returns>
@@ -832,6 +927,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchApplicationPackageReference(id, version, default);
         }
 
+        /// <summary> Details about the current or last completed resize operation. </summary>
         /// <param name="targetDedicatedNodes"> The desired number of dedicated compute nodes in the pool. </param>
         /// <param name="targetLowPriorityNodes"> The desired number of Spot/low-priority compute nodes in the pool. </param>
         /// <param name="resizeTimeout"> The default value is 15 minutes. The minimum value is 5 minutes. If you specify a value less than 5 minutes, the Batch service returns an error; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request). </param>
@@ -853,6 +949,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> The file system to mount on each node. </summary>
         /// <param name="blobFileSystemConfiguration"> This property is mutually exclusive with all other properties. </param>
         /// <param name="nfsMountConfiguration"> This property is mutually exclusive with all other properties. </param>
         /// <param name="cifsMountConfiguration"> This property is mutually exclusive with all other properties. </param>
@@ -884,6 +981,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Information used to connect to an NFS file system. </summary>
         /// <param name="source"> The URI of the file system to mount. </param>
         /// <param name="relativeMountPath"> All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable. </param>
         /// <param name="mountOptions"> These are 'net use' options in Windows and 'mount' options in Linux. </param>
@@ -893,6 +991,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchNfsMountConfiguration(source, relativeMountPath, mountOptions, default);
         }
 
+        /// <summary> Information used to connect to a CIFS file system. </summary>
         /// <param name="username"> The user to use for authentication against the CIFS file system. </param>
         /// <param name="source"> The URI of the file system to mount. </param>
         /// <param name="relativeMountPath"> All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable. </param>
@@ -910,6 +1009,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Information used to connect to an Azure Fileshare. </summary>
         /// <param name="accountName"> The Azure Storage account name. </param>
         /// <param name="fileUri"> This is of the form 'https://{account}.file.core.windows.net/'. </param>
         /// <param name="accountKey"> The Azure Storage account key. </param>
@@ -927,6 +1027,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Describes an upgrade policy - automatic, manual, or rolling. </summary>
         /// <param name="mode"> Specifies the mode of an upgrade to virtual machines in the scale set.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>Manual</b> - You  control the application of updates to virtual machines in the scale set. You do this by using the manualUpgrade action.&lt;br /&gt;&lt;br /&gt; <b>Automatic</b> - All virtual machines in the scale set are automatically updated at the same time.&lt;br /&gt;&lt;br /&gt; <b>Rolling</b> - Scale set performs updates in batches with an optional pause time in between. </param>
         /// <param name="automaticOSUpgradePolicy"> The configuration parameters used for performing automatic OS upgrade. </param>
         /// <param name="rollingUpgradePolicy"> The configuration parameters used while performing a rolling upgrade. </param>
@@ -936,6 +1037,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new UpgradePolicy(mode, automaticOSUpgradePolicy, rollingUpgradePolicy, default);
         }
 
+        /// <summary> The configuration parameters used for performing automatic OS upgrade. </summary>
         /// <param name="disableAutomaticRollback"> Whether OS image rollback feature should be disabled. </param>
         /// <param name="enableAutomaticOSUpgrade"> Indicates whether OS upgrades should automatically be applied to scale set instances in a rolling fashion when a newer version of the OS image becomes available. &lt;br /&gt;&lt;br /&gt; If this is set to true for Windows based pools, [WindowsConfiguration.enableAutomaticUpdates](https://learn.microsoft.com/rest/api/batchmanagement/pool/create?tabs=HTTP#windowsconfiguration) cannot be set to true. </param>
         /// <param name="useRollingUpgradePolicy"> Indicates whether rolling upgrade policy should be used during Auto OS Upgrade. Auto OS Upgrade will fallback to the default policy if no policy is defined on the VMSS. </param>
@@ -946,7 +1048,8 @@ namespace Azure.ResourceManager.Batch.Models
             return new AutomaticOSUpgradePolicy(disableAutomaticRollback, enableAutomaticOSUpgrade, useRollingUpgradePolicy, osRollingUpgradeDeferral, default);
         }
 
-        /// <param name="enableCrossZoneUpgrade"> Allow VMSS to ignore AZ boundaries when constructing upgrade batches. Take into consideration the Update Domain and maxBatchInstancePercent to determine the batch size. If this field is not set, Azure Azure Batch will not set its default value. The value of enableCrossZoneUpgrade on the created VirtualMachineScaleSet will be decided by the default configurations on VirtualMachineScaleSet. This field is able to be set to true or false only when using NodePlacementConfiguration as Zonal. </param>
+        /// <summary> The configuration parameters used while performing a rolling upgrade. </summary>
+        /// <param name="enableCrossZoneUpgrade"> Allow VMSS to ignore AZ boundaries when constructing upgrade batches. Take into consideration the Update Domain and maxBatchInstancePercent to determine the batch size. If this field is not set, Azure Azure Batch will not set its default value. The value of enableCrossZoneUpgrade on the created VirtualMachineScaleSet will be decided by the default configurations on VirtualMachineScaleSet. This field can be set to true or false only when nodePlacementConfiguration.policy is Zonal or placement.zonePlacementPolicy is Auto. </param>
         /// <param name="maxBatchInstancePercent"> The maximum percent of total virtual machine instances that will be upgraded simultaneously by the rolling upgrade in one batch. As this is a maximum, unhealthy instances in previous or future batches can cause the percentage of instances in a batch to decrease to ensure higher reliability. The value of this field should be between 5 and 100, inclusive. If both maxBatchInstancePercent and maxUnhealthyInstancePercent are assigned with value, the value of maxBatchInstancePercent should not be more than maxUnhealthyInstancePercent. </param>
         /// <param name="maxUnhealthyInstancePercent"> The maximum percentage of the total virtual machine instances in the scale set that can be simultaneously unhealthy, either as a result of being upgraded, or by being found in an unhealthy state by the virtual machine health checks before the rolling upgrade aborts. This constraint will be checked prior to starting any batch. The value of this field should be between 5 and 100, inclusive. If both maxBatchInstancePercent and maxUnhealthyInstancePercent are assigned with value, the value of maxBatchInstancePercent should not be more than maxUnhealthyInstancePercent. </param>
         /// <param name="maxUnhealthyUpgradedInstancePercent"> The maximum percentage of upgraded virtual machine instances that can be found to be in an unhealthy state. This check will happen after each batch is upgraded. If this percentage is ever exceeded, the rolling update aborts. The value of this field should be between 0 and 100, inclusive. </param>
@@ -967,6 +1070,153 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Properties supplied when updating a pool. </summary>
+        /// <param name="identity"> The type of identity used for the Batch Pool. </param>
+        /// <param name="eTag"> The ETag of the resource, used for concurrency statements. </param>
+        /// <param name="tags"> The tags of the resource. </param>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The pool properties to update. </param>
+        /// <returns> A new <see cref="Models.BatchAccountPoolPatch"/> instance for mocking. </returns>
+        public static BatchAccountPoolPatch BatchAccountPoolPatch(ManagedServiceIdentity identity = default, ETag? eTag = default, IDictionary<string, string> tags = default, ResourceIdentifier id = default, SystemData systemData = default, PoolPatchProperties properties = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new BatchAccountPoolPatch(
+                identity,
+                eTag,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                id,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <param name="displayName"> The display name need not be unique and can contain any Unicode characters up to a maximum length of 1024. </param>
+        /// <param name="lastModifiedOn"> This is the last time at which the pool level data, such as the targetDedicatedNodes or autoScaleSettings, changed. It does not factor in node-level changes such as a compute node changing state. </param>
+        /// <param name="createdOn"> The creation time of the pool. </param>
+        /// <param name="provisioningState"> The current state of the pool. </param>
+        /// <param name="provisioningStateTransitOn"> The time at which the pool entered its current state. </param>
+        /// <param name="allocationState"> Whether the pool is resizing. </param>
+        /// <param name="allocationStateTransitionOn"> The time at which the pool entered its current allocation state. </param>
+        /// <param name="vmSize"> For information about available VM sizes, see Sizes for Virtual Machines in Azure (https://learn.microsoft.com/azure/virtual-machines/sizes/overview). Batch supports all Azure VM sizes except STANDARD_A0 and those with premium storage (STANDARD_GS, STANDARD_DS, and STANDARD_DSV2 series). </param>
+        /// <param name="vmSkuProfile"> Specifies the profile of VM sizes and the allocation strategy used to allocate compute nodes for an Instance Mix pool. When specified, vmSize must be "Mix". This property can only be changed while the pool has no compute nodes. </param>
+        /// <param name="currentDedicatedNodes"> The number of dedicated compute nodes currently in the pool. </param>
+        /// <param name="currentLowPriorityNodes"> The number of Spot/low-priority compute nodes currently in the pool. </param>
+        /// <param name="scaleSettings"> Defines the desired size of the pool. This can either be 'fixedScale' where the requested targetDedicatedNodes is specified, or 'autoScale' which defines a formula which is periodically reevaluated. If this property is not specified, the pool will have a fixed scale with 0 targetDedicatedNodes. </param>
+        /// <param name="autoScaleRun"> This property is set only if the pool automatically scales, i.e. autoScaleSettings are used. </param>
+        /// <param name="interNodeCommunication"> This imposes restrictions on which nodes can be assigned to the pool. Enabling this value can reduce the chance of the requested number of nodes to be allocated in the pool. If not specified, this value defaults to 'Disabled'. </param>
+        /// <param name="networkConfiguration"> The network configuration for a pool. </param>
+        /// <param name="taskSchedulingPolicy"> If not specified, the default is spread. </param>
+        /// <param name="userAccounts"> The list of user accounts to be created on each node in the pool. </param>
+        /// <param name="metadata"> The Batch service does not assign any meaning to metadata; it is solely for the use of user code. </param>
+        /// <param name="startTask"> In an PATCH (update) operation, this property can be set to an empty object to remove the start task from the pool. </param>
+        /// <param name="applicationPackages"> Changes to application package references affect all new compute nodes joining the pool, but do not affect compute nodes that are already in the pool until they are rebooted or reimaged. There is a maximum of 10 application package references on any given pool. </param>
+        /// <param name="resizeOperationStatus"> Describes either the current operation (if the pool AllocationState is Resizing) or the previously completed operation (if the AllocationState is Steady). </param>
+        /// <param name="mountConfiguration"> This supports Azure Files, NFS, CIFS/SMB, and Blobfuse. </param>
+        /// <param name="upgradePolicy"> Describes an upgrade policy - automatic, manual, or rolling. </param>
+        /// <param name="deploymentVirtualMachineConfiguration"> The configuration for compute nodes in a pool based on the Azure Virtual Machines infrastructure. </param>
+        /// <param name="taskSlotsPerNode"> When omitted, the existing value is preserved. The maximum value is the smaller of 4 times the number of cores of the vmSize of the pool or 256. </param>
+        /// <returns> A new <see cref="Models.PoolPatchProperties"/> instance for mocking. </returns>
+        public static PoolPatchProperties PoolPatchProperties(string displayName = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? createdOn = default, BatchAccountPoolProvisioningState? provisioningState = default, DateTimeOffset? provisioningStateTransitOn = default, BatchAccountPoolAllocationState? allocationState = default, DateTimeOffset? allocationStateTransitionOn = default, string vmSize = default, VirtualMachineSkuProfile vmSkuProfile = default, int? currentDedicatedNodes = default, int? currentLowPriorityNodes = default, BatchAccountPoolScaleSettings scaleSettings = default, BatchAccountPoolAutoScaleRun autoScaleRun = default, InterNodeCommunicationState? interNodeCommunication = default, BatchNetworkConfiguration networkConfiguration = default, BatchTaskSchedulingPolicy taskSchedulingPolicy = default, IEnumerable<BatchUserAccount> userAccounts = default, IEnumerable<BatchAccountPoolMetadataItem> metadata = default, BatchAccountPoolStartTask startTask = default, IEnumerable<BatchApplicationPackageReference> applicationPackages = default, BatchResizeOperationStatus resizeOperationStatus = default, IEnumerable<BatchMountConfiguration> mountConfiguration = default, UpgradePolicy upgradePolicy = default, VirtualMachineConfigurationPatch deploymentVirtualMachineConfiguration = default, int? taskSlotsPerNode = default)
+        {
+            userAccounts ??= new ChangeTrackingList<BatchUserAccount>();
+            metadata ??= new ChangeTrackingList<BatchAccountPoolMetadataItem>();
+            applicationPackages ??= new ChangeTrackingList<BatchApplicationPackageReference>();
+            mountConfiguration ??= new ChangeTrackingList<BatchMountConfiguration>();
+
+            return new PoolPatchProperties(
+                displayName,
+                lastModifiedOn,
+                createdOn,
+                provisioningState,
+                provisioningStateTransitOn,
+                allocationState,
+                allocationStateTransitionOn,
+                vmSize,
+                vmSkuProfile,
+                currentDedicatedNodes,
+                currentLowPriorityNodes,
+                scaleSettings,
+                autoScaleRun,
+                interNodeCommunication,
+                networkConfiguration,
+                taskSchedulingPolicy,
+                (userAccounts ?? new ChangeTrackingList<BatchUserAccount>()).ToList(),
+                (metadata ?? new ChangeTrackingList<BatchAccountPoolMetadataItem>()).ToList(),
+                startTask,
+                (applicationPackages ?? new ChangeTrackingList<BatchApplicationPackageReference>()).ToList(),
+                resizeOperationStatus,
+                (mountConfiguration ?? new ChangeTrackingList<BatchMountConfiguration>()).ToList(),
+                upgradePolicy,
+                deploymentVirtualMachineConfiguration is null ? default : new DeploymentConfigurationPatch(deploymentVirtualMachineConfiguration, default),
+                taskSlotsPerNode,
+                default);
+        }
+
+        /// <param name="imageReference"> A reference to an Azure Virtual Machines Marketplace image or the Azure Image resource of a custom Virtual Machine. To get the list of all imageReferences verified by Azure Batch, see the 'List supported node agent SKUs' operation. </param>
+        /// <param name="nodeAgentSkuId"> The Batch node agent is a program that runs on each node in the pool, and provides the command-and-control interface between the node and the Batch service. There are different implementations of the node agent, known as SKUs, for different operating systems. You must specify a node agent SKU which matches the selected image reference. To get the list of supported node agent SKUs along with their list of verified image references, see the 'List supported node agent SKUs' operation. </param>
+        /// <param name="isAutomaticUpdateEnabled"> If omitted, the default value is true. </param>
+        /// <param name="dataDisks"> This property must be specified if the compute nodes in the pool need to have empty data disks attached to them. </param>
+        /// <param name="licenseType">
+        /// This only applies to images that contain the Windows operating system, and should only be used when you hold valid on-premises licenses for the nodes which will be deployed. If omitted, no on-premises licensing discount is applied. Values are:
+        /// Windows_Server - The on-premises license is for Windows Server.
+        /// Windows_Client - The on-premises license is for Windows Client.
+        /// </param>
+        /// <param name="containerConfiguration"> If specified, setup is performed on each node in the pool to allow tasks to run in containers. All regular tasks and job manager tasks run on this pool must specify the containerSettings property, and all other tasks may specify it. </param>
+        /// <param name="diskEncryptionConfiguration"> If specified, encryption is performed on each node in the pool during node provisioning. </param>
+        /// <param name="nodePlacementPolicy"> Allocation policy used by Batch Service to provision the nodes. If not specified, Batch will use the regional policy. </param>
+        /// <param name="extensions"> If specified, the extensions mentioned in this configuration will be installed on each node. </param>
+        /// <param name="osDisk"> Contains configuration for ephemeral OSDisk settings. </param>
+        /// <param name="securityProfile"> Specifies the security profile settings for the virtual machine or virtual machine scale set. </param>
+        /// <param name="serviceArtifactReferenceId"> The service artifact reference id in the form of /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/galleries/{galleryName}/serviceArtifacts/{serviceArtifactName}/vmArtifactsProfiles/{vmArtifactsProfilesName}. </param>
+        /// <param name="hardwareVmSizeProperties"> Specifies the properties for customizing the size of the virtual machine. </param>
+        /// <param name="zonePlacementPolicy"> Auto delegates zone selection and balancing to the virtual machine scale set. </param>
+        /// <param name="resiliencyZoneAllocationPolicy"> The zone allocation policy fields to update. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineConfigurationPatch"/> instance for mocking. </returns>
+        public static VirtualMachineConfigurationPatch VirtualMachineConfigurationPatch(BatchImageReference imageReference = default, string nodeAgentSkuId = default, bool? isAutomaticUpdateEnabled = default, IEnumerable<BatchVmDataDisk> dataDisks = default, string licenseType = default, BatchVmContainerConfiguration containerConfiguration = default, BatchDiskEncryptionConfiguration diskEncryptionConfiguration = default, BatchNodePlacementPolicyType? nodePlacementPolicy = default, IEnumerable<BatchVmExtension> extensions = default, BatchOSDisk osDisk = default, BatchSecurityProfile securityProfile = default, ResourceIdentifier serviceArtifactReferenceId = default, VmSizeProperties hardwareVmSizeProperties = default, ZonePlacementPolicyType? zonePlacementPolicy = default, ZoneAllocationPolicyPatch resiliencyZoneAllocationPolicy = default)
+        {
+            dataDisks ??= new ChangeTrackingList<BatchVmDataDisk>();
+            extensions ??= new ChangeTrackingList<BatchVmExtension>();
+
+            return new VirtualMachineConfigurationPatch(
+                imageReference,
+                nodeAgentSkuId,
+                isAutomaticUpdateEnabled is null ? default : new WindowsConfiguration(isAutomaticUpdateEnabled, default),
+                (dataDisks ?? new ChangeTrackingList<BatchVmDataDisk>()).ToList(),
+                licenseType,
+                containerConfiguration,
+                diskEncryptionConfiguration,
+                nodePlacementPolicy is null ? default : new NodePlacementConfiguration(nodePlacementPolicy, default),
+                (extensions ?? new ChangeTrackingList<BatchVmExtension>()).ToList(),
+                osDisk,
+                securityProfile,
+                serviceArtifactReferenceId is null ? default : new ServiceArtifactReference(serviceArtifactReferenceId, default),
+                hardwareVmSizeProperties is null ? default : new HardwareProfile(hardwareVmSizeProperties, default),
+                zonePlacementPolicy is null ? default : new PlacementPatch(zonePlacementPolicy, default),
+                resiliencyZoneAllocationPolicy is null ? default : new ResiliencyPolicyPatch(resiliencyZoneAllocationPolicy, default),
+                default);
+        }
+
+        /// <summary> Zone allocation policy fields to update, leaving omitted fields unchanged. </summary>
+        /// <param name="maxZoneCount"> The maximum number of availability zones that may be used. The value cannot exceed the number of zones supported by the region. </param>
+        /// <param name="maxInstancePercentPerZonePolicy"> The per-zone instance percentage policy fields to update. </param>
+        /// <returns> A new <see cref="Models.ZoneAllocationPolicyPatch"/> instance for mocking. </returns>
+        public static ZoneAllocationPolicyPatch ZoneAllocationPolicyPatch(int? maxZoneCount = default, MaxInstancePercentPerZonePolicyPatch maxInstancePercentPerZonePolicy = default)
+        {
+            return new ZoneAllocationPolicyPatch(maxZoneCount, maxInstancePercentPerZonePolicy, default);
+        }
+
+        /// <summary> Per-zone instance percentage fields to update, leaving omitted fields unchanged. </summary>
+        /// <param name="enabled"> Whether the maximum instance percentage policy is enabled. </param>
+        /// <param name="value"> The maximum percentage of pool instances that may be allocated in a single availability zone. </param>
+        /// <returns> A new <see cref="Models.MaxInstancePercentPerZonePolicyPatch"/> instance for mocking. </returns>
+        public static MaxInstancePercentPerZonePolicyPatch MaxInstancePercentPerZonePolicyPatch(bool? enabled = default, int? value = default)
+        {
+            return new MaxInstancePercentPerZonePolicyPatch(enabled, value, default);
+        }
+
+        /// <summary> Network security perimeter (NSP) configuration resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -984,6 +1234,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Network security configuration properties. </summary>
         /// <param name="provisioningState"> Provisioning state of the network security perimeter configuration. </param>
         /// <param name="provisioningIssues"> List of provisioning issues, if any. </param>
         /// <param name="networkSecurityPerimeter"> Information about the network security perimeter (NSP). </param>
@@ -1003,6 +1254,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Describes a provisioning issue for a network security perimeter configuration. </summary>
         /// <param name="name"> Name of the issue. </param>
         /// <param name="properties"> Details of the provisioning issue. </param>
         /// <returns> A new <see cref="Models.BatchProvisioningIssue"/> instance for mocking. </returns>
@@ -1011,6 +1263,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchProvisioningIssue(name, properties, default);
         }
 
+        /// <summary> Details of a provisioning issue for a network security perimeter (NSP) configuration. Resource providers should generate separate provisioning issue elements for each separate issue detected, and include a meaningful and distinctive description, as well as any appropriate suggestedResourceIds and suggestedAccessRules. </summary>
         /// <param name="issueType"> Type of issue. </param>
         /// <param name="severity"> Severity of the issue. </param>
         /// <param name="description"> Description of the issue. </param>
@@ -1031,6 +1284,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Access rule in a network security perimeter configuration profile. </summary>
         /// <param name="name"> Name of the access rule. </param>
         /// <param name="properties"> Properties of the access rule. </param>
         /// <returns> A new <see cref="Models.BatchAccessRule"/> instance for mocking. </returns>
@@ -1039,6 +1293,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchAccessRule(name, properties, default);
         }
 
+        /// <summary> Properties of Access Rule. </summary>
         /// <param name="direction"> Direction of the access rule. </param>
         /// <param name="addressPrefixes"> Address prefixes in the CIDR format for inbound rules. </param>
         /// <param name="subscriptions"> Subscriptions for inbound rules. </param>
@@ -1067,6 +1322,26 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Information about a network security perimeter (NSP). </summary>
+        /// <param name="id"> Fully qualified Azure resource ID of the NSP resource. </param>
+        /// <param name="perimeterGuid"> Universal unique ID (UUID) of the network security perimeter. </param>
+        /// <param name="location"> Location of the network security perimeter. </param>
+        /// <returns> A new <see cref="Models.NetworkSecurityPerimeter"/> instance for mocking. </returns>
+        public static NetworkSecurityPerimeter NetworkSecurityPerimeter(ResourceIdentifier id = default, Guid? perimeterGuid = default, AzureLocation? location = default)
+        {
+            return new NetworkSecurityPerimeter(id, perimeterGuid, location, default);
+        }
+
+        /// <summary> Information about resource association. </summary>
+        /// <param name="name"> Name of the resource association. </param>
+        /// <param name="accessMode"> Access mode of the resource association. </param>
+        /// <returns> A new <see cref="Models.BatchResourceAssociation"/> instance for mocking. </returns>
+        public static BatchResourceAssociation BatchResourceAssociation(string name = default, ResourceAssociationAccessMode? accessMode = default)
+        {
+            return new BatchResourceAssociation(name, accessMode, default);
+        }
+
+        /// <summary> Network security perimeter configuration profile. </summary>
         /// <param name="name"> Name of the profile. </param>
         /// <param name="accessRulesVersion"> Current access rules version. </param>
         /// <param name="accessRules"> List of Access Rules. </param>
@@ -1087,6 +1362,7 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
+        /// <summary> Quotas associated with a Batch region for a particular subscription. </summary>
         /// <param name="accountQuota"> The number of Batch accounts that may be created under the subscription in the specified region. </param>
         /// <returns> A new <see cref="Models.BatchLocationQuota"/> instance for mocking. </returns>
         public static BatchLocationQuota BatchLocationQuota(int? accountQuota = default)
@@ -1094,6 +1370,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchLocationQuota(accountQuota, default);
         }
 
+        /// <summary> Describes a Batch supported SKU. </summary>
         /// <param name="name"> The name of the SKU. </param>
         /// <param name="familyName"> The family name of the SKU. </param>
         /// <param name="capabilities"> A collection of capabilities which this SKU supports. </param>
@@ -1106,6 +1383,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchSupportedSku(name, familyName, (capabilities ?? new ChangeTrackingList<BatchSkuCapability>()).ToList(), batchSupportEndOfLife, default);
         }
 
+        /// <summary> A SKU capability, such as the number of cores. </summary>
         /// <param name="name"> The name of the feature. </param>
         /// <param name="value"> The value of the feature. </param>
         /// <returns> A new <see cref="Models.BatchSkuCapability"/> instance for mocking. </returns>
@@ -1114,6 +1392,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchSkuCapability(name, value, default);
         }
 
+        /// <summary> Parameters for a check name availability request. </summary>
         /// <param name="name"> The name to check for availability. </param>
         /// <param name="resourceType"> The resource type. </param>
         /// <returns> A new <see cref="Models.BatchNameAvailabilityContent"/> instance for mocking. </returns>
@@ -1122,6 +1401,7 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchNameAvailabilityContent(name, resourceType, default);
         }
 
+        /// <summary> The CheckNameAvailability operation response. </summary>
         /// <param name="isNameAvailable"> Gets a boolean value that indicates whether the name is available for you to use. If true, the name is available. If false, the name has already been taken or invalid and cannot be used. </param>
         /// <param name="reason"> Gets the reason that a Batch account name could not be used. The Reason element is only returned if NameAvailable is false. </param>
         /// <param name="message"> Gets an error message explaining the Reason value in more detail. </param>
@@ -1131,12 +1411,126 @@ namespace Azure.ResourceManager.Batch.Models
             return new BatchNameAvailabilityResult(isNameAvailable, reason, message, default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Batch.BatchAccountData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="identity"> The identity of the Batch account. Current supported identity types: None, SystemAssigned, UserAssigned. </param>
+        /// <summary> Contains information about a pool. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="displayName"> The display name need not be unique and can contain any Unicode characters up to a maximum length of 1024. </param>
+        /// <param name="lastModifiedOn"> This is the last time at which the pool level data, such as the targetDedicatedNodes or autoScaleSettings, changed. It does not factor in node-level changes such as a compute node changing state. </param>
+        /// <param name="createdOn"> The creation time of the pool. </param>
+        /// <param name="provisioningState"> The current state of the pool. </param>
+        /// <param name="provisioningStateTransitOn"> The time at which the pool entered its current state. </param>
+        /// <param name="allocationState"> Whether the pool is resizing. </param>
+        /// <param name="allocationStateTransitionOn"> The time at which the pool entered its current allocation state. </param>
+        /// <param name="vmSize"> For information about available VM sizes, see Sizes for Virtual Machines in Azure (https://learn.microsoft.com/azure/virtual-machines/sizes/overview). Batch supports all Azure VM sizes except STANDARD_A0 and those with premium storage (STANDARD_GS, STANDARD_DS, and STANDARD_DSV2 series). </param>
+        /// <param name="currentDedicatedNodes"> The number of dedicated compute nodes currently in the pool. </param>
+        /// <param name="currentLowPriorityNodes"> The number of Spot/low-priority compute nodes currently in the pool. </param>
+        /// <param name="scaleSettings"> Defines the desired size of the pool. This can either be 'fixedScale' where the requested targetDedicatedNodes is specified, or 'autoScale' which defines a formula which is periodically reevaluated. If this property is not specified, the pool will have a fixed scale with 0 targetDedicatedNodes. </param>
+        /// <param name="autoScaleRun"> This property is set only if the pool automatically scales, i.e. autoScaleSettings are used. </param>
+        /// <param name="interNodeCommunication"> This imposes restrictions on which nodes can be assigned to the pool. Enabling this value can reduce the chance of the requested number of nodes to be allocated in the pool. If not specified, this value defaults to 'Disabled'. </param>
+        /// <param name="networkConfiguration"> The network configuration for a pool. </param>
+        /// <param name="taskSlotsPerNode"> The default value is 1. The maximum value is the smaller of 4 times the number of cores of the vmSize of the pool or 256. </param>
+        /// <param name="taskSchedulingPolicy"> If not specified, the default is spread. </param>
+        /// <param name="userAccounts"> The list of user accounts to be created on each node in the pool. </param>
+        /// <param name="metadata"> The Batch service does not assign any meaning to metadata; it is solely for the use of user code. </param>
+        /// <param name="startTask"> In an PATCH (update) operation, this property can be set to an empty object to remove the start task from the pool. </param>
+        /// <param name="applicationPackages"> Changes to application package references affect all new compute nodes joining the pool, but do not affect compute nodes that are already in the pool until they are rebooted or reimaged. There is a maximum of 10 application package references on any given pool. </param>
+        /// <param name="resizeOperationStatus"> Describes either the current operation (if the pool AllocationState is Resizing) or the previously completed operation (if the AllocationState is Steady). </param>
+        /// <param name="mountConfiguration"> This supports Azure Files, NFS, CIFS/SMB, and Blobfuse. </param>
+        /// <param name="upgradePolicy"> Describes an upgrade policy - automatic, manual, or rolling. </param>
+        /// <param name="deploymentVmConfiguration"> The configuration for compute nodes in a pool based on the Azure Virtual Machines infrastructure. </param>
+        /// <param name="identity"> The type of identity used for the Batch Pool. </param>
+        /// <param name="eTag"> The ETag of the resource, used for concurrency statements. </param>
+        /// <param name="tags"> The tags of the resource. </param>
+        /// <returns> A new <see cref="Batch.BatchAccountPoolData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BatchAccountPoolData BatchAccountPoolData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, DateTimeOffset? lastModifiedOn, DateTimeOffset? createdOn, BatchAccountPoolProvisioningState? provisioningState, DateTimeOffset? provisioningStateTransitOn, BatchAccountPoolAllocationState? allocationState, DateTimeOffset? allocationStateTransitionOn, string vmSize, int? currentDedicatedNodes, int? currentLowPriorityNodes, BatchAccountPoolScaleSettings scaleSettings, BatchAccountPoolAutoScaleRun autoScaleRun, InterNodeCommunicationState? interNodeCommunication, BatchNetworkConfiguration networkConfiguration, int? taskSlotsPerNode, BatchTaskSchedulingPolicy taskSchedulingPolicy, IEnumerable<BatchUserAccount> userAccounts, IEnumerable<BatchAccountPoolMetadataItem> metadata, BatchAccountPoolStartTask startTask, IEnumerable<BatchApplicationPackageReference> applicationPackages, BatchResizeOperationStatus resizeOperationStatus, IEnumerable<BatchMountConfiguration> mountConfiguration, UpgradePolicy upgradePolicy, BatchVmConfiguration deploymentVmConfiguration, ManagedServiceIdentity identity, ETag? eTag, IDictionary<string, string> tags)
+        {
+            return new BatchAccountPoolData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                displayName is null && lastModifiedOn is null && createdOn is null && provisioningState is null && provisioningStateTransitOn is null && allocationState is null && allocationStateTransitionOn is null && vmSize is null && deploymentVmConfiguration is null && currentDedicatedNodes is null && currentLowPriorityNodes is null && scaleSettings is null && autoScaleRun is null && interNodeCommunication is null && networkConfiguration is null && taskSlotsPerNode is null && taskSchedulingPolicy is null && userAccounts is null && metadata is null && startTask is null && applicationPackages is null && resizeOperationStatus is null && mountConfiguration is null && upgradePolicy is null ? default : new PoolProperties(
+                    displayName,
+                    lastModifiedOn,
+                    createdOn,
+                    provisioningState,
+                    provisioningStateTransitOn,
+                    allocationState,
+                    allocationStateTransitionOn,
+                    vmSize,
+                    default,
+                    deploymentVmConfiguration is null ? default : new BatchDeploymentConfiguration(deploymentVmConfiguration, default),
+                    currentDedicatedNodes,
+                    currentLowPriorityNodes,
+                    scaleSettings,
+                    autoScaleRun,
+                    interNodeCommunication,
+                    networkConfiguration,
+                    taskSlotsPerNode,
+                    taskSchedulingPolicy,
+                    (userAccounts ?? new ChangeTrackingList<BatchUserAccount>()).ToList(),
+                    (metadata ?? new ChangeTrackingList<BatchAccountPoolMetadataItem>()).ToList(),
+                    startTask,
+                    (applicationPackages ?? new ChangeTrackingList<BatchApplicationPackageReference>()).ToList(),
+                    resizeOperationStatus,
+                    (mountConfiguration ?? new ChangeTrackingList<BatchMountConfiguration>()).ToList(),
+                    upgradePolicy,
+                    default),
+                identity,
+                eTag,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
+        /// <summary> The configuration for compute nodes in a pool based on the Azure Virtual Machines infrastructure. </summary>
+        /// <param name="imageReference"> A reference to an Azure Virtual Machines Marketplace image or the Azure Image resource of a custom Virtual Machine. To get the list of all imageReferences verified by Azure Batch, see the 'List supported node agent SKUs' operation. </param>
+        /// <param name="nodeAgentSkuId"> The Batch node agent is a program that runs on each node in the pool, and provides the command-and-control interface between the node and the Batch service. There are different implementations of the node agent, known as SKUs, for different operating systems. You must specify a node agent SKU which matches the selected image reference. To get the list of supported node agent SKUs along with their list of verified image references, see the 'List supported node agent SKUs' operation. </param>
+        /// <param name="isAutomaticUpdateEnabled"> If omitted, the default value is true. </param>
+        /// <param name="dataDisks"> This property must be specified if the compute nodes in the pool need to have empty data disks attached to them. </param>
+        /// <param name="licenseType">
+        /// This only applies to images that contain the Windows operating system, and should only be used when you hold valid on-premises licenses for the nodes which will be deployed. If omitted, no on-premises licensing discount is applied. Values are:
+        /// Windows_Server - The on-premises license is for Windows Server.
+        /// Windows_Client - The on-premises license is for Windows Client.
+        /// </param>
+        /// <param name="containerConfiguration"> If specified, setup is performed on each node in the pool to allow tasks to run in containers. All regular tasks and job manager tasks run on this pool must specify the containerSettings property, and all other tasks may specify it. </param>
+        /// <param name="diskEncryptionConfiguration"> If specified, encryption is performed on each node in the pool during node provisioning. </param>
+        /// <param name="nodePlacementPolicy"> Allocation policy used by Batch Service to provision the nodes. If not specified, Batch will use the regional policy. </param>
+        /// <param name="extensions"> If specified, the extensions mentioned in this configuration will be installed on each node. </param>
+        /// <param name="osDisk"> Contains configuration for ephemeral OSDisk settings. </param>
+        /// <param name="securityProfile"> Specifies the security profile settings for the virtual machine or virtual machine scale set. </param>
+        /// <param name="serviceArtifactReferenceId"> The service artifact reference id in the form of /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/galleries/{galleryName}/serviceArtifacts/{serviceArtifactName}/vmArtifactsProfiles/{vmArtifactsProfilesName}. </param>
+        /// <returns> A new <see cref="Models.BatchVmConfiguration"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BatchVmConfiguration BatchVmConfiguration(BatchImageReference imageReference, string nodeAgentSkuId, bool? isAutomaticUpdateEnabled, IEnumerable<BatchVmDataDisk> dataDisks, string licenseType, BatchVmContainerConfiguration containerConfiguration, BatchDiskEncryptionConfiguration diskEncryptionConfiguration, BatchNodePlacementPolicyType? nodePlacementPolicy, IEnumerable<BatchVmExtension> extensions, BatchOSDisk osDisk, BatchSecurityProfile securityProfile, ResourceIdentifier serviceArtifactReferenceId)
+        {
+            return new BatchVmConfiguration(
+                imageReference,
+                nodeAgentSkuId,
+                isAutomaticUpdateEnabled is null ? default : new WindowsConfiguration(isAutomaticUpdateEnabled, default),
+                (dataDisks ?? new ChangeTrackingList<BatchVmDataDisk>()).ToList(),
+                licenseType,
+                containerConfiguration,
+                diskEncryptionConfiguration,
+                nodePlacementPolicy is null ? default : new NodePlacementConfiguration(nodePlacementPolicy, default),
+                (extensions ?? new ChangeTrackingList<BatchVmExtension>()).ToList(),
+                osDisk,
+                securityProfile,
+                serviceArtifactReferenceId is null ? default : new ServiceArtifactReference(serviceArtifactReferenceId, default),
+                default,
+                default,
+                default,
+                default);
+        }
+
+        /// <summary> Contains information about an Azure Batch account. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="identity"> The identity of the Batch account. </param>
         /// <param name="accountEndpoint"> The account endpoint used to interact with the Batch service. </param>
         /// <param name="nodeManagementEndpoint"> The endpoint used by compute node to connect to the Batch node management service. </param>
         /// <param name="provisioningState"> The provisioned state of the resource. </param>
@@ -1154,11 +1548,11 @@ namespace Azure.ResourceManager.Batch.Models
         /// <param name="poolQuota"> The pool quota for the Batch account. </param>
         /// <param name="activeJobAndJobScheduleQuota"> The active job and job schedule quota for the Batch account. </param>
         /// <param name="allowedAuthenticationModes"> List of allowed authentication modes for the Batch account that can be used to authenticate with the data plane. This does not affect authentication with the control plane. </param>
-        /// <param name="location"> The location of the resource. </param>
-        /// <param name="tags"> The tags of the resource. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Batch.BatchAccountData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static BatchAccountData BatchAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedServiceIdentity identity = default, string accountEndpoint = default, string nodeManagementEndpoint = default, BatchProvisioningState? provisioningState = default, BatchAccountPoolAllocationMode? poolAllocationMode = default, BatchKeyVaultReference keyVaultReference = default, BatchPublicNetworkAccess? publicNetworkAccess = default, BatchNetworkProfile networkProfile = default, IEnumerable<BatchPrivateEndpointConnectionData> privateEndpointConnections = default, BatchAccountAutoStorageConfiguration autoStorage = default, BatchAccountEncryptionConfiguration encryption = default, int? dedicatedCoreQuota = default, int? lowPriorityCoreQuota = default, IEnumerable<BatchVmFamilyCoreQuota> dedicatedCoreQuotaPerVmFamily = default, bool? isDedicatedCoreQuotaPerVmFamilyEnforced = default, int? poolQuota = default, int? activeJobAndJobScheduleQuota = default, IEnumerable<BatchAuthenticationMode> allowedAuthenticationModes = default, AzureLocation? location = default, IReadOnlyDictionary<string, string> tags = default)
+        public static BatchAccountData BatchAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, string accountEndpoint, string nodeManagementEndpoint, BatchProvisioningState? provisioningState, BatchAccountPoolAllocationMode? poolAllocationMode, BatchKeyVaultReference keyVaultReference, BatchPublicNetworkAccess? publicNetworkAccess, BatchNetworkProfile networkProfile, IEnumerable<BatchPrivateEndpointConnectionData> privateEndpointConnections, BatchAccountAutoStorageConfiguration autoStorage, BatchAccountEncryptionConfiguration encryption, int? dedicatedCoreQuota, int? lowPriorityCoreQuota, IEnumerable<BatchVmFamilyCoreQuota> dedicatedCoreQuotaPerVmFamily, bool? isDedicatedCoreQuotaPerVmFamilyEnforced, int? poolQuota, int? activeJobAndJobScheduleQuota, IEnumerable<BatchAuthenticationMode> allowedAuthenticationModes, AzureLocation? location, IReadOnlyDictionary<string, string> tags)
         {
             return new BatchAccountData(
                 id,
@@ -1190,15 +1584,15 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Batch.BatchPrivateEndpointConnectionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
+        /// <summary> Contains information about a private link resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="etag"> The ETag of the resource, used for concurrency statements. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection. </param>
-        /// <param name="privateEndpointId"> The private endpoint of the private endpoint connection. </param>
+        /// <param name="privateEndpointId"> The ARM resource identifier of the private endpoint. This is of the form /subscriptions/{subscription}/resourceGroups/{group}/providers/Microsoft.Network/privateEndpoints/{privateEndpoint}. </param>
         /// <param name="groupIds"> The value has one and only one group id. </param>
         /// <param name="connectionState"> The private link service connection state of the private endpoint connection. </param>
         /// <returns> A new <see cref="Batch.BatchPrivateEndpointConnectionData"/> instance for mocking. </returns>
@@ -1210,16 +1604,16 @@ namespace Azure.ResourceManager.Batch.Models
                 name,
                 resourceType,
                 systemData,
-                provisioningState is null && privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default),
+                provisioningState is null && privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default),
                 etag,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Models.BatchAccountCreateOrUpdateContent"/>. </summary>
+        /// <summary> Parameters supplied to the Create operation. </summary>
         /// <param name="location"> The region in which to create the account. </param>
         /// <param name="tags"> The user-specified tags associated with the account. </param>
-        /// <param name="identity"> The identity of the Batch account. Current supported identity types: None, SystemAssigned, UserAssigned. </param>
+        /// <param name="identity"> The identity of the Batch account. </param>
         /// <param name="autoStorage"> The properties related to the auto-storage account. </param>
         /// <param name="poolAllocationMode"> The pool allocation mode also affects how clients may authenticate to the Batch Service API. If the mode is BatchService, clients may authenticate using access keys or Microsoft Entra ID. If the mode is UserSubscription, clients must use Microsoft Entra ID. The default is BatchService. </param>
         /// <param name="keyVaultReference"> A reference to the Azure key vault associated with the Batch account. </param>
@@ -1229,7 +1623,7 @@ namespace Azure.ResourceManager.Batch.Models
         /// <param name="allowedAuthenticationModes"> List of allowed authentication modes for the Batch account that can be used to authenticate with the data plane. This does not affect authentication with the control plane. </param>
         /// <returns> A new <see cref="Models.BatchAccountCreateOrUpdateContent"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static BatchAccountCreateOrUpdateContent BatchAccountCreateOrUpdateContent(AzureLocation location = default, IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, BatchAccountAutoStorageBaseConfiguration autoStorage = default, BatchAccountPoolAllocationMode? poolAllocationMode = default, BatchKeyVaultReference keyVaultReference = default, BatchPublicNetworkAccess? publicNetworkAccess = default, BatchNetworkProfile networkProfile = default, BatchAccountEncryptionConfiguration encryption = default, IEnumerable<BatchAuthenticationMode> allowedAuthenticationModes = default)
+        public static BatchAccountCreateOrUpdateContent BatchAccountCreateOrUpdateContent(AzureLocation location, IDictionary<string, string> tags, ManagedServiceIdentity identity, BatchAccountAutoStorageBaseConfiguration autoStorage, BatchAccountPoolAllocationMode? poolAllocationMode, BatchKeyVaultReference keyVaultReference, BatchPublicNetworkAccess? publicNetworkAccess, BatchNetworkProfile networkProfile, BatchAccountEncryptionConfiguration encryption, IEnumerable<BatchAuthenticationMode> allowedAuthenticationModes)
         {
             return new BatchAccountCreateOrUpdateContent(location, tags ?? new ChangeTrackingDictionary<string, string>(), autoStorage is null && poolAllocationMode is null && keyVaultReference is null && publicNetworkAccess is null && networkProfile is null && encryption is null && allowedAuthenticationModes is null ? default : new BatchAccountCreateProperties(
                 autoStorage,
@@ -1242,11 +1636,11 @@ namespace Azure.ResourceManager.Batch.Models
                 default), identity, default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Batch.BatchApplicationData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
+        /// <summary> Contains information about an application in a Batch account. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="etag"> The ETag of the resource, used for concurrency statements. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <param name="displayName"> The display name for the application. </param>
@@ -1254,7 +1648,7 @@ namespace Azure.ResourceManager.Batch.Models
         /// <param name="defaultVersion"> The package to use if a client requests the application but does not specify a version. This property can only be set to the name of an existing package. </param>
         /// <returns> A new <see cref="Batch.BatchApplicationData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static BatchApplicationData BatchApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, IDictionary<string, string> tags = default, string displayName = default, bool? allowUpdates = default, string defaultVersion = default)
+        public static BatchApplicationData BatchApplicationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, IDictionary<string, string> tags, string displayName, bool? allowUpdates, string defaultVersion)
         {
             return new BatchApplicationData(
                 id,
@@ -1267,17 +1661,17 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Batch.BatchApplicationPackageData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
+        /// <summary> An application package which represents a particular version of an application. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="etag"> The ETag of the resource, used for concurrency statements. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <param name="state"> The current state of the application package. </param>
         /// <param name="format"> The format of the application package, if the package is active. </param>
-        /// <param name="storageUri"> The URL for the application package in Azure Storage. </param>
-        /// <param name="storageUriExpireOn"> The UTC time at which the Azure Storage URL will expire. </param>
+        /// <param name="storageUri"> The URL for the application package in Azure Storage. This property is only returned for the PUT application package (create or update) operation. For the GET application package and POST activate application package operations, this property is not populated. </param>
+        /// <param name="storageUriExpireOn"></param>
         /// <param name="lastActivatedOn"> The time at which the package was last activated, if the package is active. </param>
         /// <returns> A new <see cref="Batch.BatchApplicationPackageData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -1288,11 +1682,11 @@ namespace Azure.ResourceManager.Batch.Models
                 name,
                 resourceType,
                 systemData,
-                state is null && format is null && storageUri is null && storageUriExpireOn is null && lastActivatedOn is null ? default : new ApplicationPackageProperties(
+                state is null && format is null && storageUri is null && lastActivatedOn is null ? default : new ApplicationPackageProperties(
                     state,
                     format,
                     storageUri,
-                    storageUriExpireOn,
+                    default,
                     lastActivatedOn,
                     default),
                 etag,
@@ -1300,17 +1694,17 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Batch.BatchAccountDetectorData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
+        /// <summary> Contains the information for a detector. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="etag"> The ETag of the resource, used for concurrency statements. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <param name="value"> A base64 encoded string that represents the content of a detector. </param>
         /// <returns> A new <see cref="Batch.BatchAccountDetectorData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static BatchAccountDetectorData BatchAccountDetectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, IDictionary<string, string> tags = default, string value = default)
+        public static BatchAccountDetectorData BatchAccountDetectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, IDictionary<string, string> tags, string value)
         {
             return new BatchAccountDetectorData(
                 id,
@@ -1323,12 +1717,12 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Batch.BatchAccountPoolData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="identity"> The type of identity used for the Batch Pool. Current supported identity types: UserAssigned, None. </param>
+        /// <summary> Contains information about a pool. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="identity"> The type of identity used for the Batch Pool. </param>
         /// <param name="etag"> The ETag of the resource, used for concurrency statements. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <param name="displayName"> The display name need not be unique and can contain any Unicode characters up to a maximum length of 1024. </param>
@@ -1339,7 +1733,7 @@ namespace Azure.ResourceManager.Batch.Models
         /// <param name="allocationState"> Whether the pool is resizing. </param>
         /// <param name="allocationStateTransitionOn"> The time at which the pool entered its current allocation state. </param>
         /// <param name="vmSize"> For information about available VM sizes, see Sizes for Virtual Machines in Azure (https://learn.microsoft.com/azure/virtual-machines/sizes/overview). Batch supports all Azure VM sizes except STANDARD_A0 and those with premium storage (STANDARD_GS, STANDARD_DS, and STANDARD_DSV2 series). </param>
-        /// <param name="deploymentVmConfiguration"> Deployment configuration properties. </param>
+        /// <param name="deploymentVmConfiguration"> The configuration for compute nodes in a pool based on the Azure Virtual Machines infrastructure. </param>
         /// <param name="currentDedicatedNodes"> The number of dedicated compute nodes currently in the pool. </param>
         /// <param name="currentLowPriorityNodes"> The number of Spot/low-priority compute nodes currently in the pool. </param>
         /// <param name="scaleSettings"> Defines the desired size of the pool. This can either be 'fixedScale' where the requested targetDedicatedNodes is specified, or 'autoScale' which defines a formula which is periodically reevaluated. If this property is not specified, the pool will have a fixed scale with 0 targetDedicatedNodes. </param>
@@ -1373,7 +1767,8 @@ namespace Azure.ResourceManager.Batch.Models
                     allocationState,
                     allocationStateTransitionOn,
                     vmSize,
-                    new BatchDeploymentConfiguration(deploymentVmConfiguration, default),
+                    default,
+                    deploymentVmConfiguration is null ? default : new BatchDeploymentConfiguration(deploymentVmConfiguration, default),
                     currentDedicatedNodes,
                     currentLowPriorityNodes,
                     scaleSettings,
@@ -1396,11 +1791,11 @@ namespace Azure.ResourceManager.Batch.Models
                 default);
         }
 
-        /// <summary> Initializes a new instance of <see cref="Batch.BatchPrivateLinkResourceData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
+        /// <summary> Contains information about a private link resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="etag"> The ETag of the resource, used for concurrency statements. </param>
         /// <param name="tags"> The tags of the resource. </param>
         /// <param name="groupId"> The group id is used to establish the private link connection. </param>
@@ -1408,7 +1803,7 @@ namespace Azure.ResourceManager.Batch.Models
         /// <param name="requiredZoneNames"> The list of required zone names for the private DNS resource name. </param>
         /// <returns> A new <see cref="Batch.BatchPrivateLinkResourceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static BatchPrivateLinkResourceData BatchPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ETag? etag = default, IDictionary<string, string> tags = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static BatchPrivateLinkResourceData BatchPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ETag? etag, IDictionary<string, string> tags, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
         {
             return new BatchPrivateLinkResourceData(
                 id,

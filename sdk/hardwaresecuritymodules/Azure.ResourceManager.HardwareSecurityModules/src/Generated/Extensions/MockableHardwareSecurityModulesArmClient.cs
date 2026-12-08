@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.HardwareSecurityModules.Mocking
         /// <returns> Returns a <see cref="CloudHsmClusterResource"/> object. </returns>
         public virtual CloudHsmClusterResource GetCloudHsmClusterResource(ResourceIdentifier id)
         {
-            CloudHsmClusterResource.ValidateResourceId(id);
             return new CloudHsmClusterResource(Client, id);
         }
 
@@ -40,7 +39,6 @@ namespace Azure.ResourceManager.HardwareSecurityModules.Mocking
         /// <returns> Returns a <see cref="CloudHsmClusterPrivateEndpointConnectionResource"/> object. </returns>
         public virtual CloudHsmClusterPrivateEndpointConnectionResource GetCloudHsmClusterPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            CloudHsmClusterPrivateEndpointConnectionResource.ValidateResourceId(id);
             return new CloudHsmClusterPrivateEndpointConnectionResource(Client, id);
         }
 
@@ -49,8 +47,23 @@ namespace Azure.ResourceManager.HardwareSecurityModules.Mocking
         /// <returns> Returns a <see cref="DedicatedHsmResource"/> object. </returns>
         public virtual DedicatedHsmResource GetDedicatedHsmResource(ResourceIdentifier id)
         {
-            DedicatedHsmResource.ValidateResourceId(id);
             return new DedicatedHsmResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="PaymentHsmClusterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PaymentHsmClusterResource"/> object. </returns>
+        public virtual PaymentHsmClusterResource GetPaymentHsmClusterResource(ResourceIdentifier id)
+        {
+            return new PaymentHsmClusterResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="PaymentHsmClusterPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="PaymentHsmClusterPrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PaymentHsmClusterPrivateEndpointConnectionResource GetPaymentHsmClusterPrivateEndpointConnectionResource(ResourceIdentifier id)
+        {
+            return new PaymentHsmClusterPrivateEndpointConnectionResource(Client, id);
         }
     }
 }

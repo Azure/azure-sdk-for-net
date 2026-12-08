@@ -107,10 +107,48 @@ namespace Azure.Search.Documents.Indexes.Models
                 writer.WritePropertyName("lastUpdatedAt"u8);
                 writer.WriteStringValue(LastUpdatedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(ErrorMessage))
+            if (options.Format != "W" && Optional.IsDefined(ErrorMessage, _errorMessageIsDefined))
             {
-                writer.WritePropertyName("errorMessage"u8);
-                writer.WriteStringValue(ErrorMessage);
+                if (ErrorMessage != null)
+                {
+                    writer.WritePropertyName("errorMessage"u8);
+                    writer.WriteStringValue(ErrorMessage);
+                }
+                else
+                {
+                    writer.WriteNull("errorMessage"u8);
+                }
+            }
+            if (options.Format != "W" && Optional.IsDefined(Prefix))
+            {
+                writer.WritePropertyName("prefix"u8);
+                writer.WriteStringValue(Prefix);
+            }
+            if (options.Format != "W" && Optional.IsCollectionDefined(Metadata))
+            {
+                writer.WritePropertyName("metadata"u8);
+                writer.WriteStartObject();
+                foreach (var item in Metadata)
+                {
+                    writer.WritePropertyName(item.Key);
+                    if (item.Value == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item.Value);
+                }
+                writer.WriteEndObject();
+            }
+            if (options.Format != "W" && Optional.IsDefined(ParsingMode))
+            {
+                writer.WritePropertyName("parsingMode"u8);
+                writer.WriteStringValue(ParsingMode.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(ExtractionMode))
+            {
+                writer.WritePropertyName("extractionMode"u8);
+                writer.WriteStringValue(ExtractionMode.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -159,7 +197,12 @@ namespace Azure.Search.Documents.Indexes.Models
             long? fileSizeBytes = default;
             DateTimeOffset? createdOn = default;
             DateTimeOffset? lastUpdatedOn = default;
+            bool errorMessageIsDefined = false;
             string errorMessage = default;
+            string prefix = default;
+            IReadOnlyDictionary<string, string> metadata = default;
+            BlobIndexerParsingMode? parsingMode = default;
+            FileKnowledgeSourceExtractionMode? extractionMode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -202,6 +245,7 @@ namespace Azure.Search.Documents.Indexes.Models
                 }
                 if (prop.NameEquals("errorMessage"u8))
                 {
+                    errorMessageIsDefined = true;
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         errorMessage = null;
@@ -210,9 +254,53 @@ namespace Azure.Search.Documents.Indexes.Models
                     errorMessage = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("prefix"u8))
+                {
+                    prefix = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("metadata"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    Dictionary<string, string> dictionary = new Dictionary<string, string>();
+                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    {
+                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        {
+                            dictionary.Add(prop0.Name, null);
+                        }
+                        else
+                        {
+                            dictionary.Add(prop0.Name, prop0.Value.GetString());
+                        }
+                    }
+                    metadata = dictionary;
+                    continue;
+                }
+                if (prop.NameEquals("parsingMode"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    parsingMode = new BlobIndexerParsingMode(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("extractionMode"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    extractionMode = new FileKnowledgeSourceExtractionMode(prop.Value.GetString());
+                    continue;
+                }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new KnowledgeSourceFile(
@@ -222,7 +310,22 @@ namespace Azure.Search.Documents.Indexes.Models
                 createdOn,
                 lastUpdatedOn,
                 errorMessage,
-                additionalBinaryDataProperties);
+                prefix,
+                metadata ?? new ChangeTrackingDictionary<string, string>(),
+                parsingMode,
+                extractionMode,
+                additionalBinaryDataProperties)
+            {
+                _errorMessageIsDefined = errorMessageIsDefined
+            };
+        }
+
+        /// <summary> Converts a response to a KnowledgeSourceFile using the LRO result path. </summary>
+        /// <param name="response"> The response from the service. </param>
+        internal static KnowledgeSourceFile FromLroResponse(Response response)
+        {
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeKnowledgeSourceFile(document.RootElement.GetProperty("result"), ModelSerializationExtensions.WireOptions);
         }
     }
 }

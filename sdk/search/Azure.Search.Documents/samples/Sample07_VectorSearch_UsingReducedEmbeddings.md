@@ -13,7 +13,7 @@ We will create an instace of `SearchIndex` and define `Hotel` fields.
 ```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample07_Reduced_Vector_Search_Index
 string vectorSearchProfileName = "vector-profile";
 string vectorSearchHnswConfig = "hsnw-vector-config";
-string deploymentName = "text-embedding-3-small";
+string deploymentName = "text-embedding-3-large";
 int modelDimensions = 256; // Here's the reduced model dimensions
 
 string indexName = "hotel";
@@ -48,9 +48,8 @@ SearchIndex searchIndex = new(indexName)
                 Parameters  = new AzureOpenAIVectorizerParameters()
                 {
                     ResourceUri = new Uri(Environment.GetEnvironmentVariable("OPENAI_ENDPOINT")),
-                    ApiKey = Environment.GetEnvironmentVariable("OPENAI_KEY"),
                     DeploymentName = deploymentName,
-                    ModelName = AzureOpenAIModelName.TextEmbedding3Small
+                    ModelName = AzureOpenAIModelName.TextEmbedding3Large
                 }
             }
         }
@@ -62,8 +61,7 @@ After creating an instance of the `SearchIndex`, we need to instantiate the `Sea
 
 ```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample07_Reduced_Vector_Search_Create_Index
 Uri endpoint = new(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-string key = Environment.GetEnvironmentVariable("SEARCH_API_KEY");
-AzureKeyCredential credential = new(key);
+TokenCredential credential = new DefaultAzureCredential();
 
 SearchIndexClient indexClient = new(endpoint, credential);
 await indexClient.CreateIndexAsync(searchIndex);
@@ -97,11 +95,10 @@ For more details about how to generate embeddings, refer to the [documentation](
 public static ReadOnlyMemory<float> GetEmbeddings(string input)
 {
     Uri endpoint = new Uri(Environment.GetEnvironmentVariable("OpenAI_ENDPOINT"));
-    string key = Environment.GetEnvironmentVariable("OpenAI_API_KEY");
-    AzureKeyCredential credential = new AzureKeyCredential(key);
+    TokenCredential credential = new DefaultAzureCredential();
 
     AzureOpenAIClient openAIClient = new AzureOpenAIClient(endpoint, credential);
-    EmbeddingClient embeddingClient = openAIClient.GetEmbeddingClient("my-text-embedding-3-small");
+    EmbeddingClient embeddingClient = openAIClient.GetEmbeddingClient("text-embedding-3-large");
 
     EmbeddingGenerationOptions embeddingsOptions = new EmbeddingGenerationOptions()
     {

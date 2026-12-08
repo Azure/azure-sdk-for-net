@@ -4,19 +4,22 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Azure.Core;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_Namespaces
+using Azure.Identity;
+using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
 using Azure.Search.Documents.KnowledgeBases.Models;
+using Azure.Search.Documents.Models;
 #endregion Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_Namespaces
 using NUnit.Framework;
 
 namespace Azure.Search.Documents.Tests.Samples
 {
-    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_05_01_Preview)]
+    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_11_01_Preview)]
     public partial class KnowledgeSourceWorkIqPreview : SearchTestBase
     {
         public KnowledgeSourceWorkIqPreview(bool async, SearchClientOptions.ServiceVersion serviceVersion)
@@ -25,15 +28,14 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
+        [Ignore("Work IQ knowledge requires entra app authentication which requires provisioning a live app. Skipping test for now")]
         [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task CreateAndUseWorkIqKnowledgeSource()
         {
             await using SearchResources resources = SearchResources.CreateWithNoIndexes(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("OPENAI_ENDPOINT", TestEnvironment.OpenAIEndpoint);
-            Environment.SetEnvironmentVariable("OPENAI_KEY", TestEnvironment.OpenAIKey);
 
             string testSourceName = Recording.Random.GetName();
             string testBaseName = Recording.Random.GetName();
@@ -43,8 +45,10 @@ namespace Azure.Search.Documents.Tests.Samples
             {
                 #region Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_Create
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
 
                 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 #if !SNIPPET
@@ -59,13 +63,29 @@ namespace Azure.Search.Documents.Tests.Samples
 #if !SNIPPET
                 knowledgeSourceName = testSourceName;
 #endif
-                WorkIQKnowledgeSource workIqSource = new WorkIQKnowledgeSource(knowledgeSourceName)
+
+                EntraAppAuthentication entraAuthentication = new EntraAppAuthentication(
+                    applicationId: Guid.Parse("00000000-0000-0000-0000-000000000000"),
+                    federatedCredentialId: Guid.Parse("00000000-0000-0000-0000-000000000000"));
+
+                // TenantId is optional when the app and Search service use the same
+                // tenant. Set it explicitly for a cross-tenant app registration.
+                string tenantId = Environment.GetEnvironmentVariable("WORK_IQ_TENANT_ID");
+                if (!string.IsNullOrEmpty(tenantId))
+                {
+                    entraAuthentication.TenantId = Guid.Parse(tenantId);
+                }
+
+                WorkIQKnowledgeSourceParameters workIqParameters = new WorkIQKnowledgeSourceParameters(entraAuthentication);
+
+                WorkIQKnowledgeSource workIqSource = new WorkIQKnowledgeSource(knowledgeSourceName, workIqParameters)
                 {
                     Description = "Work IQ knowledge source for M365 content"
                 };
 
                 KnowledgeSource createdSource = await indexClient.CreateKnowledgeSourceAsync(workIqSource);
                 Console.WriteLine($"Created Work IQ knowledge source '{createdSource.Name}'");
+                Console.WriteLine($"  Tenant: {workIqParameters.EntraAppAuthentication.TenantId?.ToString() ?? "Search service tenant"}");
                 #endregion Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_Create
 
                 Assert.AreEqual(testSourceName, createdSource.Name);
@@ -109,7 +129,6 @@ namespace Azure.Search.Documents.Tests.Samples
                 };
 
                 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-                string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
 #if !SNIPPET
                 if (!string.IsNullOrEmpty(openAIEndpoint))
                 {
@@ -119,9 +138,8 @@ namespace Azure.Search.Documents.Tests.Samples
                             new AzureOpenAIVectorizerParameters
                             {
                                 ResourceUri = new Uri(openAIEndpoint),
-                                ApiKey = openAIKey,
-                                DeploymentName = "gpt-5-mini",
-                                ModelName = AzureOpenAIModelName.Gpt5Mini
+                                DeploymentName = "gpt-5.4-mini",
+                                ModelName = AzureOpenAIModelName.Gpt54Mini
                             }));
 #if !SNIPPET
                 }
@@ -136,11 +154,16 @@ namespace Azure.Search.Documents.Tests.Samples
                 #region Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_Retrieve
                 // Retrieve from the knowledge base — Work IQ queries M365 data.
                 // Note: Work IQ may take 40-60 seconds, so set a generous maxRuntimeInSeconds.
+                // The Work IQ user assertion authenticates on behalf of the user to Work IQ.
+                // Do not reuse a Search access token here.
+                string queryWorkIQSourceAuthorization = Environment.GetEnvironmentVariable("WORK_IQ_USER_ASSERTION");
+                SearchClientOptions retrievalOptions = new SearchClientOptions();
+                retrievalOptions.AddPolicy(new WorkIQAuthorizationPolicy(queryWorkIQSourceAuthorization), HttpPipelinePosition.PerCall);
                 KnowledgeBaseRetrievalClient retrievalClient = new KnowledgeBaseRetrievalClient(
-                    endpoint, knowledgeBaseName, credential);
+                    endpoint, knowledgeBaseName, credential, retrievalOptions);
 #if !SNIPPET
                 retrievalClient = InstrumentClient(new KnowledgeBaseRetrievalClient(
-                    endpoint, testBaseName, credential, InstrumentClientOptions(new SearchClientOptions())));
+                    endpoint, testBaseName, credential, InstrumentClientOptions(retrievalOptions)));
 #endif
 
                 KnowledgeBaseRetrievalRequest request = new KnowledgeBaseRetrievalRequest
@@ -158,18 +181,13 @@ namespace Azure.Search.Documents.Tests.Samples
                         IncludeReferenceSourceData = true
                     });
 
-                // Work IQ sources require a query source authorization token.
-                // Obtain an access token scoped to the search service:
-                // az account get-access-token --resource https://search.azure.com/.default
+                // Search query-source authorization enforces Search document access.
+                // It is separate from the Work IQ user assertion.
                 string querySourceAuthorization = Environment.GetEnvironmentVariable("SEARCH_QUERY_SOURCE_AUTH");
-#if !SNIPPET
-                AccessToken token = await TestEnvironment.Credential.GetTokenAsync(
-                    new TokenRequestContext(new[] { "https://search.azure.com/.default" }), CancellationToken.None);
-                querySourceAuthorization = token.Token;
-#endif
 
                 Response<KnowledgeBaseRetrievalResponse> response = await retrievalClient.RetrieveAsync(
-                    request, querySourceAuthorization);
+                    request,
+                    querySourceAuthorization: querySourceAuthorization);
                 KnowledgeBaseRetrievalResponse retrievalResponse = response.Value;
 
                 foreach (KnowledgeBaseMessage message in retrievalResponse.Response)
@@ -187,7 +205,6 @@ namespace Azure.Search.Documents.Tests.Samples
                 foreach (KnowledgeBaseReference reference in retrievalResponse.References)
                 {
                     Console.WriteLine($"Reference ID: {reference.Id}");
-
                     if (reference is KnowledgeBaseWorkIQReference workIqRef)
                     {
                         Console.WriteLine($"  Work IQ reference data:");
@@ -214,5 +231,18 @@ namespace Azure.Search.Documents.Tests.Samples
                 }
             }
         }
+
+        #region Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_AuthorizationPolicy
+        internal sealed class WorkIQAuthorizationPolicy(string userAssertion) : HttpPipelineSynchronousPolicy
+        {
+            public override void OnSendingRequest(HttpMessage message)
+            {
+                if (!string.IsNullOrEmpty(userAssertion))
+                {
+                    message.Request.Headers.SetValue("x-ms-query-work-iq-source-authorization", userAssertion);
+                }
+            }
+        }
+        #endregion Snippet:Azure_Search_Tests_Samples_Sample19_WorkIqKS_AuthorizationPolicy
     }
 }

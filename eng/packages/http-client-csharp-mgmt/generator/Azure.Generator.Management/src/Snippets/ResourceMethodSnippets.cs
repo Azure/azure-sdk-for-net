@@ -110,7 +110,7 @@ namespace Azure.Generator.Management.Snippets
             var resultDeclaration = Declare(
                 "result",
                 typeof(Response),
-                This.Property("Pipeline").Invoke(pipelineInvoke, [messageVariable, contextVariable], null, isAsync),
+                new MemberExpression(null, "Pipeline").Invoke(pipelineInvoke, [messageVariable, contextVariable], null, isAsync),
                 out var resultVariable);
             statements.Add(resultDeclaration);
 
@@ -183,7 +183,7 @@ namespace Azure.Generator.Management.Snippets
             var responseDeclaration = Declare(
                 "response",
                 typeof(Response),
-                This.Property("Pipeline").Invoke(pipelineInvoke, [messageVariable, contextVariable], null, isAsync),
+                new MemberExpression(null, "Pipeline").Invoke(pipelineInvoke, [messageVariable, contextVariable], null, isAsync),
                 out var responseVar);
             responseVariable = responseVar.As<Response>();
             statements.Add(responseDeclaration);

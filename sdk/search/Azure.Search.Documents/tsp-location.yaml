@@ -1,4 +1,4 @@
 repo: Azure/azure-rest-api-specs
-commit: 8be8c75d9bb11ea95d8a7e251db74aa78b5cd76c
+commit: 9897ed178f0b3fbe91a49296af88215bebc83b00
 directory: specification/search/data-plane/Search
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json

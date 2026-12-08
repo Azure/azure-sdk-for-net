@@ -2,11 +2,15 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -16,7 +20,7 @@ using NUnit.Framework;
 
 namespace Azure.Search.Documents.Tests.Samples
 {
-    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_05_01_Preview)]
+    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_10_01)]
     public partial class KnowledgeSourceFilePreview : SearchTestBase
     {
         public KnowledgeSourceFilePreview(bool async, SearchClientOptions.ServiceVersion serviceVersion)
@@ -25,15 +29,17 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task CreateAndUseFileKnowledgeSource()
         {
+            if (string.IsNullOrEmpty(TestEnvironment.OpenAIEndpoint))
+            {
+                Assert.Ignore("An Azure OpenAI endpoint with the required deployments is needed for File knowledge source ingestion.");
+            }
+
             await using SearchResources resources = SearchResources.CreateWithNoIndexes(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("OPENAI_ENDPOINT", TestEnvironment.OpenAIEndpoint);
-            Environment.SetEnvironmentVariable("OPENAI_KEY", TestEnvironment.OpenAIKey);
 
             string testSourceName = Recording.Random.GetName();
             string testBaseName = Recording.Random.GetName();
@@ -43,8 +49,10 @@ namespace Azure.Search.Documents.Tests.Samples
             {
                 #region Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_Create
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
 
                 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 #if !SNIPPET
@@ -62,7 +70,6 @@ namespace Azure.Search.Documents.Tests.Samples
 
                 // Configure ingestion parameters with content extraction mode and embedding model
                 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-                string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
 
                 FileKnowledgeSource fileSource = new FileKnowledgeSource(
                     knowledgeSourceName,
@@ -76,7 +83,6 @@ namespace Azure.Search.Documents.Tests.Samples
                                 AzureOpenAIParameters = new AzureOpenAIVectorizerParameters
                                 {
                                     ResourceUri = new Uri(openAIEndpoint),
-                                    ApiKey = openAIKey,
                                     DeploymentName = "text-embedding-3-large",
                                     ModelName = "text-embedding-3-large"
                                 }
@@ -89,6 +95,8 @@ namespace Azure.Search.Documents.Tests.Samples
 
                 KnowledgeSource createdSource = await indexClient.CreateKnowledgeSourceAsync(fileSource);
                 Console.WriteLine($"Created file knowledge source '{createdSource.Name}'");
+                KnowledgeSourceStatus sourceStatus = await indexClient.GetKnowledgeSourceStatusAsync(knowledgeSourceName);
+                Console.WriteLine($"Remaining File capacity: {sourceStatus.FileCapacity?.RemainingFileCount}");
                 #endregion Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_Create
 
                 Assert.AreEqual(testSourceName, createdSource.Name);
@@ -97,34 +105,83 @@ namespace Azure.Search.Documents.Tests.Samples
                 await DelayAsync(TimeSpan.FromSeconds(2));
 
                 #region Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_UploadFiles
-                // Upload files directly to the File knowledge source.
-                // Files are uploaded as binary content with a Content-Disposition header
-                // specifying the filename.
+                // Upload a file with a relative path and custom metadata.
                 string filePath = "path/to/azure-search-overview.txt";
 #if !SNIPPET
                 filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "Samples", "azure-search-overview.txt");
 #endif
                 string fileName = Path.GetFileName(filePath);
+                string relativeFileName = $"guides/{fileName}";
                 BinaryData fileData = BinaryData.FromBytes(File.ReadAllBytes(filePath));
 
-                Response<KnowledgeSourceFile> uploadResponse = await indexClient.UploadKnowledgeSourceFileAsync(
+                FileUploadMetadata uploadMetadata = new FileUploadMetadata
+                {
+                    FileName = relativeFileName,
+                    Metadata =
+                    {
+                        ["category"] = "documentation",
+                        ["language"] = "en"
+                    }
+                };
+
+#pragma warning disable SCME0004 // Multipart file request types are experimental.
+                UploadKnowledgeSourceFileMultipartContent uploadRequest = new UploadKnowledgeSourceFileMultipartContent(
+                    uploadMetadata,
+                    fileData);
+                Response<KnowledgeSourceFile> uploadResponse = await indexClient.UploadKnowledgeSourceFileMultipartAsync(
                     knowledgeSourceName,
-                    contentDisposition: $"attachment; filename=\"{fileName}\"",
-                    file: fileData);
+                    uploadRequest);
+#pragma warning restore SCME0004
 
                 KnowledgeSourceFile uploadedFile = uploadResponse.Value;
                 Console.WriteLine($"Uploaded file '{uploadedFile.FileName}' (ID: {uploadedFile.FileId}, Size: {uploadedFile.FileSizeBytes} bytes)");
+                Console.WriteLine($"  Prefix: {uploadedFile.Prefix}");
+                Console.WriteLine($"  Parsing mode selected by the service: {uploadedFile.ParsingMode}");
+                Console.WriteLine($"  Extraction mode selected by the service: {uploadedFile.ExtractionMode}");
 
-                // List all files in the knowledge source
-                await foreach (KnowledgeSourceFile file in indexClient.GetKnowledgeSourceFilesAsync(knowledgeSourceName))
+                // Replace the content and metadata without changing the file ID.
+                FileUploadMetadata updatedMetadata = new FileUploadMetadata
+                {
+                    FileName = relativeFileName,
+                    Metadata =
+                    {
+                        ["category"] = "product-documentation",
+                        ["language"] = "en"
+                    }
+                };
+#pragma warning disable SCME0004 // Multipart file request types are experimental.
+                BinaryData updatedFileData = BinaryData.FromString(
+                    "Azure AI Search indexes content and uses semantic ranking to retrieve relevant information.");
+                UpdateKnowledgeSourceFileContent updateRequest = new UpdateKnowledgeSourceFileContent(
+                    updatedMetadata,
+                    updatedFileData);
+                KnowledgeSourceFile updatedFile = await indexClient.UpdateKnowledgeSourceFileAsync(
+                    knowledgeSourceName,
+                    uploadedFile.FileId,
+                    updateRequest);
+#pragma warning restore SCME0004
+                Console.WriteLine($"Updated file metadata category: {updatedFile.Metadata["category"]}");
+
+                // Prefixes are derived from relative paths. The pageable handles
+                // continuation tokens internally; callers should not parse them.
+                HashSet<string> listedFileIds = new HashSet<string>();
+                await foreach (KnowledgeSourceFile file in indexClient.GetAllKnowledgeSourceFilesAsync(
+                    knowledgeSourceName,
+                    prefix: "guides/",
+                    pageSize: 1))
                 {
                     Console.WriteLine($"  File: {file.FileName} (ID: {file.FileId})");
+                    listedFileIds.Add(file.FileId);
                 }
-
-                // Delete a file from the knowledge source if needed
-                await indexClient.DeleteKnowledgeSourceFileAsync(uploadedFile.FileId, knowledgeSourceName);
-                Console.WriteLine($"Deleted file '{uploadedFile.FileName}'");
                 #endregion Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_UploadFiles
+
+                Assert.AreEqual(uploadedFile.FileId, updatedFile.FileId);
+                Assert.AreEqual("product-documentation", updatedFile.Metadata["category"]);
+                Assert.AreEqual("guides/", updatedFile.Prefix);
+                Assert.IsTrue(listedFileIds.SetEquals(new[] { uploadedFile.FileId }));
+                Assert.IsTrue(
+                    updatedFile.ExtractionMode == FileKnowledgeSourceExtractionMode.Minimal ||
+                    updatedFile.ExtractionMode == FileKnowledgeSourceExtractionMode.Standard);
 
                 await DelayAsync(TimeSpan.FromSeconds(2));
 
@@ -164,23 +221,15 @@ namespace Azure.Search.Documents.Tests.Samples
                     RetrievalReasoningEffort = new KnowledgeRetrievalMinimalReasoningEffort()
                 };
 
-                // Add an Azure OpenAI model for query planning
-#if !SNIPPET
-                string openAIEndpoint2 = TestEnvironment.OpenAIEndpoint;
-                string openAIKey2 = TestEnvironment.OpenAIKey;
-                if (!string.IsNullOrEmpty(openAIEndpoint2))
-                {
-                    knowledgeBase.Models.Add(
-                        new KnowledgeBaseAzureOpenAIModel(
-                            new AzureOpenAIVectorizerParameters
-                            {
-                                ResourceUri = new Uri(openAIEndpoint2),
-                                ApiKey = openAIKey2,
-                                DeploymentName = "gpt-5.4-mini",
-                                ModelName = AzureOpenAIModelName.Gpt54Mini
-                            }));
-                }
-#endif
+                // The Search service identity needs access to both configured deployments.
+                knowledgeBase.Models.Add(
+                    new KnowledgeBaseAzureOpenAIModel(
+                        new AzureOpenAIVectorizerParameters
+                        {
+                            ResourceUri = new Uri(Environment.GetEnvironmentVariable("OPENAI_ENDPOINT")),
+                            DeploymentName = "gpt-5.4-mini",
+                            ModelName = AzureOpenAIModelName.Gpt54Mini
+                        }));
 
                 KnowledgeBase createdBase = await indexClient.CreateKnowledgeBaseAsync(knowledgeBase);
                 Console.WriteLine($"Created knowledge base '{createdBase.Name}' with file source");
@@ -199,9 +248,14 @@ namespace Azure.Search.Documents.Tests.Samples
 
                 KnowledgeBaseRetrievalRequest request = new KnowledgeBaseRetrievalRequest
                 {
-                    IncludeActivity = true
+                    IncludeActivity = true,
+                    OutputMode = KnowledgeRetrievalOutputMode.ExtractiveData
                 };
                 request.Intents.Add(new KnowledgeRetrievalSemanticIntent("What is Azure AI Search?"));
+                request.KnowledgeSourceParams.Add(new FileKnowledgeSourceParams(knowledgeSourceName)
+                {
+                    IncludeReferences = true
+                });
 
                 Response<KnowledgeBaseRetrievalResponse> response = await retrievalClient.RetrieveAsync(request);
                 KnowledgeBaseRetrievalResponse retrievalResponse = response.Value;
@@ -223,7 +277,14 @@ namespace Azure.Search.Documents.Tests.Samples
                 }
                 #endregion Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_Retrieve
 
-                Assert.IsNotNull(retrievalResponse);
+                Assert.That(retrievalResponse.Response, Is.Not.Empty);
+                Assert.That(retrievalResponse.References.OfType<KnowledgeBaseFileReference>(), Is.Not.Empty);
+
+                #region Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_DeleteFile
+                // Delete the uploaded file after retrieval is complete.
+                await indexClient.DeleteKnowledgeSourceFileAsync(knowledgeSourceName, uploadedFile.FileId);
+                Console.WriteLine($"Deleted file '{uploadedFile.FileName}'");
+                #endregion Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_DeleteFile
             }
             finally
             {

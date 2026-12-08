@@ -7,6 +7,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
@@ -15,19 +17,19 @@ using Samples.Models;
 
 namespace Samples
 {
-    internal partial class CatClientGetCatsAsyncCollectionResultOfT : global::Azure.AsyncPageable<global::Samples.Models.Cat>
+    internal partial class GetCatsAsyncCollectionResultOfT : global::Azure.AsyncPageable<global::Samples.Models.Cat>
     {
         private readonly global::Samples.CatClient _client;
         private readonly string _animalKind;
         private readonly global::Azure.RequestContext _context;
         private readonly string _diagnosticScope;
 
-        /// <summary> Initializes a new instance of CatClientGetCatsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+        /// <summary> Initializes a new instance of GetCatsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
         /// <param name="client"> The CatClient client used to send requests. </param>
         /// <param name="animalKind"> animalKind description. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public CatClientGetCatsAsyncCollectionResultOfT(global::Samples.CatClient client, string animalKind, global::Azure.RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
+        public GetCatsAsyncCollectionResultOfT(global::Samples.CatClient client, string animalKind, global::Azure.RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
         {
             _client = client;
             _animalKind = animalKind;
@@ -35,13 +37,21 @@ namespace Samples
             _diagnosticScope = diagnosticScope;
         }
 
-        /// <summary> Gets the pages of CatClientGetCatsAsyncCollectionResultOfT as an enumerable collection. </summary>
+        /// <summary> Gets the pages of GetCatsAsyncCollectionResultOfT as an enumerable collection. </summary>
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <returns> The pages of CatClientGetCatsAsyncCollectionResultOfT as an enumerable collection. </returns>
-        public override async global::System.Collections.Generic.IAsyncEnumerable<global::Azure.Page<global::Samples.Models.Cat>> AsPages(string continuationToken, int? pageSizeHint)
+        /// <returns> The pages of GetCatsAsyncCollectionResultOfT as an enumerable collection. </returns>
+        public override global::System.Collections.Generic.IAsyncEnumerable<global::Azure.Page<global::Samples.Models.Cat>> AsPages(string continuationToken, int? pageSizeHint)
         {
-            global::Azure.Response response = await this.GetNextResponseAsync(pageSizeHint, null).ConfigureAwait(false);
+            return this.AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default));
+        }
+
+        /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+        /// <param name="pageSizeHint"> The number of items per page. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        private async global::System.Collections.Generic.IAsyncEnumerable<global::Azure.Page<global::Samples.Models.Cat>> AsPagesAsync(string continuationToken, int? pageSizeHint, [global::System.Runtime.CompilerServices.EnumeratorCancellationAttribute] global::System.Threading.CancellationToken cancellationToken)
+        {
+            global::Azure.Response response = await this.GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
             global::Samples.Models.Page result = ((global::Samples.Models.Page)response);
             yield return global::Azure.Page<global::Samples.Models.Cat>.FromValues(((global::System.Collections.Generic.IReadOnlyList<global::Samples.Models.Cat>)result.Cats), null, response);
         }
@@ -49,14 +59,23 @@ namespace Samples
         /// <summary> Get next page. </summary>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-        private async global::System.Threading.Tasks.ValueTask<global::Azure.Response> GetNextResponseAsync(int? pageSizeHint, string continuationToken)
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        private async global::System.Threading.Tasks.ValueTask<global::Azure.Response> GetNextResponseAsync(int? pageSizeHint, string continuationToken, global::System.Threading.CancellationToken cancellationToken)
         {
             global::Azure.Core.HttpMessage message = _client.CreateGetCatsRequest(_animalKind, _context);
             using global::Azure.Core.Pipeline.DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try
             {
-                return await _client.Pipeline.ProcessMessageAsync(message, _context).ConfigureAwait(false);
+                global::Azure.ErrorOptions errorOptions = (_context?.ErrorOptions ?? global::Azure.ErrorOptions.Default);
+                await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                if ((message.Response.IsError && ((errorOptions & global::Azure.ErrorOptions.NoThrow) != global::Azure.ErrorOptions.NoThrow)))
+                {
+                    throw new global::Azure.RequestFailedException(message.Response);
+                }
+
+                return message.Response;
             }
             catch (global::System.Exception e)
             {

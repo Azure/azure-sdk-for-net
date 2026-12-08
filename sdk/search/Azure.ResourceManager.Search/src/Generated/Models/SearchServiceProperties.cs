@@ -17,6 +17,12 @@ namespace Azure.ResourceManager.Search.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private bool? _isLocalAuthDisabled;
+        private bool _isLocalAuthDisabledIsDefined;
+        private SearchSemanticSearch? _semanticSearch;
+        private bool _semanticSearchIsDefined;
+        private SearchKnowledgeRetrieval? _knowledgeRetrieval;
+        private bool _knowledgeRetrievalIsDefined;
 
         /// <summary> Initializes a new instance of <see cref="SearchServiceProperties"/>. </summary>
         public SearchServiceProperties()
@@ -49,7 +55,7 @@ namespace Azure.ResourceManager.Search.Models
         /// <param name="isUpgradeAvailable"> Indicates if the search service has an upgrade available. </param>
         /// <param name="serviceUpgradedOn"> The date and time the search service was last upgraded. This field will be null until the service gets upgraded for the first time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SearchServiceProperties(int? replicaCount, int? partitionCount, Uri endpoint, SearchServiceHostingMode? hostingMode, SearchServiceComputeType? computeType, SearchServicePublicInternetAccess? publicInternetAccess, SearchServiceStatus? status, string statusDetails, SearchServiceProvisioningState? provisioningState, SearchServiceNetworkRuleSet networkRuleSet, IList<SearchDataExfiltrationProtection> dataExfiltrationProtections, SearchEncryptionWithCmk encryptionWithCmk, bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions, SearchSemanticSearch? semanticSearch, SearchKnowledgeRetrieval? knowledgeRetrieval, IReadOnlyList<SearchPrivateEndpointConnectionData> privateEndpointConnections, IReadOnlyList<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources, ETag? eTag, SearchServiceUpgradeAvailable? isUpgradeAvailable, DateTimeOffset? serviceUpgradedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SearchServiceProperties(int? replicaCount, int? partitionCount, Uri endpoint, SearchServiceHostingMode? hostingMode, SearchServiceComputeType? computeType, SearchServicePublicInternetAccess? publicInternetAccess, SearchServiceState? status, string statusDetails, SearchServiceProvisioningState? provisioningState, SearchServiceNetworkRuleSet networkRuleSet, IList<SearchDataExfiltrationProtection> dataExfiltrationProtections, SearchEncryptionWithCmk encryptionWithCmk, bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions, SearchSemanticSearch? semanticSearch, SearchKnowledgeRetrieval? knowledgeRetrieval, IReadOnlyList<SearchPrivateEndpointConnectionData> privateEndpointConnections, IReadOnlyList<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources, ETag? eTag, SearchServiceUpgradeAvailable? isUpgradeAvailable, DateTimeOffset? serviceUpgradedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ReplicaCount = replicaCount;
             PartitionCount = partitionCount;
@@ -63,10 +69,10 @@ namespace Azure.ResourceManager.Search.Models
             NetworkRuleSet = networkRuleSet;
             DataExfiltrationProtections = dataExfiltrationProtections;
             EncryptionWithCmk = encryptionWithCmk;
-            IsLocalAuthDisabled = isLocalAuthDisabled;
+            _isLocalAuthDisabled = isLocalAuthDisabled;
             AuthOptions = authOptions;
-            SemanticSearch = semanticSearch;
-            KnowledgeRetrieval = knowledgeRetrieval;
+            _semanticSearch = semanticSearch;
+            _knowledgeRetrieval = knowledgeRetrieval;
             PrivateEndpointConnections = privateEndpointConnections;
             SharedPrivateLinkResources = sharedPrivateLinkResources;
             ETag = eTag;
@@ -101,7 +107,7 @@ namespace Azure.ResourceManager.Search.Models
 
         /// <summary> The status of the search service. Possible values include: 'running': The search service is running and no provisioning operations are underway. 'provisioning': The search service is being provisioned or scaled up or down. 'deleting': The search service is being deleted. 'degraded': The search service is degraded. This can occur when the underlying search units are not healthy. The search service is most likely operational, but performance might be slow and some requests might be dropped. 'disabled': The search service is disabled. In this state, the service will reject all API requests. 'error': The search service is in an error state. 'stopped': The search service is in a subscription that's disabled. If your service is in the degraded, disabled, or error states, it means the Azure AI Search team is actively investigating the underlying issue. Dedicated services in these states are still chargeable based on the number of search units provisioned. </summary>
         [WirePath("status")]
-        public SearchServiceStatus? Status { get; }
+        public SearchServiceState? Status { get; }
 
         /// <summary> The details of the search service status. </summary>
         [WirePath("statusDetails")]
@@ -125,7 +131,18 @@ namespace Azure.ResourceManager.Search.Models
 
         /// <summary> When set to true, calls to the search service will not be permitted to utilize API keys for authentication. This cannot be set to true if 'dataPlaneAuthOptions' are defined. </summary>
         [WirePath("disableLocalAuth")]
-        public bool? IsLocalAuthDisabled { get; set; }
+        public bool? IsLocalAuthDisabled
+        {
+            get
+            {
+                return _isLocalAuthDisabled;
+            }
+            set
+            {
+                _isLocalAuthDisabled = value;
+                _isLocalAuthDisabledIsDefined = true;
+            }
+        }
 
         /// <summary> Defines the options for how the data plane API of a search service authenticates requests. This cannot be set if 'disableLocalAuth' is set to true. </summary>
         [WirePath("authOptions")]
@@ -133,11 +150,33 @@ namespace Azure.ResourceManager.Search.Models
 
         /// <summary> Specifies the availability and billing plan for semantic search on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions. </summary>
         [WirePath("semanticSearch")]
-        public SearchSemanticSearch? SemanticSearch { get; set; }
+        public SearchSemanticSearch? SemanticSearch
+        {
+            get
+            {
+                return _semanticSearch;
+            }
+            set
+            {
+                _semanticSearch = value;
+                _semanticSearchIsDefined = true;
+            }
+        }
 
         /// <summary> Specifies the billing plan for agentic retrieval on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions. </summary>
         [WirePath("knowledgeRetrieval")]
-        public SearchKnowledgeRetrieval? KnowledgeRetrieval { get; set; }
+        public SearchKnowledgeRetrieval? KnowledgeRetrieval
+        {
+            get
+            {
+                return _knowledgeRetrieval;
+            }
+            set
+            {
+                _knowledgeRetrieval = value;
+                _knowledgeRetrievalIsDefined = true;
+            }
+        }
 
         /// <summary> The list of private endpoint connections to the Azure AI Search service. </summary>
         [WirePath("privateEndpointConnections")]

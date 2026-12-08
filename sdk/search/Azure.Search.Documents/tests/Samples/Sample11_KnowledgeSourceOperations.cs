@@ -2,10 +2,15 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_Namespaces
+using Azure.Identity;
+using Azure.Core;
+using System.IO;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases.Models;
@@ -23,13 +28,11 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task CreateSearchIndexKnowledgeSource()
         {
             await using SearchResources resources = await SearchResources.CreateWithHotelsIndexAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("SEARCH_INDEX", resources.IndexName);
 
             string testSourceName = Recording.Random.GetName();
@@ -37,8 +40,10 @@ namespace Azure.Search.Documents.Tests.Samples
             {
                 #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_CreateSearchIndex
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
                 string indexName = Environment.GetEnvironmentVariable("SEARCH_INDEX");
 
                 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -60,7 +65,30 @@ namespace Azure.Search.Documents.Tests.Samples
                         {
                             new SearchIndexFieldReference("hotelId"),
                             new SearchIndexFieldReference("hotelName"),
+                        },
+
+#if AZURE_SEARCH_PREVIEW
+                        // Guide query planning toward useful filters and boosts.
+                        QueryHints = new SearchIndexKnowledgeSourceQueryHints
+                        {
+                            Filters =
+                            {
+                                new SearchIndexKnowledgeSourceFilterHint("category")
+                                {
+                                    FieldValues = { "Luxury", "Budget" },
+                                    FilterInstructions = "Use this field when the user specifies a hotel category."
+                                }
+                            },
+                            Boosts =
+                            {
+                                new SearchIndexKnowledgeSourceFieldValueBoost("category", 2.0)
+                                {
+                                    FieldValues = { "Luxury" },
+                                    BoostInstructions = "Boost luxury hotels when premium amenities are requested."
+                                }
+                            }
                         }
+#endif
                     })
                 {
                     Description = "Hotels search index knowledge source"
@@ -72,6 +100,10 @@ namespace Azure.Search.Documents.Tests.Samples
 
                 Assert.AreEqual(testSourceName, createdSource.Name);
                 Assert.IsTrue(createdSource is SearchIndexKnowledgeSource);
+#if AZURE_SEARCH_PREVIEW
+                Assert.AreEqual(1, searchIndexSource.SearchIndexParameters.QueryHints.Filters.Count);
+                Assert.AreEqual(1, searchIndexSource.SearchIndexParameters.QueryHints.Boosts.Count);
+#endif
             }
             finally
             {
@@ -83,20 +115,144 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
+        [LiveOnly]
+        [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_10_01)]
+        public async Task CreatePrivateBlobKnowledgeSourceAndInspectAnalyzer()
+        {
+            await using SearchResources resources = await SearchResources.CreateWithBlobStorageAsync(
+                this,
+                populate: true,
+                isSample: true);
+
+            Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
+            Environment.SetEnvironmentVariable("STORAGE_CONNECTION_STRING", resources.StorageAccountConnectionString);
+            Environment.SetEnvironmentVariable("STORAGE_CONTAINER_NAME", resources.BlobContainerName);
+            Environment.SetEnvironmentVariable("AI_SERVICES_ENDPOINT", resources.CognitiveServicesEndpoint);
+            Environment.SetEnvironmentVariable("OPENAI_ENDPOINT", TestEnvironment.OpenAIEndpoint);
+
+            string testSourceName = Recording.Random.GetName();
+            SearchIndexClient testClient = null;
+
+            try
+            {
+                #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_PrivateBlob
+                Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
+                SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
+#if !SNIPPET
+                indexClient = InstrumentClient(new SearchIndexClient(endpoint, credential, GetSearchClientOptions()));
+                testClient = indexClient;
+#endif
+
+                string knowledgeSourceName = "my-private-blob-source";
+#if !SNIPPET
+                knowledgeSourceName = testSourceName;
+#endif
+                string storageConnectionString = Environment.GetEnvironmentVariable("STORAGE_CONNECTION_STRING");
+                string containerName = Environment.GetEnvironmentVariable("STORAGE_CONTAINER_NAME");
+                string aiServicesEndpoint = Environment.GetEnvironmentVariable("AI_SERVICES_ENDPOINT");
+                string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
+
+                KnowledgeSourceIngestionParameters ingestion = new KnowledgeSourceIngestionParameters
+                {
+                    // Private is a create-time setting for supported indexed sources.
+                    NetworkAccessMode = KnowledgeSourceNetworkAccessMode.Private,
+                    ContentExtractionMode = KnowledgeSourceContentExtractionMode.Minimal,
+                    AiServices = new AIServices(new Uri(aiServicesEndpoint))
+                    {
+                    },
+                    EmbeddingModel = new KnowledgeSourceAzureOpenAIVectorizer
+                    {
+                        AzureOpenAIParameters = new AzureOpenAIVectorizerParameters
+                        {
+                            ResourceUri = new Uri(openAIEndpoint),
+                            DeploymentName = "text-embedding-3-large",
+                            ModelName = "text-embedding-3-large"
+                        }
+                    }
+                };
+
+                AzureBlobKnowledgeSource blobSource = new AzureBlobKnowledgeSource(
+                    knowledgeSourceName,
+                    new AzureBlobKnowledgeSourceParameters(storageConnectionString, containerName)
+                    {
+                        IngestionParameters = ingestion
+                    });
+
+                await indexClient.CreateKnowledgeSourceAsync(blobSource);
+
+                // Wait for the service to report the generated index. Creation is asynchronous.
+                AzureBlobKnowledgeSource persisted = null;
+                for (int attempt = 0; attempt < 12; attempt++)
+                {
+                    persisted = (AzureBlobKnowledgeSource)await indexClient.GetKnowledgeSourceAsync(knowledgeSourceName);
+                    if (persisted.AzureBlobParameters.CreatedResources?.AdditionalProperties.ContainsKey("index") == true)
+                    {
+                        break;
+                    }
+                    await Task.Delay(TimeSpan.FromSeconds(5));
+                }
+
+                KnowledgeSourceStatus status = await indexClient.GetKnowledgeSourceStatusAsync(knowledgeSourceName);
+
+                Console.WriteLine($"Synchronization status: {status.SynchronizationStatus}");
+                if (persisted?.AzureBlobParameters.CreatedResources is null)
+                {
+                    throw new InvalidOperationException("The service did not report generated resources.");
+                }
+                foreach (KeyValuePair<string, string> resource in persisted.AzureBlobParameters.CreatedResources.AdditionalProperties)
+                {
+                    Console.WriteLine($"Generated {resource.Key}: {resource.Value}");
+                }
+
+                if (!persisted.AzureBlobParameters.CreatedResources.AdditionalProperties.TryGetValue(
+                    "index",
+                    out string generatedIndexName))
+                {
+                    throw new InvalidOperationException("The service did not report a generated index.");
+                }
+
+                SearchIndex generatedIndex = await indexClient.GetIndexAsync(generatedIndexName);
+                SearchField microsoftAnalyzerField = generatedIndex.Fields.FirstOrDefault(
+                    field => field.AnalyzerName == LexicalAnalyzerName.EnMicrosoft);
+                Console.WriteLine($"Service-selected analyzer: {microsoftAnalyzerField?.AnalyzerName}");
+                #endregion Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_PrivateBlob
+
+                Assert.AreEqual(
+                    KnowledgeSourceNetworkAccessMode.Private,
+                    persisted.AzureBlobParameters.IngestionParameters.NetworkAccessMode);
+                Assert.IsNotNull(microsoftAnalyzerField);
+            }
+            finally
+            {
+                if (testClient != null)
+                {
+                    try
+                    { await testClient.DeleteKnowledgeSourceAsync(testSourceName, cancellationToken: CancellationToken.None); }
+                    catch { }
+                }
+            }
+        }
+
+        [Test]
         public async Task CreateWebKnowledgeSource()
         {
             await using SearchResources resources = await SearchResources.GetSharedHotelsIndexAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
 
             string testSourceName = Recording.Random.GetName();
             try
             {
                 #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_CreateWeb
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
 
                 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 #if !SNIPPET
@@ -141,19 +297,19 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task GetKnowledgeSource()
         {
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME", resources.KnowledgeSourceName);
 
             #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_Get
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
 
             SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -175,47 +331,54 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task ListKnowledgeSources()
         {
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
 
             #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_List
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
 
             SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 #if !SNIPPET
             indexClient = InstrumentClient(new SearchIndexClient(endpoint, credential, GetSearchClientOptions()));
 #endif
 
-            // List all knowledge sources
-            await foreach (KnowledgeSource source in indexClient.GetKnowledgeSourcesAsync())
+            // Request small pages and let AsyncPageable follow opaque continuation
+            // state internally. Do not parse or modify continuation tokens.
+            HashSet<string> sourceNames = new HashSet<string>();
+            await foreach (KnowledgeSource source in indexClient.GetKnowledgeSourcesAsync(pageSize: 1))
             {
+                if (!sourceNames.Add(source.Name))
+                {
+                    throw new InvalidDataException($"Duplicate knowledge source '{source.Name}' was returned.");
+                }
                 Console.WriteLine($"Knowledge source: {source.Name} ({source.GetType().Name})");
             }
+            Console.WriteLine($"Listed {sourceNames.Count} unique knowledge sources.");
             #endregion Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_List
+
+            Assert.Contains(resources.KnowledgeSourceName, new List<string>(sourceNames));
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task UpdateKnowledgeSource()
         {
             await using SearchResources resources = await SearchResources.CreateWithHotelsIndexAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("SEARCH_INDEX", resources.IndexName);
 
             string testSourceName = Recording.Random.GetName();
             try
             {
                 SearchIndexClient testClient = InstrumentClient(
-                    new SearchIndexClient(resources.Endpoint, new AzureKeyCredential(resources.PrimaryApiKey), GetSearchClientOptions()));
+                    new SearchIndexClient(resources.Endpoint, TestEnvironment.Credential, GetSearchClientOptions()));
 
                 // Create a knowledge source first
                 SearchIndexKnowledgeSource source = new SearchIndexKnowledgeSource(
@@ -229,8 +392,10 @@ namespace Azure.Search.Documents.Tests.Samples
 
                 #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_Update
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
                 string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
 
                 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -260,18 +425,16 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task DeleteKnowledgeSource()
         {
             await using SearchResources resources = await SearchResources.CreateWithHotelsIndexAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
 
             string testSourceName = Recording.Random.GetName();
 
             SearchIndexClient testClient = InstrumentClient(
-                new SearchIndexClient(resources.Endpoint, new AzureKeyCredential(resources.PrimaryApiKey), GetSearchClientOptions()));
+                new SearchIndexClient(resources.Endpoint, TestEnvironment.Credential, GetSearchClientOptions()));
 
             // Create a knowledge source to delete
             SearchIndexKnowledgeSource source = new SearchIndexKnowledgeSource(
@@ -285,8 +448,10 @@ namespace Azure.Search.Documents.Tests.Samples
 
             #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_Delete
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
 
             SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -308,19 +473,19 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task GetKnowledgeSourceStatus()
         {
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME", resources.KnowledgeSourceName);
 
             #region Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_GetStatus
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
 
             SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);

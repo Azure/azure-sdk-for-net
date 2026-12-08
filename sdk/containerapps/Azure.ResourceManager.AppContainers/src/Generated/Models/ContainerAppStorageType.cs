@@ -23,8 +23,6 @@ namespace Azure.ResourceManager.AppContainers.Models
         private const string SecretValue = "Secret";
         /// <summary> NfsAzureFile. </summary>
         private const string NfsAzureFileValue = "NfsAzureFile";
-        /// <summary> Smb. </summary>
-        private const string SmbValue = "Smb";
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppStorageType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -48,9 +46,6 @@ namespace Azure.ResourceManager.AppContainers.Models
         /// <summary> NfsAzureFile. </summary>
         public static ContainerAppStorageType NfsAzureFile { get; } = new ContainerAppStorageType(NfsAzureFileValue);
 
-        /// <summary> Smb. </summary>
-        public static ContainerAppStorageType Smb { get; } = new ContainerAppStorageType(SmbValue);
-
         /// <summary> Determines if two <see cref="ContainerAppStorageType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
@@ -67,7 +62,7 @@ namespace Azure.ResourceManager.AppContainers.Models
 
         /// <summary> Converts a string to a <see cref="ContainerAppStorageType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ContainerAppStorageType?(string value) => value == null ? null : new ContainerAppStorageType(value);
+        public static implicit operator ContainerAppStorageType?(string value) => value == null ? (ContainerAppStorageType?)null : new ContainerAppStorageType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

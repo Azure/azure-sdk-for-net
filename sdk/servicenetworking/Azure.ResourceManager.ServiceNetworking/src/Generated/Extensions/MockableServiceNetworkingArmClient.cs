@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.ServiceNetworking.Mocking
         /// <returns> Returns a <see cref="TrafficControllerAssociationResource"/> object. </returns>
         public virtual TrafficControllerAssociationResource GetTrafficControllerAssociationResource(ResourceIdentifier id)
         {
-            TrafficControllerAssociationResource.ValidateResourceId(id);
             return new TrafficControllerAssociationResource(Client, id);
         }
 
@@ -40,7 +39,6 @@ namespace Azure.ResourceManager.ServiceNetworking.Mocking
         /// <returns> Returns a <see cref="TrafficControllerFrontendResource"/> object. </returns>
         public virtual TrafficControllerFrontendResource GetTrafficControllerFrontendResource(ResourceIdentifier id)
         {
-            TrafficControllerFrontendResource.ValidateResourceId(id);
             return new TrafficControllerFrontendResource(Client, id);
         }
 
@@ -49,7 +47,6 @@ namespace Azure.ResourceManager.ServiceNetworking.Mocking
         /// <returns> Returns a <see cref="ApplicationGatewayForContainersSecurityPolicyResource"/> object. </returns>
         public virtual ApplicationGatewayForContainersSecurityPolicyResource GetApplicationGatewayForContainersSecurityPolicyResource(ResourceIdentifier id)
         {
-            ApplicationGatewayForContainersSecurityPolicyResource.ValidateResourceId(id);
             return new ApplicationGatewayForContainersSecurityPolicyResource(Client, id);
         }
 
@@ -58,8 +55,23 @@ namespace Azure.ResourceManager.ServiceNetworking.Mocking
         /// <returns> Returns a <see cref="TrafficControllerResource"/> object. </returns>
         public virtual TrafficControllerResource GetTrafficControllerResource(ResourceIdentifier id)
         {
-            TrafficControllerResource.ValidateResourceId(id);
             return new TrafficControllerResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ServiceNetworkingPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ServiceNetworkingPrivateEndpointConnectionResource"/> object. </returns>
+        public virtual ServiceNetworkingPrivateEndpointConnectionResource GetServiceNetworkingPrivateEndpointConnectionResource(ResourceIdentifier id)
+        {
+            return new ServiceNetworkingPrivateEndpointConnectionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ServiceNetworkingPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ServiceNetworkingPrivateLinkResource"/> object. </returns>
+        public virtual ServiceNetworkingPrivateLinkResource GetServiceNetworkingPrivateLinkResource(ResourceIdentifier id)
+        {
+            return new ServiceNetworkingPrivateLinkResource(Client, id);
         }
     }
 }

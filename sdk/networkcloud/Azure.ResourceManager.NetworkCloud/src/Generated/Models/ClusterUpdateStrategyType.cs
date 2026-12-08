@@ -11,7 +11,7 @@ using Azure.ResourceManager.NetworkCloud;
 
 namespace Azure.ResourceManager.NetworkCloud.Models
 {
-    /// <summary> The mode of operation for runtime protection. </summary>
+    /// <summary> The strategy for updating the cluster. </summary>
     public readonly partial struct ClusterUpdateStrategyType : IEquatable<ClusterUpdateStrategyType>
     {
         private readonly string _value;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
 
         /// <summary> Converts a string to a <see cref="ClusterUpdateStrategyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ClusterUpdateStrategyType?(string value) => value == null ? null : new ClusterUpdateStrategyType(value);
+        public static implicit operator ClusterUpdateStrategyType?(string value) => value == null ? (ClusterUpdateStrategyType?)null : new ClusterUpdateStrategyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -3,10 +3,78 @@
 <Suppressions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.AIProjectConnectionsOperations.GetConnection(System.String,System.Boolean,System.String,System.Threading.CancellationToken)</Target>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.CodeBasedEvaluatorDefinition(System.BinaryData,System.BinaryData,System.Collections.Generic.IDictionary{System.String,Azure.AI.Projects.Evaluation.EvaluatorMetric},System.String)</Target>
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.AI.Projects.AIProjectConnectionsOperations.GetConnection(System.String,System.Boolean,System.Threading.CancellationToken)</Target>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.MemoryStoreDefaultOptions(System.Boolean,System.String,System.Boolean)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.AgentTaxonomyInput.#ctor(Azure.AI.Projects.Evaluation.EvaluationTarget,System.Collections.Generic.IEnumerable{Azure.AI.Projects.Evaluation.RiskCategory})</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.AttackStrategy.get_Url</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.CronTrigger.get_EndTime</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.CronTrigger.get_StartTime</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.CronTrigger.set_EndTime(System.Nullable{System.DateTimeOffset})</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.CronTrigger.set_StartTime(System.Nullable{System.DateTimeOffset})</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.EvaluationTaxonomy.#ctor(Azure.AI.Projects.Evaluation.EvaluationTaxonomyInput)</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.RecurrenceTrigger.get_EndTime</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.RecurrenceTrigger.get_StartTime</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.RecurrenceTrigger.set_EndTime(System.Nullable{System.DateTimeOffset})</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.RecurrenceTrigger.set_StartTime(System.Nullable{System.DateTimeOffset})</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Azure.AI.Projects.Evaluation.ScheduleRun.get_TriggerTime</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.CronTrigger(System.String,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})$2</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.CronTrigger(System.String,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})$3</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.RecurrenceTrigger(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.String,System.Int32,Azure.AI.Projects.Evaluation.RecurrenceSchedule)$0</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.RecurrenceTrigger(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.String,System.Int32,Azure.AI.Projects.Evaluation.RecurrenceSchedule)$1</Target>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0017</DiagnosticId>
+    <Target>M:Azure.AI.Projects.AzureAIProjectsModelFactory.ScheduleRun(System.String,System.String,System.Boolean,System.Nullable{System.DateTimeOffset},System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})$3</Target>
   </Suppression>
 </Suppressions>

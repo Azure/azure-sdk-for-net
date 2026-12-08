@@ -5,7 +5,7 @@ This sample shows the **customization surface** of `InvocationsServer.Run<THandl
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Register custom services
