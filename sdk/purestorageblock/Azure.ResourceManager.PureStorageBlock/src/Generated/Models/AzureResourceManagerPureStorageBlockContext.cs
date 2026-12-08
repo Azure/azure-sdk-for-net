@@ -23,8 +23,10 @@ namespace Azure.ResourceManager.PureStorageBlock
     [ModelReaderWriterBuildable(typeof(AvsVmUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(AvsVmVolumeListResult))]
     [ModelReaderWriterBuildable(typeof(AvsVmVolumeUpdateProperties))]
+    [ModelReaderWriterBuildable(typeof(IscsiConnectionParameters))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(PerformancePolicyLimits))]
+    [ModelReaderWriterBuildable(typeof(PlatformConsoleAccessSettings))]
     [ModelReaderWriterBuildable(typeof(PlatformConsoleActivationCode))]
     [ModelReaderWriterBuildable(typeof(PlatformConsoleAuthenticationConfiguration))]
     [ModelReaderWriterBuildable(typeof(PlatformConsoleAuthenticationResult))]
@@ -122,6 +124,7 @@ namespace Azure.ResourceManager.PureStorageBlock
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     [ModelReaderWriterBuildable(typeof(VolumeLimits))]
+    [ModelReaderWriterBuildable(typeof(VolumeUpdateProperties))]
     public partial class AzureResourceManagerPureStorageBlockContext : ModelReaderWriterContext
     {
     }
