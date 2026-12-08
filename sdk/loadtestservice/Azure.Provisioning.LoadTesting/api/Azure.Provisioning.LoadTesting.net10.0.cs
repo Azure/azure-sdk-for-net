@@ -40,6 +40,10 @@ namespace Azure.Provisioning.LoadTesting
         public static partial class ResourceVersions
         {
             public static readonly string V2022_12_01;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2023_12_01_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2024_12_01_PREVIEW;
         }
     }
     public partial class LoadTestingResource : Azure.Provisioning.Primitives.ProvisionableResource
@@ -60,6 +64,88 @@ namespace Azure.Provisioning.LoadTesting
         public static partial class ResourceVersions
         {
             public static readonly string V2022_12_01;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2023_12_01_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2024_12_01_PREVIEW;
         }
+    }
+    public partial class LoadTestMapping : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public LoadTestMapping(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.LoadTesting.LoadTestMappingProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Primitives.ProvisionableResource Scope { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.LoadTesting.LoadTestMapping FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2023_12_01_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2024_12_01_PREVIEW;
+        }
+    }
+    public partial class LoadTestMappingProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public LoadTestMappingProperties() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> AzureLoadTestingResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SourceResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> TestId { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class LoadTestProfileMapping : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        public LoadTestProfileMapping(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.LoadTesting.LoadTestProfileMappingProperties Properties { get { throw null; } set { } }
+        public Azure.Provisioning.Primitives.ProvisionableResource Scope { get { throw null; } set { } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.LoadTesting.LoadTestProfileMapping FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
+        public static partial class ResourceVersions
+        {
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2023_12_01_PREVIEW;
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2024_12_01_PREVIEW;
+        }
+    }
+    public partial class LoadTestProfileMappingProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public LoadTestProfileMappingProperties() { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> AzureLoadTestingResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SourceResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> TestProfileId { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class MaxMonthlyVirtualUserHours : Azure.Provisioning.Primitives.ProvisionableResource
+    {
+        internal MaxMonthlyVirtualUserHours() : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.LoadTesting.LoadTestingResource Parent { get { throw null; } set { } }
+        public Azure.Provisioning.LoadTesting.MaxMonthlyVirtualUserHoursProperties Properties { get { throw null; } }
+        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
+        public static Azure.Provisioning.LoadTesting.MaxMonthlyVirtualUserHours FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
+        public static partial class ResourceVersions
+        {
+            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
+            public static readonly string V2024_12_01_PREVIEW;
+        }
+    }
+    public partial class MaxMonthlyVirtualUserHoursProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public MaxMonthlyVirtualUserHoursProperties() { }
+        public Azure.Provisioning.BicepValue<int> Limit { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.LoadTesting.LoadTestingProvisioningState> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<int> Usage { get { throw null; } }
+        protected override void DefineProvisionableProperties() { }
     }
 }
