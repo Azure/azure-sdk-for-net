@@ -1,10 +1,17 @@
 # Release History
 
-## 1.6.0 (Unreleased)
+## 1.6.0 (2026-12-08)
 
 ### Features Added
 
-- Upgraded api-version to 2026-03-15.
+- Upgraded api-version to `2026-03-15`.
+- Added support for AI Gateway resources (`AiGatewayResource`, `AiGatewayCollection`, `AiGatewayData`) and AI/MCP configuration models (`AiIntegration`, `McpServerConfig`).
+- Added support for Network Security Perimeter configuration models (`AppServiceNetworkSecurityPerimeterConfiguration` and related types).
+- Added resource types for site authentication settings V2 (`WebSiteAuthSettingsV2Resource`, `WebSiteSlotAuthSettingsV2Resource`), deployment status (`CsmSiteDeploymentStatusResource`, `CsmSiteSlotDeploymentStatusResource`), App Service Environment addresses (`AppServiceEnvironmentAddressResource`), deleted sites at location (`DeletedSiteAtLocationResource`), MySQL migration status (`SiteMigrateMySqlStatusResource`), and site network features (`SiteNetworkFeatureResource`).
+
+### Other Changes
+
+- Upgraded dependent `Azure.Core` to `1.65.0`.
 
 ## 1.5.0 (2026-06-02)
 
