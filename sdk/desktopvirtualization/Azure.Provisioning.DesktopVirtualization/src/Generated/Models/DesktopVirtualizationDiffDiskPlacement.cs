@@ -7,12 +7,14 @@
 
 namespace Azure.Provisioning.DesktopVirtualization
 {
-    /// <summary> Gets or sets specifies the ephemeral disk placement for operating system disk. The defaulting behavior is: CacheDisk if one is configured for the VM size otherwise TempDisk is used. Refer to the VM size documentation for Windows VM at https://docs.microsoft.com/azure/virtual-machines/windows/sizes and Linux VM at https://docs.microsoft.com/azure/virtual-machines/linux/sizes to check which VM sizes exposes a cache disk. Possible values include: 'CacheDisk', 'TempDisk'. </summary>
+    /// <summary> Gets or sets specifies the ephemeral disk placement for operating system disk. The defaulting behavior is: CacheDisk if one is configured for the VM size otherwise TempDisk is used. Refer to the VM size documentation for Windows VM at https://docs.microsoft.com/azure/virtual-machines/windows/sizes and Linux VM at https://docs.microsoft.com/azure/virtual-machines/linux/sizes to check which VM sizes exposes a cache disk. Possible values include: 'CacheDisk', 'TempDisk', 'NvmeDisk'. </summary>
     public enum DesktopVirtualizationDiffDiskPlacement
     {
         /// <summary> Cache disk placement. </summary>
         CacheDisk = 0,
         /// <summary> Temp disk placement. </summary>
-        TempDisk = 1
+        TempDisk = 1,
+        /// <summary> NVMe disk placement. </summary>
+        NvmeDisk = 2
     }
 }
