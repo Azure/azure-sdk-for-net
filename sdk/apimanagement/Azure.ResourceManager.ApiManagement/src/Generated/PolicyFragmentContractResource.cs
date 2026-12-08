@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceCollectionValueItemAsync0CollectionResultOfT(
+            return new PolicyFragment.GetReferencesAsyncCollectionResultOfT(
                 _policyFragmentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -376,7 +376,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceCollectionValueItem0CollectionResultOfT(
+            return new PolicyFragment.GetReferencesCollectionResultOfT(
                 _policyFragmentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

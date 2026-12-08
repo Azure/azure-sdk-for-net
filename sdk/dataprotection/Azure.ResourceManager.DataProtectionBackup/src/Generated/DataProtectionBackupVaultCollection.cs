@@ -302,7 +302,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataProtectionBackupVaultData, DataProtectionBackupVaultResource>(new DataProtectionBackupVaultDataAsync0CollectionResultOfT(_backupVaultOperationResultsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DataProtectionBackupVaultCollection.GetAll"), data => new DataProtectionBackupVaultResource(Client, data));
+            return new AsyncPageableWrapper<DataProtectionBackupVaultData, DataProtectionBackupVaultResource>(new BackupVaultOperationResults.GetInResourceGroupAsyncCollectionResultOfT(_backupVaultOperationResultsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DataProtectionBackupVaultCollection.GetAll"), data => new DataProtectionBackupVaultResource(Client, data));
         }
 
         /// <summary>
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataProtectionBackupVaultData, DataProtectionBackupVaultResource>(new DataProtectionBackupVaultData0CollectionResultOfT(_backupVaultOperationResultsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DataProtectionBackupVaultCollection.GetAll"), data => new DataProtectionBackupVaultResource(Client, data));
+            return new PageableWrapper<DataProtectionBackupVaultData, DataProtectionBackupVaultResource>(new BackupVaultOperationResults.GetInResourceGroupCollectionResultOfT(_backupVaultOperationResultsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DataProtectionBackupVaultCollection.GetAll"), data => new DataProtectionBackupVaultResource(Client, data));
         }
 
         /// <summary>

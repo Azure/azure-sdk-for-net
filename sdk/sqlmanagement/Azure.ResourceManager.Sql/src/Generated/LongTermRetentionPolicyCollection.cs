@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LongTermRetentionPolicyData, LongTermRetentionPolicyResource>(new LongTermRetentionPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LongTermRetentionPolicyData, LongTermRetentionPolicyResource>(new LongTermRetentionPolicies.GetByDatabaseAsyncCollectionResultOfT(
                 _longTermRetentionPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LongTermRetentionPolicyData, LongTermRetentionPolicyResource>(new LongTermRetentionPolicyDataCollectionResultOfT(
+            return new PageableWrapper<LongTermRetentionPolicyData, LongTermRetentionPolicyResource>(new LongTermRetentionPolicies.GetByDatabaseCollectionResultOfT(
                 _longTermRetentionPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LogicalDatabaseTransparentDataEncryptionData, LogicalDatabaseTransparentDataEncryptionResource>(new LogicalDatabaseTransparentDataEncryptionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LogicalDatabaseTransparentDataEncryptionData, LogicalDatabaseTransparentDataEncryptionResource>(new TransparentDataEncryptions.GetByDatabaseAsyncCollectionResultOfT(
                 _transparentDataEncryptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LogicalDatabaseTransparentDataEncryptionData, LogicalDatabaseTransparentDataEncryptionResource>(new LogicalDatabaseTransparentDataEncryptionDataCollectionResultOfT(
+            return new PageableWrapper<LogicalDatabaseTransparentDataEncryptionData, LogicalDatabaseTransparentDataEncryptionResource>(new TransparentDataEncryptions.GetByDatabaseCollectionResultOfT(
                 _transparentDataEncryptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

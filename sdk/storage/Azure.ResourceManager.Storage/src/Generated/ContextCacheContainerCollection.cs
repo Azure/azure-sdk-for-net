@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContextCacheContainerData, ContextCacheContainerResource>(new ContextCacheContainerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContextCacheContainerData, ContextCacheContainerResource>(new ContextCacheContainers.GetByContextCacheAsyncCollectionResultOfT(
                 _contextCacheContainersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContextCacheContainerData, ContextCacheContainerResource>(new ContextCacheContainerDataCollectionResultOfT(
+            return new PageableWrapper<ContextCacheContainerData, ContextCacheContainerResource>(new ContextCacheContainers.GetByContextCacheCollectionResultOfT(
                 _contextCacheContainersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

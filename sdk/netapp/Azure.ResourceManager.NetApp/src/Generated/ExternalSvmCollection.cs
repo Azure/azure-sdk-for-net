@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExternalSvmData, ExternalSvmResource>(new ExternalSvmDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ExternalSvmData, ExternalSvmResource>(new ExternalSvms.GetByParentAsyncCollectionResultOfT(
                 _externalSvmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExternalSvmData, ExternalSvmResource>(new ExternalSvmDataCollectionResultOfT(
+            return new PageableWrapper<ExternalSvmData, ExternalSvmResource>(new ExternalSvms.GetByParentCollectionResultOfT(
                 _externalSvmsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -1034,7 +1034,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteDatabaseConnectionDataAsyncCollectionResultOfT(
+            return new StaticSiteARMResources.GetDatabaseConnectionsWithDetailsAsyncCollectionResultOfT(
                 _staticSiteARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1072,7 +1072,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteDatabaseConnectionDataCollectionResultOfT(
+            return new StaticSiteARMResources.GetDatabaseConnectionsWithDetailsCollectionResultOfT(
                 _staticSiteARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1398,7 +1398,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteFunctionOverviewAsyncCollectionResultOfT(
+            return new StaticSiteARMResources.GetStaticSiteFunctionsAsyncCollectionResultOfT(
                 _staticSiteARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1436,7 +1436,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteFunctionOverviewCollectionResultOfT(
+            return new StaticSiteARMResources.GetStaticSiteFunctionsCollectionResultOfT(
                 _staticSiteARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1575,7 +1575,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteUserAsyncCollectionResultOfT(
+            return new StaticSiteARMResources.GetUsersAsyncCollectionResultOfT(
                 _staticSiteARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1619,7 +1619,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteUserCollectionResultOfT(
+            return new StaticSiteARMResources.GetUsersCollectionResultOfT(
                 _staticSiteARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
