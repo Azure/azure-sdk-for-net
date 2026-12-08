@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ElasticSan
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ElasticSanData, ElasticSanResource>(new ElasticSanDataAsyncCollectionResultOfT(_elasticSansRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ElasticSanCollection.GetAll"), data => new ElasticSanResource(Client, data));
+            return new AsyncPageableWrapper<ElasticSanData, ElasticSanResource>(new ElasticSans.GetByResourceGroupAsyncCollectionResultOfT(_elasticSansRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ElasticSanCollection.GetAll"), data => new ElasticSanResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ElasticSan
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ElasticSanData, ElasticSanResource>(new ElasticSanDataCollectionResultOfT(_elasticSansRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ElasticSanCollection.GetAll"), data => new ElasticSanResource(Client, data));
+            return new PageableWrapper<ElasticSanData, ElasticSanResource>(new ElasticSans.GetByResourceGroupCollectionResultOfT(_elasticSansRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ElasticSanCollection.GetAll"), data => new ElasticSanResource(Client, data));
         }
 
         /// <summary>
