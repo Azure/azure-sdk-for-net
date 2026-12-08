@@ -15,8 +15,6 @@ namespace Azure.Provisioning.Enclave
     public partial class VirtualEnclaveProperties : ProvisionableConstruct
     {
         private BicepValue<VirtualEnclaveProvisioningState> _provisioningState;
-        private EnclaveVirtualNetwork _enclaveVirtualNetwork;
-        private EnclaveAddressSpaces _enclaveAddressSpaces;
         private BicepValue<ResourceIdentifier> _communityResourceId;
         private BicepList<ResourceIdentifier> _resourceCollection;
         private BicepValue<string> _managedResourceGroupName;
@@ -27,6 +25,11 @@ namespace Azure.Provisioning.Enclave
         private BicepList<VirtualEnclaveRoleAssignmentItem> _enclaveRoleAssignments;
         private BicepList<VirtualEnclaveRoleAssignmentItem> _workloadRoleAssignments;
         private BicepList<VirtualEnclaveGovernedService> _governedServiceList;
+        private BicepList<AddressSpaceEntry> _addressSpaces;
+        private BicepList<ComputedAddressSpaceEntry> _computedAddressSpaces;
+        private BicepValue<string> _networkName;
+        private BicepList<VirtualEnclaveSubnetConfiguration> _subnetConfigurations;
+        private BicepValue<bool> _allowSubnetCommunication;
         private EnclaveDefaultSettings _enclaveDefaultSettings;
         private VirtualEnclaveMaintenanceModeConfiguration _maintenanceModeConfiguration;
         private BicepValue<ResourceIdentifier> _dedicatedHubResourceId;
@@ -45,31 +48,6 @@ namespace Azure.Provisioning.Enclave
             {
                 Initialize();
                 return _provisioningState;
-            }
-        }
-
-        /// <summary> Gets or sets the EnclaveVirtualNetwork. </summary>
-        public EnclaveVirtualNetwork EnclaveVirtualNetwork
-        {
-            get
-            {
-                Initialize();
-                return _enclaveVirtualNetwork;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _enclaveVirtualNetwork, value);
-            }
-        }
-
-        /// <summary> Gets the EnclaveAddressSpaces. </summary>
-        public EnclaveAddressSpaces EnclaveAddressSpaces
-        {
-            get
-            {
-                Initialize();
-                return _enclaveAddressSpaces;
             }
         }
 
@@ -208,6 +186,71 @@ namespace Azure.Provisioning.Enclave
             }
         }
 
+        /// <summary> Gets or sets the AddressSpaces. </summary>
+        public BicepList<AddressSpaceEntry> AddressSpaces
+        {
+            get
+            {
+                Initialize();
+                return _addressSpaces;
+            }
+            set
+            {
+                Initialize();
+                _addressSpaces.Assign(value);
+            }
+        }
+
+        /// <summary> Gets the ComputedAddressSpaces. </summary>
+        public BicepList<ComputedAddressSpaceEntry> ComputedAddressSpaces
+        {
+            get
+            {
+                Initialize();
+                return _computedAddressSpaces;
+            }
+        }
+
+        /// <summary> Gets the NetworkName. </summary>
+        public BicepValue<string> NetworkName
+        {
+            get
+            {
+                Initialize();
+                return _networkName;
+            }
+        }
+
+        /// <summary> Gets or sets the SubnetConfigurations. </summary>
+        public BicepList<VirtualEnclaveSubnetConfiguration> SubnetConfigurations
+        {
+            get
+            {
+                Initialize();
+                return _subnetConfigurations;
+            }
+            set
+            {
+                Initialize();
+                _subnetConfigurations.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the AllowSubnetCommunication. </summary>
+        public BicepValue<bool> AllowSubnetCommunication
+        {
+            get
+            {
+                Initialize();
+                return _allowSubnetCommunication;
+            }
+            set
+            {
+                Initialize();
+                _allowSubnetCommunication.Assign(value);
+            }
+        }
+
         /// <summary> Gets or sets the EnclaveDefaultSettings. </summary>
         public EnclaveDefaultSettings EnclaveDefaultSettings
         {
@@ -297,8 +340,6 @@ namespace Azure.Provisioning.Enclave
         {
             base.DefineProvisionableProperties();
             _provisioningState = DefineProperty<VirtualEnclaveProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
-            _enclaveVirtualNetwork = DefineModelProperty<EnclaveVirtualNetwork>(nameof(EnclaveVirtualNetwork), new string[] { "enclaveVirtualNetwork" }, isRequired: true);
-            _enclaveAddressSpaces = DefineModelProperty<EnclaveAddressSpaces>(nameof(EnclaveAddressSpaces), new string[] { "enclaveAddressSpaces" }, isOutput: true);
             _communityResourceId = DefineProperty<ResourceIdentifier>(nameof(CommunityResourceId), new string[] { "communityResourceId" }, isRequired: true);
             _resourceCollection = DefineListProperty<ResourceIdentifier>(nameof(ResourceCollection), new string[] { "resourceCollection" }, isOutput: true);
             _managedResourceGroupName = DefineProperty<string>(nameof(ManagedResourceGroupName), new string[] { "managedResourceGroupName" }, isOutput: true);
@@ -309,6 +350,11 @@ namespace Azure.Provisioning.Enclave
             _enclaveRoleAssignments = DefineListProperty<VirtualEnclaveRoleAssignmentItem>(nameof(EnclaveRoleAssignments), new string[] { "enclaveRoleAssignments" });
             _workloadRoleAssignments = DefineListProperty<VirtualEnclaveRoleAssignmentItem>(nameof(WorkloadRoleAssignments), new string[] { "workloadRoleAssignments" });
             _governedServiceList = DefineListProperty<VirtualEnclaveGovernedService>(nameof(GovernedServiceList), new string[] { "governedServiceList" });
+            _addressSpaces = DefineListProperty<AddressSpaceEntry>(nameof(AddressSpaces), new string[] { "addressSpaces" });
+            _computedAddressSpaces = DefineListProperty<ComputedAddressSpaceEntry>(nameof(ComputedAddressSpaces), new string[] { "computedAddressSpaces" }, isOutput: true);
+            _networkName = DefineProperty<string>(nameof(NetworkName), new string[] { "networkName" }, isOutput: true);
+            _subnetConfigurations = DefineListProperty<VirtualEnclaveSubnetConfiguration>(nameof(SubnetConfigurations), new string[] { "subnetConfigurations" });
+            _allowSubnetCommunication = DefineProperty<bool>(nameof(AllowSubnetCommunication), new string[] { "allowSubnetCommunication" });
             _enclaveDefaultSettings = DefineModelProperty<EnclaveDefaultSettings>(nameof(EnclaveDefaultSettings), new string[] { "enclaveDefaultSettings" });
             _maintenanceModeConfiguration = DefineModelProperty<VirtualEnclaveMaintenanceModeConfiguration>(nameof(MaintenanceModeConfiguration), new string[] { "maintenanceModeConfiguration" });
             _dedicatedHubResourceId = DefineProperty<ResourceIdentifier>(nameof(DedicatedHubResourceId), new string[] { "dedicatedHubResourceId" });
