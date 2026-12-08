@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 using System.ClientModel.Internal;
-using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Microsoft.Extensions.Configuration;
 
@@ -40,7 +39,6 @@ public class ClientPipelineOptions
     /// Initializes a new instance of <see cref="ClientPipelineOptions"/> from configuration.
     /// </summary>
     /// <param name="section">The configuration section to bind from.</param>
-    [Experimental("SCME0002")]
     protected ClientPipelineOptions(IConfigurationSection section)
     {
         if (section is null)
