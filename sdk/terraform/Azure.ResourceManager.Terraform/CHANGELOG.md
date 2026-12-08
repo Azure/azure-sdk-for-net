@@ -6,7 +6,7 @@
 
 - Updated the default API version for Terraform export operations to `2026-09-01-preview`.
 - Added `AzureExtensionResourceType` extensible enum (`RoleAssignments`, `Locks`, `DiagnosticSettings`) for specifying extension resources to export.
-- Added `CommonExportProperties.ExtensionsToInclude` (and corresponding trailing `extensionsToInclude` optional parameters on `ArmTerraformModelFactory.CommonExportProperties`, `ExportQueryTerraform`, `ExportResourceTerraform`, and `ExportResourceGroupTerraform`) to include associated extension resource types in exported Terraform configurations.
+- Added `CommonExportProperties.ExtensionsToInclude` (and corresponding `extensionsToInclude` optional parameters on `ArmTerraformModelFactory.CommonExportProperties`, `ExportQueryTerraform`, `ExportResourceTerraform`, and `ExportResourceGroupTerraform`) to include associated extension resource types in exported Terraform configurations.
 - Documented `CommonExportProperties.IncludeRoleAssignment` as deprecated in favor of `ExtensionsToInclude` with `AzureExtensionResourceType.RoleAssignments`.
 
 ### Breaking Changes

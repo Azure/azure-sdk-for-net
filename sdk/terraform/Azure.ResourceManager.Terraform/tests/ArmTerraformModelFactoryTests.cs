@@ -14,17 +14,17 @@ namespace Azure.ResourceManager.Terraform.Tests
     public class ArmTerraformModelFactoryTests
     {
         [Test]
-        public void CommonExportProperties_PositionalOmitAndPopulateExtensionsToInclude()
+        public void CommonExportProperties_OmitAndPopulateExtensionsToInclude()
         {
             CommonExportProperties withoutExtensions = ArmTerraformModelFactory.CommonExportProperties(
-                "CustomType",
-                TargetTerraformProvider.AzApi,
-                false,
-                false,
-                true,
-                true,
-                new[] { "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-exclude" },
-                new[] { "azurerm_virtual_network" });
+                type: "CustomType",
+                targetProvider: TargetTerraformProvider.AzApi,
+                isOutputFullPropertiesEnabled: false,
+                isMaskSensitiveEnabled: false,
+                includeRoleAssignment: true,
+                includeManagedResource: true,
+                azureResourcesToExclude: new[] { "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-exclude" },
+                terraformResourcesToExclude: new[] { "azurerm_virtual_network" });
 
             Assert.That(withoutExtensions.TargetProvider, Is.EqualTo(TargetTerraformProvider.AzApi));
             Assert.That(withoutExtensions.IsOutputFullPropertiesEnabled, Is.False);
@@ -47,10 +47,10 @@ namespace Azure.ResourceManager.Terraform.Tests
                 true,
                 true,
                 false,
+                extensions,
                 true,
                 new[] { "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-a" },
-                new[] { "azurerm_storage_account" },
-                extensions);
+                new[] { "azurerm_storage_account" });
 
             Assert.That(withExtensions.TargetProvider, Is.EqualTo(TargetTerraformProvider.AzureRM));
             Assert.That(withExtensions.IncludeManagedResource, Is.True);
@@ -58,22 +58,22 @@ namespace Azure.ResourceManager.Terraform.Tests
         }
 
         [Test]
-        public void ExportQueryTerraform_PositionalOmitAndPopulateExtensionsToInclude()
+        public void ExportQueryTerraform_OmitAndPopulateExtensionsToInclude()
         {
             ExportQueryTerraform withoutExtensions = ArmTerraformModelFactory.ExportQueryTerraform(
-                TargetTerraformProvider.AzApi,
-                false,
-                true,
-                false,
-                true,
-                new[] { "exclude-az" },
-                new[] { "exclude-tf" },
-                "resourceGroup =~ \"rg-test\"",
-                "res-",
-                true,
-                true,
-                "Resources",
-                TerraformAuthorizationScopeFilter.AtScopeAndBelow);
+                targetProvider: TargetTerraformProvider.AzApi,
+                isOutputFullPropertiesEnabled: false,
+                isMaskSensitiveEnabled: true,
+                includeRoleAssignment: false,
+                includeManagedResource: true,
+                azureResourcesToExclude: new[] { "exclude-az" },
+                terraformResourcesToExclude: new[] { "exclude-tf" },
+                query: "resourceGroup =~ \"rg-test\"",
+                namePattern: "res-",
+                isRecursive: true,
+                includeResourceGroup: true,
+                table: "Resources",
+                authorizationScopeFilter: TerraformAuthorizationScopeFilter.AtScopeAndBelow);
 
             Assert.That(withoutExtensions.TargetProvider, Is.EqualTo(TargetTerraformProvider.AzApi));
             Assert.That(withoutExtensions.IsOutputFullPropertiesEnabled, Is.False);
@@ -101,6 +101,7 @@ namespace Azure.ResourceManager.Terraform.Tests
                 true,
                 false,
                 false,
+                extensions,
                 false,
                 null,
                 null,
@@ -109,8 +110,7 @@ namespace Azure.ResourceManager.Terraform.Tests
                 false,
                 false,
                 "Resources",
-                TerraformAuthorizationScopeFilter.AtScopeExact,
-                extensions);
+                TerraformAuthorizationScopeFilter.AtScopeExact);
 
             Assert.That(withExtensions.Query, Is.EqualTo("type =~ \"microsoft.network/virtualnetworks\""));
             Assert.That(withExtensions.AuthorizationScopeFilter, Is.EqualTo(TerraformAuthorizationScopeFilter.AtScopeExact));
@@ -118,24 +118,24 @@ namespace Azure.ResourceManager.Terraform.Tests
         }
 
         [Test]
-        public void ExportResourceTerraform_PositionalOmitAndPopulateExtensionsToInclude()
+        public void ExportResourceTerraform_OmitAndPopulateExtensionsToInclude()
         {
             ResourceIdentifier resourceId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.Network/virtualNetworks/vnet-1");
 
             ExportResourceTerraform withoutExtensions = ArmTerraformModelFactory.ExportResourceTerraform(
-                TargetTerraformProvider.AzureRM,
-                true,
-                false,
-                true,
-                true,
-                new[] { "exclude-az" },
-                new[] { "exclude-tf" },
-                new[] { resourceId },
-                "res-0",
-                "azurerm_virtual_network",
-                "res-",
-                true,
-                true);
+                targetProvider: TargetTerraformProvider.AzureRM,
+                isOutputFullPropertiesEnabled: true,
+                isMaskSensitiveEnabled: false,
+                includeRoleAssignment: true,
+                includeManagedResource: true,
+                azureResourcesToExclude: new[] { "exclude-az" },
+                terraformResourcesToExclude: new[] { "exclude-tf" },
+                resourceIds: new[] { resourceId },
+                resourceName: "res-0",
+                resourceType: "azurerm_virtual_network",
+                namePattern: "res-",
+                recursive: true,
+                includeResourceGroup: true);
 
             Assert.That(withoutExtensions.IncludeManagedResource, Is.True);
             Assert.That(withoutExtensions.ResourceIds, Is.EqualTo(new[] { resourceId }));
@@ -153,6 +153,7 @@ namespace Azure.ResourceManager.Terraform.Tests
                 false,
                 true,
                 false,
+                extensions,
                 false,
                 null,
                 null,
@@ -161,8 +162,7 @@ namespace Azure.ResourceManager.Terraform.Tests
                 "azurerm_virtual_network",
                 "pfx-",
                 false,
-                false,
-                extensions);
+                false);
 
             Assert.That(withExtensions.ResourceIds, Is.EqualTo(new[] { resourceId }));
             Assert.That(withExtensions.NamePattern, Is.EqualTo("pfx-"));
@@ -170,18 +170,18 @@ namespace Azure.ResourceManager.Terraform.Tests
         }
 
         [Test]
-        public void ExportResourceGroupTerraform_PositionalOmitAndPopulateExtensionsToInclude()
+        public void ExportResourceGroupTerraform_OmitAndPopulateExtensionsToInclude()
         {
             ExportResourceGroupTerraform withoutExtensions = ArmTerraformModelFactory.ExportResourceGroupTerraform(
-                TargetTerraformProvider.AzureRM,
-                false,
-                false,
-                true,
-                true,
-                new[] { "exclude-az" },
-                new[] { "exclude-tf" },
-                "rg-test",
-                "rg-res-");
+                targetProvider: TargetTerraformProvider.AzureRM,
+                isOutputFullPropertiesEnabled: false,
+                isMaskSensitiveEnabled: false,
+                includeRoleAssignment: true,
+                includeManagedResource: true,
+                azureResourcesToExclude: new[] { "exclude-az" },
+                terraformResourcesToExclude: new[] { "exclude-tf" },
+                resourceGroupName: "rg-test",
+                namePattern: "rg-res-");
 
             Assert.That(withoutExtensions.IncludeManagedResource, Is.True);
             Assert.That(withoutExtensions.ResourceGroupName, Is.EqualTo("rg-test"));
@@ -200,12 +200,12 @@ namespace Azure.ResourceManager.Terraform.Tests
                 true,
                 true,
                 false,
+                extensions,
                 false,
                 null,
                 null,
                 "rg-prod",
-                "prod-",
-                extensions);
+                "prod-");
 
             Assert.That(withExtensions.ResourceGroupName, Is.EqualTo("rg-prod"));
             Assert.That(withExtensions.NamePattern, Is.EqualTo("prod-"));
