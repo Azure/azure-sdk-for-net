@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -26,7 +27,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         /// <summary> Creates a new ServiceFabricManagedService. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ServiceFabricManagedService(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceFabric/managedClusters/applications/services", resourceVersion ?? "2026-02-01")
+        public ServiceFabricManagedService(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.ServiceFabric/managedClusters/applications/services", resourceVersion ?? "2026-09-01-preview")
         {
         }
 
@@ -155,8 +156,26 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-09-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_09_01_PREVIEW = "2026-09-01-preview";
+            /// <summary> API version "2026-05-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_05_01_PREVIEW = "2026-05-01-preview";
             /// <summary> API version "2026-02-01". </summary>
             public static readonly string V2026_02_01 = "2026-02-01";
+            /// <summary> API version "2025-10-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_10_01_PREVIEW = "2025-10-01-preview";
+            /// <summary> API version "2025-06-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_06_01_PREVIEW = "2025-06-01-preview";
+            /// <summary> API version "2025-03-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2025_03_01_PREVIEW = "2025-03-01-preview";
+            /// <summary> API version "2024-11-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2024_11_01_PREVIEW = "2024-11-01-preview";
         }
     }
 }
