@@ -32,6 +32,9 @@ namespace Azure.Provisioning.Search
         StorageOptimizedL1 = 5,
         /// <summary> Billable tier for a dedicated service that supports 2TB per partition, up to 12 partitions. </summary>
         [DataMember(Name = "storage_optimized_l2")]
-        StorageOptimizedL2 = 6
+        StorageOptimizedL2 = 6,
+        /// <summary> Serverless tier, offering low-touch, consumption-based, and pay-as-you-go experience, with auto-scaling capabilities. </summary>
+        [DataMember(Name = "serverless")]
+        Serverless = 7
     }
 }
