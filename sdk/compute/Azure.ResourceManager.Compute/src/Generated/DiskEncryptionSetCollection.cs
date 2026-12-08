@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiskEncryptionSetData, DiskEncryptionSetResource>(new DiskEncryptionSetDataAsyncCollectionResultOfT(_diskEncryptionSetsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DiskEncryptionSetCollection.GetAll"), data => new DiskEncryptionSetResource(Client, data));
+            return new AsyncPageableWrapper<DiskEncryptionSetData, DiskEncryptionSetResource>(new DiskEncryptionSets.GetByResourceGroupAsyncCollectionResultOfT(_diskEncryptionSetsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DiskEncryptionSetCollection.GetAll"), data => new DiskEncryptionSetResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiskEncryptionSetData, DiskEncryptionSetResource>(new DiskEncryptionSetDataCollectionResultOfT(_diskEncryptionSetsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DiskEncryptionSetCollection.GetAll"), data => new DiskEncryptionSetResource(Client, data));
+            return new PageableWrapper<DiskEncryptionSetData, DiskEncryptionSetResource>(new DiskEncryptionSets.GetByResourceGroupCollectionResultOfT(_diskEncryptionSetsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DiskEncryptionSetCollection.GetAll"), data => new DiskEncryptionSetResource(Client, data));
         }
 
         /// <summary>
