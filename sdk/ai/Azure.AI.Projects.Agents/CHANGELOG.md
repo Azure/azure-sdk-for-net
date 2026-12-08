@@ -81,14 +81,16 @@
 - Fixed the Realtime model factory to preserve newly added fields, including `Soundscape` and `PostCall`, without changing the order of its existing parameters.
 - Preserved the audio-output model factory's existing parameter order when introducing shared voice configuration.
 - Preserved typed deserialization of existing delegate configurations that omit `subagent_type`.
-- Fixed telephony call-history pagination to stop on terminal pages and use the correct cursor when paging backward.
+- Fixed telephony call-history pagination to preserve the original `before` boundary, advance `after`, and stop when `has_more` is false.
+- Fixed Campaign pagination to honor terminal pages and keep forward and backward cursors mutually exclusive.
+- Fixed internal telephony call-job and call-history pagination through handwritten client overrides without changing generated code or the public API.
 
 ### Sample Updates
 - Updated GA Voice Agent administration to omit preview opt-ins and native GPT Live definition creation to request preview explicitly.
 - Added Voice Agent REST administration, read-only telephony inspection, and campaign inspection samples, including typed address configuration without dispatching calls.
 
 ### Other Changes
-- Removed the Voice Agent pagination-validation and method-body rewrite customizations. Pagination now relies on the standard generator rather than generated constructor, variable, field, or model names.
+- Removed the Voice Agent pagination-validation and method-body rewrite customizations. Shared handwritten runtime paging helpers remain independent of generated constructor, variable, field, or model names.
 
 ## 3.0.0 (2026-11-12)
 

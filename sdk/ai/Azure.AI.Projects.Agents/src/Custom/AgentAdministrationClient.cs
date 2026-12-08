@@ -1152,7 +1152,7 @@ public partial class AgentAdministrationClient
     /// </summary>
     public virtual BetaVoiceAgentsTelephony GetBetaVoiceAgentTelephony()
     {
-        return Volatile.Read(ref _cachedAgentTelephony) ?? Interlocked.CompareExchange(ref _cachedAgentTelephony, new BetaVoiceAgentsTelephony(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentTelephony;
+        return Volatile.Read(ref _cachedAgentTelephony) ?? Interlocked.CompareExchange(ref _cachedAgentTelephony, new InternalVoiceAgentsTelephonyClient(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentTelephony;
     }
 
     /// <summary> Gets the client for telephony campaigns owned by voice agents. </summary>

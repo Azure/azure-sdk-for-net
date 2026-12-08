@@ -392,7 +392,7 @@ public class AgentTelephonyProtocolTests
     }
 
     [Test]
-    public async Task CallHistoryContinuesBackwardWithTheFirstCursor([Values(false, true)] bool isAsync)
+    public async Task CallHistoryPreservesBeforeBoundaryAndAdvancesAfter([Values(false, true)] bool isAsync)
     {
         var (client, transport, _) = CreateClient(isAsync,
             new MockPipelineResponse(200).WithContent($$"""{"data":[{{CallJson}}],"first_id":"backward-first","last_id":"forward-last","has_more":true}"""),
@@ -410,10 +410,7 @@ public class AgentTelephonyProtocolTests
         }
         Assert.That(transport.Requests, Has.Count.EqualTo(2));
         Assert.That(Query(transport.Requests[0].Uri, "before"), Is.EqualTo("initial"));
-        // We need to keep the same value for "before" to stop iteration at the right place.
         Assert.That(Query(transport.Requests[1].Uri, "before"), Is.EqualTo("initial"));
-        // If we are iterating values till "initial", we need to keep updating after so that the server
-        // retrns us subsequent values.
         Assert.That(Query(transport.Requests[1].Uri, "after"), Is.EqualTo("forward-last"));
     }
 

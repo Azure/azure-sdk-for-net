@@ -6,6 +6,7 @@ using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.ClientModel.TestFramework.Mocks;
@@ -18,9 +19,10 @@ namespace Azure.AI.Projects.Agents.Tests;
 public class TelephonyCallHistoryPaginationTests
 {
     [Test]
-    public async Task HistoryHonorsDirectionFiltersAndTerminalPages(
+    public async Task HistoryPreservesBeforeBoundaryFiltersAndTerminalPages(
         [Values(false, true)] bool isAsync,
-        [Values(false, true)] bool backward)
+        [Values(false, true)] bool withBefore,
+        [Values("public", "internalTyped", "internalProtocol")] string surface)
     {
         string[] responses =
         [
@@ -37,24 +39,59 @@ public class TelephonyCallHistoryPaginationTests
         AgentAdministrationClient administration = new(
             new Uri("https://example.services.ai.azure.com/api/projects/project"),
             new FakeTokenProvider(), new() { Transport = transport });
-        BetaVoiceAgentsTelephony client = administration.GetBetaVoiceAgentTelephony();
+        InternalVoiceAgentsTelephonyClient client = (InternalVoiceAgentsTelephonyClient)administration.GetBetaVoiceAgentTelephony();
+        using CancellationTokenSource cancellation = new();
+        RequestOptions options = new() { CancellationToken = cancellation.Token };
+        options.SetHeader("x-pagination-test", "retained");
+        transport.OnSendingRequest = message => Assert.That(message.CancellationToken.CanBeCanceled, Is.True);
+        DateTimeOffset startedAfter = DateTimeOffset.FromUnixTimeSeconds(1700000000);
+        DateTimeOffset startedBefore = DateTimeOffset.FromUnixTimeSeconds(1700000100);
+        string after = withBefore ? null : "initial";
+        string before = withBefore ? "initial" : null;
         List<string> ids = [];
-        if (isAsync)
+        if (surface == "internalProtocol")
         {
-            await foreach (TelephonyCallSummary call in client.GetTelephonyCallsAsync(
-                "agent", TelephonyProvider.Twilio, TelephonyCallStatus.Success,
-                DateTimeOffset.FromUnixTimeSeconds(1700000000), DateTimeOffset.FromUnixTimeSeconds(1700000100),
-                7, AgentListOrder.Ascending, backward ? null : "initial", backward ? "initial" : null))
+            if (isAsync)
+            {
+                await foreach (ClientResult page in client.GetTelephonyCallsAsync(
+                    "agent", "VoiceAgents=V1Preview", "twilio", "success", startedAfter, startedBefore,
+                    7, "asc", after, before, options).GetRawPagesAsync())
+                {
+                    AddRawPage(page);
+                }
+            }
+            else
+            {
+                foreach (ClientResult page in client.GetTelephonyCalls(
+                    "agent", "VoiceAgents=V1Preview", "twilio", "success", startedAfter, startedBefore,
+                    7, "asc", after, before, options).GetRawPages())
+                {
+                    AddRawPage(page);
+                }
+            }
+        }
+        else if (isAsync)
+        {
+            AsyncCollectionResult<TelephonyCallSummary> calls = surface == "public"
+                ? client.GetTelephonyCallsAsync("agent", TelephonyProvider.Twilio, TelephonyCallStatus.Success,
+                    startedAfter, startedBefore, 7, AgentListOrder.Ascending, after, before, cancellation.Token)
+                : client.GetTelephonyCallsAsync("agent", AgentDefinitionOptInKeys.VoiceAgentsV1Preview,
+                    TelephonyProvider.Twilio, TelephonyCallStatus.Success, startedAfter, startedBefore,
+                    7, AgentListOrder.Ascending, after, before, cancellation.Token);
+            await foreach (TelephonyCallSummary call in calls)
             {
                 ids.Add(call.Id);
             }
         }
         else
         {
-            ids.AddRange(client.GetTelephonyCalls(
-                "agent", TelephonyProvider.Twilio, TelephonyCallStatus.Success,
-                DateTimeOffset.FromUnixTimeSeconds(1700000000), DateTimeOffset.FromUnixTimeSeconds(1700000100),
-                7, AgentListOrder.Ascending, backward ? null : "initial", backward ? "initial" : null).Select(call => call.Id));
+            CollectionResult<TelephonyCallSummary> calls = surface == "public"
+                ? client.GetTelephonyCalls("agent", TelephonyProvider.Twilio, TelephonyCallStatus.Success,
+                    startedAfter, startedBefore, 7, AgentListOrder.Ascending, after, before, cancellation.Token)
+                : client.GetTelephonyCalls("agent", AgentDefinitionOptInKeys.VoiceAgentsV1Preview,
+                    TelephonyProvider.Twilio, TelephonyCallStatus.Success, startedAfter, startedBefore,
+                    7, AgentListOrder.Ascending, after, before, cancellation.Token);
+            ids.AddRange(calls.Select(call => call.Id));
         }
         Assert.That(ids, Is.EqualTo(new[] { "call-1", "call-2" }));
         Assert.That(transport.Requests, Has.Count.EqualTo(2));
@@ -73,10 +110,40 @@ public class TelephonyCallHistoryPaginationTests
                 Assert.That(query["order"], Is.EqualTo("asc"));
                 Assert.That(query["started_after"], Is.EqualTo("1700000000"));
                 Assert.That(query["started_before"], Is.EqualTo("1700000100"));
-                Assert.That(query, Does.Not.ContainKey(backward ? "after" : "before"));
-                Assert.That(query[backward ? "before" : "after"],
-                    Is.EqualTo(page == 0 ? "initial" : backward ? "first/+?=" : "last/+?="));
+                if (surface != "public")
+                {
+                    Assert.That(request.Headers.TryGetValue("Foundry-Features", out string features), Is.True);
+                    Assert.That(features, Does.Contain("VoiceAgents=V1Preview"));
+                }
+                if (surface == "internalProtocol")
+                {
+                    Assert.That(request.Headers.TryGetValue("x-pagination-test", out string header), Is.True);
+                    Assert.That(header, Is.EqualTo("retained"));
+                }
+                if (withBefore)
+                {
+                    Assert.That(query["before"], Is.EqualTo("initial"));
+                }
+                else
+                {
+                    Assert.That(query, Does.Not.ContainKey("before"));
+                }
+                if (withBefore && page == 0)
+                {
+                    Assert.That(query, Does.Not.ContainKey("after"));
+                }
+                else
+                {
+                    Assert.That(query["after"], Is.EqualTo(page == 0 ? "initial" : "last/+?="));
+                }
             });
+        }
+
+        void AddRawPage(ClientResult page)
+        {
+            using JsonDocument document = JsonDocument.Parse(page.GetRawResponse().Content);
+            ids.AddRange(document.RootElement.GetProperty("data").EnumerateArray()
+                .Select(item => item.GetProperty("id").GetString()));
         }
     }
 

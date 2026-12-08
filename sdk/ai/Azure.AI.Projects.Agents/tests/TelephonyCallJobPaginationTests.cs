@@ -81,7 +81,7 @@ public class TelephonyCallJobPaginationTests
         {
             Assert.That(pages, Has.Count.EqualTo(responses.Length));
             Assert.That(transport.Requests, Has.Count.EqualTo(responses.Length));
-            Assert.That(firstToken?.ToBytes().ToString(), Is.EqualTo(hasMore ? backward ? FirstCursor : LastCursor : null));
+            Assert.That(firstToken != null, Is.EqualTo(hasMore), "Continuation tokens are opaque.");
             Assert.That(lastToken, Is.Null, "has_more=false terminates paging even when both boundary IDs are retained.");
         });
         for (int i = 0; i < pages.Count; i++)
@@ -177,6 +177,34 @@ public class TelephonyCallJobPaginationTests
             Assert.That(ids, Is.EqualTo(new[] { "job_1", "job_2" }));
             Assert.That(transport.Requests, Has.Count.EqualTo(2));
         });
+    }
+
+    [Test]
+    public async Task TerminalPageDoesNotRequireCursor(
+        [Values(false, true)] bool isAsync,
+        [Values(false, true)] bool protocol,
+        [Values(false, true)] bool backward,
+        [Values(null, "")] string missingCursor)
+    {
+        (BetaVoiceAgentsTelephony client, MockPipelineTransport transport) = CreateClient(isAsync,
+            Page(1, false, backward ? missingCursor : FirstCursor, backward ? LastCursor : missingCursor));
+        if (isAsync)
+        {
+            AsyncCollectionResult collection = CreateAsyncCollection(client, protocol, backward, new RequestOptions());
+            await using IAsyncEnumerator<ClientResult> enumerator = collection.GetRawPagesAsync().GetAsyncEnumerator();
+            Assert.That(await enumerator.MoveNextAsync(), Is.True);
+            Assert.That(collection.GetContinuationToken(enumerator.Current), Is.Null);
+            Assert.That(await enumerator.MoveNextAsync(), Is.False);
+        }
+        else
+        {
+            CollectionResult collection = CreateCollection(client, protocol, backward, new RequestOptions());
+            using IEnumerator<ClientResult> enumerator = collection.GetRawPages().GetEnumerator();
+            Assert.That(enumerator.MoveNext(), Is.True);
+            Assert.That(collection.GetContinuationToken(enumerator.Current), Is.Null);
+            Assert.That(enumerator.MoveNext(), Is.False);
+        }
+        Assert.That(transport.Requests, Has.Count.EqualTo(1));
     }
 
     [Test]

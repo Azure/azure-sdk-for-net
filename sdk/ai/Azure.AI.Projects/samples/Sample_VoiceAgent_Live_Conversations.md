@@ -222,7 +222,7 @@ public static async Task ReadProtocolAsync(
     ValidateArguments(client, agentName, conversationId, outputDirectory, cancellationToken);
     RequestOptions options = new() { CancellationToken = cancellationToken };
     await foreach (ClientResult page in client.GetLiveAgentConversationsAsync(
-        agentName, 2, "asc", null, null, options).GetRawPagesAsync())
+        agentName, 2, "asc", null, null, cancellationToken).GetRawPagesAsync())
     {
         ReportStatus("GET conversations page", page);
         foreach (VoiceAgentLiveConversation listed in ReadPage<VoiceAgentLiveConversation>(page))
@@ -237,7 +237,7 @@ public static async Task ReadProtocolAsync(
 
     VoiceAgentLiveConversationItem speechItem = null;
     await foreach (ClientResult page in client.GetLiveAgentConversationItemsAsync(
-        agentName, conversationId, 2, "asc", null, null, options).GetRawPagesAsync())
+        agentName, conversationId, 2, "asc", null, null, cancellationToken).GetRawPagesAsync())
     {
         ReportStatus("GET items page", page);
         foreach (VoiceAgentLiveConversationItem item in ReadPage<VoiceAgentLiveConversationItem>(page))
@@ -289,7 +289,7 @@ public static void ReadProtocol(
     ValidateArguments(client, agentName, conversationId, outputDirectory, cancellationToken);
     RequestOptions options = new() { CancellationToken = cancellationToken };
     foreach (ClientResult page in client.GetLiveAgentConversations(
-        agentName, 2, "asc", null, null, options).GetRawPages())
+        agentName, 2, "asc", null, null, cancellationToken).GetRawPages())
     {
         ReportStatus("GET conversations page", page);
         foreach (VoiceAgentLiveConversation listed in ReadPage<VoiceAgentLiveConversation>(page))
@@ -304,7 +304,7 @@ public static void ReadProtocol(
 
     VoiceAgentLiveConversationItem speechItem = null;
     foreach (ClientResult page in client.GetLiveAgentConversationItems(
-        agentName, conversationId, 2, "asc", null, null, options).GetRawPages())
+        agentName, conversationId, 2, "asc", null, null, cancellationToken).GetRawPages())
     {
         ReportStatus("GET items page", page);
         foreach (VoiceAgentLiveConversationItem item in ReadPage<VoiceAgentLiveConversationItem>(page))

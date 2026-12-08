@@ -45,7 +45,7 @@ public class ProjectsLiveConversationTests : ProjectsClientTestBase
             string conversationId = await CreateStoredConversationAsync(project, name);
             BetaVoiceAgentsLiveConversations history = CreateProxyFromClient(agents.GetBetaVoiceAgentEndpointLiveConversations());
 
-            List<VoiceAgentLiveConversation> conversations = await history.GetLiveAgentConversationsAsync(name, limit: 1).ToListAsync();
+            List<VoiceAgentLiveConversation> conversations = await history.GetLiveAgentConversationsAsync(name, limit: 1, cancellationToken: default).ToListAsync();
             Assert.That(conversations.Select(value => value.Id), Does.Contain(conversationId));
 
             ClientResult<VoiceAgentLiveConversation> conversation = await WaitForConversationAsync(history, name, conversationId);
@@ -54,7 +54,7 @@ public class ProjectsLiveConversationTests : ProjectsClientTestBase
             Assert.That(conversation.Value.Status, Is.EqualTo(VoiceConversationStatus.Completed));
 
             List<VoiceAgentLiveConversationItem> items = await history.GetLiveAgentConversationItemsAsync(
-                name, conversationId, limit: 1).ToListAsync();
+                name, conversationId, limit: 1, cancellationToken: default).ToListAsync();
             VoiceAgentLiveConversationItem speech = items.First(IsSpeech);
             ClientResult<VoiceAgentLiveConversationItem> item = await history.GetLiveAgentConversationItemAsync(
                 name, conversationId, speech.Id);
@@ -89,7 +89,7 @@ public class ProjectsLiveConversationTests : ProjectsClientTestBase
             Assert.That((await WaitForConversationAsync(history, name, conversationId)).Value.Status,
                 Is.EqualTo(VoiceConversationStatus.Completed));
             List<VoiceAgentLiveConversationItem> items = await history.GetLiveAgentConversationItemsAsync(
-                name, conversationId, limit: 1).ToListAsync();
+                name, conversationId, limit: 1, cancellationToken: default).ToListAsync();
             string itemId = items.First(IsSpeech).Id;
 
             ClientResult<VoiceAudioItem> segment = await history.GetLiveAgentConversationAudioItemAsync(name, conversationId, itemId);
