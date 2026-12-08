@@ -652,13 +652,13 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="clusterName"> The display name of the Confluent cluster containing the destination topic. </param>
         /// <param name="topicId"> The identifier of the Confluent topic that receives the selected Azure logs. </param>
         /// <param name="topicName"> The name of the Confluent topic that receives the selected Azure logs. </param>
-        /// <param name="additionalProperties"> Additional key-value information associated with the monitor. </param>
+        /// <param name="dictionary"> Additional key-value information associated with the monitor. </param>
         /// <param name="provisioningState"> The status of the most recent operation performed on the monitor. </param>
         /// <param name="monitoringStatus"> Indicates whether the monitor is currently sending Azure logs to Confluent. </param>
         /// <returns> A new <see cref="Models.ConfluentMonitorProperties"/> instance for mocking. </returns>
-        public static ConfluentMonitorProperties ConfluentMonitorProperties(string organizationId = default, string environmentId = default, string environmentName = default, string clusterId = default, string clusterName = default, string topicId = default, string topicName = default, IEnumerable<ConfluentKeyValuePair> additionalProperties = default, ConfluentProvisionState? provisioningState = default, ConfluentMonitorStatus? monitoringStatus = default)
+        public static ConfluentMonitorProperties ConfluentMonitorProperties(string organizationId = default, string environmentId = default, string environmentName = default, string clusterId = default, string clusterName = default, string topicId = default, string topicName = default, IEnumerable<ConfluentKeyValuePair> dictionary = default, ConfluentProvisionState? provisioningState = default, ConfluentMonitorStatus? monitoringStatus = default)
         {
-            additionalProperties ??= new ChangeTrackingList<ConfluentKeyValuePair>();
+            dictionary ??= new ChangeTrackingList<ConfluentKeyValuePair>();
 
             return new ConfluentMonitorProperties(
                 organizationId,
@@ -668,7 +668,7 @@ namespace Azure.ResourceManager.Confluent.Models
                 clusterName,
                 topicId,
                 topicName,
-                (additionalProperties ?? new ChangeTrackingList<ConfluentKeyValuePair>()).ToList(),
+                (dictionary ?? new ChangeTrackingList<ConfluentKeyValuePair>()).ToList(),
                 provisioningState,
                 monitoringStatus,
                 default);

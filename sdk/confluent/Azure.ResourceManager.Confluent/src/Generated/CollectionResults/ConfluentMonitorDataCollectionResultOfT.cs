@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.Confluent
 {
     internal partial class ConfluentMonitorDataCollectionResultOfT : Pageable<ConfluentMonitorData>
     {
-        private readonly ConfluentMonitor _client;
+        private readonly MonitorResources _client;
         private readonly Guid _subscriptionId;
         private readonly string _resourceGroupName;
         private readonly string _organizationName;
@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.Confluent
         private readonly string _diagnosticScope;
 
         /// <summary> Initializes a new instance of ConfluentMonitorDataCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-        /// <param name="client"> The ConfluentMonitor client used to send requests. </param>
+        /// <param name="client"> The MonitorResources client used to send requests. </param>
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
         /// <param name="organizationName"> Organization resource name. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public ConfluentMonitorDataCollectionResultOfT(ConfluentMonitor client, Guid subscriptionId, string resourceGroupName, string organizationName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+        public ConfluentMonitorDataCollectionResultOfT(MonitorResources client, Guid subscriptionId, string resourceGroupName, string organizationName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
         {
             _client = client;
             _subscriptionId = subscriptionId;

@@ -23,8 +23,8 @@ namespace Azure.ResourceManager.Confluent
     /// </summary>
     public partial class ConfluentMonitorTagRuleResource : ArmResource
     {
-        private readonly ClientDiagnostics _confluentMonitorTagRuleClientDiagnostics;
-        private readonly ConfluentMonitorTagRule _confluentMonitorTagRuleRestClient;
+        private readonly ClientDiagnostics _monitorTagRulesClientDiagnostics;
+        private readonly MonitorTagRules _monitorTagRulesRestClient;
         private readonly ConfluentMonitorTagRuleData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Confluent/organizations/monitors/tagRules";
@@ -49,8 +49,8 @@ namespace Azure.ResourceManager.Confluent
         internal ConfluentMonitorTagRuleResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string confluentMonitorTagRuleApiVersion);
-            _confluentMonitorTagRuleClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
-            _confluentMonitorTagRuleRestClient = new ConfluentMonitorTagRule(_confluentMonitorTagRuleClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, confluentMonitorTagRuleApiVersion ?? "2026-10-21-preview");
+            _monitorTagRulesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Confluent", ResourceType.Namespace, Diagnostics);
+            _monitorTagRulesRestClient = new MonitorTagRules(_monitorTagRulesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, confluentMonitorTagRuleApiVersion ?? "2026-10-21-preview");
             ValidateResourceId(id);
         }
 
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<ConfluentMonitorTagRuleResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Get");
+            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Get");
             scope.Start();
             try
             {
@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _monitorTagRulesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ConfluentMonitorTagRuleData> response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                 if (response.Value == null)
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<ConfluentMonitorTagRuleResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Get");
+            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Get");
             scope.Start();
             try
             {
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _monitorTagRulesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ConfluentMonitorTagRuleData> response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                 if (response.Value == null)
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Delete");
+            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Delete");
             scope.Start();
             try
             {
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _monitorTagRulesRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.Confluent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Delete");
+            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Delete");
             scope.Start();
             try
             {
@@ -272,7 +272,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _monitorTagRulesRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Update");
+            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Update");
             scope.Start();
             try
             {
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ConfluentMonitorTagRuleData.ToRequestContent(data), context);
+                HttpMessage message = _monitorTagRulesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ConfluentMonitorTagRuleData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ConfluentMonitorTagRuleData> response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -375,7 +375,7 @@ namespace Azure.ResourceManager.Confluent
         {
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _confluentMonitorTagRuleClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Update");
+            using DiagnosticScope scope = _monitorTagRulesClientDiagnostics.CreateScope("ConfluentMonitorTagRuleResource.Update");
             scope.Start();
             try
             {
@@ -383,7 +383,7 @@ namespace Azure.ResourceManager.Confluent
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _confluentMonitorTagRuleRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ConfluentMonitorTagRuleData.ToRequestContent(data), context);
+                HttpMessage message = _monitorTagRulesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ConfluentMonitorTagRuleData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ConfluentMonitorTagRuleData> response = Response.FromValue(ConfluentMonitorTagRuleData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;

@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.Confluent.Tests
 
         [TestCase("J")]
         [TestCase("W")]
-        public void AdditionalPropertiesPreservesDictionaryWireName(string format)
+        public void DictionaryPreservesWireName(string format)
         {
             var options = new ModelReaderWriterOptions(format);
             var properties = new ConfluentMonitorProperties("env-opaque", "lkc-opaque", "logs");
-            properties.AdditionalProperties.Add(new ConfluentKeyValuePair("environment", "test"));
+            properties.Dictionary.Add(new ConfluentKeyValuePair("environment", "test"));
 
             BinaryData json = ModelReaderWriter.Write(properties, options);
             using JsonDocument document = JsonDocument.Parse(json);
@@ -45,9 +45,9 @@ namespace Azure.ResourceManager.Confluent.Tests
 
             ConfluentMonitorProperties roundTrip = ModelReaderWriter.Read<ConfluentMonitorProperties>(
                 json, options, AzureResourceManagerConfluentContext.Default);
-            Assert.AreEqual(1, roundTrip.AdditionalProperties.Count);
-            Assert.AreEqual("environment", roundTrip.AdditionalProperties[0].Key);
-            Assert.AreEqual("test", roundTrip.AdditionalProperties[0].Value);
+            Assert.AreEqual(1, roundTrip.Dictionary.Count);
+            Assert.AreEqual("environment", roundTrip.Dictionary[0].Key);
+            Assert.AreEqual("test", roundTrip.Dictionary[0].Value);
         }
 
         [TestCase("J", true)]

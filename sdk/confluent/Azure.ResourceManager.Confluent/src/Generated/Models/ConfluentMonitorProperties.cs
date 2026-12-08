@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Confluent.Models
             EnvironmentId = environmentId;
             ClusterId = clusterId;
             TopicName = topicName;
-            AdditionalProperties = new ChangeTrackingList<ConfluentKeyValuePair>();
+            Dictionary = new ChangeTrackingList<ConfluentKeyValuePair>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ConfluentMonitorProperties"/>. </summary>
@@ -54,11 +54,11 @@ namespace Azure.ResourceManager.Confluent.Models
         /// <param name="clusterName"> The display name of the Confluent cluster containing the destination topic. </param>
         /// <param name="topicId"> The identifier of the Confluent topic that receives the selected Azure logs. </param>
         /// <param name="topicName"> The name of the Confluent topic that receives the selected Azure logs. </param>
-        /// <param name="additionalProperties"> Additional key-value information associated with the monitor. </param>
+        /// <param name="dictionary"> Additional key-value information associated with the monitor. </param>
         /// <param name="provisioningState"> The status of the most recent operation performed on the monitor. </param>
         /// <param name="monitoringStatus"> Indicates whether the monitor is currently sending Azure logs to Confluent. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfluentMonitorProperties(string organizationId, string environmentId, string environmentName, string clusterId, string clusterName, string topicId, string topicName, IList<ConfluentKeyValuePair> additionalProperties, ConfluentProvisionState? provisioningState, ConfluentMonitorStatus? monitoringStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentMonitorProperties(string organizationId, string environmentId, string environmentName, string clusterId, string clusterName, string topicId, string topicName, IList<ConfluentKeyValuePair> dictionary, ConfluentProvisionState? provisioningState, ConfluentMonitorStatus? monitoringStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OrganizationId = organizationId;
             EnvironmentId = environmentId;
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Confluent.Models
             ClusterName = clusterName;
             TopicId = topicId;
             TopicName = topicName;
-            AdditionalProperties = additionalProperties;
+            Dictionary = dictionary;
             ProvisioningState = provisioningState;
             MonitoringStatus = monitoringStatus;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.Confluent.Models
         public string TopicName { get; set; }
 
         /// <summary> Additional key-value information associated with the monitor. </summary>
-        public IList<ConfluentKeyValuePair> AdditionalProperties { get; }
+        public IList<ConfluentKeyValuePair> Dictionary { get; }
 
         /// <summary> The status of the most recent operation performed on the monitor. </summary>
         public ConfluentProvisionState? ProvisioningState { get; }
