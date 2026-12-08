@@ -35,8 +35,12 @@ import {
 import {
   ResolvedResource,
   ResourceType,
+  ArmServiceVersionSelection,
+  ResolveArmResourcesOptions,
+  isArmProviderNamespace,
   resolveArmResources as resolveArmResourcesFromLibrary
 } from "@azure-tools/typespec-azure-resource-manager";
+import { getVersions } from "@typespec/versioning";
 import {
   findLongestPrefixMatch,
   RequestPath,
@@ -55,28 +59,57 @@ import {
   resolveResourceApiVersions,
   extractRbacRoles,
   extractNameConstraintOverrides,
+  extractResourceNameOverride,
+  detectDynamicTypeSegments,
   isResourceIdPatternPrefixMatch
 } from "./resource-metadata.js";
 import type { CSharpEmitterContext } from "./code-model-types.js";
 import {
   getCrossLanguageDefinitionId,
+  getLibraryName,
   getClientType,
   SdkModelType,
   SdkHttpOperation,
-  SdkMethod
+  SdkMethod,
+  getClientNameOverride
 } from "@azure-tools/typespec-client-generator-core";
 import { getAllSdkClients } from "./sdk-client-utils.js";
 import {
-  extensionResourceOperationName,
   isResourceCollectionAction,
-  legacyExtensionResourceOperationName,
-  legacyResourceOperationName,
-  builtInResourceOperationName
+  getExplicitResourceName
 } from "./sdk-context-options.js";
 import {
   buildScopeInfo,
   buildScopeInfoFromPath
 } from "./resource-detection.js";
+import { $lib } from "./lib/lib.js";
+
+function resolveServiceVersions(
+  program: Program,
+  sdkContext: CSharpEmitterContext
+): ArmServiceVersionSelection[] {
+  const apiVersions = sdkContext.sdkPackage.metadata.apiVersions;
+  if (!apiVersions || apiVersions.size === 0) {
+    return [];
+  }
+  const selections: ArmServiceVersionSelection[] = [];
+  for (const [namespaceName, versionValue] of apiVersions) {
+    const [namespace] = program.resolveTypeReference(namespaceName);
+    if (
+      namespace?.kind !== "Namespace" ||
+      !isArmProviderNamespace(program, namespace)
+    ) {
+      continue;
+    }
+    const version = getVersions(program, namespace)[1]
+      ?.getVersions()
+      .find((candidate) => candidate.value === versionValue);
+    if (version !== undefined) {
+      selections.push({ namespace, version });
+    }
+  }
+  return selections;
+}
 
 /**
  * Resolves ARM resources from TypeSpec definitions using the standard resolveArmResources API
@@ -93,10 +126,25 @@ export function resolveArmResources(
   program: Program,
   sdkContext: CSharpEmitterContext
 ): ArmProviderSchema {
-  const provider = resolveArmResourcesFromLibrary(program);
+  // Forward TCGC's resolved per-service API versions from
+  // sdkPackage.metadata.apiVersions so TARM resolves the exact same service
+  // versions TCGC projected (including partial/empty maps, flat-vs-nested key
+  // precedence, and multi-service defaults). `latest` is already resolved by
+  // TCGC; `all` is DPG-only and management should never receive it.
+  const serviceVersions = resolveServiceVersions(program, sdkContext);
+  const versionOptions: ResolveArmResourcesOptions =
+    serviceVersions.length > 0 ? { serviceVersions } : {};
+  const provider = resolveArmResourcesFromLibrary(program, {
+    ...versionOptions,
+    nameResolver: ({ kind, type }) =>
+      kind === "resource" || type === undefined
+        ? undefined
+        : getLibraryName(sdkContext, type)
+  });
 
   // Convert resources
   const resources: ArmResourceSchema[] = [];
+  const resourceNameOverrides = new Map<string, Map<string, string>>();
   const processedResources = new Set<string>();
   const schemaToResolvedResource = new Map<
     ArmResourceSchema,
@@ -162,7 +210,8 @@ export function resolveArmResources(
         sdkContext,
         resolvedResource,
         methodMap,
-        resourceModelIds
+        resourceModelIds,
+        resourceNameOverrides
       );
 
       const resource = {
@@ -182,7 +231,8 @@ export function resolveArmResources(
   assignListOperationsToResources(
     sdkContext,
     resources,
-    schemaToResolvedResource
+    schemaToResolvedResource,
+    methodMap
   );
 
   // Convert non-resource methods
@@ -203,7 +253,9 @@ export function resolveArmResources(
     resources,
     {
       serviceMethods: methodMap,
-      diagnosticReporter: reportWarning
+      diagnosticReporter: reportWarning,
+      resourceNameOverrides:
+        resourceNameOverrides.size > 0 ? resourceNameOverrides : undefined
     }
   );
 
@@ -233,7 +285,8 @@ export function resolveArmResources(
       // Get method ID from the operation
       const methodId = getMethodIdFromOperation(
         sdkContext,
-        operation.operation
+        operation.operation,
+        methodMap
       );
       if (!methodId) {
         continue;
@@ -317,10 +370,12 @@ function convertResolvedResourceToMetadata(
   sdkContext: CSharpEmitterContext,
   resolvedResource: ResolvedResource,
   methodMap: Map<string, SdkMethod<SdkHttpOperation>>,
-  resourceModelIds?: Set<string>
+  resourceModelIds?: Set<string>,
+  resourceNameOverrides?: Map<string, Map<string, string>>
 ): ResourceMetadata {
   const methods: ResourceMethod[] = [];
   let resourceIdPattern = "";
+  let readMethodId: string | undefined;
 
   // Convert lifecycle operations
   if (resolvedResource.operations.lifecycle) {
@@ -328,7 +383,11 @@ function convertResolvedResourceToMetadata(
 
     if (lifecycle.read && lifecycle.read.length > 0) {
       for (const readOp of lifecycle.read) {
-        const methodId = getMethodIdFromOperation(sdkContext, readOp.operation);
+        const methodId = getMethodIdFromOperation(
+          sdkContext,
+          readOp.operation,
+          methodMap
+        );
         if (methodId) {
           const opPath = new RequestPath(readOp.path);
           methods.push({
@@ -340,6 +399,7 @@ function convertResolvedResourceToMetadata(
           // Use the first read operation's path as the resource ID pattern
           if (!resourceIdPattern) {
             resourceIdPattern = readOp.path;
+            readMethodId = methodId;
           }
         }
       }
@@ -349,7 +409,8 @@ function convertResolvedResourceToMetadata(
       for (const createOp of lifecycle.createOrUpdate) {
         const methodId = getMethodIdFromOperation(
           sdkContext,
-          createOp.operation
+          createOp.operation,
+          methodMap
         );
         if (methodId) {
           const opPath = new RequestPath(createOp.path);
@@ -367,7 +428,8 @@ function convertResolvedResourceToMetadata(
       for (const updateOp of lifecycle.update) {
         const methodId = getMethodIdFromOperation(
           sdkContext,
-          updateOp.operation
+          updateOp.operation,
+          methodMap
         );
         if (methodId) {
           const opPath = new RequestPath(updateOp.path);
@@ -385,7 +447,8 @@ function convertResolvedResourceToMetadata(
       for (const deleteOp of lifecycle.delete) {
         const methodId = getMethodIdFromOperation(
           sdkContext,
-          deleteOp.operation
+          deleteOp.operation,
+          methodMap
         );
         if (methodId) {
           const opPath = new RequestPath(deleteOp.path);
@@ -403,7 +466,11 @@ function convertResolvedResourceToMetadata(
   // Convert action operations
   if (resolvedResource.operations.actions) {
     for (const actionOp of resolvedResource.operations.actions) {
-      const methodId = getMethodIdFromOperation(sdkContext, actionOp.operation);
+      const methodId = getMethodIdFromOperation(
+        sdkContext,
+        actionOp.operation,
+        methodMap
+      );
       if (methodId) {
         // Classify as List only if the action is pageable AND its response item type
         // is a known resource model. This prevents metadata-returning pageable actions
@@ -438,13 +505,38 @@ function convertResolvedResourceToMetadata(
   // Build resource type string
   const resourceType = formatResourceType(resolvedResource.resourceType);
 
-  // Use the explicit ResourceName if provided via the OverrideResourceName template parameter.
-  // The spec should always define unique resource names for extension resources targeting
-  // different parent types — the emitter should not auto-generate disambiguated names.
   let resourceName = resolvedResource.resourceName;
-  const explicitName = getExplicitResourceNameFromOperations(resolvedResource);
-  if (explicitName) {
-    resourceName = explicitName;
+  let resourceNameIsExplicit =
+    getClientNameOverride(sdkContext, resolvedResource.type, "csharp") !==
+      undefined ||
+    getExplicitResourceNameFromOperations(resolvedResource) !== undefined;
+  const clientOptionOverride = extractResourceNameOverride(
+    readMethodId ? methodMap.get(readMethodId) : undefined,
+    program
+  );
+  if (clientOptionOverride !== undefined && resourceIdPattern) {
+    const path = new RequestPath(resourceIdPattern);
+    const isExpandable = detectDynamicTypeSegments(path).length > 0;
+    if (typeof clientOptionOverride === "string") {
+      if (isExpandable) {
+        $lib.reportDiagnostic(program, {
+          code: "resource-name-string-on-expandable",
+          format: { value: clientOptionOverride, path: path.path },
+          target: NoTarget
+        });
+      } else {
+        resourceName = clientOptionOverride;
+        resourceNameIsExplicit = true;
+      }
+    } else if (isExpandable) {
+      resourceNameOverrides?.set(path.path, clientOptionOverride);
+    } else {
+      $lib.reportDiagnostic(program, {
+        code: "resource-name-map-on-non-expandable",
+        format: { path: path.path },
+        target: NoTarget
+      });
+    }
   }
 
   // Extract name constraints from the resource model's "name" property
@@ -500,7 +592,8 @@ function convertResolvedResourceToMetadata(
     singletonResourceName: new RequestPath(
       resolvedResource.resourceInstancePath
     ).singletonName,
-    resourceName: resourceName,
+    resourceName,
+    resourceNameIsExplicit,
     nameConstraints: finalNameConstraints,
     apiVersions,
     rbacRoles
@@ -508,16 +601,15 @@ function convertResolvedResourceToMetadata(
 }
 
 /**
- * Get method ID (cross-language definition ID) from an Operation.
- * Uses TCGC's getCrossLanguageDefinitionId utility directly.
+ * Returns an operation's cross-language ID only if it exists in the SDK package.
  */
 function getMethodIdFromOperation(
   sdkContext: CSharpEmitterContext,
-  operation: Operation
+  operation: Operation,
+  methodMap: ReadonlyMap<string, SdkMethod<SdkHttpOperation>>
 ): string | undefined {
-  // Use TCGC's utility to get the cross-language definition ID directly
-  // CSharpEmitterContext extends SdkContext which extends TCGCContext
-  return getCrossLanguageDefinitionId(sdkContext, operation);
+  const methodId = getCrossLanguageDefinitionId(sdkContext, operation);
+  return methodMap.has(methodId) ? methodId : undefined;
 }
 
 /**
@@ -564,8 +656,7 @@ function formatResourceType(resourceType: ResourceType): string {
 
 /**
  * Extracts the explicit resource name from a resolved resource's operations.
- * Checks the CRUD operations' decorators for OverrideResourceName parameters
- * set via @extensionResourceOperation or @legacyExtensionResourceOperation.
+ * Checks public lifecycle and private resource-operation decorators.
  */
 function getExplicitResourceNameFromOperations(
   resolvedResource: ResolvedResource
@@ -581,35 +672,17 @@ function getExplicitResourceNameFromOperations(
   if (lifecycle.createOrUpdate) {
     for (const op of lifecycle.createOrUpdate) operations.push(op.operation);
   }
+  if (lifecycle.update) {
+    for (const op of lifecycle.update) operations.push(op.operation);
+  }
   if (lifecycle.delete) {
     for (const op of lifecycle.delete) operations.push(op.operation);
   }
 
   for (const operation of operations) {
-    const decorators = operation.decorators;
-    for (const decorator of decorators) {
-      const name = decorator.definition?.name;
-      if (
-        name === extensionResourceOperationName ||
-        name === legacyExtensionResourceOperationName ||
-        name === legacyResourceOperationName
-      ) {
-        // For extensionResourceOperation: args are (TargetResource, ExtensionResource, kind, ResourceName) — index 3
-        // For legacyExtensionResourceOperation/legacyResourceOperation: args are (Resource, kind, ResourceName) — index 2
-        const argIndex = name === extensionResourceOperationName ? 3 : 2;
-        if (
-          decorator.args.length > argIndex &&
-          decorator.args[argIndex].jsValue &&
-          typeof decorator.args[argIndex].jsValue === "string" &&
-          (decorator.args[argIndex].jsValue as string).length > 0
-        ) {
-          return decorator.args[argIndex].jsValue as string;
-        }
-      }
-      // For builtInResourceOperation: args are (ParentResource, BuiltInResource, kind, ResourceName) — index 3
-      if (name === builtInResourceOperationName && decorator.args.length > 3) {
-        return decorator.args[3].jsValue as string;
-      }
+    const name = getExplicitResourceName(operation);
+    if (name !== undefined) {
+      return name;
     }
   }
 
@@ -634,7 +707,8 @@ function getExplicitResourceNameFromOperations(
 function assignListOperationsToResources(
   sdkContext: CSharpEmitterContext,
   resources: ArmResourceSchema[],
-  schemaToResolvedResource: Map<ArmResourceSchema, ResolvedResource>
+  schemaToResolvedResource: Map<ArmResourceSchema, ResolvedResource>,
+  methodMap: ReadonlyMap<string, SdkMethod<SdkHttpOperation>>
 ): void {
   // Precompute resources grouped by model ID to avoid repeated full scans
   const resourcesByModelId = new Map<string, ArmResourceSchema[]>();
@@ -654,7 +728,11 @@ function assignListOperationsToResources(
     const resourcesForModel = resourcesByModelId.get(modelId) ?? [];
 
     for (const listOp of resolvedResource.operations.lists) {
-      const methodId = getMethodIdFromOperation(sdkContext, listOp.operation);
+      const methodId = getMethodIdFromOperation(
+        sdkContext,
+        listOp.operation,
+        methodMap
+      );
       if (!methodId) continue;
 
       let targetResource: ArmResourceSchema | undefined;

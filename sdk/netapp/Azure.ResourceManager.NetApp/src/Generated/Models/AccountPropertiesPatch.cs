@@ -11,7 +11,6 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> NetApp account patch properties. </summary>
     internal partial class AccountPropertiesPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -32,7 +31,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="entraIdConfig"> Entra ID configuration for the account. </param>
         /// <param name="ldapConfiguration"> LDAP Configuration for the account. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AccountPropertiesPatch(IList<NetAppAccountActiveDirectory> activeDirectories, NetAppAccountEncryption encryption, string nfsV4IdDomain, EntraIdConfigPatch entraIdConfig, LdapConfigurationPatch ldapConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AccountPropertiesPatch(IList<NetAppAccountActiveDirectory> activeDirectories, NetAppAccountEncryption encryption, string nfsV4IdDomain, object entraIdConfig, LdapConfigurationPatch ldapConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ActiveDirectories = activeDirectories;
             Encryption = encryption;
@@ -61,9 +60,6 @@ namespace Azure.ResourceManager.NetApp.Models
                 _nfsV4IdDomainIsDefined = true;
             }
         }
-
-        /// <summary> Entra ID configuration for the account. </summary>
-        public EntraIdConfigPatch EntraIdConfig { get; set; }
 
         /// <summary> LDAP Configuration for the account. </summary>
         public LdapConfigurationPatch LdapConfiguration { get; set; }
