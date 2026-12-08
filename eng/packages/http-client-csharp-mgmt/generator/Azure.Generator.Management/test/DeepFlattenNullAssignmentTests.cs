@@ -3,49 +3,53 @@
 
 using System;
 using System.ClientModel.Primitives;
-using System.Text.Json;
+using System.Text.Json.Nodes;
 using Azure.Generator.MgmtTypeSpec.Tests;
+using Azure.Generator.MgmtTypeSpec.Tests.Models;
 using NUnit.Framework;
 
 namespace Azure.Generator.Mgmt.Tests
 {
     /// <summary>
     /// Runtime and serialization regression tests for null assignment through flattened forwarding chains
-    /// (see #63548 / #63609), using the dedicated fixtures in <c>deep-flatten-null-assignment.tsp</c>.
-    /// Wrapper presence is observed through the serialized payload.
+    /// (see #63548 / #63609), using the <c>deepMiddle</c>, <c>chain</c> and <c>nullableLeaf</c> members of
+    /// <c>MultiFlattenProperties</c>. Wrapper presence is observed through the serialized payload.
     /// </summary>
     internal class DeepFlattenNullAssignmentTests
     {
+        private const string OnlyChannel = "{\"channel\":\"Rapid\"}";
+
         private static readonly ModelReaderWriterOptions J = new ModelReaderWriterOptions("J");
 
-        private static DeepFlattenNullTestData Read(string properties)
-            => ModelReaderWriter.Read<DeepFlattenNullTestData>(
+        private static MultiFlattenTestData Read(string properties)
+            => ModelReaderWriter.Read<MultiFlattenTestData>(
                 BinaryData.FromString("{\"properties\":" + properties + "}"), J, AzureGeneratorMgmtTypeSpecTestsContext.Default)!;
 
-        private static JsonElement Serialize(DeepFlattenNullTestData model)
-        {
-            using var document = JsonDocument.Parse(ModelReaderWriter.Write(model, J, AzureGeneratorMgmtTypeSpecTestsContext.Default));
-            return document.RootElement.Clone();
-        }
+        private static JsonObject Serialize(MultiFlattenTestData model)
+            => JsonNode.Parse(ModelReaderWriter.Write(model, J, AzureGeneratorMgmtTypeSpecTestsContext.Default).ToString())!.AsObject();
 
-        private static string Json(DeepFlattenNullTestData model) => Serialize(model).GetProperty("properties").GetRawText();
+        private static void AssertProperties(MultiFlattenTestData model, string expected)
+        {
+            var actual = Serialize(model)["properties"];
+            Assert.That(JsonNode.DeepEquals(actual, JsonNode.Parse(expected)), Is.True, $"Expected {expected} but was {actual?.ToJsonString()}");
+        }
 
         // ---- Safe flatten over safe flatten: properties -> chain -> middle -> inner.selectionType ----
 
         [Test]
         public void ChainNullAssignmentWithAbsentOuterWrapperCreatesNothing()
         {
-            var model = new DeepFlattenNullTestData();
+            var model = new MultiFlattenTestData();
 
             Assert.DoesNotThrow(() => model.ChainMiddleInnerSelectionType = null);
 
             Assert.That(model.ChainMiddleInnerSelectionType, Is.Null);
-            Assert.That(Serialize(model).TryGetProperty("properties", out _), Is.False);
+            Assert.That(Serialize(model).ContainsKey("properties"), Is.False);
         }
 
-        [TestCase("{\"label\":\"l\"}")]
-        [TestCase("{\"label\":\"l\",\"chain\":{}}")]
-        [TestCase("{\"label\":\"l\",\"chain\":{\"middle\":{}}}")]
+        [TestCase(OnlyChannel)]
+        [TestCase("{\"channel\":\"Rapid\",\"chain\":{}}")]
+        [TestCase("{\"channel\":\"Rapid\",\"chain\":{\"middle\":{}}}")]
         public void ChainNullAssignmentWithAbsentIntermediateWrapperDoesNotCreateIt(string properties)
         {
             var model = Read(properties);
@@ -53,82 +57,83 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.DoesNotThrow(() => model.ChainMiddleInnerSelectionType = null);
 
             Assert.That(model.ChainMiddleInnerSelectionType, Is.Null);
-            Assert.That(Json(model), Is.EqualTo(properties));
+            AssertProperties(model, properties);
         }
 
         [Test]
         public void ChainNullAssignmentClearsOnlyInnerWrapper()
         {
-            var model = Read("{\"label\":\"l\",\"chain\":{\"middle\":{\"inner\":{\"selectionType\":\"s\"}}},\"middle\":{\"mode\":\"m\"}}");
+            var model = Read("{\"channel\":\"Stable\",\"chain\":{\"middle\":{\"inner\":{\"selectionType\":\"s\"}}},\"deepMiddle\":{\"mode\":\"m\"}}");
             Assert.That(model.ChainMiddleInnerSelectionType, Is.EqualTo("s"));
 
             model.ChainMiddleInnerSelectionType = null;
 
             Assert.That(model.ChainMiddleInnerSelectionType, Is.Null);
-            Assert.That(model.Label, Is.EqualTo("l"));
-            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"chain\":{\"middle\":{}},\"middle\":{\"mode\":\"m\"}}"));
+            Assert.That(model.Channel, Is.EqualTo(FlattenChannel.Stable));
+            AssertProperties(model, "{\"channel\":\"Stable\",\"chain\":{\"middle\":{}},\"deepMiddle\":{\"mode\":\"m\"}}");
         }
 
         [Test]
         public void ChainNonNullAssignmentCreatesWrappers()
         {
-            var model = Read("{\"label\":\"l\"}");
+            var model = Read(OnlyChannel);
 
             model.ChainMiddleInnerSelectionType = "s";
 
             Assert.That(model.ChainMiddleInnerSelectionType, Is.EqualTo("s"));
-            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"chain\":{\"middle\":{\"inner\":{\"selectionType\":\"s\"}}}}"));
+            AssertProperties(model, "{\"channel\":\"Rapid\",\"chain\":{\"middle\":{\"inner\":{\"selectionType\":\"s\"}}}}");
         }
 
-        // ---- Safe leaf behind an explicit flatten wrapper that has siblings: properties -> middle -> inner.selectionType ----
+        // ---- Safe leaf behind an explicit flatten wrapper that has siblings: properties -> deepMiddle -> deepInner.selectionType ----
 
         [Test]
         public void SafeLeafNullAssignmentWithAbsentOuterWrapperCreatesNothing()
         {
-            var model = new DeepFlattenNullTestData();
+            var model = new MultiFlattenTestData();
 
-            Assert.DoesNotThrow(() => model.InnerSelectionType = null);
+            Assert.DoesNotThrow(() => model.DeepInnerSelectionType = null);
 
-            Assert.That(Serialize(model).TryGetProperty("properties", out _), Is.False);
+            Assert.That(Serialize(model).ContainsKey("properties"), Is.False);
         }
 
         [Test]
         public void SafeLeafNullAssignmentWithAbsentIntermediateWrapperDoesNotCreateIt()
         {
-            var model = Read("{\"label\":\"l\"}");
+            var model = Read(OnlyChannel);
 
-            model.InnerSelectionType = null;
+            model.DeepInnerSelectionType = null;
 
-            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\"}"));
+            AssertProperties(model, OnlyChannel);
         }
 
         [Test]
         public void SafeLeafNullAssignmentPreservesSiblingsAtEveryLevel()
         {
-            var model = Read("{\"label\":\"l\",\"middle\":{\"mode\":\"m\",\"note\":\"n\",\"inner\":{\"selectionType\":\"s\"}}}");
-            Assert.That(model.InnerSelectionType, Is.EqualTo("s"));
+            var model = Read("{\"channel\":\"Stable\",\"disabled\":true,\"deepMiddle\":{\"mode\":\"m\",\"deepNote\":\"n\",\"deepInner\":{\"selectionType\":\"s\"}}}");
+            Assert.That(model.DeepInnerSelectionType, Is.EqualTo("s"));
 
-            model.InnerSelectionType = null;
+            model.DeepInnerSelectionType = null;
 
-            Assert.That(model.InnerSelectionType, Is.Null);
-            Assert.That(model.Label, Is.EqualTo("l"));
+            Assert.That(model.DeepInnerSelectionType, Is.Null);
+            Assert.That(model.Channel, Is.EqualTo(FlattenChannel.Stable));
+            Assert.That(model.Disabled, Is.True);
             Assert.That(model.Mode, Is.EqualTo("m"));
-            Assert.That(model.Note, Is.EqualTo("n"));
-            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"middle\":{\"mode\":\"m\",\"note\":\"n\"}}"));
+            Assert.That(model.DeepNote, Is.EqualTo("n"));
+            AssertProperties(model, "{\"channel\":\"Stable\",\"disabled\":true,\"deepMiddle\":{\"mode\":\"m\",\"deepNote\":\"n\"}}");
         }
 
         [Test]
         public void SafeLeafNonNullAssignmentCreatesWrappersAndSerializes()
         {
-            var model = new DeepFlattenNullTestData();
+            var model = new MultiFlattenTestData();
 
-            model.InnerSelectionType = "s";
+            model.DeepInnerSelectionType = "s";
             // The required siblings of the freshly created wrappers must be supplied before serialization.
-            model.Label = "l";
+            model.Channel = FlattenChannel.Rapid;
             model.Mode = "m";
 
-            Assert.That(model.InnerSelectionType, Is.EqualTo("s"));
-            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"middle\":{\"mode\":\"m\",\"inner\":{\"selectionType\":\"s\"}}}"));
+            Assert.That(model.DeepInnerSelectionType, Is.EqualTo("s"));
+            AssertProperties(model, "{\"channel\":\"Rapid\",\"deepMiddle\":{\"mode\":\"m\",\"deepInner\":{\"selectionType\":\"s\"}}}");
         }
 
         // ---- Controls: behavior that must not change ----
@@ -137,32 +142,42 @@ namespace Azure.Generator.Mgmt.Tests
         public void ExplicitFlattenNullAssignmentKeepsLazyCreate()
         {
             // Explicit flatten setters are lazy-create-and-assign: the wrappers are created even for null.
-            var model = new DeepFlattenNullTestData();
+            var model = new MultiFlattenTestData();
 
-            model.Note = null;
+            model.DeepNote = null;
+            // The outer wrapper cannot serialize without its required member; this does not create deepMiddle.
+            model.Channel = FlattenChannel.Rapid;
 
-            Assert.That(Serialize(model).GetProperty("properties").TryGetProperty("middle", out _), Is.True);
+            Assert.That(Serialize(model)["properties"]!.AsObject().ContainsKey("deepMiddle"), Is.True);
 
-            model = Read("{\"label\":\"l\"}");
+            model = Read(OnlyChannel);
 
-            model.Note = null;
+            model.DeepNote = null;
 
-            Assert.That(Serialize(model).GetProperty("properties").TryGetProperty("middle", out _), Is.True);
+            Assert.That(Serialize(model)["properties"]!.AsObject().ContainsKey("deepMiddle"), Is.True);
+
+            // A required reference leaf (the wrapper has no public parameterless constructor) must not be
+            // mistaken for a clearing setter by the forwarding setter above it.
+            model = new MultiFlattenTestData();
+            model.Mode = null;
+            model.Channel = FlattenChannel.Rapid;
+
+            Assert.That(Serialize(model)["properties"]!.AsObject().ContainsKey("deepMiddle"), Is.True);
         }
 
         [Test]
         public void RequiredNullableLeafNullAssignmentStillCreatesWrapper()
         {
-            var model = Read("{\"label\":\"l\"}");
+            var model = Read(OnlyChannel);
 
             model.NullableLeafValue = null;
 
             // null is a legitimate value of a required nullable leaf, so the wrapper is sent with it.
             Assert.That(model.NullableLeafValue, Is.Null);
-            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"nullableLeaf\":{\"value\":null}}"));
+            AssertProperties(model, "{\"channel\":\"Rapid\",\"nullableLeaf\":{\"value\":null}}");
 
             model.NullableLeafValue = "v";
-            Assert.That(Json(model), Is.EqualTo("{\"label\":\"l\",\"nullableLeaf\":{\"value\":\"v\"}}"));
+            AssertProperties(model, "{\"channel\":\"Rapid\",\"nullableLeaf\":{\"value\":\"v\"}}");
         }
     }
 }

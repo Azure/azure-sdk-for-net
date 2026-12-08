@@ -42,7 +42,6 @@ import "./solutions.tsp";
 import "./acronym-resource.tsp";
 import "./acronymparameters.tsp";
 import "./location-singleton.tsp";
-import "./deep-flatten-null-assignment.tsp";
 using TypeSpec.Versioning;
 using Azure.ClientGenerator.Core;
 using Azure.ResourceManager;
@@ -85,6 +84,7 @@ namespace MgmtTypeSpec {
   @@Azure.ClientGenerator.Core.Legacy.flattenProperty(Foo.properties);
   #suppress "deprecated"
   @@Azure.ClientGenerator.Core.Legacy.flattenProperty(MultiFlattenTest.properties);
+  @@Azure.ClientGenerator.Core.Legacy.flattenProperty(MultiFlattenProperties.deepMiddle);
   #suppress "deprecated"
   @@Azure.ClientGenerator.Core.Legacy.flattenProperty(CycleTestConnectionReference.properties);
 
