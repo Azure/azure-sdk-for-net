@@ -749,7 +749,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesAccountModelAsyncCollectionResultOfT(
+            return new Accounts.GetModelsAsyncCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -787,7 +787,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesAccountModelCollectionResultOfT(
+            return new Accounts.GetModelsCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -825,7 +825,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesAccountSkuAsyncCollectionResultOfT(
+            return new Accounts.GetSkusAsyncCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -863,7 +863,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesAccountSkuCollectionResultOfT(
+            return new Accounts.GetSkusCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -902,7 +902,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceAccountUsageAsyncCollectionResultOfT(
+            return new Accounts.GetUsagesAsyncCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -942,7 +942,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new ServiceAccountUsageCollectionResultOfT(
+            return new Accounts.GetUsagesCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -981,7 +981,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesPrivateLinkResourceAsyncCollectionResultOfT(
+            return new Accounts.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1019,7 +1019,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new CognitiveServicesPrivateLinkResourceCollectionResultOfT(
+            return new Accounts.GetPrivateLinkResourcesCollectionResultOfT(
                 _accountsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1166,7 +1166,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AttachedAksClusterListItemAsyncCollectionResultOfT(
+            return new AttachedAksClusters.GetAllAsyncCollectionResultOfT(
                 _attachedAksClustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1213,7 +1213,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AttachedAksClusterListItemCollectionResultOfT(
+            return new AttachedAksClusters.GetAllCollectionResultOfT(
                 _attachedAksClustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
