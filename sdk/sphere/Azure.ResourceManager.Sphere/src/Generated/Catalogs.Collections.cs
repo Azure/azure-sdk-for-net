@@ -314,5 +314,735 @@ namespace Azure.ResourceManager.Sphere
                 }
             }
         }
+
+        internal partial class GetDeploymentsCollectionResultOfT : Pageable<SphereDeploymentData>
+        {
+            private readonly Catalogs _client;
+            private readonly string _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _catalogName;
+            private readonly string _filter;
+            private readonly int? _maxCount;
+            private readonly int? _skip;
+            private readonly int? _maxpagesize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetDeploymentsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The Catalogs client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="catalogName"> Name of catalog. </param>
+            /// <param name="filter"> Filter the result list using the given expression. </param>
+            /// <param name="maxCount"> The number of result items to return. </param>
+            /// <param name="skip"> The number of result items to skip. </param>
+            /// <param name="maxpagesize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetDeploymentsCollectionResultOfT(Catalogs client, string subscriptionId, string resourceGroupName, string catalogName, string filter, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _catalogName = catalogName;
+                _filter = filter;
+                _maxCount = maxCount;
+                _skip = skip;
+                _maxpagesize = maxpagesize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetDeploymentsCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetDeploymentsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<SphereDeploymentData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    DeploymentListResult result = DeploymentListResult.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<SphereDeploymentData>.FromValues((IReadOnlyList<SphereDeploymentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentsRequest(nextLink, _subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context) : _client.CreateGetDeploymentsRequest(_subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetDeploymentsAsyncCollectionResultOfT : AsyncPageable<SphereDeploymentData>
+        {
+            private readonly Catalogs _client;
+            private readonly string _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _catalogName;
+            private readonly string _filter;
+            private readonly int? _maxCount;
+            private readonly int? _skip;
+            private readonly int? _maxpagesize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetDeploymentsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The Catalogs client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="catalogName"> Name of catalog. </param>
+            /// <param name="filter"> Filter the result list using the given expression. </param>
+            /// <param name="maxCount"> The number of result items to return. </param>
+            /// <param name="skip"> The number of result items to skip. </param>
+            /// <param name="maxpagesize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetDeploymentsAsyncCollectionResultOfT(Catalogs client, string subscriptionId, string resourceGroupName, string catalogName, string filter, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _catalogName = catalogName;
+                _filter = filter;
+                _maxCount = maxCount;
+                _skip = skip;
+                _maxpagesize = maxpagesize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetDeploymentsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetDeploymentsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<SphereDeploymentData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<SphereDeploymentData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    DeploymentListResult result = DeploymentListResult.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<SphereDeploymentData>.FromValues((IReadOnlyList<SphereDeploymentData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetDeploymentsRequest(nextLink, _subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context) : _client.CreateGetDeploymentsRequest(_subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetDeviceGroupsCollectionResultOfT : Pageable<SphereDeviceGroupData>
+        {
+            private readonly Catalogs _client;
+            private readonly string _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _catalogName;
+            private readonly RequestContent _content;
+            private readonly string _filter;
+            private readonly int? _maxCount;
+            private readonly int? _skip;
+            private readonly int? _maxpagesize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetDeviceGroupsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The Catalogs client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="catalogName"> Name of catalog. </param>
+            /// <param name="content"> The content to send as the body of the request. </param>
+            /// <param name="filter"> Filter the result list using the given expression. </param>
+            /// <param name="maxCount"> The number of result items to return. </param>
+            /// <param name="skip"> The number of result items to skip. </param>
+            /// <param name="maxpagesize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetDeviceGroupsCollectionResultOfT(Catalogs client, string subscriptionId, string resourceGroupName, string catalogName, RequestContent content, string filter, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _catalogName = catalogName;
+                _content = content;
+                _filter = filter;
+                _maxCount = maxCount;
+                _skip = skip;
+                _maxpagesize = maxpagesize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetDeviceGroupsCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetDeviceGroupsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<SphereDeviceGroupData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    DeviceGroupListResult result = DeviceGroupListResult.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<SphereDeviceGroupData>.FromValues((IReadOnlyList<SphereDeviceGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetDeviceGroupsRequest(nextLink, _subscriptionId, _resourceGroupName, _catalogName, _content, _filter, _maxCount, _skip, _maxpagesize, _context) : _client.CreateGetDeviceGroupsRequest(_subscriptionId, _resourceGroupName, _catalogName, _content, _filter, _maxCount, _skip, _maxpagesize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetDeviceGroupsAsyncCollectionResultOfT : AsyncPageable<SphereDeviceGroupData>
+        {
+            private readonly Catalogs _client;
+            private readonly string _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _catalogName;
+            private readonly RequestContent _content;
+            private readonly string _filter;
+            private readonly int? _maxCount;
+            private readonly int? _skip;
+            private readonly int? _maxpagesize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetDeviceGroupsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The Catalogs client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="catalogName"> Name of catalog. </param>
+            /// <param name="content"> The content to send as the body of the request. </param>
+            /// <param name="filter"> Filter the result list using the given expression. </param>
+            /// <param name="maxCount"> The number of result items to return. </param>
+            /// <param name="skip"> The number of result items to skip. </param>
+            /// <param name="maxpagesize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetDeviceGroupsAsyncCollectionResultOfT(Catalogs client, string subscriptionId, string resourceGroupName, string catalogName, RequestContent content, string filter, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _catalogName = catalogName;
+                _content = content;
+                _filter = filter;
+                _maxCount = maxCount;
+                _skip = skip;
+                _maxpagesize = maxpagesize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetDeviceGroupsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetDeviceGroupsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<SphereDeviceGroupData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<SphereDeviceGroupData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    DeviceGroupListResult result = DeviceGroupListResult.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<SphereDeviceGroupData>.FromValues((IReadOnlyList<SphereDeviceGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetDeviceGroupsRequest(nextLink, _subscriptionId, _resourceGroupName, _catalogName, _content, _filter, _maxCount, _skip, _maxpagesize, _context) : _client.CreateGetDeviceGroupsRequest(_subscriptionId, _resourceGroupName, _catalogName, _content, _filter, _maxCount, _skip, _maxpagesize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetDeviceInsightsCollectionResultOfT : Pageable<SphereDeviceInsight>
+        {
+            private readonly Catalogs _client;
+            private readonly string _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _catalogName;
+            private readonly string _filter;
+            private readonly int? _maxCount;
+            private readonly int? _skip;
+            private readonly int? _maxpagesize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetDeviceInsightsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The Catalogs client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="catalogName"> Name of catalog. </param>
+            /// <param name="filter"> Filter the result list using the given expression. </param>
+            /// <param name="maxCount"> The number of result items to return. </param>
+            /// <param name="skip"> The number of result items to skip. </param>
+            /// <param name="maxpagesize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetDeviceInsightsCollectionResultOfT(Catalogs client, string subscriptionId, string resourceGroupName, string catalogName, string filter, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _catalogName = catalogName;
+                _filter = filter;
+                _maxCount = maxCount;
+                _skip = skip;
+                _maxpagesize = maxpagesize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetDeviceInsightsCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetDeviceInsightsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<SphereDeviceInsight>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedDeviceInsight result = PagedDeviceInsight.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<SphereDeviceInsight>.FromValues((IReadOnlyList<SphereDeviceInsight>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetDeviceInsightsRequest(nextLink, _subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context) : _client.CreateGetDeviceInsightsRequest(_subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetDeviceInsightsAsyncCollectionResultOfT : AsyncPageable<SphereDeviceInsight>
+        {
+            private readonly Catalogs _client;
+            private readonly string _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _catalogName;
+            private readonly string _filter;
+            private readonly int? _maxCount;
+            private readonly int? _skip;
+            private readonly int? _maxpagesize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetDeviceInsightsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The Catalogs client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="catalogName"> Name of catalog. </param>
+            /// <param name="filter"> Filter the result list using the given expression. </param>
+            /// <param name="maxCount"> The number of result items to return. </param>
+            /// <param name="skip"> The number of result items to skip. </param>
+            /// <param name="maxpagesize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetDeviceInsightsAsyncCollectionResultOfT(Catalogs client, string subscriptionId, string resourceGroupName, string catalogName, string filter, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _catalogName = catalogName;
+                _filter = filter;
+                _maxCount = maxCount;
+                _skip = skip;
+                _maxpagesize = maxpagesize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetDeviceInsightsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetDeviceInsightsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<SphereDeviceInsight>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<SphereDeviceInsight>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    PagedDeviceInsight result = PagedDeviceInsight.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<SphereDeviceInsight>.FromValues((IReadOnlyList<SphereDeviceInsight>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetDeviceInsightsRequest(nextLink, _subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context) : _client.CreateGetDeviceInsightsRequest(_subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetDevicesCollectionResultOfT : Pageable<SphereDeviceData>
+        {
+            private readonly Catalogs _client;
+            private readonly string _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _catalogName;
+            private readonly string _filter;
+            private readonly int? _maxCount;
+            private readonly int? _skip;
+            private readonly int? _maxpagesize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetDevicesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The Catalogs client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="catalogName"> Name of catalog. </param>
+            /// <param name="filter"> Filter the result list using the given expression. </param>
+            /// <param name="maxCount"> The number of result items to return. </param>
+            /// <param name="skip"> The number of result items to skip. </param>
+            /// <param name="maxpagesize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetDevicesCollectionResultOfT(Catalogs client, string subscriptionId, string resourceGroupName, string catalogName, string filter, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _catalogName = catalogName;
+                _filter = filter;
+                _maxCount = maxCount;
+                _skip = skip;
+                _maxpagesize = maxpagesize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetDevicesCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetDevicesCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<SphereDeviceData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = GetNextResponse(pageSizeHint, nextPage);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    DeviceListResult result = DeviceListResult.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<SphereDeviceData>.FromValues((IReadOnlyList<SphereDeviceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetDevicesRequest(nextLink, _subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context) : _client.CreateGetDevicesRequest(_subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetDevicesAsyncCollectionResultOfT : AsyncPageable<SphereDeviceData>
+        {
+            private readonly Catalogs _client;
+            private readonly string _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _catalogName;
+            private readonly string _filter;
+            private readonly int? _maxCount;
+            private readonly int? _skip;
+            private readonly int? _maxpagesize;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetDevicesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The Catalogs client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="catalogName"> Name of catalog. </param>
+            /// <param name="filter"> Filter the result list using the given expression. </param>
+            /// <param name="maxCount"> The number of result items to return. </param>
+            /// <param name="skip"> The number of result items to skip. </param>
+            /// <param name="maxpagesize"> The maximum number of result items per page. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetDevicesAsyncCollectionResultOfT(Catalogs client, string subscriptionId, string resourceGroupName, string catalogName, string filter, int? maxCount, int? skip, int? maxpagesize, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _catalogName = catalogName;
+                _filter = filter;
+                _maxCount = maxCount;
+                _skip = skip;
+                _maxpagesize = maxpagesize;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetDevicesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetDevicesAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<SphereDeviceData>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<SphereDeviceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
+                while (true)
+                {
+                    Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
+                    if (response is null)
+                    {
+                        yield break;
+                    }
+                    DeviceListResult result = DeviceListResult.FromResponse(response);
+                    nextPage = result.NextLink;
+                    yield return Page<SphereDeviceData>.FromValues((IReadOnlyList<SphereDeviceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    if (nextPage == null)
+                    {
+                        yield break;
+                    }
+                }
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="nextLink"> The next link to use for the next page of results. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
+            {
+                HttpMessage message = nextLink != null ? _client.CreateNextGetDevicesRequest(nextLink, _subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context) : _client.CreateGetDevicesRequest(_subscriptionId, _resourceGroupName, _catalogName, _filter, _maxCount, _skip, _maxpagesize, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
     }
 }

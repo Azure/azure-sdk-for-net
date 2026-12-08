@@ -287,40 +287,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="RuntimeLinkResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<RuntimeLinkResource> GetAllAsync(CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<RuntimeLinkData, RuntimeLinkResource>(new RuntimeLinks.GetByWorkloadSpaceAsyncCollectionResultOfT(
-                _runtimeLinksRestClient,
-                Guid.Parse(Id.SubscriptionId),
-                Id.ResourceGroupName,
-                Id.Name,
-                context,
-                "RuntimeLinkCollection.GetAll"), data => new RuntimeLinkResource(Client, data));
-        }
-
-        /// <summary>
-        /// Lists runtime links in a workload space.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/workloadSpaces/{spaceName}/runtimeLinks. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> RuntimeLinks_ListByWorkloadSpace. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-11-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="RuntimeLinkResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual Pageable<RuntimeLinkResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
