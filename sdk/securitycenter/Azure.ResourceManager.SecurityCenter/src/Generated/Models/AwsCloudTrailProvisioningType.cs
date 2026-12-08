@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <summary> Converts a string to a <see cref="AwsCloudTrailProvisioningType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AwsCloudTrailProvisioningType?(string value) => value == null ? null : new AwsCloudTrailProvisioningType(value);
+        public static implicit operator AwsCloudTrailProvisioningType?(string value) => value == null ? (AwsCloudTrailProvisioningType?)null : new AwsCloudTrailProvisioningType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

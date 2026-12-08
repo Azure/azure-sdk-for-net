@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <summary> Converts a string to a <see cref="DefenderForContainersInstallationMethod"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DefenderForContainersInstallationMethod?(string value) => value == null ? null : new DefenderForContainersInstallationMethod(value);
+        public static implicit operator DefenderForContainersInstallationMethod?(string value) => value == null ? (DefenderForContainersInstallationMethod?)null : new DefenderForContainersInstallationMethod(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

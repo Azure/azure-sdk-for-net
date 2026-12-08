@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <summary> Converts a string to a <see cref="SecurityCenterPricingChangeOrigin"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SecurityCenterPricingChangeOrigin?(string value) => value == null ? null : new SecurityCenterPricingChangeOrigin(value);
+        public static implicit operator SecurityCenterPricingChangeOrigin?(string value) => value == null ? (SecurityCenterPricingChangeOrigin?)null : new SecurityCenterPricingChangeOrigin(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <summary> Converts a string to a <see cref="DefenderForStorageManagedByType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DefenderForStorageManagedByType?(string value) => value == null ? null : new DefenderForStorageManagedByType(value);
+        public static implicit operator DefenderForStorageManagedByType?(string value) => value == null ? (DefenderForStorageManagedByType?)null : new DefenderForStorageManagedByType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

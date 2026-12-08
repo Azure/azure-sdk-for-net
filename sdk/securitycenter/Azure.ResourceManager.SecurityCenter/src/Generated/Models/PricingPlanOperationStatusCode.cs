@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <summary> Converts a string to a <see cref="PricingPlanOperationStatusCode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator PricingPlanOperationStatusCode?(string value) => value == null ? null : new PricingPlanOperationStatusCode(value);
+        public static implicit operator PricingPlanOperationStatusCode?(string value) => value == null ? (PricingPlanOperationStatusCode?)null : new PricingPlanOperationStatusCode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

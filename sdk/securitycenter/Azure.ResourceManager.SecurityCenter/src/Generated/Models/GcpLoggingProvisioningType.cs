@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.SecurityCenter.Models
 
         /// <summary> Converts a string to a <see cref="GcpLoggingProvisioningType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator GcpLoggingProvisioningType?(string value) => value == null ? null : new GcpLoggingProvisioningType(value);
+        public static implicit operator GcpLoggingProvisioningType?(string value) => value == null ? (GcpLoggingProvisioningType?)null : new GcpLoggingProvisioningType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

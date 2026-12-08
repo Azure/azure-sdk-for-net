@@ -5,9 +5,9 @@
 		<PackageId>Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO</PackageId>
 		<PackageTags>Azure, WebPubSub</PackageTags>
 		<Description>Azure Functions extension for the WebPubSub for Socket.IO</Description>
-		<Version>1.1.0-beta.1</Version>
+		<Version>1.2.0-beta.1</Version>
 		<!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->
-		<ApiCompatVersion>1.0.0</ApiCompatVersion>
+		<ApiCompatVersion>1.1.0</ApiCompatVersion>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<IsExtensionClientLibrary>true</IsExtensionClientLibrary>
 		<AotCompatOptOut>true</AotCompatOptOut>

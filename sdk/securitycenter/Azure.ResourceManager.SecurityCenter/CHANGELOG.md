@@ -25,6 +25,7 @@
 ### Other Changes
 
 - Updated pricing and batch-pricing APIs to `2026-07-01`, Defender for Storage APIs to `2026-09-01`, and security-connector APIs to `2026-08-01-preview`.
+- Changed `SecurityCenterPrivateLinkResourceCollection.Exists` and `ExistsAsync` to use HEAD instead of GET.
 
 ## 1.2.0-beta.8 (2026-06-30)
 
