@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added `AddFeatureFlagClient` dependency injection registration overloads for connection strings, endpoints with token credentials, and configuration.
+
 ### Breaking Changes
 
 ### Bugs Fixed
