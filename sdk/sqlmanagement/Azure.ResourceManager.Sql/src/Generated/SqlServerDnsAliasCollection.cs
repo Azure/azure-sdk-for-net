@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerDnsAliasData, SqlServerDnsAliasResource>(new SqlServerDnsAliasDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerDnsAliasData, SqlServerDnsAliasResource>(new ServerDnsAliases.GetByServerAsyncCollectionResultOfT(
                 _serverDnsAliasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerDnsAliasData, SqlServerDnsAliasResource>(new SqlServerDnsAliasDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerDnsAliasData, SqlServerDnsAliasResource>(new ServerDnsAliases.GetByServerCollectionResultOfT(
                 _serverDnsAliasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
