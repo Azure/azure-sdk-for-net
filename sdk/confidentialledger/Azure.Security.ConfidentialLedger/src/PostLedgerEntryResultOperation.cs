@@ -41,19 +41,21 @@ namespace Azure.Security.ConfidentialLedger
         {
             get
             {
-                TransactionState state = _operation.CompletedState
-                    ?? throw new InvalidOperationException(_operation.HasCompleted
+                if (!_operation.CompletedState.HasValue)
+                {
+                    throw new InvalidOperationException(_operation.HasCompleted
                         ? $"The ledger write operation '{Id}' did not complete successfully."
                         : $"The ledger write operation '{Id}' has not completed. Call WaitForCompletion or UpdateStatus until HasCompleted is true.");
+                }
 
                 string collectionId = _operation.CollectionId ?? _requestedCollectionId;
                 LedgerWriteResult initialResult = _operation.InitialResult;
                 if (initialResult != null)
                 {
-                    return initialResult.With(Id, collectionId, state);
+                    return initialResult.With(Id, collectionId);
                 }
 
-                return ConfidentialLedgerModelFactory.LedgerWriteResult(transactionId: Id, collectionId: collectionId, state: state);
+                return ConfidentialLedgerModelFactory.LedgerWriteResult(transactionId: Id, collectionId: collectionId);
             }
         }
 

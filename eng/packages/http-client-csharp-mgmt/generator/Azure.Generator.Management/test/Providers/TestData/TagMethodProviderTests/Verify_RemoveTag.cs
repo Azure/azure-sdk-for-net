@@ -4,30 +4,30 @@ using global::Azure.Core.Pipeline.DiagnosticScope scope = _testClientClientDiagn
 scope.Start();
 try
 {
-    if (this.CanUseTagResource(cancellationToken))
+    if (CanUseTagResource(cancellationToken))
     {
-        global::Azure.Response<global::Azure.ResourceManager.Resources.TagResource> originalTags = this.GetTagResource().Get(cancellationToken);
+        global::Azure.Response<global::Azure.ResourceManager.Resources.TagResource> originalTags = GetTagResource().Get(cancellationToken);
         originalTags.Value.Data.TagValues.Remove(key);
-        this.GetTagResource().CreateOrUpdate(global::Azure.WaitUntil.Completed, originalTags.Value.Data, cancellationToken);
+        GetTagResource().CreateOrUpdate(global::Azure.WaitUntil.Completed, originalTags.Value.Data, cancellationToken);
         global::Azure.RequestContext context = new global::Azure.RequestContext
         {
             CancellationToken = cancellationToken
         };
-        global::Azure.Core.HttpMessage message = _testClientRestClient.CreateGetRequest(global::System.Guid.Parse(this.Id.SubscriptionId), this.Id.ResourceGroupName, this.Id.Name, context);
-        global::Azure.Response result = this.Pipeline.ProcessMessage(message, context);
+        global::Azure.Core.HttpMessage message = _testClientRestClient.CreateGetRequest(global::System.Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+        global::Azure.Response result = Pipeline.ProcessMessage(message, context);
         global::Azure.Response<global::Samples.ResponseTypeData> response = global::Azure.Response.FromValue(global::Samples.ResponseTypeData.FromResponse(result), result);
-        return global::Azure.Response.FromValue(new global::Samples.ResponseTypeResource(this.Client, response.Value), response.GetRawResponse());
+        return global::Azure.Response.FromValue(new global::Samples.ResponseTypeResource(Client, response.Value), response.GetRawResponse());
     }
     else
     {
-        global::Samples.ResponseTypeData current = (this.Get(cancellationToken: cancellationToken)).Value.Data;
+        global::Samples.ResponseTypeData current = (Get(cancellationToken: cancellationToken)).Value.Data;
         global::Samples.ResponseTypeData patch = new global::Samples.ResponseTypeData();
         foreach (global::System.Collections.Generic.KeyValuePair<string, string> tag in current.Tags)
         {
             patch.Tags.Add(tag);
         }
         patch.Tags.Remove(key);
-        global::Azure.Response<global::Samples.ResponseTypeResource> result = this.Update(patch, cancellationToken: cancellationToken);
+        global::Azure.Response<global::Samples.ResponseTypeResource> result = Update(patch, cancellationToken: cancellationToken);
         return global::Azure.Response.FromValue(result.Value, result.GetRawResponse());
     }
 }

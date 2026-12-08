@@ -35,7 +35,7 @@ namespace Azure.Generator.Management.Providers.Abstraction
             out HttpRequestApi request)
         {
             var statements = base.CreateMessage(requestOptions, uri, method, responseClassifier, out message, out request);
-            return [.. statements, This.Property("_userAgent").Invoke(nameof(TelemetryDetails.Apply), message).Terminate()];
+            return [.. statements, new MemberExpression(null, "_userAgent").Invoke(nameof(TelemetryDetails.Apply), message).Terminate()];
         }
 
         /// <inheritdoc/>
