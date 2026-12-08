@@ -13,7 +13,9 @@ namespace Azure.Provisioning.PrivateDns
         public Azure.Provisioning.PrivateDns.PrivateDnsZone Parent { get { throw null; } set { } }
         [System.ObsoleteAttribute("This property is obsolete and will be removed in a future version. Please use AaaaRecords instead.")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsAaaaRecordInfo> PrivateDnsAaaaRecords { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.PrivateDns.PrivateDnsProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TrafficManagementProfileId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> TtlInSeconds { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.PrivateDns.PrivateDnsAaaaRecord FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -23,6 +25,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class PrivateDnsAaaaRecordInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -44,7 +47,9 @@ namespace Azure.Provisioning.PrivateDns
         public Azure.Provisioning.PrivateDns.PrivateDnsZone Parent { get { throw null; } set { } }
         [System.ObsoleteAttribute("This property is obsolete and will be removed in a future version. Please use ARecords instead.")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsARecordInfo> PrivateDnsARecords { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.PrivateDns.PrivateDnsProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TrafficManagementProfileId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> TtlInSeconds { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.PrivateDns.PrivateDnsARecord FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -54,6 +59,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class PrivateDnsARecordInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -73,7 +79,9 @@ namespace Azure.Provisioning.PrivateDns
         public Azure.Provisioning.BicepDictionary<string> Metadata { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.PrivateDns.PrivateDnsZone Parent { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.PrivateDns.PrivateDnsProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TrafficManagementProfileId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> TtlInSeconds { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.PrivateDns.PrivateDnsCnameRecord FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -83,6 +91,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class PrivateDnsMXRecord : Azure.Provisioning.Primitives.ProvisionableResource
@@ -98,7 +107,9 @@ namespace Azure.Provisioning.PrivateDns
         public Azure.Provisioning.PrivateDns.PrivateDnsZone Parent { get { throw null; } set { } }
         [System.ObsoleteAttribute("This property is obsolete and will be removed in a future version. Please use MxRecords instead.")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsMXRecordInfo> PrivateDnsMXRecords { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.PrivateDns.PrivateDnsProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TrafficManagementProfileId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> TtlInSeconds { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.PrivateDns.PrivateDnsMXRecord FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -108,6 +119,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class PrivateDnsMXRecordInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -138,8 +150,10 @@ namespace Azure.Provisioning.PrivateDns
         public Azure.Provisioning.PrivateDns.PrivateDnsZone Parent { get { throw null; } set { } }
         [System.ObsoleteAttribute("This property is obsolete and will be removed in a future version. Please use PtrRecords instead.")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsPtrRecordInfo> PrivateDnsPtrRecords { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.PrivateDns.PrivateDnsProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsPtrRecordInfo> PtrRecords { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TrafficManagementProfileId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> TtlInSeconds { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.PrivateDns.PrivateDnsPtrRecord FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -149,6 +163,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class PrivateDnsPtrRecordInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -174,8 +189,10 @@ namespace Azure.Provisioning.PrivateDns
         public Azure.Provisioning.PrivateDns.PrivateDnsZone Parent { get { throw null; } set { } }
         [System.ObsoleteAttribute("This property is obsolete and will be removed in a future version. Please use SoaRecordInfo instead.")]
         public Azure.Provisioning.PrivateDns.PrivateDnsSoaRecordInfo PrivateDnsSoaRecordInfo { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.PrivateDns.PrivateDnsProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.PrivateDns.PrivateDnsSoaRecordInfo SoaRecordInfo { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TrafficManagementProfileId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> TtlInSeconds { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.PrivateDns.PrivateDnsSoaRecord FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -185,6 +202,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class PrivateDnsSoaRecordInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -211,8 +229,10 @@ namespace Azure.Provisioning.PrivateDns
         public Azure.Provisioning.PrivateDns.PrivateDnsZone Parent { get { throw null; } set { } }
         [System.ObsoleteAttribute("This property is obsolete and will be removed in a future version. Please use SrvRecords instead.")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsSrvRecordInfo> PrivateDnsSrvRecords { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.PrivateDns.PrivateDnsProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsSrvRecordInfo> SrvRecords { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TrafficManagementProfileId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> TtlInSeconds { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.PrivateDns.PrivateDnsSrvRecord FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
@@ -222,6 +242,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class PrivateDnsSrvRecordInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -245,7 +266,9 @@ namespace Azure.Provisioning.PrivateDns
         public Azure.Provisioning.PrivateDns.PrivateDnsZone Parent { get { throw null; } set { } }
         [System.ObsoleteAttribute("This property is obsolete and will be removed in a future version. Please use TxtRecords instead.")]
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsTxtRecordInfo> PrivateDnsTxtRecords { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.PrivateDns.PrivateDnsProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> TrafficManagementProfileId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> TtlInSeconds { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.PrivateDns.PrivateDnsTxtRecordInfo> TxtRecords { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
@@ -256,6 +279,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class PrivateDnsTxtRecordInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -289,6 +313,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public partial class VirtualNetworkLink : Azure.Provisioning.Primitives.ProvisionableResource
@@ -314,6 +339,7 @@ namespace Azure.Provisioning.PrivateDns
             public static readonly string V2020_01_01;
             public static readonly string V2020_06_01;
             public static readonly string V2024_06_01;
+            public static readonly string V2026_06_01_PREVIEW;
         }
     }
     public enum VirtualNetworkLinkState
