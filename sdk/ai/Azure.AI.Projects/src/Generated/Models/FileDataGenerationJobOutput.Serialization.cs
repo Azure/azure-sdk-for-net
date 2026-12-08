@@ -14,7 +14,6 @@ namespace Azure.AI.Projects
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override DataGenerationJobOutput PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<FileDataGenerationJobOutput>)this).GetFormatFromOptions(options) : options.Format;
@@ -29,10 +28,8 @@ namespace Azure.AI.Projects
                     throw new FormatException($"The model {nameof(FileDataGenerationJobOutput)} does not support reading '{options.Format}' format.");
             }
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<FileDataGenerationJobOutput>)this).GetFormatFromOptions(options) : options.Format;
@@ -44,38 +41,28 @@ namespace Azure.AI.Projects
                     throw new FormatException($"The model {nameof(FileDataGenerationJobOutput)} does not support writing '{options.Format}' format.");
             }
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         BinaryData IPersistableModel<FileDataGenerationJobOutput>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         FileDataGenerationJobOutput IPersistableModel<FileDataGenerationJobOutput>.Create(BinaryData data, ModelReaderWriterOptions options) => (FileDataGenerationJobOutput)PersistableModelCreateCore(data, options);
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         string IPersistableModel<FileDataGenerationJobOutput>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         void IJsonModel<FileDataGenerationJobOutput>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<FileDataGenerationJobOutput>)this).GetFormatFromOptions(options) : options.Format;
@@ -95,17 +82,13 @@ namespace Azure.AI.Projects
                 writer.WriteStringValue(Filename);
             }
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         FileDataGenerationJobOutput IJsonModel<FileDataGenerationJobOutput>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FileDataGenerationJobOutput)JsonModelCreateCore(ref reader, options);
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected override DataGenerationJobOutput JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<FileDataGenerationJobOutput>)this).GetFormatFromOptions(options) : options.Format;
@@ -116,11 +99,9 @@ namespace Azure.AI.Projects
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeFileDataGenerationJobOutput(document.RootElement, options);
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal static FileDataGenerationJobOutput DeserializeFileDataGenerationJobOutput(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
@@ -155,6 +136,5 @@ namespace Azure.AI.Projects
             }
             return new FileDataGenerationJobOutput(@type, additionalBinaryDataProperties, id, filename);
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
     }
 }

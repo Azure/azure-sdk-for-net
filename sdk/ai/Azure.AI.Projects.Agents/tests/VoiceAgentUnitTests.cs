@@ -8,7 +8,7 @@ using NUnit.Framework;
 using OpenAI.Realtime;
 
 namespace Azure.AI.Projects.Agents.Tests;
-#pragma warning disable AAIP002, OPENAI002
+#pragma warning disable AAIP001, AAIP002, OPENAI002
 public class VoiceAgentUnitTests
 {
     [Test]

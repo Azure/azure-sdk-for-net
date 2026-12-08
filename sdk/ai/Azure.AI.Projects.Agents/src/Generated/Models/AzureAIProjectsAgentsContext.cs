@@ -25,7 +25,9 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(AgentCardSkill))]
     [ModelReaderWriterBuildable(typeof(AgentEndpointAuthorizationScheme))]
     [ModelReaderWriterBuildable(typeof(AgentEndpointConfiguration))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.AgentHarness is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(AgentHarness))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.AgentHarness is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(AgentIdentity))]
     [ModelReaderWriterBuildable(typeof(AgentManifestOptions))]
     [ModelReaderWriterBuildable(typeof(AgentObjectVersions))]
@@ -814,7 +816,9 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(VoiceAgentCollectDtmfSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentCollectSmsSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentDefinition))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentDelegateSubagentConfig))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentDigitRecognitionSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentEchoCancellation))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentEndConversationSystemTool))]
@@ -910,7 +914,9 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(VoiceAgentSoundscapeWorkingTrackConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentStaticInterimResponseConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagent))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagentConfiguration))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagentResponsePolicy))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentTemplateGreetingConfiguration))]

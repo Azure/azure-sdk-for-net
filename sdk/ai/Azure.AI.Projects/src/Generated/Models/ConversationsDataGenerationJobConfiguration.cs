@@ -4,18 +4,18 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects
 {
     /// <summary> The configuration for reconstructing existing traced conversations for evaluation, not synthetic conversation simulation. This preview requires `scenario` to be `evaluation`, sources of type `traces`, and the `Foundry-Features: DataGenerationJobs=V1Preview` request header. Conversation-level sampling is implicit; `sample_level` is not supported. Existing trace selection, annotations, and output dataset row schemas are unchanged. Create, get, and list responses preserve `type: conversations`. The service enforces the scenario, source, and conditional model-options requirements. Conversation-level output rows contain `test_case_id`, `messages`, `tool_definitions`, and `metadata`. A successful optional description adds `test_case_description`. If description generation fails, the row is retained with safe row-level status and error metadata, without raw provider or model error bodies. </summary>
+    [Experimental("AAIP001")]
     public partial class ConversationsDataGenerationJobConfiguration : DataGenerationJobConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="ConversationsDataGenerationJobConfiguration"/>. </summary>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         public ConversationsDataGenerationJobConfiguration() : base(DataGenerationJobKind.Conversations)
         {
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="ConversationsDataGenerationJobConfiguration"/>. </summary>
         /// <param name="type"> The data generation job type. </param>
@@ -26,7 +26,6 @@ namespace Azure.AI.Projects
         /// <param name="generateTestCaseDescription"> Whether to generate an AI-authored test-case description for each reconstructed conversation. This is a preview feature. If omitted, the service defaults to `false`. When true, requires a nonempty `model_options.model`. Model options must be omitted when neither description nor rubric generation is enabled. </param>
         /// <param name="generateTestCaseRubric"> Whether to generate test-case rubric dimensions for each reconstructed conversation. This is a preview feature. When true, requires a nonempty `model_options.model`. Model options must be omitted when neither description nor rubric generation is enabled. </param>
         /// <param name="modelOptions"> The model used to generate test-case descriptions or rubric dimensions. Required with a nonempty `model` when `generate_test_case_description` or `generate_test_case_rubric` is true; must be omitted otherwise. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal ConversationsDataGenerationJobConfiguration(DataGenerationJobKind @type, float? trainSplit, IDictionary<string, BinaryData> additionalBinaryDataProperties, int? maxSamples, bool? redactPrivateContent, bool? generateTestCaseDescription, bool? generateTestCaseRubric, DataGenerationModelOptions modelOptions) : base(@type, trainSplit, modelOptions, additionalBinaryDataProperties)
         {
             MaxSamples = maxSamples;
@@ -34,7 +33,6 @@ namespace Azure.AI.Projects
             GenerateTestCaseDescription = generateTestCaseDescription;
             GenerateTestCaseRubric = generateTestCaseRubric;
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Maximum number of whole conversations to generate, up to service-defined limits. If omitted, sampling is turned off. </summary>
         public int? MaxSamples { get; set; }

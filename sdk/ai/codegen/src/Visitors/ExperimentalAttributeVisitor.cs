@@ -205,7 +205,9 @@ namespace Extensions.Plugin.Visitors
         protected override ModelProvider PreVisitModel(InputModelType modelType, ModelProvider type)
         {
             var (Required, Conditional) = GetPreviewMetadata(modelType.Decorators);
-            if (Required || IsLiveDecisionDependency(modelType, type))
+            // Even though some classes are marked as "conditionally" experimental, they still need to carry
+            // an experimental tag.
+            if (Required || Conditional || IsLiveDecisionDependency(modelType, type))
             {
                 _experimentalClasses.Add(type.Type.FullyQualifiedName);
             }

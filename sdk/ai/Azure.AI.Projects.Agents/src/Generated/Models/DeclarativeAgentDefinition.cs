@@ -83,6 +83,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The managed runtime and agent loop used to execute this prompt agent. </summary>
+        [Experimental("AAIP001")]
         public AgentHarness Harness { get; set; }
 
         /// <summary> The model deployment to use for this agent. </summary>

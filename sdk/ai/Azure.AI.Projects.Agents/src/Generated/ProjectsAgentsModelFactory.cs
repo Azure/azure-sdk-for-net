@@ -338,6 +338,7 @@ namespace Azure.AI.Projects.Agents
         /// </summary>
         /// <param name="type"> The type of managed harness. </param>
         /// <returns> A new <see cref="Agents.AgentHarness"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static AgentHarness AgentHarness(string @type = default)
         {
             return new UnknownAgentHarness(@type, additionalBinaryDataProperties: null);
@@ -1264,6 +1265,7 @@ namespace Azure.AI.Projects.Agents
         /// </summary>
         /// <param name="subagentType"> The subagent mode. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentSubagentConfiguration"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static VoiceAgentSubagentConfiguration VoiceAgentSubagentConfiguration(string subagentType = default)
         {
             return new UnknownVoiceAgentSubagentConfiguration(new VoiceAgentSubagentType(subagentType), additionalBinaryDataProperties: null);
@@ -1272,6 +1274,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Configuration for referenced Foundry agents invoked as delegated background specialists. </summary>
         /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this Voice Agent may consult. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentDelegateSubagentConfig"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static VoiceAgentDelegateSubagentConfig VoiceAgentDelegateSubagentConfig(IEnumerable<VoiceAgentSubagent> subagents = default)
         {
             subagents ??= new ChangeTrackingList<VoiceAgentSubagent>();
