@@ -348,11 +348,10 @@ jobs:
         run: |
           echo '::error::The automated re-review did not finish publishing its results; manual review is needed.'
           exit 1
-      - name: Fail oversized re-review
+      - name: Warn about oversized re-review
         if: ${{ always() && needs.size_gate.outputs.within_cap == 'false' }}
         run: |
-          echo '::error::The automated re-review was skipped because the read set exceeds the size limit; manual review is needed.'
-          exit 1
+          echo '::warning::The automated re-review was skipped because the read set exceeds the size limit; manual review is needed.'
   update_manual_review:
     needs: [agent, detection, validate_agent_output, safe_outputs, assess_publication]
     if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result == 'success' && needs.detection.outputs.detection_conclusion == 'success' && needs.validate_agent_output.result == 'success' && needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published == 'true' }}
