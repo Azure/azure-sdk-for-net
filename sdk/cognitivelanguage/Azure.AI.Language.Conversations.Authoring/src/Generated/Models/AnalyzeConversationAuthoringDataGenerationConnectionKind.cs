@@ -14,7 +14,7 @@ namespace Azure.AI.Language.Conversations.Authoring
     public readonly partial struct AnalyzeConversationAuthoringDataGenerationConnectionKind : IEquatable<AnalyzeConversationAuthoringDataGenerationConnectionKind>
     {
         private readonly string _value;
-        private const string AzureOpenAIValue = "AzureOpenAI";
+        private const string AzureOpenAiValue = "AzureOpenAI";
 
         /// <summary> Initializes a new instance of <see cref="AnalyzeConversationAuthoringDataGenerationConnectionKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -26,8 +26,8 @@ namespace Azure.AI.Language.Conversations.Authoring
             _value = value;
         }
 
-        /// <summary> Gets the AzureOpenAI. </summary>
-        public static AnalyzeConversationAuthoringDataGenerationConnectionKind AzureOpenAI { get; } = new AnalyzeConversationAuthoringDataGenerationConnectionKind(AzureOpenAIValue);
+        /// <summary> Gets the AzureOpenAi. </summary>
+        public static AnalyzeConversationAuthoringDataGenerationConnectionKind AzureOpenAi { get; } = new AnalyzeConversationAuthoringDataGenerationConnectionKind(AzureOpenAiValue);
 
         /// <summary> Determines if two <see cref="AnalyzeConversationAuthoringDataGenerationConnectionKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

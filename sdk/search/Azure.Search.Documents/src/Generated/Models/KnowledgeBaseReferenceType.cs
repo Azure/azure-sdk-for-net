@@ -30,7 +30,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <summary> Remote SharePoint document reference. </summary>
         private const string RemoteSharePointValue = "remoteSharePoint";
         /// <summary> Work IQ document reference. </summary>
-        private const string WorkIQValue = "workIQ";
+        private const string WorkIqValue = "workIQ";
         /// <summary> Fabric Data Agent document reference. </summary>
         private const string FabricDataAgentValue = "fabricDataAgent";
         /// <summary> Fabric Ontology document reference. </summary>
@@ -74,7 +74,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         public static KnowledgeBaseReferenceType RemoteSharePoint { get; } = new KnowledgeBaseReferenceType(RemoteSharePointValue);
 
         /// <summary> Work IQ document reference. </summary>
-        public static KnowledgeBaseReferenceType WorkIQ { get; } = new KnowledgeBaseReferenceType(WorkIQValue);
+        public static KnowledgeBaseReferenceType WorkIq { get; } = new KnowledgeBaseReferenceType(WorkIqValue);
 
         /// <summary> Fabric Data Agent document reference. </summary>
         public static KnowledgeBaseReferenceType FabricDataAgent { get; } = new KnowledgeBaseReferenceType(FabricDataAgentValue);

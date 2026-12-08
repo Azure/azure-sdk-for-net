@@ -20,7 +20,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Orchestration type. </summary>
         private const string OrchestrationValue = "Orchestration";
         /// <summary> Conversation type. </summary>
-        private const string ConversationalAIValue = "ConversationalAI";
+        private const string ConversationalAiValue = "ConversationalAI";
 
         /// <summary> Initializes a new instance of <see cref="ProjectKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -39,7 +39,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static ProjectKind Orchestration { get; } = new ProjectKind(OrchestrationValue);
 
         /// <summary> Conversation type. </summary>
-        public static ProjectKind ConversationalAI { get; } = new ProjectKind(ConversationalAIValue);
+        public static ProjectKind ConversationalAi { get; } = new ProjectKind(ConversationalAiValue);
 
         /// <summary> Determines if two <see cref="ProjectKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

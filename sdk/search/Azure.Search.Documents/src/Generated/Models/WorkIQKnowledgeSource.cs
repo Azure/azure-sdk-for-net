@@ -19,7 +19,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="name"> The name of the knowledge source. </param>
         /// <param name="workIQParameters"> The parameters for the WorkIQ knowledge source, including the customer-owned Entra app configuration used for on-behalf-of authentication. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> or <paramref name="workIQParameters"/> is null. </exception>
-        public WorkIQKnowledgeSource(string name, WorkIQKnowledgeSourceParameters workIQParameters) : base(name, KnowledgeSourceKind.WorkIQ)
+        public WorkIQKnowledgeSource(string name, WorkIQKnowledgeSourceParameters workIQParameters) : base(name, KnowledgeSourceKind.WorkIq)
         {
             Argument.AssertNotNull(name, nameof(name));
             Argument.AssertNotNull(workIQParameters, nameof(workIQParameters));

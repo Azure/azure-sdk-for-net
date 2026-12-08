@@ -259,7 +259,7 @@ namespace Azure.AI.Projects.Agents
             exportedDataTypes ??= new ChangeTrackingList<ExportedDataTypes>();
 
             return new OtlpTelemetryEndpoint(
-                TelemetryEndpointKind.OTLP,
+                TelemetryEndpointKind.Otlp,
                 exportedDataTypes.ToList(),
                 authentication,
                 additionalBinaryDataProperties: null,

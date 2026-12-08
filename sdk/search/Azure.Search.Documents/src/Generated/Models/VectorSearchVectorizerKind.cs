@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Generate embeddings using an Azure OpenAI resource at query time. </summary>
         private const string AzureOpenAIValue = "azureOpenAI";
         /// <summary> Generate embeddings using a customer-controlled OpenAI-compatible embeddings endpoint. </summary>
-        private const string OpenAICompatibleValue = "openAICompatible";
+        private const string OpenAiCompatibleValue = "openAICompatible";
         /// <summary> Generate embeddings using a custom web endpoint at query time. </summary>
         private const string CustomWebApiValue = "customWebApi";
         /// <summary> Generate embeddings for an image or text input at query time using the Azure AI Services Vision Vectorize API. </summary>
@@ -40,7 +40,7 @@ namespace Azure.Search.Documents.Indexes.Models
         public static VectorSearchVectorizerKind AzureOpenAI { get; } = new VectorSearchVectorizerKind(AzureOpenAIValue);
 
         /// <summary> Generate embeddings using a customer-controlled OpenAI-compatible embeddings endpoint. </summary>
-        public static VectorSearchVectorizerKind OpenAICompatible { get; } = new VectorSearchVectorizerKind(OpenAICompatibleValue);
+        public static VectorSearchVectorizerKind OpenAiCompatible { get; } = new VectorSearchVectorizerKind(OpenAiCompatibleValue);
 
         /// <summary> Generate embeddings using a custom web endpoint at query time. </summary>
         public static VectorSearchVectorizerKind CustomWebApi { get; } = new VectorSearchVectorizerKind(CustomWebApiValue);

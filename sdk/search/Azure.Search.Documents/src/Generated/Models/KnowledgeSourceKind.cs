@@ -30,7 +30,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> A knowledge source that reads data from remote SharePoint. </summary>
         private const string RemoteSharePointValue = "remoteSharePoint";
         /// <summary> A knowledge source that reads data from work IQ. </summary>
-        private const string WorkIQValue = "workIQ";
+        private const string WorkIqValue = "workIQ";
         /// <summary> A knowledge source that supports direct file upload and indexing. </summary>
         private const string FileValue = "file";
         /// <summary> A knowledge source backed by an MCP (Model Context Protocol) server. </summary>
@@ -72,7 +72,7 @@ namespace Azure.Search.Documents.Indexes.Models
         public static KnowledgeSourceKind RemoteSharePoint { get; } = new KnowledgeSourceKind(RemoteSharePointValue);
 
         /// <summary> A knowledge source that reads data from work IQ. </summary>
-        public static KnowledgeSourceKind WorkIQ { get; } = new KnowledgeSourceKind(WorkIQValue);
+        public static KnowledgeSourceKind WorkIq { get; } = new KnowledgeSourceKind(WorkIqValue);
 
         /// <summary> A knowledge source that supports direct file upload and indexing. </summary>
         public static KnowledgeSourceKind File { get; } = new KnowledgeSourceKind(FileValue);

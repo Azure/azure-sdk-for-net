@@ -18,7 +18,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="analysisInput"> The input ConversationItem and its optional parameters. </param>
         /// <param name="parameters"> Input parameters necessary for a Conversation language understanding task. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="analysisInput"/> or <paramref name="parameters"/> is null. </exception>
-        public ConversationalAITask(ConversationalAIAnalysisInput analysisInput, AIConversationLanguageUnderstandingActionContent parameters) : base(AnalyzeConversationInputKind.ConversationalAI)
+        public ConversationalAITask(ConversationalAIAnalysisInput analysisInput, AIConversationLanguageUnderstandingActionContent parameters) : base(AnalyzeConversationInputKind.ConversationalAi)
         {
             Argument.AssertNotNull(analysisInput, nameof(analysisInput));
             Argument.AssertNotNull(parameters, nameof(parameters));

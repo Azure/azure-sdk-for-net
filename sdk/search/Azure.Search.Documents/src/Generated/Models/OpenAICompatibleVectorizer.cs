@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <param name="vectorizerName"> The name to associate with this particular vectorization method. </param>
         /// <param name="openAICompatibleParameters"> Connection, authentication, and embedding profile parameters. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="vectorizerName"/> or <paramref name="openAICompatibleParameters"/> is null. </exception>
-        public OpenAICompatibleVectorizer(string vectorizerName, OpenAICompatibleVectorizerParameters openAICompatibleParameters) : base(vectorizerName, VectorSearchVectorizerKind.OpenAICompatible)
+        public OpenAICompatibleVectorizer(string vectorizerName, OpenAICompatibleVectorizerParameters openAICompatibleParameters) : base(vectorizerName, VectorSearchVectorizerKind.OpenAiCompatible)
         {
             Argument.AssertNotNull(vectorizerName, nameof(vectorizerName));
             Argument.AssertNotNull(openAICompatibleParameters, nameof(openAICompatibleParameters));

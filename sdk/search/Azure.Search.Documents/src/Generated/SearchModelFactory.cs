@@ -1822,7 +1822,7 @@ namespace Azure.Search.Documents.Models
         /// <returns> A new <see cref="Indexes.Models.OpenAICompatibleVectorizer"/> instance for mocking. </returns>
         public static OpenAICompatibleVectorizer OpenAICompatibleVectorizer(string vectorizerName = default, OpenAICompatibleVectorizerParameters openAICompatibleParameters = default)
         {
-            return new OpenAICompatibleVectorizer(vectorizerName, VectorSearchVectorizerKind.OpenAICompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
+            return new OpenAICompatibleVectorizer(vectorizerName, VectorSearchVectorizerKind.OpenAiCompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
         }
 
         /// <summary> Connection parameters for a direct OpenAI-compatible embeddings endpoint. Creation requires exactly one of nonempty headers or managedIdentityAudience. Updates can omit headers to preserve credentials for an unchanged connection and embedding profile. </summary>
@@ -2256,7 +2256,7 @@ namespace Azure.Search.Documents.Models
         /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseAzureOpenAIModel"/> instance for mocking. </returns>
         public static KnowledgeBaseAzureOpenAIModel KnowledgeBaseAzureOpenAIModel(AzureOpenAIVectorizerParameters azureOpenAIParameters = default)
         {
-            return new KnowledgeBaseAzureOpenAIModel(KnowledgeBaseModelKind.AzureOpenAI, additionalBinaryDataProperties: null, azureOpenAIParameters);
+            return new KnowledgeBaseAzureOpenAIModel(KnowledgeBaseModelKind.AzureOpenAi, additionalBinaryDataProperties: null, azureOpenAIParameters);
         }
 
         /// <summary> Specifies a customer-controlled OpenAI-compatible model for knowledge base retrieval or Minimal-mode knowledge source image verbalization. For retrieval, the model profile selects Chat Completions or Responses. Not supported for Standard/CU extraction or knowledge bases with Web knowledge sources. </summary>
@@ -2264,7 +2264,7 @@ namespace Azure.Search.Documents.Models
         /// <returns> A new <see cref="Indexes.Models.KnowledgeBaseOpenAICompatibleModel"/> instance for mocking. </returns>
         public static KnowledgeBaseOpenAICompatibleModel KnowledgeBaseOpenAICompatibleModel(KnowledgeBaseOpenAICompatibleParameters openAICompatibleParameters = default)
         {
-            return new KnowledgeBaseOpenAICompatibleModel(KnowledgeBaseModelKind.OpenAICompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
+            return new KnowledgeBaseOpenAICompatibleModel(KnowledgeBaseModelKind.OpenAiCompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
         }
 
         /// <summary> Connection parameters for an OpenAI-compatible Chat Completions or Responses endpoint. Creation requires exactly one of nonempty headers or managedIdentityAudience. Updates can omit headers to preserve credentials for an unchanged connection and model profile. </summary>
@@ -2543,7 +2543,7 @@ namespace Azure.Search.Documents.Models
         /// <returns> A new <see cref="KnowledgeBases.Models.KnowledgeSourceOpenAICompatibleVectorizer"/> instance for mocking. </returns>
         public static KnowledgeSourceOpenAICompatibleVectorizer KnowledgeSourceOpenAICompatibleVectorizer(OpenAICompatibleVectorizerParameters openAICompatibleParameters = default)
         {
-            return new KnowledgeSourceOpenAICompatibleVectorizer(VectorSearchVectorizerKind.OpenAICompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
+            return new KnowledgeSourceOpenAICompatibleVectorizer(VectorSearchVectorizerKind.OpenAiCompatible, additionalBinaryDataProperties: null, openAICompatibleParameters);
         }
 
         /// <summary> Specifies the Azure OpenAI resource used to vectorize a query string. </summary>
@@ -2929,7 +2929,7 @@ namespace Azure.Search.Documents.Models
             return new WorkIQKnowledgeSource(
                 name,
                 description,
-                KnowledgeSourceKind.WorkIQ,
+                KnowledgeSourceKind.WorkIq,
                 resultsProcessing,
                 eTag,
                 encryptionKey,
@@ -5233,7 +5233,7 @@ namespace Azure.Search.Documents.Models
                 rerankerThreshold,
                 resultsProcessing,
                 maxOutputDocuments,
-                KnowledgeSourceKind.WorkIQ,
+                KnowledgeSourceKind.WorkIq,
                 enableImageServing,
                 additionalBinaryDataProperties: null);
         }
@@ -5830,7 +5830,7 @@ namespace Azure.Search.Documents.Models
         {
             return new KnowledgeBaseWorkIQActivityRecord(
                 id,
-                KnowledgeBaseActivityRecordType.WorkIQ,
+                KnowledgeBaseActivityRecordType.WorkIq,
                 startedOn,
                 completedOn,
                 elapsedMs,
@@ -6389,7 +6389,7 @@ namespace Azure.Search.Documents.Models
             sourceData ??= new ChangeTrackingDictionary<string, BinaryData>();
 
             return new KnowledgeBaseWorkIQReference(
-                KnowledgeBaseReferenceType.WorkIQ,
+                KnowledgeBaseReferenceType.WorkIq,
                 id,
                 activitySource,
                 sourceData,

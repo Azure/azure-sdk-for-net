@@ -16,13 +16,13 @@ namespace Azure.Search.Documents.Indexes.Models
     {
         private readonly string _value;
         /// <summary> Refers to a base model trained with a 50,000 token vocabulary, often used in general natural language processing tasks. </summary>
-        private const string R50kBaseValue = "r50k_base";
+        private const string R50KBaseValue = "r50k_base";
         /// <summary> A base model with a 50,000 token vocabulary, optimized for prompt-based tasks. </summary>
-        private const string P50kBaseValue = "p50k_base";
+        private const string P50KBaseValue = "p50k_base";
         /// <summary> Similar to p50k_base but fine-tuned for editing or rephrasing tasks with a 50,000 token vocabulary. </summary>
-        private const string P50kEditValue = "p50k_edit";
+        private const string P50KEditValue = "p50k_edit";
         /// <summary> A base model with a 100,000 token vocabulary. </summary>
-        private const string CL100kBaseValue = "cl100k_base";
+        private const string Cl100KBaseValue = "cl100k_base";
 
         /// <summary> Initializes a new instance of <see cref="SplitSkillEncoderModelName"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -35,16 +35,16 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <summary> Refers to a base model trained with a 50,000 token vocabulary, often used in general natural language processing tasks. </summary>
-        public static SplitSkillEncoderModelName R50kBase { get; } = new SplitSkillEncoderModelName(R50kBaseValue);
+        public static SplitSkillEncoderModelName R50KBase { get; } = new SplitSkillEncoderModelName(R50KBaseValue);
 
         /// <summary> A base model with a 50,000 token vocabulary, optimized for prompt-based tasks. </summary>
-        public static SplitSkillEncoderModelName P50kBase { get; } = new SplitSkillEncoderModelName(P50kBaseValue);
+        public static SplitSkillEncoderModelName P50KBase { get; } = new SplitSkillEncoderModelName(P50KBaseValue);
 
         /// <summary> Similar to p50k_base but fine-tuned for editing or rephrasing tasks with a 50,000 token vocabulary. </summary>
-        public static SplitSkillEncoderModelName P50kEdit { get; } = new SplitSkillEncoderModelName(P50kEditValue);
+        public static SplitSkillEncoderModelName P50KEdit { get; } = new SplitSkillEncoderModelName(P50KEditValue);
 
         /// <summary> A base model with a 100,000 token vocabulary. </summary>
-        public static SplitSkillEncoderModelName CL100kBase { get; } = new SplitSkillEncoderModelName(CL100kBaseValue);
+        public static SplitSkillEncoderModelName Cl100KBase { get; } = new SplitSkillEncoderModelName(Cl100KBaseValue);
 
         /// <summary> Determines if two <see cref="SplitSkillEncoderModelName"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

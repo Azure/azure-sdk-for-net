@@ -18,7 +18,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Conversation task kind. </summary>
         private const string ConversationValue = "Conversation";
         /// <summary> Conversation task kind. </summary>
-        private const string ConversationalAIValue = "ConversationalAI";
+        private const string ConversationalAiValue = "ConversationalAI";
 
         /// <summary> Initializes a new instance of <see cref="AnalyzeConversationInputKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static AnalyzeConversationInputKind Conversation { get; } = new AnalyzeConversationInputKind(ConversationValue);
 
         /// <summary> Conversation task kind. </summary>
-        public static AnalyzeConversationInputKind ConversationalAI { get; } = new AnalyzeConversationInputKind(ConversationalAIValue);
+        public static AnalyzeConversationInputKind ConversationalAi { get; } = new AnalyzeConversationInputKind(ConversationalAiValue);
 
         /// <summary> Determines if two <see cref="AnalyzeConversationInputKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

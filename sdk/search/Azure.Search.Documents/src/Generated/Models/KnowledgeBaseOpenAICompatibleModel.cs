@@ -17,7 +17,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Initializes a new instance of <see cref="KnowledgeBaseOpenAICompatibleModel"/>. </summary>
         /// <param name="openAICompatibleParameters"> Connection and authentication parameters for the OpenAI-compatible endpoint. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="openAICompatibleParameters"/> is null. </exception>
-        public KnowledgeBaseOpenAICompatibleModel(KnowledgeBaseOpenAICompatibleParameters openAICompatibleParameters) : base(KnowledgeBaseModelKind.OpenAICompatible)
+        public KnowledgeBaseOpenAICompatibleModel(KnowledgeBaseOpenAICompatibleParameters openAICompatibleParameters) : base(KnowledgeBaseModelKind.OpenAiCompatible)
         {
             Argument.AssertNotNull(openAICompatibleParameters, nameof(openAICompatibleParameters));
 

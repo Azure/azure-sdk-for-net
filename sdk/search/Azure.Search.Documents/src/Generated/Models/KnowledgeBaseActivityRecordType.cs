@@ -30,7 +30,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <summary> Remote SharePoint retrieval activity. </summary>
         private const string RemoteSharePointValue = "remoteSharePoint";
         /// <summary> WorkIQ retrieval activity. </summary>
-        private const string WorkIQValue = "workIQ";
+        private const string WorkIqValue = "workIQ";
         /// <summary> Fabric Data Agent retrieval activity. </summary>
         private const string FabricDataAgentValue = "fabricDataAgent";
         /// <summary> Fabric Ontology retrieval activity. </summary>
@@ -82,7 +82,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         public static KnowledgeBaseActivityRecordType RemoteSharePoint { get; } = new KnowledgeBaseActivityRecordType(RemoteSharePointValue);
 
         /// <summary> WorkIQ retrieval activity. </summary>
-        public static KnowledgeBaseActivityRecordType WorkIQ { get; } = new KnowledgeBaseActivityRecordType(WorkIQValue);
+        public static KnowledgeBaseActivityRecordType WorkIq { get; } = new KnowledgeBaseActivityRecordType(WorkIqValue);
 
         /// <summary> Fabric Data Agent retrieval activity. </summary>
         public static KnowledgeBaseActivityRecordType FabricDataAgent { get; } = new KnowledgeBaseActivityRecordType(FabricDataAgentValue);

@@ -38,7 +38,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Organization category. </summary>
         private const string OrganizationValue = "Organization";
         /// <summary> ABA routing number category. </summary>
-        private const string ABARoutingNumberValue = "ABARoutingNumber";
+        private const string AbaRoutingNumberValue = "ABARoutingNumber";
         /// <summary> Bank account number category. </summary>
         private const string BankAccountNumberValue = "BankAccountNumber";
         /// <summary> Date of birth category. </summary>
@@ -46,7 +46,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> International Bank Account Number category. </summary>
         private const string InternationalBankingAccountNumberValue = "InternationalBankingAccountNumber";
         /// <summary> SWIFT code category. </summary>
-        private const string SWIFTCodeValue = "SWIFTCode";
+        private const string SwiftCodeValue = "SWIFTCode";
         /// <summary> Vehicle identification number category. </summary>
         private const string VehicleIdentificationNumberValue = "VehicleIdentificationNumber";
         /// <summary> Age category. </summary>
@@ -58,19 +58,19 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Government issued ID category. </summary>
         private const string GovernmentIssuedIdValue = "GovernmentIssuedId";
         /// <summary> Card verification value category. </summary>
-        private const string CVVValue = "CVV";
+        private const string CvvValue = "CVV";
         /// <summary> Health card number category. </summary>
         private const string HealthCardNumberValue = "HealthCardNumber";
         /// <summary> CA Social insurance number category. </summary>
-        private const string CASocialInsuranceNumberValue = "CASocialInsuranceNumber";
+        private const string CaSocialInsuranceNumberValue = "CASocialInsuranceNumber";
         /// <summary> US Medicare beneficiary ID category. </summary>
-        private const string USMedicareBeneficiaryIdValue = "USMedicareBeneficiaryId";
+        private const string UsMedicareBeneficiaryIdValue = "USMedicareBeneficiaryId";
         /// <summary> Github account category. </summary>
         private const string GithubAccountValue = "GithubAccount";
         /// <summary> Location category. </summary>
         private const string LocationValue = "Location";
         /// <summary> GPE category. </summary>
-        private const string GPEValue = "GPE";
+        private const string GpeValue = "GPE";
 
         /// <summary> Initializes a new instance of <see cref="ConversationPiiCategoryExclusions"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -116,7 +116,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategoryExclusions Organization { get; } = new ConversationPiiCategoryExclusions(OrganizationValue);
 
         /// <summary> ABA routing number category. </summary>
-        public static ConversationPiiCategoryExclusions ABARoutingNumber { get; } = new ConversationPiiCategoryExclusions(ABARoutingNumberValue);
+        public static ConversationPiiCategoryExclusions AbaRoutingNumber { get; } = new ConversationPiiCategoryExclusions(AbaRoutingNumberValue);
 
         /// <summary> Bank account number category. </summary>
         public static ConversationPiiCategoryExclusions BankAccountNumber { get; } = new ConversationPiiCategoryExclusions(BankAccountNumberValue);
@@ -128,7 +128,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategoryExclusions InternationalBankingAccountNumber { get; } = new ConversationPiiCategoryExclusions(InternationalBankingAccountNumberValue);
 
         /// <summary> SWIFT code category. </summary>
-        public static ConversationPiiCategoryExclusions SWIFTCode { get; } = new ConversationPiiCategoryExclusions(SWIFTCodeValue);
+        public static ConversationPiiCategoryExclusions SwiftCode { get; } = new ConversationPiiCategoryExclusions(SwiftCodeValue);
 
         /// <summary> Vehicle identification number category. </summary>
         public static ConversationPiiCategoryExclusions VehicleIdentificationNumber { get; } = new ConversationPiiCategoryExclusions(VehicleIdentificationNumberValue);
@@ -146,16 +146,16 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategoryExclusions GovernmentIssuedId { get; } = new ConversationPiiCategoryExclusions(GovernmentIssuedIdValue);
 
         /// <summary> Card verification value category. </summary>
-        public static ConversationPiiCategoryExclusions CVV { get; } = new ConversationPiiCategoryExclusions(CVVValue);
+        public static ConversationPiiCategoryExclusions Cvv { get; } = new ConversationPiiCategoryExclusions(CvvValue);
 
         /// <summary> Health card number category. </summary>
         public static ConversationPiiCategoryExclusions HealthCardNumber { get; } = new ConversationPiiCategoryExclusions(HealthCardNumberValue);
 
         /// <summary> CA Social insurance number category. </summary>
-        public static ConversationPiiCategoryExclusions CASocialInsuranceNumber { get; } = new ConversationPiiCategoryExclusions(CASocialInsuranceNumberValue);
+        public static ConversationPiiCategoryExclusions CaSocialInsuranceNumber { get; } = new ConversationPiiCategoryExclusions(CaSocialInsuranceNumberValue);
 
         /// <summary> US Medicare beneficiary ID category. </summary>
-        public static ConversationPiiCategoryExclusions USMedicareBeneficiaryId { get; } = new ConversationPiiCategoryExclusions(USMedicareBeneficiaryIdValue);
+        public static ConversationPiiCategoryExclusions UsMedicareBeneficiaryId { get; } = new ConversationPiiCategoryExclusions(UsMedicareBeneficiaryIdValue);
 
         /// <summary> Github account category. </summary>
         public static ConversationPiiCategoryExclusions GithubAccount { get; } = new ConversationPiiCategoryExclusions(GithubAccountValue);
@@ -164,7 +164,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategoryExclusions Location { get; } = new ConversationPiiCategoryExclusions(LocationValue);
 
         /// <summary> GPE category. </summary>
-        public static ConversationPiiCategoryExclusions GPE { get; } = new ConversationPiiCategoryExclusions(GPEValue);
+        public static ConversationPiiCategoryExclusions Gpe { get; } = new ConversationPiiCategoryExclusions(GpeValue);
 
         /// <summary> Determines if two <see cref="ConversationPiiCategoryExclusions"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

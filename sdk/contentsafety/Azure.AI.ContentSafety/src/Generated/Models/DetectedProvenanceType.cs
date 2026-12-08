@@ -15,7 +15,7 @@ namespace Azure.AI.ContentSafety
     {
         private readonly string _value;
         /// <summary> Provenance came from a C2PA Content Credential (manifest). </summary>
-        private const string C2PAValue = "C2PA";
+        private const string C2PaValue = "C2PA";
         /// <summary> Provenance came from an imperceptible watermark. </summary>
         private const string WatermarkValue = "Watermark";
 
@@ -30,7 +30,7 @@ namespace Azure.AI.ContentSafety
         }
 
         /// <summary> Provenance came from a C2PA Content Credential (manifest). </summary>
-        public static DetectedProvenanceType C2PA { get; } = new DetectedProvenanceType(C2PAValue);
+        public static DetectedProvenanceType C2Pa { get; } = new DetectedProvenanceType(C2PaValue);
 
         /// <summary> Provenance came from an imperceptible watermark. </summary>
         public static DetectedProvenanceType Watermark { get; } = new DetectedProvenanceType(WatermarkValue);

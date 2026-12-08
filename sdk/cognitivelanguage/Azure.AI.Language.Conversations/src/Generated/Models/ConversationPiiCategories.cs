@@ -38,7 +38,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Organization category. </summary>
         private const string OrganizationValue = "Organization";
         /// <summary> ABA routing number category. </summary>
-        private const string ABARoutingNumberValue = "ABARoutingNumber";
+        private const string AbaRoutingNumberValue = "ABARoutingNumber";
         /// <summary> Bank account number category. </summary>
         private const string BankAccountNumberValue = "BankAccountNumber";
         /// <summary> Date of birth category. </summary>
@@ -46,7 +46,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> International Bank Account Number category. </summary>
         private const string InternationalBankingAccountNumberValue = "InternationalBankingAccountNumber";
         /// <summary> SWIFT code category. </summary>
-        private const string SWIFTCodeValue = "SWIFTCode";
+        private const string SwiftCodeValue = "SWIFTCode";
         /// <summary> Vehicle identification number category. </summary>
         private const string VehicleIdentificationNumberValue = "VehicleIdentificationNumber";
         /// <summary> Age category. </summary>
@@ -58,19 +58,19 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Government issued ID category. </summary>
         private const string GovernmentIssuedIdValue = "GovernmentIssuedId";
         /// <summary> Card verification value category. </summary>
-        private const string CVVValue = "CVV";
+        private const string CvvValue = "CVV";
         /// <summary> Health card number category. </summary>
         private const string HealthCardNumberValue = "HealthCardNumber";
         /// <summary> CA Social insurance number category. </summary>
-        private const string CASocialInsuranceNumberValue = "CASocialInsuranceNumber";
+        private const string CaSocialInsuranceNumberValue = "CASocialInsuranceNumber";
         /// <summary> US Medicare beneficiary ID category. </summary>
-        private const string USMedicareBeneficiaryIdValue = "USMedicareBeneficiaryId";
+        private const string UsMedicareBeneficiaryIdValue = "USMedicareBeneficiaryId";
         /// <summary> Github account category. </summary>
         private const string GithubAccountValue = "GithubAccount";
         /// <summary> Location category. </summary>
         private const string LocationValue = "Location";
         /// <summary> GPE category. </summary>
-        private const string GPEValue = "GPE";
+        private const string GpeValue = "GPE";
         /// <summary> All categories. </summary>
         private const string AllValue = "All";
         /// <summary> Default categories. </summary>
@@ -120,7 +120,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategories Organization { get; } = new ConversationPiiCategories(OrganizationValue);
 
         /// <summary> ABA routing number category. </summary>
-        public static ConversationPiiCategories ABARoutingNumber { get; } = new ConversationPiiCategories(ABARoutingNumberValue);
+        public static ConversationPiiCategories AbaRoutingNumber { get; } = new ConversationPiiCategories(AbaRoutingNumberValue);
 
         /// <summary> Bank account number category. </summary>
         public static ConversationPiiCategories BankAccountNumber { get; } = new ConversationPiiCategories(BankAccountNumberValue);
@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategories InternationalBankingAccountNumber { get; } = new ConversationPiiCategories(InternationalBankingAccountNumberValue);
 
         /// <summary> SWIFT code category. </summary>
-        public static ConversationPiiCategories SWIFTCode { get; } = new ConversationPiiCategories(SWIFTCodeValue);
+        public static ConversationPiiCategories SwiftCode { get; } = new ConversationPiiCategories(SwiftCodeValue);
 
         /// <summary> Vehicle identification number category. </summary>
         public static ConversationPiiCategories VehicleIdentificationNumber { get; } = new ConversationPiiCategories(VehicleIdentificationNumberValue);
@@ -150,16 +150,16 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategories GovernmentIssuedId { get; } = new ConversationPiiCategories(GovernmentIssuedIdValue);
 
         /// <summary> Card verification value category. </summary>
-        public static ConversationPiiCategories CVV { get; } = new ConversationPiiCategories(CVVValue);
+        public static ConversationPiiCategories Cvv { get; } = new ConversationPiiCategories(CvvValue);
 
         /// <summary> Health card number category. </summary>
         public static ConversationPiiCategories HealthCardNumber { get; } = new ConversationPiiCategories(HealthCardNumberValue);
 
         /// <summary> CA Social insurance number category. </summary>
-        public static ConversationPiiCategories CASocialInsuranceNumber { get; } = new ConversationPiiCategories(CASocialInsuranceNumberValue);
+        public static ConversationPiiCategories CaSocialInsuranceNumber { get; } = new ConversationPiiCategories(CaSocialInsuranceNumberValue);
 
         /// <summary> US Medicare beneficiary ID category. </summary>
-        public static ConversationPiiCategories USMedicareBeneficiaryId { get; } = new ConversationPiiCategories(USMedicareBeneficiaryIdValue);
+        public static ConversationPiiCategories UsMedicareBeneficiaryId { get; } = new ConversationPiiCategories(UsMedicareBeneficiaryIdValue);
 
         /// <summary> Github account category. </summary>
         public static ConversationPiiCategories GithubAccount { get; } = new ConversationPiiCategories(GithubAccountValue);
@@ -168,7 +168,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategories Location { get; } = new ConversationPiiCategories(LocationValue);
 
         /// <summary> GPE category. </summary>
-        public static ConversationPiiCategories GPE { get; } = new ConversationPiiCategories(GPEValue);
+        public static ConversationPiiCategories Gpe { get; } = new ConversationPiiCategories(GpeValue);
 
         /// <summary> All categories. </summary>
         public static ConversationPiiCategories All { get; } = new ConversationPiiCategories(AllValue);

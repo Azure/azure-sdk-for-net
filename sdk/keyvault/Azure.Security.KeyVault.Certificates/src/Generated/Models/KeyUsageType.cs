@@ -26,7 +26,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
         /// <summary> Indicates that the certificate key can be used to sign certificates. </summary>
         private const string KeyCertSignValue = "keyCertSign";
         /// <summary> Indicates that the certificate key can be used to sign a certificate revocation list. </summary>
-        private const string CRLSignValue = "cRLSign";
+        private const string CRlSignValue = "cRLSign";
         /// <summary> Indicates that the certificate key can be used for encryption only. </summary>
         private const string EncipherOnlyValue = "encipherOnly";
         /// <summary> Indicates that the certificate key can be used for decryption only. </summary>
@@ -58,7 +58,7 @@ namespace Azure.Security.KeyVault.Certificates.Models
         public static KeyUsageType KeyCertSign { get; } = new KeyUsageType(KeyCertSignValue);
 
         /// <summary> Indicates that the certificate key can be used to sign a certificate revocation list. </summary>
-        public static KeyUsageType CRLSign { get; } = new KeyUsageType(CRLSignValue);
+        public static KeyUsageType CRlSign { get; } = new KeyUsageType(CRlSignValue);
 
         /// <summary> Indicates that the certificate key can be used for encryption only. </summary>
         public static KeyUsageType EncipherOnly { get; } = new KeyUsageType(EncipherOnlyValue);

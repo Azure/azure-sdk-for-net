@@ -14,7 +14,7 @@ namespace Azure.AI.Language.Conversations.Models
     public partial class PiiOperationAction : AnalyzeConversationOperationAction
     {
         /// <summary> Initializes a new instance of <see cref="PiiOperationAction"/>. </summary>
-        public PiiOperationAction() : base(AnalyzeConversationOperationActionKind.ConversationalPIITask)
+        public PiiOperationAction() : base(AnalyzeConversationOperationActionKind.ConversationalPiiTask)
         {
         }
 

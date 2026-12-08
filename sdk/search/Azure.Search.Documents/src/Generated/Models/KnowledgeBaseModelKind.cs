@@ -16,9 +16,9 @@ namespace Azure.Search.Documents.Indexes.Models
     {
         private readonly string _value;
         /// <summary> Use Azure Open AI models for query planning. </summary>
-        private const string AzureOpenAIValue = "azureOpenAI";
+        private const string AzureOpenAiValue = "azureOpenAI";
         /// <summary> Use a customer-controlled OpenAI-compatible endpoint for knowledge base retrieval or knowledge source image verbalization. </summary>
-        private const string OpenAICompatibleValue = "openAICompatible";
+        private const string OpenAiCompatibleValue = "openAICompatible";
         /// <summary> Use Microsoft Retriever 1 for query planning and retrieval. </summary>
         private const string MicrosoftRetriever1Value = "microsoftRetriever1";
 
@@ -33,10 +33,10 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <summary> Use Azure Open AI models for query planning. </summary>
-        public static KnowledgeBaseModelKind AzureOpenAI { get; } = new KnowledgeBaseModelKind(AzureOpenAIValue);
+        public static KnowledgeBaseModelKind AzureOpenAi { get; } = new KnowledgeBaseModelKind(AzureOpenAiValue);
 
         /// <summary> Use a customer-controlled OpenAI-compatible endpoint for knowledge base retrieval or knowledge source image verbalization. </summary>
-        public static KnowledgeBaseModelKind OpenAICompatible { get; } = new KnowledgeBaseModelKind(OpenAICompatibleValue);
+        public static KnowledgeBaseModelKind OpenAiCompatible { get; } = new KnowledgeBaseModelKind(OpenAiCompatibleValue);
 
         /// <summary> Use Microsoft Retriever 1 for query planning and retrieval. </summary>
         public static KnowledgeBaseModelKind MicrosoftRetriever1 { get; } = new KnowledgeBaseModelKind(MicrosoftRetriever1Value);

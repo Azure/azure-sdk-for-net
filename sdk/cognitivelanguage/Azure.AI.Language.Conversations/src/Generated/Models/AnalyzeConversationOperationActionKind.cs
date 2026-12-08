@@ -18,7 +18,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Conversational Summarization Task. </summary>
         private const string ConversationalSummarizationTaskValue = "ConversationalSummarizationTask";
         /// <summary> Conversational PII Task. </summary>
-        private const string ConversationalPIITaskValue = "ConversationalPIITask";
+        private const string ConversationalPiiTaskValue = "ConversationalPIITask";
         /// <summary> Custom Conversational Summarization Task. </summary>
         private const string CustomConversationalSummarizationTaskValue = "CustomConversationalSummarizationTask";
 
@@ -36,7 +36,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static AnalyzeConversationOperationActionKind ConversationalSummarizationTask { get; } = new AnalyzeConversationOperationActionKind(ConversationalSummarizationTaskValue);
 
         /// <summary> Conversational PII Task. </summary>
-        public static AnalyzeConversationOperationActionKind ConversationalPIITask { get; } = new AnalyzeConversationOperationActionKind(ConversationalPIITaskValue);
+        public static AnalyzeConversationOperationActionKind ConversationalPiiTask { get; } = new AnalyzeConversationOperationActionKind(ConversationalPiiTaskValue);
 
         /// <summary> Custom Conversational Summarization Task. </summary>
         public static AnalyzeConversationOperationActionKind CustomConversationalSummarizationTask { get; } = new AnalyzeConversationOperationActionKind(CustomConversationalSummarizationTaskValue);

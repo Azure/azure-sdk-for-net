@@ -15,7 +15,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
     {
         /// <summary> Initializes a new instance of <see cref="KnowledgeBaseWorkIQActivityRecord"/>. </summary>
         /// <param name="id"> The ID of the activity record. </param>
-        internal KnowledgeBaseWorkIQActivityRecord(int id) : base(id, KnowledgeBaseActivityRecordType.WorkIQ)
+        internal KnowledgeBaseWorkIQActivityRecord(int id) : base(id, KnowledgeBaseActivityRecordType.WorkIq)
         {
         }
 

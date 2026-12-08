@@ -15,7 +15,7 @@ namespace Azure.AI.Language.Conversations.Models
     {
         /// <summary> Initializes a new instance of <see cref="ConversationalAITaskResult"/>. </summary>
         /// <param name="result"> Represents the conversational analysis response. </param>
-        internal ConversationalAITaskResult(ConversationalAIResult result) : base(AnalyzeConversationResultKind.ConversationalAIResult)
+        internal ConversationalAITaskResult(ConversationalAIResult result) : base(AnalyzeConversationResultKind.ConversationalAiResult)
         {
             Result = result;
         }

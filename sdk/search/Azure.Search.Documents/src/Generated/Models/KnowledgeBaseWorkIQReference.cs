@@ -16,7 +16,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <summary> Initializes a new instance of <see cref="KnowledgeBaseWorkIQReference"/>. </summary>
         /// <param name="id"> The ID of the reference. </param>
         /// <param name="activitySource"> The source activity ID for the reference. </param>
-        internal KnowledgeBaseWorkIQReference(string id, int activitySource) : base(KnowledgeBaseReferenceType.WorkIQ, id, activitySource)
+        internal KnowledgeBaseWorkIQReference(string id, int activitySource) : base(KnowledgeBaseReferenceType.WorkIq, id, activitySource)
         {
         }
 

@@ -16,7 +16,7 @@ namespace Azure.AI.Projects
         /// <summary> Full weight model. </summary>
         private const string FullWeightValue = "FullWeight";
         /// <summary> LoRA adapter weights. </summary>
-        private const string LoRAValue = "LoRA";
+        private const string LoRaValue = "LoRA";
         /// <summary> Draft model weights. </summary>
         private const string DraftModelValue = "DraftModel";
 
@@ -34,7 +34,7 @@ namespace Azure.AI.Projects
         public static FoundryModelWeightType FullWeight { get; } = new FoundryModelWeightType(FullWeightValue);
 
         /// <summary> LoRA adapter weights. </summary>
-        public static FoundryModelWeightType LoRA { get; } = new FoundryModelWeightType(LoRAValue);
+        public static FoundryModelWeightType LoRa { get; } = new FoundryModelWeightType(LoRaValue);
 
         /// <summary> Draft model weights. </summary>
         public static FoundryModelWeightType DraftModel { get; } = new FoundryModelWeightType(DraftModelValue);

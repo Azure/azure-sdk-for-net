@@ -32,7 +32,7 @@ namespace Azure.AI.Language.Conversations
         /// <returns> A new <see cref="Models.ConversationalAITask"/> instance for mocking. </returns>
         public static ConversationalAITask ConversationalAITask(ConversationalAIAnalysisInput analysisInput = default, AIConversationLanguageUnderstandingActionContent parameters = default)
         {
-            return new ConversationalAITask(AnalyzeConversationInputKind.ConversationalAI, additionalBinaryDataProperties: null, analysisInput, parameters);
+            return new ConversationalAITask(AnalyzeConversationInputKind.ConversationalAi, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> The input ConversationItem and its optional parameters. </summary>
@@ -384,7 +384,7 @@ namespace Azure.AI.Language.Conversations
         /// <returns> A new <see cref="Models.ConversationalAITaskResult"/> instance for mocking. </returns>
         public static ConversationalAITaskResult ConversationalAITaskResult(ConversationalAIResult result = default)
         {
-            return new ConversationalAITaskResult(AnalyzeConversationResultKind.ConversationalAIResult, additionalBinaryDataProperties: null, result);
+            return new ConversationalAITaskResult(AnalyzeConversationResultKind.ConversationalAiResult, additionalBinaryDataProperties: null, result);
         }
 
         /// <summary> Represents the conversational analysis response. </summary>
@@ -1396,7 +1396,7 @@ namespace Azure.AI.Language.Conversations
         /// <returns> A new <see cref="Models.PiiOperationAction"/> instance for mocking. </returns>
         public static PiiOperationAction PiiOperationAction(string name = default, ConversationPiiActionContent actionContent = default)
         {
-            return new PiiOperationAction(name, AnalyzeConversationOperationActionKind.ConversationalPIITask, additionalBinaryDataProperties: null, actionContent);
+            return new PiiOperationAction(name, AnalyzeConversationOperationActionKind.ConversationalPiiTask, additionalBinaryDataProperties: null, actionContent);
         }
 
         /// <summary> Supported parameters for a conversational pii task. </summary>

@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> The length will be measured by character. </summary>
         private const string CharactersValue = "characters";
         /// <summary> The length will be measured by an AzureOpenAI tokenizer from the tiktoken library. </summary>
-        private const string AzureOpenAITokensValue = "azureOpenAITokens";
+        private const string AzureOpenAiTokensValue = "azureOpenAITokens";
 
         /// <summary> Initializes a new instance of <see cref="SplitSkillUnit"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -34,7 +34,7 @@ namespace Azure.Search.Documents.Indexes.Models
         public static SplitSkillUnit Characters { get; } = new SplitSkillUnit(CharactersValue);
 
         /// <summary> The length will be measured by an AzureOpenAI tokenizer from the tiktoken library. </summary>
-        public static SplitSkillUnit AzureOpenAITokens { get; } = new SplitSkillUnit(AzureOpenAITokensValue);
+        public static SplitSkillUnit AzureOpenAiTokens { get; } = new SplitSkillUnit(AzureOpenAiTokensValue);
 
         /// <summary> Determines if two <see cref="SplitSkillUnit"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

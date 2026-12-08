@@ -17,7 +17,7 @@ namespace Azure.Search.Documents.Indexes.Models
         /// <summary> Initializes a new instance of <see cref="KnowledgeBaseAzureOpenAIModel"/>. </summary>
         /// <param name="azureOpenAIParameters"> Azure OpenAI parameters. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="azureOpenAIParameters"/> is null. </exception>
-        public KnowledgeBaseAzureOpenAIModel(AzureOpenAIVectorizerParameters azureOpenAIParameters) : base(KnowledgeBaseModelKind.AzureOpenAI)
+        public KnowledgeBaseAzureOpenAIModel(AzureOpenAIVectorizerParameters azureOpenAIParameters) : base(KnowledgeBaseModelKind.AzureOpenAi)
         {
             Argument.AssertNotNull(azureOpenAIParameters, nameof(azureOpenAIParameters));
 

@@ -18,7 +18,7 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         /// <summary> Initializes a new instance of <see cref="KnowledgeSourceOpenAICompatibleVectorizer"/>. </summary>
         /// <param name="openAICompatibleParameters"> Connection, authentication, and embedding profile parameters. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="openAICompatibleParameters"/> is null. </exception>
-        public KnowledgeSourceOpenAICompatibleVectorizer(OpenAICompatibleVectorizerParameters openAICompatibleParameters) : base(VectorSearchVectorizerKind.OpenAICompatible)
+        public KnowledgeSourceOpenAICompatibleVectorizer(OpenAICompatibleVectorizerParameters openAICompatibleParameters) : base(VectorSearchVectorizerKind.OpenAiCompatible)
         {
             Argument.AssertNotNull(openAICompatibleParameters, nameof(openAICompatibleParameters));
 

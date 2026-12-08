@@ -95,7 +95,7 @@ namespace Azure.AI.Language.Text
         /// <summary> HR Personal Identification Number. </summary>
         private const string HrPersonalIdentificationNumberValue = "HRPersonalIdentificationNumber";
         /// <summary> HR Personal Identification OIB Number V2. </summary>
-        private const string HrPersonalIdentificationOIBNumberV2Value = "HRPersonalIdentificationOIBNumberV2";
+        private const string HrPersonalIdentificationOibNumberV2Value = "HRPersonalIdentificationOIBNumberV2";
         /// <summary> CY Identity Card. </summary>
         private const string CyIdentityCardValue = "CYIdentityCard";
         /// <summary> CY Tax Identification Number. </summary>
@@ -343,7 +343,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Email. </summary>
         private const string EmailValue = "Email";
         /// <summary> URL. </summary>
-        private const string URLValue = "URL";
+        private const string UriValue = "URL";
         /// <summary> Age. </summary>
         private const string AgeValue = "Age";
         /// <summary> Phone Number. </summary>
@@ -369,19 +369,19 @@ namespace Azure.AI.Language.Text
         /// <summary> Sort Code. 6-digit number used in the UK to identify a specific bank and branch where a bank account is held. </summary>
         private const string SortCodeValue = "SortCode";
         /// <summary> PIN. </summary>
-        private const string PINValue = "PIN";
+        private const string PinValue = "PIN";
         /// <summary> VIN. </summary>
-        private const string VINValue = "VIN";
+        private const string VinValue = "VIN";
         /// <summary> VIN. </summary>
         private const string VehicleIdentificationNumberValue = "VehicleIdentificationNumber";
         /// <summary> License Plate. </summary>
         private const string LicensePlateValue = "LicensePlate";
         /// <summary> KR Passport Number. </summary>
-        private const string KRPassportNumberValue = "KRPassportNumber";
+        private const string KrPassportNumberValue = "KRPassportNumber";
         /// <summary> KR Driver's License Number. </summary>
-        private const string KRDriversLicenseNumberValue = "KRDriversLicenseNumber";
+        private const string KrDriversLicenseNumberValue = "KRDriversLicenseNumber";
         /// <summary> KR Social Security Number. </summary>
-        private const string KRSocialSecurityNumberValue = "KRSocialSecurityNumber";
+        private const string KrSocialSecurityNumberValue = "KRSocialSecurityNumber";
         /// <summary> Government Issued ID. </summary>
         private const string GovernmentIssuedIdValue = "GovernmentIssuedId";
         /// <summary> Password. </summary>
@@ -391,11 +391,11 @@ namespace Azure.AI.Language.Text
         /// <summary> Zip Code. </summary>
         private const string ZipCodeValue = "ZipCode";
         /// <summary> Card Verification Value. </summary>
-        private const string CVVValue = "CVV";
+        private const string CvvValue = "CVV";
         /// <summary> Expiration Date. </summary>
         private const string ExpirationDateValue = "ExpirationDate";
         /// <summary> CA Social Identification Number. </summary>
-        private const string CASocialIdentificationNumberValue = "CASocialIdentificationNumber";
+        private const string CaSocialIdentificationNumberValue = "CASocialIdentificationNumber";
         /// <summary> Medicare Beneficiary ID. </summary>
         private const string MedicareBeneficiaryIdValue = "USMedicareBeneficiaryId";
         /// <summary> Location. </summary>
@@ -407,7 +407,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Airport. </summary>
         private const string AirportValue = "Airport";
         /// <summary> Geopolitical Entity. </summary>
-        private const string GPEValue = "GPE";
+        private const string GpeValue = "GPE";
         /// <summary> All PII categories. </summary>
         private const string AllValue = "All";
         /// <summary> Default PII categories for the language. </summary>
@@ -544,7 +544,7 @@ namespace Azure.AI.Language.Text
         public static PiiCategory HrPersonalIdentificationNumber { get; } = new PiiCategory(HrPersonalIdentificationNumberValue);
 
         /// <summary> HR Personal Identification OIB Number V2. </summary>
-        public static PiiCategory HrPersonalIdentificationOIBNumberV2 { get; } = new PiiCategory(HrPersonalIdentificationOIBNumberV2Value);
+        public static PiiCategory HrPersonalIdentificationOibNumberV2 { get; } = new PiiCategory(HrPersonalIdentificationOibNumberV2Value);
 
         /// <summary> CY Identity Card. </summary>
         public static PiiCategory CyIdentityCard { get; } = new PiiCategory(CyIdentityCardValue);
@@ -916,7 +916,7 @@ namespace Azure.AI.Language.Text
         public static PiiCategory Email { get; } = new PiiCategory(EmailValue);
 
         /// <summary> URL. </summary>
-        public static PiiCategory URL { get; } = new PiiCategory(URLValue);
+        public static PiiCategory Uri { get; } = new PiiCategory(UriValue);
 
         /// <summary> Age. </summary>
         public static PiiCategory Age { get; } = new PiiCategory(AgeValue);
@@ -955,10 +955,10 @@ namespace Azure.AI.Language.Text
         public static PiiCategory SortCode { get; } = new PiiCategory(SortCodeValue);
 
         /// <summary> PIN. </summary>
-        public static PiiCategory PIN { get; } = new PiiCategory(PINValue);
+        public static PiiCategory Pin { get; } = new PiiCategory(PinValue);
 
         /// <summary> VIN. </summary>
-        public static PiiCategory VIN { get; } = new PiiCategory(VINValue);
+        public static PiiCategory Vin { get; } = new PiiCategory(VinValue);
 
         /// <summary> VIN. </summary>
         public static PiiCategory VehicleIdentificationNumber { get; } = new PiiCategory(VehicleIdentificationNumberValue);
@@ -967,13 +967,13 @@ namespace Azure.AI.Language.Text
         public static PiiCategory LicensePlate { get; } = new PiiCategory(LicensePlateValue);
 
         /// <summary> KR Passport Number. </summary>
-        public static PiiCategory KRPassportNumber { get; } = new PiiCategory(KRPassportNumberValue);
+        public static PiiCategory KrPassportNumber { get; } = new PiiCategory(KrPassportNumberValue);
 
         /// <summary> KR Driver's License Number. </summary>
-        public static PiiCategory KRDriversLicenseNumber { get; } = new PiiCategory(KRDriversLicenseNumberValue);
+        public static PiiCategory KrDriversLicenseNumber { get; } = new PiiCategory(KrDriversLicenseNumberValue);
 
         /// <summary> KR Social Security Number. </summary>
-        public static PiiCategory KRSocialSecurityNumber { get; } = new PiiCategory(KRSocialSecurityNumberValue);
+        public static PiiCategory KrSocialSecurityNumber { get; } = new PiiCategory(KrSocialSecurityNumberValue);
 
         /// <summary> Government Issued ID. </summary>
         public static PiiCategory GovernmentIssuedId { get; } = new PiiCategory(GovernmentIssuedIdValue);
@@ -988,13 +988,13 @@ namespace Azure.AI.Language.Text
         public static PiiCategory ZipCode { get; } = new PiiCategory(ZipCodeValue);
 
         /// <summary> Card Verification Value. </summary>
-        public static PiiCategory CVV { get; } = new PiiCategory(CVVValue);
+        public static PiiCategory Cvv { get; } = new PiiCategory(CvvValue);
 
         /// <summary> Expiration Date. </summary>
         public static PiiCategory ExpirationDate { get; } = new PiiCategory(ExpirationDateValue);
 
         /// <summary> CA Social Identification Number. </summary>
-        public static PiiCategory CASocialIdentificationNumber { get; } = new PiiCategory(CASocialIdentificationNumberValue);
+        public static PiiCategory CaSocialIdentificationNumber { get; } = new PiiCategory(CaSocialIdentificationNumberValue);
 
         /// <summary> Medicare Beneficiary ID. </summary>
         public static PiiCategory MedicareBeneficiaryId { get; } = new PiiCategory(MedicareBeneficiaryIdValue);
@@ -1012,7 +1012,7 @@ namespace Azure.AI.Language.Text
         public static PiiCategory Airport { get; } = new PiiCategory(AirportValue);
 
         /// <summary> Geopolitical Entity. </summary>
-        public static PiiCategory GPE { get; } = new PiiCategory(GPEValue);
+        public static PiiCategory Gpe { get; } = new PiiCategory(GpeValue);
 
         /// <summary> All PII categories. </summary>
         public static PiiCategory All { get; } = new PiiCategory(AllValue);
