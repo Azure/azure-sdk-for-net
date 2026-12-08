@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerAvailabilityGroupData, SqlServerAvailabilityGroupResource>(new SqlServerAvailabilityGroupDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerAvailabilityGroupData, SqlServerAvailabilityGroupResource>(new SqlServerAvailabilityGroups.GetAllAsyncCollectionResultOfT(
                 _sqlServerAvailabilityGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ArcData
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerAvailabilityGroupData, SqlServerAvailabilityGroupResource>(new SqlServerAvailabilityGroupData0CollectionResultOfT(
+            return new PageableWrapper<SqlServerAvailabilityGroupData, SqlServerAvailabilityGroupResource>(new SqlServerAvailabilityGroups.GetAllCollectionResultOfT(
                 _sqlServerAvailabilityGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
