@@ -24,7 +24,6 @@ namespace Azure.Provisioning.RedisEnterprise
         private BicepValue<string> _statusDetails;
         private BicepValue<DateTimeOffset> _createdOn;
         private BicepValue<DateTimeOffset> _lastModifiedOn;
-        private BicepValue<DateTimeOffset> _rollbackEligibilityExpiresOn;
 
         /// <summary> Creates a new RedisEnterpriseMigrationProperties. </summary>
         public RedisEnterpriseMigrationProperties()
@@ -91,16 +90,6 @@ namespace Azure.Provisioning.RedisEnterprise
             }
         }
 
-        /// <summary> Gets the RollbackEligibilityExpiresOn. </summary>
-        public BicepValue<DateTimeOffset> RollbackEligibilityExpiresOn
-        {
-            get
-            {
-                Initialize();
-                return _rollbackEligibilityExpiresOn;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for RedisEnterpriseMigrationProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -111,7 +100,6 @@ namespace Azure.Provisioning.RedisEnterprise
             _statusDetails = DefineProperty<string>(nameof(StatusDetails), new string[] { "statusDetails" }, isOutput: true);
             _createdOn = DefineProperty<DateTimeOffset>(nameof(CreatedOn), new string[] { "creationTime" }, isOutput: true, format: "O");
             _lastModifiedOn = DefineProperty<DateTimeOffset>(nameof(LastModifiedOn), new string[] { "lastModifiedTime" }, isOutput: true, format: "O");
-            _rollbackEligibilityExpiresOn = DefineProperty<DateTimeOffset>(nameof(RollbackEligibilityExpiresOn), new string[] { "rollbackEligibleUntil" }, isOutput: true, format: "O");
             DefineAdditionalProperties();
         }
 

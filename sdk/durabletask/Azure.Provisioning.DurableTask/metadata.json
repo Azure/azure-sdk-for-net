@@ -1,5 +1,5 @@
 {
   "apiVersions": {
-    "Microsoft.DurableTask": "2026-07-01-preview"
+    "Microsoft.DurableTask": "2026-02-01"
   }
 }

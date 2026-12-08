@@ -15,9 +15,9 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class IaasVmProtectedItemExtendedInfo : ProvisionableConstruct
     {
         private BicepValue<DateTimeOffset> _oldestRecoverOn;
-        private BicepValue<DateTimeOffset> _oldestRecoveryPointInVaultOn;
-        private BicepValue<DateTimeOffset> _oldestRecoveryPointInArchiveOn;
-        private BicepValue<DateTimeOffset> _newestRecoveryPointInArchiveOn;
+        private BicepValue<DateTimeOffset> _oldestRecoverOnInVault;
+        private BicepValue<DateTimeOffset> _oldestRecoverOnInArchive;
+        private BicepValue<DateTimeOffset> _newestRecoverOnInArchive;
         private BicepValue<int> _recoveryPointCount;
         private BicepValue<bool> _isPolicyInconsistent;
 
@@ -41,48 +41,48 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
-        /// <summary> Gets or sets the OldestRecoveryPointInVaultOn. </summary>
-        public BicepValue<DateTimeOffset> OldestRecoveryPointInVaultOn
+        /// <summary> Gets or sets the OldestRecoverOnInVault. </summary>
+        public BicepValue<DateTimeOffset> OldestRecoverOnInVault
         {
             get
             {
                 Initialize();
-                return _oldestRecoveryPointInVaultOn;
+                return _oldestRecoverOnInVault;
             }
             set
             {
                 Initialize();
-                _oldestRecoveryPointInVaultOn.Assign(value);
+                _oldestRecoverOnInVault.Assign(value);
             }
         }
 
-        /// <summary> Gets or sets the OldestRecoveryPointInArchiveOn. </summary>
-        public BicepValue<DateTimeOffset> OldestRecoveryPointInArchiveOn
+        /// <summary> Gets or sets the OldestRecoverOnInArchive. </summary>
+        public BicepValue<DateTimeOffset> OldestRecoverOnInArchive
         {
             get
             {
                 Initialize();
-                return _oldestRecoveryPointInArchiveOn;
+                return _oldestRecoverOnInArchive;
             }
             set
             {
                 Initialize();
-                _oldestRecoveryPointInArchiveOn.Assign(value);
+                _oldestRecoverOnInArchive.Assign(value);
             }
         }
 
-        /// <summary> Gets or sets the NewestRecoveryPointInArchiveOn. </summary>
-        public BicepValue<DateTimeOffset> NewestRecoveryPointInArchiveOn
+        /// <summary> Gets or sets the NewestRecoverOnInArchive. </summary>
+        public BicepValue<DateTimeOffset> NewestRecoverOnInArchive
         {
             get
             {
                 Initialize();
-                return _newestRecoveryPointInArchiveOn;
+                return _newestRecoverOnInArchive;
             }
             set
             {
                 Initialize();
-                _newestRecoveryPointInArchiveOn.Assign(value);
+                _newestRecoverOnInArchive.Assign(value);
             }
         }
 
@@ -121,9 +121,9 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         {
             base.DefineProvisionableProperties();
             _oldestRecoverOn = DefineProperty<DateTimeOffset>(nameof(OldestRecoverOn), new string[] { "oldestRecoveryPoint" }, format: "O");
-            _oldestRecoveryPointInVaultOn = DefineProperty<DateTimeOffset>(nameof(OldestRecoveryPointInVaultOn), new string[] { "oldestRecoveryPointInVault" }, format: "O");
-            _oldestRecoveryPointInArchiveOn = DefineProperty<DateTimeOffset>(nameof(OldestRecoveryPointInArchiveOn), new string[] { "oldestRecoveryPointInArchive" }, format: "O");
-            _newestRecoveryPointInArchiveOn = DefineProperty<DateTimeOffset>(nameof(NewestRecoveryPointInArchiveOn), new string[] { "newestRecoveryPointInArchive" }, format: "O");
+            _oldestRecoverOnInVault = DefineProperty<DateTimeOffset>(nameof(OldestRecoverOnInVault), new string[] { "oldestRecoveryPointInVault" }, format: "O");
+            _oldestRecoverOnInArchive = DefineProperty<DateTimeOffset>(nameof(OldestRecoverOnInArchive), new string[] { "oldestRecoveryPointInArchive" }, format: "O");
+            _newestRecoverOnInArchive = DefineProperty<DateTimeOffset>(nameof(NewestRecoverOnInArchive), new string[] { "newestRecoveryPointInArchive" }, format: "O");
             _recoveryPointCount = DefineProperty<int>(nameof(RecoveryPointCount), new string[] { "recoveryPointCount" });
             _isPolicyInconsistent = DefineProperty<bool>(nameof(IsPolicyInconsistent), new string[] { "policyInconsistent" });
             DefineAdditionalProperties();

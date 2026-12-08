@@ -25,8 +25,6 @@ namespace Azure.Provisioning.Cdn
         /// <summary> DeliveryRuleCacheKeyQueryStringBehaviorActionParameters. </summary>
         DeliveryRuleCacheKeyQueryStringBehaviorActionParameters = 6,
         /// <summary> DeliveryRuleRouteConfigurationOverrideActionParameters. </summary>
-        DeliveryRuleRouteConfigurationOverrideActionParameters = 7,
-        /// <summary> DeliveryRuleEdgeActionParameters. </summary>
-        DeliveryRuleEdgeActionParameters = 8
+        DeliveryRuleRouteConfigurationOverrideActionParameters = 7
     }
 }

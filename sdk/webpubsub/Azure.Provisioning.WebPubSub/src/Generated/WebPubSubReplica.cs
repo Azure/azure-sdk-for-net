@@ -29,7 +29,7 @@ namespace Azure.Provisioning.WebPubSub
         /// <summary> Creates a new WebPubSubReplica. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public WebPubSubReplica(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.SignalRService/webPubSub/replicas", resourceVersion ?? "2025-12-01-preview")
+        public WebPubSubReplica(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.SignalRService/webPubSub/replicas", resourceVersion ?? "2025-01-01-preview")
         {
         }
 
@@ -226,12 +226,6 @@ namespace Azure.Provisioning.WebPubSub
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-12-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_12_01_PREVIEW = "2025-12-01-preview";
-            /// <summary> API version "2025-08-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";
             /// <summary> API version "2025-01-01-preview". </summary>
             [Experimental("AZPROVISION001")]
             public static readonly string V2025_01_01_PREVIEW = "2025-01-01-preview";

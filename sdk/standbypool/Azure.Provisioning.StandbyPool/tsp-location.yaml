@@ -1,5 +1,5 @@
-directory: specification/standbypool/resource-manager/Microsoft.StandbyPool/StandbyPool
-commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
+directory: specification/standbypool/StandbyPool.Management
+commit: ac0d84ebb3f50b37259806b55d9088e4ea930093
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

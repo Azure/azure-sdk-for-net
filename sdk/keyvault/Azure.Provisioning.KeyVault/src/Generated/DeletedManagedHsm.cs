@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -24,7 +23,7 @@ namespace Azure.Provisioning.KeyVault
         /// <summary> Creates a new DeletedManagedHsm. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal DeletedManagedHsm(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.KeyVault/locations/deletedManagedHSMs", resourceVersion ?? "2026-10-01-preview")
+        internal DeletedManagedHsm(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.KeyVault/locations/deletedManagedHSMs", resourceVersion ?? "2025-05-01")
         {
         }
 
@@ -100,13 +99,6 @@ namespace Azure.Provisioning.KeyVault
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-10-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2026_10_01_PREVIEW = "2026-10-01-preview";
-            /// <summary> API version "2026-05-15". </summary>
-            public static readonly string V2026_05_15 = "2026-05-15";
-            /// <summary> API version "2026-02-01". </summary>
-            public static readonly string V2026_02_01 = "2026-02-01";
             /// <summary> API version "2025-05-01". </summary>
             public static readonly string V2025_05_01 = "2025-05-01";
         }

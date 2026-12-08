@@ -12,7 +12,7 @@ namespace Azure.Provisioning.Cdn
 {
     /// <summary>
     /// Defines the parameters for delivery rule actions
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="CacheExpirationActionProperties"/>, <see cref="CacheKeyQueryStringActionProperties"/>, <see cref="DeliveryRuleEdgeActionProperties"/>, <see cref="HeaderActionProperties"/>, <see cref="OriginGroupOverrideActionProperties"/>, <see cref="RouteConfigurationOverrideActionProperties"/>, <see cref="UriRedirectActionProperties"/>, <see cref="UriRewriteActionProperties"/>, and <see cref="UriSigningActionProperties"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="CacheExpirationActionProperties"/>, <see cref="CacheKeyQueryStringActionProperties"/>, <see cref="HeaderActionProperties"/>, <see cref="OriginGroupOverrideActionProperties"/>, <see cref="RouteConfigurationOverrideActionProperties"/>, <see cref="UriRedirectActionProperties"/>, <see cref="UriRewriteActionProperties"/>, and <see cref="UriSigningActionProperties"/>.
     /// </summary>
     public partial class DeliveryRuleActionProperties : ProvisionableConstruct
     {

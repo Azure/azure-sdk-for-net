@@ -1,17 +1,5 @@
 namespace Azure.Provisioning.Enclave
 {
-    public partial class AddressSpaceEntry : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public AddressSpaceEntry() { }
-        public Azure.Provisioning.BicepValue<string> AddressSpace { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> PrefixLength { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum AddressSpaceOwnership
-    {
-        CustomerManaged = 0,
-        ProductManaged = 1,
-    }
     public partial class ApprovalRequestMetadata : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ApprovalRequestMetadata() { }
@@ -34,44 +22,16 @@ namespace Azure.Provisioning.Enclave
         Approved = 0,
         Rejected = 1,
     }
-    public partial class CommunityEndpointSyncDestinationStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public CommunityEndpointSyncDestinationStatus() { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> DestinationId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> ErrorMessage { get { throw null; } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> LastSyncedOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.CommunityEndpointSyncStatus> Status { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class CommunityEndpointSyncPrincipal : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public CommunityEndpointSyncPrincipal() { }
-        public Azure.Provisioning.BicepValue<string> CorrelationId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> PerformedOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> PrincipalId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> PrincipalType { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> TenantId { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum CommunityEndpointSyncStatus
-    {
-        NotConfigured = 0,
-        Succeeded = 1,
-        InProgress = 2,
-        Failed = 3,
-        PartiallySucceeded = 4,
-    }
     public enum CommunityPropertiesPolicyOverride
     {
         Enclave = 0,
         None = 1,
     }
-    public partial class ComputedAddressSpaceEntry : Azure.Provisioning.Primitives.ProvisionableConstruct
+    public partial class EnclaveAddressSpaces : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
-        public ComputedAddressSpaceEntry() { }
-        public Azure.Provisioning.BicepValue<string> AddressSpace { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.AddressSpaceOwnership> Ownership { get { throw null; } }
-        public Azure.Provisioning.BicepValue<int> PrefixLength { get { throw null; } }
+        public EnclaveAddressSpaces() { }
+        public Azure.Provisioning.BicepValue<string> EnclaveAddressSpace { get { throw null; } }
+        public Azure.Provisioning.BicepValue<string> ManagedAddressSpace { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public enum EnclaveConnectionState
@@ -83,8 +43,6 @@ namespace Azure.Provisioning.Enclave
         Failed = 4,
         Connected = 5,
         Disconnected = 6,
-        Reconciling = 7,
-        Degraded = 8,
     }
     public partial class EnclaveDefaultSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -118,10 +76,15 @@ namespace Azure.Provisioning.Enclave
         Esp = 4,
         AH = 5,
     }
-    public enum SubnetJoinPolicyMode
+    public partial class EnclaveVirtualNetwork : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
-        Deny = 0,
-        Audit = 1,
+        public EnclaveVirtualNetwork() { }
+        public Azure.Provisioning.BicepValue<bool> AllowSubnetCommunication { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> CustomCidrRange { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> NetworkName { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<string> NetworkSize { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveSubnetConfiguration> SubnetConfigurations { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
     }
     public partial class VirtualEnclave : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -143,8 +106,6 @@ namespace Azure.Provisioning.Enclave
             public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class VirtualEnclaveApproval : Azure.Provisioning.Primitives.ProvisionableResource
@@ -165,8 +126,6 @@ namespace Azure.Provisioning.Enclave
             public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public enum VirtualEnclaveApprovalPolicy
@@ -250,8 +209,6 @@ namespace Azure.Provisioning.Enclave
             public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class VirtualEnclaveCommunityEndpoint : Azure.Provisioning.Primitives.ProvisionableResource
@@ -274,8 +231,6 @@ namespace Azure.Provisioning.Enclave
             public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class VirtualEnclaveCommunityEndpointDestinationRule : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -283,7 +238,6 @@ namespace Azure.Provisioning.Enclave
         public VirtualEnclaveCommunityEndpointDestinationRule() { }
         public Azure.Provisioning.BicepValue<string> Destination { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveCommunityEndpointDestinationType> DestinationType { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveCommunityEndpointRuleDirection> Direction { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> EndpointRuleName { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Ports { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveCommunityEndpointProtocol> Protocols { get { throw null; } set { } }
@@ -306,11 +260,6 @@ namespace Azure.Provisioning.Enclave
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Core.ResourceIdentifier> ResourceCollection { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveCommunityEndpointDestinationRule> RuleCollection { get { throw null; } set { } }
-        public Azure.Provisioning.BicepList<Azure.Core.ResourceIdentifier> SyncDestinationCommunityIds { get { throw null; } set { } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.CommunityEndpointSyncDestinationStatus> SyncDestinationStatuses { get { throw null; } }
-        public Azure.Provisioning.Enclave.CommunityEndpointSyncPrincipal SyncPerformedBy { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SyncSourceEndpointId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.CommunityEndpointSyncStatus> SyncStatus { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveUpdateMode> UpdateMode { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -332,11 +281,6 @@ namespace Azure.Provisioning.Enclave
         [System.Runtime.Serialization.DataMemberAttribute(Name="HTTP")]
         Http = 7,
     }
-    public enum VirtualEnclaveCommunityEndpointRuleDirection
-    {
-        Outbound = 0,
-        Inbound = 1,
-    }
     public partial class VirtualEnclaveCommunityProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public VirtualEnclaveCommunityProperties() { }
@@ -355,7 +299,6 @@ namespace Azure.Provisioning.Enclave
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.CommunityPropertiesPolicyOverride> PolicyOverride { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Core.ResourceIdentifier> ResourceCollection { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.SubnetJoinPolicyMode> SubnetJoinPolicyMode { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class VirtualEnclaveConnection : Azure.Provisioning.Primitives.ProvisionableResource
@@ -377,8 +320,6 @@ namespace Azure.Provisioning.Enclave
             public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class VirtualEnclaveConnectionProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -411,8 +352,6 @@ namespace Azure.Provisioning.Enclave
         {
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class VirtualEnclaveDedicatedHubProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -435,7 +374,6 @@ namespace Azure.Provisioning.Enclave
         CommunityOnly = 0,
         EnclaveOnly = 1,
         Both = 2,
-        Unspecified = 3,
     }
     public partial class VirtualEnclaveEndpoint : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -457,8 +395,6 @@ namespace Azure.Provisioning.Enclave
             public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class VirtualEnclaveEndpointProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -508,7 +444,6 @@ namespace Azure.Provisioning.Enclave
         PrivateDnsZones = 12,
         ServiceBus = 13,
         Storage = 14,
-        AzureLocal = 15,
     }
     public enum VirtualEnclaveGovernedServiceItemEnforcement
     {
@@ -600,25 +535,22 @@ namespace Azure.Provisioning.Enclave
     public partial class VirtualEnclaveProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public VirtualEnclaveProperties() { }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.AddressSpaceEntry> AddressSpaces { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<bool> AllowSubnetCommunication { get { throw null; } set { } }
         public Azure.Provisioning.Enclave.VirtualEnclaveApprovalSettings ApprovalSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> CommunityResourceId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.ComputedAddressSpaceEntry> ComputedAddressSpaces { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> DedicatedHubResourceId { get { throw null; } set { } }
+        public Azure.Provisioning.Enclave.EnclaveAddressSpaces EnclaveAddressSpaces { get { throw null; } }
         public Azure.Provisioning.Enclave.EnclaveDefaultSettings EnclaveDefaultSettings { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveRoleAssignmentItem> EnclaveRoleAssignments { get { throw null; } set { } }
+        public Azure.Provisioning.Enclave.EnclaveVirtualNetwork EnclaveVirtualNetwork { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveGovernedService> GovernedServiceList { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsBastionEnabled { get { throw null; } set { } }
         public Azure.Provisioning.Enclave.VirtualEnclaveMaintenanceModeConfiguration MaintenanceModeConfiguration { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveManagedOnBehalfOfBroker> ManagedOnBehalfOfMoboBrokerResources { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> ManagedResourceGroupName { get { throw null; } }
         public Azure.Provisioning.Enclave.VirtualEnclaveMonitoringSettings MonitoringSettings { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> NetworkName { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveRbacInheritanceMode> RbacInheritance { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Core.ResourceIdentifier> ResourceCollection { get { throw null; } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveSubnetConfiguration> SubnetConfigurations { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveResourceVisibilityMode> WorkloadResourceVisibility { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Enclave.VirtualEnclaveRoleAssignmentItem> WorkloadRoleAssignments { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
@@ -666,17 +598,8 @@ namespace Azure.Provisioning.Enclave
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> NetworkSecurityGroupResourceId { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> SubnetDelegation { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> SubnetName { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Enclave.VirtualEnclaveSubnetPurpose> SubnetPurpose { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SubnetResourceId { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
-    }
-    public enum VirtualEnclaveSubnetPurpose
-    {
-        General = 0,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="AKS")]
-        Aks = 1,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="AKSApiServer")]
-        AksApiServer = 2,
     }
     public partial class VirtualEnclaveTransitHub : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -698,8 +621,6 @@ namespace Azure.Provisioning.Enclave
             public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class VirtualEnclaveTransitHubProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -765,8 +686,6 @@ namespace Azure.Provisioning.Enclave
             public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2025_11_01_PREVIEW;
             public static readonly string V2026_03_01_PREVIEW;
-            public static readonly string V2026_04_01;
-            public static readonly string V2026_10_01_PREVIEW;
         }
     }
     public partial class VirtualEnclaveWorkloadProperties : Azure.Provisioning.Primitives.ProvisionableConstruct

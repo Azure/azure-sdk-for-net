@@ -25,7 +25,7 @@ namespace Azure.Provisioning.OperationalInsights
         /// <summary> Creates a new LogAnalyticsQuery. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public LogAnalyticsQuery(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.OperationalInsights/queryPacks/queries", resourceVersion ?? "2026-03-01")
+        public LogAnalyticsQuery(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.OperationalInsights/queryPacks/queries", resourceVersion ?? "2025-07-01")
         {
         }
 
@@ -276,8 +276,6 @@ namespace Azure.Provisioning.OperationalInsights
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-03-01". </summary>
-            public static readonly string V2026_03_01 = "2026-03-01";
             /// <summary> API version "2025-07-01". </summary>
             public static readonly string V2025_07_01 = "2025-07-01";
         }

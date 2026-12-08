@@ -20,8 +20,6 @@ namespace Azure.Provisioning.Cdn
         /// <summary> ManagedCertificate. </summary>
         ManagedCertificate = 2,
         /// <summary> AzureFirstPartyManagedCertificate. </summary>
-        AzureFirstPartyManagedCertificate = 3,
-        /// <summary> MtlsCertificateChain. </summary>
-        MtlsCertificateChain = 4
+        AzureFirstPartyManagedCertificate = 3
     }
 }

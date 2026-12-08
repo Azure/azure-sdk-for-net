@@ -33,7 +33,7 @@ namespace Azure.Provisioning.Search
         /// <summary> Creates a new SearchService. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public SearchService(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Search/searchServices", resourceVersion ?? "2026-11-01")
+        public SearchService(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Search/searchServices", resourceVersion ?? "2025-05-01")
         {
         }
 
@@ -390,23 +390,6 @@ namespace Azure.Provisioning.Search
             }
         }
 
-        /// <summary> Gets or sets the KnowledgeRetrieval. </summary>
-        public BicepValue<SearchKnowledgeRetrieval> KnowledgeRetrieval
-        {
-            get
-            {
-                return Properties is null ? default : Properties.KnowledgeRetrieval;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new SearchServiceProperties();
-                }
-                Properties.KnowledgeRetrieval = value;
-            }
-        }
-
         /// <summary> Gets the ETag. </summary>
         public BicepValue<ETag> ETag
         {
@@ -538,8 +521,6 @@ namespace Azure.Provisioning.Search
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-11-01". </summary>
-            public static readonly string V2026_11_01 = "2026-11-01";
             /// <summary> API version "2025-05-01". </summary>
             public static readonly string V2025_05_01 = "2025-05-01";
         }

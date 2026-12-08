@@ -16,7 +16,6 @@ namespace Azure.Provisioning.StandbyPool
     {
         private StandbyVirtualMachinePoolElasticityProfile _elasticityProfile;
         private BicepValue<StandbyVirtualMachineState> _virtualMachineState;
-        private VmStateDistribution _vmStateDistribution;
         private BicepValue<ResourceIdentifier> _attachedVirtualMachineScaleSetId;
         private BicepValue<StandbyProvisioningState> _provisioningState;
 
@@ -55,21 +54,6 @@ namespace Azure.Provisioning.StandbyPool
             }
         }
 
-        /// <summary> Gets or sets the VmStateDistribution. </summary>
-        public VmStateDistribution VmStateDistribution
-        {
-            get
-            {
-                Initialize();
-                return _vmStateDistribution;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _vmStateDistribution, value);
-            }
-        }
-
         /// <summary> Gets or sets the AttachedVirtualMachineScaleSetId. </summary>
         public BicepValue<ResourceIdentifier> AttachedVirtualMachineScaleSetId
         {
@@ -101,7 +85,6 @@ namespace Azure.Provisioning.StandbyPool
             base.DefineProvisionableProperties();
             _elasticityProfile = DefineModelProperty<StandbyVirtualMachinePoolElasticityProfile>(nameof(ElasticityProfile), new string[] { "elasticityProfile" });
             _virtualMachineState = DefineProperty<StandbyVirtualMachineState>(nameof(VirtualMachineState), new string[] { "virtualMachineState" }, isRequired: true);
-            _vmStateDistribution = DefineModelProperty<VmStateDistribution>(nameof(VmStateDistribution), new string[] { "vmStateDistribution" });
             _attachedVirtualMachineScaleSetId = DefineProperty<ResourceIdentifier>(nameof(AttachedVirtualMachineScaleSetId), new string[] { "attachedVirtualMachineScaleSetId" });
             _provisioningState = DefineProperty<StandbyProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();

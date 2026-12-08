@@ -24,7 +24,7 @@ namespace Azure.Provisioning.FrontDoor
         /// <summary> Creates a new FrontDoorResource. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public FrontDoorResource(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/frontDoors", resourceVersion ?? "2026-04-01")
+        public FrontDoorResource(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/frontDoors", resourceVersion ?? "2025-11-01")
         {
         }
 
@@ -345,8 +345,6 @@ namespace Azure.Provisioning.FrontDoor
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-04-01". </summary>
-            public static readonly string V2026_04_01 = "2026-04-01";
             /// <summary> API version "2025-11-01". </summary>
             public static readonly string V2025_11_01 = "2025-11-01";
             /// <summary> API version "2025-10-01". </summary>

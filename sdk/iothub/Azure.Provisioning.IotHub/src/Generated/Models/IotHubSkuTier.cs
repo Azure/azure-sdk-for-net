@@ -15,6 +15,8 @@ namespace Azure.Provisioning.IotHub
         /// <summary> Standard. </summary>
         Standard = 1,
         /// <summary> Basic. </summary>
-        Basic = 2
+        Basic = 2,
+        /// <summary> Generation2. </summary>
+        Generation2 = 3
     }
 }

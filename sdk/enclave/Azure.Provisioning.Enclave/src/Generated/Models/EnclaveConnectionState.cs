@@ -23,10 +23,6 @@ namespace Azure.Provisioning.Enclave
         /// <summary> EnclaveConnectionState Type Connected. </summary>
         Connected = 5,
         /// <summary> EnclaveConnectionState Type Disconnected. </summary>
-        Disconnected = 6,
-        /// <summary> A topology reconciliation is applying NSG rule changes for this connection. </summary>
-        Reconciling = 7,
-        /// <summary> Sticky health state after at least 3 consecutive non-full-success reconciliations. </summary>
-        Degraded = 8
+        Disconnected = 6
     }
 }

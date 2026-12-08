@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -23,12 +22,11 @@ namespace Azure.Provisioning.DurableTask
         private BicepDictionary<string> _tags;
         private BicepValue<AzureLocation> _location;
         private DurableTaskSchedulerProperties _properties;
-        private ManagedServiceIdentity _identity;
 
         /// <summary> Creates a new DurableTaskScheduler. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public DurableTaskScheduler(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DurableTask/schedulers", resourceVersion ?? "2026-07-01-preview")
+        public DurableTaskScheduler(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DurableTask/schedulers", resourceVersion ?? "2026-02-01")
         {
         }
 
@@ -112,21 +110,6 @@ namespace Azure.Provisioning.DurableTask
             }
         }
 
-        /// <summary> Gets or sets the Identity. </summary>
-        public ManagedServiceIdentity Identity
-        {
-            get
-            {
-                Initialize();
-                return _identity;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _identity, value);
-            }
-        }
-
         /// <summary> Define all the provisionable properties for DurableTaskScheduler. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -137,7 +120,6 @@ namespace Azure.Provisioning.DurableTask
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
             _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isRequired: true);
             _properties = DefineModelProperty<DurableTaskSchedulerProperties>(nameof(Properties), new string[] { "properties" });
-            _identity = DefineModelProperty<ManagedServiceIdentity>(nameof(Identity), new string[] { "identity" });
             DefineAdditionalProperties();
         }
 
@@ -162,22 +144,10 @@ namespace Azure.Provisioning.DurableTask
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-07-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW = "2026-07-01-preview";
-            /// <summary> API version "2026-05-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2026_05_01_PREVIEW = "2026-05-01-preview";
             /// <summary> API version "2026-02-01". </summary>
             public static readonly string V2026_02_01 = "2026-02-01";
             /// <summary> API version "2025-11-01". </summary>
             public static readonly string V2025_11_01 = "2025-11-01";
-            /// <summary> API version "2025-04-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_04_01_PREVIEW = "2025-04-01-preview";
-            /// <summary> API version "2024-10-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2024_10_01_PREVIEW = "2024-10-01-preview";
         }
     }
 }

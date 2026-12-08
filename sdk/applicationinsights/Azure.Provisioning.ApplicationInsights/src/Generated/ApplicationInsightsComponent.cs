@@ -7,7 +7,6 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -32,7 +31,7 @@ namespace Azure.Provisioning.ApplicationInsights
         /// <summary> Creates a new ApplicationInsightsComponent. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public ApplicationInsightsComponent(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Insights/components", resourceVersion ?? "2025-01-23-preview")
+        public ApplicationInsightsComponent(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Insights/components", resourceVersion ?? "2020-02-02")
         {
         }
 
@@ -517,92 +516,6 @@ namespace Azure.Provisioning.ApplicationInsights
             }
         }
 
-        /// <summary> Gets or sets the AzureMonitorWorkspaceResourceId. </summary>
-        public BicepValue<ResourceIdentifier> AzureMonitorWorkspaceResourceId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.AzureMonitorWorkspaceResourceId;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationInsightsComponentProperties();
-                }
-                Properties.AzureMonitorWorkspaceResourceId = value;
-            }
-        }
-
-        /// <summary> Gets or sets the AzureMonitorWorkspaceIngestionMode. </summary>
-        public BicepValue<ComponentAzureMonitorWorkspaceIngestionMode> AzureMonitorWorkspaceIngestionMode
-        {
-            get
-            {
-                return Properties is null ? default : Properties.AzureMonitorWorkspaceIngestionMode;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationInsightsComponentProperties();
-                }
-                Properties.AzureMonitorWorkspaceIngestionMode = value;
-            }
-        }
-
-        /// <summary> Gets the DataCollectionRuleResourceId. </summary>
-        public BicepValue<ResourceIdentifier> DataCollectionRuleResourceId
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationInsightsComponentProperties();
-                }
-                return Properties.DataCollectionRuleResourceId;
-            }
-        }
-
-        /// <summary> Gets the OtlpMetricsEndpoint. </summary>
-        public BicepValue<Uri> OtlpMetricsEndpoint
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationInsightsComponentProperties();
-                }
-                return Properties.OtlpMetricsEndpoint;
-            }
-        }
-
-        /// <summary> Gets the OtlpLogsEndpoint. </summary>
-        public BicepValue<Uri> OtlpLogsEndpoint
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationInsightsComponentProperties();
-                }
-                return Properties.OtlpLogsEndpoint;
-            }
-        }
-
-        /// <summary> Gets the OtlpTracesEndpoint. </summary>
-        public BicepValue<Uri> OtlpTracesEndpoint
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationInsightsComponentProperties();
-                }
-                return Properties.OtlpTracesEndpoint;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for ApplicationInsightsComponent. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -673,9 +586,6 @@ namespace Azure.Provisioning.ApplicationInsights
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-01-23-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_01_23_PREVIEW = "2025-01-23-preview";
             /// <summary> API version "2020-02-02". </summary>
             public static readonly string V2020_02_02 = "2020-02-02";
         }

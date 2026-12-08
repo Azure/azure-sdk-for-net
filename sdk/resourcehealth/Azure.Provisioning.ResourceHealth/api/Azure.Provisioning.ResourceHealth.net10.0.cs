@@ -70,7 +70,6 @@ namespace Azure.Provisioning.ResourceHealth
     {
         internal ResourceHealthEvent() : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
         public Azure.Provisioning.BicepValue<string> AdditionalInformationMessage { get { throw null; } }
-        public Azure.Provisioning.ResourceHealth.ResourceHealthEventOperationLink AdvisorRecommendations { get { throw null; } }
         public Azure.Provisioning.ResourceHealth.ResourceHealthEventArticle Article { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> BillingId { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> CurrencyType { get { throw null; } }
@@ -113,7 +112,6 @@ namespace Azure.Provisioning.ResourceHealth
         public static partial class ResourceVersions
         {
             public static readonly string V2025_05_01;
-            public static readonly string V2026_07_01;
         }
     }
     public partial class ResourceHealthEventArticle : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -157,7 +155,6 @@ namespace Azure.Provisioning.ResourceHealth
         public static partial class ResourceVersions
         {
             public static readonly string V2025_05_01;
-            public static readonly string V2026_07_01;
         }
     }
     public partial class ResourceHealthEventImpactedServiceRegion : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -204,14 +201,6 @@ namespace Azure.Provisioning.ResourceHealth
     {
         Button = 0,
         Hyperlink = 1,
-    }
-    public partial class ResourceHealthEventOperationLink : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public ResourceHealthEventOperationLink() { }
-        public Azure.Provisioning.BicepValue<string> Description { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> HttpMethod { get { throw null; } }
-        public Azure.Provisioning.BicepValue<System.Uri> Uri { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
     }
     public partial class ResourceHealthEventRecommendedActions : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -291,7 +280,6 @@ namespace Azure.Provisioning.ResourceHealth
         public static partial class ResourceVersions
         {
             public static readonly string V2025_05_01;
-            public static readonly string V2026_07_01;
         }
     }
     public partial class ServiceEmergingIssue : Azure.Provisioning.Primitives.ProvisionableResource
@@ -308,7 +296,6 @@ namespace Azure.Provisioning.ResourceHealth
         public static partial class ResourceVersions
         {
             public static readonly string V2025_05_01;
-            public static readonly string V2026_07_01;
         }
     }
 }

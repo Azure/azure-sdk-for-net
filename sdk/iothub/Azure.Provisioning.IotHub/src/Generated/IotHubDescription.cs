@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System.Diagnostics.CodeAnalysis;
 using Azure;
 using Azure.Core;
 using Azure.Provisioning;
@@ -29,7 +30,7 @@ namespace Azure.Provisioning.IotHub
         /// <summary> Creates a new IotHubDescription. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public IotHubDescription(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Devices/IotHubs", resourceVersion ?? "2026-11-01")
+        public IotHubDescription(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Devices/IotHubs", resourceVersion ?? "2026-03-01-preview")
         {
         }
 
@@ -190,8 +191,9 @@ namespace Azure.Provisioning.IotHub
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-11-01". </summary>
-            public static readonly string V2026_11_01 = "2026-11-01";
+            /// <summary> API version "2026-03-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_03_01_PREVIEW = "2026-03-01-preview";
         }
     }
 }

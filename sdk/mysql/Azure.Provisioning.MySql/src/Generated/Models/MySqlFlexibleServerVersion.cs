@@ -12,14 +12,11 @@ namespace Azure.Provisioning.MySql
     /// <summary> The major version of a server. 8.0.21 stands for MySQL 8.0, 5.7.44 stands for MySQL 5.7. </summary>
     public enum MySqlFlexibleServerVersion
     {
-        /// <summary> Ver5_7. </summary>
+        /// <summary> Five7. </summary>
         [DataMember(Name = "5.7")]
-        Ver5_7 = 0,
-        /// <summary> Ver8_0_21. </summary>
+        Five7 = 0,
+        /// <summary> Eight021. </summary>
         [DataMember(Name = "8.0.21")]
-        Ver8_0_21 = 1,
-        /// <summary> _84. </summary>
-        [DataMember(Name = "8.4")]
-        _84 = 2
+        Eight021 = 1
     }
 }

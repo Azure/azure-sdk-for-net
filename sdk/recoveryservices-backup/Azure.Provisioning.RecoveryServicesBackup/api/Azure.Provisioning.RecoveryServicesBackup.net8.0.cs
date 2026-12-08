@@ -1,10 +1,5 @@
 namespace Azure.Provisioning.RecoveryServicesBackup
 {
-    public enum AccessType
-    {
-        KeyBased = 0,
-        IdentityBased = 1,
-    }
     public enum AcquireStorageAccountLock
     {
         Acquire = 0,
@@ -23,13 +18,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         Invalid = 0,
         Default = 1,
         Recover = 2,
-    }
-    public partial class BackupDatabaseInRecoveryPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public BackupDatabaseInRecoveryPoint() { }
-        public Azure.Provisioning.BicepValue<string> DatasourceId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> DatasourceName { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
     }
     public enum BackupDataSourceType
     {
@@ -57,7 +45,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         SapAseDatabase = 14,
         [System.Runtime.Serialization.DataMemberAttribute(Name="SAPHanaDBInstance")]
         SapHanaDBInstance = 15,
-        SQLInstance = 16,
     }
     public partial class BackupDay : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -99,12 +86,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class BackupEngineExtendedInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -175,9 +156,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public Azure.Provisioning.BicepValue<string> PolicyName { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<string> ResourceGuardOperationRequests { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> SoftDeleteRetentionPeriodInDays { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> SourceLocation { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SourceResourceId { get { throw null; } set { } }
-        public Azure.Provisioning.RecoveryServicesBackup.BackupSourceSideScanInfo SourceSideScanInfo { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> VaultId { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupDataSourceType> WorkloadType { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
@@ -190,7 +169,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public Azure.Provisioning.BicepValue<string> HealthStatus { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ProtectableObjectType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> RegistrationStatus { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> SourceLocation { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class BackupGenericProtectionIntent : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -213,8 +191,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class BackupGenericRecoveryPoint : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public BackupGenericRecoveryPoint() { }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.BackupThreatInfo> ThreatInfo { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupThreatStatus> ThreatStatus { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class BackupHourlySchedule : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -224,21 +200,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public Azure.Provisioning.BicepValue<int> ScheduleWindowDuration { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> ScheduleWindowStartsOn { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
-    }
-    public partial class BackupIdentityInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public BackupIdentityInfo() { }
-        public Azure.Provisioning.BicepValue<bool> IsSystemAssignedIdentity { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ManagedIdentityResourceId { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum BackupInstanceProtectionReadiness
-    {
-        Unknown = 0,
-        Ready = 1,
-        ScheduleDisabled = 2,
-        PartialProtection = 3,
-        ProtectionError = 4,
     }
     public enum BackupItemType
     {
@@ -266,7 +227,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         SapAseDatabase = 14,
         [System.Runtime.Serialization.DataMemberAttribute(Name="SAPHanaDBInstance")]
         SapHanaDBInstance = 15,
-        SQLInstance = 16,
     }
     public partial class BackupJob : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -285,12 +245,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public enum BackupManagementType
@@ -341,12 +295,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class BackupPrivateEndpointConnectionProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -383,12 +331,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class BackupProtectionContainer : Azure.Provisioning.Primitives.ProvisionableResource
@@ -408,12 +350,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class BackupProtectionIntent : Azure.Provisioning.Primitives.ProvisionableResource
@@ -433,18 +369,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
-    }
-    public enum BackupProtectionLevel
-    {
-        Database = 0,
-        DatabaseUnderInstance = 1,
     }
     public partial class BackupProtectionPolicy : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -463,12 +388,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public enum BackupProtectionState
@@ -507,12 +426,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class BackupResourceConfig : Azure.Provisioning.Primitives.ProvisionableResource
@@ -532,12 +445,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class BackupResourceConfigProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -578,12 +485,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class BackupResourceEncryptionConfigExtendedProperties : Azure.Provisioning.RecoveryServicesBackup.BackupResourceEncryptionConfig
@@ -610,12 +511,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class BackupResourceVaultConfigProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -651,28 +546,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public BackupServerEngine() { }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class BackupSourceSideScanInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public BackupSourceSideScanInfo() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupSourceSideScanStatus> SourceSideScanStatus { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupSourceSideScanSummary> SourceSideScanSummary { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum BackupSourceSideScanStatus
-    {
-        Configured = 0,
-        NotConfigured = 1,
-        NotApplicable = 2,
-        ConfigurationFailed = 3,
-    }
-    public enum BackupSourceSideScanSummary
-    {
-        Unknown = 0,
-        NotApplicable = 1,
-        Suspicious = 2,
-        Healthy = 3,
-        NoThreatsReported = 4,
-    }
     public enum BackupStorageType
     {
         Invalid = 0,
@@ -686,41 +559,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         Invalid = 0,
         Locked = 1,
         Unlocked = 2,
-    }
-    public partial class BackupThreatInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public BackupThreatInfo() { }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> LastUpdatedOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> ThreatDescription { get { throw null; } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> ThreatEndsOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupThreatSeverity> ThreatSeverity { get { throw null; } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> ThreatStartsOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupThreatState> ThreatState { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> ThreatTitle { get { throw null; } }
-        public Azure.Provisioning.BicepValue<System.Uri> ThreatUri { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum BackupThreatSeverity
-    {
-        Critical = 0,
-        High = 1,
-        Warning = 2,
-        Informational = 3,
-    }
-    public enum BackupThreatState
-    {
-        Active = 0,
-        InProgress = 1,
-        Ignored = 2,
-        Resolved = 3,
-    }
-    public enum BackupThreatStatus
-    {
-        Unknown = 0,
-        Healthy = 1,
-        UnHealthy = 2,
-        Warning = 3,
-        NotAvailable = 4,
     }
     public partial class BackupTieringPolicy : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -772,7 +610,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         SapAseDatabase = 14,
         [System.Runtime.Serialization.DataMemberAttribute(Name="SAPHanaDBInstance")]
         SapHanaDBInstance = 15,
-        SQLInstance = 16,
     }
     public partial class BekDetails : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -798,13 +635,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public Azure.Provisioning.BicepList<System.DateTimeOffset> RetentionTimes { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class DiskDetails : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public DiskDetails() { }
-        public Azure.Provisioning.BicepValue<string> DiskName { get { throw null; } }
-        public Azure.Provisioning.BicepValue<int> Lun { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
     public partial class DiskExclusionProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DiskExclusionProperties() { }
@@ -815,10 +645,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class DiskInformation : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public DiskInformation() { }
-        public Azure.Provisioning.BicepValue<int> DiskSizeInGb { get { throw null; } }
         public Azure.Provisioning.BicepValue<int> Lun { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> StorageType { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class DistributedNodesInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -919,10 +747,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         Invalid = 0,
         Enabled = 1,
         Disabled = 2,
-    }
-    public enum ExistingBasicVMProtection
-    {
-        DisableWithDeleteRPsNow = 0,
     }
     public partial class FileshareProtectedItem : Azure.Provisioning.RecoveryServicesBackup.BackupGenericProtectedItem
     {
@@ -1116,7 +940,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class IaasVmProtectedItem : Azure.Provisioning.RecoveryServicesBackup.BackupGenericProtectedItem
     {
         public IaasVmProtectedItem() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.ExistingBasicVMProtection> ExistingBasicVMProtection { get { throw null; } set { } }
         public Azure.Provisioning.RecoveryServicesBackup.IaasVmProtectedItemExtendedInfo ExtendedInfo { get { throw null; } set { } }
         public Azure.Provisioning.RecoveryServicesBackup.IaasVmBackupExtendedProperties ExtendedProperties { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> FriendlyName { get { throw null; } }
@@ -1136,10 +959,10 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     {
         public IaasVmProtectedItemExtendedInfo() { }
         public Azure.Provisioning.BicepValue<bool> IsPolicyInconsistent { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> NewestRecoveryPointInArchiveOn { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> NewestRecoverOnInArchive { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoverOn { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoveryPointInArchiveOn { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoveryPointInVaultOn { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoverOnInArchive { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoverOnInVault { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RecoveryPointCount { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1153,8 +976,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class IaasVmProtectionPolicy : Azure.Provisioning.RecoveryServicesBackup.BackupGenericProtectionPolicy
     {
         public IaasVmProtectionPolicy() { }
-        public Azure.Provisioning.BicepValue<int> InstantAccessDurationMinutes { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<bool> InstantAccessSnapshotEnabled { get { throw null; } set { } }
         public Azure.Provisioning.RecoveryServicesBackup.InstantRPAdditionalDetails InstantRPDetails { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> InstantRPRetentionRangeInDays { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.IaasVmPolicyType> PolicyType { get { throw null; } set { } }
@@ -1168,7 +989,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class IaasVmRecoveryPoint : Azure.Provisioning.RecoveryServicesBackup.BackupGenericRecoveryPoint
     {
         public IaasVmRecoveryPoint() { }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.DiskDetails> EncryptedDataDisks { get { throw null; } }
         public Azure.Provisioning.Resources.ExtendedAzureLocation ExtendedLocation { get { throw null; } }
         public Azure.Provisioning.BicepValue<bool> IsInstantIlrSessionActive { get { throw null; } }
         public Azure.Provisioning.BicepValue<bool> IsManagedVirtualMachine { get { throw null; } }
@@ -1445,38 +1265,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public Azure.Provisioning.BicepValue<int> NumberOfDisksIncludedInBackup { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class RecoveryPointDiskInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public RecoveryPointDiskInfo() { }
-        public Azure.Provisioning.BicepValue<string> DiskGuid { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> DiskLocation { get { throw null; } }
-        public Azure.Provisioning.BicepValue<int> DiskNumber { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> DiskUniqueId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> FriendlyName { get { throw null; } }
-        public Azure.Provisioning.BicepValue<int> Lun { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> ManagedDiskId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<long> SizeInBytes { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class RecoveryPointFilesystemInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public RecoveryPointFilesystemInfo() { }
-        public Azure.Provisioning.BicepList<string> AccessPaths { get { throw null; } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.RecoveryPointDiskInfo> DiskInfoList { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> FileSystemType { get { throw null; } }
-        public Azure.Provisioning.BicepValue<bool> IsOnStorageSpace { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> Label { get { throw null; } }
-        public Azure.Provisioning.RecoveryServicesBackup.RecoveryPointStorageSpaceInfo StorageSpaceInfo { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> VolumeGuid { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class RecoveryPointImmutabilityProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public RecoveryPointImmutabilityProperties() { }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> ExpiryOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<bool> IsImmutable { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
     public partial class RecoveryPointMoveReadinessInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public RecoveryPointMoveReadinessInfo() { }
@@ -1488,18 +1276,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     {
         public RecoveryPointProperties() { }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> ExpiresOn { get { throw null; } }
-        public Azure.Provisioning.RecoveryServicesBackup.RecoveryPointImmutabilityProperties ImmutabilityProperties { get { throw null; } }
         public Azure.Provisioning.BicepValue<bool> IsSoftDeleted { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> RuleName { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class RecoveryPointStorageSpaceInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public RecoveryPointStorageSpaceInfo() { }
-        public Azure.Provisioning.BicepValue<string> StoragePoolFriendlyName { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> StoragePoolUniqueId { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> VirtualDiskFriendlyName { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> VirtualDiskUniqueId { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class RecoveryPointTierInformation : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1531,7 +1309,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         InstantRP = 1,
         HardenedRP = 2,
         ArchivedRP = 3,
-        IASnapshotRP = 4,
     }
     public partial class RecoveryServicesBackupPrivateLinkServiceConnectionState : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -1570,12 +1347,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             public static readonly string V2025_02_01;
             public static readonly string V2025_08_01;
             public static readonly string V2026_01_01;
-            public static readonly string V2026_02_01;
-            public static readonly string V2026_05_01;
-            public static readonly string V2026_07_01;
-            public static readonly string V2026_08_01;
-            public static readonly string V2026_10_01;
-            public static readonly string V2026_11_01;
         }
     }
     public partial class ResourceGuardProxyProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -1682,13 +1453,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public Azure.Provisioning.RecoveryServicesBackup.UserAssignedManagedIdentityDetails UserAssignedManagedIdentityDetails { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class SnapshotRecoveryPointInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public SnapshotRecoveryPointInfo() { }
-        public Azure.Provisioning.BicepValue<string> SnapshotResourceGroup { get { throw null; } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.RecoveryPointFilesystemInfo> SourceFilesystemInfo { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
     public enum SoftDeleteFeatureState
     {
         Invalid = 0,
@@ -1772,9 +1536,7 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class StorageContainer : Azure.Provisioning.RecoveryServicesBackup.BackupGenericProtectionContainer
     {
         public StorageContainer() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.AccessType> AccessType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.AcquireStorageAccountLock> AcquireStorageAccountLock { get { throw null; } set { } }
-        public Azure.Provisioning.RecoveryServicesBackup.BackupIdentityInfo IdentityInfo { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.WorkloadOperationType> OperationType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<long> ProtectedItemCount { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ResourceGroup { get { throw null; } set { } }
@@ -1874,13 +1636,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public VmAppContainerProtectionContainer() { }
         protected override void DefineProvisionableProperties() { }
     }
-    public enum VmWorkloadPolicyType
-    {
-        Invalid = 0,
-        SnapshotV1 = 1,
-        SnapshotV2 = 2,
-        Streaming = 3,
-    }
     public partial class VmWorkloadProtectedItem : Azure.Provisioning.RecoveryServicesBackup.BackupGenericProtectedItem
     {
         public VmWorkloadProtectedItem() { }
@@ -1903,10 +1658,10 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class VmWorkloadProtectedItemExtendedInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public VmWorkloadProtectedItemExtendedInfo() { }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> NewestRecoveryPointInArchiveOn { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> NewestRecoverOnInArchive { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoverOn { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoveryPointInArchiveOn { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoveryPointInVaultOn { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoverOnInArchive { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<System.DateTimeOffset> OldestRecoverOnInVault { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> PolicyState { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> RecoveryModel { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> RecoveryPointCount { get { throw null; } set { } }
@@ -1926,7 +1681,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public Azure.Provisioning.BicepValue<bool> DoesMakePolicyConsistent { get { throw null; } set { } }
         public Azure.Provisioning.RecoveryServicesBackup.BackupCommonSettings Settings { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.SubProtectionPolicy> SubProtectionPolicy { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.VmWorkloadPolicyType> VmWorkloadPolicyType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupWorkloadType> WorkLoadType { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -1948,15 +1702,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class VmWorkloadSqlDatabaseProtectedItem : Azure.Provisioning.RecoveryServicesBackup.VmWorkloadProtectedItem
     {
         public VmWorkloadSqlDatabaseProtectedItem() { }
-        public Azure.Provisioning.BicepValue<string> ParentProtectedItem { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupProtectionLevel> ProtectionLevel { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class VmWorkloadSqlInstanceProtectedItem : Azure.Provisioning.RecoveryServicesBackup.VmWorkloadProtectedItem
-    {
-        public VmWorkloadSqlInstanceProtectedItem() { }
-        public Azure.Provisioning.BicepList<string> ChildDatabaseNameList { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.RecoveryServicesBackup.BackupInstanceProtectionReadiness> InstanceProtectionReadiness { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class WeeklyRetentionFormat : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -2137,8 +1882,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         public WorkloadSqlRecoveryPointExtendedInfo() { }
         public Azure.Provisioning.BicepValue<System.DateTimeOffset> DataDirectoryInfoCapturedOn { get { throw null; } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.SqlDataDirectory> DataDirectoryPaths { get { throw null; } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.RecoveryServicesBackup.BackupDatabaseInRecoveryPoint> IncludedDatabases { get { throw null; } }
-        public Azure.Provisioning.RecoveryServicesBackup.SnapshotRecoveryPointInfo SnapshotRecoveryPointInfo { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class YearlyRetentionSchedule : Azure.Provisioning.Primitives.ProvisionableConstruct

@@ -55,7 +55,6 @@ namespace Azure.Provisioning.StandbyPool
             public static readonly string V2024_03_01;
             public static readonly string V2025_03_01;
             public static readonly string V2025_10_01;
-            public static readonly string V2026_04_01;
         }
     }
     public partial class StandbyContainerGroupPoolElasticityProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -99,7 +98,6 @@ namespace Azure.Provisioning.StandbyPool
             public static readonly string V2024_03_01;
             public static readonly string V2025_03_01;
             public static readonly string V2025_10_01;
-            public static readonly string V2026_04_01;
         }
     }
     public partial class StandbyContainerGroupPoolRuntimeViewProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -167,7 +165,6 @@ namespace Azure.Provisioning.StandbyPool
             public static readonly string V2024_03_01;
             public static readonly string V2025_03_01;
             public static readonly string V2025_10_01;
-            public static readonly string V2026_04_01;
         }
     }
     public partial class StandbyVirtualMachineInstanceCountSummary : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -194,7 +191,6 @@ namespace Azure.Provisioning.StandbyPool
             public static readonly string V2024_03_01;
             public static readonly string V2025_03_01;
             public static readonly string V2025_10_01;
-            public static readonly string V2026_04_01;
         }
     }
     public partial class StandbyVirtualMachinePoolElasticityProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -221,7 +217,6 @@ namespace Azure.Provisioning.StandbyPool
         public Azure.Provisioning.StandbyPool.StandbyVirtualMachinePoolElasticityProfile ElasticityProfile { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.StandbyPool.StandbyProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.StandbyPool.StandbyVirtualMachineState> VirtualMachineState { get { throw null; } set { } }
-        public Azure.Provisioning.StandbyPool.VmStateDistribution VmStateDistribution { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class StandbyVirtualMachinePoolRuntimeView : Azure.Provisioning.Primitives.ProvisionableResource
@@ -240,7 +235,6 @@ namespace Azure.Provisioning.StandbyPool
             public static readonly string V2024_03_01;
             public static readonly string V2025_03_01;
             public static readonly string V2025_10_01;
-            public static readonly string V2026_04_01;
         }
     }
     public partial class StandbyVirtualMachinePoolRuntimeViewProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -264,14 +258,5 @@ namespace Azure.Provisioning.StandbyPool
         Running = 0,
         Deallocated = 1,
         Hibernated = 2,
-        Mix = 3,
-    }
-    public partial class VmStateDistribution : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public VmStateDistribution() { }
-        public Azure.Provisioning.BicepValue<int> DeallocatedPercent { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> HibernatedPercent { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> RunningPercent { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
     }
 }

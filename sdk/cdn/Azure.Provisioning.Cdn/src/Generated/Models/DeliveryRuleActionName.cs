@@ -27,8 +27,6 @@ namespace Azure.Provisioning.Cdn
         /// <summary> OriginGroupOverride. </summary>
         OriginGroupOverride = 7,
         /// <summary> RouteConfigurationOverride. </summary>
-        RouteConfigurationOverride = 8,
-        /// <summary> EdgeAction. </summary>
-        EdgeAction = 9
+        RouteConfigurationOverride = 8
     }
 }

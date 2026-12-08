@@ -5,58 +5,21 @@
 
 #nullable disable
 
-using Azure.Provisioning;
-
 namespace Azure.Provisioning.RecoveryServicesBackup
 {
     /// <summary> Azure VM workload-specific protected item representing SQL Database. </summary>
     public partial class VmWorkloadSqlDatabaseProtectedItem : VmWorkloadProtectedItem
     {
-        private BicepValue<string> _parentProtectedItem;
-        private BicepValue<BackupProtectionLevel> _protectionLevel;
-
         /// <summary> Creates a new VmWorkloadSqlDatabaseProtectedItem. </summary>
         public VmWorkloadSqlDatabaseProtectedItem()
         {
             ProtectedItemType.Assign("AzureVmWorkloadSQLDatabase");
         }
 
-        /// <summary> Gets or sets the ParentProtectedItem. </summary>
-        public BicepValue<string> ParentProtectedItem
-        {
-            get
-            {
-                Initialize();
-                return _parentProtectedItem;
-            }
-            set
-            {
-                Initialize();
-                _parentProtectedItem.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the ProtectionLevel. </summary>
-        public BicepValue<BackupProtectionLevel> ProtectionLevel
-        {
-            get
-            {
-                Initialize();
-                return _protectionLevel;
-            }
-            set
-            {
-                Initialize();
-                _protectionLevel.Assign(value);
-            }
-        }
-
         /// <summary> Define all the provisionable properties for VmWorkloadSqlDatabaseProtectedItem. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _parentProtectedItem = DefineProperty<string>(nameof(ParentProtectedItem), new string[] { "parentProtectedItem" });
-            _protectionLevel = DefineProperty<BackupProtectionLevel>(nameof(ProtectionLevel), new string[] { "protectionLevel" });
             DefineAdditionalProperties();
         }
 

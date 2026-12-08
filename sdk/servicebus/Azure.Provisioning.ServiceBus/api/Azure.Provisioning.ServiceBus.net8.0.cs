@@ -42,11 +42,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum MigrationConfigurationName
@@ -148,11 +144,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class ServiceBusDisasterRecoveryAuthorizationRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -169,11 +161,7 @@ namespace Azure.Provisioning.ServiceBus
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum ServiceBusDisasterRecoveryProvisioningState
@@ -304,11 +292,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class ServiceBusNamespaceAuthorizationRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -331,11 +315,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class ServiceBusNamespaceReplicaLocation : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -369,11 +349,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum ServiceBusNetworkRuleSetDefaultAction
@@ -424,11 +400,7 @@ namespace Azure.Provisioning.ServiceBus
         public static Azure.Provisioning.ServiceBus.ServiceBusNetworkSecurityPerimeterConfiguration FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class ServiceBusNetworkSecurityPerimeterConfigurationPropertiesProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -515,11 +487,7 @@ namespace Azure.Provisioning.ServiceBus
         {
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     [System.ObsoleteAttribute("This type is deprecated and it will be removed in a future version. Please use ServiceBusPrivateEndpointConnection instead.")]
@@ -610,11 +578,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class ServiceBusQueueAuthorizationRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -637,11 +601,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum ServiceBusResourceAssociationAccessMode
@@ -674,11 +634,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class ServiceBusSku : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -747,11 +703,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class ServiceBusTopic : Azure.Provisioning.Primitives.ProvisionableResource
@@ -790,11 +742,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class ServiceBusTopicAuthorizationRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -817,11 +765,7 @@ namespace Azure.Provisioning.ServiceBus
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
 }

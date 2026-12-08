@@ -1,5 +1,5 @@
 {
   "apiVersions": {
-    "Microsoft.LoadTestService": "2024-12-01-preview"
+    "Microsoft.LoadTestService": "2022-12-01"
   }
 }

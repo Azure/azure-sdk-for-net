@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -23,7 +22,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private BicepValue<string> _healthStatus;
         private BicepValue<ProtectableContainerType> _containerType;
         private BicepValue<string> _protectableObjectType;
-        private BicepValue<AzureLocation> _sourceLocation;
 
         /// <summary> Creates a new BackupGenericProtectionContainer. </summary>
         public BackupGenericProtectionContainer()
@@ -120,16 +118,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
-        /// <summary> Gets the SourceLocation. </summary>
-        public BicepValue<AzureLocation> SourceLocation
-        {
-            get
-            {
-                Initialize();
-                return _sourceLocation;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for BackupGenericProtectionContainer. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -140,7 +128,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             _healthStatus = DefineProperty<string>(nameof(HealthStatus), new string[] { "healthStatus" });
             _containerType = DefineProperty<ProtectableContainerType>(nameof(ContainerType), new string[] { "containerType" }, isRequired: true);
             _protectableObjectType = DefineProperty<string>(nameof(ProtectableObjectType), new string[] { "protectableObjectType" });
-            _sourceLocation = DefineProperty<AzureLocation>(nameof(SourceLocation), new string[] { "sourceLocation" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

@@ -1,5 +1,5 @@
 directory: specification/durabletask/resource-manager/Microsoft.DurableTask/DurableTask
-commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
+commit: 3c4c89d0dbc2b89756240bec7b28791cc6f8cc70
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

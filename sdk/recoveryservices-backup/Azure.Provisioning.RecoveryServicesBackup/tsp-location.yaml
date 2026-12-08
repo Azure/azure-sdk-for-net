@@ -1,4 +1,4 @@
 directory: specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup
-commit: dc6d6b20eef61d11208d2ea9925f66e37f5f4a0c
+commit: ec4146b65ff8e52708a99d669bd4bd5a688a8de1
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"

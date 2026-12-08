@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -26,8 +25,6 @@ namespace Azure.Provisioning.PrivateDns
         private PrivateDnsSoaRecordInfo _privateDnsSoaRecord;
         private BicepList<PrivateDnsSrvRecordInfo> _privateDnsSrvRecords;
         private BicepList<PrivateDnsTxtRecordInfo> _privateDnsTxtRecords;
-        private PrivateDnsSubResourceInfo _trafficManagementProfile;
-        private BicepValue<PrivateDnsProvisioningState> _provisioningState;
 
         /// <summary> Creates a new PrivateDnsRecordSetProperties. </summary>
         public PrivateDnsRecordSetProperties()
@@ -204,31 +201,6 @@ namespace Azure.Provisioning.PrivateDns
             }
         }
 
-        /// <summary> Gets or sets the TrafficManagementProfile. </summary>
-        internal PrivateDnsSubResourceInfo TrafficManagementProfile
-        {
-            get
-            {
-                Initialize();
-                return _trafficManagementProfile;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _trafficManagementProfile, value);
-            }
-        }
-
-        /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<PrivateDnsProvisioningState> ProvisioningState
-        {
-            get
-            {
-                Initialize();
-                return _provisioningState;
-            }
-        }
-
         /// <summary> Gets or sets the Cname. </summary>
         public BicepValue<string> Cname
         {
@@ -243,23 +215,6 @@ namespace Azure.Provisioning.PrivateDns
                     PrivateDnsCnameRecord = new PrivateDnsCnameRecordInfo();
                 }
                 PrivateDnsCnameRecord.Cname = value;
-            }
-        }
-
-        /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> TrafficManagementProfileId
-        {
-            get
-            {
-                return TrafficManagementProfile is null ? default : TrafficManagementProfile.Id;
-            }
-            set
-            {
-                if (TrafficManagementProfile is null)
-                {
-                    TrafficManagementProfile = new PrivateDnsSubResourceInfo();
-                }
-                TrafficManagementProfile.Id = value;
             }
         }
 
@@ -279,8 +234,6 @@ namespace Azure.Provisioning.PrivateDns
             _privateDnsSoaRecord = DefineModelProperty<PrivateDnsSoaRecordInfo>(nameof(PrivateDnsSoaRecord), new string[] { "soaRecord" });
             _privateDnsSrvRecords = DefineListProperty<PrivateDnsSrvRecordInfo>(nameof(PrivateDnsSrvRecords), new string[] { "srvRecords" });
             _privateDnsTxtRecords = DefineListProperty<PrivateDnsTxtRecordInfo>(nameof(PrivateDnsTxtRecords), new string[] { "txtRecords" });
-            _trafficManagementProfile = DefineModelProperty<PrivateDnsSubResourceInfo>(nameof(TrafficManagementProfile), new string[] { "trafficManagementProfile" });
-            _provisioningState = DefineProperty<PrivateDnsProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

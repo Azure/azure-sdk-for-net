@@ -22,7 +22,7 @@ namespace Azure.Provisioning.IotHub
         private BicepValue<DateTimeOffset> _createdOn;
         private BicepValue<DateTimeOffset> _updatedOn;
         private BicepValue<string> _certificate;
-        private BicepValue<ResourceIdentifier> _certificateAuthorityResourceId;
+        private BicepValue<ResourceIdentifier> _policyResourceId;
 
         /// <summary> Creates a new IotHubCertificateProperties. </summary>
         public IotHubCertificateProperties()
@@ -109,18 +109,18 @@ namespace Azure.Provisioning.IotHub
             }
         }
 
-        /// <summary> Gets or sets the CertificateAuthorityResourceId. </summary>
-        public BicepValue<ResourceIdentifier> CertificateAuthorityResourceId
+        /// <summary> Gets or sets the PolicyResourceId. </summary>
+        public BicepValue<ResourceIdentifier> PolicyResourceId
         {
             get
             {
                 Initialize();
-                return _certificateAuthorityResourceId;
+                return _policyResourceId;
             }
             set
             {
                 Initialize();
-                _certificateAuthorityResourceId.Assign(value);
+                _policyResourceId.Assign(value);
             }
         }
 
@@ -135,7 +135,7 @@ namespace Azure.Provisioning.IotHub
             _createdOn = DefineProperty<DateTimeOffset>(nameof(CreatedOn), new string[] { "created" }, isOutput: true, format: "R");
             _updatedOn = DefineProperty<DateTimeOffset>(nameof(UpdatedOn), new string[] { "updated" }, isOutput: true, format: "R");
             _certificate = DefineProperty<string>(nameof(Certificate), new string[] { "certificate" });
-            _certificateAuthorityResourceId = DefineProperty<ResourceIdentifier>(nameof(CertificateAuthorityResourceId), new string[] { "certificateAuthorityResourceId" });
+            _policyResourceId = DefineProperty<ResourceIdentifier>(nameof(PolicyResourceId), new string[] { "policyResourceId" });
             DefineAdditionalProperties();
         }
 

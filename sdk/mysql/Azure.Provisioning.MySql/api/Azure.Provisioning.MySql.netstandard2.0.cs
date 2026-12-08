@@ -14,10 +14,7 @@ namespace Azure.Provisioning.MySql
         public static Azure.Provisioning.MySql.AdvancedThreatProtection FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public enum AdvancedThreatProtectionProvisioningState
@@ -28,41 +25,6 @@ namespace Azure.Provisioning.MySql
         Failed = 3,
     }
     public enum AdvancedThreatProtectionState
-    {
-        Enabled = 0,
-        Disabled = 1,
-    }
-    public enum FabricMirroringProvisioningState
-    {
-        Succeeded = 0,
-        Failed = 1,
-        Canceled = 2,
-        Updating = 3,
-    }
-    public partial class FabricMirroringSetting : Azure.Provisioning.Primitives.ProvisionableResource
-    {
-        public FabricMirroringSetting(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        public Azure.Provisioning.MySql.MySqlFlexibleServer Parent { get { throw null; } set { } }
-        public Azure.Provisioning.MySql.FabricMirroringSettingsProperties Properties { get { throw null; } set { } }
-        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-        public static Azure.Provisioning.MySql.FabricMirroringSetting FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
-        public static partial class ResourceVersions
-        {
-            public static readonly string V2025_12_01_PREVIEW;
-        }
-    }
-    public partial class FabricMirroringSettingsProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public FabricMirroringSettingsProperties() { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> IdentityResourceId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.MySql.FabricMirroringProvisioningState> ProvisioningState { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.MySql.FabricMirroringState> State { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum FabricMirroringState
     {
         Enabled = 0,
         Disabled = 1,
@@ -97,7 +59,6 @@ namespace Azure.Provisioning.MySql
         public Azure.Provisioning.Resources.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.Provisioning.MySql.ImportSourceProperties ImportSourceProperties { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> LowerCaseTableNames { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.MySql.MySqlFlexibleServerPatchStrategy> MaintenancePatchStrategy { get { throw null; } set { } }
         public Azure.Provisioning.MySql.MySqlFlexibleServerMaintenanceWindow MaintenanceWindow { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
@@ -118,10 +79,7 @@ namespace Azure.Provisioning.MySql
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class MySqlFlexibleServerAadAdministrator : Azure.Provisioning.Primitives.ProvisionableResource
@@ -140,10 +98,7 @@ namespace Azure.Provisioning.MySql
         public static Azure.Provisioning.MySql.MySqlFlexibleServerAadAdministrator FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public enum MySqlFlexibleServerAdministratorType
@@ -165,10 +120,7 @@ namespace Azure.Provisioning.MySql
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class MySqlFlexibleServerBackupProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -210,10 +162,7 @@ namespace Azure.Provisioning.MySql
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public enum MySqlFlexibleServerBatchOfMaintenance
@@ -259,10 +208,7 @@ namespace Azure.Provisioning.MySql
         public static Azure.Provisioning.MySql.MySqlFlexibleServerConfiguration FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public enum MySqlFlexibleServerConfigurationSource
@@ -278,7 +224,6 @@ namespace Azure.Provisioning.MySql
         PointInTimeRestore = 1,
         Replica = 2,
         GeoRestore = 3,
-        Rename = 4,
     }
     public partial class MySqlFlexibleServerDatabase : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -293,10 +238,7 @@ namespace Azure.Provisioning.MySql
         public static Azure.Provisioning.MySql.MySqlFlexibleServerDatabase FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class MySqlFlexibleServerDataEncryption : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -340,17 +282,13 @@ namespace Azure.Provisioning.MySql
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class MySqlFlexibleServerHighAvailability : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public MySqlFlexibleServerHighAvailability() { }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.MySql.MySqlFlexibleServerHighAvailabilityMode> Mode { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.MySql.ReplicationMode> ReplicationMode { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> StandbyAvailabilityZone { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.MySql.MySqlFlexibleServerHighAvailabilityState> State { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
@@ -392,10 +330,7 @@ namespace Azure.Provisioning.MySql
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public enum MySqlFlexibleServerMaintenanceProvisioningState
@@ -465,10 +400,7 @@ namespace Azure.Provisioning.MySql
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public partial class MySqlFlexibleServerSku : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -499,10 +431,7 @@ namespace Azure.Provisioning.MySql
         public static Azure.Provisioning.MySql.MySqlFlexibleServersPrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2024_12_01_PREVIEW;
             public static readonly string V2024_12_30;
-            public static readonly string V2025_06_01_PREVIEW;
-            public static readonly string V2025_12_01_PREVIEW;
         }
     }
     public enum MySqlFlexibleServerState
@@ -547,11 +476,9 @@ namespace Azure.Provisioning.MySql
     public enum MySqlFlexibleServerVersion
     {
         [System.Runtime.Serialization.DataMemberAttribute(Name="5.7")]
-        Ver5_7 = 0,
+        Five7 = 0,
         [System.Runtime.Serialization.DataMemberAttribute(Name="8.0.21")]
-        Ver8_0_21 = 1,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="8.4")]
-        _84 = 2,
+        Eight021 = 1,
     }
     public enum MySqlPrivateEndpointConnectionProvisioningState
     {
@@ -573,11 +500,6 @@ namespace Azure.Provisioning.MySql
         public Azure.Provisioning.BicepValue<string> Description { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.MySql.MySqlPrivateEndpointServiceConnectionStatus> Status { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
-    }
-    public enum ReplicationMode
-    {
-        BinaryLog = 0,
-        RedoLog = 1,
     }
     public partial class ServerEditionCapabilityV2 : Azure.Provisioning.Primitives.ProvisionableConstruct
     {

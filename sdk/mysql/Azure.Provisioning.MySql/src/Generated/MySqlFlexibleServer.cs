@@ -7,7 +7,6 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
@@ -30,7 +29,7 @@ namespace Azure.Provisioning.MySql
         /// <summary> Creates a new MySqlFlexibleServer. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public MySqlFlexibleServer(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DBforMySQL/flexibleServers", resourceVersion ?? "2025-12-01-preview")
+        public MySqlFlexibleServer(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DBforMySQL/flexibleServers", resourceVersion ?? "2024-12-30")
         {
         }
 
@@ -481,23 +480,6 @@ namespace Azure.Provisioning.MySql
             }
         }
 
-        /// <summary> Gets or sets the LowerCaseTableNames. </summary>
-        public BicepValue<int> LowerCaseTableNames
-        {
-            get
-            {
-                return Properties is null ? default : Properties.LowerCaseTableNames;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ServerProperties();
-                }
-                Properties.LowerCaseTableNames = value;
-            }
-        }
-
         /// <summary> Gets or sets the PatchStrategy. </summary>
         public BicepValue<MySqlFlexibleServerPatchStrategy> MaintenancePatchStrategy
         {
@@ -551,17 +533,8 @@ namespace Azure.Provisioning.MySql
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-12-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_12_01_PREVIEW = "2025-12-01-preview";
-            /// <summary> API version "2025-06-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_06_01_PREVIEW = "2025-06-01-preview";
             /// <summary> API version "2024-12-30". </summary>
             public static readonly string V2024_12_30 = "2024-12-30";
-            /// <summary> API version "2024-12-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2024_12_01_PREVIEW = "2024-12-01-preview";
         }
     }
 }

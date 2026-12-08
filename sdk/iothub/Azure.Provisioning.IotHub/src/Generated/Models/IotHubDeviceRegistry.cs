@@ -15,17 +15,14 @@ namespace Azure.Provisioning.IotHub
     public partial class IotHubDeviceRegistry : ProvisionableConstruct
     {
         private BicepValue<ResourceIdentifier> _namespaceResourceId;
-        private BicepValue<string> _namespaceUuid;
-        private BicepValue<string> _dataPlaneHostName;
-        private DeviceRegistryIdentity _identity;
-        private DeviceRegistryLinkingProperties _linkingProperties;
+        private BicepValue<ResourceIdentifier> _identityResourceId;
 
         /// <summary> Creates a new IotHubDeviceRegistry. </summary>
         public IotHubDeviceRegistry()
         {
         }
 
-        /// <summary> Gets the NamespaceResourceId. </summary>
+        /// <summary> Gets or sets the NamespaceResourceId. </summary>
         public BicepValue<ResourceIdentifier> NamespaceResourceId
         {
             get
@@ -33,45 +30,25 @@ namespace Azure.Provisioning.IotHub
                 Initialize();
                 return _namespaceResourceId;
             }
-        }
-
-        /// <summary> Gets the NamespaceUuid. </summary>
-        public BicepValue<string> NamespaceUuid
-        {
-            get
+            set
             {
                 Initialize();
-                return _namespaceUuid;
+                _namespaceResourceId.Assign(value);
             }
         }
 
-        /// <summary> Gets the DataPlaneHostName. </summary>
-        public BicepValue<string> DataPlaneHostName
+        /// <summary> Gets or sets the IdentityResourceId. </summary>
+        public BicepValue<ResourceIdentifier> IdentityResourceId
         {
             get
             {
                 Initialize();
-                return _dataPlaneHostName;
+                return _identityResourceId;
             }
-        }
-
-        /// <summary> Gets the Identity. </summary>
-        public DeviceRegistryIdentity Identity
-        {
-            get
+            set
             {
                 Initialize();
-                return _identity;
-            }
-        }
-
-        /// <summary> Gets the LinkingProperties. </summary>
-        public DeviceRegistryLinkingProperties LinkingProperties
-        {
-            get
-            {
-                Initialize();
-                return _linkingProperties;
+                _identityResourceId.Assign(value);
             }
         }
 
@@ -80,10 +57,7 @@ namespace Azure.Provisioning.IotHub
         {
             base.DefineProvisionableProperties();
             _namespaceResourceId = DefineProperty<ResourceIdentifier>(nameof(NamespaceResourceId), new string[] { "namespaceResourceId" });
-            _namespaceUuid = DefineProperty<string>(nameof(NamespaceUuid), new string[] { "namespaceUuid" });
-            _dataPlaneHostName = DefineProperty<string>(nameof(DataPlaneHostName), new string[] { "dataPlaneHostName" });
-            _identity = DefineModelProperty<DeviceRegistryIdentity>(nameof(Identity), new string[] { "identity" });
-            _linkingProperties = DefineModelProperty<DeviceRegistryLinkingProperties>(nameof(LinkingProperties), new string[] { "linkingProperties" }, isOutput: true);
+            _identityResourceId = DefineProperty<ResourceIdentifier>(nameof(IdentityResourceId), new string[] { "identityResourceId" });
             DefineAdditionalProperties();
         }
 

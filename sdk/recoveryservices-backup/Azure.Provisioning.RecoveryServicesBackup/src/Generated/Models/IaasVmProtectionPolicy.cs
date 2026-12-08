@@ -17,8 +17,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         private BackupRetentionPolicy _retentionPolicy;
         private BicepDictionary<BackupTieringPolicy> _tieringPolicy;
         private BicepValue<int> _instantRPRetentionRangeInDays;
-        private BicepValue<bool> _instantAccessSnapshotEnabled;
-        private BicepValue<int> _instantAccessDurationMinutes;
         private BicepValue<string> _timeZone;
         private BicepValue<IaasVmPolicyType> _policyType;
         private BicepValue<IaasVmSnapshotConsistencyType> _snapshotConsistencyType;
@@ -104,36 +102,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
-        /// <summary> Gets or sets the InstantAccessSnapshotEnabled. </summary>
-        public BicepValue<bool> InstantAccessSnapshotEnabled
-        {
-            get
-            {
-                Initialize();
-                return _instantAccessSnapshotEnabled;
-            }
-            set
-            {
-                Initialize();
-                _instantAccessSnapshotEnabled.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the InstantAccessDurationMinutes. </summary>
-        public BicepValue<int> InstantAccessDurationMinutes
-        {
-            get
-            {
-                Initialize();
-                return _instantAccessDurationMinutes;
-            }
-            set
-            {
-                Initialize();
-                _instantAccessDurationMinutes.Assign(value);
-            }
-        }
-
         /// <summary> Gets or sets the TimeZone. </summary>
         public BicepValue<string> TimeZone
         {
@@ -188,8 +156,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             _retentionPolicy = DefineModelProperty<BackupRetentionPolicy>(nameof(RetentionPolicy), new string[] { "retentionPolicy" });
             _tieringPolicy = DefineDictionaryProperty<BackupTieringPolicy>(nameof(TieringPolicy), new string[] { "tieringPolicy" });
             _instantRPRetentionRangeInDays = DefineProperty<int>(nameof(InstantRPRetentionRangeInDays), new string[] { "instantRpRetentionRangeInDays" });
-            _instantAccessSnapshotEnabled = DefineProperty<bool>(nameof(InstantAccessSnapshotEnabled), new string[] { "instantAccessSnapshotEnabled" });
-            _instantAccessDurationMinutes = DefineProperty<int>(nameof(InstantAccessDurationMinutes), new string[] { "instantAccessDurationMinutes" });
             _timeZone = DefineProperty<string>(nameof(TimeZone), new string[] { "timeZone" });
             _policyType = DefineProperty<IaasVmPolicyType>(nameof(PolicyType), new string[] { "policyType" });
             _snapshotConsistencyType = DefineProperty<IaasVmSnapshotConsistencyType>(nameof(SnapshotConsistencyType), new string[] { "snapshotConsistencyType" });

@@ -17,8 +17,6 @@ namespace Azure.Provisioning.MySql
         /// <summary> Replica. </summary>
         Replica = 2,
         /// <summary> GeoRestore. </summary>
-        GeoRestore = 3,
-        /// <summary> Rename an existing server. </summary>
-        Rename = 4
+        GeoRestore = 3
     }
 }

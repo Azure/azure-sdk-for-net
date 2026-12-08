@@ -22,7 +22,7 @@ namespace Azure.Provisioning.TrafficManager
         /// <summary> Creates a new AzureEndpointTrafficManagerEndpoint. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public AzureEndpointTrafficManagerEndpoint(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/trafficmanagerprofiles/AzureEndpoints", resourceVersion ?? "2026-09-01")
+        public AzureEndpointTrafficManagerEndpoint(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/trafficmanagerprofiles/AzureEndpoints", resourceVersion ?? "2022-04-01")
         {
         }
 
@@ -346,8 +346,6 @@ namespace Azure.Provisioning.TrafficManager
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-09-01". </summary>
-            public static readonly string V2026_09_01 = "2026-09-01";
             /// <summary> API version "2022-04-01". </summary>
             public static readonly string V2022_04_01 = "2022-04-01";
         }

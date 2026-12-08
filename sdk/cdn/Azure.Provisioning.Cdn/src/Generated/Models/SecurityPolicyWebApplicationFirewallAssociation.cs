@@ -15,7 +15,6 @@ namespace Azure.Provisioning.Cdn
     {
         private BicepList<FrontDoorActivatedResourceInfo> _domains;
         private BicepList<string> _patternsToMatch;
-        private BicepList<CdnResourceReference> _routes;
 
         /// <summary> Creates a new SecurityPolicyWebApplicationFirewallAssociation. </summary>
         public SecurityPolicyWebApplicationFirewallAssociation()
@@ -52,28 +51,12 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
-        /// <summary> Gets or sets the Routes. </summary>
-        public BicepList<CdnResourceReference> Routes
-        {
-            get
-            {
-                Initialize();
-                return _routes;
-            }
-            set
-            {
-                Initialize();
-                _routes.Assign(value);
-            }
-        }
-
         /// <summary> Define all the provisionable properties for SecurityPolicyWebApplicationFirewallAssociation. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _domains = DefineListProperty<FrontDoorActivatedResourceInfo>(nameof(Domains), new string[] { "domains" });
             _patternsToMatch = DefineListProperty<string>(nameof(PatternsToMatch), new string[] { "patternsToMatch" });
-            _routes = DefineListProperty<CdnResourceReference>(nameof(Routes), new string[] { "routes" });
             DefineAdditionalProperties();
         }
 

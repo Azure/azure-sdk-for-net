@@ -32,7 +32,6 @@ namespace Azure.Provisioning.TrafficManager
         public static partial class ResourceVersions
         {
             public static readonly string V2022_04_01;
-            public static readonly string V2026_09_01;
         }
     }
     public partial class ExpectedStatusCodeRangeInfo : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -67,7 +66,6 @@ namespace Azure.Provisioning.TrafficManager
         public static partial class ResourceVersions
         {
             public static readonly string V2022_04_01;
-            public static readonly string V2026_09_01;
         }
     }
     public partial class NestedEndpointTrafficManagerEndpoint : Azure.Provisioning.Primitives.ProvisionableResource
@@ -95,7 +93,6 @@ namespace Azure.Provisioning.TrafficManager
         public static partial class ResourceVersions
         {
             public static readonly string V2022_04_01;
-            public static readonly string V2026_09_01;
         }
     }
     public partial class TrafficManagerDnsConfig : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -152,7 +149,6 @@ namespace Azure.Provisioning.TrafficManager
         public static partial class ResourceVersions
         {
             public static readonly string V2022_04_01;
-            public static readonly string V2026_09_01;
         }
     }
     public partial class TrafficManagerHeatMap : Azure.Provisioning.Primitives.ProvisionableResource
@@ -170,7 +166,6 @@ namespace Azure.Provisioning.TrafficManager
         public static partial class ResourceVersions
         {
             public static readonly string V2022_04_01;
-            public static readonly string V2026_09_01;
         }
     }
     public partial class TrafficManagerHeatMapEndpoint : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -239,7 +234,6 @@ namespace Azure.Provisioning.TrafficManager
         public Azure.Provisioning.TrafficManager.TrafficManagerMonitorConfig MonitorConfig { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.TrafficManager.TrafficManagerProfileStatus> ProfileStatus { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.TrafficManager.TrafficManagerRecordType> RecordType { get { throw null; } set { } }
         public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.TrafficManager.TrafficRoutingMethod> TrafficRoutingMethod { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.TrafficManager.TrafficViewEnrollmentStatus> TrafficViewEnrollmentStatus { get { throw null; } set { } }
@@ -248,7 +242,6 @@ namespace Azure.Provisioning.TrafficManager
         public static partial class ResourceVersions
         {
             public static readonly string V2022_04_01;
-            public static readonly string V2026_09_01;
         }
     }
     public enum TrafficManagerProfileMonitorStatus
@@ -263,14 +256,6 @@ namespace Azure.Provisioning.TrafficManager
     {
         Enabled = 0,
         Disabled = 1,
-    }
-    public enum TrafficManagerRecordType
-    {
-        A = 0,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="AAAA")]
-        Aaaa = 1,
-        [System.Runtime.Serialization.DataMemberAttribute(Name="CNAME")]
-        Cname = 2,
     }
     public partial class TrafficManagerRegion : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
@@ -291,7 +276,6 @@ namespace Azure.Provisioning.TrafficManager
         public static partial class ResourceVersions
         {
             public static readonly string V2022_04_01;
-            public static readonly string V2026_09_01;
         }
     }
     public enum TrafficRoutingMethod

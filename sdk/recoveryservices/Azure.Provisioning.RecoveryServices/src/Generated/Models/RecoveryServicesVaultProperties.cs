@@ -31,7 +31,6 @@ namespace Azure.Provisioning.RecoveryServices
         private BicepValue<SecureScoreLevel> _secureScore;
         private BicepValue<BcdrSecurityLevel> _bcdrSecurityLevel;
         private BicepList<string> _resourceGuardOperationRequests;
-        private RegionOfChoiceSettings _regionOfChoiceSettings;
 
         /// <summary> Creates a new RecoveryServicesVaultProperties. </summary>
         public RecoveryServicesVaultProperties()
@@ -268,21 +267,6 @@ namespace Azure.Provisioning.RecoveryServices
             }
         }
 
-        /// <summary> Gets or sets the RegionOfChoiceSettings. </summary>
-        internal RegionOfChoiceSettings RegionOfChoiceSettings
-        {
-            get
-            {
-                Initialize();
-                return _regionOfChoiceSettings;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _regionOfChoiceSettings, value);
-            }
-        }
-
         /// <summary> Gets or sets the GranularityLevel. </summary>
         public BicepValue<GranularityLevel> CostManagementGranularityLevel
         {
@@ -317,23 +301,6 @@ namespace Azure.Provisioning.RecoveryServices
             }
         }
 
-        /// <summary> Gets or sets the Status. </summary>
-        public BicepValue<RecoveryServicesSourceScanState> RegionOfChoiceStatus
-        {
-            get
-            {
-                return RegionOfChoiceSettings is null ? default : RegionOfChoiceSettings.Status;
-            }
-            set
-            {
-                if (RegionOfChoiceSettings is null)
-                {
-                    RegionOfChoiceSettings = new RegionOfChoiceSettings();
-                }
-                RegionOfChoiceSettings.Status = value;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for RecoveryServicesVaultProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -356,7 +323,6 @@ namespace Azure.Provisioning.RecoveryServices
             _secureScore = DefineProperty<SecureScoreLevel>(nameof(SecureScore), new string[] { "secureScore" }, isOutput: true);
             _bcdrSecurityLevel = DefineProperty<BcdrSecurityLevel>(nameof(BcdrSecurityLevel), new string[] { "bcdrSecurityLevel" }, isOutput: true);
             _resourceGuardOperationRequests = DefineListProperty<string>(nameof(ResourceGuardOperationRequests), new string[] { "resourceGuardOperationRequests" });
-            _regionOfChoiceSettings = DefineModelProperty<RegionOfChoiceSettings>(nameof(RegionOfChoiceSettings), new string[] { "regionOfChoiceSettings" });
             DefineAdditionalProperties();
         }
 

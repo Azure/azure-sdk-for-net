@@ -17,10 +17,6 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         private BicepValue<int> _diskSizeInGB;
         private BicepValue<ServiceFabricManagedDataDiskType> _diskType;
         private BicepValue<string> _diskLetter;
-        private BicepValue<ServiceFabricManagedDiskCachingType> _caching;
-        private BicepValue<bool> _isWriteAcceleratorEnabled;
-        private BicepValue<int> _diskIopsReadWrite;
-        private BicepValue<int> _diskMBpsReadWrite;
 
         /// <summary> Creates a new NodeTypeVmssDataDisk. </summary>
         public NodeTypeVmssDataDisk()
@@ -87,66 +83,6 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
             }
         }
 
-        /// <summary> Gets or sets the Caching. </summary>
-        public BicepValue<ServiceFabricManagedDiskCachingType> Caching
-        {
-            get
-            {
-                Initialize();
-                return _caching;
-            }
-            set
-            {
-                Initialize();
-                _caching.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the IsWriteAcceleratorEnabled. </summary>
-        public BicepValue<bool> IsWriteAcceleratorEnabled
-        {
-            get
-            {
-                Initialize();
-                return _isWriteAcceleratorEnabled;
-            }
-            set
-            {
-                Initialize();
-                _isWriteAcceleratorEnabled.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the DiskIopsReadWrite. </summary>
-        public BicepValue<int> DiskIopsReadWrite
-        {
-            get
-            {
-                Initialize();
-                return _diskIopsReadWrite;
-            }
-            set
-            {
-                Initialize();
-                _diskIopsReadWrite.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the DiskMBpsReadWrite. </summary>
-        public BicepValue<int> DiskMBpsReadWrite
-        {
-            get
-            {
-                Initialize();
-                return _diskMBpsReadWrite;
-            }
-            set
-            {
-                Initialize();
-                _diskMBpsReadWrite.Assign(value);
-            }
-        }
-
         /// <summary> Define all the provisionable properties for NodeTypeVmssDataDisk. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -155,10 +91,6 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
             _diskSizeInGB = DefineProperty<int>(nameof(DiskSizeInGB), new string[] { "diskSizeGB" }, isRequired: true);
             _diskType = DefineProperty<ServiceFabricManagedDataDiskType>(nameof(DiskType), new string[] { "diskType" }, isRequired: true);
             _diskLetter = DefineProperty<string>(nameof(DiskLetter), new string[] { "diskLetter" }, isRequired: true);
-            _caching = DefineProperty<ServiceFabricManagedDiskCachingType>(nameof(Caching), new string[] { "caching" });
-            _isWriteAcceleratorEnabled = DefineProperty<bool>(nameof(IsWriteAcceleratorEnabled), new string[] { "writeAcceleratorEnabled" });
-            _diskIopsReadWrite = DefineProperty<int>(nameof(DiskIopsReadWrite), new string[] { "diskIOPSReadWrite" });
-            _diskMBpsReadWrite = DefineProperty<int>(nameof(DiskMBpsReadWrite), new string[] { "diskMBpsReadWrite" });
             DefineAdditionalProperties();
         }
 

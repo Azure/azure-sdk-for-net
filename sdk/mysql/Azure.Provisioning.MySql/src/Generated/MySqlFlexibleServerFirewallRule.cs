@@ -6,7 +6,6 @@
 #nullable disable
 
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using Azure.Core;
 using Azure.Provisioning;
@@ -27,7 +26,7 @@ namespace Azure.Provisioning.MySql
         /// <summary> Creates a new MySqlFlexibleServerFirewallRule. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public MySqlFlexibleServerFirewallRule(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DBforMySQL/flexibleServers/firewallRules", resourceVersion ?? "2025-12-01-preview")
+        public MySqlFlexibleServerFirewallRule(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.DBforMySQL/flexibleServers/firewallRules", resourceVersion ?? "2024-12-30")
         {
         }
 
@@ -163,17 +162,8 @@ namespace Azure.Provisioning.MySql
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2025-12-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_12_01_PREVIEW = "2025-12-01-preview";
-            /// <summary> API version "2025-06-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2025_06_01_PREVIEW = "2025-06-01-preview";
             /// <summary> API version "2024-12-30". </summary>
             public static readonly string V2024_12_30 = "2024-12-30";
-            /// <summary> API version "2024-12-01-preview". </summary>
-            [Experimental("AZPROVISION001")]
-            public static readonly string V2024_12_01_PREVIEW = "2024-12-01-preview";
         }
     }
 }

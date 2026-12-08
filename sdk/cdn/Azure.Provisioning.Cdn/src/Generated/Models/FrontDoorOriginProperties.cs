@@ -25,8 +25,6 @@ namespace Azure.Provisioning.Cdn
         private SharedPrivateLinkResourceProperties _sharedPrivateLinkResource;
         private BicepValue<EnabledState> _enabledState;
         private BicepValue<bool> _enforceCertificateNameCheck;
-        private BicepValue<CertificateNameCheckValidationMode> _certificateNameCheckValidationMode;
-        private BicepList<string> _customCertificateSubjects;
         private BicepValue<FrontDoorProvisioningState> _provisioningState;
         private BicepValue<FrontDoorDeploymentStatus> _deploymentStatus;
 
@@ -195,36 +193,6 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
-        /// <summary> Gets or sets the CertificateNameCheckValidationMode. </summary>
-        public BicepValue<CertificateNameCheckValidationMode> CertificateNameCheckValidationMode
-        {
-            get
-            {
-                Initialize();
-                return _certificateNameCheckValidationMode;
-            }
-            set
-            {
-                Initialize();
-                _certificateNameCheckValidationMode.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the CustomCertificateSubjects. </summary>
-        public BicepList<string> CustomCertificateSubjects
-        {
-            get
-            {
-                Initialize();
-                return _customCertificateSubjects;
-            }
-            set
-            {
-                Initialize();
-                _customCertificateSubjects.Assign(value);
-            }
-        }
-
         /// <summary> Gets the ProvisioningState. </summary>
         public BicepValue<FrontDoorProvisioningState> ProvisioningState
         {
@@ -277,8 +245,6 @@ namespace Azure.Provisioning.Cdn
             _sharedPrivateLinkResource = DefineModelProperty<SharedPrivateLinkResourceProperties>(nameof(SharedPrivateLinkResource), new string[] { "sharedPrivateLinkResource" });
             _enabledState = DefineProperty<EnabledState>(nameof(EnabledState), new string[] { "enabledState" });
             _enforceCertificateNameCheck = DefineProperty<bool>(nameof(EnforceCertificateNameCheck), new string[] { "enforceCertificateNameCheck" });
-            _certificateNameCheckValidationMode = DefineProperty<CertificateNameCheckValidationMode>(nameof(CertificateNameCheckValidationMode), new string[] { "certificateNameCheckValidationMode" });
-            _customCertificateSubjects = DefineListProperty<string>(nameof(CustomCertificateSubjects), new string[] { "customCertificateSubjects" });
             _provisioningState = DefineProperty<FrontDoorProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _deploymentStatus = DefineProperty<FrontDoorDeploymentStatus>(nameof(DeploymentStatus), new string[] { "deploymentStatus" }, isOutput: true);
             DefineAdditionalProperties();

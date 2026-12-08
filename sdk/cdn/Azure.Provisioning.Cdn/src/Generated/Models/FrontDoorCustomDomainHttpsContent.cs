@@ -18,8 +18,6 @@ namespace Azure.Provisioning.Cdn
         private BicepValue<AfdCipherSuiteSetType> _cipherSuiteSetType;
         private BicepValue<FrontDoorMinimumTlsVersion> _minimumTlsVersion;
         private FrontDoorCustomDomainHttpsCustomizedCipherSuiteSet _customizedCipherSuiteSet;
-        private BicepValue<AfdServerTlsGroupPolicy> _serverTlsGroupPolicy;
-        private BicepList<AfdServerTlsGroup> _serverTlsGroups;
         private CdnResourceReference _secret;
 
         /// <summary> Creates a new FrontDoorCustomDomainHttpsContent. </summary>
@@ -87,36 +85,6 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
-        /// <summary> Gets or sets the ServerTlsGroupPolicy. </summary>
-        public BicepValue<AfdServerTlsGroupPolicy> ServerTlsGroupPolicy
-        {
-            get
-            {
-                Initialize();
-                return _serverTlsGroupPolicy;
-            }
-            set
-            {
-                Initialize();
-                _serverTlsGroupPolicy.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the ServerTlsGroups. </summary>
-        public BicepList<AfdServerTlsGroup> ServerTlsGroups
-        {
-            get
-            {
-                Initialize();
-                return _serverTlsGroups;
-            }
-            set
-            {
-                Initialize();
-                _serverTlsGroups.Assign(value);
-            }
-        }
-
         /// <summary> Gets or sets the Secret. </summary>
         internal CdnResourceReference Secret
         {
@@ -157,8 +125,6 @@ namespace Azure.Provisioning.Cdn
             _cipherSuiteSetType = DefineProperty<AfdCipherSuiteSetType>(nameof(CipherSuiteSetType), new string[] { "cipherSuiteSetType" });
             _minimumTlsVersion = DefineProperty<FrontDoorMinimumTlsVersion>(nameof(MinimumTlsVersion), new string[] { "minimumTlsVersion" });
             _customizedCipherSuiteSet = DefineModelProperty<FrontDoorCustomDomainHttpsCustomizedCipherSuiteSet>(nameof(CustomizedCipherSuiteSet), new string[] { "customizedCipherSuiteSet" });
-            _serverTlsGroupPolicy = DefineProperty<AfdServerTlsGroupPolicy>(nameof(ServerTlsGroupPolicy), new string[] { "serverTlsGroupPolicy" });
-            _serverTlsGroups = DefineListProperty<AfdServerTlsGroup>(nameof(ServerTlsGroups), new string[] { "serverTlsGroups" });
             _secret = DefineModelProperty<CdnResourceReference>(nameof(Secret), new string[] { "secret" });
             DefineAdditionalProperties();
         }

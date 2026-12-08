@@ -20,9 +20,6 @@ namespace Azure.Provisioning.EventGrid
         One1 = 1,
         /// <summary> 1.2. </summary>
         [DataMember(Name = "1.2")]
-        One2 = 2,
-        /// <summary> TLS version 1.3. </summary>
-        [DataMember(Name = "1.3")]
-        One3 = 3
+        One2 = 2
     }
 }

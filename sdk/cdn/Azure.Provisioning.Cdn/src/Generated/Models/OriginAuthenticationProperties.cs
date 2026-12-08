@@ -18,7 +18,6 @@ namespace Azure.Provisioning.Cdn
         private BicepValue<OriginAuthenticationType> _authenticationType;
         private CdnResourceReference _userAssignedIdentity;
         private BicepValue<Uri> _scope;
-        private BicepValue<OriginAuthenticationTokenDestinationHeader> _tokenDestinationHeader;
 
         /// <summary> Creates a new OriginAuthenticationProperties. </summary>
         public OriginAuthenticationProperties()
@@ -70,21 +69,6 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
-        /// <summary> Gets or sets the TokenDestinationHeader. </summary>
-        public BicepValue<OriginAuthenticationTokenDestinationHeader> TokenDestinationHeader
-        {
-            get
-            {
-                Initialize();
-                return _tokenDestinationHeader;
-            }
-            set
-            {
-                Initialize();
-                _tokenDestinationHeader.Assign(value);
-            }
-        }
-
         /// <summary> Gets or sets the Id. </summary>
         public BicepValue<ResourceIdentifier> UserAssignedIdentityId
         {
@@ -109,7 +93,6 @@ namespace Azure.Provisioning.Cdn
             _authenticationType = DefineProperty<OriginAuthenticationType>(nameof(AuthenticationType), new string[] { "type" });
             _userAssignedIdentity = DefineModelProperty<CdnResourceReference>(nameof(UserAssignedIdentity), new string[] { "userAssignedIdentity" });
             _scope = DefineProperty<Uri>(nameof(Scope), new string[] { "scope" });
-            _tokenDestinationHeader = DefineProperty<OriginAuthenticationTokenDestinationHeader>(nameof(TokenDestinationHeader), new string[] { "tokenDestinationHeader" });
             DefineAdditionalProperties();
         }
 

@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -15,9 +14,6 @@ namespace Azure.Provisioning.ServiceNetworking
     internal partial class FrontendProperties : ProvisionableConstruct
     {
         private BicepValue<string> _fqdn;
-        private BicepValue<TrafficControllerPublicNetworkAccess> _publicNetworkAccess;
-        private FrontendAssociation _association;
-        private SecurityPolicyConfigurations _securityPolicyConfigurations;
         private BicepValue<ServiceNetworkingProvisioningState> _provisioningState;
 
         /// <summary> Creates a new FrontendProperties. </summary>
@@ -35,51 +31,6 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
-        /// <summary> Gets or sets the PublicNetworkAccess. </summary>
-        public BicepValue<TrafficControllerPublicNetworkAccess> PublicNetworkAccess
-        {
-            get
-            {
-                Initialize();
-                return _publicNetworkAccess;
-            }
-            set
-            {
-                Initialize();
-                _publicNetworkAccess.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the Association. </summary>
-        internal FrontendAssociation Association
-        {
-            get
-            {
-                Initialize();
-                return _association;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _association, value);
-            }
-        }
-
-        /// <summary> Gets or sets the SecurityPolicyConfigurations. </summary>
-        public SecurityPolicyConfigurations SecurityPolicyConfigurations
-        {
-            get
-            {
-                Initialize();
-                return _securityPolicyConfigurations;
-            }
-            set
-            {
-                Initialize();
-                AssignOrReplace(ref _securityPolicyConfigurations, value);
-            }
-        }
-
         /// <summary> Gets the ProvisioningState. </summary>
         public BicepValue<ServiceNetworkingProvisioningState> ProvisioningState
         {
@@ -90,31 +41,11 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
-        /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> AssociationId
-        {
-            get
-            {
-                return Association is null ? default : Association.Id;
-            }
-            set
-            {
-                if (Association is null)
-                {
-                    Association = new FrontendAssociation();
-                }
-                Association.Id = value;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for FrontendProperties. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _fqdn = DefineProperty<string>(nameof(Fqdn), new string[] { "fqdn" }, isOutput: true);
-            _publicNetworkAccess = DefineProperty<TrafficControllerPublicNetworkAccess>(nameof(PublicNetworkAccess), new string[] { "publicNetworkAccess" });
-            _association = DefineModelProperty<FrontendAssociation>(nameof(Association), new string[] { "association" });
-            _securityPolicyConfigurations = DefineModelProperty<SecurityPolicyConfigurations>(nameof(SecurityPolicyConfigurations), new string[] { "securityPolicyConfigurations" });
             _provisioningState = DefineProperty<ServiceNetworkingProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }

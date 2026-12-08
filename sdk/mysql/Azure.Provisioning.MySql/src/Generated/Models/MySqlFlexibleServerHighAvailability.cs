@@ -16,7 +16,6 @@ namespace Azure.Provisioning.MySql
         private BicepValue<MySqlFlexibleServerHighAvailabilityMode> _mode;
         private BicepValue<MySqlFlexibleServerHighAvailabilityState> _state;
         private BicepValue<string> _standbyAvailabilityZone;
-        private BicepValue<ReplicationMode> _replicationMode;
 
         /// <summary> Creates a new MySqlFlexibleServerHighAvailability. </summary>
         public MySqlFlexibleServerHighAvailability()
@@ -63,21 +62,6 @@ namespace Azure.Provisioning.MySql
             }
         }
 
-        /// <summary> Gets or sets the ReplicationMode. </summary>
-        public BicepValue<ReplicationMode> ReplicationMode
-        {
-            get
-            {
-                Initialize();
-                return _replicationMode;
-            }
-            set
-            {
-                Initialize();
-                _replicationMode.Assign(value);
-            }
-        }
-
         /// <summary> Define all the provisionable properties for MySqlFlexibleServerHighAvailability. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -85,7 +69,6 @@ namespace Azure.Provisioning.MySql
             _mode = DefineProperty<MySqlFlexibleServerHighAvailabilityMode>(nameof(Mode), new string[] { "mode" });
             _state = DefineProperty<MySqlFlexibleServerHighAvailabilityState>(nameof(State), new string[] { "state" }, isOutput: true);
             _standbyAvailabilityZone = DefineProperty<string>(nameof(StandbyAvailabilityZone), new string[] { "standbyAvailabilityZone" });
-            _replicationMode = DefineProperty<ReplicationMode>(nameof(ReplicationMode), new string[] { "replicationMode" });
             DefineAdditionalProperties();
         }
 

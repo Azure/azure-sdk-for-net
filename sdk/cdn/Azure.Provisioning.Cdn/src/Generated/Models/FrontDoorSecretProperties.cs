@@ -12,7 +12,7 @@ namespace Azure.Provisioning.Cdn
 {
     /// <summary>
     /// The json object containing secret parameters
-    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="AzureFirstPartyManagedCertificateProperties"/>, <see cref="CustomerCertificateProperties"/>, <see cref="FrontDoorSecretMtlsCertificateChain"/>, <see cref="ManagedCertificateProperties"/>, and <see cref="UriSigningKeyProperties"/>.
+    /// Please note this is the base class. The derived classes available for instantiation are: <see cref="AzureFirstPartyManagedCertificateProperties"/>, <see cref="CustomerCertificateProperties"/>, <see cref="ManagedCertificateProperties"/>, and <see cref="UriSigningKeyProperties"/>.
     /// </summary>
     public partial class FrontDoorSecretProperties : ProvisionableConstruct
     {

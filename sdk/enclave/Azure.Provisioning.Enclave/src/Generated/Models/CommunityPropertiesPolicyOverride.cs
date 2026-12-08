@@ -7,12 +7,12 @@
 
 namespace Azure.Provisioning.Enclave
 {
-    /// <summary> The policy override setting for a community. </summary>
+    /// <summary></summary>
     public enum CommunityPropertiesPolicyOverride
     {
-        /// <summary> Apply enclave-specific policies. </summary>
+        /// <summary> Enclave. </summary>
         Enclave = 0,
-        /// <summary> Do not apply a policy override. </summary>
+        /// <summary> None. </summary>
         None = 1
     }
 }

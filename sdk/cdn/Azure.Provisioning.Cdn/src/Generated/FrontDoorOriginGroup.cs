@@ -25,7 +25,7 @@ namespace Azure.Provisioning.Cdn
         /// <summary> Creates a new FrontDoorOriginGroup. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public FrontDoorOriginGroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cdn/profiles/originGroups", resourceVersion ?? "2026-10-01")
+        public FrontDoorOriginGroup(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cdn/profiles/originGroups", resourceVersion ?? "2025-06-01")
         {
         }
 
@@ -251,12 +251,6 @@ namespace Azure.Provisioning.Cdn
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-10-01". </summary>
-            public static readonly string V2026_10_01 = "2026-10-01";
-            /// <summary> API version "2026-07-01". </summary>
-            public static readonly string V2026_07_01 = "2026-07-01";
-            /// <summary> API version "2025-12-01". </summary>
-            public static readonly string V2025_12_01 = "2025-12-01";
             /// <summary> API version "2025-06-01". </summary>
             public static readonly string V2025_06_01 = "2025-06-01";
         }

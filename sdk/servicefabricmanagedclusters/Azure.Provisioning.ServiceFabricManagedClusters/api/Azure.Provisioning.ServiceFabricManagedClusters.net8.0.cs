@@ -370,13 +370,9 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
     public partial class NodeTypeVmssDataDisk : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public NodeTypeVmssDataDisk() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedDiskCachingType> Caching { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> DiskIopsReadWrite { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> DiskLetter { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> DiskMBpsReadWrite { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> DiskSizeInGB { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedDataDiskType> DiskType { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<bool> IsWriteAcceleratorEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> Lun { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
@@ -410,23 +406,6 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         Rollback = 0,
         Manual = 1,
     }
-    public partial class ProxyAgentHostEndpointSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public ProxyAgentHostEndpointSettings() { }
-        public Azure.Provisioning.BicepValue<string> InVMAccessControlProfileReferenceId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> Mode { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class ProxyAgentSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public ProxyAgentSettings() { }
-        public Azure.Provisioning.BicepValue<bool> Enabled { get { throw null; } set { } }
-        public Azure.Provisioning.ServiceFabricManagedClusters.ProxyAgentHostEndpointSettings Imds { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> KeyIncarnationId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<bool> ShouldAddProxyAgentExtension { get { throw null; } set { } }
-        public Azure.Provisioning.ServiceFabricManagedClusters.ProxyAgentHostEndpointSettings WireServer { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
     public enum RollingUpgradeMode
     {
         Monitored = 0,
@@ -442,12 +421,6 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public Azure.Provisioning.BicepValue<System.TimeSpan> UpgradeDomainTimeout { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.TimeSpan> UpgradeTimeout { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
-    }
-    public enum ScaleInPolicyMode
-    {
-        Default = 0,
-        OldestNodeFirst = 1,
-        NewestNodeFirst = 2,
     }
     public partial class ServiceFabricManagedApplication : Azure.Provisioning.Primitives.ProvisionableResource
     {
@@ -468,19 +441,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public static Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedApplication FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2024_11_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_03_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_06_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2026_02_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_05_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class ServiceFabricManagedApplicationType : Azure.Provisioning.Primitives.ProvisionableResource
@@ -497,19 +458,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public static Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedApplicationType FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2024_11_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_03_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_06_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2026_02_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_05_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class ServiceFabricManagedApplicationTypeVersion : Azure.Provisioning.Primitives.ProvisionableResource
@@ -527,19 +476,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public static Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedApplicationTypeVersion FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2024_11_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_03_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_06_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2026_02_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_05_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class ServiceFabricManagedCluster : Azure.Provisioning.Primitives.ProvisionableResource
@@ -600,19 +537,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public static Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedCluster FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2024_11_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_03_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_06_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2026_02_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_05_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public partial class ServiceFabricManagedClusterIPConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -681,12 +606,6 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         [System.Runtime.Serialization.DataMemberAttribute(Name="Premium_ZRS")]
         PremiumZrs = 5,
     }
-    public enum ServiceFabricManagedDiskCachingType
-    {
-        None = 0,
-        ReadOnly = 1,
-        ReadWrite = 2,
-    }
     public partial class ServiceFabricManagedNetworkSecurityRule : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ServiceFabricManagedNetworkSecurityRule() { }
@@ -728,10 +647,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public Azure.Provisioning.ServiceFabricManagedClusters.EndpointRangeDescription ApplicationPorts { get { throw null; } set { } }
         public Azure.Provisioning.BicepDictionary<string> Capacities { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> ComputerNamePrefix { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedDiskCachingType> DataDiskCaching { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> DataDiskIopsReadWrite { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> DataDiskLetter { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> DataDiskMBpsReadWrite { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> DataDiskSizeInGB { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedDataDiskType> DataDiskType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> DscpConfigurationId { get { throw null; } set { } }
@@ -743,7 +659,6 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public Azure.Provisioning.BicepValue<string> HostGroupId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
         public Azure.Provisioning.BicepValue<bool> IsAcceleratedNetworkingEnabled { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<bool> IsDataDiskWriteAcceleratorEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsEncryptionAtHostEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsNodePublicIPEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> IsNodePublicIPv6Enabled { get { throw null; } set { } }
@@ -761,13 +676,10 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedCluster Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepDictionary<string> PlacementProperties { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedResourceProvisioningState> ProvisioningState { get { throw null; } }
-        public Azure.Provisioning.ServiceFabricManagedClusters.ProxyAgentSettings ProxyAgentSettings { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.ScaleInPolicyMode> ScaleInMode { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.NodeTypeSecurityEncryptionType> SecurityEncryptionType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedClusterSecurityType> SecurityType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ServiceArtifactReferenceId { get { throw null; } set { } }
         public Azure.Provisioning.ServiceFabricManagedClusters.NodeTypeSku Sku { get { throw null; } set { } }
-        public Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedNodeTypeSkuProfile SkuProfile { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> SpotRestoreTimeout { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> SubnetId { get { throw null; } set { } }
         public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
@@ -794,40 +706,8 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public static Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedNodeType FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2024_11_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_03_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_06_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2026_02_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_05_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_09_01_PREVIEW;
         }
-    }
-    public enum ServiceFabricManagedNodeTypeAllocationStrategy
-    {
-        LowestPrice = 0,
-        CapacityOptimized = 1,
-        Prioritized = 2,
-    }
-    public partial class ServiceFabricManagedNodeTypeSkuProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public ServiceFabricManagedNodeTypeSkuProfile() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedNodeTypeAllocationStrategy> AllocationStrategy { get { throw null; } set { } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedNodeTypeVmSize> VmSizes { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class ServiceFabricManagedNodeTypeVmSize : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public ServiceFabricManagedNodeTypeVmSize() { }
-        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> Rank { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
     }
     public enum ServiceFabricManagedNsgProtocol
     {
@@ -873,19 +753,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         public static Azure.Provisioning.ServiceFabricManagedClusters.ServiceFabricManagedService FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2024_11_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_03_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_06_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_10_01_PREVIEW;
             public static readonly string V2026_02_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_05_01_PREVIEW;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_09_01_PREVIEW;
         }
     }
     public enum ServiceFabricManagedServiceMoveCost

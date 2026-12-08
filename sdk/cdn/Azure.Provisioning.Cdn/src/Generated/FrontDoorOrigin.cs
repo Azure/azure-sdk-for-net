@@ -25,7 +25,7 @@ namespace Azure.Provisioning.Cdn
         /// <summary> Creates a new FrontDoorOrigin. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public FrontDoorOrigin(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cdn/profiles/originGroups/origins", resourceVersion ?? "2026-10-01")
+        public FrontDoorOrigin(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Cdn/profiles/originGroups/origins", resourceVersion ?? "2025-06-01")
         {
         }
 
@@ -260,40 +260,6 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
-        /// <summary> Gets or sets the CertificateNameCheckValidationMode. </summary>
-        public BicepValue<CertificateNameCheckValidationMode> CertificateNameCheckValidationMode
-        {
-            get
-            {
-                return Properties is null ? default : Properties.CertificateNameCheckValidationMode;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorOriginProperties();
-                }
-                Properties.CertificateNameCheckValidationMode = value;
-            }
-        }
-
-        /// <summary> Gets or sets the CustomCertificateSubjects. </summary>
-        public BicepList<string> CustomCertificateSubjects
-        {
-            get
-            {
-                return Properties is null ? default : Properties.CustomCertificateSubjects;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorOriginProperties();
-                }
-                Properties.CustomCertificateSubjects = value;
-            }
-        }
-
         /// <summary> Gets the ProvisioningState. </summary>
         public BicepValue<FrontDoorProvisioningState> ProvisioningState
         {
@@ -370,12 +336,6 @@ namespace Azure.Provisioning.Cdn
         /// <summary></summary>
         public static partial class ResourceVersions
         {
-            /// <summary> API version "2026-10-01". </summary>
-            public static readonly string V2026_10_01 = "2026-10-01";
-            /// <summary> API version "2026-07-01". </summary>
-            public static readonly string V2026_07_01 = "2026-07-01";
-            /// <summary> API version "2025-12-01". </summary>
-            public static readonly string V2025_12_01 = "2025-12-01";
             /// <summary> API version "2025-06-01". </summary>
             public static readonly string V2025_06_01 = "2025-06-01";
         }

@@ -13,7 +13,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     public partial class VmWorkloadProtectionPolicy : BackupGenericProtectionPolicy
     {
         private BicepValue<BackupWorkloadType> _workLoadType;
-        private BicepValue<VmWorkloadPolicyType> _vmWorkloadPolicyType;
         private BackupCommonSettings _settings;
         private BicepList<SubProtectionPolicy> _subProtectionPolicy;
         private BicepValue<bool> _doesMakePolicyConsistent;
@@ -36,21 +35,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             {
                 Initialize();
                 _workLoadType.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the VmWorkloadPolicyType. </summary>
-        public BicepValue<VmWorkloadPolicyType> VmWorkloadPolicyType
-        {
-            get
-            {
-                Initialize();
-                return _vmWorkloadPolicyType;
-            }
-            set
-            {
-                Initialize();
-                _vmWorkloadPolicyType.Assign(value);
             }
         }
 
@@ -104,7 +88,6 @@ namespace Azure.Provisioning.RecoveryServicesBackup
         {
             base.DefineProvisionableProperties();
             _workLoadType = DefineProperty<BackupWorkloadType>(nameof(WorkLoadType), new string[] { "workLoadType" });
-            _vmWorkloadPolicyType = DefineProperty<VmWorkloadPolicyType>(nameof(VmWorkloadPolicyType), new string[] { "vmWorkloadPolicyType" });
             _settings = DefineModelProperty<BackupCommonSettings>(nameof(Settings), new string[] { "settings" });
             _subProtectionPolicy = DefineListProperty<SubProtectionPolicy>(nameof(SubProtectionPolicy), new string[] { "subProtectionPolicy" });
             _doesMakePolicyConsistent = DefineProperty<bool>(nameof(DoesMakePolicyConsistent), new string[] { "makePolicyConsistent" });

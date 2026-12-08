@@ -15,8 +15,6 @@ namespace Azure.Provisioning.StandbyPool
         /// <summary> The virtual machine has released the lease on the underlying hardware and is powered off. </summary>
         Deallocated = 1,
         /// <summary> The virtual machine has released the lease on the underlying hardware and is powered off. Memory contents of the VM are stored in the OS disk.  When started again, applications and processes that were previously running in your VM resume from the state prior to hibernation. </summary>
-        Hibernated = 2,
-        /// <summary> The pool contains a mix of virtual machines in different states, as defined by the vmStateDistribution property. </summary>
-        Mix = 3
+        Hibernated = 2
     }
 }

@@ -52,11 +52,7 @@ namespace Azure.Provisioning.EventHubs
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class EventHubAuthorizationRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -79,11 +75,7 @@ namespace Azure.Provisioning.EventHubs
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class EventHubDestination : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -146,11 +138,7 @@ namespace Azure.Provisioning.EventHubs
         public static partial class ResourceVersions
         {
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class EventHubsApplicationGroupPolicy : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -217,11 +205,7 @@ namespace Azure.Provisioning.EventHubs
         {
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum EventHubsClusterProvisioningState
@@ -272,11 +256,7 @@ namespace Azure.Provisioning.EventHubs
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class EventHubsDisasterRecovery : Azure.Provisioning.Primitives.ProvisionableResource
@@ -300,11 +280,7 @@ namespace Azure.Provisioning.EventHubs
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class EventHubsDisasterRecoveryAuthorizationRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -321,11 +297,7 @@ namespace Azure.Provisioning.EventHubs
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum EventHubsDisasterRecoveryProvisioningState
@@ -348,72 +320,6 @@ namespace Azure.Provisioning.EventHubs
         public Azure.Provisioning.BicepValue<bool> RequireInfrastructureEncryption { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
-    public partial class EventHubsExceptionWindow : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public EventHubsExceptionWindow() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.EventHubs.EventHubsExceptionWindowAction> Action { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> DateOn { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> DurationMinutes { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.TimeSpan> StartTimeOfDay { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum EventHubsExceptionWindowAction
-    {
-        Block = 0,
-        Allow = 1,
-    }
-    public partial class EventHubsFabricShortcut : Azure.Provisioning.Primitives.ProvisionableResource
-    {
-        public EventHubsFabricShortcut(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        public Azure.Provisioning.EventHubs.EventHub Parent { get { throw null; } set { } }
-        public Azure.Provisioning.EventHubs.EventHubsFabricShortcutProperties Properties { get { throw null; } set { } }
-        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-        public static Azure.Provisioning.EventHubs.EventHubsFabricShortcut FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
-        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
-        public static partial class ResourceVersions
-        {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
-        }
-    }
-    public partial class EventHubsFabricShortcutConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public EventHubsFabricShortcutConfiguration() { }
-        public Azure.Provisioning.BicepValue<System.Guid> ArtifactId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> ArtifactName { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> LogAnalyticsResourceId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> PremiumCapacityId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.Guid> TenantId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.Guid> WorkspaceId { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> WorkspaceName { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class EventHubsFabricShortcutProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public EventHubsFabricShortcutProperties() { }
-        public Azure.Provisioning.EventHubs.EventHubsFabricShortcutConfiguration Configuration { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> CreatedOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> ModifiedOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.EventHubs.EventHubsFabricShortcutStatus> ShortcutStatus { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.EventHubs.EventHubsFabricShortcutType> ShortcutType { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> StatusDescription { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public enum EventHubsFabricShortcutStatus
-    {
-        Pending = 0,
-        Approved = 1,
-        Rejected = 2,
-    }
-    public enum EventHubsFabricShortcutType
-    {
-        Entity = 0,
-        Network = 1,
-    }
     public enum EventHubsIPAddressType
     {
         IPv4 = 0,
@@ -431,14 +337,6 @@ namespace Azure.Provisioning.EventHubs
         public Azure.Provisioning.BicepValue<System.Uri> KeyVaultUri { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> KeyVersion { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> UserAssignedIdentity { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class EventHubsMaintenanceWindow : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public EventHubsMaintenanceWindow() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.EventHubs.EventHubsUpgradePreferenceDayOfWeek> DayOfWeek { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> DurationMinutes { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<System.TimeSpan> StartTimeOfDay { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public enum EventHubsMetricId
@@ -492,11 +390,7 @@ namespace Azure.Provisioning.EventHubs
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class EventHubsNamespaceAuthorizationRule : Azure.Provisioning.Primitives.ProvisionableResource
@@ -519,11 +413,7 @@ namespace Azure.Provisioning.EventHubs
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum EventHubsNetworkRuleIPAction
@@ -550,11 +440,7 @@ namespace Azure.Provisioning.EventHubs
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum EventHubsNetworkRuleSetDefaultAction
@@ -605,11 +491,7 @@ namespace Azure.Provisioning.EventHubs
         public static Azure.Provisioning.EventHubs.EventHubsNetworkSecurityPerimeterConfiguration FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public partial class EventHubsNetworkSecurityPerimeterConfigurationPropertiesProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -683,11 +565,7 @@ namespace Azure.Provisioning.EventHubs
         {
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     [System.ObsoleteAttribute("This type is deprecated and it will be removed in a future version. Please use EventHubsPrivateEndpointConnection instead.")]
@@ -790,11 +668,7 @@ namespace Azure.Provisioning.EventHubs
             public static readonly string V2017_04_01;
             public static readonly string V2021_11_01;
             public static readonly string V2024_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2025_05_01_PREVIEW;
             public static readonly string V2026_01_01;
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
         }
     }
     public enum EventHubsSchemaType
@@ -846,49 +720,6 @@ namespace Azure.Provisioning.EventHubs
         Tls1_2 = 2,
         [System.Runtime.Serialization.DataMemberAttribute(Name="1.3")]
         Tls1_3 = 3,
-    }
-    public enum EventHubsUpgradePreferenceDayOfWeek
-    {
-        Sunday = 0,
-        Monday = 1,
-        Tuesday = 2,
-        Wednesday = 3,
-        Thursday = 4,
-        Friday = 5,
-        Saturday = 6,
-    }
-    public partial class EventHubsUpgradePreferences : Azure.Provisioning.Primitives.ProvisionableResource
-    {
-        public EventHubsUpgradePreferences(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        public Azure.Provisioning.EventHubs.EventHubsCluster Parent { get { throw null; } set { } }
-        public Azure.Provisioning.EventHubs.EventHubsUpgradePreferencesProperties Properties { get { throw null; } set { } }
-        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-        public static Azure.Provisioning.EventHubs.EventHubsUpgradePreferences FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
-        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
-        public static partial class ResourceVersions
-        {
-            [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AZPROVISION001")]
-            public static readonly string V2026_07_01_PREVIEW;
-        }
-    }
-    public partial class EventHubsUpgradePreferencesProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public EventHubsUpgradePreferencesProperties() { }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.EventHubs.EventHubsExceptionWindow> ExceptionWindows { get { throw null; } set { } }
-        public Azure.Provisioning.BicepList<Azure.Provisioning.EventHubs.EventHubsMaintenanceWindow> MaintenanceWindows { get { throw null; } set { } }
-        public Azure.Provisioning.EventHubs.EventHubsUpgradeStatus UpgradeStatus { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class EventHubsUpgradeStatus : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public EventHubsUpgradeStatus() { }
-        public Azure.Provisioning.BicepValue<System.DateTimeOffset> CompletesOn { get { throw null; } }
-        public Azure.Provisioning.BicepValue<bool> HasPendingUpgrade { get { throw null; } }
-        public Azure.Provisioning.BicepValue<bool> IsInProgress { get { throw null; } }
-        protected override void DefineProvisionableProperties() { }
     }
     public partial class NamespaceGeoDataReplicationProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
